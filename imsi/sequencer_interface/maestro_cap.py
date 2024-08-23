@@ -12,10 +12,17 @@ from imsi.utils.nml_tools import update_env_file
 from imsi.time_manager.time_manager import SimulationTime
 from imsi.sequencer_interface.sequencers import Sequencer
 
+_exec_requirements = [
+    'maestro',
+    'expbegin',
+    'makelinks',
+]
+
 class MaestroSequencerInterface(Sequencer):
     """
     The maestro sequencer cap
     """
+
     # define list of attributes allowed in <BATCH> tags in
     # <NODE_RESOURCE>. Note: Every attributes in the BATCH tag is
     # optional (defaults will be used by maestro if not provided).
@@ -30,6 +37,10 @@ class MaestroSequencerInterface(Sequencer):
     _NODE_RESOURCE_BATCH_ATTRIBUTE_ALIASES = {
         'processors': 'cpu'
     }
+
+    def __init__(self):
+        # v not great v
+        _check_execs_available()
 
     def _check_if_setup(self, seq_exp_home: str):
         # rough check to see if setup already run
@@ -194,6 +205,10 @@ class MaestroSequencerInterface(Sequencer):
             err = err if not err else '\n' + err
 
             raise ChildProcessError(f"Command failed: {cmd_string}\n{out}{err}") from e
+
+def _check_execs_available(names=_exec_requirements):
+    for n in names:
+        _get_exec_fullpath(n)
 
 def setup_maestro_from_src(src, dst, modules, runid=''):
     prepare_dst_directory(dst)
