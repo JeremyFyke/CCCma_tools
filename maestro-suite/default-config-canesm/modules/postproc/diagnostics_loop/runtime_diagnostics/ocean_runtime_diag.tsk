@@ -1,5 +1,6 @@
 #!/bin/bash
 #   ocean_runtime_diag.tsk
+
 if (( with_rtd_nemo == 1 )); then
     # safe guard, rdt need the rebuild ocean tiles to work
     [ $with_rbld_nemo != 1 ] &&  bail "The ocean_runtime_diag needs the files to be re-tiles. Put with_rbld_nemo = 1 in the configuration file"
@@ -9,7 +10,8 @@ if (( with_rtd_nemo == 1 )); then
     start_rtdiag_array=(${start_rtdiag//:/ })
     year_rtdiag_start=${start_rtdiag_array[0]:-1}
     month_rtdiag_start=${start_rtdiag_array[1]:-1}
-    nemo_rtd_mons=$( echo $months_gs | tr ',' ' ' | xargs printf "%02d ")
+    [ $with_merge_1y_nemo = 1 ] && nemo_rtd_mons=$( echo $months_gs | tr ',' ' ' | xargs printf "%02d " | cut -d " " -f1 ) || \
+        nemo_rtd_mons=$( echo $months_gs | tr ',' ' ' | xargs printf "%02d ")
 
     #~~~~~~~~~~~~~~~~~~~~~
     # Run the diagnostics
