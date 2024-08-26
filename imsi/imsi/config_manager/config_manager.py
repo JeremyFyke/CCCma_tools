@@ -597,7 +597,16 @@ class ConfigManager:
         merged_model_experiment = update(copy.deepcopy(model.parameters),
                                          copy.deepcopy(experiment.parameters))
         
-
+        # Merge diagnostics with experiment diagnostics if present
+        if 'diagnostics' in experiment.parameters:
+            diagnostics.parameters = update(copy.deepcopy(diagnostics.parameters), 
+                                            copy.deepcopy(experiment.parameters['diagnostics']))
+    
+        # Merge sequencing with experiment sequencing if present
+        if 'sequencing' in experiment.parameters:
+            sequencing.parameters = update(copy.deepcopy(sequencing.parameters), 
+                                           copy.deepcopy(experiment.parameters['sequencing']))
+        
         return Configuration(merged_model_experiment, machine, compiler, diagnostics, 
                              setup_params, utilities, sequencing)
 
@@ -665,7 +674,7 @@ if __name__ == "__main__":
         'source_path' : '/home/path',
         'imsi_config_path' :'/home/ncs001/canesm/imsi-config/' ,
         "sequencer_name" : "maestro",
-        "flow_name": "cannemo_split_job_flow-hall6"
+        "flow_name": "canesm_split_job_flow-hall6"
     }
 
     # Create a database instance
@@ -684,4 +693,4 @@ if __name__ == "__main__":
     if configuration.to_dict() != loaded_configuration.to_dict():
         raise ValueError(f"Configuration mismatch between loaded dictionary at {CONFIG_FILE_PATH} "
                          "and the saved dictionary")
-    print(json.dumps(configuration.get_subconfig('sequencing').get('parameters'), indent=2))
+    print(json.dumps(configuration.get_subconfig('sequencing'), indent=2))
