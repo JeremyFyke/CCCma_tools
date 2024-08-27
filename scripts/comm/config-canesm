@@ -322,6 +322,7 @@ function config_agcm_gem_settings(){
     local _israd_hr
     local _outfreq
     local _sortie_int
+    local _gem_out3_nbitg
 
     ! is_defined $isbeg && bail "isbeg must be defined!"
     ! is_defined $isgg  && bail "isgg must be defined!"
@@ -350,10 +351,13 @@ function config_agcm_gem_settings(){
     # to run and initiate the next cycle.
     _sortie_int=$(( (360*24) / (12*_outfreq) ))
 
+    _gem_out3_nbitg=${gem_output_nbitg:-16}
+
     # handle other namelist parameters
     [[ -z $delt ]]               || rpy.nml_set -f ${_nl_file} step/Step_dt=${delt}
     [[ -z ${_outfreq} ]]         || rpy.nml_set -f ${_nl_file} out/Out3_close_interval_S=\'${_outfreq}h\'
     [[ -z ${_sortie_int} ]]      || rpy.nml_set -f ${_nl_file} out/Out3_postproc_fact=${_sortie_int}
+    [[ -z ${_gem_out3_nbitg} ]]  || rpy.nml_set -f ${_nl_file} out/Out3_nbitg=${_gem_out3_nbitg:-16}
     [[ -z $cplocn_l ]]           || rpy.nml_set -f ${_nl_file} canam_gem_cfgs/cplocn_l=${cplocn_l}
     [[ -z $agcm_river_routing ]] || rpy.nml_set -f ${_nl_file} canam_gem_cfgs/river_routing_l=${agcm_river_routing}
     [[ -z $biogeochem ]]         || rpy.nml_set -f ${_nl_file} canam_gem_cfgs/biogeochem_l=${biogeochem}
