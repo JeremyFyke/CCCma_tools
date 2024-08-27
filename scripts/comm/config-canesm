@@ -256,8 +256,7 @@ function config_agcm_canam_settings(){
                              ioztyp          \
                              ioxtyp >> ${mod_nl_log_file} 2>&1
 
-    mod_nl canam_settings nnodex          \
-                          lonsld          \
+    mod_nl canam_settings lonsld          \
                           nlatd           \
                           lond            \
                           lonp            \
@@ -920,7 +919,6 @@ function config_coupler_nl_coupler_par(){
     local use_gem
     local yyg_correction_type
     local write_history
-    local cpl_use_initial_conditions
     local cpl_river_route
     local cpl_use_initial_conditions
 
@@ -951,9 +949,9 @@ function config_coupler_nl_coupler_par(){
     # determine the ocean dimensions
     case $nemo_config in
           *ORCA1_*) 
-                  { nlon_o=360  ; nlat_o=333  ; nlon_i=360  ; nlat_i=333 ; } ;;
+                  { nlon_o=360  ; nlat_o=332  ; nlon_i=360  ; nlat_i=332 ; } ;;
         *_eORCA025_*)
-                  { nlon_o=1440 ; nlat_o=1208 ; nlon_i=1440 ; nlat_i=1208 ; } ;;
+                  { nlon_o=1440 ; nlat_o=1207 ; nlon_i=1440 ; nlat_i=1207 ; } ;;
     esac
 
     # make the modifications
