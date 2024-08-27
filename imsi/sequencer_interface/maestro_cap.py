@@ -498,8 +498,7 @@ def set_resources_def(resource_file: str, updates: dict = None):
     update_env_file(resource_file, updates=updates, key_value_only=True)
 
 def config_node_resource_file(filename: str, resources: dict,
-                              aliases: dict = None, accepted_attributes: list = None,
-                              force: bool = False):
+                              aliases: dict = None, accepted_attributes: list = None):
     """Set attributes in node resource job file.
     """
 
@@ -539,21 +538,6 @@ def config_node_resource_file(filename: str, resources: dict,
             # (TODO also have not tested if empty value in xml
             # works for maestro)
             continue
-
-        if not k in batch_node.attrib:
-            if force:
-                # TODO use warning lib
-                print(f'warning: setting {k}="{v}" in <BATCH> for '
-                     f'maestro node resource {filename} though not '
-                     'set in template.'
-                     )
-            else:
-                print(f"'{k}' not preset in <BATCH> for maestro node "
-                     f"resources {filename}; skipping. To set this "
-                     "attribute, create an xml node resource template "
-                     f"that includes includes '{k}' or set force=True."
-                     )
-                continue
 
         # check value of specific attributes
         if k == 'wallclock':
@@ -717,8 +701,7 @@ def config_maestro_from_src(
             config_node_resource_file(
                 tf, resources=resources,
                 aliases=MaestroSequencerInterface._NODE_RESOURCE_BATCH_ATTRIBUTE_ALIASES,
-                accepted_attributes=MaestroSequencerInterface._NODE_RESOURCE_BATCH_ATTRIBUTES,
-                force=False
+                accepted_attributes=MaestroSequencerInterface._NODE_RESOURCE_BATCH_ATTRIBUTES
             )
 
 def _maestro_check_wallclock(duration):
