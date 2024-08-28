@@ -571,8 +571,8 @@ def _get_run_chunking(run_dates_dict):
 def _create_basename_lookup(filelist):
     """Create lookup dictionary by filename (keys) to all file paths
     with the same filename (values). Each list is the full path including
-    the original basename (with extension). Real/abs paths and
-        duplicates are not resolved.
+    the original basename (with extension). Real/abs paths are not
+    resolved, duplicates are preserved.
 
     Example
     >>> _create_basename_lookup(['/path/to/file_a', '/path/to/file_b', 'path/to/another/file_a'])
@@ -660,9 +660,6 @@ def config_maestro_from_src(
     # configuration)
     taskfiles = glob.glob(os.path.join(resources_dst_dir, '**/*.xml'), recursive=True)
 
-    #
-    # TODO DUPLICATE FILENAME ISSUE:
-    #
     # the lookup below handles duplicate filenames between different
     # folders. This assumes that the file contents and resources
     # requested are IDENTICAL.
@@ -691,10 +688,6 @@ def config_maestro_from_src(
 
         resources = spec['resources']
 
-        #
-        # TODO DUPLICATE FILENAME ISSUE:
-        #
-        # this loop is only needed due to duplicate filename
         for tf in taskfiles:
             config_node_resource_file(
                 tf, resources=resources,
