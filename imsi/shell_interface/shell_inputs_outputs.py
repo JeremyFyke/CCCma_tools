@@ -27,23 +27,25 @@ def process_model_config_files(component: str, component_config: dict,
 
     os.makedirs(dirname, exist_ok=True)
     # There is a bit of configuration by convention here.
-    component_config_path = os.path.join(imsi_config_path, 'models', component_config['config_dir'])
+    if component_config and "config_dir" in component_config:
+        component_config_path = os.path.join(imsi_config_path, 'models', component_config['config_dir'])
 
-    for file_name, file_content in component_config[file_type].items():
-        ref_file_path = os.path.join(component_config_path, file_name)
-        target_file_path = os.path.join(dirname, os.path.basename(file_name))
+    if file_type in component_config:
+        for file_name, file_content in component_config[file_type].items():
+            ref_file_path = os.path.join(component_config_path, file_name)
+            target_file_path = os.path.join(dirname, os.path.basename(file_name))
 
-        if file_content:
-            print(f"Updating {file_type}: {file_name}")
+            if file_content:
+                print(f"Updating {file_type}: {file_name}")
 
-            if file_type == 'cpp_defs':
-                process_cpp_file(ref_file_path, target_file_path, file_content)
-            elif file_type == 'namelists':
-                process_namelist_file(ref_file_path, target_file_path, file_content, shell_config)
+                if file_type == 'cpp_defs':
+                    process_cpp_file(ref_file_path, target_file_path, file_content)
+                elif file_type == 'namelists':
+                    process_namelist_file(ref_file_path, target_file_path, file_content, shell_config)
+                else:
+                    shutil.copyfile(ref_file_path, target_file_path)
             else:
                 shutil.copyfile(ref_file_path, target_file_path)
-        else:
-            shutil.copyfile(ref_file_path, target_file_path)
 
 def process_cpp_file(ref_file_path, target_file_path, file_content):
     """Process cpp files
@@ -70,13 +72,15 @@ def generate_input_script_content(component_dict: dict, shell_config: dict) -> L
 
             # Obtain namelists
             component_namelist_dir = os.path.join(shell_config['WRK_DIR'], 'config', component, 'namelists')
-            for namelist in component_config['namelists'].keys():
-                component_namelist_path = os.path.join(component_namelist_dir, namelist)
-                script_content.append(f"cp {component_namelist_path} .")
+            if "namelists" in component_config:
+                for namelist in component_config['namelists'].keys():
+                    component_namelist_path = os.path.join(component_namelist_dir, namelist)
+                    script_content.append(f"cp {component_namelist_path} .")
 
             # Obtain executables
-            component_exe_path = os.path.join(shell_config['EXEC_STORAGE_DIR'], component_config["exec"])
-            script_content.append(f"cp {component_exe_path} .")
+            if "exec" in component_config:
+                component_exe_path = os.path.join(shell_config['EXEC_STORAGE_DIR'], component_config["exec"])
+                script_content.append(f"cp {component_exe_path} .")
 
             # Obtain files listed in component 'input_files' config
             if 'input_files' in component_config:
