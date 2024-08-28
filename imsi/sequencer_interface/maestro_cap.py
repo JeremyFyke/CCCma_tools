@@ -161,7 +161,7 @@ class MaestroSequencerInterface(Sequencer):
         updates = {
             'SEQ_JOBNAME_PREFIX': generate_maestro_jobname_prefix(runid),
             'NUMBER_OF_POSTPROC_LOOPS': n_postproc_chunks,
-            'NUMBER_OF_MODEL_LOOPS': n_postproc_chunks
+            'NUMBER_OF_MODEL_LOOPS': n_model_chunks
         }
 
         config_maestro_from_src(defaults_dir, exp_root_dir, runid, flow_files,
