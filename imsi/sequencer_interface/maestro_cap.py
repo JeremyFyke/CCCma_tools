@@ -61,15 +61,15 @@ class MaestroSequencerInterface(Sequencer):
         # functionality and function structure of the CanESM system
         # setup-maestro script in CCCma_tools/maestro-suite/default-config-canesm
 
-        runid = configuration.get_unique_key_value('runid')
+        runid = configuration.get_subconfig('setup_params')['parameters']['runid']
         sequencing_config = configuration.get_subconfig('sequencing')['parameters']
         maestro_config = sequencing_config.get('sequencer')
 
         # TODO: exp_flow should be resolved in imsi so that
         # model_config and base_flow are no longer required to get
         # the right subset for the requested experiment setup
-        model_config = configuration.get_unique_key_value('model_config')
-        base_flow = configuration.get_unique_key_value('base_flow')
+        model_config = configuration.get_subconfig('merged_model_experiment')['model_config']
+        base_flow = sequencing_config['sequencing_flow']['base_flow']
 
         exp_flow = maestro_config['baseflows'][model_config][base_flow]
 
@@ -99,15 +99,15 @@ class MaestroSequencerInterface(Sequencer):
         # the imsi consideration, and therefore steps are left 'flatter'
         # in this current function.
 
-        runid = configuration.get_unique_key_value('runid')
+        runid = configuration.get_subconfig('setup_params')['parameters']['runid']
         sequencing_config = configuration.get_subconfig('sequencing')['parameters']
         maestro_config = sequencing_config.get('sequencer')
         flow_config = sequencing_config.get('sequencing_flow')
 
         # FIXME/TODO: exp_flow should be resolved so that model_config and
         # base_flow are no longer required
-        model_config = configuration.get_unique_key_value('model_config')
-        base_flow = configuration.get_unique_key_value('base_flow')
+        model_config = configuration.get_subconfig('merged_model_experiment')['model_config']
+        base_flow = sequencing_config['sequencing_flow']['base_flow']
 
         exp_flow = maestro_config['baseflows'][model_config][base_flow]
         flow_files = exp_flow['flow_definitions']
@@ -187,7 +187,7 @@ class MaestroSequencerInterface(Sequencer):
         dtstring = get_maestro_current_datetime_string()
 
         expbegin_path = _get_exec_fullpath('expbegin')
-        SEQ_EXP_HOME = configuration.get_unique_key_value('SEQ_EXP_HOME')
+        SEQ_EXP_HOME = configuration.get_subconfig('sequencing')['parameters']['sequencer']['SEQ_EXP_HOME']
 
         cmd = [expbegin_path, '-e', SEQ_EXP_HOME, '-d', dtstring]
 
