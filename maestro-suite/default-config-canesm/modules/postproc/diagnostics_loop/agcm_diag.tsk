@@ -1,0 +1,88 @@
+#!/bin/bash
+#   agcm_diag.tsk
+if (( with_diag == 1 )); then
+    task_dir=$(pwd)
+
+    export CANDIAG_TMPDIR=$PWD
+    echo "CANDIAG_TMPDIR", $CANDIAG_TMPDIR
+
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    # Create the diagnostic script
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    merged_diag_script=merged_diag_deck.sh
+    diag_script_location=${CANESM_SRC_ROOT}/CanDIAG/diag4
+    input_scripts=$(echo $canesm_diag_decks | sed 's/.dk/.sh/g')
+    merge_diag_scripts -f -o $merged_diag_script -l $diag_script_location $input_scripts
+    chmod +x $merged_diag_script
+
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    # Run the diagnostic script
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    int_year=$job_start_year
+    int_mon=$job_start_month
+    parallel_job_count=0
+    while true ; do
+        # check if we should run this iteration
+        if (( int_year > job_stop_year )) || (( int_year == job_stop_year && int_mon > job_stop_month )); then
+            break
+        fi
+
+        # pad strings to match what the diags expect
+        mon=$(pad_integer $int_mon 2)
+        year=$(pad_integer $int_year 4)
+
+        # set chunk specific inputs
+        diag_tag=${runid}_${year}${mon}
+        tmp_dir=${task_dir}/tmp.dc_${diag_tag}.$$
+        flabel="${diag_uxxx}_${runid}_${year}_m${mon}_"
+        model1="${uxxx}_${runid}_${year}_m${mon}_"
+
+        # run the script in own directory
+        mkdir $tmp_dir
+        if (( agcm_diag_parallel == 1 )); then
+            # put each month into the background, and run in parallel
+            # TODO: assess the error handling here..
+            parallel_job_count=$(( parallel_job_count + 1 ))
+            tmp_log_file=${task_dir}/${diag_tag}.log
+            (   cd $tmp_dir;                    \
+                source ${task_dir}/${merged_diag_script} > $tmp_log_file 2>&1 ) &
+            pids[${parallel_job_count}]=$!
+            yearmon_id[${parallel_job_count}]="${year}${mon}"
+        else
+            # run each month sequentially
+            (   cd $tmp_dir; \
+                source ${task_dir}/${merged_diag_script} )
+        fi
+
+        # increment the year/mon counters for next iteration
+        if (( int_mon == 12 )); then
+            int_mon=1
+            int_year=$((int_year+1))
+        else
+            int_mon=$((int_mon+1))
+        fi
+    done
+
+    # if running in parallel, wait for each month to finish and check for errors
+    if (( agcm_diag_parallel == 1 )); then
+        # check for failures
+        failures=""
+        for (( i=1; i<=${#pids[@]}; ++i )); do
+            wait ${pids[${i}]} || failures="${failures} ${yearmon_id[${i}]}"
+        done
+
+        if ! [[ -z $failures ]]; then
+            >&2 echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+            >&2 echo "     Diagnostics Failures Detected!"
+            >&2 echo "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+            for yearmon_id in ${failures}; do
+                >&2 echo "------------------------------- Failure in ${yearmon_id} --------------------------------------"
+                >&2 echo " Output:"
+                cat ${task_dir}/${runid}_${yearmon_id}.log
+            done
+            exit 1
+        fi
+    fi
+else
+    echo "Skipping AGCM diags as with_diag != 1"
+fi

@@ -50,7 +50,7 @@ function parse_args(){
     retrieval_method_count=0
 
     # Parse flags
-    while getopts a:p:f:s:plckhx flag; do
+    while getopts a:p:f:s:plcnkhx flag; do
         case $flag in
             a) archive_name="$OPTARG"           ;;
             p) archive_proj="$OPTARG"           ;;
@@ -118,7 +118,7 @@ function get_file(){
             echo "$file2retrieve does not exist! $retrieval_option requires full paths!"
             exit 1
         fi
-        cp $file2retrieve .
+        cp -r $file2retrieve .
     elif [[ $retrieval_method == "subpath_copy" ]]; then
         # copy in file, but maintain directory structure with the given subpath token removed
         if [[ ! -e $file2retrieve ]]; then
@@ -131,7 +131,7 @@ function get_file(){
         file_name=$(basename $file2retrieve)
         subpath_to_keep=${filelocation##${subpath_token}}
         mkdir -p $subpath_to_keep
-        cp $file2retrieve ${subpath_to_keep}/${file_name}
+        cp -r $file2retrieve ${subpath_to_keep}/${file_name}
     elif [[ $retrieval_method == "local_copy" ]]; then
         # assume the file is in the calling directory and copy it into a flat directory structure
         local_file2retrieve="${call_dir}/${file2retrieve}"
@@ -141,7 +141,7 @@ function get_file(){
             exit 1
         fi
 
-        cp $local_file2retrieve .
+        cp -r $local_file2retrieve .
     elif [[ $retrieval_method == "cccma_tool" ]]; then
         # assume file is tracked in run specific data base and can be retrieved via CCCma's access tool
         access_fail=0

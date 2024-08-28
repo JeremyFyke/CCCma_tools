@@ -1,11 +1,37 @@
-This directory contains some pertinent data conversion code, particularly those between
-cccma data format and netcdf format.
+This directory contains the CMORization code, ncconv, as a subtree (https://gitlab.science.gc.ca/CanESM/ncconv).
+This is used to produce publishable data from the CanESM infrastructure.
 
-nc2ccc: 
-    - was taken from Slava's /home/ccc104/nc2ccc, with some files cleaned
-    - it should be noted that the above mentioned directory was a cloned/modified version of 
-      https://gitlab.science.gc.ca/rls001/nc2ccc
+- to pull in updates from the ncconv repo:
+    1. add the ncconv repo as a remote within `CCCma_tools`:
+        >> git remote add ncconv git@gitlab.science.gc.ca:CanESM/ncconv.git
+    2. fetch updates from the desired branch
+        >> git fetch ncconv BRANCH_NAME # likely 'pycmor'
+    3. use git subtree to pull in changes (see here for details: https://medium.com/@porteneuve/mastering-git-subtrees-943d29a798ec):
+        >> git subtree pull --prefix=data_conv/ncconv --squash ncconv BRANCH_NAME
+    4. if needed handle any conflicts and commit changes (see git status)
 
-nccrip: 
-    - was taken from the CCCma_tools/nccrip repo: git@gitlab.science.gc.ca:CCCma_tools/nccrip.git
-        - this code was removed and pulled into `CanDIAG` 
+- pushing changes back to ncconv (generally done by code maintainers)
+
+    When applicable, it will be necessary to port changes from the inline
+    ncconv to the upstream repo. To do this, it is important to ask "WOULD
+    THE CHANGES MAKE SENSE OUTSIDE OF THE INLINE CONVERSION?". If "no",
+    then move on with your life. If "yes", note the commit hashes that
+    should be ported and continue. If the answer is "some of it", then you
+    need to make sure to split commits into those that should be back
+    ported and those that shouldn't.
+
+    Once you have noted the commits you need:
+        1. Fetch the main branch from ncconv (assuming the remote has been added):
+            >> git fetch ncconv pycmor
+        2. Checkout a new branch for ncconv based off the main branch
+            >> git checkout -b backport-TOPICALSTATEMENT-changes
+
+            This will make CCCma_tools TEMPORARILY look like ncconv (you can get it back
+            by checking out the earlier branch)
+        3. Cherry pick the noted commited above onto this branch
+            (see here: https://git-scm.com/docs/git-cherry-pick)
+
+        4. Push changes onto ncconv
+            >> git push ncconv backport-TOPICALSTATEMENT-changes
+
+        5. Open a MR on the ncconv repo and have the updates reviewed

@@ -1,4 +1,10 @@
 
+ .. warning::
+    This section is specific to CMIP6-era netcdf conversions.
+    It may be updated in future.
+    Nightly builds are not currently active.
+
+
 Nightly Builds
 --------------
 

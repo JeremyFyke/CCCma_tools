@@ -61,10 +61,18 @@ CWD=$(pwd)
 SCRIPT_DIR=$(dirname $0)            # relative path to this script
 SCRIPT_DIR=$(cd $SCRIPT_DIR && pwd) # absolute path to this script
 datef=$(date +"%Y-%m-%d %T")        # date
-
-cd $SCRIPT_DIR/../
-
-NCCONV_DIR=$PWD
+case $(hostname) in                 # determine hall number
+    hpcr3-* | *ppp3* | cs3be* ) HALLN=3 ;;
+    hpcr4-* | *ppp4* | cs4be* ) HALLN=4 ;;
+    hpcr5-* | *ppp5* | cs5be* ) HALLN=5 ;;
+    hpcr6-* | *ppp6* | cs6be* ) HALLN=6 ;;
+    * ) 
+        echo "pycmor must be ran on an eccc ppp machine"
+        exit 1 ;;
+esac
+cd $SCRIPT_DIR
+NCCONV_HASH=$(git rev-parse HEAD)           # hash of ncconv
+NCCONV_DIR=$(git rev-parse --show-toplevel) # absolute path of ncconv repo
 cd $CWD
 
 #=========================
@@ -82,17 +90,10 @@ fi
 #   - note that the callcp script requires user modification so its always copied in
 cp $NCCONV_DIR/pycmor/callcp.sh . 
 if [[ $copy_files == "yes" ]]; then
-    cp -r $NCCONV_DIR/cmor_tools/CMIP6_CVs .
-    cp -r $NCCONV_DIR/cmor_tools/cmip6-cmor-tables .
-    cp $NCCONV_DIR/tables/cccma_user_input.json .
+    cp -r $NCCONV_DIR/projects .
 else
-    ln -s $NCCONV_DIR/cmor_tools/CMIP6_CVs/ .
-    ln -s $NCCONV_DIR/cmor_tools/cmip6-cmor-tables/ .
-    ln -s $NCCONV_DIR/tables/cccma_user_input.json .
+    ln -s $NCCONV_DIR/projects/ .
 fi
-
-# set version component of output file path
-python $NCCONV_DIR/pycmor/set_dataset_version.py
 
 # clone in experiment table (most up-to-date master branch) and store hash in variable
 git clone git@gitlab.science.gc.ca:CanESM/cmip6_experiments.git --branch master --single-branch

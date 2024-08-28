@@ -216,6 +216,9 @@ function config_agcm_canam_settings(){
                              ap_alf \
                              ap_taus1 \
                              ap_ct \
+			     ap_gwd_fcrit \
+			     ap_gwd_gphil \
+                             radforce \
                              _char_radforce_scenario \
                              radforce_trop_idx >> ${mod_nl_log_file} 2>&1
 
@@ -245,7 +248,12 @@ function config_agcm_canam_settings(){
                           ishf            \
                           isst            \
                           ilaun           \
+                          lake_param      \
+                          lake_ref_year   \
                           em_aerosol_scn_mode \
+                          em_aerosol_bc_scn_mode \
+                          em_aerosol_oc_scn_mode \
+                          em_aerosol_sulf_scn_mode \
                           em_co2_scn_mode     \
                           conc_ozone_scn_mode \
                           vtau_scn_mode       \
@@ -275,8 +283,12 @@ function config_agcm_canam_settings(){
                           co2_1ppy        \
                           pla             \
                           pam             \
+                          pp_solar_const  \
                           xtrapla1        \
                           xtrapla2        \
+                          relax_lake      \
+                          cslm_mod        \
+                          with_2022_emissions \
                           specified_co2   \
                           specified_anncycle_co2_lowlev >> ${mod_nl_log_file} 2>&1
 }
@@ -461,6 +473,7 @@ function config_nemo_namelist(){
     local ln_zdfiwm    # internal wave-driven mixing parameterization 
     local ln_zdftmx    # tidal mixing schem 
     local ln_leewmx    # lee wave mixing scheme
+    local nn_aei_ijk_t # Specification of space-time variations of eddy induced velocity coef.
     local nn_ahm_ijk_t # lateral diffusion on momentum (variations)
     local ln_tradmp    # tracer: T & S newtonian damping
     local nn_fwb       # FreshWater Budget method
@@ -566,6 +579,9 @@ function config_nemo_namelist(){
       ln_zdfiwm=".false."
     fi 
     mod_nl namelist_cfg ln_zdfiwm >> ${mod_nl_log_file} 2>&1
+
+    nn_aei_ijk_t=$nemo_nn_aei_ijk_t
+    mod_nl namelist_cfg nn_aei_ijk_t >> ${mod_nl_log_file} 2>&1
 
     nn_ahm_ijk_t=$nemo_nn_ahm_ijk_t
     mod_nl namelist_cfg nn_ahm_ijk_t >> ${mod_nl_log_file} 2>&1
@@ -879,16 +895,16 @@ function set_simulation_time_vars(){
 
     # check format of dates
     #   CURRENTLY SUPPORTS: YYYY[:month] where :month is optional and YYYY can be 1-4 digits
-    if ! [[ $run_start_time =~ ^[0-9]{1,4}(:[1-9]{1,2})?$ ]]; then
+    if ! [[ $run_start_time =~ ^[0-9]{1,4}(:[0-9]{1,2})?$ ]]; then
         bail "Invalid run_start_time format! ---> $run_start_time <---"
     fi
-    if ! [[ $run_stop_time =~ ^[0-9]{1,4}(:[1-9]{1,2})?$ ]]; then
+    if ! [[ $run_stop_time =~ ^[0-9]{1,4}(:[0-9]{1,2})?$ ]]; then
         bail "Invalid run_stop_time format! ---> $run_stop_time <---"
     fi
-    if ! [[ $run_segment_start_time =~ ^[0-9]{1,4}(:[1-9]{1,2})?$ ]]; then
+    if ! [[ $run_segment_start_time =~ ^[0-9]{1,4}(:[0-9]{1,2})?$ ]]; then
         bail "Invalid run_segment_start_time format! ---> $run_segment_start_time <---"
     fi
-    if ! [[ $run_segment_stop_time =~ ^[0-9]{1,4}(:[1-9]{1,2})?$ ]]; then
+    if ! [[ $run_segment_stop_time =~ ^[0-9]{1,4}(:[0-9]{1,2})?$ ]]; then
         bail "Invalid run_segment_stop_time format! ---> $run_segment_stop_time <---"
     fi
     if ! [[ $model_chunk_size =~ ^[0-9]+$ ]]; then
@@ -922,14 +938,14 @@ function set_simulation_time_vars(){
     [[ $run_segment_stop_time  =~ ^[0-9]{1,4}$ ]] && run_segment_stop_time="${run_segment_stop_time}:12"
 
     # split dates
-    run_start_year=$((10#${run_start_time%:*}))
-    run_start_month=$((10#${run_start_time#*:}))
-    run_stop_year=$((10#${run_stop_time%:*}))
-    run_stop_month=$((10#${run_stop_time#*:}))
-    run_segment_start_year=$((10#${run_segment_start_time%:*}))
-    run_segment_start_month=$((10#${run_segment_start_time#*:}))
-    run_segment_stop_year=$((10#${run_segment_stop_time%:*}))
-    run_segment_stop_month=$((10#${run_segment_stop_time#*:}))
+    run_start_year=$( strip_leading_zeros ${run_start_time%:*})
+    run_start_month=$( strip_leading_zeros ${run_start_time#*:})
+    run_stop_year=$( strip_leading_zeros ${run_stop_time%:*})
+    run_stop_month=$( strip_leading_zeros ${run_stop_time#*:})
+    run_segment_start_year=$( strip_leading_zeros ${run_segment_start_time%:*})
+    run_segment_start_month=$( strip_leading_zeros ${run_segment_start_time#*:})
+    run_segment_stop_year=$( strip_leading_zeros ${run_segment_stop_time%:*})
+    run_segment_stop_month=$( strip_leading_zeros ${run_segment_stop_time#*:})
 
     # set assumed values
     ! is_defined $run_start_month && run_start_month=1
@@ -1044,12 +1060,61 @@ function process_month_vars(){
     set_shellvar_file_var months_ab $months_ab $config_var_file
 }
 
+function link_data_dirs(){
+    # Attempt to create a link, on the alt_machine, to the data dir on the
+    #   given primary machine
+    local var val
+    local primary_machine
+    local alt_machine
+    local data_dir_var
+    local alt_dir_exists
+    local primary_data_dir
+    local remote_command
+    local remote_env_setup_command
+    for arg in "$@"; do
+        case $arg in
+            *=*)
+                var=$(echo $arg | awk -F\= '{printf "%s",$1}')
+                val=$(echo $arg | awk -F\= '{printf "%s",$2}')
+                case $var in
+                    primary_machine) primary_machine="$val" ;;
+                        alt_machine) alt_machine="$val"     ;;
+                       data_dir_var) data_dir_var="$val"    ;;
+                                  *) bail "Invalid command line arg --> $arg <--" ;;
+                esac ;;
+              *) bail "Invalid command line arg --> $arg <--" ;;
+        esac
+    done
+
+    # Init vars
+    remote_env_setup_command="cd $WRK_DIR; source env_setup_file"
+    alt_dir_exists=0
+
+    # Make sure the housing dir of the desired link exist
+    remote_command="$remote_env_setup_command; mkdir -p \$(dirname \$${data_dir_var})"
+    ssh $alt_machine "$remote_command" 2>/dev/null
+
+    # Check if the dir/link already exists on the alt machine
+    remote_command="$remote_env_setup_command; [[ -d \$${data_dir_var} ]]"
+    ssh $alt_machine "$remote_command" 2>/dev/null && alt_dir_exists=1
+
+    if (( alt_dir_exists == 0 )); then
+        # determine the path to the primary data dir
+        remote_command="$remote_env_setup_command; echo \$${data_dir_var}"
+        primary_data_dir=$( ssh $primary_machine "$remote_command" 2>/dev/null )
+
+        # link!
+        remote_command="$remote_env_setup_command; ln -s $primary_data_dir \$${data_dir_var}"
+        ssh $alt_machine "$remote_command"
+    else
+        >&2 echo "$alt_machine data dir, or link to data dir, already exists!"
+    fi
+}
+
 function create_data_dirs(){
     # using the compute system config file, hop to each needed machine and create the data
     #   directories on the necessary machines
     # Question/Notes:
-    #   - is -m 1755 needed in the creation of $RUNPATH?
-    #   - I'm avoiding creating the link from the "alternate" front end
     #   - TODO: need to think how this will work on external systems
     local remote_command
     local remote_env_setup_command
@@ -1059,27 +1124,46 @@ function create_data_dirs(){
 
     echo "Setting up data dirs on $FRONTEND and $BACKEND"
     remote_env_setup_command="cd $WRK_DIR; source env_setup_file"
-    remote_make_dir_command='mkdir -p -m 1755 $RUNPATH'
+    remote_make_dir_command='mkdir -p $RUNPATH'
     remote_check_dir_command='[[ -d $RUNPATH ]]'
 
     # first check if the data dirs already exist
     fe_dir_exists=0
     be_dir_exists=0
     remote_command="$remote_env_setup_command; $remote_check_dir_command"
-    ssh $FRONTEND "$remote_command" && fe_dir_exists=1
-    ssh $BACKEND "$remote_command" && be_dir_exists=1
+    ssh $FRONTEND "$remote_command" 2>/dev/null && fe_dir_exists=1
+    ssh $BACKEND "$remote_command"  2>/dev/null && be_dir_exists=1
 
     # make the directories if they don't exist
     remote_command="$remote_env_setup_command; $remote_make_dir_command"
     if (( fe_dir_exists == 0 )); then
         ssh $FRONTEND "$remote_command"
     else
-        echo "$FRONTEND data dirs already exist!"
+        >&2 echo "$FRONTEND data dir already exist!"
     fi
     if (( be_dir_exists == 0 )); then
         ssh $BACKEND "$remote_command"
     else
-        echo "$BACKEND data dirs already exist!"
+        >&2 echo "$BACKEND data dir already exist!"
+    fi
+
+    # if system supports it, create link between RUNID_ROOT
+    #   to the alt machine RUNID_ROOT
+    if (( LINK_FRONTEND_DATA_DIRS == 1 )); then
+        echo "Attempting to link RUNID_ROOT between frontends"
+        if is_defined $FRONTEND_ALT; then
+            link_data_dirs primary_machine=$FRONTEND alt_machine=$FRONTEND_ALT data_dir_var=RUNID_ROOT
+        else
+            >&2 echo "No alternate backend defined.. unable to link data dirs"
+        fi
+    fi
+    if (( LINK_BACKEND_DATA_DIRS == 1 )); then
+        echo "Attempting to link RUNID_ROOT between backends"
+        if is_defined $BACKEND_ALT; then
+            link_data_dirs primary_machine=$BACKEND alt_machine=$BACKEND_ALT data_dir_var=RUNID_ROOT
+        else
+            >&2 echo "No alternate backend defined.. unable to link data dirs"
+        fi
     fi
 }
 
@@ -1194,11 +1278,13 @@ popd >> /dev/null
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Setup/Configure additional infrastructure
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# set up the data directories
+source config/${compute_system}.compute_system.cfg
+create_data_dirs 
+
 if [[ $SEQUENCER == "MAESTRO" ]]; then
     config-maestro ${SEQ_EXP_HOME} ${WRK_DIR}/config
 fi
-#creating $RUNID_ROOT and $RUNID_ROOT/data
-[[ -d $RUNID_ROOT/data ]] || mkdir -p $RUNID_ROOT/data
 
 # if desired, setup conversion tables (netcdf conversion)
 if (( with_netcdf_conv == 1 )); then

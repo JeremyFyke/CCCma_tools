@@ -707,7 +707,7 @@ with open(tfile_stat, 'r') as infile:
         outfile.write(s + '\n')
        
         sdel="release {LINE}".format(LINE=line)
-        print sdel
+        print(sdel)
         bshfile.write(sdel + '\n')
        
 end_string = ("END TRANSACTION; \n")

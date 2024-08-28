@@ -1,0 +1,7 @@
+#!/bin/bash
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Clean Suite's experiment space
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+cd $SEQ_EXP_HOME
+rm -rf $SEQ_WORKBASE
