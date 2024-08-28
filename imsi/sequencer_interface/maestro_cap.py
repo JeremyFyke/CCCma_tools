@@ -497,18 +497,16 @@ def set_resources_def(resource_file: str, updates: dict = None):
     """
     update_env_file(resource_file, updates=updates, key_value_only=True)
 
-def config_node_resource_file(filename: str, resources: dict,
-                              aliases: dict = None, accepted_attributes: list = None):
+def config_node_resource_file(filename: str, resources: dict, aliases: dict = None):
     """Set attributes in node resource job file.
     """
 
     aliases = {} if aliases is None else aliases
 
-    if accepted_attributes is None:
-        accepted_attributes = [
-            'catchup', 'cpu', 'cpu_multiplier', 'immediate', 'machine',
-            'memory', 'mpi', 'queue', 'soumet_args', 'wallclock'
-        ]
+    # attributes for NODE_RESOURCES accepted by maestro.
+    # use these as a simple check for valid config; if these are
+    # variable, suggest to implement a check via `nodeinfo` instead.
+    accepted_attributes = MaestroSequencerInterface._NODE_RESOURCE_BATCH_ATTRIBUTES
 
     contents = ElementTree.parse(filename)
     root = contents.getroot()
@@ -700,8 +698,7 @@ def config_maestro_from_src(
         for tf in taskfiles:
             config_node_resource_file(
                 tf, resources=resources,
-                aliases=MaestroSequencerInterface._NODE_RESOURCE_BATCH_ATTRIBUTE_ALIASES,
-                accepted_attributes=MaestroSequencerInterface._NODE_RESOURCE_BATCH_ATTRIBUTES
+                aliases=MaestroSequencerInterface._NODE_RESOURCE_BATCH_ATTRIBUTE_ALIASES
             )
 
 def _maestro_check_wallclock(duration):
