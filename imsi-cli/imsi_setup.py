@@ -1,11 +1,11 @@
-from imsi_cli import imsi_logger, imsi_init
+from imsi_cli import imsi_logger, imsi_init, path_tools
 import click
 import sys
 import tempfile
 from pathlib import Path
 import functools
 
-logger = imsi_logger.setup_logger(__name__)
+logger = imsi_logger.setup_logger(__name__, log_name=".imsi-setup.log")
 
 @click.command()
 @click.option(
@@ -62,10 +62,13 @@ logger = imsi_logger.setup_logger(__name__)
 @click.pass_context
 def setup(ctx: click.Context, runid: str, repo: str, ver: str, exp: str, model: str, fetch_method: str, seq: str, machine: str, compiler: str, flow: str) -> None:
     "See imsi setup --help for more information"
-    
+    logger.info(f"setup called with runid: {runid}, "\
+                f"repo: {repo}, ver: {ver}, exp: {exp}, "\
+                f"model: {model}, fetch_method: {fetch_method}, "\
+                f"seq: {seq}, machine: {machine}, compiler: {compiler}, flow: {flow}")
+
     def setup_ui_manager(repo_path: str, fetch_method: str):
         imsi_path = Path(repo_path) / ctx.obj["imsi_subtree_src"]
-        logger.info(f"IMSI path is {imsi_path}")
         sys.path.insert(0, str(Path(imsi_path).resolve()))
         from imsi.user_interface import ui_manager as uim
         uim.setup_run(
@@ -83,13 +86,13 @@ def setup(ctx: click.Context, runid: str, repo: str, ver: str, exp: str, model: 
 
     if fetch_method == "clone":
         with tempfile.TemporaryDirectory() as tmp_repo_src:
-            imsi_init.tmp_local_setup(
-                repo=repo,
-                ver=ver,
-                tmp_repo_path=Path(tmp_repo_src), 
-                imsi_src=ctx.obj["imsi_subtree_src"]
+            path_tools.recursive_clone(repo, Path(tmp_repo_src), ver)
+            path_tools.check_imsi_src(Path(tmp_repo_src) / ctx.obj["imsi_subtree_src"])
+            partial_setup = functools.partial(
+                setup_ui_manager,
+                tmp_repo_src,
+                "copy",
             )
-            partial_setup = functools.partial(setup_ui_manager, tmp_repo_src, "copy")
             partial_setup()
 
     elif fetch_method in ["copy", "link"]:

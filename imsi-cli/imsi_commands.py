@@ -1,8 +1,5 @@
-from imsi_cli import imsi_logger
 from imsi_cli import imsi_init
 import click
-
-logger = imsi_logger.setup_logger(__name__)
 
 
 @click.command("list", help='List available configuration selections')
@@ -32,7 +29,6 @@ logger = imsi_logger.setup_logger(__name__)
 @click.option("-o", "--options", is_flag=True, help="Available model options")
 @imsi_init.with_uim
 def list(ctx, uim, repo, experiments, models, platforms, compilers, options):
-    logger.info("IMSI list")
     if any([repo, experiments, models, platforms, compilers, options]):
         uim.list_choices(repo, experiments, models, platforms, compilers, options)  
     else:
@@ -59,7 +55,6 @@ def list(ctx, uim, repo, experiments, models, platforms, compilers, options):
 )
 @imsi_init.with_uim
 def set(ctx, uim, file, selections, options):
-    logger.info("IMSI set")
     if any([file, selections, options]):
         uim.set_selections(file, selections, options, force=ctx.obj["force"])
     else:

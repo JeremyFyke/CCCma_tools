@@ -82,13 +82,6 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
     os.mkdir(runid)
     os.chdir(runid) 
 
-    # Write the setup log:
-    with open(".imsi-setup.log", "a") as f:
-        datestr = get_date_string()
-        f.write(f"IMSI setup for {runid} on {datestr}\n\n")
-        f.write(' '.join(sys.argv))
-        f.write("\n---\n\n") 
-
     cwd = os.getcwd()
 
     # Clone, soft link or copy the source code
