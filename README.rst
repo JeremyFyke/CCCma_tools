@@ -49,23 +49,3 @@ Basic usage
     ./save_restart_files.sh
     imsi submit # submit the run
 
-Integration with CLI Tool
--------------------------
-
-Group virtual environments are provided so that developers/users don't need to install imsi each time they want to use it. We have designed an interface, called the imsi-cli that performs the technical lifting to acheive this. The CLI is meant to interface with the cli provided in the main imsi source code (imsi-src).
-
-To activate the CLI environments, users have two options. These options differ in how environments are created around imsi.
-
-The first, we call the "Pythonpath" environment. Use this is if you don't plan on making changes to any of imsi's dependencies or changes to the main cli interface within the imsi-src code:
-
-.. code-block::
-
-    source /home/scrd102/cccma_libs/imsi/pyenv_3.9_imsi-cli-pp_2024-08-23/bin/activate
-
-The second version builds virtual environments for each imsi command. This introduces a small performance penalty, but users have the flexibility to change imsi's environment and dependencies freely and can change the imsi-src cli interface reasonably flexibly. This environment is more suited for imsi development.
-
-.. code-block::
-
-    source /home/scrd102/cccma_libs/imsi/pyenv_3.9_imsi-cli-uv_2024-08-23/bin/activate
-    
-For more techincal details please see the imsi-cli subtree in this repo.
