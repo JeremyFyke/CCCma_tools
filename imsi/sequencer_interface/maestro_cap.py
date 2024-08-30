@@ -129,14 +129,7 @@ class MaestroSequencerInterface(Sequencer):
         #      for each module, via set_experiment_flow())
         #   - sets experiment options (to ExpOptions.xml, via
         #     set_expoptions_file())
-        # The steps can be done in any order. They are accomplished
-        # by a simple single command of the form:
-        #      config_maestro(seq_dir, config_settings)
-        # where the config_settings was a single dict with all config
-        # parameters for the entire CanESM system (shell_parameters).
-        # In this ported version, specific configuration is taken from
-        # the imsi consideration, and therefore steps are left 'flatter'
-        # in this current function.
+        # The steps can be done in any order.
 
         runid = configuration.get_subconfig('setup_params')['parameters']['runid']
         sequencing_config = configuration.get_subconfig('sequencing')['parameters']
@@ -246,6 +239,7 @@ class MaestroSequencerInterface(Sequencer):
             raise ChildProcessError(f"Command failed: {cmd_string}\n{out}{err}") from e
 
 def _check_execs_available(names=_exec_requirements):
+    # lazy check if executables are available
     for n in names:
         _get_exec_fullpath(n)
 
@@ -385,7 +379,7 @@ def create_maestro_modules_from_src(src: str, dst: str):
     if not os.path.basename(os.path.normpath(dst)) == 'modules':
         raise ValueError("dst path must be a folder named 'modules' for maestro")
 
-    # all files (recursive)
+    # get list of all files (recursively)
     src_files = [p for p in glob.glob(os.path.join(src, "**"), recursive=True) if os.path.isfile(p)]
 
     # only include folders that are subfolders of src and immediate
@@ -466,6 +460,12 @@ def set_dependency_loop_index_by_ratio(
         n_iter : int = 1, start_iter: int = 1):
     """Set the loop dependency.
     """
+    # Note: an issue was opened to add this feature directly into
+    # maestro. The issue has since been addressed and closed, but has
+    # not been tested yet by our team. Once confirmed, this function
+    # may be greatly simplified if the LOOP_INDEX still needs to be set
+    # dynamically.
+    # https://gitlab.science.gc.ca/CMOI/maestro/-/issues/423
 
     if not float(ratio).is_integer():
         raise ValueError(f'ratio must be integer greater than one, not {ratio}')
@@ -539,6 +539,8 @@ def set_resources_def(resource_file: str, updates: dict = None):
 def config_node_resource_file(filename: str, resources: dict, aliases: dict = None):
     """Set attributes in node resource job file.
     """
+    # note: aliases are used here just so that we can avoid renaming
+    # the keys of the input resources dict
 
     aliases = {} if aliases is None else aliases
 
@@ -769,6 +771,7 @@ def _imsi_to_maestro_memory_resource(imsi_memory, processors=1, unit='G', precis
 
 def _get_exec_fullpath(program_name):
     """Return full path to program"""
+    # return full path to a maestro executable -> `which`
     pgm = shutil.which(program_name)
     if pgm is None:
         raise FileNotFoundError(
