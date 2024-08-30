@@ -1,7 +1,7 @@
 import os, shutil, sys, glob, copy, json
 from imsi.config_manager import config_manager as cm
 from imsi.shell_interface import shell_interface_manager 
-from imsi.utils.general import get_date_string, delete_or_abort
+from imsi.utils.general import delete_or_abort
 from imsi.utils import git_tools
 from imsi.utils.dict_tools import parse_vars, update, load_json
 from typing import Dict
@@ -81,13 +81,6 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
         delete_or_abort(runid)
     os.mkdir(runid)
     os.chdir(runid) 
-
-    # Write the setup log:
-    with open(".imsi-setup.log", "a") as f:
-        datestr = get_date_string()
-        f.write(f"IMSI setup for {runid} on {datestr}\n\n")
-        f.write(' '.join(sys.argv))
-        f.write("\n---\n\n") 
 
     cwd = os.getcwd()
 

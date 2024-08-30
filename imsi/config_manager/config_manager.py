@@ -585,9 +585,9 @@ class ConfigManager:
         model = self.create_model(model_name)
         machine = self.create_machine(machine_name)
         compiler = self.create_compiler(machine, compiler_name)
-        setup_params = self.create_SetupParams(setup_params) # improvable
+        setup_params = self.create_SetupParams(setup_params, machine) # improvable
         utilities = self.create_utilities()
-        sequencing = self.create_sequencing(machine, sequencer_name, flow_name, experiment)      
+        sequencing = self.create_sequencing(machine, setup_params.parameters['sequencer_name'], flow_name, experiment)     
 
         # This is important. Combining the model and experiment configurations, with the experiment
         # values taking precedence in the case of overlap.
@@ -632,7 +632,10 @@ class ConfigManager:
         postproc_data = self.db.get_parsed_config('post-processing', postproc_profile)
         return PostProcessing(parameters=postproc_data)
     
-    def create_SetupParams(self, setup_params) -> SetupParams:
+    def create_SetupParams(self, setup_params: Dict, machine: Machine) -> SetupParams:
+        if 'sequencer_name' in setup_params:
+            if not setup_params['sequencer_name']: # It is empty
+                setup_params['sequencer_name'] = SequencingFactory.get_default_sequencer(machine)
         return SetupParams(parameters=copy.deepcopy(setup_params))
 
     def create_utilities(self) -> Utilities:

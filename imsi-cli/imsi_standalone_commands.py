@@ -1,13 +1,10 @@
-from imsi_cli import imsi_logger, imsi_init
+from imsi_cli import imsi_init
 import click
-
-logger = imsi_logger.setup_logger(__name__)
 
 
 @click.command("build", help="Build a simulation")
 @imsi_init.with_uim
 def build(ctx, uim):
-    logger.info("IMSI build")
     uim.compile_model_execs()  
 
 
@@ -17,7 +14,6 @@ def build(ctx, uim):
 )
 @imsi_init.with_uim
 def config(ctx, uim):
-    logger.info("IMSI config")
     uim.update_config_from_json(force=ctx.obj["force"])
 
 
@@ -27,11 +23,9 @@ def config(ctx, uim):
 )
 @imsi_init.with_uim
 def reload(ctx, uim):
-    logger.info("IMSI reload")
     uim.reload_config_from_source(force=ctx.obj["force"])
 
 @click.command("submit", help="Submit a simulation to run")
 @imsi_init.with_uim
 def submit(ctx, uim):
-    logger.info("IMSI submit")
     uim.submit_run()
