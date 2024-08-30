@@ -41,7 +41,7 @@ logger = imsi_logger.setup_logger(__name__)
 )
 @click.option(
     "--seq",
-    default="iss",
+    default=None,
     help='Sequencer to use. Valid options are "iss" and "maestro". Defaults to "iss"',
 )
 @click.option(
