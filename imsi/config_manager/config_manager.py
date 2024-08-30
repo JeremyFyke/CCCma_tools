@@ -90,8 +90,8 @@ class Compiler:
     parameters: dict
 
 @dataclass
-class Diagnostics:
-    '''Diagnostics configuration dataclass
+class PostProcessing:
+    '''Post-processing configuration dataclass
     '''
     # Current this is just a big dict, ingested straight from
     # what is in the database. Almost certainly though it will
@@ -503,7 +503,7 @@ class Configuration:
     merged_model_experiment: dict 
     machine: Machine
     compiler: Compiler
-    diagnostics: Diagnostics
+    postproc: PostProcessing
     setup_params: SetupParams
     utilities: Utilities
     sequencing: Sequencing
@@ -533,7 +533,7 @@ class Configuration:
             merged_model_experiment=config_dict['merged_model_experiment'],
             machine=Machine(**config_dict['machine']),
             compiler=Compiler(**config_dict['compiler']),
-            diagnostics=Diagnostics(**config_dict['diagnostics']),
+            postproc=PostProcessing(**config_dict['postproc']),
             setup_params=SetupParams(**config_dict['setup_params']),
             utilities=Utilities(**config_dict['utilities']),
             sequencing=Sequencing(**config_dict['sequencing']),
@@ -585,20 +585,33 @@ class ConfigManager:
         model = self.create_model(model_name)
         machine = self.create_machine(machine_name)
         compiler = self.create_compiler(machine, compiler_name)
-        diagnostics = self.create_diagnostics()
         setup_params = self.create_SetupParams(setup_params) # improvable
         utilities = self.create_utilities()
         sequencing = self.create_sequencing(machine, sequencer_name, flow_name, experiment)      
 
         # This is important. Combining the model and experiment configurations, with the experiment
         # values taking precedence in the case of overlap.
-        # While this covers many use cases for the model itself, the issue becomes, how to
-        # update e.g. diagnostic setting from within an experiment.
         merged_model_experiment = update(copy.deepcopy(model.parameters),
                                          copy.deepcopy(experiment.parameters))
         
+        # Create the postproc object, depending on the post_proc profile specified in model/experiment
+        postproc_profile = merged_model_experiment.get('postproc_profile')
+        postproc = self.create_postproc(postproc_profile)
 
-        return Configuration(merged_model_experiment, machine, compiler, diagnostics, 
+        # Probably a bad idea, and replaced/improved with postproc_profile concept.
+        # Merge postproc with experiment postproc if present
+        #if 'post-processing' in merged_model_experiment:
+        #    postproc.parameters = update(copy.deepcopy(postproc.parameters), 
+        #                                    copy.deepcopy(merged_model_experiment['post-processing']))
+    
+        # This is almost certainly a bad idea too. Maybe a sequencing baseflow could be 
+        # specified in experiment? Gets tricky due to dimensions with machines / sequencers etc.
+        # Merge sequencing with experiment sequencing if present
+        #if 'sequencing' in merged_model_experiment:
+        #    sequencing.parameters = update(copy.deepcopy(sequencing.parameters), 
+        #                                   copy.deepcopy(merged_model_experiment['sequencing']))
+        
+        return Configuration(merged_model_experiment, machine, compiler, postproc, 
                              setup_params, utilities, sequencing)
 
     def create_experiment(self, experiment_name: str, model_name: str) -> Experiment:
@@ -615,9 +628,9 @@ class ConfigManager:
     def create_compiler(self, machine: Machine, compiler_name: str = None) -> Compiler:
         return CompilerFactory.create_from_database(self.db, machine, compiler_name)
 
-    def create_diagnostics(self) -> Diagnostics:
-        diagnostics_data = copy.deepcopy(self.db.get_config('diagnostics'))
-        return Diagnostics(parameters=diagnostics_data)
+    def create_postproc(self, postproc_profile:str) -> PostProcessing:
+        postproc_data = self.db.get_parsed_config('post-processing', postproc_profile)
+        return PostProcessing(parameters=postproc_data)
     
     def create_SetupParams(self, setup_params) -> SetupParams:
         return SetupParams(parameters=copy.deepcopy(setup_params))
@@ -665,7 +678,7 @@ if __name__ == "__main__":
         'source_path' : '/home/path',
         'imsi_config_path' :'/home/ncs001/canesm/imsi-config/' ,
         "sequencer_name" : "maestro",
-        "flow_name": "cannemo_split_job_flow-hall6"
+        "flow_name": "canesm_split_job_flow-hall6"
     }
 
     # Create a database instance
@@ -684,4 +697,4 @@ if __name__ == "__main__":
     if configuration.to_dict() != loaded_configuration.to_dict():
         raise ValueError(f"Configuration mismatch between loaded dictionary at {CONFIG_FILE_PATH} "
                          "and the saved dictionary")
-    print(json.dumps(configuration.get_subconfig('sequencing').get('parameters'), indent=2))
+    print(json.dumps(configuration.get_subconfig('postproc'), indent=2))
