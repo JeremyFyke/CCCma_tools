@@ -62,10 +62,12 @@ logger = imsi_logger.setup_logger(__name__, log_name=".imsi-setup.log")
 @click.pass_context
 def setup(ctx: click.Context, runid: str, repo: str, ver: str, exp: str, model: str, fetch_method: str, seq: str, machine: str, compiler: str, flow: str) -> None:
     "See imsi setup --help for more information"
-    logger.info(f"setup called with runid: {runid}, "\
-                f"repo: {repo}, ver: {ver}, exp: {exp}, "\
-                f"model: {model}, fetch_method: {fetch_method}, "\
-                f"seq: {seq}, machine: {machine}, compiler: {compiler}, flow: {flow}")
+    logger.info(f"IMSI setup for {runid}")
+    logger.info(f"--runid={runid} "\
+                f"--repo={repo} --ver={ver} --exp={exp} "\
+                f"--model={model} --fetch_method={fetch_method} "\
+                f"--seq={seq} --machine={machine} --compiler={compiler} --flow={flow}")
+    logger.info("🎉 🎉 🎉 🎉")  # Separator for clarity in logs
 
     def setup_ui_manager(repo_path: str, fetch_method: str):
         imsi_path = Path(repo_path) / ctx.obj["imsi_subtree_src"]
