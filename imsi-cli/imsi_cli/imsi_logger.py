@@ -1,13 +1,14 @@
 import logging
+from pathlib import Path
 
-
-def setup_logger(name):
+def setup_logger(name, log_path=".", log_name=".imsi-cli.log"):
     """Sets up the logger."""
     logger = logging.getLogger(name)
     logger.setLevel(logging.DEBUG)
 
     # File handler
-    fh = logging.FileHandler(".imsi-cli.log")
+
+    fh = logging.FileHandler(Path(log_path) / log_name)
     fh.setLevel(logging.DEBUG)
 
     # Console handler

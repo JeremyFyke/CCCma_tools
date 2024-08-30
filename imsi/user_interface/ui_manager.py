@@ -1,7 +1,7 @@
 import os, shutil, sys, glob, copy, json
 from imsi.config_manager import config_manager as cm
 from imsi.shell_interface import shell_interface_manager 
-from imsi.utils.general import get_date_string, delete_or_abort
+from imsi.utils.general import delete_or_abort
 from imsi.utils import git_tools
 from imsi.utils.dict_tools import parse_vars, update, load_json
 from typing import Dict
@@ -82,27 +82,21 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
     os.mkdir(runid)
     os.chdir(runid) 
 
-    # Write the setup log:
-    with open(".imsi-setup.log", "a") as f:
-        datestr = get_date_string()
-        f.write(f"IMSI setup for {runid} on {datestr}\n\n")
-        f.write(' '.join(sys.argv))
-        f.write("\n---\n\n") 
-
     cwd = os.getcwd()
 
     # Clone, soft link or copy the source code
+    super_repo_source = "src"
     if fetch_method == 'clone':
         print(f'Cloning {ver} from {repo} for {runid}')
-        git_tools.recursive_clone(repo, "src", ver)
+        git_tools.recursive_clone(repo, super_repo_source, ver)
     elif fetch_method == 'link':
         print(f'Soft linking source from {repo} for {runid}')
-        os.symlink(repo, "src")
+        os.symlink(repo, super_repo_source)
     elif fetch_method == 'copy':
         print(f'Copying source from {repo} for {runid}')
-        shutil.copytree(repo, "./src", symlinks=True, ignore_dangling_symlinks=True)  
+        shutil.copytree(repo, super_repo_source, symlinks=True, ignore_dangling_symlinks=True)  
 
-    src_dir = os.path.join(cwd, "src")
+    src_dir = os.path.join(cwd, super_repo_source)
     imsi_config_path = os.path.join(src_dir, 'imsi-config') # Requirement that imsi-config appears at the highest repo level of a supported model repo.
     if not os.path.exists(imsi_config_path):
         raise ValueError("\n\n **ERROR**: 'imsi-config' directory not found at the top repo level, but is required. Is this a valid imsi configured code base?")
