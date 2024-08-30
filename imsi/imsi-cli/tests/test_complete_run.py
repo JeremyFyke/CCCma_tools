@@ -93,7 +93,7 @@ def test_setup_and_config_workdir(_repo, _test_branch, cleanup, cleanup_repo):
     # unset WRK_DIR so that it doesn't interfere with other tests
     del os.environ["WRK_DIR"]
     # check for errors
-    assert "ERROR" not in open(".imsi-cli.log").read()
+    assert "ERROR" not in open(Path(runid).resolve()/".imsi-cli.log").read()
     assert Path(runid).exists()
     assert (Path(runid) / "src"/ "CCCma_tools" / "imsi").exists()
     assert (Path(runid) / "src"/ "imsi-config" / "imsi-src").exists()  # symlink

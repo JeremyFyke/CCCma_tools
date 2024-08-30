@@ -14,12 +14,12 @@ def is_host_available(host: str, port: int = 22, timeout: int = 5) -> bool:
 
 
 def branch():
-    return "cli-update-clone-steps"
+    return "develop_canesm"
 
 def repo():
     repos = {
         "gitlab.com": "git@gitlab.com:nannau/CanESM5.git",
-        "gitlab.science.gc.ca": "git@gitlab.science.gc.ca:rna001/CanESM5.git",
+        "gitlab.science.gc.ca": "git@gitlab.science.gc.ca:CanESM/CanESM5.git",
     }
     return (
         repos["gitlab.science.gc.ca"]
