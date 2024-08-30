@@ -112,42 +112,11 @@ function get_canesm_config_params(){
     done
 }
 
-function set_model_variant_settings() {
-    # Set downstream namelist settings for specific model versions/variants
-    case $model_version in
-        5.1)
-            case $model_variant in
-                p1)
-                    : # no additional changes on p1
-                ;;
-                p2)
-                    # Set adjustable canam_settings parameters
-                    ap_uicefac=5688.50406908683
-                    ap_facaut=0.235539137374664
-                    ap_facacc=5.3874285434851
-                    ap_scale_scmbf=0.0493452198378049
-                    ap_weight=0.816532120966597
-                    ap_drngat=0.174833656809892
-                    ap_alf=3970187.0502
-                    ap_taus1=2332.2139267756
-                    ap_ct=0.00115458389456105
-                ;;
-                *)
-                    bail "Invalid model version/variant combo! --> ${model_version}-${model_variant} <-- "
-                ;;
-            esac
-            ;;
-        *)
-            bail "Invalid model version! --> ${model_version} <-- "
-        ;;
-  esac
-}
-
 function determine_modl_dat_to_extract(){
     local modl_dat_to_extract
     case $runmode in
-                    *MAM*) modl_dat_to_extract="modl.dat_MAM" ;;
-                        *) modl_dat_to_extract="modl.dat" ;;
+        *MAM*) modl_dat_to_extract="modl.dat_MAM" ;;
+            *) modl_dat_to_extract="modl.dat" ;;
     esac
 
     # send value back to calling script
@@ -173,6 +142,11 @@ function config_agcm_modl_dat(){
         relax=.true.
     else
         relax=.false.
+    fi
+    if [[ "${agcm32bit}" == "on" ]]; then
+        use_canam_32bit=.true.
+    else
+        use_canam_32bit=.false.
     fi
 
     mod_nl modl.dat ilev            \
@@ -1047,6 +1021,27 @@ function create_data_dirs(){
     fi
 }
 
+function check_runmode_status(){
+    # Check to see if the status is validated, and output warnings/
+    #   prompt for confirmation if not
+    local _runmode=$1
+    local _status=$2
+    local _validated_status="validated"
+    local _user_response
+    if [[ ${_status} != ${_validated_status} ]]; then
+        >&2 echo "Warning! You have selected an unverified runmode --> ${_runmode} <--"
+        >&2 echo "  runmodes should be validated prior to being used for scientific application!"
+        while true; do
+            read -r -p "Do you wish to continue? [yY/nN] " _user_response
+            case ${_user_response} in
+                [yY]) break ;;
+                [nN]) >&2 echo ".. halting.. "; exit 1 ;;
+            esac
+        done
+    fi
+    return 0
+}
+
 function parse_arguments(){
     local var val arg opt
 
@@ -1101,6 +1096,9 @@ source ${shell_params_file}
 # get many useful shell functions
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 
+# check the current runmode's status
+check_runmode_status $runmode $runmode_status
+
 #~~~~~~~~~~~~~~~~~~~~~~~
 # Setup config directory
 #~~~~~~~~~~~~~~~~~~~~~~~
@@ -1128,7 +1126,6 @@ set_simulation_time_vars run_start_time=$run_start_time run_stop_time=$run_stop_
 ln -sfn ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/cppdefs cppdefs
 
 # get and configure namelists
-[[ "$CONFIG" == "ESM" ]] && set_model_variant_settings # apply model variant settings for coupled runs (i.e. p1/p2)
 namelist_storage_dir=${CANESM_SRC_ROOT}/CONFIG/COMMON/namelists
 mkdir -p namelists
 pushd namelists >> /dev/null
