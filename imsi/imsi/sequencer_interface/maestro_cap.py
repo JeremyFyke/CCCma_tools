@@ -703,8 +703,6 @@ def config_node_resource_file(filename: str, resources: dict, aliases: dict = No
 
         if k not in accepted_attributes:
             # not permitted in maestro BATCH resource
-            print(f"'{k}' not permitted in <BATCH> for maestro "
-                  f"node resources {filename}; skipping.")
             continue
 
         if not v:
