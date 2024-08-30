@@ -94,7 +94,7 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, for
                        si.shell_inputs_outputs.generate_final_file_saving_content(component_dict))
     
     # 6. Write diag_parameters
-    diag_config =  config_dict["diagnostics"]
+    diag_config =  config_dict["postproc"]
     write_shell_script(os.path.join(run_config_path, 'diag_parameters'),
                        si.shell_diag_parameters.generate_diag_parameters_content(diag_config))
 
