@@ -243,16 +243,16 @@ def _check_execs_available(names=_exec_requirements):
     for n in names:
         _get_exec_fullpath(n)
 
-def setup_maestro_from_src(src, dst, modules, runid=''):
+def setup_maestro_from_src(src: str, dst: str, modules: list[str], runid: str = ''):
     prepare_dst_directory(dst)
     init_folders(src, dst, modules)
     config_hub(dst, runid)
 
-def prepare_dst_directory(dst):
+def prepare_dst_directory(dst: str):
     shutil.rmtree(dst, ignore_errors=True)
     os.makedirs(dst)
 
-def init_folders(src, dst, modules):
+def init_folders(src: str, dst: str, modules: list[str]):
     # initialize maestro folder structure
     init_maestro_experiment_folders(dst)
 
@@ -299,7 +299,7 @@ def config_hub(seq_exp_home, experiment):
     except subprocess.CalledProcessError as e:
         raise Exception("Failed call: '{cmd}': {err}".format(cmd=' '.join(proc.args), err=proc.stderr))
 
-def copy_default_main_config(src, dst, cfg: list = None):
+def copy_default_main_config(src: str, dst: str):
     """Copy the cfg files defined in src to dst.
 
     References
@@ -456,7 +456,7 @@ def update_experiment_options_file(src, dst, short_name=None, display_name=None)
     exop.write(target_expoptions_file)
 
 def set_dependency_loop_index_by_ratio(
-        flow_file: str, from_loop: str, to_loop: str, ratio: int,
+        flow_file: str, from_loop: str, to_loop: str, ratio: int = 1,
         n_iter : int = 1, start_iter: int = 1):
     """Set the loop dependency.
     """
@@ -631,7 +631,7 @@ def _create_basename_lookup(filelist):
             basename_lookup[fname] = [f]
     return basename_lookup
 
-def generate_maestro_jobname_prefix(s, sep='-'):
+def generate_maestro_jobname_prefix(s, sep='-') -> str:
     """Generate a jobname prefix using `s`. By convention this is
     usually the "run id" of the job.
     """
@@ -749,7 +749,7 @@ def _maestro_format_resource_memory(nbytes, unit='G', precision=0, base=2):
     cm = nbytes / unit_map[unit]
     return '{cm:.{n}f}{unit}'.format(cm=cm, unit=unit, n=precision)
 
-def _imsi_to_maestro_memory_resource(imsi_memory, processors=1, unit='G', precision=0):
+def _imsi_to_maestro_memory_resource(imsi_memory: str, processors=1, unit='G', precision=0):
     """Convert memory specified in imsi (total memory) to maestro
     requirement (memory per cpu/processor).
 
@@ -769,7 +769,7 @@ def _imsi_to_maestro_memory_resource(imsi_memory, processors=1, unit='G', precis
     fmt = _maestro_format_resource_memory(cm_bytes, unit=unit, precision=precision, base=base)
     return fmt
 
-def _get_exec_fullpath(program_name):
+def _get_exec_fullpath(program_name: str) -> str:
     """Return full path to program"""
     # return full path to a maestro executable -> `which`
     pgm = shutil.which(program_name)
@@ -781,10 +781,10 @@ def _get_exec_fullpath(program_name):
             )
     return pgm
 
-def get_os_time():
+def get_os_time() -> time.struct_time:
     return time.localtime(time.time())
 
-def get_maestro_current_datetime_string():
+def get_maestro_current_datetime_string() -> str:
     t = get_os_time()
     fmt = "%Y%m%d%H%M00"
     dts = time.strftime(fmt, t)
