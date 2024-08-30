@@ -1,3 +1,43 @@
+"""
+maestro_cap
+===========
+
+A module used to initialize a maestro experiment folder and propagate
+configuration for a maestro experiment from imsi to corresponding files
+of the experiment.
+
+Maestro is a suite of tools used to create and submit tasks to
+computer systems. Configuring a new maestro experiment is usually done
+via command-line tools and/or the Maestro Manager program `xm`.
+
+This imsi-maestro interface is not fully generalized (ie. there is no
+"python module for maestro"). Rather, this module depends on some
+initial setup in native maestro to generate the module and resource
+files for an experiment. These files are then used as templates
+("default"/"source"). Specific flow configuration and job resources can
+be set through imsi. In other words, given a pre-made maestro experiment
+with defined flow, jobs, and resources, the user can use imsi and these
+functions to set specific resources or switch out one template
+flow file (flow.xml) for another.
+
+Usage notes:
+- the user cannot generate a new flow/task from this module alone
+(templates must be specified).
+- duplicate job names in maestro are allowed (under different tasks);
+for job resources configuration from imsi will be applied to all of these
+jobs identically.
+
+Maestro and its tools were written by the Canadian Meteorological Centre.
+
+There is no planned future development for maestro, but you may still
+refer to the following internal resources:
+
+- the maestro man page (`man maestro`)
+- CMC wiki https://wiki.cmc.ec.gc.ca/wiki/Maestro
+- maestro git repository https://gitlab.science.gc.ca/cmoi/maestro
+
+"""
+
 import os
 import glob
 import shutil
