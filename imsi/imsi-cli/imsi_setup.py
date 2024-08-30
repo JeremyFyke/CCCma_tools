@@ -4,8 +4,12 @@ import sys
 import tempfile
 from pathlib import Path
 import functools
+import shutil
 
 logger = imsi_logger.setup_logger(__name__, log_name=".imsi-setup.log")
+
+def construct_setup_command(**kwargs):
+    return " ".join([f"--{k}={v}" for k, v in kwargs.items() if v is not None])
 
 @click.command()
 @click.option(
@@ -41,7 +45,7 @@ logger = imsi_logger.setup_logger(__name__, log_name=".imsi-setup.log")
 )
 @click.option(
     "--seq",
-    default=None,
+    default="iss",
     help='Sequencer to use. Valid options are "iss" and "maestro". Defaults to "iss"',
 )
 @click.option(
@@ -63,10 +67,20 @@ logger = imsi_logger.setup_logger(__name__, log_name=".imsi-setup.log")
 def setup(ctx: click.Context, runid: str, repo: str, ver: str, exp: str, model: str, fetch_method: str, seq: str, machine: str, compiler: str, flow: str) -> None:
     "See imsi setup --help for more information"
     logger.info(f"IMSI setup for {runid}")
-    logger.info(f"--runid={runid} "\
-                f"--repo={repo} --ver={ver} --exp={exp} "\
-                f"--model={model} --fetch_method={fetch_method} "\
-                f"--seq={seq} --machine={machine} --compiler={compiler} --flow={flow}")
+    args = {
+        "runid": runid,
+        "repo": repo,
+        "ver": ver,
+        "exp": exp,
+        "model": model,
+        "fetch_method": fetch_method,
+        "seq": seq,
+        "machine": machine,
+        "compiler": compiler,
+        "flow": flow,
+    }
+    setup_args = construct_setup_command(**args)
+    logger.info(f"{shutil.which("imsi")} setup {setup_args}")
     logger.info("🎉 🎉 🎉 🎉")  # Separator for clarity in logs
 
     def setup_ui_manager(repo_path: str, fetch_method: str):
