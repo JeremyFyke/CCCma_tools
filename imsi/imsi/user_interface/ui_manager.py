@@ -1,7 +1,7 @@
 import os, shutil, sys, glob, copy, json
 from imsi.config_manager import config_manager as cm
 from imsi.shell_interface import shell_interface_manager 
-from imsi.utils.general import get_date_string, delete_or_abort
+from imsi.utils.general import delete_or_abort
 from imsi.utils import git_tools
 from imsi.utils.dict_tools import parse_vars, update, load_json
 from typing import Dict

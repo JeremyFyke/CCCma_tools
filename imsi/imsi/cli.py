@@ -10,7 +10,16 @@ the sub-parsers will be implemented in the relevant downstream modules.
 """
 import argparse
 import sys
+import logging
 from imsi.user_interface import ui_manager as uim
+
+# Set up logging configuration
+logging.basicConfig(
+    filename=".imsi-setup.log",
+    level=logging.INFO,
+    format='%(asctime)s - SETUP - %(message)s',
+    datefmt='%Y-%m-%d %H:%M:%S %Z'
+)
 
 def main():
     """Console script for imsi."""
@@ -18,6 +27,7 @@ def main():
     # and accessed through this single common interface though for sure.
     parser = argparse.ArgumentParser()
     parser.add_argument('-f', '--force', action='store_true', help='Force the operation (for config/reload)')
+    parser.add_argument('--log', action='store_true', default=True, help='Log the setup command')
     subparsers = parser.add_subparsers(dest='command')
     
     setup = subparsers.add_parser('setup', help='Setup the run directory and clone source code')
@@ -60,13 +70,22 @@ def main():
     args = parser.parse_args()
 
     if args.command == 'setup':
-        if (args.fetch_method != 'clone' and args.fetch_method != "link" and args.fetch_method !="copy"):
+        allowed_methods = {'clone', 'link', 'copy'}
+        if args.fetch_method not in allowed_methods:
             print('\n\n**ERROR**: --fetch_methods must be one of "clone", "link" or "copy"\n')
             setup.print_help()
-        else:
-            uim.setup_run(args.runid, args.repo, args.ver, args.exp, args.model, 
-                          args.fetch_method, seq=args.seq, machine=args.machine, flow=args.flow)
-            
+            return  # Assuming we want to exit the function here -- guard clause
+
+        uim.setup_run(
+            args.runid, args.repo, args.ver, args.exp, args.model,
+            args.fetch_method, seq=args.seq, machine=args.machine, flow=args.flow
+        )
+        # Only log if setup completes successfully
+        if args.log:
+            logging.info(f"IMSI setup for {args.runid}")
+            logging.info(' '.join(sys.argv))
+            logging.info("🎉 🎉 🎉 🎉")  # Separator for clarity in logs
+
     if args.command == 'config':
         uim.update_config_from_json(force=args.force)
         print("IMSI Config")
