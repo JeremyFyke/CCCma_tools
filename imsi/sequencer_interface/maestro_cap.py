@@ -59,7 +59,7 @@ _exec_requirements = [
 
 class MaestroSequencerInterface(Sequencer):
     """
-    The maestro sequencer cap
+    The maestro sequencer interface
     """
 
     # define list of attributes allowed in <BATCH> tags in
@@ -204,9 +204,10 @@ class MaestroSequencerInterface(Sequencer):
                     job_resource_config=flow_config['jobs'])
 
     def submit(self, configuration: Configuration):
-        """Submit a maestro job.
-        Uses expbegin. Uses the current time for the datestring
-        argument (-d), to the nearest minute.
+        """Submit a maestro job using `expbegin`.
+
+        Note that this call will pass the current time for the datestring
+        argument (`-d`), to the nearest minute only.
         """
         # Note: TODO setting the date for expbegin does NOT currently
         # mimic the behaviour of expbegin (which can automatically
@@ -244,15 +245,46 @@ def _check_execs_available(names=_exec_requirements):
         _get_exec_fullpath(n)
 
 def setup_maestro_from_src(src: str, dst: str, modules: list[str], runid: str = ''):
+    """Setup a maestro experiment from a template source `src` at the
+    destination path `dst`.
+
+    The `src` must contain `/modules` and its contents, and a
+    `EntryModule` link (optionally: `experiment.cfg`).
+
+    Parameters:
+        src : path to maestro experiment template folder. This should
+            contain all required files and folders for the maestro
+            experiment modules, in the expected structure.
+        dst : path to destination experiment folder.
+        modules : list of folder (module) names, created under `/modules`.
+        runid : model run ID specified by user (usually corresponds
+            to filename of $SEQ_EXP_HOME)
+    """
     prepare_dst_directory(dst)
     init_folders(src, dst, modules)
     config_hub(dst, runid)
 
 def prepare_dst_directory(dst: str):
+    """Create a folder for a maestro experiment
+    (the desired path for maestro's `$SEQ_EXP_HOME`).
+    """
     shutil.rmtree(dst, ignore_errors=True)
     os.makedirs(dst)
 
 def init_folders(src: str, dst: str, modules: list[str]):
+    """Initialize maestro experiment folder structure at a destination
+    path `dst` using a template source `src`.
+
+    The `src` must contain `/modules` and its contents and a `EntryModule`
+    link (optionally: `experiment.cfg`).
+
+    Parameters:
+        src : path to maestro experiment template folder. This should
+            contain all required files and folders for the maestro
+            experiment modules, in the expected structure.
+        dst : path to destination experiment folder.
+        modules : list of folder (module) names, created under `/modules`.
+    """
     # initialize maestro folder structure
     init_maestro_experiment_folders(dst)
 
@@ -271,7 +303,13 @@ def init_folders(src: str, dst: str, modules: list[str]):
     os.symlink(os.path.join(src, "defaults"), os.path.join(dst, "defaults"))
 
 def config_hub(seq_exp_home, experiment):
-    # does not pass on all args to makelinks program
+    """Create the host-specific directories in the maestro
+    experiment `/hub`.
+
+    This uses the `makelinks` program to create links to local storage
+    on the appropriate machines. Note: this does not pass additional
+    arguments to `makelinks`.
+    """
 
     # setup links to machines using the makelinks maestro tool using
     # the makelinks utility (unless specified, uses
@@ -300,9 +338,10 @@ def config_hub(seq_exp_home, experiment):
         raise Exception("Failed call: '{cmd}': {err}".format(cmd=' '.join(proc.args), err=proc.stderr))
 
 def copy_default_main_config(src: str, dst: str):
-    """Copy the cfg files defined in src to dst.
+    """Copy the configuration `experiment.cfg` file defined in
+    source `src` directory to the destination `dst` directory.
 
-    References
+    References:
         [1] https://wiki.cmc.ec.gc.ca/wiki/Maestro/experiment.cfg
     """
     exp_cfg = os.path.join(src, 'experiment.cfg')
@@ -312,19 +351,17 @@ def copy_default_main_config(src: str, dst: str):
 def init_maestro_module_folders(path: str, entry_module: str = 'module', modules: list[str] = None):
     """Initialize the experiment folder structure as required by maestro.
 
-    The modules folders must contain at least one subfolder named
-    entry_module.
+    Parameters:
+        path: path to maestro experiment folder (top level), which contains
+            the `/modules` folder (among others).
+        entry_module: name of entry module, required by maestro. The
+            EntryModule is then symlinked to the folder under
+            `/modules/{entry_module}`
+        modules: list of names of modules (subfolders). If None, will only
+            include the `entry_module`.
 
-    Parameters
-        path: Path to maestro experiment folder (top level), which contains
-            the 'modules' folder (among others).
-        entry_module: name of entry module required by maestro (linked
-            to maestro "EntryModule").
-        modules: list of names of modules (subfolder). If None, will only
-            include the entry_module.
-
-    References
-    [1] https://wiki.cmc.ec.gc.ca/wiki/Maestro_Files_and_Folders
+    References:
+        [1] https://wiki.cmc.ec.gc.ca/wiki/Maestro_Files_and_Folders
     """
 
     modules_path = os.path.join(path, 'modules')
@@ -344,14 +381,12 @@ def init_maestro_module_folders(path: str, entry_module: str = 'module', modules
     os.symlink(os.path.join('modules', entry_module), os.path.join(path, "EntryModule"))
 
 def init_maestro_experiment_folders(path: str):
-    """Initialize the experiment folder structure as required by maestro.
-    Only the folder structure is created; no folders are populated.
+    """Initialize the experiment folder structure at `path` as
+    required by maestro. Only the folder structure is created;
+    no folders are populated.
 
-    Parameters
-        path: Path to where to initialize the maestro sequencing directory
-
-    References
-    [1] https://wiki.cmc.ec.gc.ca/wiki/Maestro_Files_and_Folders
+    References:
+        [1] https://wiki.cmc.ec.gc.ca/wiki/Maestro_Files_and_Folders
     """
 
     # required by maestro
@@ -372,8 +407,10 @@ def get_entrymodule_name(path):
     return name
 
 def create_maestro_modules_from_src(src: str, dst: str):
-    """Create maestro module structure from src/modules
-    (default/templates) to dst/modules
+    """Create maestro module structure from `src`/modules
+    (default/templates) to `dst`/modules.
+
+    Folder structure is copied, files (cfg, tsk) are symlinked.
     """
 
     if not os.path.basename(os.path.normpath(dst)) == 'modules':
@@ -404,10 +441,13 @@ def create_maestro_modules_from_src(src: str, dst: str):
         os.symlink(f, os.path.join(dst, s))
 
 def create_experiment_flow_file(src: str, dst: str):
-    """Create flow.xml file at the destination path `dst` by copying a
-    template flow (xml) file `src`. While the `src` filename (basename)
-    can be any name, but the the resulting file at `dst` is always
-    "flow.xml" (maestro requirement).
+    """Create a `flow.xml` file at the destination path `dst` by copying
+    a template flow file (`xml`) `src`. While the `src` filename
+    (basename) can be any name, the resulting file at `dst` is always
+    `flow.xml` (maestro requirement).
+
+    This function can be used to swap out different flow files for the
+    same experiment.
     """
     if not os.path.exists(src):
         raise FileNotFoundError(f'no existing flow template file found: {src}')
@@ -420,18 +460,18 @@ def create_experiment_flow_file(src: str, dst: str):
     shutil.copy(src, dst_flow_file)
 
 def update_experiment_options_file(src, dst, short_name=None, display_name=None):
-    """Update the attributes of the ExpOptions tag in the ExpOptions.xml
+    """Update the attributes of the `ExpOptions` tag in the ExpOptions.xml
     file.
 
-    The ExpOptions.xml is an optional file used in `xflow_overview` to
+    The `ExpOptions.xml` is an optional file used in `xflow_overview` to
     help display experiment information.
 
     Note: This function has extremely limited functionality. It is
     currently only used to update two attributes on the root node
     ExpOptions tag.
 
-    References
-    [1] https://wiki.cmc.ec.gc.ca/wiki/Maestro/ExpOptions.xml
+    References:
+        [1] https://wiki.cmc.ec.gc.ca/wiki/Maestro/ExpOptions.xml
     """
 
     expoptions_basename = "ExpOptions.xml"
@@ -458,7 +498,75 @@ def update_experiment_options_file(src, dst, short_name=None, display_name=None)
 def set_dependency_loop_index_by_ratio(
         flow_file: str, from_loop: str, to_loop: str, ratio: int = 1,
         n_iter : int = 1, start_iter: int = 1):
-    """Set the loop dependency.
+    """Set the `DEPENDS_ON` loop dependency by ratio between the index
+    and the local loop, and generate each `DEPENDS_ON` element for
+    the requested number of iterations.
+
+    From the maestro docs, "a `DEPENDS_ON` element can specify
+    dependencies. It tells the sequencer that the current node cannot
+    be submitted until the dependency is satisfied." This function
+    allows for setting iteration `N` of one task (`from_loop`) to
+    depend on iteration `N` of another task (`to_loop`), ie.
+    `M = r * N`, where `r` is a constant (`ratio`).
+
+    This function edits the `flow.xml` file to 'manually' add each
+    dependency loop, starting from `start_iter` index until the total
+    number of iterations (`n_iter`) are reached.
+
+    Note: This function does not check the current state of the
+    `DEPENDS_ON` element. If `ratio = 1` or `n_iter = 1`, then no edits
+    will be made, but this does not ensure that there is a 1-to-1
+    dependency.
+
+    Parameters:
+        flow_file : path to flow file (usually `flow.xml`). Must contain
+            at least one `LOOP` with name `to_loop`, which has at
+            least one dependency `DEPENDS_ON` element.
+        from_loop : name of loop that is the `dep_name` (dependency name)
+            and is submitted for every `index`.
+        to_loop : name of loop that will be submitted for every
+            `local_index`.
+        ratio : ratio of loop iteration between `from_loop` and `to_loop`.
+        n_iter : total number of iterations of the `to_loop` (`local_index`).
+        start_iter : starting index of first iteration.
+
+    Examples:
+
+    In `flow.xml`, a 1-to-1 loop dependency is written as:
+
+    ```xml
+    <!-- input flow.xml -->
+    <MODULE name="postproc">
+        <SUBMITS sub_name="task_loop" />
+        <LOOP name="task_loop">
+            <DEPENDS_ON dep_name="model_loop" index="model_loop=$((LOOP_INDEX))"
+            local_index="task_loop=$((LOOP_INDEX))"
+            />
+        </LOOP>
+    </MODULE>
+    ```
+
+    For illustration, use this function to modify the original xml
+    with a 2-to-1 loop dependency (one iteration of `task_loop`
+    will run after 2 iterations of `model_loop`):
+
+    >>> set_dependency_loop_index_by_ratio('flow.xml',
+    from_loop='task_loop', to_loop='model_loop', ratio=2, n_iter=3)
+
+    ```xml
+    <!-- output flow.xml -->
+    <MODULE name="postproc">
+        <SUBMITS sub_name="task_loop" />
+        <LOOP name="task_loop">
+            <DEPENDS_ON dep_name="model_loop" index="model_loop=2" local_index="task_loop=1" />
+            <DEPENDS_ON dep_name="model_loop" index="model_loop=4" local_index="task_loop=2" />
+            <DEPENDS_ON dep_name="model_loop" index="model_loop=6" local_index="task_loop=3" />
+        </LOOP>
+    </MODULE>
+    ```
+
+    References:
+        [1] https://wiki.cmc.ec.gc.ca/wiki/Maestro/dependency
     """
     # Note: an issue was opened to add this feature directly into
     # maestro. The issue has since been addressed and closed, but has
@@ -532,12 +640,40 @@ def set_dependency_loop_index_by_ratio(
         tree.write(flow_file)
 
 def set_resources_def(resource_file: str, updates: dict = None):
-    """Update parameters in resources.def file
-    """
+    """Update parameters in resources.def file"""
     update_env_file(resource_file, updates=updates, key_value_only=True)
 
 def config_node_resource_file(filename: str, resources: dict, aliases: dict = None):
     """Set attributes in node resource job file.
+
+    Parameters:
+        filename : full filename of `.xml`
+        resources : dict of resources to set. See Note [1].
+        aliases : mapping of keys in `resources` dict to name of
+            attributes allowed in maestro NODE_RESOURCES (key should
+            be name in `resources`, value should be name for maestro
+            node resource attribute).
+
+    Note:
+        [1] the 'memory' resource should be set by total memory (not
+        memory per cpu as required by maestro; this will be handled
+        internally).
+
+    Examples:
+
+    Given the input file `xml_file`:
+
+    ```xml
+    <NODE_RESOURCES><BATCH machine="machine" wallclock="10" /></NODE_RESOURCES>
+    ```
+    >>> config_node_resource_file(xml_file,
+        resources={'amount_of_time': '120', 'memory': '40 g'},
+        aliases={'amount_of_time': 'wallclock'})
+
+    Output:
+    ```xml
+    <NODE_RESOURCES><BATCH machine="machine" wallclock="120" memory="40G" /></NODE_RESOURCES>
+    ```
     """
     # note: aliases are used here just so that we can avoid renaming
     # the keys of the input resources dict
@@ -610,15 +746,16 @@ def _get_run_chunking(run_dates_dict):
     return n_model_chunks, n_postproc_chunks
 
 def _create_basename_lookup(filelist):
-    """Create lookup dictionary by filename (keys) to all file paths
-    with the same filename (values). Each list is the full path including
-    the original basename (with extension). Real/abs paths are not
-    resolved, duplicates are preserved.
+    """Given a list of files (`filelist`), create lookup dictionary
+    by filename (keys) to all file paths with the same filename
+    (values). Each list is the full path including the original
+    basename (with extension). Real/abs paths are not resolved,
+    duplicates are preserved.
 
-    Example
+    Examples:
     >>> _create_basename_lookup(['/path/to/file_a', '/path/to/file_b', 'path/to/another/file_a'])
     {'file_a': ['/path/to/file_a', 'path/to/another/file_a'],
-        'file_b': ['/path/to/file_b']}
+     'file_b': ['/path/to/file_b']}
     >>> _create_basename_lookup(['/path/to/file_a', '/path/to/file_a'])  # duplicates
     {'file_a': ['/path/to/file_a', '/path/to/file_a']}
     """
@@ -632,8 +769,9 @@ def _create_basename_lookup(filelist):
     return basename_lookup
 
 def generate_maestro_jobname_prefix(s, sep='-') -> str:
-    """Generate a jobname prefix using `s`. By convention this is
-    usually the "run id" of the job.
+    """Generate a jobname prefix start with `s` and ending with `sep`.
+    By convention, `s` is usually the "runid" of the job. `sep` is only
+    added if `s` does not already end with `sep`.
     """
     if s.endswith(sep):
         return s
@@ -647,6 +785,30 @@ def config_maestro_from_src(
         dependency_loop_adjustments: dict = None,
         resource_def_config: dict = None,
         job_resource_config: dict = None):
+    """Configure the maestro experiment resources from templates (source).
+    Set the main `flow.xml` files and configure the job node resource
+    `.xml` files with requested resources.
+
+    Parameters:
+        src : path to maestro experiment template folder that contains
+            the template files under a `/resources` folder.
+        seq_exp_home : destination for maestro sequencer setup.
+        runid : model run ID specified by user (usually corresponds
+            to filename of $SEQ_EXP_HOME)
+        flow_files_lookup : dict where keys are the name of the maestro
+            experiment module and values are paths to the template flow
+            files. These template flow files may have any name and will
+            be renamed to `flow.xml` in the appropriate destination
+            module folder when copied.
+        dependency_loop_ratio : int
+        dependency_loop_iter : int
+        dependency_loop_adjustments : dict
+        resource_def_config : where keys are names of a maestro resource
+            resource in `resources.def` and values are the desired setting.
+        job_resource_config : nested dict of settings for each maestro
+            job, which contains a dict of 'resources' for maestro. eg:
+            {'job_name_A' : {'resources': {'wallclock': '120'}}}
+    """
 
     # src / templates
     resources_src_dir = os.path.join(src, 'defaults', 'resources')
@@ -736,14 +898,14 @@ def config_maestro_from_src(
             )
 
 def _maestro_check_wallclock(duration):
-    """Check wallclock value"""
+    """Check wallclock value format"""
     if not float(duration).is_integer():
         raise ValueError(f'invalid wallclock value: {duration}')
 
 def _maestro_format_resource_memory(nbytes, unit='G', precision=0, base=2):
-    """Take number of bytes nbytes and return a string formatted with the
-    memory in the units of `unit`. The string can be used for configuring
-    maestro resources (xmls).
+    """Take number of bytes `nbytes` and return a string formatted with
+    the memory in the units of `unit`. The string can be used for
+    configuring maestro resources (xmls).
     """
     unit_map = _get_memory_unit_factors_to_bytes(base)
     cm = nbytes / unit_map[unit]
@@ -753,15 +915,15 @@ def _imsi_to_maestro_memory_resource(imsi_memory: str, processors=1, unit='G', p
     """Convert memory specified in imsi (total memory) to maestro
     requirement (memory per cpu/processor).
 
-    Examples
+    Examples:
     >>> _imsi_to_maestro_memory_resource("120GB")
     '120G'
     >>> _imsi_to_maestro_memory_resource("480 GB", processors=240)
     '2G'
 
-    References
-    [1] https://wiki.cmc.ec.gc.ca/wiki/Maestro/sequencer#Batch_System_Resources
-    [2] https://portal.science.gc.ca/confluence/display/SCIDOCS/ord_soumet+Usage
+    References:
+        [1] https://wiki.cmc.ec.gc.ca/wiki/Maestro/sequencer#Batch_System_Resources
+        [2] https://portal.science.gc.ca/confluence/display/SCIDOCS/ord_soumet+Usage
     """
     base = 2     # set (though maestro/ord_soumet uses base 10) -- reconsider?
     nbytes = parse_memory_string_to_bytes(imsi_memory, base=base)
@@ -770,7 +932,6 @@ def _imsi_to_maestro_memory_resource(imsi_memory: str, processors=1, unit='G', p
     return fmt
 
 def _get_exec_fullpath(program_name: str) -> str:
-    """Return full path to program"""
     # return full path to a maestro executable -> `which`
     pgm = shutil.which(program_name)
     if pgm is None:
@@ -785,6 +946,14 @@ def get_os_time() -> time.struct_time:
     return time.localtime(time.time())
 
 def get_maestro_current_datetime_string() -> str:
+    """Generate a string of datetime information for the current date
+    and time that can be used by maestro's `expbegin` tool, to the
+    nearest minute (`YYYYMMDDhhmm00`).
+
+    Note: while `expbegin` accepts a datetime string up to 14 characters (ie.
+    `YYYYMMDDhhmmss`), this function only generates a datetime string
+    to the nearest minute (forced to zero).
+    """
     t = get_os_time()
     fmt = "%Y%m%d%H%M00"
     dts = time.strftime(fmt, t)
