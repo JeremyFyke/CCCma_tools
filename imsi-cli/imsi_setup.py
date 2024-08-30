@@ -45,7 +45,7 @@ def construct_setup_command(**kwargs):
 )
 @click.option(
     "--seq",
-    default="iss",
+    default=None,
     help='Sequencer to use. Valid options are "iss" and "maestro". Defaults to "iss"',
 )
 @click.option(
