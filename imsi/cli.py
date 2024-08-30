@@ -27,7 +27,7 @@ def main():
     setup.add_argument('--exp', default='cmip6-piControl', help='The experiment to run, contained under experiments directory in CanESM/CONFIG')
     setup.add_argument('--model', default=None, help='Optional. The model run, contained under model in CanESM/CONFIG. Can be changed later.')
     setup.add_argument('--fetch_method', default='clone', help='Defaults to "clone". Optionally specify "link" or "copy" to softlink or copy the code from disk instead of cloning')
-    setup.add_argument('--seq', default='iss', help='Sequencer to use. Valid options are "iss" and "maestro". Defaults to "iss"')
+    setup.add_argument('--seq', default=None, help='Sequencer to use. Valid options are "iss" and "maestro". If not provided, uses machine default.')
     setup.add_argument('--machine', default=None, help='Optionally specify the machine to use. If not specified, infer machine from hostname.')
     setup.add_argument('--flow', default=None, help='Optionally specify the sequencing flow to use. If not specified, use machine defaults specified in machine/model.')
 
