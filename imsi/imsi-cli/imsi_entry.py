@@ -29,6 +29,7 @@ def cli(ctx: click.Context, force: bool) -> None:
     ctx.obj["imsi_src_path"] = ctx.obj["src"] / ctx.obj["imsi_subtree_src"]
 
     if ctx.invoked_subcommand != "setup" and not ctx.obj["src"].exists():
+        logger = imsi_logger.setup_logger(__name__, log_name=".imsi-setup.log")
         logger.error(
             "⚠️ 'src' directory not found! This is likely caused by:\n"
             "1. You are not currently in your setup directory or one hasn't been created.\n"
