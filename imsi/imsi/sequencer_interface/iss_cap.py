@@ -74,15 +74,16 @@ class ImsiSimpleShellSequencerInterface(Sequencer):
 
         # These are files which need to be extracted. They are the pre-defined shell
         # scripts for running the model and diagnostics which SSS will source within its wrapper scripts.
-        # Quite brutal. We should rather have an SSS json in the imsi input files to define
-        # things. Would also be useful for expanding job granularity and input info, e.g. directives
-        shutil.copyfile(os.path.join(configuration.get_unique_key_value('imsi_config_path'), 'models', 
+        # Previously handled by $PATH, but perhaps this is more explicit
+        file_from=os.path.join(configuration.get_unique_key_value('imsi_config_path'),  
                                      configuration.get_unique_key_value('model_run_script')
-                                     ),
+                                     )
+        print(f"config path: {file_from}")
+        shutil.copyfile(file_from,
                         configuration.get_unique_key_value('model_run_script')
                         )
         
-        shutil.copyfile(os.path.join(configuration.get_unique_key_value('imsi_config_path'), 'diagnostics', 
+        shutil.copyfile(os.path.join(configuration.get_unique_key_value('imsi_config_path'),  
                                      configuration.get_unique_key_value('diagnostic_run_script')
                                      ),
                         configuration.get_unique_key_value('diagnostic_run_script')
