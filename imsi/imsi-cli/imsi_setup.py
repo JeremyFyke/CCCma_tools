@@ -80,7 +80,7 @@ def setup(ctx: click.Context, runid: str, repo: str, ver: str, exp: str, model: 
         "flow": flow,
     }
     setup_args = construct_setup_command(**args)
-    logger.info(f"{shutil.which("imsi")} setup {setup_args}")
+    logger.info(f"{shutil.which('imsi')} setup {setup_args}")
     logger.info("🎉 🎉 🎉 🎉")  # Separator for clarity in logs
 
     def setup_ui_manager(repo_path: str, fetch_method: str):
