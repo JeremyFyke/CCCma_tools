@@ -104,13 +104,7 @@ class MaestroSequencerInterface(Sequencer):
         sequencing_config = configuration.get_subconfig('sequencing')['parameters']
         maestro_config = sequencing_config.get('sequencer')
 
-        # TODO: exp_flow should be resolved in imsi so that
-        # model_config and base_flow are no longer required to get
-        # the right subset for the requested experiment setup
-        model_config = configuration.get_subconfig('merged_model_experiment')['model_config']
-        base_flow = sequencing_config['sequencing_flow']['base_flow']
-
-        exp_flow = maestro_config['baseflows'][model_config][base_flow]
+        exp_flow = maestro_config['baseflows']
 
         maestro_src = exp_flow['maestro_defaults_src']          # source of templates
         maestro_dst = maestro_config['SEQ_EXP_HOME']            # destination for setup
@@ -136,12 +130,7 @@ class MaestroSequencerInterface(Sequencer):
         maestro_config = sequencing_config.get('sequencer')
         flow_config = sequencing_config.get('sequencing_flow')
 
-        # FIXME/TODO: exp_flow should be resolved so that model_config and
-        # base_flow are no longer required
-        model_config = configuration.get_subconfig('merged_model_experiment')['model_config']
-        base_flow = sequencing_config['sequencing_flow']['base_flow']
-
-        exp_flow = maestro_config['baseflows'][model_config][base_flow]
+        exp_flow = maestro_config['baseflows']
         flow_files = exp_flow['flow_definitions']
 
         # TODO consider removing this imsi dependency just to access
@@ -152,7 +141,7 @@ class MaestroSequencerInterface(Sequencer):
         # folder structure
         # root_dir is the path to the maetro experiment, ie SEQ_EXP_HOME
         # defaults is special, but other structure under root_dir is not
-        defaults_dir = maestro_config['baseflows'][model_config][base_flow]['maestro_defaults_src']
+        defaults_dir = maestro_config['baseflows']['maestro_defaults_src']
         exp_root_dir = maestro_config['SEQ_EXP_HOME']
 
         if not os.path.exists(defaults_dir):

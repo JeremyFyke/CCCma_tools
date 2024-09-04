@@ -361,6 +361,12 @@ class SequencingFactory:
                                                                     machine_name=machine.name
                                                                     )
 
+        # Set default flow if it is not defined
+        flow_name = flow_name or SequencingFactory.determine_default_flow(model_config, sequencer_name, 
+                               sequencing_config['sequencer'].get('baseflows'), 
+                               flows=sequencing_configs['sequencing_flow'], 
+                               machine=machine)
+        
         sequencing_config['sequencing_flow'] =  SequencingFactory.set_flow_config(
             flow_name=flow_name, 
             flows=sequencing_configs['sequencing_flow'], 
@@ -369,6 +375,12 @@ class SequencingFactory:
             machine=machine,
             model_config=model_config)
 
+        # Resolve sequencer config. It is a bit messy at there is some iterative dependency resolving between sequencer and flow
+        #  flow_name.split('-')[0] is extracting the baseflow using the name convention for flows.
+        try:
+            sequencing_config['sequencer']['baseflows'] = sequencing_config['sequencer']['baseflows'][model_config][flow_name.split('-')[0]]
+        except:
+            raise KeyError("Error is setting sequencer_config, using the flow name: {flow_name}. Is the flow_name valid?")
         return Sequencing(parameters=sequencing_config)
    
     @staticmethod
@@ -403,8 +415,11 @@ class SequencingFactory:
 
         # The platform/machine specific implementation of baseflows is denoted with a suffix on baseflow
         platform_sequencing_default_suffix = SequencingFactory.get_default_sequencing_suffix(machine)
+
+        # This will return the first baseflow/machine specific flow in the list (which is constrain to be
+        # only those suppoting the specific model_config)
         for baseflow in base_flows:
-            machine_specific_flow = f"{baseflow}-{platform_sequencing_default_suffix}"
+            machine_specific_flow = f"{baseflow}-{platform_sequencing_default_suffix}" # convention for the naming
             if machine_specific_flow in flows:
                 return machine_specific_flow
         supported_base_flows = ', '.join(base_flows)
@@ -450,11 +465,6 @@ class SequencingFactory:
     @staticmethod
     def set_flow_config(flow_name: str, flows: dict, sequencer_name: str, 
                         sequencer_config: dict, machine: Machine, model_config: str):
-        # This is the flow specific content
-
-        flow_name = flow_name or SequencingFactory.determine_default_flow(model_config, sequencer_name, 
-                               sequencer_config.get('baseflows'), flows, machine)
-
         if flow_name not in flows:
             supported_flows = ', '.join(flows.keys())
             raise KeyError(f"Selected sequencing flow {flow_name} not in list of configured flows:"  
@@ -680,8 +690,8 @@ if __name__ == "__main__":
         'run_config_path' : os.path.join('/home/ncs001/imsi/imsi/shell_interface', 'config'), # by convention. Could make it settable.
         'source_path' : '/home/path',
         'imsi_config_path' :'/home/ncs001/canesm/imsi-config/' ,
-        "sequencer_name" : "maestro",
-        "flow_name": "canesm_split_job_flow-hall6"
+        #"sequencer_name" : "maestro",
+        #"flow_name": "canesm_split_job_flow-hall6"
     }
 
     # Create a database instance
@@ -700,4 +710,4 @@ if __name__ == "__main__":
     if configuration.to_dict() != loaded_configuration.to_dict():
         raise ValueError(f"Configuration mismatch between loaded dictionary at {CONFIG_FILE_PATH} "
                          "and the saved dictionary")
-    print(json.dumps(configuration.get_subconfig('postproc'), indent=2))
+    print(json.dumps(configuration.get_subconfig('sequencing').get('parameters').get('sequencer'), indent=2))
