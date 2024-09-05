@@ -99,3 +99,4 @@ def test_setup_and_config_workdir(_repo, _test_branch, cleanup, cleanup_repo):
     assert Path(runid).exists()
     assert (Path(runid) / "src"/ "CCCma_tools" / "imsi").exists()
     assert (Path(runid) / "src"/ "imsi-config" / "imsi-src").exists()  # symlink
+    assert (Path(runid) / ".imsi-setup.log").exists()
