@@ -288,9 +288,6 @@ def init_folders(src: str, dst: str, modules: list[str]):
 
     create_maestro_modules_from_src(src_modules, dst_modules)
 
-    # symlink defaults folder
-    os.symlink(os.path.join(src, "defaults"), os.path.join(dst, "defaults"))
-
 def config_hub(seq_exp_home, experiment):
     """Create the host-specific directories in the maestro
     experiment `/hub`.
@@ -395,39 +392,43 @@ def get_entrymodule_name(path):
     name = os.path.basename(os.path.realpath(em))
     return name
 
-def create_maestro_modules_from_src(src: str, dst: str):
+def create_maestro_modules_from_src(src: str, dst: str, copy=True):
     """Create maestro module structure from `src`/modules
     (default/templates) to `dst`/modules.
 
-    Folder structure is copied, files (cfg, tsk) are symlinked.
+    If copy is True, folders and files from `src` is copied to `dst`.
+    If copy is False, folder structure is copied, files (cfg, tsk) are symlinked.
     """
 
     if not os.path.basename(os.path.normpath(dst)) == 'modules':
         raise ValueError("dst path must be a folder named 'modules' for maestro")
 
-    # get list of all files (recursively)
-    src_files = [p for p in glob.glob(os.path.join(src, "**"), recursive=True) if os.path.isfile(p)]
+    if copy:
+        shutil.copytree(src, dst, dirs_exist_ok=True)
+    else:
+        # get list of all files (recursively)
+        src_files = [p for p in glob.glob(os.path.join(src, "**"), recursive=True) if os.path.isfile(p)]
 
-    # only include folders that are subfolders of src and immediate
-    # subfolders, ie. do not include src, src/module1, src/module2, etc.
-    allfolders = glob.glob(os.path.join(src, '*/**/'), recursive=True)
+        # only include folders that are subfolders of src and immediate
+        # subfolders, ie. do not include src, src/module1, src/module2, etc.
+        allfolders = glob.glob(os.path.join(src, '*/**/'), recursive=True)
 
-    # use normpath before dirname to account for potential trailing os.sep
-    # TODO a pathlib.Path solution would be cleaner:
-    # [f.relative_to(src) for f in Path(src).rglob(".") if not f.samefile(src) and not f.parent.samefile(src)]
-    src_rel_folders = [os.path.relpath(f, src) for f in allfolders if os.path.dirname(os.path.normpath(f)) != src]
+        # use normpath before dirname to account for potential trailing os.sep
+        # TODO a pathlib.Path solution would be cleaner:
+        # [f.relative_to(src) for f in Path(src).rglob(".") if not f.samefile(src) and not f.parent.samefile(src)]
+        src_rel_folders = [os.path.relpath(f, src) for f in allfolders if os.path.dirname(os.path.normpath(f)) != src]
 
-    # create local dirs within modules
-    for f in src_rel_folders:
-        dst_folder = os.path.join(dst, f)
-        if os.path.exists(dst_folder):
-            shutil.rmtree(f)
-        os.makedirs(dst_folder)
+        # create local dirs within modules
+        for f in src_rel_folders:
+            dst_folder = os.path.join(dst, f)
+            if os.path.exists(dst_folder):
+                shutil.rmtree(f)
+            os.makedirs(dst_folder)
 
-    # link in version controlled files
-    for f in src_files:
-        s = os.path.relpath(f, src)
-        os.symlink(f, os.path.join(dst, s))
+        # link in version controlled files
+        for f in src_files:
+            s = os.path.relpath(f, src)
+            os.symlink(f, os.path.join(dst, s))
 
 def create_experiment_flow_file(src: str, dst: str):
     """Create a `flow.xml` file at the destination path `dst` by copying
@@ -798,7 +799,7 @@ def config_maestro_from_src(
     """
 
     # src / templates
-    resources_src_dir = os.path.join(src, 'defaults', 'resources')
+    resources_src_dir = os.path.join(src, 'resources')
 
     # dst / experiment folder
     modules_dst_dir = os.path.join(seq_exp_home, 'modules')
@@ -810,7 +811,7 @@ def config_maestro_from_src(
 
     #-- set experiment options (ExpOptions)
     update_experiment_options_file(
-        os.path.join(src, 'defaults'), seq_exp_home,
+        src, seq_exp_home,
         short_name=runid, display_name=runid
         )
 
