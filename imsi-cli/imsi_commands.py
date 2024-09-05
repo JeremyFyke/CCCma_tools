@@ -2,7 +2,7 @@ from imsi_cli import imsi_init
 import click
 
 
-@click.command("list", help='List available configuration selections')
+@click.command("list", help="List available configuration selections")
 @click.option(
     "-r",
     "--repo",
@@ -30,7 +30,7 @@ import click
 @imsi_init.with_uim
 def list(ctx, uim, repo, experiments, models, platforms, compilers, options):
     if any([repo, experiments, models, platforms, compilers, options]):
-        uim.list_choices(repo, experiments, models, platforms, compilers, options)  
+        uim.list_choices(repo, experiments, models, platforms, compilers, options)
     else:
         print(click.get_current_context().get_help())
 

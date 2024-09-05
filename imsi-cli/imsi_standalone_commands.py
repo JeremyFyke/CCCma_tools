@@ -5,7 +5,7 @@ import click
 @click.command("build", help="Build a simulation")
 @imsi_init.with_uim
 def build(ctx, uim):
-    uim.compile_model_execs()  
+    uim.compile_model_execs()
 
 
 @click.command(
@@ -24,6 +24,7 @@ def config(ctx, uim):
 @imsi_init.with_uim
 def reload(ctx, uim):
     uim.reload_config_from_source(force=ctx.obj["force"])
+
 
 @click.command("submit", help="Submit a simulation to run")
 @imsi_init.with_uim

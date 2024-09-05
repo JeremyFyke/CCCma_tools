@@ -7,14 +7,17 @@ import functools
 import shutil
 import os
 
+
 def construct_setup_command(**kwargs):
     return " ".join([f"--{k}={v}" for k, v in kwargs.items() if v is not None])
 
+
 def log_setup_file(setup_path: Path, args: dict):
-    logger = imsi_logger.setup_logger(__name__, log_name=setup_path/".imsi-setup.log")
+    logger = imsi_logger.setup_logger(__name__, log_name=setup_path / ".imsi-setup.log")
     logger.info(f"🚀 IMSI setup for {args['runid']} 🚀")
     setup_args = construct_setup_command(**args)
     logger.info(f"{shutil.which('imsi')} setup {setup_args}")
+
 
 @click.command()
 @click.option(
@@ -69,9 +72,21 @@ def log_setup_file(setup_path: Path, args: dict):
     help="Sequencing flow to use.",
 )
 @click.pass_context
-def setup(ctx: click.Context, runid: str, repo: str, ver: str, exp: str, model: str, fetch_method: str, seq: str, machine: str, compiler: str, flow: str) -> None:
+def setup(
+    ctx: click.Context,
+    runid: str,
+    repo: str,
+    ver: str,
+    exp: str,
+    model: str,
+    fetch_method: str,
+    seq: str,
+    machine: str,
+    compiler: str,
+    flow: str,
+) -> None:
     "See imsi setup --help for more information"
-    setup_path = Path(os.getenv("WRK_DIR", runid)).resolve() # used for logging
+    setup_path = Path(os.getenv("WRK_DIR", runid)).resolve()  # used for logging
 
     def setup_ui_manager(repo_path: str, fetch_method: str):
         imsi_path = Path(repo_path) / ctx.obj["imsi_subtree_src"]
@@ -79,7 +94,7 @@ def setup(ctx: click.Context, runid: str, repo: str, ver: str, exp: str, model: 
         try:
             from imsi.user_interface import ui_manager as uim
         except ModuleNotFoundError:
-            msg = f"Could not find imsi module in {imsi_path}. Check that imsi is supported in the provided repo."            
+            msg = f"Could not find imsi module in {imsi_path}. Check that imsi is supported in the provided repo."
             raise
 
         uim.setup_run(
