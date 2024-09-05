@@ -7,7 +7,8 @@ import click
 import os
 from pathlib import Path
 
-CONTEXT_SETTINGS = dict(help_option_names=['-h', '--help'])
+CONTEXT_SETTINGS = dict(help_option_names=["-h", "--help"])
+
 
 @click.group(invoke_without_command=True, context_settings=CONTEXT_SETTINGS)
 @click.option("-f", "--force", is_flag=True, help="Force the command to run")

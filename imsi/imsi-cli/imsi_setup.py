@@ -5,11 +5,16 @@ import tempfile
 from pathlib import Path
 import functools
 import shutil
-
-logger = imsi_logger.setup_logger(__name__, log_name=".imsi-setup.log")
+import os
 
 def construct_setup_command(**kwargs):
     return " ".join([f"--{k}={v}" for k, v in kwargs.items() if v is not None])
+
+def log_setup_file(setup_path: Path, args: dict):
+    logger = imsi_logger.setup_logger(__name__, log_name=setup_path/".imsi-setup.log")
+    logger.info(f"🚀 IMSI setup for {args['runid']} 🚀")
+    setup_args = construct_setup_command(**args)
+    logger.info(f"{shutil.which('imsi')} setup {setup_args}")
 
 @click.command()
 @click.option(
@@ -66,27 +71,17 @@ def construct_setup_command(**kwargs):
 @click.pass_context
 def setup(ctx: click.Context, runid: str, repo: str, ver: str, exp: str, model: str, fetch_method: str, seq: str, machine: str, compiler: str, flow: str) -> None:
     "See imsi setup --help for more information"
-    logger.info(f"IMSI setup for {runid}")
-    args = {
-        "runid": runid,
-        "repo": repo,
-        "ver": ver,
-        "exp": exp,
-        "model": model,
-        "fetch_method": fetch_method,
-        "seq": seq,
-        "machine": machine,
-        "compiler": compiler,
-        "flow": flow,
-    }
-    setup_args = construct_setup_command(**args)
-    logger.info(f"{shutil.which('imsi')} setup {setup_args}")
-    logger.info("🎉 🎉 🎉 🎉")  # Separator for clarity in logs
+    setup_path = Path(os.getenv("WRK_DIR", runid)).resolve() # used for logging
 
     def setup_ui_manager(repo_path: str, fetch_method: str):
         imsi_path = Path(repo_path) / ctx.obj["imsi_subtree_src"]
         sys.path.insert(0, str(Path(imsi_path).resolve()))
-        from imsi.user_interface import ui_manager as uim
+        try:
+            from imsi.user_interface import ui_manager as uim
+        except ModuleNotFoundError:
+            msg = f"Could not find imsi module in {imsi_path}. Check that imsi is supported in the provided repo."            
+            raise
+
         uim.setup_run(
             runid=runid,
             repo=repo_path,
@@ -114,3 +109,18 @@ def setup(ctx: click.Context, runid: str, repo: str, ver: str, exp: str, model: 
     elif fetch_method in ["copy", "link"]:
         partial_setup = functools.partial(setup_ui_manager, repo, fetch_method)
         partial_setup()
+
+    args = {
+        "runid": runid,
+        "repo": repo,
+        "ver": ver,
+        "exp": exp,
+        "model": model,
+        "fetch_method": fetch_method,
+        "seq": seq,
+        "machine": machine,
+        "compiler": compiler,
+        "flow": flow,
+    }
+
+    log_setup_file(setup_path, args)
