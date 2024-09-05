@@ -34,12 +34,14 @@ def cleanup_repo():
 
     shutil.rmtree(Path("test_clone").resolve(), ignore_errors=True)
 
+
 def test_setup_default(_repo, _test_branch, cleanup, cleanup_repo):
     runid = "tst-default"
     run_imsi_setup(_repo, _test_branch, runid=runid)
     assert Path(runid).exists()
     assert (Path(runid) / "src" / "CCCma_tools" / "imsi").exists()
     assert (Path(runid) / "src" / "imsi-config" / "imsi-src").exists()
+    assert (Path(runid) / ".imsi-setup.log").exists()
 
 def test_setup_copy(_repo, _test_branch, cleanup, cleanup_repo):
     # Clone the repo to a temporary directory
