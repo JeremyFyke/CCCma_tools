@@ -2,15 +2,16 @@ from imsi_cli import imsi_logger
 from imsi_setup import setup
 from imsi_standalone_commands import config, reload, build, submit
 from imsi_commands import list, set
-
+import logging
 import click
 import os
 from pathlib import Path
 
-CONTEXT_SETTINGS = dict(help_option_names=['-h', '--help'])
+CONTEXT_SETTINGS = dict(help_option_names=["-h", "--help"])
+
 
 @click.group(invoke_without_command=True, context_settings=CONTEXT_SETTINGS)
-@click.option("--force", is_flag=True, help="Force the command to run")
+@click.option("-f", "--force", is_flag=True, help="Force the command to run")
 @click.pass_context
 def cli(ctx: click.Context, force: bool) -> None:
     """
@@ -29,6 +30,8 @@ def cli(ctx: click.Context, force: bool) -> None:
     ctx.obj["imsi_src_path"] = ctx.obj["src"] / ctx.obj["imsi_subtree_src"]
 
     if ctx.invoked_subcommand != "setup" and not ctx.obj["src"].exists():
+        # general logger
+        logger = logging.getLogger(__name__)
         logger.error(
             "⚠️ 'src' directory not found! This is likely caused by:\n"
             "1. You are not currently in your setup directory or one hasn't been created.\n"

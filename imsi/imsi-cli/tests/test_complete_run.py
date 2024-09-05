@@ -34,12 +34,14 @@ def cleanup_repo():
 
     shutil.rmtree(Path("test_clone").resolve(), ignore_errors=True)
 
+
 def test_setup_default(_repo, _test_branch, cleanup, cleanup_repo):
     runid = "tst-default"
     run_imsi_setup(_repo, _test_branch, runid=runid)
     assert Path(runid).exists()
     assert (Path(runid) / "src" / "CCCma_tools" / "imsi").exists()
     assert (Path(runid) / "src" / "imsi-config" / "imsi-src").exists()
+    assert (Path(runid) / ".imsi-setup.log").exists()
 
 def test_setup_copy(_repo, _test_branch, cleanup, cleanup_repo):
     # Clone the repo to a temporary directory
@@ -93,7 +95,8 @@ def test_setup_and_config_workdir(_repo, _test_branch, cleanup, cleanup_repo):
     # unset WRK_DIR so that it doesn't interfere with other tests
     del os.environ["WRK_DIR"]
     # check for errors
-    assert "ERROR" not in open(".imsi-cli.log").read()
+    assert "ERROR" not in open(Path(runid).resolve()/".imsi-cli.log").read()
     assert Path(runid).exists()
     assert (Path(runid) / "src"/ "CCCma_tools" / "imsi").exists()
     assert (Path(runid) / "src"/ "imsi-config" / "imsi-src").exists()  # symlink
+    assert (Path(runid) / ".imsi-setup.log").exists()
