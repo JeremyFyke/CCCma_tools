@@ -95,7 +95,7 @@ def setup(
             from imsi.user_interface import ui_manager as uim
         except ModuleNotFoundError:
             msg = f"Could not find imsi module in {imsi_path}. Check that imsi is supported in the provided repo."
-            raise
+            raise ModuleNotFoundError(msg)
 
         uim.setup_run(
             runid=runid,
