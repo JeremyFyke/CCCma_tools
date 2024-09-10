@@ -913,7 +913,7 @@ def _imsi_to_maestro_memory_resource(imsi_memory: str, processors=1, unit='G', p
         [1] https://wiki.cmc.ec.gc.ca/wiki/Maestro/sequencer#Batch_System_Resources
         [2] https://portal.science.gc.ca/confluence/display/SCIDOCS/ord_soumet+Usage
     """
-    base = 2     # set (though maestro/ord_soumet uses base 10) -- reconsider?
+    base = 10    # set (though maestro/ord_soumet uses base 10) -- reconsider?
     nbytes = parse_memory_string_to_bytes(imsi_memory, base=base)
     cm_bytes = nbytes / processors    # mem per cpu
     fmt = _maestro_format_resource_memory(cm_bytes, unit=unit, precision=precision, base=base)
