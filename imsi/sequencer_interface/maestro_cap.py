@@ -917,6 +917,26 @@ def _imsi_to_maestro_memory_resource(imsi_memory: str, processors=1, unit='G', p
     nbytes = parse_memory_string_to_bytes(imsi_memory, base=base)
     cm_bytes = nbytes / processors    # mem per cpu
     fmt = _maestro_format_resource_memory(cm_bytes, unit=unit, precision=precision, base=base)
+
+    # check if cm_bytes exceeds maximum allowed
+    # when max is exceeded, maestro will throw an abort in the submission
+    # listing that says the memory "maximum possible is 187000MB".
+    # note: may need to refactor this section once behaviour of ord_soumet
+    # is better understood re: mpi
+    max_bytes = 1.87E11  # 187000 MB, base 10
+    if cm_bytes > max_bytes:
+        # ord_soumet is base 10
+        nbytes_fmt = _maestro_format_resource_memory(
+            nbytes, unit=unit, precision=precision, base=base
+            )
+        max_bytes_fmt = _maestro_format_resource_memory(
+            max_bytes, unit=unit, precision=precision, base=10
+            )
+        raise ValueError(
+            f"memory per cpu ({fmt}) exceeds maximum allowed ({max_bytes_fmt}); "
+            f"check total memory ({nbytes_fmt}) and processors requested ({processors})."
+            )
+
     return fmt
 
 def _get_exec_fullpath(program_name: str) -> str:
