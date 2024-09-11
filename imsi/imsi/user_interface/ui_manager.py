@@ -134,7 +134,11 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
     # that in the context of python packaging though!
     configuration, db = create_imsi_configuration(imsi_config_path, setup_params)
     build_run_config_on_disk(configuration, db)
-    print(f"\nIMSI setup complete. You can now: \n\n\t\t cd {runid} \n")
+    print(
+        f"\nIMSI setup complete. You can now: \n\n\t\t cd {runid} \n"
+        f"to continue with configuration/compilation/submission, see:\n"
+        f"\n\n\t\t imsi -h"
+        )
 
 def create_imsi_configuration(imsi_config_path: str, setup_params: Dict) -> (cm.Configuration, cm.ConfigDatabase):
     '''Build and return configuration instance and config db given imsi_config_path

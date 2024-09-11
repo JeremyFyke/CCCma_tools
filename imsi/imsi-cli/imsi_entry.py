@@ -15,9 +15,7 @@ CONTEXT_SETTINGS = dict(help_option_names=["-h", "--help"])
 @click.pass_context
 def cli(ctx: click.Context, force: bool) -> None:
     """
-    Entry point for imsi CLI. When running `imsi setup ...`, a temporary
-    version of imsi is cloned locally from which the main source code version of setup_run is called from the uim.
-    This code serves as an interface layer and will periodically need to be updated to reflect changes to the imsi uim.
+    Entry point for imsi CLI.
     """
     wrk_dir = Path(os.getenv("WRK_DIR", "."))
 
