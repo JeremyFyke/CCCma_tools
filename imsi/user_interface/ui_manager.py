@@ -125,13 +125,9 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
        "flow_name": flow
     }
 
-    print("BEFORE", setup_params)
-
-    # update setup_params if original_setup_params not None
     if original_setup_params:
+        # this supplies the correct original cli info to the params dict
         setup_params.update(original_setup_params)
-
-    print("AFTER", setup_params)
 
     # Everything above this could be extracted to an "external" setup command, while everything else
     # could in theory come from within the repo, ala current setup/adv-setup. Not sure how to manage
