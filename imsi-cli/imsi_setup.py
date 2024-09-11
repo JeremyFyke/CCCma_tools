@@ -88,7 +88,7 @@ def setup(
     "See imsi setup --help for more information"
     setup_path = Path(os.getenv("WRK_DIR", runid)).resolve()  # used for logging
 
-    def setup_ui_manager(repo_path: str, fetch_method: str):
+    def setup_ui_manager(repo_path: str, fetch_method: str, original_setup_params: dict = None):
         imsi_path = Path(repo_path) / ctx.obj["imsi_subtree_src"]
         sys.path.insert(0, str(Path(imsi_path).resolve()))
         try:
@@ -108,21 +108,29 @@ def setup(
             machine=machine,
             compiler=compiler,
             flow=flow,
+            original_setup_params=original_setup_params,
         )
 
     if fetch_method == "clone":
         with tempfile.TemporaryDirectory() as tmp_repo_src:
             path_tools.recursive_clone(repo, Path(tmp_repo_src), ver)
             path_tools.check_imsi_src(Path(tmp_repo_src) / ctx.obj["imsi_subtree_src"])
+            original_setup_params = {
+                "repo": repo,
+                fetch_method: fetch_method,
+            }
             partial_setup = functools.partial(
                 setup_ui_manager,
-                tmp_repo_src,
-                "copy",
+                repo_path=tmp_repo_src,
+                fetch_method="copy",
+                original_setup_params=original_setup_params,
             )
             partial_setup()
 
     elif fetch_method in ["copy", "link"]:
-        partial_setup = functools.partial(setup_ui_manager, repo, fetch_method)
+        partial_setup = functools.partial(
+            setup_ui_manager, repo_path=repo, fetch_method=fetch_method
+        )
         partial_setup()
 
     args = {
