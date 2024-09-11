@@ -116,8 +116,8 @@ def setup(
             path_tools.recursive_clone(repo, Path(tmp_repo_src), ver)
             path_tools.check_imsi_src(Path(tmp_repo_src) / ctx.obj["imsi_subtree_src"])
             original_setup_params = {
-                "repo": repo,
-                fetch_method: fetch_method,
+                "source_repo": repo,
+                "fetch_method": fetch_method,
             }
             partial_setup = functools.partial(
                 setup_ui_manager,
@@ -129,7 +129,9 @@ def setup(
 
     elif fetch_method in ["copy", "link"]:
         partial_setup = functools.partial(
-            setup_ui_manager, repo_path=repo, fetch_method=fetch_method
+            setup_ui_manager,
+            repo_path=repo,
+            fetch_method=fetch_method,
         )
         partial_setup()
 
