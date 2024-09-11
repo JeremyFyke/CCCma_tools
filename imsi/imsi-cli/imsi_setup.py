@@ -16,7 +16,7 @@ def log_setup_file(setup_path: Path, args: dict):
     logger = imsi_logger.setup_logger(__name__, log_name=setup_path / ".imsi-setup.log")
     logger.info(f"🚀 IMSI setup for {args['runid']} 🚀")
     setup_args = construct_setup_command(**args)
-    logger.info(f"{shutil.which('imsi')} setup {setup_args}")
+    logger.info(f"Setup command used: \n\t{shutil.which('imsi')} setup {setup_args}")
 
 
 @click.command()
