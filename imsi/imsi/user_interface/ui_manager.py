@@ -74,6 +74,7 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
     # or machine config, or elsewhere.
     # In terms of dealing with cloning or not, having different paths might help to
     # separate the source from the working directory.
+    check_runid(runid)
 
     if os.path.exists(runid):
         print(f'\n\n**WARNING**: The directory {runid} already exists.')
