@@ -308,12 +308,7 @@ def config_hub(seq_exp_home, experiment):
     # having the same functionality implemented here.
 
     makelinks_path = _get_exec_fullpath('makelinks')
-
-    maestro_env = None
-    if 'SEQ_EXP_HOME' not in os.environ:
-        # this is a weak check (could be set but empty/DNE)
-        maestro_env = os.environ.copy()
-        maestro_env['SEQ_EXP_HOME'] = seq_exp_home
+    maestro_env = _set_maestro_env(seq_exp_home)
 
     cmd = [makelinks_path, '-f', f'--experiment={experiment}']
 
@@ -884,6 +879,15 @@ def config_maestro_from_src(
                 tf, resources=resources,
                 aliases=MaestroSequencerInterface._NODE_RESOURCE_BATCH_ATTRIBUTE_ALIASES
             )
+
+def _set_maestro_env(seq_exp_home: str):
+    # set environment variables required by maestro - SEQ_EXP_HOME
+    maestro_env = None
+    if 'SEQ_EXP_HOME' not in os.environ:
+        # this is a weak check (could be set but empty/DNE)
+        maestro_env = os.environ.copy()
+        maestro_env['SEQ_EXP_HOME'] = seq_exp_home
+    return maestro_env
 
 def _maestro_check_wallclock(duration):
     """Check wallclock value format"""
