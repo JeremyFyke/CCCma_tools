@@ -55,6 +55,7 @@ _exec_requirements = [
     'maestro',
     'expbegin',
     'makelinks',
+    'nodeinfo'
 ]
 
 class MaestroSequencerInterface(Sequencer):
@@ -792,6 +793,7 @@ def config_maestro_from_src(
             job, which contains a dict of 'resources' for maestro. eg:
             {'job_name_A' : {'resources': {'wallclock': '120'}}}
     """
+    validate_maestro = True
 
     # src / templates
     resources_src_dir = os.path.join(src, 'resources')
@@ -879,6 +881,53 @@ def config_maestro_from_src(
                 tf, resources=resources,
                 aliases=MaestroSequencerInterface._NODE_RESOURCE_BATCH_ATTRIBUTE_ALIASES
             )
+
+    if validate_maestro:
+        validate_maestro_exp(seq_exp_home)
+
+def validate_maestro_exp(seq_exp_home: str):
+    """Validate maestro experiment setup using the nodeinfo tool.
+
+    nodeinfo will catch syntax errors, unset global resources, etc.
+    """
+
+    resource_dir = os.path.join(seq_exp_home, 'resources')
+
+    # The maestro_cap behaves such that *any* cfg/tsk/xml files in the
+    # template folder are copied into the current experiment folder,
+    # even if they aren't used in the specified flow.xml. These are
+    # generally benign, but will throw non-zero exit status from nodeinfo.
+    # The stderr from checking these nodes will start with:
+    #     'Unable to get to the specified node'.
+    # This can also be triggered for an arbitrary node that that
+    # doesn't exist (`nodeinfo -n path/made/up`), but this won't
+    # occur in this validation because only the nodes (file structure)
+    # that exists in the exp folder is checked.
+    err_startswith = 'Unable to get to the specified node'
+    nodeinfo_path = _get_exec_fullpath('nodeinfo')
+    maestro_env = _set_maestro_env(seq_exp_home)
+
+    allfiles = glob.glob(os.path.join(resource_dir, "**/*"), recursive=True)
+    exp_nodes = [os.path.splitext(os.path.relpath(f, start=resource_dir))[0] for f in allfiles if not os.path.basename(f).endswith('def') and not os.path.basename(f) == 'container.xml']
+
+    # there isn't clear/nice way to execute multiple shell commands
+    # (avoid shell=True or writing a temporary script), so loop over
+    # instead (might be inefficient; look into tempfile)
+    for node in exp_nodes:
+        cmd = ["nodeinfo", "-n", node]
+        try:
+            proc = subprocess.run(cmd, cwd=seq_exp_home, env=maestro_env, capture_output=True)
+            proc.check_returncode()
+        except subprocess.CalledProcessError as e:
+            stdout = proc.stdout.decode().strip()
+            stderr = proc.stderr.decode().strip()
+            if not stderr.startswith(err_startswith):
+                raise ChildProcessError(
+                    "Maestro validation error:\nSEQ_EXP_HOME={exp}\nCalled: {cmd}\n{stdout}\n{stderr}".format(
+                    exp=seq_exp_home, cmd=' '.join(proc.args),
+                    stdout=stdout, stderr=stderr
+                    )
+                )
 
 def _set_maestro_env(seq_exp_home: str):
     # set environment variables required by maestro - SEQ_EXP_HOME
