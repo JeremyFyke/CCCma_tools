@@ -671,7 +671,11 @@ def config_node_resource_file(filename: str, resources: dict, aliases: dict = No
     # variable, suggest to implement a check via `nodeinfo` instead.
     accepted_attributes = MaestroSequencerInterface._NODE_RESOURCE_BATCH_ATTRIBUTES
 
-    contents = ElementTree.parse(filename)
+    try:
+        contents = ElementTree.parse(filename)
+    except ElementTree.ParseError as e:
+        raise Exception(f'malformed resource file: {filename}') from e
+
     root = contents.getroot()
     if root.tag != 'NODE_RESOURCES':
         # confirm that this is the correct xml contents
