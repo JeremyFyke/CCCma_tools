@@ -277,65 +277,6 @@ class CompilerFactory:
                 del compiler_config['machine_specific']
         return compiler_config
 
-    @staticmethod
-    def process_compiler_appends(compiler_config: dict) -> dict:
-        """Process compiler-specific append options in the compiler configuration.
-
-        This function iterates over the compiler configuration dictionary to find
-        fields that have the 'APPEND' keyword. It appends the values specified under
-        'APPEND' to the relevant list in the configuration, if the key is present.
-        This functionality exists, because the 'machine_specific' compiler
-        flags dictionaries might start with an `APPEND` key, indicating the machine 
-        specific options should be appended to the default options, rather than wholesale
-        replacing them (which occurs if the dict is defined without starting with the
-        APPEND key)
-
-        Parameters:
-            compiler_config (dict): The compiler configuration dictionary to be processed.
-
-        Returns:
-            dict: The modified compiler configuration dictionary with appended values.
-
-        Notes:
-            This function is specifically designed to handle compiler-specific append
-            options in the configuration. It loops through the structure and looks for
-            fields that contain the 'APPEND' keyword, then appends the specified values
-            to the relevant lists. This approach helps avoid repetition in the JSON
-            configuration files and provides flexibility in configuring compiler options.
-
-        Example:
-            compiler_config = {
-                'fortran': {
-                    'FC': 'ifort',
-                    'FFLAGS': {
-                        'DEFAULT': ['-O2'],
-                        'APPEND': {
-                            'DEFAULT': ['-g'],
-                            'OPENMP': ['-fopenmp']
-                        }
-                    }
-                }
-            }
-            processed_config = process_compiler_appends(compiler_config)
-            # The 'FFLAGS' list for 'DEFAULT' would now contain ['-O2', '-g'],
-            # and the 'FFLAGS' list for 'OPENMP' would contain ['-fopenmp'].
-        """
-        for language, lang_config in compiler_config.items():
-            if isinstance(lang_config, collections.abc.MutableMapping):
-                for option, values in lang_config.items():
-                    if isinstance(values, collections.abc.MutableMapping):
-                        option_keys = values.keys()
-                        if "APPEND" in option_keys:
-                            for k, v in values['APPEND'].items():
-                                if k in option_keys:
-                                    values[k] += v
-                                elif "DEFAULT" in option_keys:
-                                    values['DEFAULT'] += v
-                                else:
-                                    print(f"Nowhere found to append {k}")
-                            del values['APPEND']
-        return compiler_config
-
 class SequencingFactory:
     '''Class containing methods to instantiate an instance of Sequencing.
     Like for machines, several parsing functions are required and encapsulated here.
