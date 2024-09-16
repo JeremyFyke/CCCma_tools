@@ -221,7 +221,6 @@ class CompilerFactory:
         
         compiler_config = db.get_parsed_config('compilers', compiler_name)
         compiler_config = CompilerFactory.apply_machine_specific_compiler_opts(compiler_config, machine.name)
-        compiler_config = CompilerFactory.process_compiler_appends(compiler_config)
         return Compiler(name=compiler_name, parameters=compiler_config)
 
     @staticmethod
