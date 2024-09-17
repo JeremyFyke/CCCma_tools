@@ -61,12 +61,21 @@ class Machine:
     # So whether this is an OK approach, or if the actual contents of
     # parameters should be more explicitly resolved as class variables
     # is a good question (also see below).
+    def assert_compiler_supported(self, compiler_name: str):
+        supported_compilers = self.parameters.get('supported_compilers', [])
+        if not supported_compilers:
+            raise ValueError("No supported_compilers found in machine configuration")
+        if compiler_name not in supported_compilers:
+            supported_compilers_str = ', '.join(supported_compilers)
+            raise ValueError(f"Compiler {compiler_name} not in supported_compilers ({supported_compilers_str})")
+
     def get_default_compiler(self) -> str:
         """Retrieve the default compiler from the machine configuration"""
-        compilers = self.parameters.get('compilers', [])
-        if not compilers:
-            raise ValueError("No compilers found in machine configuration")
-        return compilers[0]
+        compiler_profile_name = self.parameters.get('compiler')
+        if compiler_profile_name is None:
+            raise ValueError('"compiler" must be set in machine configuration')
+        self.assert_compiler_supported(compiler_profile_name)
+        return compiler_profile_name
 
     def get_default_sequencer(self) -> str:
         """Retrieve the default compiler from the machine configuration"""
@@ -213,14 +222,13 @@ class CompilerFactory:
     '''
     @staticmethod
     def create_from_database(db: ConfigDatabase, machine: Machine, compiler_name: str = None):
-        compiler_name = compiler_name or CompilerFactory.get_default_compiler(machine)
-        compiler_configs = db.get_config('compilers')
-        if compiler_name not in compiler_configs.keys():
-            valid_compilers = ','.join(compiler_configs.keys())
-            raise NameError(f'Compiler {compiler_name} not in compiler list ({valid_compilers})')
-        
+
+        if compiler_name is None or compiler_name == '':   # FIXME temp check '', refactor create_configuration required
+            compiler_name = CompilerFactory.get_default_compiler(machine)
+        else:
+            machine.assert_compiler_supported(compiler_name)
         compiler_config = db.get_parsed_config('compilers', compiler_name)
-        compiler_config = CompilerFactory.apply_machine_specific_compiler_opts(compiler_config, machine.name)
+
         return Compiler(name=compiler_name, parameters=compiler_config)
 
     @staticmethod
@@ -644,7 +652,7 @@ if __name__ == "__main__":
 
     CONFIG_FILE_PATH = 'test-configuration.json'
     config_manager.save_configuration(configuration, CONFIG_FILE_PATH)
-    
+
     # Check that what is loaded == what is saved
     loaded_configuration = config_manager.load_configuration(CONFIG_FILE_PATH)
 
