@@ -126,8 +126,8 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
 
     if setup_params["fetch_method"] in ["copy", "link"]:
         print(
-            f"\n\n**NOTE**: When fetch_method is copy or link, the ver is ignored."
-            f" imsi uses the local path provided from to repo instead of a git branch."
+            f"\n\n**NOTE**: When --fetch_method is copy or link, --ver is ignored."
+            f" imsi uses the local path provided from --repo instead of a git branch."
         )
 
     # Everything above this could be extracted to an "external" setup command, while everything else
