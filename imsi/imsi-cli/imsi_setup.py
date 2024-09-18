@@ -40,7 +40,7 @@ def log_setup_file(setup_path: Path, args: dict):
 )
 @click.option(
     "--ver",
-    default="develop_canesm",
+    default=None,
     help="Version of the code to clone (commit, branch, tag...",
 )
 @click.option(
@@ -95,6 +95,15 @@ def setup(
 ) -> None:
     "See imsi setup --help for more information"
     setup_path = Path(os.getenv("WRK_DIR", runid)).resolve()  # used for logging
+
+    if fetch_method in ["copy", "link"] and ver is not None:
+        raise ValueError(
+            f"\n\n**ERROR**: When --fetch_method is copy or link, --ver cannot be specified."
+        )
+    elif fetch_method == "clone" and ver is None:
+        raise ValueError(
+            f"\n\n**ERROR**: When --fetch_method is clone, --ver must be specified."
+        )
 
     def setup_ui_manager(repo_path: str, fetch_method: str, original_setup_params: dict = None):
         imsi_path = Path(repo_path) / ctx.obj["imsi_subtree_src"]

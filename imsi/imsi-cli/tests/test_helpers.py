@@ -1,6 +1,6 @@
 import socket
 import subprocess
-
+import imsi_setup
 
 # Function to check if a host is available
 def is_host_available(host: str, port: int = 22, timeout: int = 5) -> bool:
@@ -14,7 +14,7 @@ def is_host_available(host: str, port: int = 22, timeout: int = 5) -> bool:
 
 
 def branch():
-    return "develop_canesm"
+    return "imsi-integration"
 
 def repo():
     repos = {
@@ -33,4 +33,17 @@ def run_imsi_setup(repo, test_branch, fetch_method="clone", runid="test-imsi-run
         f"imsi setup --fetch_method={fetch_method} --repo={repo} --ver={test_branch} "
         f"--exp=cmip6-piControl --model=canesm51_p1 --seq=maestro --runid={runid}"
     )
-    subprocess.run(test_run, shell=True)
+    result = subprocess.run(test_run, shell=True, capture_output=True, text=True)
+
+    if "ValueError" in result.stderr:
+        raise ValueError(result.stderr)
+
+def run_imsi_setup_ver_none(repo, fetch_method="copy", runid="test-imsi-run"):
+    test_run = (
+        f"imsi setup --fetch_method={fetch_method} --repo={repo} "
+        f"--exp=cmip6-piControl --model=canesm51_p1 --seq=maestro --runid={runid}"
+    )
+    result = subprocess.run(test_run, shell=True, capture_output=True, text=True)
+
+    if "ValueError" in result.stderr:
+        raise ValueError(result.stderr)
