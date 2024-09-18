@@ -4,7 +4,7 @@ import shutil
 from pathlib import Path
 import logging
 import os
-from test_helpers import branch, repo, run_imsi_setup
+from test_helpers import branch, repo, run_imsi_setup, run_imsi_setup_ver_none
 
 logger = logging.getLogger(__name__)
 
@@ -53,9 +53,8 @@ def test_setup_copy(_repo, _test_branch, cleanup, cleanup_repo):
     subprocess.run(checkout_branch, cwd=clone_location, shell=True)
     assert clone_location.exists(), "directory not properly cloned!"
 
-    run_imsi_setup(
+    run_imsi_setup_ver_none(
         clone_location.resolve(),
-        _test_branch,
         fetch_method="copy",
         runid=runid,
     )
@@ -75,9 +74,8 @@ def test_setup_symlink(_repo, _test_branch, cleanup, cleanup_repo):
     subprocess.run(checkout_branch, cwd=clone_location, shell=True)
     assert clone_location.exists(), "directory not properly cloned!"
 
-    run_imsi_setup(
+    run_imsi_setup_ver_none(
         clone_location.resolve(),
-        _test_branch,
         fetch_method="link",
         runid=runid,
     )
@@ -100,3 +98,21 @@ def test_setup_and_config_workdir(_repo, _test_branch, cleanup, cleanup_repo):
     assert (Path(runid) / "src"/ "CCCma_tools" / "imsi").exists()
     assert (Path(runid) / "src"/ "imsi-config" / "imsi-src").exists()  # symlink
     assert (Path(runid) / ".imsi-setup.log").exists()
+
+def test_invalid_setup_clone(_repo, cleanup, cleanup_repo):
+    # Version is not specified but fetch_method is clone
+    runid = "tst-default"
+    with pytest.raises(ValueError):
+        run_imsi_setup_ver_none(_repo, runid=runid, fetch_method="clone")
+
+def test_invalid_setup_copy(_repo, _test_branch, cleanup, cleanup_repo):
+    # Version is specified but fetch_method is copy
+    runid = "tst-default"
+    with pytest.raises(ValueError):
+        run_imsi_setup(_repo, _test_branch, runid=runid, fetch_method="copy")
+
+def test_invalid_setup_link(_repo, _test_branch, cleanup, cleanup_repo):
+    # Version is specified but fetch_method is link
+    runid = "tst-default"
+    with pytest.raises(ValueError):
+        run_imsi_setup(_repo, _test_branch, runid=runid, fetch_method="link")

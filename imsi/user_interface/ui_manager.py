@@ -120,15 +120,9 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
        "flow_name": flow
     }
 
-    if original_setup_params: # this essentially signals if the imsi-cli was called with clone
+    if original_setup_params:
         # this supplies the correct original cli info to the params dict
         setup_params.update(original_setup_params)
-
-    if setup_params["fetch_method"] in ["copy", "link"]:
-        print(
-            f"\n\n**NOTE**: When --fetch_method is copy or link, --ver is ignored."
-            f" imsi uses the local path provided from --repo instead of a git branch."
-        )
 
     # Everything above this could be extracted to an "external" setup command, while everything else
     # could in theory come from within the repo, ala current setup/adv-setup. Not sure how to manage
