@@ -22,10 +22,17 @@ def cli(ctx: click.Context, force: bool) -> None:
     is_work_dir_env_set = os.getenv("WRK_DIR") is not None
     is_setup_called = ctx.invoked_subcommand == "setup"
 
-    if not any([is_user_in_setup_dir, is_work_dir_env_set, is_setup_called]):
-        logger = logging.getLogger(__name__)
+    logger = logging.getLogger(__name__)
+
+    if is_work_dir_env_set and not (Path(os.getenv("WRK_DIR")) / "src").exists():
         logger.error(
-            "⚠️ 'src' directory not found! This is likely caused by:\n"
+            f"⚠️  $WRK_DIR = {os.getenv('WRK_DIR')} is not a valid imsi directory. Please check the path and try again."
+        )
+        exit(1)
+
+    if not any([is_user_in_setup_dir, is_work_dir_env_set, is_setup_called]):
+        logger.error(
+            "⚠️  src directory not found! This is likely caused by:\n"
             "1. You are not currently in your setup directory or one hasn't been created.\n"
             "    or \n"
             "2. The environment variable WRK_DIR is not set to the correct directory."
@@ -33,7 +40,7 @@ def cli(ctx: click.Context, force: bool) -> None:
         exit(1)
 
     if is_work_dir_env_set and is_user_in_setup_dir:
-        print(f"\n\n**WARNING**: Both WRK_DIR and src directory found. Defaulting to src at {Path('.').resolve()}\n")
+        logger.warning(f"\n\n**WARNING**: Both WRK_DIR and src directory found. Defaulting to src at {Path('.').resolve()}\n")
 
     wrk_dir = Path(os.getenv("WRK_DIR", "."))
 
