@@ -17,18 +17,12 @@ def cli(ctx: click.Context, force: bool) -> None:
     """
     Entry point for imsi CLI.
     """
-    wrk_dir = Path(os.getenv("WRK_DIR", "."))
 
-    ctx.ensure_object(dict)
-    # These context objects simply store these variables
-    # and pass them to downstream click commands
-    ctx.obj["force"] = force
-    ctx.obj["src"] = wrk_dir / "src"
-    ctx.obj["imsi_subtree_src"] = Path("imsi-config") / "imsi-src"
-    ctx.obj["imsi_src_path"] = ctx.obj["src"] / ctx.obj["imsi_subtree_src"]
+    is_user_in_setup_dir = Path("./src").exists()
+    is_work_dir_env_set = os.getenv("WRK_DIR") is not None
+    is_setup_called = ctx.invoked_subcommand == "setup"
 
-    if ctx.invoked_subcommand != "setup" and not ctx.obj["src"].exists():
-        # general logger
+    if not any([is_user_in_setup_dir, is_work_dir_env_set, is_setup_called]):
         logger = logging.getLogger(__name__)
         logger.error(
             "⚠️ 'src' directory not found! This is likely caused by:\n"
@@ -38,13 +32,28 @@ def cli(ctx: click.Context, force: bool) -> None:
         )
         exit(1)
 
+    if is_work_dir_env_set and is_user_in_setup_dir:
+        print(f"\n\n**WARNING**: Both WRK_DIR and src directory found. Defaulting to src at {Path('.').resolve()}\n")
+
+    wrk_dir = Path(os.getenv("WRK_DIR", "."))
+
+    # override with current working directory if in setup dir or setup is called
+    if is_user_in_setup_dir or is_setup_called:
+        wrk_dir = Path(".")
+    
+    ctx.ensure_object(dict)
+    # These context objects simply store these variables
+    # and pass them to downstream click commands
+    ctx.obj["force"] = force
+    ctx.obj["src"] = wrk_dir / "src"
+    ctx.obj["imsi_subtree_src"] = Path("imsi-config") / "imsi-src"
+    ctx.obj["imsi_src_path"] = ctx.obj["src"] / ctx.obj["imsi_subtree_src"]
+
     if ctx.invoked_subcommand != "setup":
         # a separate setup log is created within the setup function.
         logger = imsi_logger.setup_logger(__name__, log_path=wrk_dir)
         logger.info(f"imsi {ctx.invoked_subcommand} invoked")
 
-
-# Add commands to the CLI group
 commands = [setup, config, reload, build, submit, list, set]
 for command in commands:
     cli.add_command(command)
