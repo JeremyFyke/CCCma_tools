@@ -71,9 +71,9 @@ class Machine:
 
     def get_default_compiler(self) -> str:
         """Retrieve the default compiler from the machine configuration"""
-        compiler_profile_name = self.parameters.get('compiler')
+        compiler_profile_name = self.parameters.get('default_compiler')
         if compiler_profile_name is None:
-            raise ValueError('"compiler" must be set in machine configuration')
+            raise ValueError('"default_compiler" must be set in machine configuration')
         self.assert_compiler_supported(compiler_profile_name)
         return compiler_profile_name
 
@@ -235,55 +235,6 @@ class CompilerFactory:
     def get_default_compiler(machine: Machine) -> str:
         """Retrieve the default compiler from the machine configuration"""
         return machine.get_default_compiler()
-
-    @staticmethod
-    def apply_machine_specific_compiler_opts(compiler_config: dict, machine_name: str) -> dict:
-        """Apply machine-specific compiler options to the compiler configuration.
-
-        This function applies machine-specific compiler options to the given compiler
-        configuration dictionary based on the specified machine name. If machine-specific
-        overrides are found in the compiler configuration for the given machine name, they
-        are applied to the compiler configuration dictionary, and the 'machine_specific'
-        key is removed from the resulting dictionary.
-
-        Parameters:
-            compiler_config (dict): The compiler configuration dictionary.
-            machine_name (str): The name of the machine for which machine-specific
-                compiler options are to be applied.
-
-        Returns:
-            dict: The compiler configuration dictionary with machine-specific options
-            applied, if available.
-
-        Example:
-            compiler_config = {
-                'fortran': {
-                    'FC': 'ifort',
-                    'FFLAGS': {
-                        'DEFAULT': ['-O2'],
-                    },
-                },
-                'machine_specific': {
-                    'my_machine': {
-                        'fortran': {
-                            'FFLAGS': {
-                                'DEFAULT': ['-O3', '-xHOST'],
-                            },
-                        },
-                    },
-                },
-            }
-            machine_name = 'my_machine'
-            applied_config = apply_machine_specific_compiler_opts(compiler_config, machine_name)
-            # applied_config['fortran']['FFLAGS']['DEFAULT'] would now contain ['-O3', '-xHOST']
-        """
-        if 'machine_specific' in compiler_config:
-            machine_specifics = compiler_config['machine_specific']
-            if machine_name in machine_specifics:
-                machine_specific_overrides = parse_config_inheritance(machine_specifics,machine_name) # I think no deep copy need as compiler_config is already a copy (not db original)
-                compiler_config = update(compiler_config, machine_specific_overrides)
-                del compiler_config['machine_specific']
-        return compiler_config
 
 class SequencingFactory:
     '''Class containing methods to instantiate an instance of Sequencing.
