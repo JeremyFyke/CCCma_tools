@@ -61,26 +61,35 @@ class Machine:
     # So whether this is an OK approach, or if the actual contents of
     # parameters should be more explicitly resolved as class variables
     # is a good question (also see below).
+    def assert_compiler_supported(self, compiler_name: str):
+        supported_compilers = self.parameters.get('supported_compilers', [])
+        if not supported_compilers:
+            raise ValueError("No supported_compilers found in machine configuration")
+        if compiler_name not in supported_compilers:
+            supported_compilers_str = ', '.join(supported_compilers)
+            raise ValueError(f"Compiler {compiler_name} not in supported_compilers ({supported_compilers_str})")
+
     def get_default_compiler(self) -> str:
         """Retrieve the default compiler from the machine configuration"""
-        compilers = self.parameters.get('compilers', [])
-        if not compilers:
-            raise ValueError("No compilers found in machine configuration")
-        return compilers[0]
-    
+        compiler_profile_name = self.parameters.get('default_compiler')
+        if compiler_profile_name is None:
+            raise ValueError('"default_compiler" must be set in machine configuration')
+        self.assert_compiler_supported(compiler_profile_name)
+        return compiler_profile_name
+
     def get_default_sequencer(self) -> str:
         """Retrieve the default compiler from the machine configuration"""
         sequencers = self.parameters.get('sequencers', [])
         if not sequencers:
             raise ValueError("No seqeuncers found in machine configuration")
         return sequencers[0]
-    
+
     def get_default_sequencing_suffix(self) -> str:
         """Retrieve the default sequencing suffix from the machine configuration"""
         flow = self.parameters.get('default_sequencing_suffix')
         if not flow:
             raise ValueError("No default_sequencing_suffix found in machine configuration")
-        return flow   
+        return flow
 
 @dataclass
 class Compiler:
@@ -122,12 +131,12 @@ class Utilities:
 class ConfigDatabase(ABC):
     '''Defines an abstract interface for a config DB
        This might be useful if in the future different DBs could be used.
-       For instance there could be an sqlite or xml based db instead of json, 
+       For instance there could be an sqlite or xml based db instead of json,
        which is why the ConfigDatabase abstraction is in place, allowing future
        flexibility (Open for expansion, closed for change principle)
 
-       The interface defines two "get" methods which return a dictionary of the 
-       config      
+       The interface defines two "get" methods which return a dictionary of the
+       config
     '''
     @abstractmethod
     def get_config(self, config_name: str) -> Dict:
@@ -145,7 +154,7 @@ class ConfigDatabase(ABC):
 
 class JsonConfigDatabase(ConfigDatabase):
     '''A specific implementation of a ConfigDatabase, which reads the inputs from a hierachy
-       of json files. 
+       of json files.
     '''
     def __init__(self, imsi_config_path):
         self.imsi_config_path = imsi_config_path
@@ -213,129 +222,19 @@ class CompilerFactory:
     '''
     @staticmethod
     def create_from_database(db: ConfigDatabase, machine: Machine, compiler_name: str = None):
-        compiler_name = compiler_name or CompilerFactory.get_default_compiler(machine)
-        compiler_configs = db.get_config('compilers')
-        if compiler_name not in compiler_configs.keys():
-            valid_compilers = ','.join(compiler_configs.keys())
-            raise NameError(f'Compiler {compiler_name} not in compiler list ({valid_compilers})')
-        
+
+        if compiler_name is None or compiler_name == '':   # FIXME temp check '', refactor create_configuration required
+            compiler_name = CompilerFactory.get_default_compiler(machine)
+        else:
+            machine.assert_compiler_supported(compiler_name)
         compiler_config = db.get_parsed_config('compilers', compiler_name)
-        compiler_config = CompilerFactory.apply_machine_specific_compiler_opts(compiler_config, machine.name)
-        compiler_config = CompilerFactory.process_compiler_appends(compiler_config)
+
         return Compiler(name=compiler_name, parameters=compiler_config)
 
     @staticmethod
     def get_default_compiler(machine: Machine) -> str:
         """Retrieve the default compiler from the machine configuration"""
         return machine.get_default_compiler()
-    
-    @staticmethod
-    def apply_machine_specific_compiler_opts(compiler_config: dict, machine_name: str) -> dict:
-        """Apply machine-specific compiler options to the compiler configuration.
-
-        This function applies machine-specific compiler options to the given compiler
-        configuration dictionary based on the specified machine name. If machine-specific
-        overrides are found in the compiler configuration for the given machine name, they
-        are applied to the compiler configuration dictionary, and the 'machine_specific'
-        key is removed from the resulting dictionary.
-
-        Parameters:
-            compiler_config (dict): The compiler configuration dictionary.
-            machine_name (str): The name of the machine for which machine-specific
-                compiler options are to be applied.
-
-        Returns:
-            dict: The compiler configuration dictionary with machine-specific options
-            applied, if available.
-
-        Example:
-            compiler_config = {
-                'fortran': {
-                    'FC': 'ifort',
-                    'FFLAGS': {
-                        'DEFAULT': ['-O2'],
-                    },
-                },
-                'machine_specific': {
-                    'my_machine': {
-                        'fortran': {
-                            'FFLAGS': {
-                                'DEFAULT': ['-O3', '-xHOST'],
-                            },
-                        },
-                    },
-                },
-            }
-            machine_name = 'my_machine'
-            applied_config = apply_machine_specific_compiler_opts(compiler_config, machine_name)
-            # applied_config['fortran']['FFLAGS']['DEFAULT'] would now contain ['-O3', '-xHOST']
-        """
-        if 'machine_specific' in compiler_config:
-            machine_specifics = compiler_config['machine_specific']
-            if machine_name in machine_specifics:
-                machine_specific_overrides = parse_config_inheritance(machine_specifics,machine_name) # I think no deep copy need as compiler_config is already a copy (not db original)
-                compiler_config = update(compiler_config, machine_specific_overrides)
-                del compiler_config['machine_specific']
-        return compiler_config
-
-    @staticmethod
-    def process_compiler_appends(compiler_config: dict) -> dict:
-        """Process compiler-specific append options in the compiler configuration.
-
-        This function iterates over the compiler configuration dictionary to find
-        fields that have the 'APPEND' keyword. It appends the values specified under
-        'APPEND' to the relevant list in the configuration, if the key is present.
-        This functionality exists, because the 'machine_specific' compiler
-        flags dictionaries might start with an `APPEND` key, indicating the machine 
-        specific options should be appended to the default options, rather than wholesale
-        replacing them (which occurs if the dict is defined without starting with the
-        APPEND key)
-
-        Parameters:
-            compiler_config (dict): The compiler configuration dictionary to be processed.
-
-        Returns:
-            dict: The modified compiler configuration dictionary with appended values.
-
-        Notes:
-            This function is specifically designed to handle compiler-specific append
-            options in the configuration. It loops through the structure and looks for
-            fields that contain the 'APPEND' keyword, then appends the specified values
-            to the relevant lists. This approach helps avoid repetition in the JSON
-            configuration files and provides flexibility in configuring compiler options.
-
-        Example:
-            compiler_config = {
-                'fortran': {
-                    'FC': 'ifort',
-                    'FFLAGS': {
-                        'DEFAULT': ['-O2'],
-                        'APPEND': {
-                            'DEFAULT': ['-g'],
-                            'OPENMP': ['-fopenmp']
-                        }
-                    }
-                }
-            }
-            processed_config = process_compiler_appends(compiler_config)
-            # The 'FFLAGS' list for 'DEFAULT' would now contain ['-O2', '-g'],
-            # and the 'FFLAGS' list for 'OPENMP' would contain ['-fopenmp'].
-        """
-        for language, lang_config in compiler_config.items():
-            if isinstance(lang_config, collections.abc.MutableMapping):
-                for option, values in lang_config.items():
-                    if isinstance(values, collections.abc.MutableMapping):
-                        option_keys = values.keys()
-                        if "APPEND" in option_keys:
-                            for k, v in values['APPEND'].items():
-                                if k in option_keys:
-                                    values[k] += v
-                                elif "DEFAULT" in option_keys:
-                                    values['DEFAULT'] += v
-                                else:
-                                    print(f"Nowhere found to append {k}")
-                            del values['APPEND']
-        return compiler_config
 
 class SequencingFactory:
     '''Class containing methods to instantiate an instance of Sequencing.
@@ -356,21 +255,21 @@ class SequencingFactory:
 
         # This is the sequencer specific content (encapsulate in a function)
         sequencing_config['sequencer'] = SequencingFactory.set_sequencer_config(
-                                                                    sequencer_name=sequencer_name, 
-                                                                    sequencers=sequencing_configs['sequencers'], 
+                                                                    sequencer_name=sequencer_name,
+                                                                    sequencers=sequencing_configs['sequencers'],
                                                                     machine_name=machine.name
                                                                     )
 
         # Set default flow if it is not defined
-        flow_name = flow_name or SequencingFactory.determine_default_flow(model_config, sequencer_name, 
-                               sequencing_config['sequencer'].get('baseflows'), 
-                               flows=sequencing_configs['sequencing_flow'], 
+        flow_name = flow_name or SequencingFactory.determine_default_flow(model_config, sequencer_name,
+                               sequencing_config['sequencer'].get('baseflows'),
+                               flows=sequencing_configs['sequencing_flow'],
                                machine=machine)
-        
+
         sequencing_config['sequencing_flow'] =  SequencingFactory.set_flow_config(
-            flow_name=flow_name, 
-            flows=sequencing_configs['sequencing_flow'], 
-            sequencer_name=sequencer_name, 
+            flow_name=flow_name,
+            flows=sequencing_configs['sequencing_flow'],
+            sequencer_name=sequencer_name,
             sequencer_config=sequencing_config['sequencer'],
             machine=machine,
             model_config=model_config)
@@ -382,7 +281,7 @@ class SequencingFactory:
         except:
             raise KeyError("Error is setting sequencer_config, using the flow name: {flow_name}. Is the flow_name valid?")
         return Sequencing(parameters=sequencing_config)
-   
+
     @staticmethod
     def verify_sequencing_structure(sequencing_config: dict):
         '''
@@ -396,7 +295,7 @@ class SequencingFactory:
                                 "provided, but is a required element")
 
     @staticmethod
-    def determine_default_flow(model_config: str, sequencer_name: str, 
+    def determine_default_flow(model_config: str, sequencer_name: str,
                                sequencer_baseflows: dict, flows, machine: Machine):
         """Get the default sequencing flow, which handles the selected model_config, and
            also has configuration support for the selected sequencer and machine.
@@ -409,7 +308,7 @@ class SequencingFactory:
             raise KeyError(f"The selected model configuration: {model_config} is not supported by "
                            f"available workflows of the selected sequencer: {sequencer_name}. "
                            f"Supported model configurations are: {supported_model_configs}")
-        
+
         # All baseflows for this sequencer, and this model_config
         base_flows = sequencer_baseflows[model_config].keys()
 
@@ -429,45 +328,45 @@ class SequencingFactory:
                        f"Machine specific version(s) for {platform_sequencing_default_suffix} are "
                         "not implemented but required."
                        )
-        
+
     @staticmethod
     def get_default_sequencing_suffix(machine: Machine):
         """Get the default sequencer defined in the machine config??"""
         return machine.get_default_sequencing_suffix()
-        
+
     @staticmethod
     def get_default_sequencer(machine: Machine):
         """Get the default sequencer defined in the machine config??"""
         return machine.get_default_sequencer()
-    
+
     @staticmethod
     def set_sequencer_config(sequencer_name: str, sequencers: dict, machine_name: str):
         # This is the sequencer specific content (encapsulate in a function)
         if sequencer_name not in sequencers:
             supported_sequencers = ', '.join(sequencers.keys())
             raise KeyError(f"Selected sequencer {sequencer_name} not in list of configured sequencers {supported_sequencers}")
-        
+
         sequencer_config = parse_config_inheritance(sequencers, sequencer_name)
 
         # Validation
         if "supported_machines" not in sequencer_config:
             raise KeyError(f"No 'supported_machines' field in sequencer definition for {sequencer_name}")
         if machine_name not in sequencer_config.get("supported_machines"):
-            supported_machines = ', '.join(sequencer_config.get("supported_machines")) 
-            raise KeyError(f"Machine {machine_name} not listed as supported by sequencer {sequencer_name}. " 
+            supported_machines = ', '.join(sequencer_config.get("supported_machines"))
+            raise KeyError(f"Machine {machine_name} not listed as supported by sequencer {sequencer_name}. "
                            f"Supported machines for {sequencer_name} are {supported_machines}. "
                             "Either change machine or sequencer.")
         if not sequencer_config or "baseflows" not in sequencer_config:
             raise ValueError(f"The sequencer config for {sequencer_name} does not contain a 'baseflows' definition")
-        
+
         return sequencer_config
-    
+
     @staticmethod
-    def set_flow_config(flow_name: str, flows: dict, sequencer_name: str, 
+    def set_flow_config(flow_name: str, flows: dict, sequencer_name: str,
                         sequencer_config: dict, machine: Machine, model_config: str):
         if flow_name not in flows:
             supported_flows = ', '.join(flows.keys())
-            raise KeyError(f"Selected sequencing flow {flow_name} not in list of configured flows:"  
+            raise KeyError(f"Selected sequencing flow {flow_name} not in list of configured flows:"
                            f"{supported_flows}")
         flow_config = parse_config_inheritance(flows, flow_name)
 
@@ -476,13 +375,13 @@ class SequencingFactory:
             raise ValueError("The flow configuration for flow {flow_name} is not valid "
                              "or does not contain the required 'base_flow'")
         base_flow = flow_config.get("base_flow")
-        
+
         if base_flow not in sequencer_config["baseflows"][model_config]:
              supported_base_flows = ', '.join(sequencer_config["baseflows"][model_config].keys())
              raise ValueError(f"The sequencer config for {sequencer_name} does not contain a "
                               f"flow definition for flow: {flow_name}. Supported (base) flows are: {supported_base_flows}")
         return flow_config
-    
+
 class ExperimentFactory:
     '''Class containing methods to instantiate an instance of Experiment.
     On particular check that the model and experiment are consistent
@@ -502,15 +401,15 @@ class ExperimentFactory:
                                  f"selected model: {model_name} is not supported. Valid "
                                  f"models for this experiments are: {supported_models} ")
         return Experiment(name=experiment_name, parameters=experiment_data)
-    
+
 @dataclass
 class Configuration:
-    '''Container class that combines sub-configurations and serves as the goto reference 
+    '''Container class that combines sub-configurations and serves as the goto reference
        defining the configuration of a simulation.
 
     '''
     # maybe better to include model (header), experiment (header) and a new component object (merged)??
-    merged_model_experiment: dict 
+    merged_model_experiment: dict
     machine: Machine
     compiler: Compiler
     postproc: PostProcessing
@@ -518,7 +417,7 @@ class Configuration:
     utilities: Utilities
     sequencing: Sequencing
     # Add "output templates" of which "shell_params" could be one?
-    # This would avoid needing the DB downstream in shell_interface, and make the 
+    # This would avoid needing the DB downstream in shell_interface, and make the
     # Configuration complete.
 
     def __post_init__(self):
@@ -526,9 +425,10 @@ class Configuration:
         Used to specifically update defaults only for specific configs
         '''
         # For sequencing, we know we want to fill default time parameters
-        # with those from experiment. 
+        # with those from experiment.
         # We are handling similar replacements in shell_parameters in the shell
         # config. However, generalizing templates might be important (see #22)
+
         sequencing_dict = self.get_subconfig('sequencing')
         sequencing_dict = replace_curlies_in_dict(sequencing_dict, self.to_dict())
         self.sequencing = Sequencing(**sequencing_dict)
@@ -548,7 +448,7 @@ class Configuration:
             utilities=Utilities(**config_dict['utilities']),
             sequencing=Sequencing(**config_dict['sequencing']),
         )
-    
+
     def get_subconfig(self, config_name: str) -> Dict:
         selfdict = self.to_dict()
         if config_name in selfdict:
@@ -569,7 +469,7 @@ class Configuration:
             # each model would not be unique. So far, we only need to search for uniquely defined values.
             raise ValueError(f"Could not find a unique imsi definition of {key}")
         else:
-            return result.pop() 
+            return result.pop()
 
 class ConfigManager:
     '''This class is used to establish configuration objects, as well as save/load them for later use'''
@@ -577,11 +477,11 @@ class ConfigManager:
     def __init__(self, db: ConfigDatabase=None):
         self.db = db
 
-    def create_configuration(self, model_name:str, experiment_name: str, 
+    def create_configuration(self, model_name:str, experiment_name: str,
                              machine_name: str='', compiler_name: str='',
                              sequencer_name: str='', flow_name: str='',
                             **kwargs):
-        
+
         '''Create the individual instances of config elements and return a configuration composed of these'''
         # Capture all key=value pairs passed, filtering out "self" and kwargs (else it would be nested below a kwargs key)
         setup_params = {key: value for key, value in locals().items() if key != 'self' and key != 'kwargs'}
@@ -597,13 +497,13 @@ class ConfigManager:
         compiler = self.create_compiler(machine, compiler_name)
         setup_params = self.create_SetupParams(setup_params, machine) # improvable
         utilities = self.create_utilities()
-        sequencing = self.create_sequencing(machine, setup_params.parameters['sequencer_name'], flow_name, experiment)     
+        sequencing = self.create_sequencing(machine, setup_params.parameters['sequencer_name'], flow_name, experiment)
 
         # This is important. Combining the model and experiment configurations, with the experiment
         # values taking precedence in the case of overlap.
         merged_model_experiment = update(copy.deepcopy(model.parameters),
                                          copy.deepcopy(experiment.parameters))
-        
+
         # Create the postproc object, depending on the post_proc profile specified in model/experiment
         postproc_profile = merged_model_experiment.get('postproc_profile')
         postproc = self.create_postproc(postproc_profile)
@@ -611,37 +511,37 @@ class ConfigManager:
         # Probably a bad idea, and replaced/improved with postproc_profile concept.
         # Merge postproc with experiment postproc if present
         #if 'post-processing' in merged_model_experiment:
-        #    postproc.parameters = update(copy.deepcopy(postproc.parameters), 
+        #    postproc.parameters = update(copy.deepcopy(postproc.parameters),
         #                                    copy.deepcopy(merged_model_experiment['post-processing']))
-    
-        # This is almost certainly a bad idea too. Maybe a sequencing baseflow could be 
+
+        # This is almost certainly a bad idea too. Maybe a sequencing baseflow could be
         # specified in experiment? Gets tricky due to dimensions with machines / sequencers etc.
         # Merge sequencing with experiment sequencing if present
         #if 'sequencing' in merged_model_experiment:
-        #    sequencing.parameters = update(copy.deepcopy(sequencing.parameters), 
+        #    sequencing.parameters = update(copy.deepcopy(sequencing.parameters),
         #                                   copy.deepcopy(merged_model_experiment['sequencing']))
-        
-        return Configuration(merged_model_experiment, machine, compiler, postproc, 
+
+        return Configuration(merged_model_experiment, machine, compiler, postproc,
                              setup_params, utilities, sequencing)
 
     def create_experiment(self, experiment_name: str, model_name: str) -> Experiment:
         experiment_data = self.db.get_parsed_config('experiments', experiment_name)
         return ExperimentFactory.create_from_database(self.db, experiment_name, model_name)
-        
+
     def create_model(self, model_name: str) -> Model:
         model_data = self.db.get_parsed_config('models', model_name)
         return Model(name=model_name, parameters=model_data)
 
     def create_machine(self, machine_name: str = None) -> Machine:
         return MachineFactory.create_from_database(self.db, machine_name)
-    
+
     def create_compiler(self, machine: Machine, compiler_name: str = None) -> Compiler:
         return CompilerFactory.create_from_database(self.db, machine, compiler_name)
 
     def create_postproc(self, postproc_profile:str) -> PostProcessing:
         postproc_data = self.db.get_parsed_config('post-processing', postproc_profile)
         return PostProcessing(parameters=postproc_data)
-    
+
     def create_SetupParams(self, setup_params: Dict, machine: Machine) -> SetupParams:
         if 'sequencer_name' in setup_params:
             if not setup_params['sequencer_name']: # It is empty
@@ -652,10 +552,10 @@ class ConfigManager:
         utilities_data = copy.deepcopy(self.db.get_config('utility_config'))
         return Utilities(parameters=utilities_data)
 
-    def create_sequencing(self, machine: Machine, sequencer_name: str, flow_name: str, 
+    def create_sequencing(self, machine: Machine, sequencer_name: str, flow_name: str,
                           experiment: Experiment) -> Sequencing:
-        return SequencingFactory.create_from_database(self.db, machine=machine, 
-                                                      sequencer_name=sequencer_name, 
+        return SequencingFactory.create_from_database(self.db, machine=machine,
+                                                      sequencer_name=sequencer_name,
                                                       flow_name=flow_name,
                                                       model_config=experiment.parameters['model_config'])
 
@@ -703,7 +603,7 @@ if __name__ == "__main__":
 
     CONFIG_FILE_PATH = 'test-configuration.json'
     config_manager.save_configuration(configuration, CONFIG_FILE_PATH)
-    
+
     # Check that what is loaded == what is saved
     loaded_configuration = config_manager.load_configuration(CONFIG_FILE_PATH)
 
