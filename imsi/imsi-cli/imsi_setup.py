@@ -6,6 +6,7 @@ from pathlib import Path
 import functools
 import shutil
 import os
+import logging
 
 
 def construct_setup_command(**kwargs):
@@ -13,10 +14,17 @@ def construct_setup_command(**kwargs):
 
 
 def log_setup_file(setup_path: Path, args: dict):
-    logger = imsi_logger.setup_logger(__name__, log_name=setup_path / ".imsi-setup.log")
-    logger.info(f"🚀 IMSI setup for {args['runid']} 🚀")
+    logging.basicConfig(
+        filename=str(setup_path / ".imsi-setup.log"),
+        filemode="a",
+        datefmt="%Y-%m-%d %H:%M",
+        style="{",
+        format="{asctime} - {levelname} - {message}",
+        level=logging.DEBUG
+    )
+    logging.info(f"🚀 IMSI setup for {args['runid']} 🚀")
     setup_args = construct_setup_command(**args)
-    logger.info(f"{shutil.which('imsi')} setup {setup_args}")
+    logging.info(f"Setup command used: \n\t{shutil.which('imsi')} setup {setup_args}")
 
 
 @click.command()
@@ -32,7 +40,7 @@ def log_setup_file(setup_path: Path, args: dict):
 )
 @click.option(
     "--ver",
-    default="develop_canesm",
+    default=None,
     help="Version of the code to clone (commit, branch, tag...",
 )
 @click.option(
@@ -88,7 +96,16 @@ def setup(
     "See imsi setup --help for more information"
     setup_path = Path(os.getenv("WRK_DIR", runid)).resolve()  # used for logging
 
-    def setup_ui_manager(repo_path: str, fetch_method: str):
+    if fetch_method in ["copy", "link"] and ver is not None:
+        raise ValueError(
+            f"\n\n**ERROR**: When --fetch_method is copy or link, --ver cannot be specified."
+        )
+    elif fetch_method == "clone" and ver is None:
+        raise ValueError(
+            f"\n\n**ERROR**: When --fetch_method is clone, --ver must be specified."
+        )
+
+    def setup_ui_manager(repo_path: str, fetch_method: str, original_setup_params: dict = None):
         imsi_path = Path(repo_path) / ctx.obj["imsi_subtree_src"]
         sys.path.insert(0, str(Path(imsi_path).resolve()))
         try:
@@ -108,21 +125,31 @@ def setup(
             machine=machine,
             compiler=compiler,
             flow=flow,
+            original_setup_params=original_setup_params,
         )
 
     if fetch_method == "clone":
         with tempfile.TemporaryDirectory() as tmp_repo_src:
             path_tools.recursive_clone(repo, Path(tmp_repo_src), ver)
             path_tools.check_imsi_src(Path(tmp_repo_src) / ctx.obj["imsi_subtree_src"])
+            original_setup_params = {
+                "source_repo": repo,
+                "fetch_method": fetch_method,
+            }
             partial_setup = functools.partial(
                 setup_ui_manager,
-                tmp_repo_src,
-                "copy",
+                repo_path=tmp_repo_src,
+                fetch_method="copy",
+                original_setup_params=original_setup_params,
             )
             partial_setup()
 
     elif fetch_method in ["copy", "link"]:
-        partial_setup = functools.partial(setup_ui_manager, repo, fetch_method)
+        partial_setup = functools.partial(
+            setup_ui_manager,
+            repo_path=repo,
+            fetch_method=fetch_method,
+        )
         partial_setup()
 
     args = {

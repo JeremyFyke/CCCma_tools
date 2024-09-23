@@ -41,7 +41,7 @@ def check_runid(runid):
                           "Also, remember to make it short (<20chars) and unique to you"
                           "Examples: runid=ncs-tst-ctrl-01")
 
-def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, compiler=None, flow=None):
+def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, compiler=None, flow=None, original_setup_params=None):
     ''' 
     Create a run directory, clone in the source code, and checkout version ver  
     
@@ -73,7 +73,7 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
     # or options for where to put things. These might be in the user config
     # or machine config, or elsewhere.
     # In terms of dealing with cloning or not, having different paths might help to
-    # separate the source from the working directory.   
+    # separate the source from the working directory.
     check_runid(runid)
 
     if os.path.exists(runid):
@@ -119,12 +119,20 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
        "sequencer_name": seq,
        "flow_name": flow
     }
+
+    if original_setup_params:
+        # this supplies the correct original cli info to the params dict
+        setup_params.update(original_setup_params)
+
     # Everything above this could be extracted to an "external" setup command, while everything else
     # could in theory come from within the repo, ala current setup/adv-setup. Not sure how to manage
     # that in the context of python packaging though!
     configuration, db = create_imsi_configuration(imsi_config_path, setup_params)
     build_run_config_on_disk(configuration, db)
-    print(f"\nIMSI setup complete. You can now: \n\n\t\t cd {runid} \n")
+    print(
+        f"\nIMSI setup complete. You can now: \n\n\t\t cd {runid} \n"
+        f"to continue with configuration/compilation/submission, see:\n\t\t imsi -h"
+    )
 
 def create_imsi_configuration(imsi_config_path: str, setup_params: Dict) -> (cm.Configuration, cm.ConfigDatabase):
     '''Build and return configuration instance and config db given imsi_config_path
@@ -142,7 +150,7 @@ def create_imsi_configuration(imsi_config_path: str, setup_params: Dict) -> (cm.
 
     # Create a configuration based on user input from setup cli
     return (configuration, db)
-    
+
 def build_run_config_on_disk(configuration: cm.Configuration, db: cm.ConfigDatabase, force=False):     
     '''This actually creates the physical config directory on disk, and extracts/modifies various relevant files'''
     # Build the actual config directory with contents for this configuration
