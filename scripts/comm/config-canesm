@@ -381,6 +381,7 @@ function config_agcm_model_settings(){
     # handle other namelist parameters
     [[ -z $delt ]]                  || rpy.nml_set -f ${_nl_file} step/Step_dt=${delt}
     [[ -z $cplocn_l ]]              || rpy.nml_set -f ${_nl_file} canam_gem_cfgs/cplocn_l=${cplocn_l}
+    [[ -z $cpl_gtio_l ]]            || rpy.nml_set -f ${_nl_file} canam_gem_cfgs/cpl_gtio_l=${cpl_gtio_l}
     [[ -z $icsw ]]                  || rpy.nml_set -f ${_nl_file} freq_cfgs/icsw=${icsw}
     [[ -z $iclw ]]                  || rpy.nml_set -f ${_nl_file} freq_cfgs/iclw=${iclw}
     [[ -z $israd ]]                 || rpy.nml_set -f ${_nl_file} freq_cfgs/israd=${israd}
