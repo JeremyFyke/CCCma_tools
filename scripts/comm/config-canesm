@@ -192,7 +192,6 @@ function config_agcm_canam_settings(){
     mod_nl canam_settings    ntld            \
                              ntlk            \
                              ntwt            \
-                             initpool        \
                              lndcvrmod       \
                              lndcvr_offset   \
                              ioztyp          \
@@ -359,7 +358,6 @@ function config_agcm_gem_settings(){
     [[ -z ${_sortie_int} ]]      || rpy.nml_set -f ${_nl_file} out/Out3_postproc_fact=${_sortie_int}
     [[ -z ${_gem_out3_nbitg} ]]  || rpy.nml_set -f ${_nl_file} out/Out3_nbitg=${_gem_out3_nbitg:-16}
     [[ -z $cplocn_l ]]           || rpy.nml_set -f ${_nl_file} canam_gem_cfgs/cplocn_l=${cplocn_l}
-    [[ -z $agcm_river_routing ]] || rpy.nml_set -f ${_nl_file} canam_gem_cfgs/river_routing_l=${agcm_river_routing}
     [[ -z $biogeochem ]]         || rpy.nml_set -f ${_nl_file} canam_gem_cfgs/biogeochem_l=${biogeochem}
     return 0
 }
