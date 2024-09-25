@@ -37,17 +37,21 @@ class ImsiSimpleShellSequencerInterface(Sequencer):
         listings_dir = os.path.join(work_dir, 'listings')
         if not os.path.isdir(listings_dir):
             os.mkdir(listings_dir)
-    
+
+        sequencer_dir = configuration.get_unique_key_value('sequencer_dir')
+        if not os.path.isdir(sequencer_dir):
+            os.mkdir(sequencer_dir)
+
     def config(self, configuration: Configuration):
         """
         Write files needed for the imsi shell sequencer, including
         the `.simulation.time.state` file, and the submission files
         for the model and diagnostics.
         """
-        work_dir = configuration.get_unique_key_value('work_dir')
-        if not os.path.isdir(work_dir):
-            raise FileExistsError(f'The run working directory at {work_dir} does not exist')
-        os.chdir(work_dir)
+        sequencer_dir = configuration.get_unique_key_value('sequencer_dir')
+        if not os.path.isdir(sequencer_dir):
+            os.mkdir(sequencer_dir)
+        os.chdir(sequencer_dir)
 
         # Creates scheduler and SSS sequencer/job objects
         scheduler = create_scheduler(configuration.get_unique_key_value('scheduler'))
@@ -60,37 +64,25 @@ class ImsiSimpleShellSequencerInterface(Sequencer):
         shell_sequencer.configure()
 
         # Save this sequencer object for later resuse
-        work_dir = configuration.get_unique_key_value('work_dir')
-        if not os.path.isdir(work_dir):
-            raise FileExistsError(f'The run work directory at {work_dir} does not exist')
-
-        shell_sequencer.save_to_json(os.path.join(work_dir, '.iss.json'))
-
-        run_config_dir = configuration.get_unique_key_value('run_config_path')
-        if not os.path.isdir(run_config_dir):
-            raise FileExistsError(f'The run config directory at {run_config_dir} does not exist')
-        os.chdir(run_config_dir)
-
+        shell_sequencer.save_to_json(os.path.join(sequencer_dir, '.iss.json'))
 
         # These are files which need to be extracted. They are the pre-defined shell
         # scripts for running the model and diagnostics which SSS will source within its wrapper scripts.
         # Previously handled by $PATH, but perhaps this is more explicit
-        file_from=os.path.join(configuration.get_unique_key_value('imsi_config_path'),  
+        shutil.copyfile(os.path.join(configuration.get_unique_key_value('imsi_config_path'),  
                                      configuration.get_unique_key_value('model_run_script')
-                                     )
-        print(f"config path: {file_from}")
-        shutil.copyfile(file_from,
-                        configuration.get_unique_key_value('model_run_script')
+                                     ),
+                        os.path.basename(configuration.get_unique_key_value('model_run_script')) # the filename
                         )
         
         shutil.copyfile(os.path.join(configuration.get_unique_key_value('imsi_config_path'),  
                                      configuration.get_unique_key_value('diagnostic_run_script')
                                      ),
-                        configuration.get_unique_key_value('diagnostic_run_script')
+                        os.path.basename(configuration.get_unique_key_value('diagnostic_run_script')) # the filename
                         )   
     def submit(self, configuration: Configuration):
-        work_dir = configuration.get_unique_key_value('work_dir')
-        shell_sequencer = sss.SimpleShellSequencer.load_from_json(os.path.join(work_dir, '.iss.json'))
+        sequencer_dir = configuration.get_unique_key_value('sequencer_dir')
+        shell_sequencer = sss.SimpleShellSequencer.load_from_json(os.path.join(sequencer_dir, '.iss.json'))
         shell_sequencer.run()
 
 def create_shell_sequencer(configuration: Configuration, scheduler: Scheduler):
@@ -106,13 +98,12 @@ def create_shell_sequencer(configuration: Configuration, scheduler: Scheduler):
 
     return  sss.SimpleShellSequencer(
                 runid=configuration.get_unique_key_value('runid'), 
-                run_config_dir=configuration.get_unique_key_value('run_config_path'),          
+                run_config_dir=configuration.get_unique_key_value('run_config_path'),  
+                sequencer_config_dir=configuration.get_unique_key_value('sequencer_dir'),        
                 sequencing_scratch_dir=configuration.get_unique_key_value('scratch_dir'),
                 work_dir=configuration.get_unique_key_value('work_dir'),
                 scheduler=scheduler,            
-                scheduler_submission_command=extended_submission_command,
-                start_time=configuration.get_unique_key_value('start_time'), 
-                end_time=configuration.get_unique_key_value('end_time'),                 
+                scheduler_submission_command=extended_submission_command,              
             )
 
 def create_model_job(shell_sequencer: sss.SimpleShellSequencer, configuration: Configuration):
@@ -126,15 +117,16 @@ def create_model_job(shell_sequencer: sss.SimpleShellSequencer, configuration: C
     # directly without these classes. Perhaps they are useful, but to be reconsider if is is helpful or just uncecessary.
 
     return sss.SSSjob(
-        submission_script_fullpath=os.path.join(shell_sequencer.work_dir, 
+        submission_script_fullpath=os.path.join(shell_sequencer.sequencer_config_dir, 
                                                 f'imsi-submission-{shell_sequencer.runid}.sh'),
         job_identifier=f"canesm_{shell_sequencer.runid}",
-        user_script_to_source=f"{shell_sequencer.run_config_dir}/{configuration.get_unique_key_value('model_run_script')}",
+        user_script_to_source=f"{shell_sequencer.sequencer_config_dir}/{os.path.basename(configuration.get_unique_key_value('model_run_script'))}",
         directives=configuration.machine.parameters['batch_commands'].get('directives',''),#.get_unique_key_value('directives'), # super poorly labelled/handled
         listing_prefix=os.path.join(shell_sequencer.work_dir, 'listings', f"imsi_run_canesm_{shell_sequencer.runid}"),
-        dependencies=[f"{shell_sequencer.work_dir}/imsi-diagnostics-{shell_sequencer.runid}.sh"],
-        cycle_flag='MODEL_RESUBMIT',
-        time_counter='CURRENT_YEAR',
+        dependencies=[f"{shell_sequencer.sequencer_config_dir}/imsi-postproc-{shell_sequencer.runid}.sh"],
+        sequencing_dates_file=f"{os.path.join(configuration.get_unique_key_value('run_config_path'), 'model_submission_job_start-stop_dates')}",
+        tracking_file=f"{shell_sequencer.sequencer_config_dir}/.simulation.time.state",
+        time_counter='model-submission',
         clean_scratch=True
     )
 
@@ -147,24 +139,15 @@ def create_diag_job(shell_sequencer: sss.SimpleShellSequencer, configuration: Co
     # In a sense, this is thrashing the data. We could just meet the interface of generate_simple_shell_sequencing_content
     # directly without these classes. Perhaps they are useful, but to be reconsider if is is helpful or just uncecessary.
     return sss.SSSjob(
-        submission_script_fullpath=os.path.join(shell_sequencer.work_dir, 
-                                                f'imsi-diagnostics-{shell_sequencer.runid}.sh'),
-        job_identifier=f"diag_{shell_sequencer.runid}",
-        user_script_to_source=f"{shell_sequencer.run_config_dir}/{configuration.get_unique_key_value('diagnostic_run_script')}",
+        submission_script_fullpath=os.path.join(shell_sequencer.sequencer_config_dir, 
+                                                f'imsi-postproc-{shell_sequencer.runid}.sh'),
+        job_identifier=f"post-processing_{shell_sequencer.runid}",
+        user_script_to_source=f"{shell_sequencer.sequencer_config_dir}/{os.path.basename(configuration.get_unique_key_value('diagnostic_run_script'))}",
         directives=configuration.machine.parameters['batch_commands'].get('diag_directives',''),# configuration.get_unique_key_value('directives'), # Was relying on default directives before. Need diag directives.
         listing_prefix=os.path.join(shell_sequencer.work_dir, 'listings', f"imsi_diag_canesm_{shell_sequencer.runid}"),
         dependencies=None,
-        cycle_flag='DIAG_RESUBMIT',
-        time_counter='DIAG_YEAR',
+        sequencing_dates_file=f"{os.path.join(configuration.get_unique_key_value('run_config_path'), 'postproc_submission_job_start-stop_dates')}",
+        tracking_file=f"{shell_sequencer.sequencer_config_dir}/.simulation.time.state",
+        time_counter='post-processing',
         clean_scratch=True
     )
-
-#def write_run_cmd_file(run_commands):
-#    """Only for testing. Should potentially be put directly into the run file?
-#    """
-#    with open(f'imsi-model-run.sh', 'w') as f:
-#        f.write("#!/bin/bash\n")
-#        for cmd in run_commands:
-#            f.write(f"{cmd}\n")
-#    st = os.stat('imsi-model-run.sh')
-#    os.chmod('imsi-model-run.sh', st.st_mode | stat.S_IEXEC)
