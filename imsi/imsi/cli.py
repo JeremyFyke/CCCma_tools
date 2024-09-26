@@ -26,7 +26,7 @@ def main():
     # we might consider splitting this into multiple places. i.e. specific files for each major option. Still united
     # and accessed through this single common interface though for sure.
     parser = argparse.ArgumentParser()
-    parser.add_argument('-f', '--force', action='store_true', help='Force the operation (for config/reload)')
+    parser.add_argument('--force', action='store_true', help='Force the operation (for config/reload)')
     parser.add_argument('--log', action='store_true', default=True, help='Log the setup command')
     subparsers = parser.add_subparsers(dest='command')
     
