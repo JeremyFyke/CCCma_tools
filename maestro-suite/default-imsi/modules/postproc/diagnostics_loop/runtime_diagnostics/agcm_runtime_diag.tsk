@@ -1,0 +1,13 @@
+#!/bin/bash
+#   agcm_runtime_diag.tsk
+if (( with_rtd == 1 )); then
+    year=$(pad_integer $job_stop_year 4)
+    mon=$(pad_integer $job_stop_month 2)
+
+    #~~~~~~~~~~~~~~~
+    # Run the rtds!
+    #~~~~~~~~~~~~~~~
+    source rtdiag74.sh
+else
+    echo "Skipping AGCM rtds as with_rtd != 1"
+fi
