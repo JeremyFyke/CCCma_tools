@@ -146,7 +146,6 @@ function set_env_file(){
     #   d.compute_pressure
     echo '. ssmuse-sh -d /fs/ssm/eccc/mrd/rpn/utils/20220509'              >> $environment_file # gets r.date
     echo '. ssmuse-sh -d /fs/ssm/eccc/mrd/rpn/diag/20220420'               >> $environment_file # gets r.diag
-    echo '. ssmuse-sh -d  /fs/ssm/eccc/cmd/cmdn/utils/20220306/01/default' >> $environment_file # gets d.compute_pressure
     echo 'export NEWDATE_OPTIONS="year=365_day"'                           >> $environment_file # tells date tools we're using 365 day calendar
 
     return 0
