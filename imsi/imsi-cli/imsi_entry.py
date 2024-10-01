@@ -11,7 +11,7 @@ CONTEXT_SETTINGS = dict(help_option_names=["-h", "--help"])
 
 
 @click.group(invoke_without_command=True, context_settings=CONTEXT_SETTINGS)
-@click.option("--force", is_flag=True, help="Force the command to run")
+@click.option("-f", "--force", is_flag=True, help="Force the command to run")
 @click.pass_context
 def cli(ctx: click.Context, force: bool) -> None:
     """

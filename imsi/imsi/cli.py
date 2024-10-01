@@ -26,7 +26,7 @@ def main():
     # we might consider splitting this into multiple places. i.e. specific files for each major option. Still united
     # and accessed through this single common interface though for sure.
     parser = argparse.ArgumentParser()
-    parser.add_argument('--force', action='store_true', help='Force the operation (for config/reload)')
+    parser.add_argument('-f', '--force', action='store_true', help='Force the operation (for config/reload)')
     parser.add_argument('--log', action='store_true', default=True, help='Log the setup command')
     subparsers = parser.add_subparsers(dest='command')
     
@@ -60,7 +60,7 @@ def main():
     #summary.add_argument('-d', '--detail', required=False, default=0, type=int, help='Integer level of detail for summary (1-3)')
 
     set = subparsers.add_parser('set', help='Set an imsi selection in the simulation configuration')
-    set.add_argument('-f', '--file', required=False, help="The name of a json file containing the imsi selections.")
+    set.add_argument('--file', required=False, help="The name of a json file containing the imsi selections.")
     set.add_argument('-s', '--selections', required=False, metavar="KEY=VALUE", nargs="+", help="A series of KEY=VALUE selection pairs to apply to the imsi simulation configuration")
     set.add_argument('-o', '--options', required=False, metavar="KEY=VALUE", nargs="+", help="A series of KEY=VALUE optin pairs to apply to the imsi simulation configuration")
 
