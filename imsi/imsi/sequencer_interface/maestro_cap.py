@@ -169,8 +169,9 @@ class MaestroSequencerInterface(Sequencer):
         # for now, define separate dict hardcoded here (otherwise would just use exp_flow)
         exp_flow_adj = {'flow_adjust_loop_dependency_ratio': {
             "postproc" : {
-                "from": ["rebuild_loop", "diagnostics_loop", "wrap_up_loop"],
-                "to": ["/canesm/model/model_loop", "/canesm/model/model_loop", "/canesm/model/model_loop"]
+                "rebuild_loop": "/canesm/model/model_loop",
+                 "diagnostics_loop": "/canesm/model/model_loop",
+                 "wrap_up_loop": "/canesm/model/model_loop"
                 }
             }
         }
@@ -826,9 +827,10 @@ def config_maestro_from_src(
         if module in dla:
             # ratio of n loops of different experiment components
             # (see info in set_dependency_loop_index_by_ratio)
+
             if dlr > 1:
                 adjust_flow = os.path.join(modules_dst_dir, module, 'flow.xml')
-                for to_loop,from_loop in zip(dla[module]['to'], dla[module]['from']):
+                for from_loop,to_loop in dla[module].items():
                     set_dependency_loop_index_by_ratio(
                         from_loop=from_loop,
                         to_loop=to_loop,
