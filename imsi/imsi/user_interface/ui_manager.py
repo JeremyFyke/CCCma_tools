@@ -9,6 +9,7 @@ from imsi.scheduler_interface.schedulers import Scheduler, create_scheduler
 from imsi.sequencer_interface.sequencers import Sequencer, create_sequencer
 import subprocess
 import re
+from pathlib import Path
 
 def save_run_specific_configuration(configuration: cm.Configuration):
     '''
@@ -41,7 +42,7 @@ def check_runid(runid):
                           "Also, remember to make it short (<20chars) and unique to you"
                           "Examples: runid=ncs-tst-ctrl-01")
 
-def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, compiler=None, flow=None, original_setup_params=None):
+def setup_run(runid, repo, ver, exp, model, fetch_method, seq, force=False, machine=None, compiler=None, flow=None, original_setup_params=None):
     ''' 
     Create a run directory, clone in the source code, and checkout version ver  
     
@@ -61,6 +62,8 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
         How to get the source. Either "clone", "copy" or "link".
     seq : str
         Sequencer to use. Currently either "iss" or "maestro"
+    force : bool (default False)
+        If True, will overwrite an existing run directory without prompts
     flow : str
         Sequencing flow to use.
 
@@ -76,10 +79,12 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, com
     # separate the source from the working directory.
     check_runid(runid)
 
-    if os.path.exists(runid):
+    if os.path.exists(runid) and not force:
         print(f'\n\n**WARNING**: The directory {runid} already exists.')
         delete_or_abort(runid)
-    os.mkdir(runid)
+
+    shutil.rmtree(runid, ignore_errors=True)
+    Path(runid).mkdir(parents=True, exist_ok=True)
     os.chdir(runid) 
 
     cwd = os.getcwd()

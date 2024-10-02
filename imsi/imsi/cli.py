@@ -78,7 +78,7 @@ def main():
 
         uim.setup_run(
             args.runid, args.repo, args.ver, args.exp, args.model,
-            args.fetch_method, seq=args.seq, machine=args.machine, flow=args.flow
+            args.fetch_method, force=args.force, seq=args.seq, machine=args.machine, flow=args.flow
         )
         # Only log if setup completes successfully
         if args.log:
