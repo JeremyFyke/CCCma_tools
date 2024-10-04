@@ -1,4 +1,9 @@
 
+ .. warning::
+    This section is specific to CMIP6-era netcdf conversions.
+    It may be updated in future.
+
+
 Compliance Checking
 -------------------
 As laid out in section 6 of the `CMIP6 participation guidelines for modelers
