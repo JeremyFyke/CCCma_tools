@@ -9,14 +9,14 @@ two variables together, or multipying a whole field by a constant, to more compl
 vertical integrations. 
 
 These optional decks get called from within :code:`pycmor` automatically, using the information provided
-in the `CCCma CMOR tables <https://docs.google.com/spreadsheets/d/1ym9vbcKtDyUxyGK9eOSP2JWNDr92ldBqOI132CQRFvo/edit#gid=617263620>`_ 
+in the `CCCma tables <setup_run.html#variable-tables>`_
 and thus :code:`pycmor` expects specific formats for the information in the CMOR table, along with
 how the optional decks get called. This page lays out those rules. 
 
 .. warning:: 
     
     In addition to following these guidelines, optional decks must be executable from the command 
-    line. If they are not, users will see an :code:`Permision denied` in the :code:`optional_deck_errors.log`.
+    line. If they are not, users will see a :code:`Permision denied` in the :code:`optional_deck_errors.log`.
 
 Input Arguments
 ^^^^^^^^^^^^^^^
@@ -76,13 +76,13 @@ Additional Considerations
 
   .. warning::
 
-    **Order matters**: when inputting these values into the CCCma CMOR tables, make
+    **Order matters**: when inputting these values into the CCCma tables, make
     sure that the order given in the table fields match the order of which the 
     specified optional deck expects them. As some operations require a specific order
     of operations, i.e. division, or subtraction.
 
 - if the optional deck is to be applied to ocean fields and it requires a mesh mask file,
-  **do not access a mask file with-in the optional deck**. To make sure that the same 
+  **do not access a mask file within the optional deck**. To make sure that the same 
   mask file is used between the ``nmor.nemo_to_cmor`` code and the optional decks, the
   ``table_utils.run_optional_deck`` function links the file accessed with-in the
   ``table_utils.convert_table`` function into the optional deck work-space, with the 

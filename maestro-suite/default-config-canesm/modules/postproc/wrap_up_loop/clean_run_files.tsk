@@ -1,0 +1,6 @@
+#!/bin/bash
+#   clean_files.tsk
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Delete various file groups
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+source clean_run_files.sh

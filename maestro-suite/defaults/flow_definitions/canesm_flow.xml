@@ -1,7 +1,0 @@
-<MODULE name="canesm">
-    <SUBMITS sub_name="model"/>
-    <SUBMITS sub_name="postproc"/>
-    <MODULE name="model"/>
-    <MODULE name="postproc"/>
-</MODULE>
-

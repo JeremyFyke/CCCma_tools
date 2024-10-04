@@ -18,9 +18,14 @@ import warnings
 import traceback
 import json
 import cftime
+import sys
+
+STR_TYPES = (str,)
+if sys.version_info.major == 2: STR_TYPES += (unicode,)
 
 def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
-                 positive='down', user_f='cccma_user_input.json', cmor_logfile=None):
+                 positive='down', user_f='cccma_user_input.json', cmor_logfile=None,
+                 cmortables_dir='cmip6-cmor-tables/Tables', project=None):
     """Read a CCCma timeseries, define grids, and pass to CMOR
 
        Inputs:
@@ -36,6 +41,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
           cmor_dims  (list)         : List all the CMOR specified dimensions
           positive   (str)          : 'up' or 'down' for fluxes
           user_f     (str)          : filename (or fullpath) of the user json file to be used by cmor
+          project (str)             : Name of project that has defined the CMOR tables, e.g. "CMIP6".
 
       Outputs:
           CMOR output is written to stdout/stderr
@@ -55,12 +61,12 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
 
     # CMOR tables location and setup
     d = {
-        'inpath'                : 'cmip6-cmor-tables/Tables'
-    ,   'netcdf_file_action'    : cmor.CMOR_REPLACE_4
+        'inpath'                : cmortables_dir,
+        'netcdf_file_action'    : cmor.CMOR_REPLACE_4,
     }
     # if log file defined and has a unicode string name set into cmor
     if cmor_logfile:
-        if isinstance(cmor_logfile, (str, unicode)):
+        if isinstance(cmor_logfile, STR_TYPES):
             d.update({'logfile' : cmor_logfile})
         else:
             print("cmor log filename must be a unicoded string...")
@@ -73,12 +79,12 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     with open(user_f,'r') as f:
         user_tab = json.load(f)
     # Also load the coordinates table for some special dimensions
-    with open(d['inpath']+'/CMIP6_coordinate.json','r') as f:
+    with open(d['inpath']+'/{}_coordinate.json'.format(project),'r') as f:
         coord_tab = json.load(f)
 
     tables = {}
     # Load all needed tables and assign shorthand ids
-    tables['grids']      = cmor.load_table("CMIP6_grids.json")
+    tables['grids']      = cmor.load_table("{}_grids.json".format(project))
     tables['cmortable']  = cmor.load_table(cmortable)
 
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -141,7 +147,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         first_lat_bnds=2*nemo_grid['gphit'].copy().squeeze()-nemo_grid['gphif'].copy().squeeze()
         first_lat_bnds=np.mean(first_lat_bnds[0,:]) # neee a squeeze before using 0th indices (if time dimension used)
         lat_bnds = np.append(first_lat_bnds,np.mean(nemo_grid['gphif'].copy(),axis=1))
-        latgr_id = cmor.axis(table_entry='gridlatitude',units='degrees_north', coord_vals=np.mean(nemo_grid['gphit'].squeeze().values,axis=1),
+        latgr_id = cmor.axis(table_entry='latitude',units='degrees_north', coord_vals=np.mean(nemo_grid['gphit'].squeeze().values,axis=1),
                            cell_bounds = lat_bnds)
 
     # Time axis
@@ -172,8 +178,11 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     if 'iceband' in cmor_dims:
         # ice variables with iceband are treated as "2d" fields, but with a 3rd dimension that is not "depth". 
         # The iceband dimension is added here after "time" and before "grid_id".
-        cell_bounds = np.append(0.,nemo_grid['hi_max'][:].copy())
-        axes.append(cmor.axis(table_entry='iceband', coord_vals = nemo_grid['hi_max'][:].values.squeeze(), units = "m",
+        jpl = int(nemo_grid.attrs['jpl'])
+        hi_max=nemo_grid['hi_max'].values.squeeze()
+        hi_mean=nemo_grid['hi_mean'].values.squeeze()
+        cell_bounds = np.append(0.,hi_max[:jpl].copy())
+        axes.append(cmor.axis(table_entry='iceband', coord_vals = hi_mean[:jpl], units = "m",
                          cell_bounds=cell_bounds))
 
     if   dr.field_type == '3d':

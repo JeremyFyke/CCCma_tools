@@ -1,0 +1,36 @@
+#!/bin/bash
+#   ocean_diag.tsk
+
+# safe guard, rdt need the rebuild ocean tiles to work
+[ $with_rbld_nemo != 1 -o $with_merge_1y_nemo != 1 ] &&  bail "The ocean_runtime_diag needs the files to be re-tiles and merge. Put with_rbld_nemo = 1 and with_merge_1y_nemo = 1 in the configuration file"
+
+year=$(pad_integer ${job_stop_year} 4)
+mon=$(pad_integer ${job_stop_month} 2)
+start_rtdiag_array=(${start_rtdiag//:/ })
+year_rtdiag_start=${start_rtdiag_array[0]:-1}
+month_rtdiag_start=${start_rtdiag_array[1]:-1}
+nemo_rtd_mons=$( echo $months_gs | tr ',' ' ' | xargs printf "%02d ")
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Run the Physical diagnostics
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+if (( with_nemo_diag == 1 ));  then
+    tmp_phys_diag_dir=tmp_nemo_physical_diag_$$
+    mkdir $tmp_phys_diag_dir
+    (   cd $tmp_phys_diag_dir;                      \
+        source ${CANESM_SRC_ROOT}/CanNEMO/diag/canesm_nemo_diag.sh )
+else
+    echo "Skipping physical ocean diags as with_nemo_diag != 1"
+fi
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~
+# Run the BGC diagnositcs
+#~~~~~~~~~~~~~~~~~~~~~~~~~
+if (( with_nemo_bgc_diag == 1 )) && [[ "$nemo_carbon" == "on" ]]; then
+    tmp_bgc_diag_dir=tmp_nemo_bgc_diag_$$
+    mkdir $tmp_bgc_diag_dir
+    (   cd $tmp_bgc_diag_dir;                   \
+        source ${CANESM_SRC_ROOT}/CanNEMO/diag/canesm_nemo_bgc_diag.sh )
+else
+    echo "Skipping bgc ocean diags as with_nemo_bgc_diag != 1"
+fi
