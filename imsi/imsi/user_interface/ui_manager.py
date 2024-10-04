@@ -79,11 +79,13 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, force=False, mach
     # separate the source from the working directory.
     check_runid(runid)
 
-    if os.path.exists(runid) and not force:
-        print(f'\n\n**WARNING**: The directory {runid} already exists.')
-        delete_or_abort(runid)
+    if os.path.exists(runid):
+        if force:
+            shutil.rmtree(runid)
+        else:
+            print(f'\n\n**WARNING**: The directory {runid} already exists.')
+            delete_or_abort(runid)
 
-    shutil.rmtree(runid, ignore_errors=True)
     Path(runid).mkdir(parents=True, exist_ok=True)
     os.chdir(runid) 
 
