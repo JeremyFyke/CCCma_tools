@@ -65,12 +65,7 @@ def generate_shell_parameters(shell_config: dict):
 
     Here we just generate and return a list of strings, that will be written
     to file elsewhere using a common tool.
-    """
-    def _is_enclosed_in_single_quotes( value: str):
-        if value.startswith("'") and value.endswith("'"):
-            return True
-        return False
-
+    """                
     shell_config = copy.deepcopy(shell_config)
 
     shell_parameters_content = list()
@@ -78,11 +73,7 @@ def generate_shell_parameters(shell_config: dict):
     datestr = get_date_string()
     #f.write(f"# Created for the compiler: {self.compiler} on machine: {self.machine} on date: {datestr}\n")
     for k,v in shell_config.items():
-        if _is_enclosed_in_single_quotes(str(v)):
-            shell_parameters_content.append(f'export {k}={v}')
-        else:
-            shell_parameters_content.append(f'export {k}="{v}"')
-
+        shell_parameters_content.append(f'export {k}="{v}"')
     return shell_parameters_content
 
 def generate_flattened_config(full_config_dict: dict):
