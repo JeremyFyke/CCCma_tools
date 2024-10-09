@@ -60,7 +60,7 @@ def main():
     #summary.add_argument('-d', '--detail', required=False, default=0, type=int, help='Integer level of detail for summary (1-3)')
 
     set = subparsers.add_parser('set', help='Set an imsi selection in the simulation configuration')
-    set.add_argument('-f', '--file', required=False, help="The name of a json file containing the imsi selections.")
+    set.add_argument('--file', required=False, help="The name of a json file containing the imsi selections.")
     set.add_argument('-s', '--selections', required=False, metavar="KEY=VALUE", nargs="+", help="A series of KEY=VALUE selection pairs to apply to the imsi simulation configuration")
     set.add_argument('-o', '--options', required=False, metavar="KEY=VALUE", nargs="+", help="A series of KEY=VALUE optin pairs to apply to the imsi simulation configuration")
 
@@ -78,7 +78,7 @@ def main():
 
         uim.setup_run(
             args.runid, args.repo, args.ver, args.exp, args.model,
-            args.fetch_method, seq=args.seq, machine=args.machine, flow=args.flow
+            args.fetch_method, force=args.force, seq=args.seq, machine=args.machine, flow=args.flow
         )
         # Only log if setup completes successfully
         if args.log:

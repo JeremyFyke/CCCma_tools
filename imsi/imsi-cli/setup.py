@@ -9,7 +9,7 @@ extras = {
 
 setup(
     name="imsi-cli",
-    version="0.1.0",
+    version="0.1.1",
     py_modules=[
         "imsi_entry",
         "imsi_commands",

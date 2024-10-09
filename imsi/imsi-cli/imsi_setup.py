@@ -121,6 +121,7 @@ def setup(
             exp=exp,
             model=model,
             fetch_method=fetch_method,
+            force=ctx.obj["force"],
             seq=seq,
             machine=machine,
             compiler=compiler,
