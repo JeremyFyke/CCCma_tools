@@ -61,7 +61,7 @@ done
 # Setup environment
 #===================
 # define location of pycmor and its supporting tools
-NCCONV_DIR=${source_repo_location}/CanESM/CCCma_tools/data_conv/ncconv
+NCCONV_DIR=${source_repo_location}/CCCma_tools/data_conv/ncconv
 
 # load config file
 source $config_file
@@ -224,7 +224,7 @@ fi
 #===================================================
 if (( PRODUCTION != 1 )); then
     # add extra variables/source_ids/activity_ids/experiment_ids etc..
-    flgs="-a ${source_repo_location}/CanESM/CONFIG/COMMON/ncconv_cccma_json_files"
+    flgs="-a ${source_repo_location}/CONFIG/COMMON/ncconv_cccma_json_files"
 fi
 ${NCCONV_DIR}/tools/config_conversion_tables $flgs ncconv_dir=$NCCONV_DIR dest_dir=${WRK_DIR}/config/netcdf_conv\
                                                    conv_project=$ncconv_conv_project runid=$runid source_id=$source_id\
