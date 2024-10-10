@@ -265,6 +265,9 @@ if [[ -n $ADDED_OR_UPDATED ]] ; then
         set_git_email
         git add $EXPTAB_FILENAME
         git commit -m "$ADDED_OR_UPDATED experiment entry for $runid in $EXPTAB_FILENAME"
+    else
+        # write log file
+        echo "$(date) - $USER - $ADDED_OR_UPDATED experiment entry for $runid in $EXPTAB_FILENAME" >> $EXPTAB_DIR/pop_nc_tables.log
     fi
 fi
 
