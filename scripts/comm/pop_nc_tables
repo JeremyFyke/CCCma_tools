@@ -6,6 +6,20 @@ set -e
 #   - the CMOR controlled vocabulary files (if necessary)
 #   - the CCCma variable tables (if necessary)
 #
+# ncconv_exptab_repo can be one of the following:
+#   - a git url
+#       - ncconv_exptab_commit (branch name or SHA1) is optional
+#       - the repo is cloned at the dirname of $ncconv_exptab, and the basename
+#       of $ncconv_exptab must match exactly a file in the repo
+#       - changes are commited to the repo
+#   - a path to a local file that is part of a local git repo
+#       - same behaviour as git url
+#   - a path to a local file
+#       - ncconv_exptab_commit is not  (not used)
+#       - the filename is a "template" that is then copied to $ncconv_exptab,
+#       which can then be renamed in the process.
+#       - log file created
+
 echo "$(basename $0): running"
 
 #=========================
@@ -17,6 +31,15 @@ bail_prefix="$(basename $0) ERROR:"
 function bail(){
 	echo "${bail_prefix}: $*"
 	exit 1
+}
+
+function is_git_repo(){
+    local path=$1
+    if [[ "$path" == *".git" ]] || [[ -e $path/.git ]]; then
+        return 1
+    else
+        return 0
+    fi
 }
 
 # fuction to set a temporary git email for commit messages
@@ -98,9 +121,33 @@ eval ${ncconv_env_setup_command} || bail "The command '${ncconv_env_setup_comman
 EXPTAB_DIR=$(dirname $ncconv_exptab)
 EXPTAB_FILENAME=$(basename $ncconv_exptab)
 
-# clone experiment table repo, if necessary
+# test if git repo
+isgit=0
+if  ! is_git_repo $ncconv_exptab_repo; then
+    isgit=1
+fi
+
+# set up experiment table dir if it doesn't exist yet
 if [[ ! -d $EXPTAB_DIR ]]; then
-    git clone --branch $ncconv_exptab_cmmt $ncconv_exptab_repo $EXPTAB_DIR 
+    if [ $isgit -eq 1 ]; then
+        if [[ -z $ncconv_exptab_cmmt ]]; then
+            # no requested branch/SHA1
+            git clone $ncconv_exptab_repo $EXPTAB_DIR
+        else
+            git clone --branch $ncconv_exptab_cmmt $ncconv_exptab_repo $EXPTAB_DIR
+        fi
+    else
+        if [[ -d $ncconv_exptab_repo ]]; then
+            # copy all CONTENTS of src dir to dst
+            cp -r $ncconv_exptab_repo/* $EXPTAB_DIR
+        elif [[ -f $ncconv_exptab_repo ]]; then
+            # copy the template file to to dst (and possibly rename)
+            mkdir -p $EXPTAB_DIR
+            cp $ncconv_exptab_repo $ncconv_exptab
+        else
+            bail "$ncconv_exptab_repo is not a valid path"
+        fi
+    fi
 fi
 cd $EXPTAB_DIR
 
@@ -210,14 +257,15 @@ fi
 
 # if entry was added or updated, commit change 
 if [[ -n $ADDED_OR_UPDATED ]] ; then
-    # if on master create new branch, commit to current one
-    CURRENT_BRANCH=$(get_branch_name $EXPTAB_DIR)
-    [[ $CURRENT_BRANCH == "master" ]] && git checkout -b $runid 
-    
-    # add/commit
-    set_git_email
-    git add $EXPTAB_FILENAME
-    git commit -m "$ADDED_OR_UPDATED experiment entry for $runid in $EXPTAB_FILENAME" 
+    if [[ $isgit -eq 1 ]]; then
+        # if on master create new branch, commit to current one
+        CURRENT_BRANCH=$(get_branch_name $EXPTAB_DIR)
+        [[ $CURRENT_BRANCH == "master" ]] && git checkout -b $runid
+        # add/commit
+        set_git_email
+        git add $EXPTAB_FILENAME
+        git commit -m "$ADDED_OR_UPDATED experiment entry for $runid in $EXPTAB_FILENAME"
+    fi
 fi
 
 #===================================================
