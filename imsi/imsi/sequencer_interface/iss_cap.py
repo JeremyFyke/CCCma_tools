@@ -65,21 +65,7 @@ class ImsiSimpleShellSequencerInterface(Sequencer):
 
         # Save this sequencer object for later resuse
         shell_sequencer.save_to_json(os.path.join(sequencer_dir, '.iss.json'))
-
-        # These are files which need to be extracted. They are the pre-defined shell
-        # scripts for running the model and diagnostics which SSS will source within its wrapper scripts.
-        # Previously handled by $PATH, but perhaps this is more explicit
-        shutil.copyfile(os.path.join(configuration.get_unique_key_value('imsi_config_path'),  
-                                     configuration.get_unique_key_value('model_run_script')
-                                     ),
-                        os.path.basename(configuration.get_unique_key_value('model_run_script')) # the filename
-                        )
-        
-        shutil.copyfile(os.path.join(configuration.get_unique_key_value('imsi_config_path'),  
-                                     configuration.get_unique_key_value('diagnostic_run_script')
-                                     ),
-                        os.path.basename(configuration.get_unique_key_value('diagnostic_run_script')) # the filename
-                        )   
+ 
     def submit(self, configuration: Configuration):
         sequencer_dir = configuration.get_unique_key_value('sequencer_dir')
         shell_sequencer = sss.SimpleShellSequencer.load_from_json(os.path.join(sequencer_dir, '.iss.json'))
@@ -120,7 +106,7 @@ def create_model_job(shell_sequencer: sss.SimpleShellSequencer, configuration: C
         submission_script_fullpath=os.path.join(shell_sequencer.sequencer_config_dir, 
                                                 f'imsi-submission-{shell_sequencer.runid}.sh'),
         job_identifier=f"canesm_{shell_sequencer.runid}",
-        user_script_to_source=f"{shell_sequencer.sequencer_config_dir}/{os.path.basename(configuration.get_unique_key_value('model_run_script'))}",
+        user_script_to_source=f"{configuration.get_unique_key_value('model_run_script')}",
         directives=configuration.machine.parameters['batch_commands'].get('directives',''),#.get_unique_key_value('directives'), # super poorly labelled/handled
         listing_prefix=os.path.join(shell_sequencer.work_dir, 'listings', f"imsi_run_canesm_{shell_sequencer.runid}"),
         dependencies=[f"{shell_sequencer.sequencer_config_dir}/imsi-postproc-{shell_sequencer.runid}.sh"],
@@ -142,7 +128,7 @@ def create_diag_job(shell_sequencer: sss.SimpleShellSequencer, configuration: Co
         submission_script_fullpath=os.path.join(shell_sequencer.sequencer_config_dir, 
                                                 f'imsi-postproc-{shell_sequencer.runid}.sh'),
         job_identifier=f"post-processing_{shell_sequencer.runid}",
-        user_script_to_source=f"{shell_sequencer.sequencer_config_dir}/{os.path.basename(configuration.get_unique_key_value('diagnostic_run_script'))}",
+        user_script_to_source=f"{configuration.get_unique_key_value('diagnostic_run_script')}",
         directives=configuration.machine.parameters['batch_commands'].get('diag_directives',''),# configuration.get_unique_key_value('directives'), # Was relying on default directives before. Need diag directives.
         listing_prefix=os.path.join(shell_sequencer.work_dir, 'listings', f"imsi_diag_canesm_{shell_sequencer.runid}"),
         dependencies=None,

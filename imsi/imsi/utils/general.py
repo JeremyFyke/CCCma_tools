@@ -2,7 +2,22 @@ from datetime import datetime
 import re
 import shutil
 from typing import List
+import os
+import sys
 
+def get_active_venv():
+    # Check if the VIRTUAL_ENV environment variable is set
+    venv_path = os.getenv('VIRTUAL_ENV')
+    
+    if venv_path:
+        return venv_path
+    else:
+        # Fallback: Check if sys.prefix is not the same as sys.base_prefix (which indicates a venv is active)
+        if sys.prefix != sys.base_prefix:
+            return sys.prefix
+        else:
+            return None
+        
 def write_shell_script(file_path: str, script_content: List[str], mode='a'):
     """Write shell script content to a file."""
     with open(file_path, mode) as f:

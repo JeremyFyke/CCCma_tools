@@ -107,7 +107,13 @@ class SimpleShellSequencer:
         content = [
             "#!/bin/bash",
             "\n# Imsi created shell environment file"
-            f"# Simple Shell Sequencer Created on date: {datestr}", # add machine, compiler, experiment, model info?
+            f"# Simple Shell Sequencer Created on date: {datestr}\n", # add machine, compiler, experiment, model info?
+
+            'with_venv() {',
+            'local venv_path="$1"',
+            'shift',
+            '( source "$venv_path/bin/activate" && "$@" )',
+            '}\n',
 
             # source required input information regarding env vars, settings and timers.
             f"source {self.run_config_dir}/computational_environment",
@@ -120,15 +126,15 @@ class SimpleShellSequencer:
             "cd $IMSI_SCRATCH\n\n",   
 
             # Parse timers for this job, and set appropriate shell variables
-            f"$INFRA_PYTHON -m chunk_manager shell-timer-file "
+            f'with_venv "$IMSI_VENV" chunk_manager shell-timer-file '
             f"--chunk-file {sequencing_dates_file} "
             f"--tracking-file {tracking_file} --timer-name {time_counter} "
             f"--prefix 'job' "
-            f"--output-file={self.run_config_dir}/job_env_dates\n",
-            f"source {self.run_config_dir}/job_env_dates\n\n"
+            f"--output-file={self.run_config_dir}/job_env_dates_{time_counter}\n",
+            f"source {self.run_config_dir}/job_env_dates_{time_counter}\n\n"
 
             # Run the logic script provided 
-            "# User defined scripting",
+            "# User defined scripting\n",
             f"source {user_script_to_source}\n",
 
             # Go back to the run directory
@@ -140,7 +146,7 @@ class SimpleShellSequencer:
         if time_counter:        
             content += [
                 # Source timing file to determine restartability. The run script above would have altered this.
-                f"INCREMENT_STATUS=$($INFRA_PYTHON -m chunk_manager increment "
+                f'INCREMENT_STATUS=$( with_venv "$IMSI_VENV" chunk_manager increment '
                 f"--chunk-file {sequencing_dates_file} "
                 f"--tracking-file {tracking_file} "
                 f"--timer-name {time_counter})\n"

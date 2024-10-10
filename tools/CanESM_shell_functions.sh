@@ -1653,3 +1653,10 @@ function is_within_range() {
             ;;
     esac
 }
+
+vimsi() {
+    source "$IMSI_VENV/bin/activate" && imsi-src-cli "$@"
+}
+vchunk_manager() {
+    source "$IMSI_VENV/bin/activate" && chunk_manager "$@"
+}

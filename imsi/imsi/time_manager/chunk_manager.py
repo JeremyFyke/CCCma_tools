@@ -3,7 +3,6 @@ import csv
 import json
 import sys
 import os
-import cftime
 from .cftime_utils import _parse_iso8601_with_reso, get_date_type
 
 """
@@ -321,5 +320,4 @@ def shell_timer_file(chunk_file, tracking_file, timer_name, prefix, output_file,
 if __name__ == '__main__':
     cli()
 
-import cftime
 
