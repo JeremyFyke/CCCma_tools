@@ -119,14 +119,18 @@ def generate_final_file_saving_content(component_dict: dict) -> List[str]:
 def extract_utility_files(files_to_extract: Dict, imsi_config_path: str, work_dir: str):
     '''Extract utility files from the source repository into workdir for use.
        The file source path is defined relative to imsi_config_path
-       The destination path is defined relative to the run wrk_dir 
+       The destination path is defined relative to the run work_dir
+       The destination path cannot be in: src, config, sequencer
     '''
+    prohibited_folder_names = ['src', 'config', 'sequencer']
     for target, source in files_to_extract.items():
         source_fullpath = os.path.join(imsi_config_path, source)
         target_fullpath = os.path.join(work_dir, target)
 
         target_dir = os.path.dirname(target_fullpath)
         if target_dir != work_dir:
+            if os.path.basename(target_dir) in prohibited_folder_names:
+                raise IOError(f"extracting {source_fullpath} to {target_dir} is prohibited")
             # this means there was part of a path potentially added
             # on the target - make these subfolders if needed:
             if not os.path.exists(target_dir):
