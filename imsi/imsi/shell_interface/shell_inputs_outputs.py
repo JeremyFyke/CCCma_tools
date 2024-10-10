@@ -124,4 +124,12 @@ def extract_utility_files(files_to_extract: Dict, imsi_config_path: str, work_di
     for target, source in files_to_extract.items():
         source_fullpath = os.path.join(imsi_config_path, source)
         target_fullpath = os.path.join(work_dir, target)
+
+        target_dir = os.path.dirname(target_fullpath)
+        if target_dir != work_dir:
+            # this means there was part of a path potentially added
+            # on the target - make these subfolders if needed:
+            if not os.path.exists(target_dir):
+                os.makedirs(target_dir)
+
         shutil.copy(source_fullpath, target_fullpath)
