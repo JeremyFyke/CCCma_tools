@@ -5,6 +5,8 @@ set -e
 #   - the experiments table
 #   - the CMOR controlled vocabulary files (if necessary)
 #   - the CCCma variable tables (if necessary)
+#
+echo "$(basename $0): running"
 
 #=========================
 # Define useful functions
