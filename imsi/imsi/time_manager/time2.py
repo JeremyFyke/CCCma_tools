@@ -1,4 +1,9 @@
-# time snippets that can repalce xarray
+# time snippets that can repalce xarray depdency in imsi/time_manager
+# The use of xarray is a very heavy dependency, plus it does not really respect iso8061 (not T)
+# The main thing we use there is a datetime index. So the below is the framework for 
+# replacing some of that.
+# NCS Oct 2024
+
 import cftime
 import isodate
 

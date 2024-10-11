@@ -1,3 +1,15 @@
+# This module has been set as an imsi entry point, and is used by SSS
+# However, it also contains functionality that replaces the set_env_vars functions in shell_functions
+# and overlaps / builds from the old cylc get-time-vars.
+#
+# What should be done is to split apart the part of this that is SSS specific, and put that in
+# SSS, which should be made it own stand alone tool within imsi
+#
+# The, the part that is more generally useful (write_env_variables_to_file), should be made
+# its own tool, and add to as needed to replace the shell_functions currently used.
+# Part of the expansion / refactor of this and time_manager, should be to use these tools
+# to do the setting etc of both the internal loop (replace shell loops / searches) and
+# the external loop setting in both maestro and cylc.
 import click
 import csv
 import json
