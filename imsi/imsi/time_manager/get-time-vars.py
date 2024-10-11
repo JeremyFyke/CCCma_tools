@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
+# from cylc work. This is just pasted here as a reference. The intention is not to maintain or keep
+# it, but rather where useful borrow from in in the refactored time_manager/chunk_manager, etc.
 
-# from cylc work (@rcs?)
 import cftime
 import dateutil.parser
 import datetime
