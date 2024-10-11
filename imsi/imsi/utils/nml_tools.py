@@ -197,3 +197,57 @@ def update_env_file(infile: str, outfile: str = None, updates: dict = None,
       if infile != outfile and os.path.exists(outfile):
             os.remove(outfile)
       raise Exception(f'Error writing file {outfile}; no file produced') from e
+
+def read_env_file(file_path, comment_char='#') -> dict:
+    """Get parameters from environment shell file, and
+    return as key-value pairs.
+
+    *Note* no inferred type conversions applied to values.
+
+    Ignores lines that start with `comment_char`, and strips comments
+    from lines as well.
+
+    Parameters (keys) preceeded with export statements are allowed, i.e.:
+
+    ```
+    foo=10
+    bar=20            # comment 1
+    export baz=hello
+    export qux=29.3   # comment 2
+    ```
+    returns:
+    ```
+    {'foo': '10', 'bar': '20', 'baz': 'hello', 'qux': '29.3'}
+    ```
+
+    """
+    # TODO still a little fragile (eg quoted strings, comment char
+    # within comment).
+    # FIXME And so the comment_char is ignored based on current search pattern
+
+    comment_char = comment_char if comment_char != '*' else '\*'
+    export_key_pattern = re.compile('^export\s+(.*)')
+
+    # TODO pattern should not be \w* for value, should be stricter
+    value_pattern = re.compile(f'([^{comment_char}]+)\s*(?:.*)')
+
+    key_value_pairs = {}
+    with open(file_path, 'r') as f:
+        lines = f.readlines()
+
+    for line in lines:
+        line = line.strip()
+        if line and not line.startswith(comment_char):
+            try:
+                key, value = line.split('=', 1)
+            except ValueError:
+                # line did not contain param
+                continue
+            key = key.strip()
+            if key.startswith('export'):
+                key = export_key_pattern.search(key).group(1)
+            value = value_pattern.search(value).group(1)
+            value_cleaned = value.strip().strip('"')
+            key_value_pairs[key] = value_cleaned
+
+    return key_value_pairs
