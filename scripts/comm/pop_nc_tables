@@ -101,6 +101,7 @@ eval ${ncconv_env_setup_command} || bail "The command '${ncconv_env_setup_comman
 [[ -n $override_activity_id ]]      && activity_id=$override_activity_id
 [[ -n $override_experiment_id ]]    && experiment_id=$override_experiment_id
 [[ -n $override_subexperiment_id ]] && subexperiment_id=$override_subexperiment_id
+[[ -n $ncconv_override_license ]]   && flgs="$flgs -l $ncconv_override_license"
 
 # check that all necessary fields are set
 [[ -z $variant_label ]]         && bail "MODEL VARIANT LABEL (rip number) MUST BE SET!"
