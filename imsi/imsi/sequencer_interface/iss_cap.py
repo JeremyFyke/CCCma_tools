@@ -12,16 +12,11 @@ to support submissions to different batch schedulers.
 # Should add an overall description of how ISS works. e.g. has a .simulation.time.state file,
 # relies on job scripts to alter the resubmit, creates a listing dir in wrk_dir, etc, etc.
 
-import shutil
 import os
 from imsi.sequencer_interface.sequencers import Sequencer
-from imsi.utils.general import get_date_string, write_shell_script
-from typing import List
-import stat
 from imsi.scheduler_interface.schedulers import create_scheduler, Scheduler
 from imsi.config_manager.config_manager import Configuration
 import CCCma_tools.imsi.imsi.tools.simple_sequencer.sss as sss
-from dataclasses import asdict
 
 class ImsiSimpleShellSequencerInterface(Sequencer):
     """

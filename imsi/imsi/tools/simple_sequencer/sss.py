@@ -8,7 +8,7 @@ import subprocess
 from imsi.utils.general import write_shell_script
 import os
 import json
-from imsi.time_manager import chunk_manager 
+from imsi.tools.time_manager import chunk_manager 
 
 @dataclass
 class SSSjob:
