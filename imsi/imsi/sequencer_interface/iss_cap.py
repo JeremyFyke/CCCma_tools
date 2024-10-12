@@ -20,7 +20,7 @@ from typing import List
 import stat
 from imsi.scheduler_interface.schedulers import create_scheduler, Scheduler
 from imsi.config_manager.config_manager import Configuration
-import imsi.sequencer_interface.sss as sss
+import CCCma_tools.imsi.imsi.tools.simple_sequencer.sss as sss
 from dataclasses import asdict
 
 class ImsiSimpleShellSequencerInterface(Sequencer):
