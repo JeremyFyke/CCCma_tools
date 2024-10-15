@@ -3572,11 +3572,13 @@
             "Lmon",
             "Oclim",
             "Oday",
+            "O5day",
             "Odec",
             "Ofx",
             "Omon",
             "Oyr",
             "SIday",
+            "SI5day",
             "SImon",
             "day",
             "fx"
