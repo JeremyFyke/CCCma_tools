@@ -599,7 +599,6 @@ def set_dependency_loop_index_by_ratio(
         for node in filtered_nodes:
 
             # get attribs
-            path_to_dep_target = node.get('dep_name')
             index_name = node.get('index').split('=')[0]
             local_index_name = node.get('local_index').split('=')[0]
             tail = node.tail
@@ -615,7 +614,7 @@ def set_dependency_loop_index_by_ratio(
 
                 # create xml element
                 new_dep_node = ElementTree.Element('DEPENDS_ON')
-                new_dep_node.set('dep_name', path_to_dep_target)
+                new_dep_node.set('dep_name', to_loop)
                 new_dep_node.set('index', target_index_def)
                 new_dep_node.set('local_index', target_local_index_def)
                 new_dep_node.tail = tail
