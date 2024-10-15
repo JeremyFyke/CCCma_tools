@@ -487,6 +487,7 @@ function config_nemo_namelist(){
     local nn_chldta    # penetrative solar radiation (Chla data)
     local ln_icebergs  #   iceberg parameters
     local ln_use_calving #  "   "    "    "
+    local nn_test_iceberg # iceberg parameters
     local ln_boost     # regional boost of Cd0 
     local rn_boost     # regional boost of Cd0  
     local ln_diaptr    # diaptr
@@ -628,14 +629,22 @@ function config_nemo_namelist(){
     nn_chldta=$nemo_nn_chldta
     mod_nl namelist_cfg nn_chldta >> ${mod_nl_log_file} 2>&1
 
-    if [[ $nemo_ln_use_calving == "on" ]]; then
-      ln_use_calving=".true."
+    if [[ $nemo_ln_use_calving == "on" || $nemo_nn_test_iceberg -lt 0 ]]; then
       ln_icebergs=".true."
-    else
+      ln_use_calving=".true."
+      nn_test_iceberg=$nemo_nn_test_iceberg
+    elif [[ $nemo_ln_use_calving == "on" && $nemo_nn_test_iceberg -gt 0 ]]; then
+      ln_icebergs=".true."
+      ln_use_calving=".true."
+      nn_test_iceberg=$nemo_nn_test_iceberg
+    elif [[ $nemo_ln_use_calving == "off" && $nemo_nn_test_iceberg -gt 0 ]]; then
+      ln_icebergs=".true."
       ln_use_calving=".false."
+      nn_test_iceberg=$nemo_nn_test_iceberg
+    else
       ln_icebergs=".false."
     fi 
-    mod_nl namelist_cfg ln_icebergs ln_use_calving >> ${mod_nl_log_file} 2>&1
+    mod_nl namelist_cfg ln_icebergs ln_use_calving nn_test_iceberg >> ${mod_nl_log_file} 2>&1
 
     if [[ $nemo_bfr_boost != 0 ]]; then
       ln_boost=".true."
