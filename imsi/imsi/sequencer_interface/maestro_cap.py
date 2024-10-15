@@ -935,11 +935,8 @@ def validate_maestro_exp(seq_exp_home: str):
 
 def _set_maestro_env(seq_exp_home: str):
     # set environment variables required by maestro - SEQ_EXP_HOME
-    maestro_env = None
-    if 'SEQ_EXP_HOME' not in os.environ:
-        # this is a weak check (could be set but empty/DNE)
-        maestro_env = os.environ.copy()
-        maestro_env['SEQ_EXP_HOME'] = seq_exp_home
+    maestro_env = os.environ.copy()
+    maestro_env['SEQ_EXP_HOME'] = seq_exp_home
     return maestro_env
 
 def _maestro_check_wallclock(duration):
