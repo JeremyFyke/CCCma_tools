@@ -918,7 +918,7 @@ def validate_maestro_exp(seq_exp_home: str):
     # (avoid shell=True or writing a temporary script), so loop over
     # instead (might be inefficient; look into tempfile)
     for node in exp_nodes:
-        cmd = ["nodeinfo", "-n", node]
+        cmd = [nodeinfo_path, "-n", node]
         try:
             proc = subprocess.run(cmd, cwd=seq_exp_home, env=maestro_env, capture_output=True)
             proc.check_returncode()
