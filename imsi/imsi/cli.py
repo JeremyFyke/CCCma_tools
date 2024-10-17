@@ -12,6 +12,10 @@ import argparse
 import sys
 import logging
 from imsi.user_interface import ui_manager as uim
+from imsi.ensemble import launch_ens
+from imsi.ensemble import setup_ensemble
+from hydra import compose, initialize
+from pathlib import Path
 
 # Set up logging configuration
 logging.basicConfig(
@@ -64,10 +68,28 @@ def main():
     set.add_argument('-s', '--selections', required=False, metavar="KEY=VALUE", nargs="+", help="A series of KEY=VALUE selection pairs to apply to the imsi simulation configuration")
     set.add_argument('-o', '--options', required=False, metavar="KEY=VALUE", nargs="+", help="A series of KEY=VALUE optin pairs to apply to the imsi simulation configuration")
 
+    ensemble = subparsers.add_parser('ensemble', help='Submit a simulation to run')
+    ensemble.add_argument('--setup_from_file', required=False,  metavar="KEY=VALUE", default="config.yaml", help='Setup ensemble')
+    ensemble.add_argument('--save', action='store_true', required=False, default=False, help='Save restarts')
+    ensemble.add_argument('--submit', action='store_true', required=False, default=False, help='Submit ensemble!')
+    ensemble.add_argument('--compile', action='store_true', required=False, default=False, help="Compile!")
     #qstat = subparsers.add_parser('qstat', help='imsi formatted qstat')
     #qstat.add_argument('-u', '--user', default=None, required=False, help="The name of a user to search queue by.")
 
     args = parser.parse_args()
+
+    if args.command == 'ensemble':
+        initialize(version_base=None, config_path="./ensemble/")
+        cfg = compose(args.setup_from_file)
+        ensemble_config, table = launch_ens.main(cfg)
+        if args.setup_from_file:
+            setup_ensemble.ensemble_steps(ensemble_config, table)
+        if args.save:
+            setup_ensemble.save_restart_files_entry(ensemble_config, table)
+        if args.compile:
+            setup_ensemble.compile_ensemble(ensemble_config, table)
+        if args.submit:
+            setup_ensemble.submit_ensemble(ensemble_config, table)
 
     if args.command == 'setup':
         allowed_methods = {'clone', 'link', 'copy'}
