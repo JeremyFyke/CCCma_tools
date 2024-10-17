@@ -169,8 +169,9 @@ class MaestroSequencerInterface(Sequencer):
         # for now, define separate dict hardcoded here (otherwise would just use exp_flow)
         exp_flow_adj = {'flow_adjust_loop_dependency_ratio': {
             "postproc" : {
-                "from": ["rebuild_loop", "diagnostics_loop", "wrap_up_loop"],
-                "to": ["model_loop", "model_loop", "model_loop"]
+                "rebuild_loop": "/canesm/model/model_loop",
+                 "diagnostics_loop": "/canesm/model/model_loop",
+                 "wrap_up_loop": "/canesm/model/model_loop"
                 }
             }
         }
@@ -510,7 +511,7 @@ def set_dependency_loop_index_by_ratio(
             least one dependency `DEPENDS_ON` element.
         from_loop : name of loop that is the `dep_name` (dependency name)
             and is submitted for every `index`.
-        to_loop : name of loop that will be submitted for every
+        to_loop : path name of loop that will be submitted for every
             `local_index`.
         ratio : ratio of loop iteration between `from_loop` and `to_loop`.
         n_iter : total number of iterations of the `to_loop` (`local_index`).
@@ -525,7 +526,7 @@ def set_dependency_loop_index_by_ratio(
     <MODULE name="postproc">
         <SUBMITS sub_name="task_loop" />
         <LOOP name="task_loop">
-            <DEPENDS_ON dep_name="model_loop" index="model_loop=$((LOOP_INDEX))"
+            <DEPENDS_ON dep_name="/path/to/model_loop" index="model_loop=$((LOOP_INDEX))"
             local_index="task_loop=$((LOOP_INDEX))"
             />
         </LOOP>
@@ -537,16 +538,16 @@ def set_dependency_loop_index_by_ratio(
     will run after 2 iterations of `model_loop`):
 
     >>> set_dependency_loop_index_by_ratio('flow.xml',
-    from_loop='task_loop', to_loop='model_loop', ratio=2, n_iter=3)
+    from_loop='task_loop', to_loop='/path/to/model_loop', ratio=2, n_iter=3)
 
     ```xml
     <!-- output flow.xml -->
     <MODULE name="postproc">
         <SUBMITS sub_name="task_loop" />
         <LOOP name="task_loop">
-            <DEPENDS_ON dep_name="model_loop" index="model_loop=2" local_index="task_loop=1" />
-            <DEPENDS_ON dep_name="model_loop" index="model_loop=4" local_index="task_loop=2" />
-            <DEPENDS_ON dep_name="model_loop" index="model_loop=6" local_index="task_loop=3" />
+            <DEPENDS_ON dep_name="/path/to/model_loop" index="model_loop=2" local_index="task_loop=1" />
+            <DEPENDS_ON dep_name="/path/to/model_loop" index="model_loop=4" local_index="task_loop=2" />
+            <DEPENDS_ON dep_name="/path/to/model_loop" index="model_loop=6" local_index="task_loop=3" />
         </LOOP>
     </MODULE>
     ```
@@ -587,7 +588,7 @@ def set_dependency_loop_index_by_ratio(
         # make sure the dep_name for each DEPENDS_ON node matches to_loop
         filtered_nodes = []
         for node in target_dep_nodes:
-            if os.path.basename(node.get('dep_name')) == to_loop:
+            if os.path.basename(node.get('dep_name')) == os.path.basename(to_loop):
                 filtered_nodes.append(node)
 
         if not filtered_nodes:
@@ -598,7 +599,6 @@ def set_dependency_loop_index_by_ratio(
         for node in filtered_nodes:
 
             # get attribs
-            path_to_dep_target = os.path.basename(node.get('dep_name'))
             index_name = node.get('index').split('=')[0]
             local_index_name = node.get('local_index').split('=')[0]
             tail = node.tail
@@ -614,7 +614,7 @@ def set_dependency_loop_index_by_ratio(
 
                 # create xml element
                 new_dep_node = ElementTree.Element('DEPENDS_ON')
-                new_dep_node.set('dep_name', path_to_dep_target)
+                new_dep_node.set('dep_name', to_loop)
                 new_dep_node.set('index', target_index_def)
                 new_dep_node.set('local_index', target_local_index_def)
                 new_dep_node.tail = tail
@@ -826,9 +826,10 @@ def config_maestro_from_src(
         if module in dla:
             # ratio of n loops of different experiment components
             # (see info in set_dependency_loop_index_by_ratio)
+
             if dlr > 1:
                 adjust_flow = os.path.join(modules_dst_dir, module, 'flow.xml')
-                for to_loop,from_loop in zip(dla[module]['to'], dla[module]['from']):
+                for from_loop,to_loop in dla[module].items():
                     set_dependency_loop_index_by_ratio(
                         from_loop=from_loop,
                         to_loop=to_loop,
