@@ -1,0 +1,3 @@
+runid                   banana              libra
+run-imsi-int-001        cmip6-piControl     imsi-integration
+run-dev-canesm-002      cmip6-historical    develop-canesm
