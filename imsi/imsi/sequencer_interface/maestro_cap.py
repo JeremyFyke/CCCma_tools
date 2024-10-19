@@ -187,11 +187,14 @@ class MaestroSequencerInterface(Sequencer):
             'NUMBER_OF_MODEL_LOOPS': n_model_chunks
         }
 
+        update_exp = maestro_config.get('experiment.cfg', {})
+
         config_maestro_from_src(defaults_dir, exp_root_dir, runid, flow_files,
                     dependency_loop_ratio=target_dependency_loop_ratio,
                     dependency_loop_adjustments=loop_adjustments,
                     dependency_loop_iter=n_postproc_chunks,
                     resource_def_config=updates,
+                    experiment_def_config=update_exp,
                     job_resource_config=flow_config['jobs'])
 
     def submit(self, configuration: Configuration):
@@ -756,6 +759,14 @@ def _create_basename_lookup(filelist):
             basename_lookup[fname] = [f]
     return basename_lookup
 
+def update_experiment_config(path: str, updates: dict = None):
+    # append exerpiment variables to end of experiment.cfg
+    cfg = os.path.join(path, 'experiment.cfg')
+    if not os.path.exists(cfg):
+        with open(cfg, 'a') as f:
+            pass
+    update_env_file(cfg, updates=updates, key_value_only=False)
+
 def generate_maestro_jobname_prefix(s, sep='-') -> str:
     """Generate a jobname prefix start with `s` and ending with `sep`.
     By convention, `s` is usually the "runid" of the job. `sep` is only
@@ -772,6 +783,7 @@ def config_maestro_from_src(
         dependency_loop_iter: int = 1,
         dependency_loop_adjustments: dict = None,
         resource_def_config: dict = None,
+        experiment_def_config : dict = None,
         job_resource_config: dict = None):
     """Configure the maestro experiment resources from templates (source).
     Set the main `flow.xml` files and configure the job node resource
@@ -793,6 +805,8 @@ def config_maestro_from_src(
         dependency_loop_adjustments : dict
         resource_def_config : where keys are names of a maestro resource
             resource in `resources.def` and values are the desired setting.
+        experiment_def_config : where keys are names of a maestro setting
+            to update in the experiment.cfg file.
         job_resource_config : nested dict of settings for each maestro
             job, which contains a dict of 'resources' for maestro. eg:
             {'job_name_A' : {'resources': {'wallclock': '120'}}}
@@ -837,6 +851,11 @@ def config_maestro_from_src(
                         ratio=dlr,
                         n_iter=dli
                         )
+
+
+    #-- add common experiment variables
+    if experiment_def_config:
+        update_experiment_config(seq_exp_home, experiment_def_config)
 
     #-- set common task resources (resources.def)
     copy_resources_from_src(resources_src_dir, resources_dst_dir)
