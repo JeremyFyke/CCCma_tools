@@ -12,6 +12,7 @@ import argparse
 import sys
 import logging
 from imsi.user_interface import ui_manager as uim
+from imsi.time_manager.chunk_manager import cli as chunk_cli
 
 # Set up logging configuration
 logging.basicConfig(
@@ -20,6 +21,9 @@ logging.basicConfig(
     format='%(asctime)s - SETUP - %(message)s',
     datefmt='%Y-%m-%d %H:%M:%S %Z'
 )
+def run_chunk_manager(args):
+    # This will invoke the Click-based chunk_manager CLI
+    chunk_cli(prog_name="chunk-manager")  
 
 def main():
     """Console script for imsi."""
@@ -66,6 +70,8 @@ def main():
 
     #qstat = subparsers.add_parser('qstat', help='imsi formatted qstat')
     #qstat.add_argument('-u', '--user', default=None, required=False, help="The name of a user to search queue by.")
+    chunk_cmd = subparsers.add_parser('chunk-manager', help='Manage chunks')
+    chunk_cmd.set_defaults(func=run_chunk_manager)
 
     args = parser.parse_args()
 
@@ -120,6 +126,10 @@ def main():
     if args.command == 'submit':
         print("IMSI submit")
         uim.submit_run()  
+
+    if args.command == 'chunk-manager':
+        # This will trigger the Click-based chunk_manager CLI
+        args.func(args)
 
     if not args.command:
         parser.print_help()

@@ -1,36 +1,42 @@
 from typing import List, Optional
+from typing import OrderedDict as TypingOrderedDict
 from imsi.scheduler_interface.schedulers import Scheduler, BatchJob
 from imsi.utils.general import get_date_string
 from dataclasses import dataclass, field, asdict
 from collections import OrderedDict
 import subprocess
 from imsi.utils.general import write_shell_script
-import imsi
 import os
 import json
+from imsi.time_manager import chunk_manager 
 
-# You could make these more elaborate classes, and essentially try to build a more feature rich
-# sequencer, but that is not really the point. SSS is only mean for simple testing really.
+@dataclass
+class SSSjob:
+    ''' A class to contain an individal job run in the sequencer'''
+    submission_script_fullpath: str   # Name/path of the batch job script 
+    job_identifier: str               # Job name to be used in queue/listings/scratch dirs
+    user_script_to_source: str        # This is an extant shell script that will be sourced within this job.
+    directives: list = field(default_factory=list)                  # These are directives for the scheduler, like wallclock, cores, etc
+    listing_prefix: str ='output'              # Path/prefix name where to place job listings.
+    dependencies: list = field(default_factory=list)                # A list of other jobs that this job should submit
+    sequencing_dates_file: str = '' # This is a fullpath to the csv file with rows being each job chunk, and columns RETART, START, END (from imsi time manager)
+    tracking_file: str = ''         # typically .simulation.time.state, used to track job timers
+    time_counter: str = ''          # The name of the counter to use for this job in the time tracking file
+    clean_scratch: bool = True      # Remove the scratch directory if the job completes
+
 @dataclass
 class SimpleShellSequencer:
     ''' A class to contain the top level information of a sequencer'''
     runid: str 
-    run_config_dir: str          
+    run_config_dir: str    
+    sequencer_config_dir: str      
     sequencing_scratch_dir: str 
     work_dir: str 
     scheduler: Scheduler              
     scheduler_submission_command: str # e.g. qsub or sbatch
-    # for start and end, they are labelled "time" and now time is passed. 
-    # But usage below expects year. Will break if time is specified to higher precision.
-    start_time: str  # logically belongs more in jobs, but KISS here
-    end_time: str    
     # All jobs handled by this scheduler.
-    jobs: OrderedDict = field(default_factory=OrderedDict)    
-    resubmit_flags: list = field(default_factory=list)
-    time_counter_names: list = field(default_factory=list)
+    jobs: TypingOrderedDict[str, SSSjob] = field(default_factory=OrderedDict)
 
-    def __post_init__(self):
-        self.timing_parameters_file_fullpath = os.path.join(self.run_config_dir, '.simulation.time.state')
 
     def add_job(self, job):
         """Add a job to the jobs OrderedDict."""
@@ -38,18 +44,9 @@ class SimpleShellSequencer:
             raise TypeError("job must be an instance of SSSjob")
         self.jobs[job.job_identifier] = job
         
-        # Add the cycle flag to be used later in .simulation.time.state
-        if job.cycle_flag:
-            self.resubmit_flags.append(job.cycle_flag)
-        if job.time_counter:
-            self.time_counter_names.append(job.time_counter)
-
     def configure(self):
         '''Do the on disk setup of required files'''
         
-        # timing parameters file
-        self.write_time_parameters(self.start_time, self.end_time, parameters_file=self.timing_parameters_file_fullpath)
-
         for jobname, job in self.jobs.items():
             script_content = self.generate_simple_shell_sequencing_content(**asdict(job))
             # now need to create/write the batch job using scheduler module
@@ -60,7 +57,12 @@ class SimpleShellSequencer:
             batch_job = BatchJob(user_script=script_content, job_directives=directives)
             batch_script = batch_job.construct_job_script(self.scheduler)
             write_shell_script(job.submission_script_fullpath, batch_script, mode='w')
-        
+
+            # Configure timers in timing file
+            chunk_manager.init_tracking_file(chunk_file=job.sequencing_dates_file, 
+                      tracking_file=job.tracking_file, 
+                      timer_name=job.time_counter)
+
     def run(self): 
         """
         Submits the first batch job in the list to the queue. 
@@ -71,28 +73,14 @@ class SimpleShellSequencer:
         # Should use the scheduler submit command.
         subprocess.run(self.scheduler_submission_command.split() + [submission_fullpath])
 
-    def write_time_parameters(self, start_time: str, end_time: str, parameters_file: str='.simulation.time.state', timing_cycle_flags: list=[]):
-        # All jobs have this
-        header_content = [
-            "# Imsi created shell timing file",
-            f"START_YEAR={start_time}", # Should not map time into year. Works now but will break. Either use time or input the year.
-            f"END_YEAR={end_time}",
-        ] 
-        time_counters = [f'{counter}={start_time}' for counter in self.time_counter_names] # Add the individual cycling flags
-        resubmit_flags = [f'{flag}=FALSE' for flag in self.resubmit_flags] # Add the individual cycling flags
-        
-        # Join these three lists to write.
-        time_state_content = header_content + time_counters + resubmit_flags
-        # Do the write to file
-        write_shell_script(parameters_file, time_state_content, mode='a')
-
     def generate_simple_shell_sequencing_content(self,
                                         submission_script_fullpath, 
                                         job_identifier, 
                                         user_script_to_source=None, 
                                         dependencies=None, 
-                                        cycle_flag="IMSI_RESUBMIT", 
-                                        time_counter="CURRENT_YEAR",
+                                        time_counter: str='',
+                                        sequencing_dates_file=None,
+                                        tracking_file=None,
                                         clean_scratch=True,
                                         **kwargs,
                                         ) -> List:
@@ -119,12 +107,17 @@ class SimpleShellSequencer:
         content = [
             "#!/bin/bash",
             "\n# Imsi created shell environment file"
-            f"# Simple Shell Sequencer Created on date: {datestr}", # add machine, compiler, experiment, model info?
+            f"# Simple Shell Sequencer Created on date: {datestr}\n", # add machine, compiler, experiment, model info?
+
+            'with_venv() {',
+            'local venv_path="$1"',
+            'shift',
+            '( source "$venv_path/bin/activate" && "$@" )',
+            '}\n',
 
             # source required input information regarding env vars, settings and timers.
             f"source {self.run_config_dir}/computational_environment",
             f"source {self.run_config_dir}/shell_parameters",
-            f"source {self.run_config_dir}/.simulation.time.state",    
 
             # Create and go to the run scratch directory
             "\n# Create a scratch directory\n",                                              
@@ -132,8 +125,16 @@ class SimpleShellSequencer:
             "mkdir -p $IMSI_SCRATCH\n",
             "cd $IMSI_SCRATCH\n\n",   
 
+            # Parse timers for this job, and set appropriate shell variables
+            f'with_venv "$IMSI_VENV" chunk_manager shell-timer-file '
+            f"--chunk-file {sequencing_dates_file} "
+            f"--tracking-file {tracking_file} --timer-name {time_counter} "
+            f"--prefix 'job' "
+            f"--output-file={self.run_config_dir}/job_env_dates_{time_counter}\n",
+            f"source {self.run_config_dir}/job_env_dates_{time_counter}\n\n"
+
             # Run the logic script provided 
-            "# User defined scripting",
+            "# User defined scripting\n",
             f"source {user_script_to_source}\n",
 
             # Go back to the run directory
@@ -142,11 +143,14 @@ class SimpleShellSequencer:
         ]
 
         # Resubmit if necessary
-        if cycle_flag:        
+        if time_counter:        
             content += [
                 # Source timing file to determine restartability. The run script above would have altered this.
-                f"source {self.run_config_dir}/.simulation.time.state",
-                f'if [ "${cycle_flag}" == "TRUE" ] ; then',
+                f'INCREMENT_STATUS=$( with_venv "$IMSI_VENV" chunk_manager increment '
+                f"--chunk-file {sequencing_dates_file} "
+                f"--tracking-file {tracking_file} "
+                f"--timer-name {time_counter})\n"
+                'if [ "${INCREMENT_STATUS}" == "0" ] ; then',
                 f"   {self.scheduler_submission_command} {submission_script_fullpath}",
                 'fi',
             ]
@@ -184,19 +188,6 @@ class SimpleShellSequencer:
         with open(file_path, 'r') as file:
             json_str = file.read()
         return SimpleShellSequencer.from_json(json_str)
-       
-@dataclass
-class SSSjob:
-    ''' A class to contain an individal job run in the sequencer'''
-    submission_script_fullpath: str   # Name/path of the batch job script 
-    job_identifier: str               # Job name to be used in queue/listings/scratch dirs
-    user_script_to_source: str        # This is an extant shell script that will be sourced within this job.
-    directives: list = field(default_factory=list)                  # These are directives for the scheduler, like wallclock, cores, etc
-    listing_prefix: str ='output'              # Path/prefix name where to place job listings.
-    dependencies: list = field(default_factory=list)                # A list of other jobs that this job should submit
-    cycle_flag: str = ''            # Does this job resubmit itself?
-    time_counter: str = ''          # The name of the counter to use for this job in the time tracking file
-    clean_scratch: bool = True        # Remove the scratch directory if the job completes
 
 ## Not used:
 def __write_path_configration(self):

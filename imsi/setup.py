@@ -10,7 +10,7 @@ with open('README.rst') as readme_file:
 #with open('HISTORY.rst') as history_file:
 history = ''
 
-requirements = ['cftime', 'xarray', 'dataclasses', 'json5']
+requirements = ['cftime', 'xarray', 'dataclasses', 'json5', 'click']
 
 test_requirements = [ ]
 
@@ -32,6 +32,7 @@ setup(
     entry_points={
         'console_scripts': [
             'imsi-src-cli=imsi.cli:main',
+            'chunk_manager=imsi.time_manager.chunk_manager:cli'
         ],
     },
     install_requires=requirements,

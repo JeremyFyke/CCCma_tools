@@ -1,7 +1,7 @@
 import os, shutil, sys, glob, copy, json
 from imsi.config_manager import config_manager as cm
 from imsi.shell_interface import shell_interface_manager 
-from imsi.utils.general import delete_or_abort
+from imsi.utils.general import delete_or_abort, get_active_venv
 from imsi.utils import git_tools
 from imsi.utils.dict_tools import parse_vars, update, load_json
 from typing import Dict
@@ -108,6 +108,7 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, force=False, mach
     if not os.path.exists(imsi_config_path):
         raise ValueError("\n\n **ERROR**: 'imsi-config' directory not found at the top repo level, but is required. Is this a valid imsi configured code base?")
 
+    imsi_venv=get_active_venv()
     os.chdir(cwd)
 
     setup_params = {
@@ -124,7 +125,8 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, force=False, mach
        "imsi_config_path" : imsi_config_path,            # convention. Make settable?
        "fetch_method" : fetch_method,
        "sequencer_name": seq,
-       "flow_name": flow
+       "flow_name": flow,
+       "imsi_venv": imsi_venv
     }
 
     if original_setup_params:
