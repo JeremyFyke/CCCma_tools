@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from typing import List, Tuple, Type
 from datetime import timedelta
 from cftime_utils import parse_time
+import xarray
 @dataclass
 class SimDateTime:
     """
@@ -43,30 +44,35 @@ class SimTimer:
     '''
     A generic class for holding chunk info
     '''
-    def __init__(self, name: str, start: SimStartDateTime, stop: SimStopDateTime, chunk_duration: str):
-                 self.name = name
-                 self.start = start
-                 self.stop = stop
-                 self.ChunkDuration = chunk_duration
-                 (self.ChunkIndexStart, 
-                 self.ChunkIndexStop) = generate_job_start_end_date_lists(self.start,
-                                                                          self.stop, 
-                                                                          self.ChunkDuration)
-                 self.NumChunks = len(self.ChunkIndexStart)
+    def __init__(self, name: str, calendar:str, 
+                 start: SimStartDateTime, 
+                 stop: SimStopDateTime, chunk_duration: str):
+
+        self.name = name
+        self.calendar = calendar
+        self.start = start
+        self.stop = stop
+        self.ChunkDuration = chunk_duration
+        (self.ChunkIndexStart, 
+        self.ChunkIndexStop) = generate_job_start_end_date_lists(self.start,
+                                                                 self.stop, 
+                                                                 self.ChunkDuration,
+                                                                 self.calendar)
+        self.NumChunks = len(self.ChunkIndexStart)
                  
     @classmethod
-    def from_iso(cls, start, stop, ChunkDuration, calendar='noleap'):
+    def from_iso(cls, name, start, stop, ChunkDuration, calendar='noleap'):
         '''
         Instantiate a SimulationTime instance from iso8061 strings
 
         Parse times into CFTIMES, using start/end logic
         '''
-        StartTime = SimStartDateTime(start, calendar)
-        StopTime = SimStopDateTime(stop, calendar)        
-        return cls(StartTime, StopTime, ChunkDuration)
+        StartTime = SimStartDateTime(start, calendar).time
+        StopTime = SimStopDateTime(stop, calendar).time        
+        return cls(name, calendar, StartTime, StopTime, ChunkDuration)
 
 
-
+## VVV to replace with functions from time2, and get rid of xarray VVVV
 def generate_job_start_end_date_lists(start: cftime.datetime, stop: cftime.datetime, duration: str, 
                                       calendar: str):
     '''
@@ -104,45 +110,15 @@ def generate_job_start_end_date_lists(start: cftime.datetime, stop: cftime.datet
 
 def example_usage():
     run_dates = {
-        'run_start_time': '6000-01-05',
-        'run_stop_time': '6002-12',
-        'run_segment_start_time': '6000-01-01',
-        'run_segment_stop_time': '6009-12',
-        'model_chunk_size': '12MS',
-        'model_internal_chunk_size': '12MS',
-        'postproc_chunk_size': '12MS',
+        'run_segment_start_time': '6000-01',
+        'run_segment_stop_time': '6001-01-01',
+        'model_chunk_size': '1MS',
     }
-    calendar = run_dates.get('calendar', 'noleap')
-
-    run_start_time = StartDateTime(time_string=run_dates.get('run_start_time'), calendar=calendar).time
-    run_stop_time = StopDateTime(time_string=run_dates.get('run_stop_time'), calendar=calendar).time
-
-    run_segment_start_time = StartDateTime(time_string=run_dates.get('run_segment_start_time'), calendar=calendar).time
-    run_segment_stop_time = StopDateTime(time_string=run_dates.get('run_segment_stop_time'), calendar=calendar).time
-
-    model_chunk_size = run_dates.get('model_chunk_size')
-    model_internal_chunk_size = run_dates.get('model_internal_chunk_size')
-    postproc_chunk_size = run_dates.get('postproc_chunk_size')
-
-    (model_submission_job_start_list, 
-     model_submission_job_end_list) = generate_job_start_end_date_lists(start=run_segment_start_time, 
-                                                                        stop=run_segment_stop_time, 
-                                                                        duration=model_chunk_size,
-                                                                        calendar=calendar)
-    (model_execution_loop_start_list,
-     model_execution_loop_end_list) = generate_job_start_end_date_lists(run_segment_start_time, 
-                                                                        run_segment_stop_time, 
-                                                                        model_internal_chunk_size,
-                                                                        calendar=calendar)
-    
-    (postproc_submission_job_start_list,
-     postproc_submission_job_end_list) = generate_job_start_end_date_lists(run_segment_start_time, 
-                                                                           run_segment_stop_time, 
-                                                                           postproc_chunk_size,
-                                                                           calendar=calendar)
-    
-    for (s,e) in zip(model_submission_job_start_list, model_submission_job_end_list):
-        print(s, '   --   ', e) 
+    run_segement_timer = SimTimer.from_iso('run_segement_timer',
+                                           run_dates['run_segment_start_time'],
+                                           run_dates['run_segment_stop_time'],
+                                           run_dates['model_chunk_size'])
+    print(run_segement_timer.NumChunks)
 
 if __name__ == '__main__':
    example_usage()
