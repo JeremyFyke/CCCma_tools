@@ -1,10 +1,9 @@
 import cftime
 from imsi.time_manager import cftime_utils 
 from dataclasses import dataclass, field
-from typing import Type
+from typing import List, Tuple, Type
 from datetime import timedelta
-import xarray
-
+from cftime_utils import parse_time
 @dataclass
 class SimDateTime:
     """
@@ -25,7 +24,7 @@ class SimDateTime:
         self.cftime_calendar = cftime_utils.get_date_type(self.calendar)
 
 @dataclass
-class StartDateTime(SimDateTime):
+class SimStartDateTime(SimDateTime):
     """Class for handling the start time of a simulation."""
     
     def __post_init__(self):
@@ -33,39 +32,40 @@ class StartDateTime(SimDateTime):
         self.time = parse_time(self.time_string, self.cftime_calendar, date_type='start')
 
 @dataclass
-class StopDateTime(SimDateTime):
+class SimStopDateTime(SimDateTime):
     """Class for handling the stop time of a simulation."""
     
     def __post_init__(self):
         super().__post_init__()
         self.time = parse_time(self.time_string, self.cftime_calendar, date_type='end')
 
-def parse_time(time_str: str, cftime_calendar: Type[cftime.datetime], date_type: str) -> cftime.datetime:
-    """
-    Parse a time string in ISO 8601 format and return a cftime datetime object
-    for the specified calendar type and date_type.
-    Args:
-        time_str (str): The time string to parse.
-        cftime_calendar (Type[cftime.datetime]): cftime calendar class.
-        date_type (str): Specifies if the date is a 'start' or 'end' date.
-    
-    Returns:
-        cftime.datetime: The parsed datetime object for the specified calendar.
-    
-    Raises:
-        ValueError: If time_str is empty or date_type is invalid.
-    """
-    if not time_str:
-        raise ValueError("Time string must be provided")
-    parsed, resolution = cftime_utils._parse_iso8601_with_reso(cftime_calendar, time_str)
-    start, end = cftime_utils._parsed_string_to_bounds(cftime_calendar, resolution, parsed)
-    
-    dates = {'start': start, 'end': end}
-    
-    try:
-        return dates[date_type]
-    except KeyError:
-        raise ValueError(f'date_type must be one of "start" or "end". Received: {date_type}')
+class SimTimer:
+    '''
+    A generic class for holding chunk info
+    '''
+    def __init__(self, name: str, start: SimStartDateTime, stop: SimStopDateTime, chunk_duration: str):
+                 self.name = name
+                 self.start = start
+                 self.stop = stop
+                 self.ChunkDuration = chunk_duration
+                 (self.ChunkIndexStart, 
+                 self.ChunkIndexStop) = generate_job_start_end_date_lists(self.start,
+                                                                          self.stop, 
+                                                                          self.ChunkDuration)
+                 self.NumChunks = len(self.ChunkIndexStart)
+                 
+    @classmethod
+    def from_iso(cls, start, stop, ChunkDuration, calendar='noleap'):
+        '''
+        Instantiate a SimulationTime instance from iso8061 strings
+
+        Parse times into CFTIMES, using start/end logic
+        '''
+        StartTime = SimStartDateTime(start, calendar)
+        StopTime = SimStopDateTime(stop, calendar)        
+        return cls(StartTime, StopTime, ChunkDuration)
+
+
 
 def generate_job_start_end_date_lists(start: cftime.datetime, stop: cftime.datetime, duration: str, 
                                       calendar: str):
