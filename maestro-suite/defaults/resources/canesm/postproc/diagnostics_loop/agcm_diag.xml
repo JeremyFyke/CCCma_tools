@@ -5,11 +5,12 @@
    -->
   <BATCH
         machine="${FRONTEND}"
-        memory="100G"
+        memory="2G"
         queue="${FRONTEND_DEFAULT_Q}"
         cpu="12"
-        wallclock="90"
-        soumet_args="-shell bash -waste 95"
+        mpi="1"
+        wallclock="60"
+        soumet_args="-shell bash"
 	/>
 
 </NODE_RESOURCES>
