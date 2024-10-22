@@ -70,6 +70,9 @@ class SimTimer:
         StartTime = SimStartDateTime(start, calendar).time
         StopTime = SimStopDateTime(stop, calendar).time        
         return cls(name, calendar, StartTime, StopTime, ChunkDuration)
+    
+    def get_chunk_by_index(self, index):
+        return (self.ChunkIndexStart[index], self.ChunkIndexStop[index])
 
 
 ## VVV to replace with functions from time2, and get rid of xarray VVVV
@@ -113,12 +116,19 @@ def example_usage():
         'run_segment_start_time': '6000-01',
         'run_segment_stop_time': '6001-01-01',
         'model_chunk_size': '1MS',
+        'postproc_chunk_size': '12MS'
     }
     run_segement_timer = SimTimer.from_iso('run_segement_timer',
                                            run_dates['run_segment_start_time'],
                                            run_dates['run_segment_stop_time'],
                                            run_dates['model_chunk_size'])
-    print(run_segement_timer.NumChunks)
+    postproc_timer = SimTimer.from_iso('postproc_timer',
+                                           run_dates['run_segment_start_time'],
+                                           run_dates['run_segment_stop_time'],
+                                           run_dates['postproc_chunk_size'])
+    print(run_segement_timer.name, ':', run_segement_timer.NumChunks, run_segement_timer.start, run_segement_timer.stop)
+    print(postproc_timer.name, ':', postproc_timer.NumChunks, postproc_timer.start, postproc_timer.stop)
+    print(postproc_timer.ChunkIndexStart)
 
 if __name__ == '__main__':
    example_usage()
