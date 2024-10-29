@@ -629,18 +629,13 @@ function config_nemo_namelist(){
     nn_chldta=$nemo_nn_chldta
     mod_nl namelist_cfg nn_chldta >> ${mod_nl_log_file} 2>&1
 
-    if [[ $nemo_ln_use_calving == "on" || $nemo_nn_test_iceberg -lt 0 ]]; then
+    if [[ $nemo_ln_icebergs == "on" ]]; then
       ln_icebergs=".true."
-      ln_use_calving=".true."
+      ln_use_calving=".true."                          # Default assignment
       nn_test_iceberg=$nemo_nn_test_iceberg
-    elif [[ $nemo_ln_use_calving == "on" && $nemo_nn_test_iceberg -gt 0 ]]; then
-      ln_icebergs=".true."
-      ln_use_calving=".true."
-      nn_test_iceberg=$nemo_nn_test_iceberg
-    elif [[ $nemo_ln_use_calving == "off" && $nemo_nn_test_iceberg -gt 0 ]]; then
-      ln_icebergs=".true."
-      ln_use_calving=".false."
-      nn_test_iceberg=$nemo_nn_test_iceberg
+      if [[ $nemo_nn_test_iceberg -gt 0 && $nemo_ln_use_calving == "off" ]]; then
+          ln_use_calving=".false."
+      fi	
     else
       ln_icebergs=".false."
     fi 
