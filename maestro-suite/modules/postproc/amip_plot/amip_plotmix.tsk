@@ -21,7 +21,11 @@ set -e
   kax="    1"; kin="    1"; lxp="    0"; map="    0"; b="  +";
 
   lrt="   63"; lmt="   63"; typ="    2"; npg="    3";
-  ncx="    2"; ncy="    2";
+  if [ "$datatype" = "gridsig" ] ; then
+    ncx="    5"; ncy="    5";
+  else
+    ncx="    2"; ncy="    2";
+  fi
 
   range=${pool_start_year}"m"${pool_start_month}"_"${run_stop_year}"m"${pool_stop_month}
   for days in MAM JJA SON DJF ; do
