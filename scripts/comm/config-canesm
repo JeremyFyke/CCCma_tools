@@ -260,7 +260,7 @@ function config_agcm_canam_settings(){
     lightning=$with_lightning
     ctem_fire=$with_ctem_fire
     cffeps_plume=$with_cffeps_plume
-    switch_new_lltrans=$switch_new_lltrans  
+    switch_new_lltrans=$switch_new_lltrans   
     mod_nl canam_settings with_solvar     \
                           gas_chem        \
                           lightning       \
