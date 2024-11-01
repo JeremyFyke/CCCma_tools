@@ -17,6 +17,28 @@ function process_setup_params(){
     [[ -z $temp_canesm_clone_location ]] && { echo "canesm-setup: temp_canesm_clone_location is required from parent script!"; return 1;}
     [[ -z $fetch_method               ]] && { echo "canesm-setup: fetch_method is required from parent script!"; return 1;}
     return 0
+
+    # Confirm that the given runid conforms to known restrictions
+    #-- Allowed length
+    runid_length=${#canesm_runid}
+    if (( runid_length > 20 )); then
+        echo "Your runid ---> $canesm_runid <--- is too long!"
+        echo "Runids must be 20 or less characters to avoid conflicting with filename restrictions"
+        exit 1
+    fi
+
+    #-- Allowed characters
+    if [[ ! "$canesm_runid" =~ ^[a-z0-9-]+$ ]]; then
+        if [[ "$canesm_runid" =~ ^[a-z0-9.-]+$ ]] && [[ "$canesm_config" == "REFENV" ]]; then
+            # we allow "." characters for reference environment names
+            :
+        else
+            echo "Your runid ---> $canesm_runid <--- contains unsupported characters!"
+            echo 'You must use a runid containing only lowercase alphanumeric characters "a-z0-9", or hyphens "-"'
+            exit 1
+        fi
+    fi
+
 }
 
 function load_site_profile(){
