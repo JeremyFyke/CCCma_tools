@@ -16,7 +16,6 @@ function process_setup_params(){
     [[ -z $canesm_config              ]] && { echo "canesm-setup: canesm_config is required from parent script!"; return 1;}
     [[ -z $temp_canesm_clone_location ]] && { echo "canesm-setup: temp_canesm_clone_location is required from parent script!"; return 1;}
     [[ -z $fetch_method               ]] && { echo "canesm-setup: fetch_method is required from parent script!"; return 1;}
-    return 0
 
     # Confirm that the given runid conforms to known restrictions
     #-- Allowed length
@@ -39,6 +38,7 @@ function process_setup_params(){
         fi
     fi
 
+    return 0
 }
 
 function load_site_profile(){
