@@ -21,7 +21,7 @@ import cftime
 import xarray
 import json
 from datetime import timedelta
-from imsi.time_manager.cftime_utils import get_date_type, adjust_start_date, parse_time, parse_frequency
+from imsi.tools.time_manager.cftime_utils import get_date_type, adjust_start_date, parse_time, parse_frequency
 
 # TODO: 
 #   - Move the set_shell_config, including timer stuff, into config_manager

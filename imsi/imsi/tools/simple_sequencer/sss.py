@@ -8,7 +8,13 @@ import subprocess
 from imsi.utils.general import write_shell_script
 import os
 import json
-from imsi.time_manager import chunk_manager 
+from imsi.tools.time_manager import chunk_manager 
+
+# TODO:
+#
+# - Move contents from chunk_manager, used only for sss timing, into sss or a module side by side
+# - On increment_chunk, add a "status" message. Basically we need to 1. no submit jobs if they
+#  are already running and 2. if they have crashed don't keep resubmitting. 
 
 @dataclass
 class SSSjob:
@@ -36,7 +42,6 @@ class SimpleShellSequencer:
     scheduler_submission_command: str # e.g. qsub or sbatch
     # All jobs handled by this scheduler.
     jobs: TypingOrderedDict[str, SSSjob] = field(default_factory=OrderedDict)
-
 
     def add_job(self, job):
         """Add a job to the jobs OrderedDict."""
