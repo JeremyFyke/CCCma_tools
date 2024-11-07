@@ -1,5 +1,5 @@
 import cftime
-from imsi.time_manager import cftime_utils 
+from imsi.tools.time_manager import cftime_utils
 from dataclasses import dataclass, field
 from typing import List, Tuple, Type
 from datetime import timedelta
