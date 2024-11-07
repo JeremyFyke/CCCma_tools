@@ -3,7 +3,7 @@ from imsi.tools.time_manager import cftime_utils
 from dataclasses import dataclass, field
 from typing import List, Tuple, Type
 from datetime import timedelta
-from imsi.tools.time_manager.cftime_utils import parse_time
+#from imsi.tools.time_manager.cftime_utils import parse_time
 import imsi.tools.time_manager.time2 as time2
 import xarray
 @dataclass
@@ -31,7 +31,7 @@ class SimStartDateTime(SimDateTime):
     
     def __post_init__(self):
         super().__post_init__()
-        self.time = parse_time(self.time_string, self.cftime_calendar, date_type='start')
+        self.time = cftime_utils.parse_time(self.time_string, self.cftime_calendar, date_type='start')
 
 @dataclass
 class SimStopDateTime(SimDateTime):
@@ -39,7 +39,7 @@ class SimStopDateTime(SimDateTime):
     
     def __post_init__(self):
         super().__post_init__()
-        self.time = parse_time(self.time_string, self.cftime_calendar, date_type='end')
+        self.time = cftime_utils.parse_time(self.time_string, self.cftime_calendar, date_type='end')
 
 class SimTimer:
     '''
@@ -141,7 +141,7 @@ class SimulationTime:
                  model_chunk_size: str, model_internal_chunk_size: str, 
                  postproc_chunk_size: str):
         self.calendar = calendar
-        self.cftime_calendar = get_date_type(self.calendar)
+        self.cftime_calendar = cftime_utils.get_date_type(self.calendar) 
 
         self.run_start_time = run_start_time
         self.run_stop_time = run_stop_time
@@ -179,12 +179,12 @@ class SimulationTime:
         Parse times into CFTIMES, using start/end logic
         '''
         calendar = kwargs.get('calendar', 'noleap')
-        cftime_calendar = get_date_type(calendar)
+        cftime_calendar = cftime_utils.get_date_type(calendar)
 
-        run_start_time = parse_time(kwargs.get('run_start_time'), cftime_calendar)
-        run_stop_time = parse_time(kwargs.get('run_stop_time'), cftime_calendar, date_type='end')
-        run_segment_start_time = parse_time(kwargs.get('run_segment_start_time'), cftime_calendar)
-        run_segment_stop_time = parse_time(kwargs.get('run_segment_stop_time'), cftime_calendar, date_type='end')
+        run_start_time = cftime_utils.parse_time(kwargs.get('run_start_time'), cftime_calendar)
+        run_stop_time = cftime_utils.parse_time(kwargs.get('run_stop_time'), cftime_calendar, date_type='end')
+        run_segment_start_time = cftime_utils.parse_time(kwargs.get('run_segment_start_time'), cftime_calendar)
+        run_segment_stop_time = cftime_utils.parse_time(kwargs.get('run_segment_stop_time'), cftime_calendar, date_type='end')
         
         model_chunk_size = kwargs.get('model_chunk_size')
         model_internal_chunk_size = kwargs.get('model_internal_chunk_size')
@@ -255,7 +255,7 @@ class SimulationTime:
             raise ValueError("Either 'end_time' or 'periods' must be specified.")
         
         #dirty trick! need to think about how to do this more carefully
-        time_index[0] = start_time
+        time_index[0] = start
 
         #generate stop times, stupid method v1.0
         stop_times = []

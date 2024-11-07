@@ -41,7 +41,6 @@ def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dic
     # Use the time_manager module to get detailed timers for insertion into shell_parameters
     sim_timers = SimulationTime.from_kwargs(**sequencing_config['parameters']['run_dates'])
     tvars  = sim_timers.shell_formatted_time_vars()
-    import pdb; pdb.set_trace()
 
     # This adds selected information from each component to the list of shell parameters, include exe names and MPI sizes.
     # Having this accessing of the values inside the dict reflects substantial coupling!

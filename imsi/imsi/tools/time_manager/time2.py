@@ -5,20 +5,20 @@
 # NCS Oct 2024
 
 import cftime
-import isodate
+#import isodate
 from datetime import timedelta
 from imsi.tools.time_manager import cftime_utils 
 
 
 # Define a start time using cftime in the "noleap" calendar
-start_time = cftime.DatetimeNoLeap(2000, 1, 1, 0, 0, 0)
+# start_time = cftime.DatetimeNoLeap(2000, 1, 1, 0, 0, 0)
 
 # Parse the ISO 8601 duration (using the isodate library)
-duration = isodate.parse_duration('P1Y2M10DT2H30M')
+#duration = isodate.parse_duration('P1Y2M10DT2H30M')
 
 # Manually add the duration to the start time
 # In this case, you may need to add each component manually since `cftime` doesn't directly support timedelta
-end_time = start_time + duration
+# end_time = start_time + duration
 
 
 def time_interval_generator(start_time, duration):
