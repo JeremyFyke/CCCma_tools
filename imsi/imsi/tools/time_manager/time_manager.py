@@ -172,6 +172,7 @@ class SimulationTime:
         # which will lead to the range starting at '2000-02-01' if frequency is 'MS'  
         adjusted_start = adjust_start_date(start, duration) # this function should be replaced as it is limited
         job_starts = list(xarray.cftime_range(adjusted_start, end, periods=None, freq=duration, calendar=self.calendar))
+        #import pdb; pdb.set_trace()
         job_starts[0] = start # We want the first element to be the actual specified start; All other fields will fall on a period boundary
         job_ends = list(xarray.cftime_range(adjusted_start, periods=len(job_starts) + 1, 
                                             freq=duration, calendar=self.calendar) 
@@ -185,8 +186,8 @@ def get_job_date_components_for_iteration(sim_time: SimulationTime, iteration):
     Get the job date components (date, year, month, day...) given a specified integer iteration (or chunk number)
     '''
     # Example of generating "job" level variables like those used in the maestro containers
-    job_date_strings = format_time_vars({'job_start':sim_time.model_outer_job_start_list[iteration],
-                                         'job_stop':sim_time.model_outer_job_end_list[iteration]
+    job_date_strings = format_time_vars({'job_start':sim_time.model_submission_job_start_list[iteration],
+                                         'job_stop':sim_time.model_submission_job_stop_list[iteration]
                                          })
     print(json.dumps(job_date_strings, indent=1))
 
@@ -211,6 +212,7 @@ def format_time_vars(time_dict: dict) -> dict:
             formatted_time_vars[prefix + '_' + freq] = getattr(this_cftime, freq)
     return formatted_time_vars
 
+#reminder to self: add CCCma_tools/imsi to PYTHONPATH to execute this:
 def example_usage():
     # Basic test
     args = {
@@ -232,7 +234,7 @@ def example_usage():
     print(json.dumps(tvars, indent=2))
 
     print(simulation_vars.restart_date)
-    return
+    # return
     # Example of what is the in job start/stop lists
     for (s,e) in zip(simulation_vars.model_submission_job_start_list, simulation_vars.model_submission_job_stop_list):
         print(s, '   --   ', e)

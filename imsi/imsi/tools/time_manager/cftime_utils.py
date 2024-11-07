@@ -104,7 +104,83 @@ def adjust_start_date(start, freq) -> cftime.datetime:
     except KeyError:
         raise ValueError(f"Frequency '{base_freq}' is not supported.")
 
-    
+def change_year(start, delta_year):
+    return start.replace(year=start.year + delta_year)
+
+def change_month(start, delta_month):
+    #todo: add check on day of month to make sure we're not over daysinmonth
+    #will need to create a temporary cftime object for that with day = 1
+    current_month = start.month
+
+    if current_month + delta_month > 12:
+        #need to increment the year
+        delta_year = int((current_month + delta_month)/12)
+        new_year = change_year(start, delta_year)
+
+        new_month = (new_year.month + delta_month)%12
+
+        #may not be necessary!? only if we get rid of adjust_start_date
+        #need to check that we don't overrun the day in the month
+        day_tmp = new_year.day
+        #temporarily set day = 1 to check number of days in month
+        new = new_year.replace(month=new_month, day=1)
+        if day_tmp > new.daysinmonth:
+            day_tmp = new.daysinmonth 
+
+        return new.replace(day=day_tmp)
+
+    elif current_month + delta_month <= 0:
+        #need to decrease the year
+        delta_year = int((1+delta_month)/12) - 1
+        new_year = change_year(start, delta_year)
+
+        delta_month = delta_month%12
+        return new_year.replace(month=current_month + delta_month)
+
+    else:
+        #may not be necessary!? only if we get rid of adjust_start_date
+        #need to check that we don't overrun the day in the month
+        day_tmp = start.day
+        #temporarily set day = 1 to check number of days in month
+        new = start.replace(day=1, month=current_month + delta_month)
+
+        if day_tmp > new.daysinmonth:
+            day_tmp = new.daysinmonth 
+
+        return new.replace(day=day_tmp)
+
+def change_day(start, delta_day):
+    return start + timedelta(days=delta_day)
+
+def apply_duration(start, duration):
+
+    num, unit = parse_frequency(duration)
+
+    unit_mapping = {
+        'YS': 'year',
+        'MS': 'month',
+        'D': 'days',
+        'H': 'hours',
+        'T': 'minutes',
+        'S': 'seconds'
+    }
+
+    #current_value = getattr(start,u nit_mapping[unit])
+
+    #use special functions above to change year and month,
+    #otherwise, can use timedelta
+   
+    if unit == 'YS':
+        new = change_year(start, num)
+    elif unit == 'MS':
+        new = change_month(start, num)
+    else:
+        td_args = { unit_mapping[unit]: num }
+        new = start + timedelta(**td_args)    
+
+    return new
+
+
 # Function below are borrowed from xarray, specifically 
 # xarray.coding.cftime_range, cftimeindex, times
 # In some cases functions were slightly modified for sensible usage here

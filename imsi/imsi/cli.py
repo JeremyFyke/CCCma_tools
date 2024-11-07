@@ -23,6 +23,7 @@ logging.basicConfig(
 )
 def run_chunk_manager(args):
     # This will invoke the Click-based chunk_manager CLI
+    import pdb; pdb.set_trace()
     chunk_cli(prog_name="chunk-manager")  
 
 def main():

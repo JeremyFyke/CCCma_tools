@@ -27,6 +27,7 @@ def generate_timers_config(run_dates: dict, timer_name: str) -> dict:
     # function. In fact, those calls might really belong here.
 
     # Use the time_manager module to get detailed timers for insertion into shell_parameters
+    import pdb; pdb.set_trace()
     simTime = SimulationTime.from_kwargs(**run_dates)
     format_str="%Y-%m-%d %H:%M:%S"
     cftime_start_list = getattr(simTime, timer_name + '_start_list')

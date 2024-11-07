@@ -728,6 +728,7 @@ def _get_run_chunking(run_dates_dict):
     # object using the from_kwargs method.
     # this could be more explicit (ie only use args needed to generate
     # chunk sizes), but using built in object for now:
+    import pdb; pdb.set_trace()
     sim_timers = SimulationTime.from_kwargs(**run_dates_dict)
     n_model_chunks = sim_timers.number_of_model_chunks
     n_postproc_chunks = sim_timers.number_of_postproc_chunks
