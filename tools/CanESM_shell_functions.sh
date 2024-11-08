@@ -382,6 +382,7 @@ function update_nemo_counters(){
     local nn_stock      # frequency of restart creation
     local nn_write      # frequency of output file creation
     local nn_date0      # date of initial calendar date yyyymmdd
+    local nn_rstctl     # restart control
 
     # input params
     local start_date
@@ -391,6 +392,7 @@ function update_nemo_counters(){
     local namelist_file
     local job_no
     local restart_freq
+    local run_start_date
 
     # worker vars
     local var val arg
@@ -426,10 +428,10 @@ function update_nemo_counters(){
     is_defined $namelist_file   || bail "namelist_file variable is empty!"
 
     # set optional vars
-    ! is_defined $ref_date      && ref_date=$start_date                     # counters will be set from the very beginning of the calendar
-    ! is_defined $job_no        && job_no=1
-    ! is_defined $restart_freq  && restart_freq="set_to_total_step_count"   # make restart be output at final step count
-    ! is_defined $output_freq   && output_freq="set_to_total_step_count"    # output at final step count
+    ! is_defined $ref_date       && ref_date=$start_date                     # counters will be set from the very beginning of the calendar
+    ! is_defined $job_no         && job_no=1
+    ! is_defined $restart_freq   && restart_freq="set_to_total_step_count"   # make restart be output at final step count
+    ! is_defined $output_freq    && output_freq="set_to_total_step_count"    # output at final step count
 
     if ! [[ $nemo_timestep =~ ^[1-9]+[0-9]*$ ]]; then
         bail "nemo_timestep must be an integer with no leading zeros (in seconds)!"
@@ -447,11 +449,13 @@ function update_nemo_counters(){
     # determine the reference step number (initial step counter)
     if [[ $ref_date == $start_date ]]; then
         timesteps_between_ref_start=0
+        nn_rstctl=0
     else
         # increment start_date by negative one to get a stop date that can be used to determing the 
         #   reference counter (this is necessary as stop dates are assumed to include the final day)
         ref_stop_date=$( increment_day $start_date -1 )
         timesteps_between_ref_start=$( calc_steps_between $ref_date $ref_stop_date $nemo_timestep )
+        nn_rstctl=2
     fi
     initial_timestep_counter=$(( 1 + timesteps_between_ref_start ))
 
@@ -460,20 +464,21 @@ function update_nemo_counters(){
     nn_it000=$initial_timestep_counter
     nn_itend=$(( initial_timestep_counter + timesteps_between_start_stop - 1 )) # minus 1 to account for inclusion of first step
     if [[ $restart_freq == "set_to_total_step_count" ]]; then
-        nn_stock=$timesteps_between_start_stop
+        nn_stock=0  # "0" forced to touput at the end of the simulation
     else
         nn_stock=$restart_freq
     fi
     if [[ $output_freq == "set_to_total_step_count" ]]; then
-        nn_write=$timesteps_between_start_stop
+        nn_write=0
     else
         nn_write=$output_freq
     fi
     #-- get nemo start date by converting YYYY-MM-DD to YYYYMMDD
-    nn_date0=$(echo $start_date | sed "s/-//g")
-     
+    nn_date0=$(echo $ref_date | sed "s/-//g")
+    
     # make namelist mods 
-    mod_nl $namelist_file nn_no nn_it000 nn_itend nn_stock nn_write nn_date0
+    mod_nl $namelist_file nn_no nn_it000 nn_itend nn_stock nn_write nn_date0 nn_rstctl
+
 }
 
 function update_coupler_counters(){
@@ -960,6 +965,43 @@ function calc_chunk_stop_date(){
     printf "%04d-%02d-%02d" $end_year $end_month $end_day
 }
 
+function csf_mv_files_to_dir(){
+    # This function moves all files matching a pattern ($1) into a directory ($2)
+    # and if $3=verify, it will ensure that there is at least one
+    # match.
+    if [ -z "$1" ]; then 
+        echo "ERROR: no files provided to files_to_dir" ; 
+        #exit 1 
+    else 
+        file_pattern=$1 
+    fi
+
+    if [ -z "$2" ]; then 
+         echo "ERROR: no directory provided to files_to_dir" ; exit 1 
+    else 
+         target_dir=$2
+         #exit 1
+    fi
+
+    VERIFY=0
+    DOMV=1
+    if ! [ -z "$3" ]; then
+        if [ "$3" == "verify" ]; then
+            files=`ls -1 $file_pattern 2>/dev/null`
+            if [ -z $files ]; then
+                echo "ERROR: No files found matching $file_pattern in file_to_dir"
+                DOMV=0
+            fi
+        else 
+            echo "ERROR: invalid argurment $3 provided to files_to_dir" 
+          #  exit 1
+        fi
+    fi
+    if [ "$DOMV" == 1 ]; then
+        mkdir -p $target_dir
+        mv $file_pattern $target_dir
+    fi
+}
 function calc_chunk_start_date(){
     set -e 
     # take in a given stop date (YYYY-MM-DD) and and chunk time (in months) and
@@ -1375,4 +1417,150 @@ function get_list_of_cmorized_netcdf_files(){
         filelist="${filelist} $(find $data_directory -regex "$fixed_file_netcdf_pattern")"
     fi
     echo $filelist
+}
+
+# These are new functions, for use with imsi and improved timer support,
+# including second precision, no assumption of monthly chunking, and flexible calendars
+# It also includes some conceptual things from branch of @rcs001 called "generalized-dates"
+# which has never been merged. NCS July 2024
+
+function get_start_stop_times_from_file_by_index() {
+    # Read start and stop dates from a file by index (linenumber), using zero indexing
+    # Each lines must have a comma separated START,END where
+    # each dates is specified as an iso8061 date time string (YYYY-MM-DD HH:MM:SS)
+    #
+    # INPUTS:
+    # 1: File to read
+    # 2. Index (linenumber to extract)
+    #
+    # Returns (tuple-like[str]) in the same iso8061 input format:
+    # START_TIME END_TIME
+
+  local file=$1
+  local index=$2
+  
+  # Read the file into an array
+  readarray -t START_STOP_DATES < "$file"
+  
+  # Get the specific start-stop date based on the index
+  local THIS_START_STOP_DATE=${START_STOP_DATES[$index]}
+  
+  IFS=,  read -r START_TIME STOP_TIME <<< "$THIS_START_STOP_DATE"
+
+  # Return the start and end times
+  echo "$START_TIME,$STOP_TIME"
+}
+
+function split_date(){
+    # Take in a given date iso8061 format date-time string and split it into the individual units
+    # down to second precision
+    #
+    # Inputs:
+    # An iso8061 datetime string (YYYY-MM-DD HH:MM:SS)
+    #
+    # Returns (tuple-like[str]) split YYYY MM DD HH MM SS
+
+    local input_date
+    local input_date_array
+    local local_date_format_regex
+    local_date_format_regex='^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$' # YYYY-MM-DD HH:MM:SS
+    input_date=$1
+
+    if [ -z "$input_date" ]; then
+        echo "split_date expects an input date!" >&2
+        return 1
+    fi
+    if ! [[ $input_date =~ $local_date_format_regex ]]; then
+        echo "split_date expects dates as YYYY-MM-DD HH:MM:SS" >&2
+        return 1
+    fi
+    
+    IFS='-: ' read -r year month day hour minute second <<< "$input_date"
+    echo "$year $month $day $hour $minute $second"
+}
+
+
+function set_env_job_dates(){
+    # This function is called from within jobs to set time variables 
+    # (various job start/stop vars with different resolutions)
+    #
+    # It reads job start/stop dates from file (imsi generated), based on a specified integer
+    # (this index is the maestro loop counter / file line number, both zero indexed) 
+    # These job start/stop dates are used to populate the suite of time variables used in
+    # scripting
+    # 
+    # inputs:
+    #  dates_files : name of the file 
+    #  loop_index : the integer index of the time loop (maestro loop index, also dates_file line number)
+    #
+    # returns:
+    # sets various shell job_start_*, job_stop_* variables as below
+    local dates_file
+    local loop_index
+
+    # worker vars
+    local job_dates
+    local arg
+    local var
+    local val
+
+    # parse arguments
+    for arg in "$@"; do
+        case $arg in
+            *=*)
+                var=$(echo $arg | awk -F\= '{printf "%s",$1}')
+                val=$(echo $arg | awk -F\= '{printf "%s",$2}')
+                case $var in
+                    dates_file) dates_file="$val"   ;;
+                     loop_index) loop_index="$val"    ;;
+                                     *) bail "Invalid command line arg --> $arg <--" ;;
+                esac ;;
+              *) bail "Invalid command line arg --> $arg <--" ;;
+        esac
+    done
+
+    # make sure we got proper variables
+    ! is_defined $dates_file    && bail "dates_file must be defined!"
+      is_zero_size $dates_file   && bail "dates_file ${dates_file} is zero sized"
+    ! is_defined $loop_index     && bail "loop_index must be defined!"
+    
+    # Read the job dates from file, given a loop index
+    job_dates=$(get_start_stop_times_from_file_by_index "$dates_file" "$loop_index")
+    IFS=',' read -r -a job_dates_array <<< "$job_dates" # into an array, split by ","
+
+        # Access the array elements
+    job_start_date=${job_dates_array[1]}
+    job_start_date_array=( $( split_date "$job_start_date" ) )
+    job_start_year=$(  strip_leading_zeros ${job_start_date_array[0]} )
+    job_start_month=$( strip_leading_zeros ${job_start_date_array[1]} )
+    job_start_day=$(   strip_leading_zeros ${job_start_date_array[2]} )
+    job_start_hour=$(  strip_leading_zeros ${job_start_date_array[3]} )
+    job_start_YYYY=${job_start_date_array[0]}
+    job_start_MM=${job_start_date_array[1]}
+    job_start_DD=${job_start_date_array[2]}
+    job_start_HH=${job_start_date_array[3]}
+
+    # Stop date
+    job_stop_date=${job_dates_array[2]}
+    job_stop_date_array=( $( split_date "$job_stop_date" ) )
+    job_stop_year=$(   strip_leading_zeros ${job_stop_date_array[0]} )
+    job_stop_month=$(  strip_leading_zeros ${job_stop_date_array[1]} )
+    job_stop_day=$(    strip_leading_zeros ${job_stop_date_array[2]} )
+    job_stop_hour=$(   strip_leading_zeros ${job_stop_date_array[3]} )
+    job_stop_YYYY=${job_stop_date_array[0]}
+    job_stop_MM=${job_stop_date_array[1]}
+    job_stop_DD=${job_stop_date_array[2]}
+    job_stop_HH=${job_stop_date_array[3]}
+
+    # Restart date
+    restart_date=${job_dates_array[0]}
+    restart_date_array=( $( split_date "$restart_date" ) )
+    restart_year=$(  strip_leading_zeros ${restart_date_array[0]} )
+    restart_month=$( strip_leading_zeros ${restart_date_array[1]} )
+    restart_day=$(   strip_leading_zeros ${restart_date_array[2]} )
+    restart_hour=$(  strip_leading_zeros ${restart_date_array[3]} )
+    restart_YYYY=${restart_date_array[0]}
+    restart_MM=${restart_date_array[1]}
+    restart_DD=${restart_date_array[2]}
+    restart_HH=${restart_date_array[3]}
 }

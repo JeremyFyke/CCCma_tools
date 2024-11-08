@@ -1,0 +1,19 @@
+# Where to run
+FRONTEND=ppp6
+BACKEND=robert
+SEQ_DEFAULT_MACHINE=ppp6
+
+# Prefix to job/file names
+SEQ_JOBNAME_PREFIX=
+
+SEQ_CONTAINER_METHOD=immediate
+
+# Queues 
+BACKEND_XFER_Q=xfer
+FRONTEND_XFER_Q=xfer
+BACKEND_DEFAULT_Q=development
+FRONTEND_DEFAULT_Q=development
+
+# Loop information
+NUMBER_OF_MODEL_LOOPS=1
+NUMBER_OF_POSTPROC_LOOPS=1

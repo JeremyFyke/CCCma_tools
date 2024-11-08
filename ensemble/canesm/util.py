@@ -145,7 +145,7 @@ class FileProcessor:
         line_no_comment = self.remove_whitespace(line_no_comment)
 
         return line_no_comment, comment
-
+    
 
 class ProcessNamelist(FileProcessor):
     """
@@ -189,20 +189,30 @@ class ProcessBash(FileProcessor):
     def __init__(self, file_contents):
         self.file_contents = file_contents
 
+    def is_bash_conditional(self, line: str) -> bool:
+        double_comparators = ["==", "<=", ">="]
+        has_double_brackets = all(["[[" in line, "]]" in line])
+
+        is_string_comparison = "$" in line.split("=")[0] and has_double_brackets
+        is_string_comparison_backwards = "$" in line.split("=")[1] and has_double_brackets
+
+        is_double_comparison = any([comp in line for comp in double_comparators])
+        return any([is_string_comparison, is_double_comparison, is_string_comparison_backwards])
+
     def is_expanded_variable(self, key: str, line: str) -> str:
         return key[0] == "$" and key in line
 
     def process_bash_line(self, line: str, key: str, val: str) -> str:
 
         line_no_comments, comment = self.separate_comments(line, delimiter="#")
+
         multi_variable_line = (
             ";" in line_no_comments and line_no_comments.count("=") > 1
         )
 
-        # ignore expanded variables
         if (
             line_no_comments.split("=")[0] != key and not multi_variable_line
-        ):  # reject new_key=val
+        ):
             pass
         else:
             if (
@@ -247,13 +257,13 @@ class ProcessBash(FileProcessor):
                 pass
             else:
                 for key in settings:
-                    if self.is_assigned(key, line):
+                    if self.is_assigned(key, line) and not self.is_bash_conditional(line):
                         line = self.process_bash_line(line, key, settings[key])
                         found_keys[key] = True
-                    elif self.is_expanded_variable(key, line):
+                    elif self.is_expanded_variable(key, line) and not self.is_bash_conditional(line):
                         line = self.process_variable(line, key, settings[key])
                         found_keys[key] = True
-            lines.append(line)  # keep line regardless of it's status
+            lines.append(line)
 
         self.check_missing_keys(settings, found_keys)
 
