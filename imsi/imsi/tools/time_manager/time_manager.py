@@ -21,7 +21,7 @@ import cftime
 import xarray
 import json
 from datetime import timedelta
-from imsi.time_manager.cftime_utils import get_date_type, adjust_start_date, parse_time, parse_frequency
+from imsi.tools.time_manager.cftime_utils import get_date_type, adjust_start_date, parse_time, parse_frequency
 
 # TODO: 
 #   - Move the set_shell_config, including timer stuff, into config_manager
@@ -206,7 +206,7 @@ def format_time_vars(time_dict: dict) -> dict:
     """
     formatted_time_vars={}
     for prefix, this_cftime in time_dict.items():
-        formatted_time_vars[prefix + '_date'] = this_cftime.strftime("%Y-%m-%d")
+        formatted_time_vars[prefix + '_date'] = this_cftime.strftime("%Y-%m-%d %H:%M:%S")
         for freq in ['year', 'month', 'day', 'hour', 'minute', 'second']:
             formatted_time_vars[prefix + '_' + freq] = getattr(this_cftime, freq)
     return formatted_time_vars

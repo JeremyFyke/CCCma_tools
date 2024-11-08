@@ -37,7 +37,7 @@ def list(ctx, uim, repo, experiments, models, platforms, compilers, options):
 
 @click.command("set", help="Set an imsi selection in the simulation configuration")
 @click.option(
-    "-f", "--file", help="The name of a json file containing the imsi selections."
+    "--file", help="The name of a json file containing the imsi selections."
 )
 @click.option(
     "-s",

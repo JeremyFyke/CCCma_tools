@@ -12,6 +12,7 @@ import argparse
 import sys
 import logging
 from imsi.user_interface import ui_manager as uim
+from imsi.tools.time_manager.chunk_manager import cli as chunk_cli
 
 # Set up logging configuration
 logging.basicConfig(
@@ -20,6 +21,9 @@ logging.basicConfig(
     format='%(asctime)s - SETUP - %(message)s',
     datefmt='%Y-%m-%d %H:%M:%S %Z'
 )
+def run_chunk_manager(args):
+    # This will invoke the Click-based chunk_manager CLI
+    chunk_cli(prog_name="chunk-manager")  
 
 def main():
     """Console script for imsi."""
@@ -60,12 +64,14 @@ def main():
     #summary.add_argument('-d', '--detail', required=False, default=0, type=int, help='Integer level of detail for summary (1-3)')
 
     set = subparsers.add_parser('set', help='Set an imsi selection in the simulation configuration')
-    set.add_argument('-f', '--file', required=False, help="The name of a json file containing the imsi selections.")
+    set.add_argument('--file', required=False, help="The name of a json file containing the imsi selections.")
     set.add_argument('-s', '--selections', required=False, metavar="KEY=VALUE", nargs="+", help="A series of KEY=VALUE selection pairs to apply to the imsi simulation configuration")
     set.add_argument('-o', '--options', required=False, metavar="KEY=VALUE", nargs="+", help="A series of KEY=VALUE optin pairs to apply to the imsi simulation configuration")
 
     #qstat = subparsers.add_parser('qstat', help='imsi formatted qstat')
     #qstat.add_argument('-u', '--user', default=None, required=False, help="The name of a user to search queue by.")
+    chunk_cmd = subparsers.add_parser('chunk-manager', help='Manage chunks')
+    chunk_cmd.set_defaults(func=run_chunk_manager)
 
     args = parser.parse_args()
 
@@ -78,7 +84,7 @@ def main():
 
         uim.setup_run(
             args.runid, args.repo, args.ver, args.exp, args.model,
-            args.fetch_method, seq=args.seq, machine=args.machine, flow=args.flow
+            args.fetch_method, force=args.force, seq=args.seq, machine=args.machine, flow=args.flow
         )
         # Only log if setup completes successfully
         if args.log:
@@ -120,6 +126,10 @@ def main():
     if args.command == 'submit':
         print("IMSI submit")
         uim.submit_run()  
+
+    if args.command == 'chunk-manager':
+        # This will trigger the Click-based chunk_manager CLI
+        args.func(args)
 
     if not args.command:
         parser.print_help()
