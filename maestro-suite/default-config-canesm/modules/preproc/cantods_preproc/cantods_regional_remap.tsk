@@ -1,0 +1,26 @@
+#!/bin/bash
+#   cantods_regional_remap.tsk
+
+if [[ $runmode == "CanTODS" ]] ; then
+  # activate correct environment
+  source activate /home/scrd102/cccma_conda/envs/py3_analysis_v2
+
+  # initial conditions
+  if [[ $ctds_dnscl != 0 ]] && [[ $chunk_start_date == $run_start_date ]] ; then
+    python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/regional_remap_canesm.py -y $(($chunk_start_year - 1)) -y $(($chunk_stop_year + 1)) -P ${cantods_parent_path} -p ${cantods_parent_name} -e ${cantods_parent_ensemble}  -m domain_cfg.nc -t 0
+  fi
+
+  # boundary conditions
+  if [[ $ctds_dnscl != 0 ]] ; then
+    python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/regional_remap_canesm.py -y $(($chunk_start_year - 1)) -y $(($chunk_stop_year + 1)) -P ${cantods_parent_path} -p ${cantods_parent_name} -e ${cantods_parent_ensemble}  -m domain_cfg.nc -t 1
+  fi
+
+  # atmospheric forcing
+  if [[ $ctds_dnscl == 1 ]] ; then
+    # OMIP atmospheric forcing
+    python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/regional_remap_canesm.py -y $(($chunk_start_year - 1)) -y $(($chunk_stop_year + 1)) -P ${cantods_parent_path} -p ${cantods_parent_name} -e ${cantods_parent_ensemble}  -m domain_cfg.nc -t 2 -f OMIP
+  elif [[ $ctds_dnscl == 2 ]] ; then
+    # CanESM atmospheric forcing
+    python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/regional_remap_canesm.py -y $(($chunk_start_year - 1)) -y $(($chunk_stop_year + 1)) -P ${cantods_parent_path} -p ${cantods_parent_name} -e ${cantods_parent_ensemble}  -m domain_cfg.nc -t 2
+  fi
+fi
