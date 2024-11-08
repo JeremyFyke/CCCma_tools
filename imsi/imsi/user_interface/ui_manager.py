@@ -374,7 +374,7 @@ def submit_run():
 # WIP
 def query_time():
     """Instantiate the configuration / SimulationTime instances and enable querying timers"""
-    from imsi.time.time_manager.time_manager_alternative import SimulationTime
+    from imsi.time.time_manager.time_manager import SimulationTime
     configuration = load_run_config()
     sequencing_config = configuration.get_subconfig('sequencing')['parameters']
     sim_timers = SimulationTime.from_kwargs(**sequencing_config['run_dates'])

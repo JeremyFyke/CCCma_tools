@@ -1,4 +1,4 @@
-from imsi.tools.time_manager.time_manager_alternative import SimulationTime
+from imsi.tools.time_manager.time_manager import SimulationTime
 from datetime import timedelta
 
 def generate_timers_config(run_dates: dict, timer_name: str) -> dict:

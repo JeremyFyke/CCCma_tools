@@ -1,39 +1,127 @@
-'''
-This module generates timer information for simulations, based on a start date, end date, and a chunking 
-duration (amount of time to run the model). Specifically, the module will generate lists of all job start
-and stop dates, and from this, be able to assess the number of chunks to simulate. It also provides various
-functions for quering and formating time into strings / dicts.
-
-This module uses cftime and extensions of cftime from xarray, notably cftimeindex / ranges. The advantages
-of this implementation over previous shell based time logics are that:
-- handles precision down to nanoseconds (for "free")
-- does not assume monthly chunking (can support any chunk size)
-- defaults to, but does not assume a noleap calendar (other calendars easily supported)
-
-Existential question: do we need a time manager module / SimulationTime class? If we really want imsi
-to have a deep concept of timers, maybe we do. An alternative is that the only thing we really need
-to keep is the functions. Then within the shell_interface, populate the files etc as needed, getting
-information from the configuration and through calling these functions to eg. create lists. 
-
-NCS, July 2024
-'''
 import cftime
-import xarray
-import json
+from imsi.tools.time_manager import cftime_utils 
+from dataclasses import dataclass, field
+from typing import List, Tuple, Type
 from datetime import timedelta
-from imsi.tools.time_manager.cftime_utils import get_date_type, adjust_start_date, parse_time, parse_frequency
+#from imsi.tools.time_manager.cftime_utils import parse_time
+import imsi.tools.time_manager.time2 as time2
+import xarray
+@dataclass
+class SimDateTime:
+    """
+    Base class for representing an individual time point.
+    
+    Attributes:
+        time_string (str): The time string in ISO 8601 format.
+        calendar (str): The calendar type.
+        time (cftime.datetime): Parsed cftime datetime object.
+        cftime_calendar (Type[cftime.datetime]): cftime calendar class.
+    """
+    time_string: str
+    calendar: str = 'noleap'
+    time: cftime.datetime = field(init=False)
+    cftime_calendar: Type[cftime.datetime] = field(init=False)
 
-# TODO: 
-#   - Move the set_shell_config, including timer stuff, into config_manager
-#   - Have a shell_timers.py in shell_interface, and use that to write out time lists,
-#     and any other information required by downstream, e.g. segment times and chunking (need CV)
-#   - Add a CLI entry point to time manager, that would instantiate a SimulationTime and allow it
-#     to be queried (lower priority)
+    def __post_init__(self):
+        self.cftime_calendar = cftime_utils.get_date_type(self.calendar)
 
-#  Should be refactored. 
-# Could be a dataclass, with a Factory to instantiate.
-# init method to Factory and try to respect SRP which it does not now
+@dataclass
+class SimStartDateTime(SimDateTime):
+    """Class for handling the start time of a simulation."""
+    
+    def __post_init__(self):
+        super().__post_init__()
+        self.time = cftime_utils.parse_time(self.time_string, self.cftime_calendar, date_type='start')
+
+@dataclass
+class SimStopDateTime(SimDateTime):
+    """Class for handling the stop time of a simulation."""
+    
+    def __post_init__(self):
+        super().__post_init__()
+        self.time = cftime_utils.parse_time(self.time_string, self.cftime_calendar, date_type='end')
+
+class SimTimer:
+    '''
+    A generic class for holding chunk info
+    '''
+    def __init__(self, name: str, calendar:str, 
+                 start: SimStartDateTime, 
+                 stop: SimStopDateTime, chunk_duration: str):
+
+        self.name = name
+        self.calendar = calendar
+        self.start = start
+        self.stop = stop
+        self.ChunkDuration = chunk_duration
+        (self.ChunkIndexStart, 
+        self.ChunkIndexStop) = generate_job_start_end_date_lists(self.start,
+                                                                 self.stop, 
+                                                                 self.ChunkDuration,
+                                                                 self.calendar)
+        self.NumChunks = len(self.ChunkIndexStart)
+                 
+    @classmethod
+    def from_iso(cls, name, start, stop, ChunkDuration, calendar='noleap'):
+        '''
+        Instantiate a SimulationTime instance from iso8061 strings
+
+        Parse times into CFTIMES, using start/end logic
+        '''
+        StartTime = SimStartDateTime(start, calendar).time
+        StopTime = SimStopDateTime(stop, calendar).time        
+        return cls(name, calendar, StartTime, StopTime, ChunkDuration)
+    
+    def get_chunk_by_index(self, index):
+        return (self.ChunkIndexStart[index], self.ChunkIndexStop[index])
+
+
+class SimTimer2:
+    '''
+    A generic class for holding chunk info
+    '''
+    def __init__(self, name: str, calendar:str, 
+                 start: SimStartDateTime, 
+                 stop: SimStopDateTime, chunk_duration: str):
+
+        self.name = name
+        self.calendar = calendar
+        self.start = start
+        self.stop = stop
+        self.ChunkDuration = chunk_duration
+        # (self.ChunkIndexStart, 
+        # self.ChunkIndexStop) = generate_job_start_end_date_lists(self.start,
+        #                                                          self.stop, 
+        #                                                          self.ChunkDuration,
+        #                                                          self.calendar)
+        delta = cftime_utils.parse_frequency(chunk_duration)
+        thingie = cftime_utils.apply_duration(start, chunk_duration)
+        (self.ChunkIndexStart, self.ChunkIndexStop) = time2.generate_time_index(self.start,
+                                                        self.ChunkDuration,
+                                                        end_time=self.stop,alt=True)
+        #self.ChunkIndexStop = time2.generate_time_index(self.stop,
+        #                                                self.ChunkDuration,
+        #                                                end_time=self.stop,alt=True)                                        
+        #self.NumChunks = len(self.ChunkIndexStart)
+                 
+    @classmethod
+    def from_iso(cls, name, start, stop, ChunkDuration, calendar='noleap'):
+        '''
+        Instantiate a SimulationTime instance from iso8061 strings
+
+        Parse times into CFTIMES, using start/end logic
+        '''
+        StartTime = SimStartDateTime(start, calendar).time
+        StopTime = SimStopDateTime(stop, calendar).time        
+        return cls(name, calendar, StartTime, StopTime, ChunkDuration)
+    
+    def get_chunk_by_index(self, index):
+        return (self.ChunkIndexStart[index], self.ChunkIndexStop[index])
+
 class SimulationTime:
+    #temporary class to mimic the current usage in time_manager:SimulationTime,
+    #but without xarray dependence
+    #probably will refactor this
     """
     A class to store simulation time variables and provide a few utility functions
 
@@ -53,7 +141,7 @@ class SimulationTime:
                  model_chunk_size: str, model_internal_chunk_size: str, 
                  postproc_chunk_size: str):
         self.calendar = calendar
-        self.cftime_calendar = get_date_type(self.calendar)
+        self.cftime_calendar = cftime_utils.get_date_type(self.calendar) 
 
         self.run_start_time = run_start_time
         self.run_stop_time = run_stop_time
@@ -91,12 +179,12 @@ class SimulationTime:
         Parse times into CFTIMES, using start/end logic
         '''
         calendar = kwargs.get('calendar', 'noleap')
-        cftime_calendar = get_date_type(calendar)
+        cftime_calendar = cftime_utils.get_date_type(calendar)
 
-        run_start_time = parse_time(kwargs.get('run_start_time'), cftime_calendar)
-        run_stop_time = parse_time(kwargs.get('run_stop_time'), cftime_calendar, date_type='end')
-        run_segment_start_time = parse_time(kwargs.get('run_segment_start_time'), cftime_calendar)
-        run_segment_stop_time = parse_time(kwargs.get('run_segment_stop_time'), cftime_calendar, date_type='end')
+        run_start_time = cftime_utils.parse_time(kwargs.get('run_start_time'), cftime_calendar)
+        run_stop_time = cftime_utils.parse_time(kwargs.get('run_stop_time'), cftime_calendar, date_type='end')
+        run_segment_start_time = cftime_utils.parse_time(kwargs.get('run_segment_start_time'), cftime_calendar)
+        run_segment_stop_time = cftime_utils.parse_time(kwargs.get('run_segment_stop_time'), cftime_calendar, date_type='end')
         
         model_chunk_size = kwargs.get('model_chunk_size')
         model_internal_chunk_size = kwargs.get('model_internal_chunk_size')
@@ -140,56 +228,98 @@ class SimulationTime:
 
         # This is a hack to just put in the duration mulitplier, assuming it is in months.    
         for chunk in ['model_chunk_size', 'model_internal_chunk_size', 'postproc_chunk_size']:
-            mulitplier, _ = parse_frequency(getattr(self, chunk))
+            mulitplier, _ = cftime_utils.parse_frequency(getattr(self, chunk))
             formatted_time_vars[chunk.upper()] = mulitplier
         return formatted_time_vars
 
-    def _generate_job_start_end_date_lists(self, start: cftime.datetime, end: cftime.datetime, duration: str):
-        '''
-            Get an array of job start and end dates, given "segement" start and end dates, and a duration
-            of chunking.
+    def _generate_job_start_end_date_lists(self, start: cftime.datetime, end: cftime.datetime, duration: str, periods = None):
+        time_index = []
 
-            Uses xarray date range generation, and frequency conventions
+        adjusted_start = cftime_utils.adjust_start_date(start, duration)
+        time_gen = time_interval_generator_alt(adjusted_start, duration)
 
-        Args:
-            start (cftime.datetime): The starting time.
-            end (cftime.datetime): The ending time.
-            duration (str): The duration specifying the step size.
+        if periods is not None:
+            # Generate exactly 'periods' number of times
+            for _ in range(periods):
+                time_index.append(next(time_gen))
+            end_time_tmp = next(time_gen) - timedelta(seconds=1)
+        elif end is not None:
+            # Generate times until the end_time is reached
+            for current_time in time_gen:
+                #print(current_time, end)
+                if current_time > end:
+                    break
+                time_index.append(current_time)
+            end_time_tmp = end
+        else:
+            raise ValueError("Either 'end_time' or 'periods' must be specified.")
+        
+        #dirty trick! need to think about how to do this more carefully
+        time_index[0] = start
 
-        Returns:
-            (job_start_array, job_end_array)  (tuple): tuple of lists containing cftimes of job start/ends
-        '''
-        # use xarray to generate a cftime_range. This requires quite a few functions/classes to achieve,
-        # so they we not replicated here (but could be considered for stability and to remove xarray dependency,
-        # which is probably an overkill dependency since only some cftime functionality is being used)
-        #offset = cftime_offsets.to_offset(frequency)
-        #return list(cftime_offsets._generate_range(start, end, None, offset))
-        #nchunks = len(all_starts_times)
-        #return nchunks
+        #generate stop times, stupid method v1.0
+        stop_times = []
+        for itime in range(1,len(time_index)):
+            stop_times.append(time_index[itime] - timedelta(seconds=1))
+        stop_times.append(end_time_tmp)
 
-        # We must adjust the start, to handle cases, for example:
-        # start='2000-01-02', end='2000-12-31'
-        # which will lead to the range starting at '2000-02-01' if frequency is 'MS'  
-        adjusted_start = adjust_start_date(start, duration) # this function should be replaced as it is limited
-        job_starts = list(xarray.cftime_range(adjusted_start, end, periods=None, freq=duration, calendar=self.calendar))
-        #import pdb; pdb.set_trace()
-        job_starts[0] = start # We want the first element to be the actual specified start; All other fields will fall on a period boundary
-        job_ends = list(xarray.cftime_range(adjusted_start, periods=len(job_starts) + 1, 
-                                            freq=duration, calendar=self.calendar) 
-                            - timedelta(seconds=1) # shift back 1 second from start times to get end times
-                        )[1::]                     # Do not use the first element (not an end time)
-        job_ends[-1] = end # We want the last element to be the actual specified end; 
-        return (job_starts, job_ends) 
+        return time_index, stop_times
 
-def get_job_date_components_for_iteration(sim_time: SimulationTime, iteration):
+        
+def time_interval_generator_alt(start_time, duration):
+    """
+    Generator that yields cftime objects, starting from `start_time`, and
+    increments by `duration` each time it's called.
+
+    Distinct from above in that it takes a string duration and calls
+    apply_duration, which allows iterating months and years instead of days
+    
+    :param start_time: A cftime object representing the starting time
+    :param duration: string from IMSI json 
+    """
+    current_time = start_time
+
+    while True:
+        # Yield the current time
+        yield current_time
+        
+        # Add the duration to the current time
+        current_time = cftime_utils.apply_duration(current_time, duration)
+
+## VVV to replace with functions from time2, and get rid of xarray VVVV
+def generate_job_start_end_date_lists(start: cftime.datetime, stop: cftime.datetime, duration: str, 
+                                      calendar: str):
     '''
-    Get the job date components (date, year, month, day...) given a specified integer iteration (or chunk number)
+        Get an array of job start and stop dates, given "segement" start and stop dates, and a duration
+        of chunking.
+        Uses xarray date range generation, and frequency conventions
+    Args:
+        start (cftime.datetime): The starting time.
+        stop (cftime.datetime): The ending time.
+        duration (str): The duration specifying the step size.
+        calendar (str): The calendar (normally 'noleap')
+    Returns:
+        (job_start_array, job_end_array)  (tuple): tuple of lists containing cftimes of job start/ends
     '''
-    # Example of generating "job" level variables like those used in the maestro containers
-    job_date_strings = format_time_vars({'job_start':sim_time.model_submission_job_start_list[iteration],
-                                         'job_stop':sim_time.model_submission_job_stop_list[iteration]
-                                         })
-    print(json.dumps(job_date_strings, indent=1))
+    # use xarray to generate a cftime_range. This requires quite a few functions/classes to achieve,
+    # so they we not replicated here (but could be considered for stability and to remove xarray dependency,
+    # which is probably an overkill dependency since only some cftime functionality is being used)
+    #offset = cftime_offsets.to_offset(frequency)
+    #return list(cftime_offsets._generate_range(start, end, None, offset))
+    #nchunks = len(all_starts_times)
+    #return nchunks
+    # We must adjust the start, to handle cases, for example:
+    # start='2000-01-02', end='2000-12-31'
+    # which will lead to the range starting at '2000-02-01' if frequency is 'MS'  
+    adjusted_start = cftime_utils.adjust_start_date(start, duration) # this function should be replaced as it is limited
+    job_starts = list(xarray.cftime_range(adjusted_start, stop, periods=None, freq=duration, calendar=calendar))
+    job_starts[0] = start # We want the first element to be the actual specified start; All other fields will fall on a period boundary
+    job_ends = list(xarray.cftime_range(adjusted_start, periods=len(job_starts) + 1, 
+                                        freq=duration, calendar=calendar) 
+                        - timedelta(seconds=1) # shift back 1 second from start times to get end times
+                    )[1::]                     # Do not use the first element (not an end time)
+    job_ends[-1] = stop # We want the last element to be the actual specified end; 
+    return (job_starts, job_ends)
 
 # Likely be useful for downstream
 def format_time_vars(time_dict: dict) -> dict:
@@ -212,40 +342,24 @@ def format_time_vars(time_dict: dict) -> dict:
             formatted_time_vars[prefix + '_' + freq] = getattr(this_cftime, freq)
     return formatted_time_vars
 
-#reminder to self: add CCCma_tools/imsi to PYTHONPATH to execute this:
 def example_usage():
-    # Basic test
-    args = {
-        'run_start_time': '6000-01-05',
-        'run_stop_time': '6009-12',
-        'run_segment_start_time': '6000-01-01',
-        'run_segment_stop_time': '6009-12',
-        'model_chunk_size': '12MS',
-        'model_internal_chunk_size': '12MS',
-        'postproc_chunk_size': '12MS',
+    run_dates = {
+        'run_segment_start_time': '6000-01',
+        'run_segment_stop_time': '6001-01-01',
+        'model_chunk_size': '1MS',
+        'postproc_chunk_size': '12MS'
     }
+    run_segement_timer = SimTimer.from_iso('run_segement_timer',
+                                           run_dates['run_segment_start_time'],
+                                           run_dates['run_segment_stop_time'],
+                                           run_dates['model_chunk_size'])
+    postproc_timer = SimTimer.from_iso('postproc_timer',
+                                           run_dates['run_segment_start_time'],
+                                           run_dates['run_segment_stop_time'],
+                                           run_dates['postproc_chunk_size'])
+    print(run_segement_timer.name, ':', run_segement_timer.NumChunks, run_segement_timer.start, run_segement_timer.stop)
+    print(postproc_timer.name, ':', postproc_timer.NumChunks, postproc_timer.start, postproc_timer.stop)
+    print(postproc_timer.ChunkIndexStart)
 
-    # Generate the basic SimulationTime instance
-    simulation_vars = SimulationTime.from_kwargs(**args)
-
-    # Example of date to be put into shell_parameters file
-    tvars  = simulation_vars.shell_formatted_time_vars()
-    import json
-    print(json.dumps(tvars, indent=2))
-
-    print(simulation_vars.restart_date)
-    # return
-    # Example of what is the in job start/stop lists
-    for (s,e) in zip(simulation_vars.model_submission_job_start_list, simulation_vars.model_submission_job_stop_list):
-        print(s, '   --   ', e)
-
-    # Example of generating "job" level variables like those used in the maestro containers
-    for i in [0,1,2]: # range(simulation_vars.number_of_model_chunks):
-        get_job_date_components_for_iteration(simulation_vars, i)
-
-    # Example requerying a specific variable and resolution with a given format
-    # which could be used downstream
-    print(simulation_vars.get_time_var('run_segment_start_time', 'year', '04d'))
-
-if __name__ == "__main__":
-    example_usage()
+if __name__ == '__main__':
+   example_usage()
