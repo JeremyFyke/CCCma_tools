@@ -1,8 +1,10 @@
 <MODULE name="model">
     <SUBMITS sub_name="model_loop"/>
     <LOOP name="model_loop">
+        <SUBMITS sub_name="cantods_preproc"/>
         <SUBMITS sub_name="model_run"/>
         <SUBMITS sub_name="clean_loop_files"/>
+        <TASK name="cantods_regional_remap"/>
         <TASK name="model_run">
             <DEPENDS_ON dep_name="/canesm/preproc/cantods_preproc/"
                         index="cantods_preproc=$((LOOP_INDEX))"
