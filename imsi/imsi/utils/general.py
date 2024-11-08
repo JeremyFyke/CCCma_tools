@@ -3,6 +3,7 @@ import re
 import shutil
 from typing import List
 import os
+from patlib import Path
 import sys
 
 def get_active_venv():
@@ -17,6 +18,24 @@ def get_active_venv():
             return sys.prefix
         else:
             return None
+
+def is_path(var : str) -> bool:
+    """
+    Determines if the given string represents a path or a base filename.
+
+    Args:
+        var (str): The string to check, which may be a base filename or a path.
+
+    Returns:
+        bool: True if `var` includes a directory component, indicating it's a path;
+              False if it's only a base filename.
+
+    Example:
+        is_path("woo")     => False
+        is_path("boo/woo") => True
+    """
+    pth = Path(var)
+    return pth.parent != "." # '.' is returned if there is no path component
         
 def write_shell_script(file_path: str, script_content: List[str], mode='a'):
     """Write shell script content to a file."""

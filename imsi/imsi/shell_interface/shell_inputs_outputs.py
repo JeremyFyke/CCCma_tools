@@ -3,6 +3,7 @@ from typing import List, Dict
 import shutil
 from imsi.utils.dict_tools import replace_variables
 from imsi.utils import nml_tools
+from imsi.utils.general import is_path
 import imsi
 
 def process_model_config_files(component: str, component_config: dict, 
@@ -103,7 +104,12 @@ def generate_input_script_content(component_dict: dict, shell_config: dict) -> L
                 for k, v in component_config['input_files'].items():
                     if not v:
                         raise ValueError(f"\n ** No input file is specified for the required input {k} by component {component}. \n\n")    
-                    script_content.append(f"access {k} {v}")
+                    if is_path(v):
+                        # a path has been given.. use copy
+                        script_content.append(f"cp {k} {v}")
+                    else:
+                        # as base filename as been given.. assume its being routed through a database
+                        script_content.append(f"access {k} {v}")
 
     return script_content
 
