@@ -139,6 +139,15 @@ class MaestroSequencerInterface(Sequencer):
         n_model_chunks, n_postproc_chunks = _get_run_chunking(sequencing_config['run_dates'])
         target_dependency_loop_ratio = n_model_chunks/n_postproc_chunks  # dynamic adj
 
+        if not float(target_dependency_loop_ratio).is_integer():
+            raise ValueError(f'(number of model chunks) / (number of postproc chunks) must be integer greater than one, not {target_dependency_loop_ratio};'+\
+                              ' check settings under "run_dates".')
+
+        #RD: I'm not sure what conditions will trigger this. If postproc_chunk_size > run length, it will still have 1 chunk
+        if n_postproc_chunks < 1:
+            raise ValueError(f'number of postproc chunks must be integer greater than one, not {n_postproc_chunks};'+\
+                              ' check settings under "run_dates".')
+
         # folder structure
         # root_dir is the path to the maetro experiment, ie SEQ_EXP_HOME
         # defaults is special, but other structure under root_dir is not
@@ -561,6 +570,7 @@ def set_dependency_loop_index_by_ratio(
     # dynamically.
     # https://gitlab.science.gc.ca/CMOI/maestro/-/issues/423
 
+    #RD: this check should probably be done earlier if it is indeed necessary
     if not float(ratio).is_integer():
         raise ValueError(f'ratio must be integer greater than one, not {ratio}')
 

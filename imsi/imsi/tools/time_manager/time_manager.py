@@ -106,6 +106,8 @@ class SimulationTime:
         
         self.model_chunk_size = model_chunk_size
         self.model_internal_chunk_size = model_internal_chunk_size
+        check_chunk_sizes(model_chunk_size, model_internal_chunk_size)
+
         self.postproc_chunk_size = postproc_chunk_size
 
         (self.model_submission_job_start_list, 
@@ -220,7 +222,29 @@ class SimulationTime:
 
         return time_index, stop_times
 
-        
+def check_chunk_sizes(model_chunk_size, model_internal_chunk_size):
+    unit_mapping = {       #compare year and month by # months (non-physical units), others by seconds (physical units)
+        'YS': 12,           
+        'MS': 1,
+        'D': 86400,
+        'H': 3600,
+        'h': 3600,
+        'T': 60,
+        'min': 60,
+        'm': 60,
+        'S': 60,
+        's': 60
+    }
+
+    model_chunk_val, model_chunk_unit = cftime_utils.parse_frequency(model_chunk_size)
+    internal_chunk_val, internal_chunk_unit = cftime_utils.parse_frequency(model_internal_chunk_size)
+
+    if model_chunk_unit == internal_chunk_unit:
+        if internal_chunk_val > model_chunk_val:
+            raise ValueError( f"You've set model_internal_chunk_size={model_internal_chunk_size} and model_chunk_size={model_chunk_size}, but model_internal_chunk_size must be <= model_chunk_size!")
+
+
+
 def time_interval_generator_alt(start_time, duration):
     """
     Generator that yields cftime objects, starting from `start_time`, and

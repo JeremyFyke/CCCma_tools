@@ -90,13 +90,19 @@ def adjust_start_date(start, freq) -> cftime.datetime:
             cftime.DatetimeNoLeap(2016, 1, 14, 0, 0, 0, 0, has_year_zero=True)            
     '''
     _, base_freq = parse_frequency(freq)
+
+    #some of the units follow xarray conventions, and some also are deprecated in xarray
     date_attrs = {
         'MS': {'day': 1, 'hour': 0, 'minute': 0, 'second': 0},
         'YS': {'month': 1, 'day': 1, 'hour': 0, 'minute': 0, 'second': 0},
         'D': {'hour': 0, 'minute': 0, 'second': 0},
         'H': {'minute': 0, 'second': 0},
+        'h': {'minute': 0, 'second': 0},
         'T': {'second': 0},
-        'S': {}
+        'min': {'second': 0},
+        'm': {'second': 0},
+        'S': {},
+        's': {}
     }
 
     try:
@@ -156,13 +162,18 @@ def apply_duration(start, duration):
 
     num, unit = parse_frequency(duration)
 
+    #some of the units follow xarray conventions, and some also are deprecated in xarray
     unit_mapping = {
         'YS': 'year',
         'MS': 'month',
         'D': 'days',
         'H': 'hours',
+        'h': 'hours',
         'T': 'minutes',
-        'S': 'seconds'
+        'min': 'minutes',
+        'm': 'minutes',
+        'S': 'seconds',
+        's': 'seconds'
     }
 
     #current_value = getattr(start,u nit_mapping[unit])
