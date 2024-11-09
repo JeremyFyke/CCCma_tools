@@ -32,7 +32,7 @@ setup(
     entry_points={
         'console_scripts': [
             'imsi-src-cli=imsi.cli:main',
-            'chunk_manager=imsi.time_manager.chunk_manager:cli'
+            'chunk_manager=imsi.tools.time_manager.chunk_manager:cli'
         ],
     },
     install_requires=requirements,
