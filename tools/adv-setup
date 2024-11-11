@@ -16,6 +16,28 @@ function process_setup_params(){
     [[ -z $canesm_config              ]] && { echo "canesm-setup: canesm_config is required from parent script!"; return 1;}
     [[ -z $temp_canesm_clone_location ]] && { echo "canesm-setup: temp_canesm_clone_location is required from parent script!"; return 1;}
     [[ -z $fetch_method               ]] && { echo "canesm-setup: fetch_method is required from parent script!"; return 1;}
+
+    # Confirm that the given runid conforms to known restrictions
+    #-- Allowed length
+    runid_length=${#canesm_runid}
+    if (( runid_length > 20 )); then
+        echo "Your runid ---> $canesm_runid <--- is too long!"
+        echo "Runids must be 20 or less characters to avoid conflicting with filename restrictions"
+        exit 1
+    fi
+
+    #-- Allowed characters
+    if [[ ! "$canesm_runid" =~ ^[a-z0-9-]+$ ]]; then
+        if [[ "$canesm_runid" =~ ^[a-z0-9.-]+$ ]] && [[ "$canesm_config" == "REFENV" ]]; then
+            # we allow "." characters for reference environment names
+            :
+        else
+            echo "Your runid ---> $canesm_runid <--- contains unsupported characters!"
+            echo 'You must use a runid containing only lowercase alphanumeric characters "a-z0-9", or hyphens "-"'
+            exit 1
+        fi
+    fi
+
     return 0
 }
 
@@ -167,7 +189,9 @@ function on_exit(){
         # clean up if the user wants
         if (( remove_setup_dirs == 1 )); then
             [[ -d $temp_canesm_clone_location ]] && rm -rf $temp_canesm_clone_location
-            [[ -d $WRK_DIR ]]                    && rm -rf $WRK_DIR
+            if [[ -d $WRK_DIR ]] && [[ $(basename $WRK_DIR) == $canesm_runid ]]; then
+                 rm -rf $WRK_DIR
+            fi
             [[ -d $RUNID_TMP_STRG_DIR ]]         && rm -rf $RUNID_TMP_STRG_DIR
             if ! (( run_dir_already_exists == 1 )); then
                 [[ -d $canesm_runid ]] && rm -rf $canesm_runid
