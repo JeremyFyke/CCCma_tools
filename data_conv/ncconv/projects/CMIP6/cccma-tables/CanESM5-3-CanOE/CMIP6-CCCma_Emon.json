@@ -1871,9 +1871,9 @@
     "experiments": "  abrupt-4xCO2 (C4MIP:2), 1pctCO2 (C4MIP:2), historical (C4MIP:2,LUMIP:2), piControl (C4MIP:2)"
   },
   "rhLitter": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma check": "Not providing, Vivek",
+    "CCCma TS var name": "CFRD",
+    "CCCma diag file": "tp",
+    "CCCma optional deck": "mltby12em9",
     "priority": 2.0,
     "MIPs (requesting)": "  C4MIP(2,2,2,2), LUMIP(2)",
     "experiments": "  abrupt-4xCO2 (C4MIP:2), 1pctCO2 (C4MIP:2), historical (C4MIP:2,LUMIP:2), piControl (C4MIP:2)"
@@ -1894,9 +1894,9 @@
     "experiments": "  abrupt-4xCO2 (C4MIP:2), 1pctCO2 (C4MIP:2), historical (C4MIP:2,LUMIP:2), piControl (C4MIP:2)"
   },
   "rhSoil": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma check": "Not providing, Vivek",
+    "CCCma TS var name": "CFRH",
+    "CCCma diag file": "tp",
+    "CCCma optional deck": "mltby12em9",
     "priority": 2.0,
     "MIPs (requesting)": "  C4MIP(2,2,2,2), LUMIP(2)",
     "experiments": "  abrupt-4xCO2 (C4MIP:2), 1pctCO2 (C4MIP:2), historical (C4MIP:2,LUMIP:2), piControl (C4MIP:2)"

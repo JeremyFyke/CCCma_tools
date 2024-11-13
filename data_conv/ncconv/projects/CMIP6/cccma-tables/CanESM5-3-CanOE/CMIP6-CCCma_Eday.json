@@ -332,16 +332,16 @@
     "CCCma diag file": ""
   },
   "mrsfl": {
-    "CCCma TS var name": "WGL",
+    "CCCma TS var name": "WGF",
     "CCCma diag file": "dd",
-    "CCCma hist var names": "WGL. IBUF(4) ={1,2,3}",
+    "CCCma hist var names": "WGF. IBUF(4) ={1,2,3}",
     "MIPs (requesting)": "  C4MIP(1,1,1,1)",
     "experiments": "  abrupt-4xCO2 (C4MIP:1), 1pctCO2 (C4MIP:1), historical (C4MIP:1), piControl (C4MIP:1)"
   },
   "mrsll": {
-    "CCCma TS var name": "WGF",
+    "CCCma TS var name": "WGL",
     "CCCma diag file": "dd",
-    "CCCma hist var names": "WGF. IBUF(4) ={1,2,3}",
+    "CCCma hist var names": "WGL. IBUF(4) ={1,2,3}",
     "MIPs (requesting)": "  C4MIP(1,1,1,1)",
     "experiments": "  abrupt-4xCO2 (C4MIP:1), 1pctCO2 (C4MIP:1), historical (C4MIP:1), piControl (C4MIP:1)"
   },

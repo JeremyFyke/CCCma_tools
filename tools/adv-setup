@@ -115,7 +115,7 @@ function setup_canesm_cfg(){
     sed -i "s:cancpl_repo=.*:cancpl_repo=${canesm_source_dir}/CanCPL/:g" $canesm_cfg
     if (( production == 0 )); then
         sed -i "s/^override_activity_id=.*\#/override_activity_id=\"CCCma\" \#/" $canesm_cfg
-        sed -i "s/^override_source_id=.*\#/override_source_id=\"CanESM5-NEMO4-${canesm_runid}\" \#/" $canesm_cfg
+        sed -i "s/^override_source_id=.*\#/override_source_id=\"CanESM5-3-${canesm_runid}\" \#/" $canesm_cfg
     fi
     return 0
 }
