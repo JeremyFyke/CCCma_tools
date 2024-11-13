@@ -31,6 +31,13 @@ import getpass
 import datetime
 import tarfile
 
+def call_hpcarchive(hpcarch_cmd):
+    prc         = sp.Popen(hpcarch_cmd,stdout=sp.PIPE,stderr=sp.PIPE)
+    tmp_otp,err = prc.communicate()
+    tmp_otp = tmp_otp.decode('ascii')
+
+    return prc, tmp_otp, err
+
 def get_writeable_projects():
     """
         Get list of writeable hpcarchive projects for the current user.
@@ -40,9 +47,8 @@ def get_writeable_projects():
             projects : list of str
                 List of writeable projects.
     """
-    proc        = sp.Popen(['hpcarchive','-w'],stdout=sp.PIPE,stderr=sp.PIPE)
-    output,err  = proc.communicate()
-    output = output.decode('ascii')
+    hpcarch_cmd = ['hpcarchive','-w']
+    proc, output, err = call_hpcarchive(hpcarch_cmd)
     projects    = [ proj.strip() for proj in output.split('-')[1:] ] 
     return projects
 
@@ -70,10 +76,9 @@ def process_args(raw_args):
     args = { 'runid' : raw_args.RUNID, 'extract' : raw_args.extract }
 
     # Check that the user has access to hpcarchive
-    cmd         = ['which','hpcarchive']
-    proc        = sp.Popen(cmd,stdout=sp.PIPE,stderr=sp.PIPE)
-    output,err  = proc.communicate()
-    output = output.decode('ascii')
+    hpcarch_cmd = ['which','hpcarchive']
+    proc, output, err = call_hpcarchive(hpcarch_cmd)
+
     if not proc.returncode == 0:
         print("hpcarchive not accessible! Aborting ...",file=sys.stderr)
         sys.exit(1)
@@ -140,11 +145,9 @@ def check_archive_args(args):
 
     # check if the given archive name already exists
     hpcarch_cmd = "hpcarchive -Lj -p {0} -c {1}".format(args['archproj'],args['archname']).split()
-    prc         = sp.Popen(hpcarch_cmd,stdout=sp.PIPE,stderr=sp.PIPE)
-    tmp_otp,err = prc.communicate()
-    tmp_otp = tmp_otp.decode('ascii')
+    proc, tmp_otp, err = call_hpcarchive(hpcarch_cmd)
 
-    if not prc.returncode == 0:
+    if not proc.returncode == 0:
         print("An error occurred while inspecting archive names!",file=sys.stderr)
         print("hpcarchive error:",file=sys.stderr)
         print(err,file=sys.stderr)
@@ -194,11 +197,9 @@ def check_extract_args(args):
 
     # check if archive exists, and if multiple do, pick most recent
     hpcarch_cmd = "hpcarchive -Lxj -p {0} -c ^{1}$".format(args['archproj'],args['archname']).split()
-    prc         = sp.Popen(hpcarch_cmd,stdout=sp.PIPE,stderr=sp.PIPE)
-    tmp_otp,err = prc.communicate()
-    tmp_otp = tmp_otp.decode('ascii')
+    proc, tmp_otp, err = call_hpcarchive(hpcarch_cmd)
 
-    if not prc.returncode == 0:
+    if not proc.returncode == 0:
         print("A problem occured when searching for archives in hpcarchive")
         print("hpcarchive output:")
         print(err)
@@ -345,12 +346,11 @@ def archive_rundirs(runid, setup_dir, archname, archproj, delete=False, pad_fnam
 
     # archive on hpcarchive
     hpcarch_cmd = ["hpcarchive","-a"] + files + ["-p",archproj,"-c",archname]
-    prc         = sp.Popen(hpcarch_cmd,stdout=sp.PIPE,stderr=sp.PIPE)
-    tmp_otp,err = prc.communicate()
-    tmp_otp = tmp_otp.decode('ascii')
+    proc, tmp_otp, err = call_hpcarchive(hpcarch_cmd)
+
     # clean temporary files and then check return status
     for f in files: os.remove(f)
-    if not prc.returncode == 0:
+    if not proc.returncode == 0:
         print("A problem occured when trying to archive the run directories")
         print("hpcarhive error:")
         print(err)
@@ -391,11 +391,9 @@ def extract_rundirs(runid, setup_dir, archname, archproj, pad_fname='PAD_FILE'):
 
     # extract contents of archname into scratch space
     hpcarch_cmd = "hpcarchive -r . -c {0} -p {1}".format(archname,archproj).split()
-    prc         = sp.Popen(hpcarch_cmd,stdout=sp.PIPE,stderr=sp.PIPE)
-    tmp_otp,err = prc.communicate()
-    tmp_otp = tmp_otp.decode('ascii')
+    proc, tmp_otp, err = call_hpcarchive(hpcarch_cmd)
 
-    if not prc.returncode == 0:
+    if not proc.returncode == 0:
         print("A problem occured when trying to extract {0} from {1}".format(archname,archproj),file=sys.stderr)
         print(err,file=sys.stderr)
         sys.exit(1)
