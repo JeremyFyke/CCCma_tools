@@ -338,8 +338,8 @@ def archive_rundirs(runid, setup_dir, archname, archproj, delete=False, pad_fnam
     with closing(tarfile.open(setup_tarf,"w")) as tar:
         tar.add(setup_dir, arcname=os.path.basename(setup_dir))
     with closing(tarfile.open(source_tarf,"w")) as tar:
-        tar.add(run_src_dir, arcname=os.path.basename(run_src_dir))
-    
+        tar.add(ccrnsrc_dir, arcname=os.path.basename(ccrnsrc_dir))
+
     # check size of tar files and pad archive files if necessary
     files = [ setup_tarf, source_tarf ]
     files = pad_archive_files(files,pad_fname=pad_fname) 
@@ -411,7 +411,7 @@ def extract_rundirs(runid, setup_dir, archname, archproj, pad_fname='PAD_FILE'):
     # get name of extracted directory and extract the CCRNSRC location
     extrct_setup_dir = [ d for d in os.listdir('.') if d not in filelist ][0]
     ccrnsrc_dir = get_ccrnsrc(extrct_setup_dir)
-    run_src_dir = os.path.dirname(ccrnsrc_dir)
+    run_src_dir = f"{os.path.dirname(ccrnsrc_dir)}/{runid}"
 
     # move the extracted setup directory to the desired location
     try:
@@ -502,4 +502,3 @@ if __name__ == '__main__':
         extract_rundirs(pad_fname=pad_fname, **args)
     else:
         archive_rundirs(pad_fname=pad_fname, **args)
-
