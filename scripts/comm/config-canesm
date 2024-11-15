@@ -360,6 +360,7 @@ function config_agcm_gem_settings(){
     [[ -z $cplocn_l ]]           || rpy.nml_set -f ${_nl_file} canam_gem_cfgs/cplocn_l=${cplocn_l}
     [[ -z $cpl_gtio_l ]]         || rpy.nml_set -f ${_nl_file} canam_gem_cfgs/cpl_gtio_l=${cpl_gtio_l}
     [[ -z $biogeochem ]]         || rpy.nml_set -f ${_nl_file} canam_gem_cfgs/biogeochem_l=${biogeochem}
+    [[ -z $phy_rstr_anydate_l ]] || rpy.nml_set -f ${_nl_file} gem_cfgs/phy_rstr_anydate_l=${phy_rstr_anydate_l}
     return 0
 }
 
