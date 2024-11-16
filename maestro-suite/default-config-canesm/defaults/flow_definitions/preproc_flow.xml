@@ -1,8 +1,0 @@
-<MODULE name="preproc">
-    <SUBMITS sub_name="cantods_preproc"/>
-    <LOOP name="cantods_preproc">
-        <SUBMITS sub_name="cantods_regional_remap"/>
-        <TASK name="cantods_regional_remap"/>
-    </LOOP>
-</MODULE>
-

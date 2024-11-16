@@ -1,5 +1,4 @@
 #!/bin/bash
-#   cantods_regional_remap.tsk
 
 if [[ $runmode == "CanTODS" ]] ; then
   # activate correct environment
