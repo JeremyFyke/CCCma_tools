@@ -31,8 +31,7 @@ setup(
     description="Integrated Modelling System Infrastructure (IMSI) is a comprehensive software project used to download, configure, build and run the suite of models in the CCCma Integrated Modelling System.",
     entry_points={
         'console_scripts': [
-            'imsi-src-cli=imsi.cli:main',
-            'chunk_manager=imsi.time_manager.chunk_manager:cli'
+            'imsi=imsi.cli.entry:cli',
         ],
     },
     install_requires=requirements,

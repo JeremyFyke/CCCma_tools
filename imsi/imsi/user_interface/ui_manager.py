@@ -86,8 +86,14 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, force=False, mach
             print(f'\n\n**WARNING**: The directory {runid} already exists.')
             delete_or_abort(runid)
 
+    # TODO: TIU but it's a workaround to the known issue
+    # that the cwd is set somewhere else in imsi (unknown)
+    # so that at the end of this function, the cwd is set
+    # to config/CanCPL.
+    original_setup_dir = os.getcwd()
+
     Path(runid).mkdir(parents=True, exist_ok=True)
-    os.chdir(runid) 
+    os.chdir(runid)  # TODO: remove anywhere in imsi where the directory is changed like this
 
     cwd = os.getcwd()
 
@@ -109,7 +115,7 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, force=False, mach
         raise ValueError("\n\n **ERROR**: 'imsi-config' directory not found at the top repo level, but is required. Is this a valid imsi configured code base?")
 
     imsi_venv=get_active_venv()
-    os.chdir(cwd)
+    os.chdir(cwd) # TODO: remove anywhere in imsi where the directory is changed like this
 
     setup_params = {
        "model_name" : model,       # user input
@@ -129,10 +135,6 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, force=False, mach
        "imsi_venv": imsi_venv
     }
 
-    if original_setup_params:
-        # this supplies the correct original cli info to the params dict
-        setup_params.update(original_setup_params)
-
     # Everything above this could be extracted to an "external" setup command, while everything else
     # could in theory come from within the repo, ala current setup/adv-setup. Not sure how to manage
     # that in the context of python packaging though!
@@ -142,6 +144,10 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, force=False, mach
         f"\nIMSI setup complete. You can now: \n\n\t\t cd {runid} \n"
         f"to continue with configuration/compilation/submission, see:\n\t\t imsi -h"
     )
+
+    # the expected result should be that at the end of this function, we are left in the
+    # same directory that the command was called from. Not somewhere else implicictly set elsewhere in imsi
+    os.chdir(original_setup_dir) # TODO: remove anywhere in imsi where the directory is changed like this
 
 def create_imsi_configuration(imsi_config_path: str, setup_params: Dict) -> (cm.Configuration, cm.ConfigDatabase):
     '''Build and return configuration instance and config db given imsi_config_path
@@ -259,7 +265,7 @@ def set_selections(parm_file=None, selections=None, options=None, force=False):
         updated_setup_params = update(updated_setup_params, values)  
         print(updated_setup_params)
 
-    #Create a new simulation that we imbue with these properties
+    # Create a new simulation that we imbue with these properties
     new_configuration = config_manager.create_configuration(**updated_setup_params)
 
     if options:
