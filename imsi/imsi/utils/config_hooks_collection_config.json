@@ -1,0 +1,17 @@
+{
+    "config_hooks" : {
+        "config" : [
+            {
+                "run": "config_postproc_netcdf_conversion",
+                "constraints": {
+                    "postproc": {
+                        "with_postprocessing": 1,
+                        "netcdf_conversion": {
+                            "with_netcdf_conv": "1"
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

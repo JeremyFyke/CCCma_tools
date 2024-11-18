@@ -10,6 +10,8 @@ from imsi.sequencer_interface.sequencers import Sequencer, create_sequencer
 import subprocess
 import re
 
+from imsi.utils.config_hooks_manager import call_hooks
+
 def save_run_specific_configuration(configuration: cm.Configuration):
     '''
     Utility function that implements the convention the imsi_configuration_${runid}.json is
@@ -162,25 +164,9 @@ def build_run_config_on_disk(configuration: cm.Configuration, db: cm.ConfigDatab
     sequencer.setup(configuration)
     sequencer.config(configuration)
 
-    work_dir = configuration.get_unique_key_value('work_dir')
-    run_post_config = configuration.utilities.parameters.get('run_post_imsi_config', {})
-
-    for config in run_post_config.values():
-        exec_file = config['path']
-        exec_path = os.path.join(work_dir, exec_file)
-
-        if not os.path.exists(exec_path):
-            # warning/continue instead?
-            raise FileNotFoundError(f'Could not find file to execute: {exec_path}')
-        if not os.access(exec_path, os.X_OK):
-            raise PermissionError(f'file {exec_file} ({exec_path}) must be executable to run as imsi config')
-
-        cmd = [exec_path] + config['args']
-        try:
-            proc = subprocess.run(cmd)
-            proc.check_returncode()
-        except subprocess.CalledProcessError as e:
-            raise ChildProcessError('Failed call: {cmd}'.format(cmd=' '.join(cmd))) from e
+    # Do other config hooks (only if constraints are met as defined in current
+    # config, which will be checked via call_hooks)
+    call_hooks(configuration, 'config')
 
 def load_run_config() -> cm.Configuration:
     '''Try to load a imsi_configuation_{runid}.json either from $WRK_DIR if it exists, or if not, try the local path
