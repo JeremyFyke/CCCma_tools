@@ -12,7 +12,7 @@ import argparse
 import sys
 import logging
 from imsi.user_interface import ui_manager as uim
-from imsi.time_manager.chunk_manager import cli as chunk_cli
+from imsi.tools.time_manager.chunk_manager import cli as chunk_cli
 
 # Set up logging configuration
 logging.basicConfig(
