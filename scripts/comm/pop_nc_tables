@@ -240,8 +240,8 @@ if [[ $runids =~ $RUNID_PAT ]]; then
                 [nN])
                     # keep OLD_ENTRY
                     echo "Maintaining old entry - update the metadata $config_file !"
-                    echo "Halting..."
-                    exit 1
+                    echo "Skipping..."
+                    exit 0
                     break
                     ;;
                 *)
