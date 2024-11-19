@@ -45,28 +45,14 @@ def log_setup_file(setup_path: Path, args: dict):
 @click.pass_context
 def setup(ctx, **kwargs):
     try:
-        # Validate and instantiate SetupOptions
         config = SetupOptions(**kwargs)
     except InvalidSetupConfig as e:
         click.echo(e)
         return
-
-    # Run the setup with validated config
-    uim.setup_run(
-        runid=config.runid,
-        repo=config.repo,
-        ver=config.ver,
-        exp=config.exp,
-        model=config.model,
-        fetch_method=config.fetch_method,
-        seq=config.seq,
-        machine=config.machine,
-        flow=config.flow,
-        force=ctx.obj['FORCE']
-    )
+    uim.setup_run(**kwargs, force=ctx.obj['FORCE'])
 
     if ctx.obj['LOG']:
-        log_setup_file(Path(config.runid).resolve(), config.model_dump())
+        log_setup_file(Path(kwargs['runid']).resolve(), kwargs)
 
 
 @click.command(help='Configure a simulation with updated settings.')

@@ -7,9 +7,10 @@ from imsi.utils.dict_tools import parse_vars, update, load_json
 from typing import Dict
 from imsi.scheduler_interface.schedulers import Scheduler, create_scheduler
 from imsi.sequencer_interface.sequencers import Sequencer, create_sequencer
+
 import subprocess
-import re
 from pathlib import Path
+
 
 def save_run_specific_configuration(configuration: cm.Configuration):
     '''
@@ -23,24 +24,6 @@ def save_run_specific_configuration(configuration: cm.Configuration):
     config_manager = cm.ConfigManager()
     config_manager.save_configuration(configuration,filepath=os.path.join(wrk_dir, f'imsi_configuration_{runid}.json'))
 
-def check_runid(runid):
-    # Confirm that the given runid conforms to known restrictions
-    # -- Allowed length
-    runid_length = len(runid)
-    if runid_length > 20:
-        raise ValueError(f"Your runid ---> {runid} <--- is too long! "
-                         "Runids must be 20 or fewer characters to avoid conflicting with filename restrictions")
-
-    # -- Allowed characters
-    if not re.match(r'^[a-z0-9-]+$', runid):
-        #if re.match(r'^[a-z0-9.-]+$', runid) and config == "REFENV":
-        #    # we allow "." characters for reference environment names
-        #    pass
-        #else:
-        raise ValueError(f"Your runid ---> {runid} <--- contains unsupported characters! "
-                          'You must use a runid containing only lowercase alphanumeric characters "a-z0-9", or hyphens "-"'
-                          "Also, remember to make it short (<20chars) and unique to you"
-                          "Examples: runid=ncs-tst-ctrl-01")
 
 def setup_run(runid, repo, ver, exp, model, fetch_method, seq, force=False, machine=None, compiler=None, flow=None, original_setup_params=None):
     ''' 
@@ -77,9 +60,8 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, force=False, mach
     # or machine config, or elsewhere.
     # In terms of dealing with cloning or not, having different paths might help to
     # separate the source from the working directory.
-    check_runid(runid)
 
-    if os.path.exists(runid):
+    if Path(runid).exists():
         if force:
             shutil.rmtree(runid)
         else:
@@ -90,7 +72,7 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, force=False, mach
     # that the cwd is set somewhere else in imsi (unknown)
     # so that at the end of this function, the cwd is set
     # to config/CanCPL.
-    original_setup_dir = os.getcwd()
+    original_cwd = os.getcwd()
 
     Path(runid).mkdir(parents=True, exist_ok=True)
     os.chdir(runid)  # TODO: remove anywhere in imsi where the directory is changed like this
@@ -147,7 +129,7 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, force=False, mach
 
     # the expected result should be that at the end of this function, we are left in the
     # same directory that the command was called from. Not somewhere else implicictly set elsewhere in imsi
-    os.chdir(original_setup_dir) # TODO: remove anywhere in imsi where the directory is changed like this
+    os.chdir(original_cwd) # TODO: remove anywhere in imsi where the directory is changed like this
 
 def create_imsi_configuration(imsi_config_path: str, setup_params: Dict) -> (cm.Configuration, cm.ConfigDatabase):
     '''Build and return configuration instance and config db given imsi_config_path
