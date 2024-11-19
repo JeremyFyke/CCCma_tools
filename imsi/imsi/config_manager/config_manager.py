@@ -433,11 +433,6 @@ class Configuration:
         sequencing_dict = replace_curlies_in_dict(sequencing_dict, self.to_dict())
         self.sequencing = Sequencing(**sequencing_dict)
 
-        # might be a better place to do this?
-        utilities_dict = self.get_subconfig('utilities')
-        utilities_dict = replace_curlies_in_dict(utilities_dict, self.to_dict())
-        self.utilities = Sequencing(**utilities_dict)
-
     def to_dict(self)->Dict:
         return asdict(self)
 
