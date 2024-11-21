@@ -12,7 +12,7 @@ import json
 
 @click.group()
 def chunk_manager():
-    """Manage chunks."""
+    """Manage time information for simulation chunks."""
     pass
 
 @chunk_manager.command()
