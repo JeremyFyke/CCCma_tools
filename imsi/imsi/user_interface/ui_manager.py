@@ -1,15 +1,11 @@
-import os, shutil, sys, glob, copy, json
 from imsi.config_manager import config_manager as cm
 from imsi.shell_interface import shell_interface_manager 
-from imsi.utils.general import delete_or_abort, get_active_venv
-from imsi.utils import git_tools
 from imsi.utils.dict_tools import parse_vars, update, load_json
-from typing import Dict
-from imsi.scheduler_interface.schedulers import Scheduler, create_scheduler
-from imsi.sequencer_interface.sequencers import Sequencer, create_sequencer
+from imsi.sequencer_interface.sequencers import create_sequencer
 
+import os, glob, copy, json
+from typing import Dict
 import subprocess
-from pathlib import Path
 
 
 def save_run_specific_configuration(configuration: cm.Configuration):
@@ -24,112 +20,6 @@ def save_run_specific_configuration(configuration: cm.Configuration):
     config_manager = cm.ConfigManager()
     config_manager.save_configuration(configuration,filepath=os.path.join(wrk_dir, f'imsi_configuration_{runid}.json'))
 
-
-def setup_run(runid, repo, ver, exp, model, fetch_method, seq, force=False, machine=None, compiler=None, flow=None, original_setup_params=None):
-    ''' 
-    Create a run directory, clone in the source code, and checkout version ver  
-    
-    Inputs:
-    -------
-    runid : str
-        The name of the simulation, also used to create the directory.
-    repo : str
-        The path or url to the git repository to be cloned.
-    ver : str
-        The git treeish to checkout, typically a commit, tag or branch name
-    exp : str
-        Name of a valid imsi experiment to setup (required)
-    model : str
-        Name of a valid imsi model to use (optional)
-    fetch_method: str
-        How to get the source. Either "clone", "copy" or "link".
-    seq : str
-        Sequencer to use. Currently either "iss" or "maestro"
-    force : bool (default False)
-        If True, will overwrite an existing run directory without prompts
-    flow : str
-        Sequencing flow to use.
-
-    Outputs:
-    --------
-    Returns nothing, but creates the directory named for runid and recursively
-    clones the code from repo and afterwards checks out ver.
-    '''
-    # Moving forward, there will need to be more configurable set of paths
-    # or options for where to put things. These might be in the user config
-    # or machine config, or elsewhere.
-    # In terms of dealing with cloning or not, having different paths might help to
-    # separate the source from the working directory.
-
-    if Path(runid).exists():
-        if force:
-            shutil.rmtree(runid)
-        else:
-            print(f'\n\n**WARNING**: The directory {runid} already exists.')
-            delete_or_abort(runid)
-
-    # TODO: TIU but it's a workaround to the known issue
-    # that the cwd is set somewhere else in imsi (unknown)
-    # so that at the end of this function, the cwd is set
-    # to config/CanCPL.
-    original_cwd = os.getcwd()
-
-    Path(runid).mkdir(parents=True, exist_ok=True)
-    os.chdir(runid)  # TODO: remove anywhere in imsi where the directory is changed like this
-
-    cwd = os.getcwd()
-
-    # Clone, soft link or copy the source code
-    super_repo_source = "src"
-    if fetch_method == 'clone':
-        print(f'Cloning {ver} from {repo} for {runid}')
-        git_tools.recursive_clone(repo, super_repo_source, ver)
-    elif fetch_method == 'link':
-        print(f'Soft linking source from {repo} for {runid}')
-        os.symlink(repo, super_repo_source)
-    elif fetch_method == 'copy':
-        print(f'Copying source from {repo} for {runid}')
-        shutil.copytree(repo, super_repo_source, symlinks=True, ignore_dangling_symlinks=True)  
-
-    src_dir = os.path.join(cwd, super_repo_source)
-    imsi_config_path = os.path.join(src_dir, 'imsi-config') # Requirement that imsi-config appears at the highest repo level of a supported model repo.
-    if not os.path.exists(imsi_config_path):
-        raise ValueError("\n\n **ERROR**: 'imsi-config' directory not found at the top repo level, but is required. Is this a valid imsi configured code base?")
-
-    imsi_venv=get_active_venv()
-    os.chdir(cwd) # TODO: remove anywhere in imsi where the directory is changed like this
-
-    setup_params = {
-       "model_name" : model,       # user input
-       "experiment_name" : exp,    # user input
-       "machine_name" : machine,   # user input - optional
-       "compiler_name" : compiler, # user input - optional
-       "runid" : runid,
-       "work_dir" : cwd,         # implicitly set by user
-       "source_path" : src_dir,  # Make settable in upstream imsi (machine) config? and/or at cmd line?
-       "source_repo" :  repo,  # about tracking, but not so used
-       "source_version" : ver, # "
-       "run_config_path" : os.path.join(cwd, 'config'), # convention. Make settable?
-       "imsi_config_path" : imsi_config_path,            # convention. Make settable?
-       "fetch_method" : fetch_method,
-       "sequencer_name": seq,
-       "flow_name": flow,
-       "imsi_venv": imsi_venv
-    }
-
-    # Everything above this could be extracted to an "external" setup command, while everything else
-    # could in theory come from within the repo, ala current setup/adv-setup. Not sure how to manage
-    # that in the context of python packaging though!
-    configuration, db = create_imsi_configuration(imsi_config_path, setup_params)
-    build_run_config_on_disk(configuration, db)
-    print(
-        f"\nIMSI setup complete. You can now: \n\n\t\t cd {runid} \n"
-        f"to continue with configuration/compilation/submission, see:\n\t\t imsi -h"
-    )
-
-    # the expected result should be that at the end of this function, we are left in the
-    # same directory that the command was called from. Not somewhere else implicictly set elsewhere in imsi
-    os.chdir(original_cwd) # TODO: remove anywhere in imsi where the directory is changed like this
 
 def create_imsi_configuration(imsi_config_path: str, setup_params: Dict) -> (cm.Configuration, cm.ConfigDatabase):
     '''Build and return configuration instance and config db given imsi_config_path
