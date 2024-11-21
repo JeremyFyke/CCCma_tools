@@ -7,6 +7,7 @@ The entry-point console script that interfaces all users commands to imsi.
 imsi has several categories of sub-commands. As this module develops further,
 the sub-groups are implemented in the relevant downstream modules.
 """
+
 import click
 from pathlib import Path
 import os
@@ -20,11 +21,18 @@ CONTEXT_SETTINGS = dict(help_option_names=["-h", "--help"])
 
 
 @click.group(invoke_without_command=True, context_settings=CONTEXT_SETTINGS)
-@click.option('-f', '--force', is_flag=True, help='Force the operation (for config/reload)')
-@click.option('--log', is_flag=True, default=True, help='Log the setup command')
+@click.option(
+    "-f", "--force", is_flag=True, help="Force the operation (for config/reload)"
+)
+@click.option("--log", is_flag=True, default=True, help="Log the setup command")
 @click.pass_context
 def cli(ctx, force, log):
-    """Console script for imsi."""
+    """The Integrated Modelling System Infrastructure (IMSI) is a comprehensive python
+    based package used to download, configure, build and run the suite of models in
+    the CCCma Integrated Modelling System.
+
+    https://imsi.readthedocs.io/en/latest/readme.html
+    """
     ctx.ensure_object(dict)
 
     src_dir_exempt_cmds = ["setup", "ensemble", "chunk-manager"]
@@ -47,10 +55,13 @@ def cli(ctx, force, log):
         )
 
     if is_work_dir_env_set and is_user_in_setup_dir:
-        warnings.warn(f"\n\n**WARNING**: Both WRK_DIR and src directory found. Defaulting to src at {Path('.').resolve()}\n")
-    
-    ctx.obj['FORCE'] = force
-    ctx.obj['LOG'] = log
+        warnings.warn(
+            f"\n\n**WARNING**: Both WRK_DIR and src directory found. Defaulting to src at {Path('.').resolve()}\n"
+        )
+
+    ctx.obj["FORCE"] = force
+    ctx.obj["LOG"] = log
+
 
 # add top-level commands
 for command in [setup, config, build, submit, reload, set, list]:
