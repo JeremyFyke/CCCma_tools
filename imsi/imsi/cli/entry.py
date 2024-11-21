@@ -13,7 +13,6 @@ from pathlib import Path
 import os
 import warnings
 
-from imsi.cli.ensemble_cli import ensemble
 from imsi.cli.core_cli import setup, config, build, submit, reload, set, list
 from imsi.tools.time_manager.timer_cli import chunk_manager
 
@@ -30,6 +29,8 @@ def cli(ctx, force, log):
     """The Integrated Modelling System Infrastructure (IMSI) is a comprehensive python
     based package used to download, configure, build and run the suite of models in
     the CCCma Integrated Modelling System.
+
+    Append --help to the desired command for usage.
 
     https://imsi.readthedocs.io/en/latest/readme.html
     """
@@ -69,5 +70,4 @@ for command in [setup, config, build, submit, reload, set, list]:
 
 # add nested groups
 # also add new tools to the entry here
-cli.add_command(ensemble)
 cli.add_command(chunk_manager)
