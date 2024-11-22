@@ -1259,59 +1259,42 @@ function link_data_dirs(){
 function create_data_dirs(){
     # using the compute system config file, hop to each needed machine and create the data
     #   directories on the necessary machines
-    # Question/Notes:
-    #   - TODO: need to think how this will work on external systems
-    local remote_command
     local remote_env_setup_command
     local remote_make_dir_command
-    local remote_check_dir_command
-    local fe_dir_exists be_dir_exists
-
-    echo "Setting up data dirs on $FRONTEND and $BACKEND"
     remote_env_setup_command="cd $WRK_DIR; source env_setup_file"
     remote_make_dir_command='mkdir -p $RUNPATH'
-    remote_check_dir_command='[[ -d $RUNPATH ]]'
 
-    # first check if the data dirs already exist
-    fe_dir_exists=0
-    be_dir_exists=0
-    remote_command="$remote_env_setup_command; $remote_check_dir_command"
-    ssh $FRONTEND "$remote_command" 2>/dev/null && fe_dir_exists=1
-    ssh $BACKEND "$remote_command"  2>/dev/null && be_dir_exists=1
-
-    # make the directories if they don't exist
-    remote_command="$remote_env_setup_command; $remote_make_dir_command"
-    if (( fe_dir_exists == 0 )); then
-        ssh $FRONTEND "$remote_command"
-    else
-        >&2 echo "$FRONTEND data dir already exist!"
-    fi
-    if (( be_dir_exists == 0 )); then
-        ssh $BACKEND "$remote_command"
-    else
-        >&2 echo "$BACKEND data dir already exist!"
-    fi
+    # make dirs on main machines
+    echo "Creating data directories on $BACKEND"
+    ssh $BACKEND  "$remote_env_setup_command; $remote_make_dir_command" 2>/dev/null
+    echo "Creating data directories on $FRONTEND"
+    ssh $FRONTEND "$remote_env_setup_command; $remote_make_dir_command" 2>/dev/null
 
     # if system supports it, create link between RUNID_ROOT
-    #   to the alt machine RUNID_ROOT
-    if (( LINK_FRONTEND_DATA_DIRS == 1 )); then
-        echo "Attempting to link RUNID_ROOT between frontends"
-        if is_defined $FRONTEND_ALT; then
+    #   to the alt machine RUNID_ROOT, else create directories on other machines
+    if is_defined $FRONTEND_ALT; then
+        if (( LINK_FRONTEND_DATA_DIRS == 1 )); then
+            echo "Linking data directories onto $FRONTEND_ALT"
             link_data_dirs primary_machine=$FRONTEND alt_machine=$FRONTEND_ALT data_dir_var=RUNID_ROOT
         else
-            >&2 echo "No alternate backend defined.. unable to link data dirs"
+            echo "Creating data directories on $FRONTEND_ALT"
+            ssh $FRONTEND_ALT "$remote_env_setup_command; $remote_make_dir_command" 2>/dev/null
         fi
+    else
+        >&2 echo "No alternate frontend defined.."
     fi
-    if (( LINK_BACKEND_DATA_DIRS == 1 )); then
-        echo "Attempting to link RUNID_ROOT between backends"
-        if is_defined $BACKEND_ALT; then
+    if is_defined $BACKEND_ALT; then
+        if (( LINK_BACKEND_DATA_DIRS == 1 )); then
+            echo "Linking data directories onto $BACKEND_ALT"
             link_data_dirs primary_machine=$BACKEND alt_machine=$BACKEND_ALT data_dir_var=RUNID_ROOT
         else
-            >&2 echo "No alternate backend defined.. unable to link data dirs"
+            echo "Creating data directories on $BACKEND_ALT"
+            ssh $BACKEND_ALT "$remote_env_setup_command; $remote_make_dir_command" 2>/dev/null
         fi
+    else
+        >&2 echo "No alternate backend defined.."
     fi
 }
-
 
 #~~~~~~~~~~~~~~
 # MAIN PROGRAM
