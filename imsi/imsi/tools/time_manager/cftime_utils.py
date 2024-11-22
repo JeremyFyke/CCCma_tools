@@ -11,6 +11,7 @@ import cftime
 import re
 from datetime import timedelta
 from typing import Tuple
+import pdb  #remove later
 
 # Possibly replacable with xarray.coding.to_cftime_datetime, but that does not have start/end logic.
 def parse_time(time_str: str, cftime_calendar:cftime.datetime, date_type: str = 'start') -> cftime.datetime:
@@ -53,20 +54,24 @@ def parse_time(time_str: str, cftime_calendar:cftime.datetime, date_type: str = 
 # Part of the hack below
 def parse_frequency(freq) -> Tuple[int, str]:
     '''split a frequency string into the multiplier and the 
-    base frequency (e.g. 12MS n=12, base_freq=MS)
+    base frequency (e.g. P12MS n=12, base_freq=MS)
     '''
-    match = re.match(r"(\d+)?(\D+)", freq)
+    #below, matches strings like P1MS, P1Y, PT6H
+    #T is optional
+    #capture group 1: P or PT; group 2: integer; group 3: time unit
+    match = re.match(r"P(T?)(\d+)?(\D+)", freq)
     if not match:
         raise ValueError(f"Frequency '{freq}' is not supported.")
 
-    multiplier = int(match.group(1)) if match.group(1) else 1
-    base_freq = match.group(2)
+    #multiplier = int(match.group(1)) if match.group(1) else 1
+    multiplier = int(match.group(2))
+    base_freq = match.group(1) + match.group(3)
     return multiplier, base_freq
 
 
 # This is a hack, and better replaced with xarray logic
 # just have to figure out which functions
-def adjust_start_date(start, freq) -> cftime.datetime:
+def adjust_start_date(start, duration) -> cftime.datetime:
     '''Given a start date with a specified resolution (precision)
        and a frequency (perhaps better duration), adjust the start 
        so that it corresponds to the beginning of the "resolution"
@@ -74,7 +79,7 @@ def adjust_start_date(start, freq) -> cftime.datetime:
 
        Args:
             start (cftime) : a cftime instance
-            freq (str) : the time duration/frequency
+            duration (str) : the time duration/frequency
 
        Examples:
        cftime_utils.adjust_start_date(cftime.DatetimeNoLeap(2016,1,14), '12MS')
@@ -89,20 +94,33 @@ def adjust_start_date(start, freq) -> cftime.datetime:
         cftime_utils.adjust_start_date(cftime.DatetimeNoLeap(2016,1,14,16,00), '1D')
             cftime.DatetimeNoLeap(2016, 1, 14, 0, 0, 0, 0, has_year_zero=True)            
     '''
-    _, base_freq = parse_frequency(freq)
+    # _, base_freq = parse_frequency(freq)
+    # pdb.set_trace()
+    base_freq = duration.unit
 
+    #with freq = an isodate object
+    # if freq.years > 0:  #enforce year start condition
+    #     if freq.months > 0 or freq.tdelta != timedelta(0):
+    #         raise ValueError(f"Cannot set chunk duration {freq} and enforce year start conditions. Must use only whole year durations.")
+    #     else: 
+    #         base_freq = 'YS'
+    # elif freq.years == 0 and freq.months > 0:
+    #     if freq.tdelta != timedelta(0):
+    #         raise ValueError(f"Cannot set chunk duration {freq} and enforce month start conditions. Must use only whole month durations.")
+    #     else:
+    #         base_freq = 'MS'  #enforce month start condition
+    # else: 
+    #     #this just has to be one of the options that changes nothing, since real time units are respected
+    #     base_freq = 'S'
+    
     #some of the units follow xarray conventions, and some also are deprecated in xarray
     date_attrs = {
         'MS': {'day': 1, 'hour': 0, 'minute': 0, 'second': 0},
         'YS': {'month': 1, 'day': 1, 'hour': 0, 'minute': 0, 'second': 0},
-        'D': {'hour': 0, 'minute': 0, 'second': 0},
-        'H': {'minute': 0, 'second': 0},
-        'h': {'minute': 0, 'second': 0},
-        'T': {'second': 0},
-        'min': {'second': 0},
-        'm': {'second': 0},
-        'S': {},
-        's': {}
+        'DS': {'hour': 0, 'minute': 0, 'second': 0},
+        'THS': {'minute': 0, 'second': 0},
+        'TMS': {'second': 0},
+        'TSS': {},
     }
 
     try:

@@ -3,7 +3,29 @@ from imsi.tools.time_manager import cftime_utils
 from dataclasses import dataclass, field
 from typing import List, Tuple, Type
 from datetime import timedelta
+import isodate
+import re
+import pdb #remove later
 #from imsi.tools.time_manager.cftime_utils import parse_time
+
+############################################################
+# Durations allowed by IMSI
+# PnY    or    PnYS     : duration in years
+# PnM    or    PnMS     : duration in months
+# PnD    or    PnDS     : duration in days
+# PTnH   or    PTnHS    : duration in hours
+# PTnM   or    PTnMS    : duration in minutes
+# PTnS   or    PTnSS    : duration in seconds   RD: we probably don't need SS, maybe?
+# Placing and "S" after the unit forces time segments 
+# to fall on clean boundaries (start and end of months, e.g.),
+# only after the FIRST segment.
+# For example, if run_segment_start_date = 6000-01-15 and
+# model_chunk_size = P1MS, the first segment will run 
+# from Jan 15 to Jan 31, the second from Feb 1 to Feb 28/29, 
+# the third from Mar 1 to Mar 31, etc. With P1M, however,
+# each segment will start on the 15th of the month.
+# Not all sequencers have this behavior enabled at present.
+
 @dataclass
 class SimDateTime:
     """
@@ -73,6 +95,29 @@ class SimTimer:
     def get_chunk_by_index(self, index):
         return (self.ChunkIndexStart[index], self.ChunkIndexStop[index])
 
+class Duration:
+    def __init__(self, user_string: str):
+        self.str = user_string
+      
+        #matches P or PT, integer, unit, and optional "S"
+        #returns a string without "S" if found
+        #this will conform to iso8601 format
+        str_match = re.match('(P)(T?)(\d+)(\D)(S?)$', self.str)
+
+        if str_match:
+            iso_format = f'{str_match.group(1)}{str_match.group(2)}{str_match.group(3)}{str_match.group(4)}'
+        else:
+            raise ValueError(f'Improper duration specified: {self.str}')
+
+        self.duration = isodate.parse_duration(iso_format)
+        self.unit = f'{str_match.group(4)}{str_match.group(5)}'
+
+        if str_match.group(5):
+            #if there is the trailing "S" denoting start of duration units
+            self.adjust_start = True
+        else: 
+            self.adjust_start = False
+
 class SimulationTime:
     #temporary class to mimic the current usage in time_manager:SimulationTime,
     #but without xarray dependence
@@ -104,11 +149,11 @@ class SimulationTime:
         self.run_segment_stop_time = run_segment_stop_time
         self.restart_date = self.run_segment_start_time - timedelta(seconds=1)
         
-        self.model_chunk_size = model_chunk_size
-        self.model_internal_chunk_size = model_internal_chunk_size
-        check_chunk_sizes(model_chunk_size, model_internal_chunk_size)
+        self.model_chunk_size = Duration(model_chunk_size)
+        self.model_internal_chunk_size = Duration(model_internal_chunk_size)
+        self.postproc_chunk_size = Duration(postproc_chunk_size)
 
-        self.postproc_chunk_size = postproc_chunk_size
+        # # check_chunk_sizes(model_chunk_size, model_internal_chunk_size)  #come back to this!
 
         (self.model_submission_job_start_list, 
          self.model_submission_job_stop_list) = self._generate_job_start_end_date_lists(self.run_segment_start_time, 
@@ -183,44 +228,45 @@ class SimulationTime:
                       'number_of_postproc_chunks']:
             formatted_time_vars[chunk] = getattr(self, chunk)
 
-        # This is a hack to just put in the duration mulitplier, assuming it is in months.    
+        # This is a hack to just put in the duration multiplier, assuming it is in months.    
         for chunk in ['model_chunk_size', 'model_internal_chunk_size', 'postproc_chunk_size']:
-            mulitplier, _ = cftime_utils.parse_frequency(getattr(self, chunk))
-            formatted_time_vars[chunk.upper()] = mulitplier
+            #multiplier, _ = cftime_utils.parse_frequency(getattr(self, chunk))
+            multiplier = int(getattr(self, chunk).duration.months)
+            formatted_time_vars[chunk.upper()] = multiplier
         return formatted_time_vars
 
-    def _generate_job_start_end_date_lists(self, start: cftime.datetime, end: cftime.datetime, duration: str, periods = None):
-        time_index = []
+    def _generate_job_start_end_date_lists(self, start: cftime.datetime, end: cftime.datetime, duration: Duration, periods = None, adjust_start = True):
+        start_times = [start]
+        # stop_times = [start - timedelta(seconds=1)]  #RD: not sure if this needs to be here 
+        stop_times = [start + duration.duration - timedelta(seconds=1)]
 
-        adjusted_start = cftime_utils.adjust_start_date(start, duration)
-        time_gen = time_interval_generator_alt(adjusted_start, duration)
+        if duration.adjust_start:
+            adjusted_start = cftime_utils.adjust_start_date(start, duration)
+        else:
+            adjusted_start = start
+        time_gen = time_interval_generator(adjusted_start, duration.duration)
 
-        if periods is not None:
+        if periods is not None:  #RD: I think this can be safely removed, if we are requiring users to enter an iso8601 duration
             # Generate exactly 'periods' number of times
             for _ in range(periods):
-                time_index.append(next(time_gen))
+                start_times.append(next(time_gen))
             end_time_tmp = next(time_gen) - timedelta(seconds=1)
         elif end is not None:
             # Generate times until the end_time is reached
-            for current_time in time_gen:
+            for current_time, prev_stop_time in time_gen:
                 #print(current_time, end)
                 if current_time > end:
                     break
-                time_index.append(current_time)
+                start_times.append(current_time)
+                stop_times.append(prev_stop_time)
             end_time_tmp = end
         else:
             raise ValueError("Either 'end_time' or 'periods' must be specified.")
-        
-        #dirty trick! need to think about how to do this more carefully
-        time_index[0] = start
 
-        #generate stop times, stupid method v1.0
-        stop_times = []
-        for itime in range(1,len(time_index)):
-            stop_times.append(time_index[itime] - timedelta(seconds=1))
-        stop_times.append(end_time_tmp)
+        if stop_times[-1] > end:
+            stop_times[-1] = end
 
-        return time_index, stop_times
+        return start_times, stop_times
 
 def check_chunk_sizes(model_chunk_size, model_internal_chunk_size):
     unit_mapping = {       #compare year and month by # months (non-physical units), others by seconds (physical units)
@@ -245,7 +291,7 @@ def check_chunk_sizes(model_chunk_size, model_internal_chunk_size):
 
 
 
-def time_interval_generator_alt(start_time, duration):
+def time_interval_generator(start_time, duration):
     """
     Generator that yields cftime objects, starting from `start_time`, and
     increments by `duration` each time it's called.
@@ -259,11 +305,13 @@ def time_interval_generator_alt(start_time, duration):
     current_time = start_time
 
     while True:
-        # Yield the current time
-        yield current_time
-        
         # Add the duration to the current time
-        current_time = cftime_utils.apply_duration(current_time, duration)
+        current_time = current_time + duration
+
+        prev_stop_time = current_time + duration - timedelta(seconds=1)
+
+        # Yield the current time
+        yield current_time, prev_stop_time
 
 
 # Likely be useful for downstream
