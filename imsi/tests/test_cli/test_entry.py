@@ -1,7 +1,6 @@
 from imsi.cli.entry import cli
 import shutil
 import pytest
-import tempfile
 from pathlib import Path
 from click.testing import CliRunner
 import os
