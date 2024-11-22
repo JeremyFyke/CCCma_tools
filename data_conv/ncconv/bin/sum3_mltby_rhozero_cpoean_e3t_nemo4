@@ -27,7 +27,7 @@ access  inp2 ${pfx}_${inp2}.nc
 access  inp3 ${pfx}_${inp3}.nc
 
 # inp1 + inp2 + inp3
-cdo add -add inp1 inp2 inp3 tmp0
+cdo -L add -add inp1 inp2 inp3 tmp0
 
 # get e3t
 ncks -v e3t_0 nemo_mesh_mask e3t.nc 
