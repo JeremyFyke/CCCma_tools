@@ -1136,7 +1136,7 @@
   },
   "tnpeo": {
     "CCCma TS var name": "tnpeo",
-    "CCCma diag file": "",
+    "CCCma diag file": "1y_grid_t",
     "CCCma optional deck": " ",
     "CCCma units": "W/m2",
     "CCCma hist file": "1y_grid_t_ar6",
