@@ -1259,16 +1259,20 @@ function link_data_dirs(){
 function create_data_dirs(){
     # using the compute system config file, hop to each needed machine and create the data
     #   directories on the necessary machines
+    #
+    #   Assumes shared data directories for backend/frontend within same hall
     local remote_env_setup_command
+    local remote_check_dir_command
     local remote_make_dir_command
+    local remote_command
     remote_env_setup_command="cd $WRK_DIR; source env_setup_file"
+    remote_check_dir_command='[[ -d $RUNPATH ]]'
     remote_make_dir_command='mkdir -p $RUNPATH'
+    remote_command="$remote_env_setup_command; $remote_check_dir_command || $remote_make_dir_command"
 
     # make dirs on main machines
-    echo "Creating data directories on $BACKEND"
-    ssh $BACKEND  "$remote_env_setup_command; $remote_make_dir_command" 2>/dev/null
     echo "Creating data directories on $FRONTEND"
-    ssh $FRONTEND "$remote_env_setup_command; $remote_make_dir_command" 2>/dev/null
+    ssh $FRONTEND "$remote_command" 2>/dev/null
 
     # if system supports it, create link between RUNID_ROOT
     #   to the alt machine RUNID_ROOT, else create directories on other machines
@@ -1278,21 +1282,10 @@ function create_data_dirs(){
             link_data_dirs primary_machine=$FRONTEND alt_machine=$FRONTEND_ALT data_dir_var=RUNID_ROOT
         else
             echo "Creating data directories on $FRONTEND_ALT"
-            ssh $FRONTEND_ALT "$remote_env_setup_command; $remote_make_dir_command" 2>/dev/null
+            ssh $FRONTEND_ALT "$remote_command" 2>/dev/null
         fi
     else
         >&2 echo "No alternate frontend defined.."
-    fi
-    if is_defined $BACKEND_ALT; then
-        if (( LINK_BACKEND_DATA_DIRS == 1 )); then
-            echo "Linking data directories onto $BACKEND_ALT"
-            link_data_dirs primary_machine=$BACKEND alt_machine=$BACKEND_ALT data_dir_var=RUNID_ROOT
-        else
-            echo "Creating data directories on $BACKEND_ALT"
-            ssh $BACKEND_ALT "$remote_env_setup_command; $remote_make_dir_command" 2>/dev/null
-        fi
-    else
-        >&2 echo "No alternate backend defined.."
     fi
 }
 
