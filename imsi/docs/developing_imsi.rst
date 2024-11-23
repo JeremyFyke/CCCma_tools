@@ -9,7 +9,8 @@ The imsi developer guide
 
 
 imsi is a comprehensive python package. As such, developers are able to modify
-and adapt the source code to their needs. This section provides additional information
+and adapt the source code to their needs  (as permitted through the
+:ref:`imsi-license`). This section provides additional information
 for those interested in developing imsi.
 
 

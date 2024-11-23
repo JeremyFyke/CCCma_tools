@@ -13,6 +13,7 @@ build and run the suite of models in the CCCma Integrated Modelling System.
 
 * Documentation: https://imsi.readthedocs.io.
 
+.. _imsi-license:
 License
 -------
 * `Open Government License - Canada version 2.0 <https://open.canada.ca/en/open-government-licence-canada>`_
