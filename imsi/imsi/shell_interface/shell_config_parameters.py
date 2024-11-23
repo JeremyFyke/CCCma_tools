@@ -3,7 +3,7 @@
 
 from imsi.utils.dict_tools import flatten, replace_curlies_in_dict
 from imsi.utils.general import get_date_string
-from imsi.tools.time_manager.time_manager import SimulationTime
+from imsi.tools.time_manager.time_manager import SimulationTime, SimTimeFactory, SimStartStop
 import copy
 
 def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dict:
@@ -38,10 +38,6 @@ def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dic
     local_shell_config = replace_curlies_in_dict(raw_shell_config, full_config_dict)
     #sequencing_config = replace_curlies_in_dict(sequencing_config, full_config_dict)
 
-    # Use the time_manager module to get detailed timers for insertion into shell_parameters
-    sim_timers = SimulationTime.from_kwargs(**sequencing_config['parameters']['run_dates'])
-    tvars  = sim_timers.shell_formatted_time_vars()
-
     # This adds selected information from each component to the list of shell parameters, include exe names and MPI sizes.
     # Having this accessing of the values inside the dict reflects substantial coupling!
     for component, component_config in full_config_dict['merged_model_experiment']['components'].items():
@@ -54,7 +50,16 @@ def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dic
         if "config" in component_config.keys():
             local_shell_config[f'{component}_CONFIG'] = component_config["config"]
 
+    # Use the time_manager module to get detailed timers for insertion into shell_parameters
+    for timer in ['model_submission_job', 'model_execution_loop', 'postproc_submission_job']:
+        sim_timer = SimTimeFactory(sequencing_config['parameters']['run_dates'], timer)
+        tvars = sim_timer.shell_formatted_time_vars()
+        local_shell_config.update(tvars)
+    
+    sim_start_stop = SimStartStop.from_kwargs(**sequencing_config['parameters']['run_dates'])
+    tvars = sim_start_stop.shell_formatted_time_vars()
     local_shell_config.update(tvars)
+
     return local_shell_config
 
 def generate_shell_parameters(shell_config: dict):

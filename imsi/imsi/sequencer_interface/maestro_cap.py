@@ -48,7 +48,7 @@ from xml.etree import ElementTree
 from imsi.config_manager.config_manager import Configuration
 from imsi.utils.general import parse_memory_string_to_bytes, _get_memory_unit_factors_to_bytes
 from imsi.utils.nml_tools import update_env_file
-from imsi.tools.time_manager.time_manager import SimulationTime
+from imsi.tools.time_manager.time_manager import SimulationTime, SimTimeFactory
 from imsi.sequencer_interface.sequencers import Sequencer
 
 _exec_requirements = [
@@ -738,9 +738,11 @@ def _get_run_chunking(run_dates_dict):
     # object using the from_kwargs method.
     # this could be more explicit (ie only use args needed to generate
     # chunk sizes), but using built in object for now:
-    sim_timers = SimulationTime.from_kwargs(**run_dates_dict)
-    n_model_chunks = sim_timers.number_of_model_chunks
-    n_postproc_chunks = sim_timers.number_of_postproc_chunks
+    # sim_timers = SimulationTime.from_kwargs(**run_dates_dict)
+    for timer_name in ['model_submission_job', 'postproc_submission_job']:
+        sim_timer = SimTimeFactory(run_dates_dict, timer_name)
+        locals()[f'n_{sim_timer.chunk_prefix}s'] = sim_timer.NumChunks
+
     return n_model_chunks, n_postproc_chunks
 
 def _create_basename_lookup(filelist):

@@ -1,4 +1,4 @@
-from imsi.tools.time_manager.time_manager import SimulationTime
+from imsi.tools.time_manager.time_manager import SimulationTime, SimTimer, SimTimeFactory
 from datetime import timedelta
 
 def generate_timers_config(run_dates: dict, timer_name: str) -> dict:
@@ -27,10 +27,12 @@ def generate_timers_config(run_dates: dict, timer_name: str) -> dict:
     # function. In fact, those calls might really belong here.
 
     # Use the time_manager module to get detailed timers for insertion into shell_parameters
-    simTime = SimulationTime.from_kwargs(**run_dates)
+    #simTime = SimulationTime.from_kwargs(**run_dates)
+
+    simTime = SimTimeFactory(run_dates, timer_name)
     format_str="%Y-%m-%d %H:%M:%S"
-    cftime_start_list = getattr(simTime, timer_name + '_start_list')
-    cftime_stop_list = getattr(simTime, timer_name + '_stop_list')
+    cftime_start_list = getattr(simTime, 'ChunkIndexStart')
+    cftime_stop_list = getattr(simTime, 'ChunkIndexStop')
     if not (cftime_start_list and cftime_stop_list):
         raise ValueError(f"The timer name: {timer_name} did not return any content.")
     timeliststr=[]
