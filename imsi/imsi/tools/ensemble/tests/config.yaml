@@ -1,5 +1,0 @@
-member_level:
-  exp: [cmip6-piControl, cmip6-historical]
-  fetch_method: clone
-  machine: ppp6
-  model: canesm51_p1
