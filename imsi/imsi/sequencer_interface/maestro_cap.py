@@ -48,7 +48,11 @@ from xml.etree import ElementTree
 from imsi.config_manager.config_manager import Configuration
 from imsi.utils.general import parse_memory_string_to_bytes, _get_memory_unit_factors_to_bytes
 from imsi.utils.nml_tools import update_env_file
+<<<<<<< HEAD
 from imsi.tools.time_manager.time_manager import SimulationTime, SimTimeFactory
+=======
+from imsi.tools.time_manager.time_manager import SimulationTime
+>>>>>>> CanESM/imsi-integration
 from imsi.sequencer_interface.sequencers import Sequencer
 
 _exec_requirements = [
@@ -178,8 +182,9 @@ class MaestroSequencerInterface(Sequencer):
         # for now, define separate dict hardcoded here (otherwise would just use exp_flow)
         exp_flow_adj = {'flow_adjust_loop_dependency_ratio': {
             "postproc" : {
-                "from": ["rebuild_loop", "diagnostics_loop", "wrap_up_loop"],
-                "to": ["model_loop", "model_loop", "model_loop"]
+                "rebuild_loop": "/canesm/model/model_loop",
+                 "diagnostics_loop": "/canesm/model/model_loop",
+                 "wrap_up_loop": "/canesm/model/model_loop"
                 }
             }
         }
@@ -195,11 +200,14 @@ class MaestroSequencerInterface(Sequencer):
             'NUMBER_OF_MODEL_LOOPS': n_model_chunks
         }
 
+        update_exp = maestro_config.get('experiment.cfg', {})
+
         config_maestro_from_src(defaults_dir, exp_root_dir, runid, flow_files,
                     dependency_loop_ratio=target_dependency_loop_ratio,
                     dependency_loop_adjustments=loop_adjustments,
                     dependency_loop_iter=n_postproc_chunks,
                     resource_def_config=updates,
+                    experiment_def_config=update_exp,
                     job_resource_config=flow_config['jobs'])
 
     def submit(self, configuration: Configuration):
@@ -519,7 +527,7 @@ def set_dependency_loop_index_by_ratio(
             least one dependency `DEPENDS_ON` element.
         from_loop : name of loop that is the `dep_name` (dependency name)
             and is submitted for every `index`.
-        to_loop : name of loop that will be submitted for every
+        to_loop : path name of loop that will be submitted for every
             `local_index`.
         ratio : ratio of loop iteration between `from_loop` and `to_loop`.
         n_iter : total number of iterations of the `to_loop` (`local_index`).
@@ -534,7 +542,7 @@ def set_dependency_loop_index_by_ratio(
     <MODULE name="postproc">
         <SUBMITS sub_name="task_loop" />
         <LOOP name="task_loop">
-            <DEPENDS_ON dep_name="model_loop" index="model_loop=$((LOOP_INDEX))"
+            <DEPENDS_ON dep_name="/path/to/model_loop" index="model_loop=$((LOOP_INDEX))"
             local_index="task_loop=$((LOOP_INDEX))"
             />
         </LOOP>
@@ -546,16 +554,16 @@ def set_dependency_loop_index_by_ratio(
     will run after 2 iterations of `model_loop`):
 
     >>> set_dependency_loop_index_by_ratio('flow.xml',
-    from_loop='task_loop', to_loop='model_loop', ratio=2, n_iter=3)
+    from_loop='task_loop', to_loop='/path/to/model_loop', ratio=2, n_iter=3)
 
     ```xml
     <!-- output flow.xml -->
     <MODULE name="postproc">
         <SUBMITS sub_name="task_loop" />
         <LOOP name="task_loop">
-            <DEPENDS_ON dep_name="model_loop" index="model_loop=2" local_index="task_loop=1" />
-            <DEPENDS_ON dep_name="model_loop" index="model_loop=4" local_index="task_loop=2" />
-            <DEPENDS_ON dep_name="model_loop" index="model_loop=6" local_index="task_loop=3" />
+            <DEPENDS_ON dep_name="/path/to/model_loop" index="model_loop=2" local_index="task_loop=1" />
+            <DEPENDS_ON dep_name="/path/to/model_loop" index="model_loop=4" local_index="task_loop=2" />
+            <DEPENDS_ON dep_name="/path/to/model_loop" index="model_loop=6" local_index="task_loop=3" />
         </LOOP>
     </MODULE>
     ```
@@ -597,7 +605,7 @@ def set_dependency_loop_index_by_ratio(
         # make sure the dep_name for each DEPENDS_ON node matches to_loop
         filtered_nodes = []
         for node in target_dep_nodes:
-            if os.path.basename(node.get('dep_name')) == to_loop:
+            if os.path.basename(node.get('dep_name')) == os.path.basename(to_loop):
                 filtered_nodes.append(node)
 
         if not filtered_nodes:
@@ -608,7 +616,6 @@ def set_dependency_loop_index_by_ratio(
         for node in filtered_nodes:
 
             # get attribs
-            path_to_dep_target = os.path.basename(node.get('dep_name'))
             index_name = node.get('index').split('=')[0]
             local_index_name = node.get('local_index').split('=')[0]
             tail = node.tail
@@ -624,7 +631,7 @@ def set_dependency_loop_index_by_ratio(
 
                 # create xml element
                 new_dep_node = ElementTree.Element('DEPENDS_ON')
-                new_dep_node.set('dep_name', path_to_dep_target)
+                new_dep_node.set('dep_name', to_loop)
                 new_dep_node.set('index', target_index_def)
                 new_dep_node.set('local_index', target_local_index_def)
                 new_dep_node.tail = tail
@@ -768,6 +775,14 @@ def _create_basename_lookup(filelist):
             basename_lookup[fname] = [f]
     return basename_lookup
 
+def update_experiment_config(path: str, updates: dict = None):
+    # append exerpiment variables to end of experiment.cfg
+    cfg = os.path.join(path, 'experiment.cfg')
+    if not os.path.exists(cfg):
+        with open(cfg, 'a') as f:
+            pass
+    update_env_file(cfg, updates=updates, key_value_only=False)
+
 def generate_maestro_jobname_prefix(s, sep='-') -> str:
     """Generate a jobname prefix start with `s` and ending with `sep`.
     By convention, `s` is usually the "runid" of the job. `sep` is only
@@ -784,6 +799,7 @@ def config_maestro_from_src(
         dependency_loop_iter: int = 1,
         dependency_loop_adjustments: dict = None,
         resource_def_config: dict = None,
+        experiment_def_config : dict = None,
         job_resource_config: dict = None):
     """Configure the maestro experiment resources from templates (source).
     Set the main `flow.xml` files and configure the job node resource
@@ -805,6 +821,8 @@ def config_maestro_from_src(
         dependency_loop_adjustments : dict
         resource_def_config : where keys are names of a maestro resource
             resource in `resources.def` and values are the desired setting.
+        experiment_def_config : where keys are names of a maestro setting
+            to update in the experiment.cfg file.
         job_resource_config : nested dict of settings for each maestro
             job, which contains a dict of 'resources' for maestro. eg:
             {'job_name_A' : {'resources': {'wallclock': '120'}}}
@@ -838,9 +856,10 @@ def config_maestro_from_src(
         if module in dla:
             # ratio of n loops of different experiment components
             # (see info in set_dependency_loop_index_by_ratio)
+
             if dlr > 1:
                 adjust_flow = os.path.join(modules_dst_dir, module, 'flow.xml')
-                for to_loop,from_loop in zip(dla[module]['to'], dla[module]['from']):
+                for from_loop,to_loop in dla[module].items():
                     set_dependency_loop_index_by_ratio(
                         from_loop=from_loop,
                         to_loop=to_loop,
@@ -848,6 +867,11 @@ def config_maestro_from_src(
                         ratio=dlr,
                         n_iter=dli
                         )
+
+
+    #-- add common experiment variables
+    if experiment_def_config:
+        update_experiment_config(seq_exp_home, experiment_def_config)
 
     #-- set common task resources (resources.def)
     copy_resources_from_src(resources_src_dir, resources_dst_dir)
@@ -930,7 +954,7 @@ def validate_maestro_exp(seq_exp_home: str):
     # (avoid shell=True or writing a temporary script), so loop over
     # instead (might be inefficient; look into tempfile)
     for node in exp_nodes:
-        cmd = ["nodeinfo", "-n", node]
+        cmd = [nodeinfo_path, "-n", node]
         try:
             proc = subprocess.run(cmd, cwd=seq_exp_home, env=maestro_env, capture_output=True)
             proc.check_returncode()
@@ -947,11 +971,8 @@ def validate_maestro_exp(seq_exp_home: str):
 
 def _set_maestro_env(seq_exp_home: str):
     # set environment variables required by maestro - SEQ_EXP_HOME
-    maestro_env = None
-    if 'SEQ_EXP_HOME' not in os.environ:
-        # this is a weak check (could be set but empty/DNE)
-        maestro_env = os.environ.copy()
-        maestro_env['SEQ_EXP_HOME'] = seq_exp_home
+    maestro_env = os.environ.copy()
+    maestro_env['SEQ_EXP_HOME'] = seq_exp_home
     return maestro_env
 
 def _maestro_check_wallclock(duration):

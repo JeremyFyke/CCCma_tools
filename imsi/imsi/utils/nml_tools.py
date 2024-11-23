@@ -40,7 +40,8 @@ def nml_update(nml_input_file, nml_output_file, nml_changes):
          lineout = line
          for nam, namdict in nml_changes.items():
             for k, v in namdict.items():
-               lineout = re.sub(rf' *{k} *=.*', f'{k} = {v}', lineout)
+               k0 = re.sub(r'(\(|\))',r'\\\1',k)
+               lineout = re.sub(rf'^ *{k0} *=.*', f'{k} = {v}', lineout)
          outfile.write(f'{lineout}\n')
 
 
