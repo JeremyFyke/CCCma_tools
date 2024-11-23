@@ -5,7 +5,7 @@ Mainly designed to be executed with config_hooks_manager.py
 
 Functions are named using the following convention:
 
-    {imsi_cli_option}_{imsi_subconfig}_{further description}
+    {imsi_step}_{further description}
 
 While naming convention is useful for organization, it is left to the
 developer to name and call these functions appropriately.
@@ -108,7 +108,6 @@ def config_postproc_netcdf_conversion(configuration: Configuration):
     #--------------------
     # call executable
     #--------------------
-
     # final check for args passed to pop_nc_tables (redundant)
     if not all([os.path.exists(shfile_path), os.path.exists(SRC_PATH)]):
         raise FileNotFoundError("can't execute pop_nc_tables")

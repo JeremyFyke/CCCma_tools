@@ -10,7 +10,7 @@ from imsi.sequencer_interface.sequencers import Sequencer, create_sequencer
 import subprocess
 import re
 
-from imsi.utils.config_hooks_manager import call_hooks
+from imsi.shell_interface.config_hooks_manager import call_hooks
 
 def save_run_specific_configuration(configuration: cm.Configuration):
     '''

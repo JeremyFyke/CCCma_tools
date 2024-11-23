@@ -5,8 +5,8 @@ A utility that launches calls to 'hook's (functions) in
 
 import os
 
-from imsi.config_manager.config_manager import ConfigManager, Configuration
-from imsi.utils import config_hooks_collection
+from imsi.config_manager.config_manager import Configuration
+from imsi.shell_interface import config_hooks_collection
 from imsi.utils.dict_tools import flatten, load_json
 
 
