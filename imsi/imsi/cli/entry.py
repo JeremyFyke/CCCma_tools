@@ -15,6 +15,7 @@ import warnings
 
 from imsi.cli.core_cli import setup, config, build, submit, reload, set, list
 from imsi.tools.time_manager.timer_cli import chunk_manager
+from imsi.tools.ensemble.ensemble_cli import ensemble
 
 CONTEXT_SETTINGS = dict(help_option_names=["-h", "--help"])
 
@@ -72,4 +73,5 @@ for command in [setup, config, build, submit, reload, set, list]:
 
 # add nested groups
 # also add new tools to the entry here
+cli.add_command(ensemble)
 cli.add_command(chunk_manager)
