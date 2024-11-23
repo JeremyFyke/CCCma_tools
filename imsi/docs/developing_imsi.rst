@@ -181,6 +181,7 @@ developer it is up to you to find the appropriate place to call this
 hook set. The call would then be:
 
 .. code:: python
+    :class: highlight-good
 
     # Correct:
 
@@ -193,6 +194,7 @@ hook set. The call would then be:
     call_hooks(configuration, "setup")
 
 .. code:: python
+    :class: highlight-bad
 
     # Wrong:
 
