@@ -1,14 +1,12 @@
-import os, shutil, sys, glob, copy, json
 from imsi.config_manager import config_manager as cm
 from imsi.shell_interface import shell_interface_manager 
-from imsi.utils.general import delete_or_abort
-from imsi.utils import git_tools
 from imsi.utils.dict_tools import parse_vars, update, load_json
+from imsi.sequencer_interface.sequencers import create_sequencer
+
+import os, glob, copy, json
 from typing import Dict
-from imsi.scheduler_interface.schedulers import Scheduler, create_scheduler
-from imsi.sequencer_interface.sequencers import Sequencer, create_sequencer
 import subprocess
-import re
+
 
 def save_run_specific_configuration(configuration: cm.Configuration):
     '''
@@ -22,117 +20,6 @@ def save_run_specific_configuration(configuration: cm.Configuration):
     config_manager = cm.ConfigManager()
     config_manager.save_configuration(configuration,filepath=os.path.join(wrk_dir, f'imsi_configuration_{runid}.json'))
 
-def check_runid(runid):
-    # Confirm that the given runid conforms to known restrictions
-    # -- Allowed length
-    runid_length = len(runid)
-    if runid_length > 20:
-        raise ValueError(f"Your runid ---> {runid} <--- is too long! "
-                         "Runids must be 20 or fewer characters to avoid conflicting with filename restrictions")
-
-    # -- Allowed characters
-    if not re.match(r'^[a-z0-9-]+$', runid):
-        #if re.match(r'^[a-z0-9.-]+$', runid) and config == "REFENV":
-        #    # we allow "." characters for reference environment names
-        #    pass
-        #else:
-        raise ValueError(f"Your runid ---> {runid} <--- contains unsupported characters! "
-                          'You must use a runid containing only lowercase alphanumeric characters "a-z0-9", or hyphens "-"'
-                          "Also, remember to make it short (<20chars) and unique to you"
-                          "Examples: runid=ncs-tst-ctrl-01")
-
-def setup_run(runid, repo, ver, exp, model, fetch_method, seq, machine=None, compiler=None, flow=None, original_setup_params=None):
-    ''' 
-    Create a run directory, clone in the source code, and checkout version ver  
-    
-    Inputs:
-    -------
-    runid : str
-        The name of the simulation, also used to create the directory.
-    repo : str
-        The path or url to the git repository to be cloned.
-    ver : str
-        The git treeish to checkout, typically a commit, tag or branch name
-    exp : str
-        Name of a valid imsi experiment to setup (required)
-    model : str
-        Name of a valid imsi model to use (optional)
-    fetch_method: str
-        How to get the source. Either "clone", "copy" or "link".
-    seq : str
-        Sequencer to use. Currently either "iss" or "maestro"
-    flow : str
-        Sequencing flow to use.
-
-    Outputs:
-    --------
-    Returns nothing, but creates the directory named for runid and recursively
-    clones the code from repo and afterwards checks out ver.
-    '''
-    # Moving forward, there will need to be more configurable set of paths
-    # or options for where to put things. These might be in the user config
-    # or machine config, or elsewhere.
-    # In terms of dealing with cloning or not, having different paths might help to
-    # separate the source from the working directory.
-    check_runid(runid)
-
-    if os.path.exists(runid):
-        print(f'\n\n**WARNING**: The directory {runid} already exists.')
-        delete_or_abort(runid)
-    os.mkdir(runid)
-    os.chdir(runid) 
-
-    cwd = os.getcwd()
-
-    # Clone, soft link or copy the source code
-    super_repo_source = "src"
-    if fetch_method == 'clone':
-        print(f'Cloning {ver} from {repo} for {runid}')
-        git_tools.recursive_clone(repo, super_repo_source, ver)
-    elif fetch_method == 'link':
-        print(f'Soft linking source from {repo} for {runid}')
-        os.symlink(repo, super_repo_source)
-    elif fetch_method == 'copy':
-        print(f'Copying source from {repo} for {runid}')
-        shutil.copytree(repo, super_repo_source, symlinks=True, ignore_dangling_symlinks=True)  
-
-    src_dir = os.path.join(cwd, super_repo_source)
-    imsi_config_path = os.path.join(src_dir, 'imsi-config') # Requirement that imsi-config appears at the highest repo level of a supported model repo.
-    if not os.path.exists(imsi_config_path):
-        raise ValueError("\n\n **ERROR**: 'imsi-config' directory not found at the top repo level, but is required. Is this a valid imsi configured code base?")
-
-    os.chdir(cwd)
-
-    setup_params = {
-       "model_name" : model,       # user input
-       "experiment_name" : exp,    # user input
-       "machine_name" : machine,   # user input - optional
-       "compiler_name" : compiler, # user input - optional
-       "runid" : runid,
-       "work_dir" : cwd,         # implicitly set by user
-       "source_path" : src_dir,  # Make settable in upstream imsi (machine) config? and/or at cmd line?
-       "source_repo" :  repo,  # about tracking, but not so used
-       "source_version" : ver, # "
-       "run_config_path" : os.path.join(cwd, 'config'), # convention. Make settable?
-       "imsi_config_path" : imsi_config_path,            # convention. Make settable?
-       "fetch_method" : fetch_method,
-       "sequencer_name": seq,
-       "flow_name": flow
-    }
-
-    if original_setup_params:
-        # this supplies the correct original cli info to the params dict
-        setup_params.update(original_setup_params)
-
-    # Everything above this could be extracted to an "external" setup command, while everything else
-    # could in theory come from within the repo, ala current setup/adv-setup. Not sure how to manage
-    # that in the context of python packaging though!
-    configuration, db = create_imsi_configuration(imsi_config_path, setup_params)
-    build_run_config_on_disk(configuration, db)
-    print(
-        f"\nIMSI setup complete. You can now: \n\n\t\t cd {runid} \n"
-        f"to continue with configuration/compilation/submission, see:\n\t\t imsi -h"
-    )
 
 def create_imsi_configuration(imsi_config_path: str, setup_params: Dict) -> (cm.Configuration, cm.ConfigDatabase):
     '''Build and return configuration instance and config db given imsi_config_path
@@ -250,7 +137,7 @@ def set_selections(parm_file=None, selections=None, options=None, force=False):
         updated_setup_params = update(updated_setup_params, values)  
         print(updated_setup_params)
 
-    #Create a new simulation that we imbue with these properties
+    # Create a new simulation that we imbue with these properties
     new_configuration = config_manager.create_configuration(**updated_setup_params)
 
     if options:
@@ -372,7 +259,7 @@ def submit_run():
 # WIP
 def query_time():
     """Instantiate the configuration / SimulationTime instances and enable querying timers"""
-    from imsi.time_manager.time_manager import SimulationTime
+    from imsi.tools.time_manager.time_manager import SimulationTime
     configuration = load_run_config()
     sequencing_config = configuration.get_subconfig('sequencing')['parameters']
     sim_timers = SimulationTime.from_kwargs(**sequencing_config['run_dates'])

@@ -3,7 +3,7 @@
 
 from imsi.utils.dict_tools import flatten, replace_curlies_in_dict
 from imsi.utils.general import get_date_string
-from imsi.time_manager.time_manager import SimulationTime
+from imsi.tools.time_manager.time_manager import SimulationTime
 import copy
 
 def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dict:
@@ -73,7 +73,7 @@ def generate_shell_parameters(shell_config: dict):
     datestr = get_date_string()
     #f.write(f"# Created for the compiler: {self.compiler} on machine: {self.machine} on date: {datestr}\n")
     for k,v in shell_config.items():
-        shell_parameters_content.append(f'export {k}={v}')
+        shell_parameters_content.append(f'export {k}="{v}"')
     return shell_parameters_content
 
 def generate_flattened_config(full_config_dict: dict):
