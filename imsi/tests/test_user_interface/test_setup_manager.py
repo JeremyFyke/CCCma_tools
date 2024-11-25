@@ -4,12 +4,14 @@ from unittest.mock import patch
 from pydantic import ValidationError
 from imsi.user_interface.setup_manager import ValidatedSetupOptions, InvalidSetupConfig
 
+
 # Fixtures
 @pytest.fixture
 def mock_path_exists():
     """Fixture to mock Path.exists() method."""
-    with patch.object(Path, 'exists', return_value=True):
+    with patch.object(Path, "exists", return_value=True):
         yield
+
 
 # Helper Function to generate common test inputs
 def get_valid_inputs():
@@ -24,6 +26,7 @@ def get_valid_inputs():
         "machine": "machine-01",
         "flow": "flow-abc",
     }
+
 
 # Test cases for field validation
 @pytest.mark.parametrize(
@@ -46,6 +49,7 @@ def test_validate_runid(runid, should_raise):
         options = ValidatedSetupOptions(**data)
         assert options.runid == runid
 
+
 @pytest.mark.parametrize(
     "repo, should_raise, path_exists",
     [
@@ -58,15 +62,18 @@ def test_validate_runid(runid, should_raise):
     ],
 )
 def test_validate_git_or_path(repo, should_raise, path_exists, mock_path_exists):
-    with patch.object(Path, 'exists', return_value=path_exists):
+    with patch.object(Path, "exists", return_value=path_exists):
         data = get_valid_inputs()
         data["repo"] = repo
         if should_raise:
-            with pytest.raises(InvalidSetupConfig, match="Check that the repository or path exists"):
+            with pytest.raises(
+                InvalidSetupConfig, match="Check that the repository or path exists"
+            ):
                 ValidatedSetupOptions(**data)
         else:
             options = ValidatedSetupOptions(**data)
             assert options.repo == repo
+
 
 @pytest.mark.parametrize(
     "fetch_method, ver, should_raise",
@@ -82,11 +89,14 @@ def test_validate_fetch_method(fetch_method, ver, should_raise):
     data["fetch_method"] = fetch_method
     data["ver"] = ver
     if should_raise:
-        with pytest.raises(InvalidSetupConfig, match="'invalid_method' is not a valid fetch method"):
+        with pytest.raises(
+            InvalidSetupConfig, match="'invalid_method' is not a valid fetch method"
+        ):
             ValidatedSetupOptions(**data)
     else:
         options = ValidatedSetupOptions(**data)
         assert options.fetch_method == fetch_method
+
 
 @pytest.mark.parametrize(
     "fetch_method, ver, should_raise",
@@ -112,15 +122,12 @@ def test_error_if_version_unused_or_used(fetch_method, ver, should_raise):
         assert options.fetch_method == fetch_method
         assert options.ver == ver
 
+
 # Test missing required fields
-@pytest.mark.parametrize(
-    "missing_field",
-    ["runid", "repo", "fetch_method", "exp"]
-)
+@pytest.mark.parametrize("missing_field", ["runid", "repo", "fetch_method", "exp"])
 def test_missing_required_fields(missing_field):
     data = get_valid_inputs()
     data.pop(missing_field, None)
 
     with pytest.raises(ValidationError, match=f"{missing_field}"):
         ValidatedSetupOptions(**data)
-

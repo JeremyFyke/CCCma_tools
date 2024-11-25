@@ -19,7 +19,10 @@ from imsi.tools.time_manager.timer_cli import chunk_manager
 CONTEXT_SETTINGS = dict(help_option_names=["-h", "--help"])
 
 
-@click.group(invoke_without_command=True, context_settings=CONTEXT_SETTINGS)
+@click.group(
+    invoke_without_command=True,
+    context_settings=CONTEXT_SETTINGS,
+)
 @click.option(
     "-f", "--force", is_flag=True, help="Force the operation (for config/reload)"
 )
@@ -47,7 +50,6 @@ def cli(ctx, force, log):
         )
 
     if not any([is_user_in_setup_dir, is_work_dir_env_set, is_exempt_cmd]):
-        click.echo("Here!")
         raise ValueError(
             "⚠️  src directory not found! This is likely caused by:\n"
             "1. You are not currently in your setup directory or one hasn't been created.\n"
