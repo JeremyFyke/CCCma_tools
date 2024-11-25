@@ -13,7 +13,16 @@ from pathlib import Path
 import os
 import warnings
 
-from imsi.cli.core_cli import setup, config, build, submit, reload, set, list
+from imsi.cli.core_cli import (
+    setup,
+    config,
+    build,
+    submit,
+    reload,
+    set,
+    list,
+    save_restarts,
+)
 from imsi.tools.time_manager.timer_cli import chunk_manager
 
 CONTEXT_SETTINGS = dict(help_option_names=["-h", "--help"])
@@ -67,7 +76,7 @@ def cli(ctx, force, log):
 
 
 # add top-level commands
-for command in [setup, config, build, submit, reload, set, list]:
+for command in [setup, config, build, submit, reload, set, list, save_restarts]:
     cli.add_command(command)
 
 # add nested groups

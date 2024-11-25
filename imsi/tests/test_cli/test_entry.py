@@ -30,14 +30,7 @@ def test_cli_subcommands_added(runner, command_name):
 
 @pytest.mark.parametrize(
     "command_name",
-    [
-        "config",
-        "build",
-        "submit",
-        "reload",
-        "set",
-        "list",
-    ],
+    ["config", "build", "submit", "reload", "set", "list", "save-restarts"],
 )
 def test_cli_subcommands_requiring_repo(runner, command_name):
     with runner.isolated_filesystem(".") as tmp_dir:

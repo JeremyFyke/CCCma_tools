@@ -149,3 +149,9 @@ def build():
 def submit():
     click.echo("IMSI submit")
     uim.submit_run()
+
+
+@click.command(help="Execute save restarts script.")
+def save_restarts():
+    click.echo("IMSI save restarts")
+    uim.save_restarts()
