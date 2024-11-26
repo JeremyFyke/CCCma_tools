@@ -343,6 +343,8 @@ def set_experiment_flow(module_directory: Path, defaults_directory: Path, config
         # remove ESM agcm, and AMIP nodes
         trim_nodes(".*agcm.*", module_flow_files['postproc'])
         trim_nodes(".*amip.*", module_flow_files['postproc'])
+        print(".*dada_run_prep.*, module_flow_files['model']")
+        print(f"dada_run_prep. config_settings['dada_run_prep']}")
         if config_settings['dada_run'] != 1:
             trim_nodes(".*dada_run_prep.*", module_flow_files['model'])
     elif config_settings['config'] == "ESM":
