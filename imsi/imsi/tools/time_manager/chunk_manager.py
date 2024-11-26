@@ -15,7 +15,9 @@ import csv
 import json
 import sys
 import os
-from .cftime_utils import _parse_iso8601_with_reso, get_date_type
+from imsi.tools.time_manager.cftime_utils import _parse_iso8601_with_reso, get_date_type
+from imsi.tools.time_manager.time_manager import Duration
+from datetime import timedelta
 
 """
 Module for managing chunk progression based on tracking and chunk files.
@@ -207,6 +209,7 @@ def write_env_variables_to_file(restart_date, start_date, stop_date, prefix, out
     def parse_cftime(date_string, calendar):
         """Parse ISO 8601 date string into a cftime object."""
         parsed, _ = _parse_iso8601_with_reso(get_date_type(calendar), date_string)
+        import pdb; pdb.set_trace()
         return parsed
 
     def extract_cftime_fields(cftime_obj):
@@ -324,6 +327,40 @@ def shell_timer_file(chunk_file, tracking_file, timer_name, prefix, output_file,
     restart_date = chunk_data["RESTART"]
     start_date = chunk_data["START"]
     stop_date = chunk_data["END"]
+
+    # Call the function to write the environment variables to a file
+    write_env_variables_to_file(restart_date, start_date, stop_date, prefix, output_file, calendar)
+    click.echo(f"Environment variables written to {output_file}.")
+
+@cli.command()
+@click.argument('isostr', type=str)
+@click.argument('chunk_delta', type=str)
+@click.option('--prefix', required=True, help="Prefix for environment variables.")
+@click.option('--output-file', required=True, type=click.Path(), help="Path to the output shell file.")
+@click.option('--calendar', default="noleap", help="Calendar system for cftime (e.g., 'gregorian', 'noleap', '360_day').")
+def shell_timer_file_from_iso8601(isostr, chunk_delta, prefix, output_file, calendar):
+    """Create a shell file with environment variables based on the current chunk data."""
+    
+
+    # Get the current chunk data
+    # chunk_data = get_current_chunk(tracking_file, timer_name)
+    # if chunk_data is None:
+    #     click.echo(f"Error: Timer '{timer_name}' not found in tracking file.", err=True)
+    #     sys.exit(1)
+
+    # # Extract relevant dates from the current chunk
+    # restart_date = chunk_data["RESTART"]
+    # start_date = chunk_data["START"]
+    # stop_date = chunk_data["END"]
+    start_date, reso = _parse_iso8601_with_reso(get_date_type(calendar), isostr)
+    duration = Duration(chunk_delta)
+
+    #think about how to handle adjusted starts? is it necessary??
+    #I suspect not--Cylc/ISS should have already had durations computed correctly by this time
+    stop_date = start_date + duration.duration - timedelta(seconds=1)
+    restart_date = start_date - timedelta(seconds=1)
+
+    import pdb; pdb.set_trace()
 
     # Call the function to write the environment variables to a file
     write_env_variables_to_file(restart_date, start_date, stop_date, prefix, output_file, calendar)
