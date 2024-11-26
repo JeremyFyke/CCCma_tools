@@ -62,10 +62,10 @@ if [[ $dada_run == 1 ]] ; then
     # CanESM atmospheric forcing
     if [[ -z "${iaf_year_offset}" ]] && [[ -z "${iaf_loop_year}" ]] ; then
         # use current year for forcing
-        python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py.py -o VAR_${dada_outfield}_yYYYY -y $(($NEMO_CHUNK_START_YEAR - 1)) -y $(($NEMO_CHUNK_END_YEAR + 1)) -P ${dada_parent_path} -p ${dada_parent_name} -x ${dada_parent_experiment} -e ${dada_parent_ensemble}  -m domain_cfg.nc -M 3hr -t 2 > frc_status
+        python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py.py -o VAR_${dada_outfield}_yYYYY -y $(($NEMO_CHUNK_START_YEAR - 1)) -y $(($NEMO_CHUNK_END_YEAR + 1)) -P ${dada_parent_path} -p ${dada_parent_name} -x ${dada_parent_experiment} -e ${dada_parent_ensemble}  -m domain_cfg.nc -M ${dada_forcing_freq} -t 2 > frc_status
     else
         # use cyclical forcing
-        python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py.py -o VAR_${dada_outfield}_yYYYY -y $(($NEMO_CHUNK_START_YEAR - 1)) -y $(($NEMO_CHUNK_END_YEAR + 1)) -P ${dada_parent_path} -p ${dada_parent_name} -x ${dada_parent_experiment} -e ${dada_parent_ensemble}  -m domain_cfg.nc -M 3hr -t 2 -A ${iaf_year_offset} -a ${iaf_loop_year} > frc_status
+        python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py.py -o VAR_${dada_outfield}_yYYYY -y $(($NEMO_CHUNK_START_YEAR - 1)) -y $(($NEMO_CHUNK_END_YEAR + 1)) -P ${dada_parent_path} -p ${dada_parent_name} -x ${dada_parent_experiment} -e ${dada_parent_ensemble}  -m domain_cfg.nc -M ${dada_forcing_freq} -t 2 -A ${iaf_year_offset} -a ${iaf_loop_year} > frc_status
     fi
     if [ -z "$(ls ./tair_${dada_outfield}_y*)" ] ; then
       echo "ERROR: Not all forcing files generated!"
