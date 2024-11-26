@@ -1136,7 +1136,7 @@
   },
   "tnpeo": {
     "CCCma TS var name": "tnpeo",
-    "CCCma diag file": "",
+    "CCCma diag file": "1y_grid_t",
     "CCCma optional deck": " ",
     "CCCma units": "W/m2",
     "CCCma hist file": "1y_grid_t_ar6",
@@ -1147,10 +1147,13 @@
     "experiments": "  abrupt-4xCO2 (FAFMIP:2,CMIP:3,GeoMIP:3,OMIP:3), 1pctCO2 (FAFMIP:2,CMIP:3,OMIP:3), historical (AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (FAFMIP:2,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
   },
   "volcello": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma hist file": "N/A",
-    "CCCma check": "See Ofx, DY.",
+    "CCCma TS var name": "volcello",
+    "CCCma diag file": "1y_grid_t",
+    "CCCma optional deck": " ",
+    "CCCma units": "m3",
+    "CCCma hist file": "1y_grid_t_ar6",
+    "CCCma check": "NL",
+    "CCCma comment": "1. Updated by NL",
     "priority": 3.0,
     "MIPs (requesting)": "  AerChemMIP(3,3), CMIP(3,3,3,3), GeoMIP(3,3,3), LUMIP(3), OMIP(3,3,3,3)",
     "experiments": "  abrupt-4xCO2 (CMIP:3,GeoMIP:3,OMIP:3), 1pctCO2 (CMIP:3,OMIP:3), historical (AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"

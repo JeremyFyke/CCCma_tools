@@ -1,6 +1,5 @@
 #!/bin/bash
 set -e
-
 THIS_SCRIPT_PATH=$(type $0|awk '{print $3}') # pathname of this script
 THIS_SCRIPT_NAME=$(basename $THIS_SCRIPT_PATH)
 #~~~~~~~~~~
@@ -322,19 +321,25 @@ function config_agcm_gem_settings(){
     local _outfreq
     local _sortie_int
     local _gem_out3_nbitg
+    local _init_time _init_year _init_month
 
     ! is_defined $isbeg && bail "isbeg must be defined!"
     ! is_defined $isgg  && bail "isgg must be defined!"
 
     # handle the experiment start date for the AGCM
     #   - NOTE: it is assumed that this has been populated by set_simulation_time_vars
-    [[ -z $run_start_date ]] && { >&2 echo "config_agcm_gem_settings: run_segment_start_date must be defined!"; exit 1; }
-    if ! [[ $run_start_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
-        >&2 echo "config_agcm_gem_settings: run_segment_start_date must match the following format --> YYYY-MM-DD <--"
-        >&2 echo "  but it received --> $run_start_date <--"
+    [[ -z $initialization_time ]] && { >&2 echo "config_agcm_gem_settings: initialization_time must be defined!"; exit 1; }
+    if ! [[ "$initialization_time" =~ ^[0-9]{4}$ || "$initialization_time" =~ ^[0-9]{4}:[0-1][0-9]$ ]]; then
+        >&2 echo "config_agcm_gem_settings: initialization_time must match the following format --> YYYY or YYYY:MM <--"
+        >&2 echo "  but it received --> $initialization_time <--"
         exit 1
     fi
-    _agcm_date_string="${run_start_date//-/}.000000"
+    _init_time=${initialization_time}
+    [[ "${_init_time}" =~ ^[0-9]{4}$ ]] && _init_time="${_init_time}:1"
+    _init_year=$( strip_leading_zeros ${_init_time%:*})
+    _init_month=$( strip_leading_zeros ${_init_time#*:})
+
+    _agcm_date_string=$(printf "%04d%02d01.000000" ${_init_year} ${_init_month})
     rpy.nml_set -f ${_nl_file} canam_gem_cfgs/run_start_s=\'${_agcm_date_string}\'
 
     # calculate hourly frequencies

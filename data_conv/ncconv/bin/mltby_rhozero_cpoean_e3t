@@ -26,10 +26,11 @@ access  inp ${pfx}_${inp}.nc
 ncks -v e3t_0 nemo_mesh_mask e3t.nc
 
 # remove t from e3t.nc
-ncwa -O -a t e3t.nc tmp1
+#ncwa -O -a time_counter e3t.nc tmp1
+cp e3t.nc tmp1
 
 # rename z to deptht in e3t.nc
-ncrename -d z,deptht tmp1 tmp2
+ncrename -d nav_lev,deptht tmp1 tmp2
 
 # rhocp = rhozero * cpocean = 4140000 J/m2/degC
 # e3t * rhocp
