@@ -315,7 +315,6 @@ function config_agcm_gem_settings(){
     #       - we only set params if they exist - defaults should be applied in the stored versions
     #           of the file
     local _nl_file="gem_settings.nml"
-    local _agcm_date_string
     local _isgg_hr
     local _isbeg_hr
     local _israd_hr
@@ -325,17 +324,6 @@ function config_agcm_gem_settings(){
 
     ! is_defined $isbeg && bail "isbeg must be defined!"
     ! is_defined $isgg  && bail "isgg must be defined!"
-
-    # handle the experiment start date for the AGCM
-    #   - NOTE: it is assumed that this has been populated by set_simulation_time_vars
-    [[ -z $run_start_date ]] && { >&2 echo "config_agcm_gem_settings: run_segment_start_date must be defined!"; exit 1; }
-    if ! [[ $run_start_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
-        >&2 echo "config_agcm_gem_settings: run_segment_start_date must match the following format --> YYYY-MM-DD <--"
-        >&2 echo "  but it received --> $run_start_date <--"
-        exit 1
-    fi
-    _agcm_date_string="${run_start_date//-/}.000000"
-    rpy.nml_set -f ${_nl_file} canam_gem_cfgs/run_start_s=\'${_agcm_date_string}\'
 
     # calculate hourly frequencies
     _isbeg_hr=$(( isbeg / 3600 ))
