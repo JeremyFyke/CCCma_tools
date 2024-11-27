@@ -1,6 +1,5 @@
 #!/bin/bash
 set -e
-
 THIS_SCRIPT_PATH=$(type $0|awk '{print $3}') # pathname of this script
 THIS_SCRIPT_NAME=$(basename $THIS_SCRIPT_PATH)
 #~~~~~~~~~~
