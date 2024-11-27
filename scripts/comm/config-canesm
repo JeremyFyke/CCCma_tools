@@ -516,6 +516,16 @@ function config_nemo_namelist(){
                         ln_tra_trd          \
              >> ${mod_nl_log_file} 2>&1
 
+    # If a DADA run with CanESM outputs as forcing
+    if [[ $dada_run == 1 ]] ; then
+      # CanESM T and RH is at 2-m, not default 10 m.
+      # Ideally, this would be changed in config-canesm...
+      if [[ $runmode != *"CanTODS"* ]] || [[ $ctds_dnscle == 2 ]] ; then
+        rn_zqt=2.
+        mod_nl namelist_cfg rn_zqt >> ${mod_nl_log_file} 2>&1
+      fi
+    fi
+    
     # Interannual forcing consideration
     if [[ $config == "ESM" ]]; then
         nn_cats_cpl=$nemo_nn_cats_cpl;   sn_snd_temp=$nemo_sn_snd_temp;     sn_snd_alb=$nemo_sn_snd_alb
