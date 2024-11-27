@@ -1120,5 +1120,5 @@ fi
 
 # if desired, setup conversion tables (netcdf conversion)
 if (( with_netcdf_conv == 1 )); then
-    pop_nc_tables config=${WRK_DIR}/config/canesm-shell-params.sh srcdir=$CCRNSRC
+    pop_nc_tables config=${WRK_DIR}/config/canesm-shell-params.sh srcdir=$CCRNSRC/CanESM
 fi

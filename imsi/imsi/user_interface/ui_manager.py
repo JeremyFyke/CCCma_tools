@@ -11,6 +11,8 @@ import subprocess
 import re
 from pathlib import Path
 
+from imsi.shell_interface.config_hooks_manager import call_hooks
+
 def save_run_specific_configuration(configuration: cm.Configuration):
     '''
     Utility function that implements the convention the imsi_configuration_${runid}.json is
@@ -170,6 +172,10 @@ def build_run_config_on_disk(configuration: cm.Configuration, db: cm.ConfigDatab
     sequencer = create_sequencer(setup_params.get('sequencer_name'))
     sequencer.setup(configuration)
     sequencer.config(configuration)
+
+    # Do other config hooks (only if constraints are met as defined in current
+    # config, which will be checked via call_hooks)
+    call_hooks(configuration, 'config')
 
 def load_run_config() -> cm.Configuration:
     '''Try to load a imsi_configuation_{runid}.json either from $WRK_DIR if it exists, or if not, try the local path
