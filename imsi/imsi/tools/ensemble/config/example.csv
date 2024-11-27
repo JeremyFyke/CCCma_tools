@@ -1,0 +1,4 @@
+runid,  model,       exp
+run-01-link, canesm51_p1,
+run-02-link, canam51_p1, cmip6-amip
+run-03-link, canam51_p1, cmip6-amip

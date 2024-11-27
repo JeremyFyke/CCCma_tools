@@ -16,7 +16,9 @@ class YAMLVars(BaseModel):
 
     def get_table(self):
         mb = BroadcastedConfigList(member_level=self.member_level)
-        return mb.expand_config()
+        cfg_list = mb.expand_config()
+        cfg_list = [BroadcastedConfigList.remove_explicit_none(d) for d in cfg_list]
+        return cfg_list
 
 
 class CSVTableVars(BaseModel):
@@ -45,6 +47,7 @@ class CSVTableVars(BaseModel):
             sep="\s*,\s*",
             engine="python",
         )
+        data = data.replace({float("nan"): None})
         data_dict = {col: data[col].tolist() for col in data.columns}
         data_dict = OmegaConf.create(data_dict)
         config_dict = OmegaConf.create({})
@@ -75,15 +78,17 @@ class CSVTableVars(BaseModel):
         return config_dict
 
     def get_table(self):
-        text_table_dict = OmegaConf.to_container(self.read_table(), resolve=True)
+        csv_table_dict = OmegaConf.to_container(self.read_table(), resolve=True)
         member_data = OmegaConf.create(self.member_level.config_data)
         member_level_dict = OmegaConf.to_container(member_data, resolve=True)
-        member_level_dict.update(text_table_dict)
+        member_level_dict.update(csv_table_dict)
         member_level_dict = OmegaConf.create(member_level_dict)
         bv = BroadcastedConfigList(
             member_level=MemberLevelVars(config_data=member_level_dict)
         )
-        return bv.expand_config()
+        cfg_list = bv.expand_config()
+        cfg_list = [BroadcastedConfigList.remove_explicit_none(d) for d in cfg_list]
+        return cfg_list
 
 
 class TextTableVars(CSVTableVars):
@@ -133,6 +138,11 @@ class BroadcastedConfigList(BaseModel):
 
     def model_post_init(self, __context):
         """Process runid in the configuration data."""
+
+        # check that the runid is present
+        if "runid" not in self.member_level.config_data:
+            raise ValueError("A runid must be specified in the configuration.")
+
         runid_list = (
             [self.member_level.config_data["runid"]]
             if isinstance(self.member_level.config_data["runid"], str)
@@ -161,6 +171,30 @@ class BroadcastedConfigList(BaseModel):
             data = data[key]
         data[keys[-1]] = value
 
+    @classmethod
+    def get_keys(self, d, prefix=""):
+        """Recursively extract all keys from a DictConfig or dictionary, including nested ones."""
+        keys = set()
+        for k, v in d.items():
+            full_key = f"{prefix}:{k}" if prefix else k
+            keys.add(full_key)
+            if isinstance(v, (DictConfig, dict)):
+                keys.update(self.get_keys(v, full_key))
+        return keys
+
+    @classmethod
+    def check_identical_keys_in_dicts(self, dict_list):
+        """Check if all dictionaries have identical keys and nested keys."""
+        # Get the keys from the first dictionary
+        expected_keys = self.get_keys(dict_list[0])
+
+        # Compare keys from each subsequent dictionary
+        for i, d in enumerate(dict_list[1:], start=1):
+            if self.get_keys(d) != expected_keys:
+                warnings.warn(
+                    f"Keys {d} in config {i} do not match keys in config 0 meaning not all ensemble members are varying the same parameters. This may be intentional, in which case this warning is safe to ignore."
+                )
+
     def expand_config(self) -> List[Dict[str, Any]]:
         """Expand the configuration to produce a list of configurations, one for each ensemble member."""
         ensemble_size = self.member_level.ensemble_size
@@ -173,34 +207,24 @@ class BroadcastedConfigList(BaseModel):
                 self._set_nested_value(broadcasted_vars, keys, value[i])
             config_list.append(broadcasted_vars)
 
+        self.check_identical_keys_in_dicts(config_list)
+
         return config_list
+
+    @classmethod
+    def remove_explicit_none(self, d):
+        """Remove keys with explicit None values recursively from config_list"""
+        for k, v in list(d.items()):
+            if v is None:
+                d.pop(k)
+            if isinstance(v, (dict, DictConfig)):
+                self.remove_explicit_none(v)
+        return d
 
 
 class YAMLTableVars(BaseModel):
     member_level: MemberLevelVars
     config_table: Optional[FilePath] = None
-
-    def get_keys(self, d, prefix=""):
-        """Recursively extract all keys from a DictConfig or dictionary, including nested ones."""
-        keys = set()
-        for k, v in d.items():
-            full_key = f"{prefix}:{k}" if prefix else k
-            keys.add(full_key)
-            if isinstance(v, (DictConfig, dict)):
-                keys.update(self.get_keys(v, full_key))
-        return keys
-
-    def check_identical_keys_in_dicts(self, dict_list):
-        """Check if all dictionaries have identical keys and nested keys."""
-        # Get the keys from the first dictionary
-        expected_keys = self.get_keys(dict_list[0])
-
-        # Compare keys from each subsequent dictionary
-        for i, d in enumerate(dict_list[1:], start=1):
-            if self.get_keys(d) != expected_keys:
-                raise ValueError(
-                    f"Configuration keypaths must be identical for each element in the listed config. Check config yaml files."
-                )
 
     def check_runids_not_identical(self, dict_list):
         """Check that all values of runid are unique."""
@@ -212,7 +236,9 @@ class YAMLTableVars(BaseModel):
         """recursively compare keys in the first member of dict_list,
         and those in member_level config data and add the missing
         member_level config data to the rest of the members"""
-        member_level_keys = self.get_keys(self.member_level.config_data)
+        member_level_keys = BroadcastedConfigList.get_keys(
+            self.member_level.config_data
+        )
         for d in dict_list:
             if not isinstance(d, DictConfig):
                 d = OmegaConf.create(d)
@@ -224,7 +250,7 @@ class YAMLTableVars(BaseModel):
                     warnings.warn(
                         f"List found in member_level config '{key}' and will be ignored."
                     )
-                if key not in self.get_keys(d) and not is_list:
+                if key not in BroadcastedConfigList.get_keys(d) and not is_list:
                     OmegaConf.update(
                         d, key, self.member_level.config_data[key], force_add=True
                     )
@@ -238,7 +264,7 @@ class YAMLTableVars(BaseModel):
             cfg_list = OmegaConf.load(self.config_table)
         else:
             raise ValueError("No config table provided.")
-        self.check_identical_keys_in_dicts(cfg_list)
+        BroadcastedConfigList.check_identical_keys_in_dicts(cfg_list)
         self.check_runids_not_identical(cfg_list)
-        self.add_member_level_keys(cfg_list)
+        cfg_list = self.add_member_level_keys(cfg_list)
         return cfg_list

@@ -31,14 +31,14 @@ config_data_two = {
 ensemble_config = {
     "user": "test_user",
     "run_directory": "./",
-    "config_table": "tests/config.yaml",
+    "config_table": "tests/test_table_utils/config.yaml",
     "share_repo": True,
 }
 
 ensemble_config_txt_one = {
     "user": "test_user",
     "run_directory": "./",
-    "config_table": "tests/test_config.csv",
+    "config_table": "tests/test_table_utils/test_config.csv",
     "aliases": {"alias1": "banana"},
     "share_repo": True,
 }
@@ -46,7 +46,7 @@ ensemble_config_txt_one = {
 ensemble_config_with_aliases = {
     "user": "test_user",
     "run_directory": "./",
-    "config_table": "tests/test_config_alias.csv",
+    "config_table": "tests/test_table_utils/test_config_alias.csv",
     "aliases": {"banana": "exp"},
     "share_repo": True,
 }
@@ -54,7 +54,7 @@ ensemble_config_with_aliases = {
 ensemble_config_with_nested_aliases = {
     "user": "test_user",
     "run_directory": "./",
-    "config_table": "tests/test_config_alias_nested.csv",
+    "config_table": "tests/test_table_utils/test_config_alias_nested.csv",
     "aliases": {"banana": "exp", "apple": "one:two:three"},
     "share_repo": True,
 }
@@ -62,7 +62,7 @@ ensemble_config_with_nested_aliases = {
 ensemble_config_with_nested_alises_conflict = {
     "user": "test_user",
     "run_directory": "./",
-    "config_table": "tests/test_config_alias_nested_conflict.csv",
+    "config_table": "tests/test_table_utils/test_config_alias_nested_conflict.csv",
     "aliases": {"banana": "exp", "apple": "one:two:three"},
     "share_repo": True,
 }

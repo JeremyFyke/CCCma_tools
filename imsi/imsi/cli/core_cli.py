@@ -149,3 +149,8 @@ def build():
 def submit():
     click.echo("IMSI submit")
     uim.submit_run()
+
+
+@click.command()
+def save_restarts():
+    pass

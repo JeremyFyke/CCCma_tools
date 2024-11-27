@@ -6,9 +6,9 @@ import pytest
 good_example_vars = {
     "user": "test_user",
     "run_directory": "./",
-    "config_table": "tests/config.yaml",
+    "config_table": "tests/test_table_utils/config.yaml",
     "aliases": {"alias1": "banana"},
-    "share_repo": True
+    "share_repo": True,
 }
 
 bad_example_vars_user = {
@@ -16,7 +16,7 @@ bad_example_vars_user = {
     "run_directory": "/path/to/run",
     "config_table": "/path/to/config_table",
     "aliases": {"alias1": "banana"},
-    "share_repo": True
+    "share_repo": True,
 }
 
 bad_example_vars_run_directory = {
@@ -24,7 +24,7 @@ bad_example_vars_run_directory = {
     "run_directory": "123",
     "config_table": "/path/to/config_table",
     "aliases": {"alias1": "banana"},
-    "share_repo": True
+    "share_repo": True,
 }
 
 bad_example_vars_config_table = {
@@ -32,7 +32,7 @@ bad_example_vars_config_table = {
     "run_directory": "/path/to/run",
     "config_table": "123",
     "aliases": {"alias1": "banana"},
-    "share_repo": True
+    "share_repo": True,
 }
 
 bad_example_vars_aliases = {
@@ -40,7 +40,7 @@ bad_example_vars_aliases = {
     "run_directory": "/path/to/run",
     "config_table": "/path/to/config_table",
     "aliases": "banana",
-    "share_repo": True
+    "share_repo": True,
 }
 
 bad_example_vars_share_repo = {
@@ -48,19 +48,24 @@ bad_example_vars_share_repo = {
     "run_directory": "/path/to/run",
     "config_table": "/path/to/config_table",
     "aliases": {"alias1": "banana"},
-    "share_repo": True
+    "share_repo": True,
 }
+
 
 def test_good_ensemble_level_vars():
     EnsembleLevelVars(**good_example_vars)
 
-@pytest.mark.parametrize("ensemble_level_vars", [
-    (bad_example_vars_user),
-    (bad_example_vars_run_directory),
-    (bad_example_vars_config_table),
-    (bad_example_vars_aliases),
-    (bad_example_vars_share_repo)
-])
+
+@pytest.mark.parametrize(
+    "ensemble_level_vars",
+    [
+        (bad_example_vars_user),
+        (bad_example_vars_run_directory),
+        (bad_example_vars_config_table),
+        (bad_example_vars_aliases),
+        (bad_example_vars_share_repo),
+    ],
+)
 def test_bad_ensemble_level_vars(ensemble_level_vars):
     with pytest.raises(ValidationError):
         EnsembleLevelVars(**ensemble_level_vars)

@@ -1,10 +1,3 @@
-defaults:
-  - override hydra/job_logging: disabled
-hydra:
-  output_subdir: null
-  run:
-    dir: .
-
 # # DEMO A: simple setup
 # ensemble_level:
 #   user: rna001
@@ -43,33 +36,49 @@ hydra:
 #               ppm_rdm_num_pert: [0, 2]
 
 # DEMO B: another simple setup
-ensemble_level:
-  user: rna001
-  run_directory: /home/ords/crd/ccrn/rna001/canesm_runs/demo_ens
-  config_table: config/ref-ensemble-table-ESM.yaml
-  share_repo: true
-
-member_level:
-  ver: imsi-integration  # git hash or branch name
-  exp: cmip6-piControl
-  repo: git@gitlab.science.gc.ca:CanESM/CanESM5.git
-  fetch_method: clone
-  machine: ppp6
-  model: canesm51_p1
-
-# # DEMO C
 # ensemble_level:
 #   user: rna001
 #   run_directory: /home/ords/crd/ccrn/rna001/canesm_runs/demo_ens
-#   config_table: config/table_ex.txt
+#   config_table: config/ref-ensemble-table-ESM.yaml
 #   share_repo: true
 
 # member_level:
 #   ver: imsi-integration  # git hash or branch name
+#   exp: cmip6-piControl
 #   repo: git@gitlab.science.gc.ca:CanESM/CanESM5.git
 #   fetch_method: clone
 #   machine: ppp6
 #   model: canesm51_p1
+
+# # DEMO C
+ensemble_level:
+  user: ${oc.env:USER}
+  run_directory: /home/ords/crd/ccrn/rna001/canesm_runs/demo_ens
+  # config_table: config/table_ex.csv
+  # config_table: config/ref-ensemble-table-ESM.yaml
+  config_table: config/example.csv
+  share_repo: true
+
+member_level:
+  ver: [imsi-integration, imsi-integration]
+  exp: [cmip6-amip, cmip6-amip]
+
+# member_level:
+#   runid: [run-simp-0, run-simp-1, run-simp-3]
+#   ver: imsi-integration  # git hash or branch name
+  repo: git@gitlab.science.gc.ca:CanESM/CanESM5.git
+#   # fetch_method: clone
+#   # machine: ppp6
+#   model: canesm51_p1
+#   exp: cmip6-piControl
+#   merged_model_experiment:
+#     components:
+#       CanAM:
+#         namelists:
+#           canam_settings: 
+#             phys_parm:
+#               ppm_rdm_num_pert: [0, 1]
+
 
 # DEMO D (expected failure)
 # ensemble_level:
