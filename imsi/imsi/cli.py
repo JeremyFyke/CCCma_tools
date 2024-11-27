@@ -44,6 +44,8 @@ def main():
     setup.add_argument('--seq', default=None, help='Sequencer to use. Valid options are "iss" and "maestro". If not provided, uses machine default.')
     setup.add_argument('--machine', default=None, help='Optionally specify the machine to use. If not specified, infer machine from hostname.')
     setup.add_argument('--flow', default=None, help='Optionally specify the sequencing flow to use. If not specified, use machine defaults specified in machine/model.')
+    # RD: will need an equivalent to below after click refactor
+    setup.add_argument('--postproc', default=None, help='Optionally specify the postprocessing profile to use. If not specified, use machine defaults specified in experiment.')
 
                 # Note the --seq arg could be modified to take additional args, e.g. for the maestro repo / ver
 
@@ -84,7 +86,8 @@ def main():
 
         uim.setup_run(
             args.runid, args.repo, args.ver, args.exp, args.model,
-            args.fetch_method, force=args.force, seq=args.seq, machine=args.machine, flow=args.flow
+            args.fetch_method, force=args.force, seq=args.seq, machine=args.machine, flow=args.flow,
+            postproc=args.postproc
         )
         # Only log if setup completes successfully
         if args.log:

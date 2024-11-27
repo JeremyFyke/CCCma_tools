@@ -186,6 +186,7 @@ class JsonConfigDatabase(ConfigDatabase):
             raise NameError(f'{config_key} not found in {config_name} in the configuration '
                             f'database created from {self.imsi_config_path}')
         return parse_config_inheritance(config_realm_data, config_key)
+
 class MachineFactory:
     '''A class to create instances of Machines
        Implemented to encapsulate the several methods required,
@@ -480,7 +481,7 @@ class ConfigManager:
     def create_configuration(self, model_name:str, experiment_name: str,
                              machine_name: str='', compiler_name: str='',
                              sequencer_name: str='', flow_name: str='',
-                            **kwargs):
+                             postproc_profile: str='', **kwargs):
 
         '''Create the individual instances of config elements and return a configuration composed of these'''
         # Capture all key=value pairs passed, filtering out "self" and kwargs (else it would be nested below a kwargs key)
@@ -498,6 +499,7 @@ class ConfigManager:
         setup_params = self.create_SetupParams(setup_params, machine) # improvable
         utilities = self.create_utilities()
         sequencing = self.create_sequencing(machine, setup_params.parameters['sequencer_name'], flow_name, experiment)
+        postproc = self.create_postproc(postproc_profile)
 
         # This is important. Combining the model and experiment configurations, with the experiment
         # values taking precedence in the case of overlap.
@@ -505,8 +507,9 @@ class ConfigManager:
                                          copy.deepcopy(experiment.parameters))
 
         # Create the postproc object, depending on the post_proc profile specified in model/experiment
-        postproc_profile = merged_model_experiment.get('postproc_profile')
-        postproc = self.create_postproc(postproc_profile)
+        # postproc_profile = merged_model_experiment.get('postproc_profile')
+
+        # postproc = self.create_postproc(postproc_profile)
 
         # Probably a bad idea, and replaced/improved with postproc_profile concept.
         # Merge postproc with experiment postproc if present

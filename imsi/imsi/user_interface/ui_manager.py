@@ -42,7 +42,7 @@ def check_runid(runid):
                           "Also, remember to make it short (<20chars) and unique to you"
                           "Examples: runid=ncs-tst-ctrl-01")
 
-def setup_run(runid, repo, ver, exp, model, fetch_method, seq, force=False, machine=None, compiler=None, flow=None, original_setup_params=None):
+def setup_run(runid, repo, ver, exp, model, fetch_method, seq, force=False, machine=None, compiler=None, flow=None, original_setup_params=None, postproc=None):
     ''' 
     Create a run directory, clone in the source code, and checkout version ver  
     
@@ -126,7 +126,8 @@ def setup_run(runid, repo, ver, exp, model, fetch_method, seq, force=False, mach
        "fetch_method" : fetch_method,
        "sequencer_name": seq,
        "flow_name": flow,
-       "imsi_venv": imsi_venv
+       "imsi_venv": imsi_venv,
+       "postproc_profile": postproc
     }
 
     if original_setup_params:
@@ -252,6 +253,7 @@ def set_selections(parm_file=None, selections=None, options=None, force=False):
                                            # selections are few bu options possibly many.
         # This is updating the ._config dict in place
         updated_setup_params = update(updated_setup_params, file_values)
+
     if selections:
         values = parse_vars(selections)
         print(values)
