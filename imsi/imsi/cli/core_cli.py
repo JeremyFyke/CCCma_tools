@@ -58,6 +58,7 @@ def log_setup_file(setup_path: Path, args: dict):
 @click.option("--seq", default=None, help='Sequencer to use, like "iss" or "maestro".')
 @click.option("--machine", default=None, help="Machine to use.")
 @click.option("--flow", default=None, help="Workflow to use.")
+@click.option("--postproc", default=None, help="Postprocessing profile to use.")
 @click.pass_context
 def setup(ctx, **kwargs):
     """Create a run directory, obtain the model source code, and extract all required model configuration files.

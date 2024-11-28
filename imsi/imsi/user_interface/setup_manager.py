@@ -154,7 +154,8 @@ def setup_run(setup_args: ValidatedSetupOptions, force: bool = False):
        "fetch_method" : setup_args.fetch_method,
        "sequencer_name": setup_args.seq,
        "flow_name": setup_args.flow,
-       "imsi_venv": imsi_venv
+       "imsi_venv": imsi_venv,
+       "postproc_profile": setup_args.postproc
     }
 
     # Everything above this could be extracted to an "external" setup command, while everything else
