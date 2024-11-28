@@ -25,7 +25,7 @@ is conducted.
 
 The output of `imsi setup -h`:
 
-.. program-output:: imsi-src-cli setup -h
+.. program-output:: imsi setup -h
 
 The imsi setup creates some subdirectories for the run, including `bin` (for executables),
 and `config`. The `config` directory contains various run configuration files, including
@@ -56,7 +56,7 @@ options (using `--repo`).
 
 The output of `imsi list -h`:
 
-.. program-output:: imsi-src-cli list -h
+.. program-output:: imsi list -h
 
 
 Example
@@ -99,7 +99,7 @@ Which selections can be set are given by `imsi list` (as above).
 
 The output of `imsi set -h`:
 
-.. program-output:: imsi-src-cli set -h
+.. program-output:: imsi set -h
 
 
 Example
@@ -128,7 +128,7 @@ Building run executables
 
 The output of `imsi build -h`:
 
-.. program-output:: imsi-src-cli build -h
+.. program-output:: imsi build -h
 
 Example
 +++++++
