@@ -131,7 +131,7 @@ class SimpleShellSequencer:
             "cd $IMSI_SCRATCH\n\n",   
 
             # Parse timers for this job, and set appropriate shell variables
-            f'with_venv "$IMSI_VENV" chunk_manager shell-timer-file '
+            f'with_venv "$IMSI_VENV" imsi chunk-manager shell-timer-file '
             f"--chunk-file {sequencing_dates_file} "
             f"--tracking-file {tracking_file} --timer-name {time_counter} "
             f"--prefix 'job' "
@@ -151,7 +151,7 @@ class SimpleShellSequencer:
         if time_counter:        
             content += [
                 # Source timing file to determine restartability. The run script above would have altered this.
-                f'INCREMENT_STATUS=$( with_venv "$IMSI_VENV" chunk_manager increment '
+                f'INCREMENT_STATUS=$( with_venv "$IMSI_VENV" imsi chunk-manager increment '
                 f"--chunk-file {sequencing_dates_file} "
                 f"--tracking-file {tracking_file} "
                 f"--timer-name {time_counter})\n"
