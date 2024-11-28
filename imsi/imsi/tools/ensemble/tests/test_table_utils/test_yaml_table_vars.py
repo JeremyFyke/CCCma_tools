@@ -2,10 +2,9 @@ from pathlib import Path
 import pytest
 from imsi.tools.ensemble.table_utils.table_model import (
     YAMLTableVars,
-    BroadcastedConfigList,
 )
+from imsi.tools.ensemble.table_utils.table_utils import check_runids_not_identical
 from imsi.tools.ensemble.table_utils.data_model import MemberLevelVars
-import warnings
 
 config_data_one = {
     "member_level": {
@@ -55,46 +54,6 @@ unique_runids = [{"runid": "run-yaml-002"}, {"runid": "run-yaml-005"}]
 non_unique_runids = [{"runid": "run-yaml-002"}, {"runid": "run-yaml-002"}]
 
 
-def test_get_keys():
-    member_level = MemberLevelVars(config_data=config_data_one["member_level"])
-    yaml_table_vars = YAMLTableVars(
-        member_level=member_level,
-        config_table=Path("tests/test_table_utils/config_table.yaml"),
-    )
-    assert BroadcastedConfigList.get_keys(config_table_example) == {
-        "components",
-        "runid",
-        "components:CanAM",
-        "exp",
-        "merged_model_experiment",
-        "components:CanAM:namelists:canam_settings:ppm_rdm_num_pert",
-        "components:CanAM:namelists:canam_settings",
-        "components:CanAM:namelists",
-    }
-
-
-@pytest.mark.parametrize(
-    "config_table_list,expected",
-    [
-        ([config_table_example, config_table_example_same_key_diff_value], None),
-        ([config_table_example, config_table_example_diff_key], UserWarning),
-    ],
-)
-def test_check_identical_keys_in_dicts(config_table_list, expected):
-    member_level = MemberLevelVars(config_data=config_data_one["member_level"])
-    yaml_table_vars = YAMLTableVars(
-        member_level=member_level,
-        config_table=Path("tests/test_table_utils/config_table.yaml"),
-    )
-
-    if expected is None:
-        BroadcastedConfigList.check_identical_keys_in_dicts(config_table_list)
-
-    elif expected == UserWarning:
-        with pytest.warns(expected):
-            BroadcastedConfigList.check_identical_keys_in_dicts(config_table_list)
-
-
 @pytest.mark.parametrize(
     "config_table_list,expected",
     [
@@ -110,11 +69,11 @@ def test_check_unique_runids(config_table_list, expected):
     )
 
     if expected is None:
-        yaml_table_vars.check_runids_not_identical(config_table_list)
+        check_runids_not_identical(config_table_list)
 
     elif expected == ValueError:
         with pytest.raises(expected):
-            yaml_table_vars.check_runids_not_identical(config_table_list)
+            check_runids_not_identical(config_table_list)
 
 
 @pytest.mark.parametrize(
@@ -191,3 +150,13 @@ def test_get_table(config_data, expected):
     )
     with pytest.warns(UserWarning, match="List found in member_level config"):
         assert yaml_table_vars.get_table() == expected
+
+
+# test no config table
+def test_get_table_no_config_table():
+    member_level = MemberLevelVars(config_data=config_data_one["member_level"])
+    yaml_table_vars = YAMLTableVars(
+        member_level=member_level,
+    )
+    with pytest.raises(ValueError):
+        yaml_table_vars.get_table()

@@ -93,15 +93,33 @@ YAML config table:
   exp: cmip6-amip
 ```
 
-Note that at this time, a minimum `member_level` config is required to exist in the config if overriding with values from a config table. E.g.:
+Note that at this time, a minimum `member_level` config is required to initialize the ensemble runs even if all parameters are coming entirely from a config table. Users can simply set `member_level` as the following in this scenario:
 
 ```yaml
 member_level:
   runid: null
 ```
 
+For `.csv` and `.yaml` config tables, the ensemble tool now supports configurations where users can omit parameters from ensemble runs that are present in other members. For example, the following config tables are valid:
+
+```text
+runid,      model,       exp
+run-01-csv, canesm51_p1,
+run-02-csv, canam51_p1,  cmip6-amip
+```
+
+```yaml
+- run-01-yaml-table:
+  model: canesm51_p1
+
+- run-02-yaml-table:
+  model: canam51_p1
+  exp: cmip6-amip
+  merged_model_experiment: ...
+```
+
 ### Broadcasting Configuration Parameters from `member_level`
-As mentioned above, keys that are present in a config table override identical keys at the `member_level`. However, if there are keys in a `member_level` config that *don't* exist in the config table, the ensemble tool wil attempt to *broadcast* these values so that each ensemble member is initialized with this value.
+As mentioned above, keys that are present in a config table override identical keys at the `member_level`. However, if there are keys in a `member_level` config that *don't* exist in the config table, the ensemble tool wil attempt to *broadcast* these values so that each ensemble member is initialized with this value. Broadcasting simply means copying values to have the same length. In this case, single values are copied into each ensemble member's configuration. 
 
 The logic of how configurations are resolved is the following:
 

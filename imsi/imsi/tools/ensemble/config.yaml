@@ -60,7 +60,7 @@ ensemble_level:
   share_repo: true
 
 member_level:
-  ver: [imsi-integration, imsi-integration]
+  ver: [imsi-integration, imsi-integration, imsi-integration]
   exp: [cmip6-amip, cmip6-amip]
 
 # member_level:

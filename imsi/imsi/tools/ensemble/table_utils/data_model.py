@@ -4,8 +4,9 @@ from typing import Any, Dict, List, Tuple, Optional, Annotated, Union
 
 
 class EnsembleLevelVars(BaseModel):
-    """Class with config variables -- logically configure so that 
-    they only require one definition a given ensemble run."""
+    """Class with config variables -- logically configure so that
+    they only require one definition for a given ensemble run."""
+
     user: Annotated[str, Field(..., description="User ID")]
     run_directory: Optional[DirectoryPath] = "."
     config_table: Optional[FilePath] = None
@@ -15,15 +16,22 @@ class EnsembleLevelVars(BaseModel):
 
 class MemberLevelVars(BaseModel):
     """Class provides main interaction with entry config data."""
+
     config_data: dict = Field(..., description="Configuration data for the ensemble")
 
     def check_list_size_equal(self, listed_vars: Dict[Tuple[str, ...], List[Any]]):
-        sizes = [len(value) for value in listed_vars.values() if not isinstance(value, str)]
+        sizes = [
+            len(value) for value in listed_vars.values() if not isinstance(value, str)
+        ]
         listed_vars_size = {
-            tuple(key): len(value) for key, value in listed_vars.items() if not isinstance(value, str)
+            tuple(key): len(value)
+            for key, value in listed_vars.items()
+            if not isinstance(value, str)
         }
         if not sizes:
-            raise ValueError("No lists found in config. For a single ensemble member, use 'name: [var]' in the config.")
+            raise ValueError(
+                "No lists found in config. For a single ensemble member, use 'name: [var]' in the config."
+            )
 
         if len(set(sizes)) != 1:
             size_report = {":".join(key): val for key, val in listed_vars_size.items()}
