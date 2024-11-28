@@ -13,16 +13,20 @@ default_platform="eccc-u2"
 maestro_link_definitions="${HOME}/.suites/.default_links"
 maestro_canesm_links="${HOME}/.suites/canesm"
 clean_setup_dir=0 # 0 = no, 1 = yes
+clean_temp_dir=0 # 0 = no, 1 = yes
+clean_data_dir=0 # 0 = no, 1 = yes
 
 #~~~~~~~~~~~~~~~~~
 # Define functions
 #~~~~~~~~~~~~~~~~~
 function usage(){
-    echo "$(basename $0) [-h] [-s] RUNID"
-    echo "  Delete temporary run files, run data files, and potentially"
-    echo "    the run's local setup directory (which must exist in the PWD"
+    echo "$(basename $0) [-h] [-s] [-t] [-d] RUNID"
+    echo "  Delete any combination of temporary run files [-t], run data files [-d], and"
+    echo "    the run's local setup directory [-s] (which must exist in the PWD"
     echo "    to be cleaned). Where the temporary run files"
     echo "    include the source repo and maestro files."
+    echo "    Default with no flags deletes temporary run files and"
+    echo "    run data files."
     echo ""
     echo "    Positional Params:"
     echo "        RUNID : the desired run to clean up"
@@ -30,19 +34,29 @@ function usage(){
     echo "    Flags:"
     echo "        -h : display this usage information"
     echo "        -s : clean local setup directory"
+    echo "        -t : clean temp data directory"
+    echo "        -d : clean run data directory"
     echo ""
 }
 
 function parse_args(){
     local _num_args _flag
-    while getopts hs _flag; do
+    while getopts hstd _flag; do
         case ${_flag} in
             s) clean_setup_dir=1 ;;
+            t) clean_temp_dir=1 ;;
+            d) clean_data_dir=1 ;;
             h) usage; exit 0 ;;
             *) usage; exit 1 ;;
         esac
     done
     shift $(( OPTIND - 1 ))
+
+    # Check if no options were processed, then activate temp and data
+    if [ "$OPTIND" -eq 1 ]; then
+        clean_temp_dir=1
+        clean_data_dir=1
+    fi
 
     _num_args=$#
     if (( _num_args != 1 )); then
@@ -134,17 +148,15 @@ function clean_run_setup_directory(){
     local _setup_directory
     local _num_matches
     local _response
-    if (( clean_setup_dir == 1 )); then
-        _setup_directory=$(find . -type d -name "${RUNID}")
-        _num_matches=$(echo $_setup_directory | wc -w)
-        if (( _num_matches == 1 )); then
-            echo "Cleaning $_setup_directory..."
-            rm -rf ${_setup_directory}
-        elif (( _num_matches == 0 )); then
-            echo "Failed to find any local setup directory for $RUNID"
-        else
-            echo "Found more than one local setup directory for $RUNID!!! Unable to determine which to clean."
-        fi
+    _setup_directory=$(find . -type d -name "${RUNID}")
+    _num_matches=$(echo $_setup_directory | wc -w)
+    if (( _num_matches == 1 )); then
+        echo "Cleaning $_setup_directory..."
+        rm -rf ${_setup_directory}
+    elif (( _num_matches == 0 )); then
+        echo "Failed to find any local setup directory for $RUNID"
+    else
+        echo "Found more than one local setup directory for $RUNID!!! Unable to determine which to clean."
     fi
 }
 
@@ -220,6 +232,12 @@ function delete_legacy_data_directory_template(){
 parse_args $@
 check_env
 determine_target_machines
-clean_run_temp_files
-clean_run_data_directories
-clean_run_setup_directory
+if (( clean_temp_dir == 1 )); then
+    clean_run_temp_files
+fi
+if (( clean_data_dir == 1 )); then
+    clean_run_data_directories
+fi
+if (( clean_setup_dir == 1 )); then
+    clean_run_setup_directory
+fi
