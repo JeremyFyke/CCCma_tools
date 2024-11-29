@@ -26,8 +26,6 @@ setup(
     entry_points={
         "console_scripts": [
             "imsi=imsi.cli.entry:cli",
-            #'imsi-src-cli=imsi.cli:main',
-            "chunk_manager=imsi.tools.time_manager.chunk_manager:cli"
         ],
     },
     install_requires=requirements,
