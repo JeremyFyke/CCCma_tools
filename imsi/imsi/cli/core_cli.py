@@ -45,7 +45,7 @@ def log_setup_file(setup_path: Path, args: dict):
 )
 @click.option(
     "--repo",
-    default="git@gitlab.com:cccma/canesm.git",
+    default="git@gitlab.science.gc.ca:CanESM/CanESM5.git",
     required=True,
     help="Git repository URL or file path.",
 )
@@ -138,6 +138,8 @@ def set(ctx, file, selections, options):
 @click.option("-o", "--options", is_flag=True, help="Available model options.")
 @click.pass_context
 def list(ctx, repo, experiments, models, platforms, compilers, options):
+    if not repo:
+        ctx.obj["force_dirs"](Path("src"))
     if not any([experiments, models, platforms, compilers, options]):
         click.echo("Error: You must select at least one category to list.", err=True)
     else:
@@ -161,6 +163,8 @@ def submit(ctx):
 
 
 @click.command(help="Execute save restarts script.")
-def save_restarts():
+@click.pass_context
+def save_restarts(ctx):
+    ctx.obj["force_dirs"](Path("src"))
     click.echo("IMSI save restarts")
     uim.save_restarts()
