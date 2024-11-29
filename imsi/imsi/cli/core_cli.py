@@ -160,7 +160,7 @@ def submit(ctx):
     uim.submit_run()
 
 
-@click.command()
+@click.command(help="Execute save restarts script.")
 def save_restarts():
-    # TODO: update this to use the new setup_manager
-    pass
+    click.echo("IMSI save restarts")
+    uim.save_restarts()

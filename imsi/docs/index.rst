@@ -11,7 +11,7 @@ IMSI documentation
    developing_configurations
    modules
    ensemble
-
+   developing_imsi
 
 
 Indices and tables
