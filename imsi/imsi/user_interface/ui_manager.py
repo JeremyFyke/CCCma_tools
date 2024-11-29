@@ -2,12 +2,12 @@ from imsi.config_manager import config_manager as cm
 from imsi.shell_interface import shell_interface_manager
 from imsi.utils.dict_tools import parse_vars, update, load_json
 from imsi.sequencer_interface.sequencers import create_sequencer
+from imsi.shell_interface.config_hooks_manager import call_hooks
 
 import os, glob, copy, json
 from typing import Dict
 import subprocess
 from pathlib import Path
-
 
 def save_run_specific_configuration(configuration: cm.Configuration):
     """
@@ -61,6 +61,9 @@ def build_run_config_on_disk(
     sequencer.setup(configuration)
     sequencer.config(configuration)
 
+    # Do other config hooks (only if constraints are met as defined in current
+    # config, which will be checked via call_hooks)
+    call_hooks(configuration, 'config')
 
 def load_run_config() -> cm.Configuration:
     """Try to load a imsi_configuation_{runid}.json either from $WRK_DIR if it exists, or if not, try the local path
