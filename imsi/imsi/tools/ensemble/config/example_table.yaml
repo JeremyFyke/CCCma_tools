@@ -1,4 +1,5 @@
-- runid: run-yaml-001
+- runid: run-01
+  model: canesm51_p1
   exp: cmip6-piControl
   merged_model_experiment:
     components:
@@ -8,7 +9,7 @@
             phys_parm:
               ppm_rdm_num_pert: 0
 
-- runid: run-yaml-002
+- runid: run-02
   exp: cmip6-piControl
   merged_model_experiment:
     components:

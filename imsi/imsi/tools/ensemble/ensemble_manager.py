@@ -1,5 +1,6 @@
 from imsi.tools.ensemble.table_utils.table_utils import convert_to_bracket_notation
 from imsi.cli.core_cli import setup, config, build, submit, save_restarts
+from imsi.user_interface.setup_manager import InvalidSetupConfig
 
 import os
 import json
@@ -65,7 +66,12 @@ def setup_ensemble_members(run_path: Path, tables: list) -> None:
             member = OmegaConf.create(member)
             setup_args = get_command_args(member, setup)
             ctx = click.Context(setup, obj={"FORCE": True, "LOG": True})
-            ctx.invoke(setup, **setup_args)
+            try:
+                ctx.invoke(setup, **setup_args)
+            except InvalidSetupConfig as e:
+                raise InvalidSetupConfig(
+                    f"Error while running setup for {setup_args['runid']}: {e}"
+                )
 
 
 def check_versions_not_unique(tables: list) -> None:

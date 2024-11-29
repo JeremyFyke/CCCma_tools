@@ -68,7 +68,8 @@ def setup(ctx, **kwargs):
         setup_args = ValidatedSetupOptions(**kwargs)
     except InvalidSetupConfig as e:
         click.echo(e)
-        return
+        raise e
+
     setup_run(setup_args, force=ctx.obj["FORCE"])
 
     if ctx.obj["LOG"]:
@@ -153,4 +154,5 @@ def submit():
 
 @click.command()
 def save_restarts():
+    # TODO: update this to use the new setup_manager
     pass
