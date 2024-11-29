@@ -47,7 +47,7 @@ setup(
     name="imsi",
     packages=find_packages(include=["imsi", "imsi.*"]),
     test_suite="tests",
-    extras_require={"tests": tests_require},
+    extras_require={"tests": test_requires},
     url="",
     version=__version__,
     zip_safe=False,
