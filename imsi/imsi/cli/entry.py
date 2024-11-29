@@ -42,7 +42,7 @@ def force_dirs(
 
     if not any([user_in_path, wrk_dir_env_set]):
         raise ValueError(
-            f"⚠️  {path} directory not found! This is likely caused by:\n"
+            f"⚠️  {path} directory not found! Possibly because:\n"
             "1. You are not currently in your setup directory or one hasn't been created.\n"
             "    or \n"
             "2. The environment variable WRK_DIR is not set to the correct directory."
