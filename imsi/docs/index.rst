@@ -10,7 +10,7 @@ IMSI documentation
    usage
    developing_configurations
    modules
-
+   developing_imsi
 
 
 Indices and tables
