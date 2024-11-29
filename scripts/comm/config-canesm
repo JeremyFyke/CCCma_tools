@@ -446,7 +446,7 @@ function config_nemo_namelist(){
             nn_closea nn_msh ln_diaptr ln_diaznl nn_fwri nn_istate ln_dimgnnn ln_mskland ln_clobber >> ${mod_nl_log_file} 2>&1
 
     # FAFMIP namelist values
-    if [[ $nemo_config == *_FAFMIP* ]]; then
+    if [[ $CanNEMO_CONFIG == *_FAFMIP* ]]; then
         local ln_faftau
         local ln_fafemp
         local ln_fafhflx
@@ -523,7 +523,7 @@ function get_and_config_nemo_namelists(){
     namelists_to_extract="$@"
     ! is_defined ${_namelist_storage_dir} && bail "The first argument must define the namelist storage directory!"
     ! is_defined ${namelists_to_extract}  && bail "After the first argument, you must provide a space delimited list of namelists!"
-    storage_dir=${_namelist_storage_dir}/OCEAN/${nemo_config}/EXP00
+    storage_dir=${_namelist_storage_dir}/OCEAN/${CanNEMO_CONFIG}/EXP00
 
     # get namelists
     for nl_file in $namelists_to_extract; do
@@ -607,7 +607,7 @@ function config_coupler_nl_coupler_par(){
     use_nemo=${cancpl_use_nemo}
 
     # determine the ocean dimensions
-    case $nemo_config in
+    case $CanNEMO_CONFIG in
           *_ORCA1_*) nlon_o=360  ; nlat_o=292  ;;
         *_ORCA025_*) nlon_o=1440 ; nlat_o=1021 ;;
     esac
@@ -1120,5 +1120,5 @@ fi
 
 # if desired, setup conversion tables (netcdf conversion)
 if (( with_netcdf_conv == 1 )); then
-    pop_nc_tables config=${WRK_DIR}/config/canesm-shell-params.sh srcdir=$CCRNSRC
+    pop_nc_tables config=${WRK_DIR}/config/canesm-shell-params.sh srcdir=$CCRNSRC/CanESM
 fi

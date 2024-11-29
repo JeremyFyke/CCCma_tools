@@ -3,7 +3,6 @@
 from setuptools import setup, find_packages
 from imsi import __version__
 
-
 with open("README.rst") as readme_file:
     readme = readme_file.read()
 
@@ -48,8 +47,7 @@ setup(
     name="imsi",
     packages=find_packages(include=["imsi", "imsi.*"]),
     test_suite="tests",
-    test_requires=test_requires,
-    extras_require=extras,
+    extras_require={"tests": test_requires},
     url="",
     version=__version__,
     zip_safe=False,

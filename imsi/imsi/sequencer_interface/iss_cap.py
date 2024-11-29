@@ -16,7 +16,7 @@ import os
 from imsi.sequencer_interface.sequencers import Sequencer
 from imsi.scheduler_interface.schedulers import create_scheduler, Scheduler
 from imsi.config_manager.config_manager import Configuration
-import CCCma_tools.imsi.imsi.tools.simple_sequencer.sss as sss
+import imsi.tools.simple_sequencer.sss as sss
 
 class ImsiSimpleShellSequencerInterface(Sequencer):
     """
