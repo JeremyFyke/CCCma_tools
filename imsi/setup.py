@@ -1,15 +1,26 @@
 """The setup script."""
 
 from setuptools import setup, find_packages
+from imsi import __version__
 
 with open("README.rst") as readme_file:
     readme = readme_file.read()
 
 history = ""
 
-requirements = ["cftime", "xarray", "dataclasses", "json5", "click", "pydantic"]
-tests_require = ["coverage", "pytest"]
-
+requirements = [
+    "cftime",
+    "xarray",
+    "dataclasses",
+    "json5",
+    "click",
+    "pydantic",
+    "omegaconf",
+]
+test_requires = ["coverage", "pytest"]
+extras = {
+    "test": test_requires,
+}
 
 setup(
     author="CCCma Technical Development Team",
@@ -36,8 +47,8 @@ setup(
     name="imsi",
     packages=find_packages(include=["imsi", "imsi.*"]),
     test_suite="tests",
-    extras_require={"tests": tests_require},
+    extras_require={"tests": test_requires},
     url="",
-    version="0.3.1",
+    version=__version__,
     zip_safe=False,
 )

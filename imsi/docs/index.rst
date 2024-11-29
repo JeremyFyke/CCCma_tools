@@ -10,6 +10,7 @@ IMSI documentation
    usage
    developing_configurations
    modules
+   ensemble
    developing_imsi
 
 
