@@ -78,6 +78,41 @@ class MaestroSequencerInterface(Sequencer):
         'processors': 'cpu'
     }
 
+    # FIXME temporary
+    # The information required (all resources by platform, which is
+    # >= one machine) should be made available in the Configuration
+    # object, not hard-coded here.
+    _PLATFORM_CONFIG_ALL = {
+        "ppp5": {
+            "resources": {
+                "cores_per_node": 80,
+                "mem_per_node": "512GB",
+                "max_mem_per_node": "187GB"
+            }
+        },
+        "ppp6": {
+            "resources": {
+                "cores_per_node": 80,
+                "mem_per_node": "512GB",
+                "max_mem_per_node": "187GB"
+            }
+        },
+        "underhill": {
+            "resources": {
+                "cores_per_node": 80,
+                "mem_per_node": "512GB",
+                "max_mem_per_node": "443GB"
+            }
+        },
+        "robert": {
+            "resources": {
+                "cores_per_node": 80,
+                "mem_per_node": "512GB",
+                "max_mem_per_node": "443GB"
+            }
+        }
+    }
+
     def __init__(self):
         # v not great v
         _check_execs_available()
