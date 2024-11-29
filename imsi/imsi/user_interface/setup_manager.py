@@ -40,6 +40,7 @@ class ValidatedSetupOptions(BaseModel):
     machine: Optional[str]
     flow: Optional[str]
     compiler: Optional[str] = None
+    postproc: Optional[str]
 
     @field_validator('runid')
     def validate_runid(cls, value):
