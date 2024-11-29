@@ -1,18 +1,26 @@
 <MODULE name="model">
+    <SUBMITS sub_name="dada_prep_zero"/>
     <SUBMITS sub_name="dada_prep_loop"/>
     <SUBMITS sub_name="model_loop"/>
+    <LOOP name="dada_prep_zero">
+        <SUBMITS sub_name='dada_run_zero'/>
+        <TASK name="dada_run_zero"/>
+    </LOOP>
     <LOOP name="dada_prep_loop">
         <SUBMITS sub_name='dada_run_prep'/>
-        <TASK name='dada_run_prep'>
+        <TASK name="dada_run_prep">
             <DEPENDS_ON dep_name="/canesm/model/model_loop"
-                    index="model_loop=$((LOOP_INDEX-1))"
-                    local_index="model_loop=$((LOOP_INDEX))"/>
+                    index="model_loop=$((LOOP_INDEX))"
+                    local_index="dada_prep_loop=$((LOOP_INDEX))"
+                    status="begin"/>
         </TASK>
     </LOOP>
     <LOOP name="model_loop">
         <SUBMITS sub_name="model_run"/>
         <SUBMITS sub_name="clean_loop_files"/>
         <TASK name="model_run">
+            <DEPENDS_ON dep_name="/canesm/model/dada_prep_zero"
+                    index="dada_prep_zero=0"/>
             <DEPENDS_ON dep_name="/canesm/model/dada_prep_loop"
                     index="model_loop=$((LOOP_INDEX))"
                     local_index="model_loop=$((LOOP_INDEX))"/>
