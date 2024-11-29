@@ -79,6 +79,7 @@ def setup(ctx, **kwargs):
 @click.command(help="Configure a simulation with updated settings.")
 @click.pass_context
 def config(ctx):
+    ctx.obj["force_dirs"](Path("src"))
     uim.update_config_from_json(force=ctx.obj["FORCE"])
     click.echo("IMSI Config")
 
@@ -88,6 +89,7 @@ def config(ctx):
 )
 @click.pass_context
 def reload(ctx):
+    ctx.obj["force_dirs"](Path("src"))
     uim.reload_config_from_source(force=ctx.obj["FORCE"])
     click.echo("IMSI Update")
 
@@ -110,6 +112,7 @@ def reload(ctx):
 )
 @click.pass_context
 def set(ctx, file, selections, options):
+    ctx.obj["force_dirs"](Path("src"))
     if any([file, selections, options]):
         uim.set_selections(file, selections, options, force=ctx.obj["FORCE"])
     else:
@@ -133,21 +136,26 @@ def set(ctx, file, selections, options):
     help="List supported compiler names for this machine.",
 )
 @click.option("-o", "--options", is_flag=True, help="Available model options.")
-def list(repo, experiments, models, platforms, compilers, options):
+@click.pass_context
+def list(ctx, repo, experiments, models, platforms, compilers, options):
     if not any([experiments, models, platforms, compilers, options]):
         click.echo("Error: You must select at least one category to list.", err=True)
     else:
         uim.list_choices(repo, experiments, models, platforms, compilers, options)
 
 
-@click.command(help="Build a simulation")
-def build():
+@click.command(help="Build executables for a simulation")
+@click.pass_context
+def build(ctx):
+    ctx.obj["force_dirs"](Path("src"))
     click.echo("IMSI Build")
     uim.compile_model_execs()
 
 
 @click.command(help="Submit a simulation to run")
-def submit():
+@click.pass_context
+def submit(ctx):
+    ctx.obj["force_dirs"](Path("src"))
     click.echo("IMSI submit")
     uim.submit_run()
 

@@ -20,6 +20,31 @@ from imsi.tools.ensemble.ensemble_cli import ensemble
 CONTEXT_SETTINGS = dict(help_option_names=["-h", "--help"])
 
 
+def force_dirs(
+    path: Path = Path("src"),
+):
+    user_in_path = path.exists()
+    wrk_dir_env_set = os.getenv("WRK_DIR") is not None
+
+    if wrk_dir_env_set and not Path(os.getenv("WRK_DIR"), path).exists():
+        raise ValueError(
+            f"⚠️  $WRK_DIR = {os.getenv('WRK_DIR')} is not a valid imsi directory. Please check the path and try again."
+        )
+
+    if not any([user_in_path, wrk_dir_env_set]):
+        raise ValueError(
+            f"⚠️  {path} directory not found! This is likely caused by:\n"
+            "1. You are not currently in your setup directory or one hasn't been created.\n"
+            "    or \n"
+            "2. The environment variable WRK_DIR is not set to the correct directory."
+        )
+
+    if wrk_dir_env_set and user_in_path:
+        warnings.warn(
+            f"\n\n**WARNING**: Both WRK_DIR and {path} directory found. Defaulting to CWD {path} at {Path('.').resolve()}\n"
+        )
+
+
 @click.group(
     invoke_without_command=True,
     context_settings=CONTEXT_SETTINGS,
@@ -39,32 +64,9 @@ def cli(ctx, force, log):
     https://imsi.readthedocs.io/en/latest/readme.html
     """
     ctx.ensure_object(dict)
-
-    src_dir_exempt_cmds = ["setup", "ensemble", "chunk-manager"]
-    is_user_in_setup_dir = Path("./src").exists()
-    is_work_dir_env_set = os.getenv("WRK_DIR") is not None
-    is_exempt_cmd = ctx.invoked_subcommand in src_dir_exempt_cmds
-
-    if is_work_dir_env_set and not (Path(os.getenv("WRK_DIR")) / "src").exists():
-        raise ValueError(
-            f"⚠️  $WRK_DIR = {os.getenv('WRK_DIR')} is not a valid imsi directory. Please check the path and try again."
-        )
-
-    if not any([is_user_in_setup_dir, is_work_dir_env_set, is_exempt_cmd]):
-        raise ValueError(
-            "⚠️  src directory not found! This is likely caused by:\n"
-            "1. You are not currently in your setup directory or one hasn't been created.\n"
-            "    or \n"
-            "2. The environment variable WRK_DIR is not set to the correct directory."
-        )
-
-    if is_work_dir_env_set and is_user_in_setup_dir:
-        warnings.warn(
-            f"\n\n**WARNING**: Both WRK_DIR and src directory found. Defaulting to src at {Path('.').resolve()}\n"
-        )
-
     ctx.obj["FORCE"] = force
     ctx.obj["LOG"] = log
+    ctx.obj["force_dirs"] = force_dirs
 
 
 # add top-level commands
