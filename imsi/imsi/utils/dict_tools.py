@@ -155,7 +155,7 @@ def parse_config_inheritance(configs, selected_config):
 
         for child in config_hierarchy:
             config = update(config, child)
-            print(f"child = {child['name']}")
+            # print(f"child = {child['name']}")
 
     return config
 
