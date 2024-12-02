@@ -1,6 +1,9 @@
 from imsi.utils.general import delete_or_abort, get_active_venv
 from imsi.utils import git_tools
-from imsi.user_interface.ui_manager import create_imsi_configuration, build_run_config_on_disk
+from imsi.user_interface.ui_manager import (
+    create_imsi_configuration,
+    build_run_config_on_disk,
+)
 
 from pydantic import BaseModel, field_validator, Field, model_validator
 from typing import Optional
@@ -15,25 +18,29 @@ import re
 # - Contains either a ':' or '/' (separator for host and repository path).
 # - Followed by one or more word characters, slashes, or hyphens (repository path).
 # - Optionally ends with '.git'.
-GIT_URL_PATTERN = re.compile(r'^(https:\/\/|git@)[\w\.-]+(:|\/)[\w\/-]+(\.git)?$')
+GIT_URL_PATTERN = re.compile(r"^(https:\/\/|git@)[\w\.-]+(:|\/)[\w\/-]+(\.git)?$")
 
 # runid can contain one or more of the following characters:
 #   - Lowercase letters (`a-z`).
 #   - Digits (`0-9`).
 #   - Hyphens (`-`).
-RUNID_PATTERN = re.compile(r'^[a-z0-9-]+$')
+RUNID_PATTERN = re.compile(r"^[a-z0-9-]+$")
+
 
 class InvalidSetupConfig(Exception):
     """Used to catch invalid setup configurations and provide
     useful feedback to user"""
+
     pass
 
+
 class ValidatedSetupOptions(BaseModel):
-    """Validate setup inputs early in single location. """
+    """Validate setup inputs early in single location."""
+
     runid: str = Field(..., max_length=21)
-    repo: str
+    repo: str | None
     ver: Optional[str]
-    exp: str
+    exp: str | None
     model: Optional[str]
     fetch_method: str
     seq: Optional[str]
@@ -42,7 +49,7 @@ class ValidatedSetupOptions(BaseModel):
     compiler: Optional[str] = None
     postproc: Optional[str]
 
-    @field_validator('runid')
+    @field_validator("runid")
     def validate_runid(cls, value):
         if RUNID_PATTERN.match(value):
             return value
@@ -51,27 +58,31 @@ class ValidatedSetupOptions(BaseModel):
             f"Your runid ---> {value} <--- contains unsupported characters! "
             "You must use a runid containing only lowercase alphanumeric characters 'a-z0-9', or hyphens '-'"
             "Also, remember to make it short (<20chars) and unique to you"
-            "Examples: runid=ncs-tst-ctrl-01")
+            "Examples: runid=ncs-tst-ctrl-01"
+        )
 
-
-    @field_validator('repo')
+    @field_validator("repo")
     def validate_git_or_path(cls, value):
         if not value:
             return value
 
         if not Path(value).exists() and not GIT_URL_PATTERN.match(value):
-            raise InvalidSetupConfig(f"Check that the repository or path exists : {value}")
+            raise InvalidSetupConfig(
+                f"Check that the repository or path exists : {value}"
+            )
         else:
             return value
 
-    @field_validator('fetch_method')
+    @field_validator("fetch_method")
     def validate_fetch_method(cls, value):
         valid_fetch = ["clone", "link", "copy"]
         if value not in valid_fetch:
-            raise InvalidSetupConfig(f"'{value}' is not a valid fetch method. Must in {valid_fetch}.")
+            raise InvalidSetupConfig(
+                f"'{value}' is not a valid fetch method. Must in {valid_fetch}."
+            )
         return value
 
-    @model_validator(mode='after')
+    @model_validator(mode="after")
     def error_if_version_unused(self):
         if self.fetch_method == "clone" and self.ver is None:
             raise InvalidSetupConfig(
@@ -79,7 +90,7 @@ class ValidatedSetupOptions(BaseModel):
             )
         return self
 
-    @model_validator(mode='after')
+    @model_validator(mode="after")
     def error_if_version_used(self):
         if self.fetch_method in ["copy", "link"] and self.ver is not None:
             raise InvalidSetupConfig(
@@ -87,18 +98,20 @@ class ValidatedSetupOptions(BaseModel):
             )
         return self
 
+
 def overwrite_or_abort(runid: str, force: bool):
     """Overwrite path if exists or abort"""
     if Path(runid).exists():
         if force:
             shutil.rmtree(runid)
         else:
-            print(f'\n\n**WARNING**: The directory {runid} already exists.')
+            print(f"\n\n**WARNING**: The directory {runid} already exists.")
             delete_or_abort(runid)
 
+
 def setup_run(setup_args: ValidatedSetupOptions, force: bool = False):
-    ''' 
-    Create a run directory, clone in the source code, and checkout version ver  
+    """
+    Create a run directory, clone in the source code, and checkout version ver
 
     Inputs:
     -------
@@ -108,7 +121,7 @@ def setup_run(setup_args: ValidatedSetupOptions, force: bool = False):
     --------
     Returns nothing, but creates the directory named for runid and recursively
     clones the code from repo and afterwards checks out ver.
-    '''
+    """
 
     overwrite_or_abort(setup_args.runid, force)
 
@@ -116,47 +129,62 @@ def setup_run(setup_args: ValidatedSetupOptions, force: bool = False):
     original_cwd = os.getcwd()
 
     Path(setup_args.runid).mkdir(parents=True, exist_ok=True)
-    os.chdir(setup_args.runid)  # TODO: remove anywhere in imsi where the directory is changed like this
+    os.chdir(
+        setup_args.runid
+    )  # TODO: remove anywhere in imsi where the directory is changed like this
 
     cwd = Path.cwd()
 
     # Clone, soft link or copy the source code
     super_repo_source = "src"
-    if setup_args.fetch_method == 'clone':
-        print(f'Cloning {setup_args.ver} from {setup_args.repo} for {setup_args.runid}')
+    if setup_args.fetch_method == "clone":
+        print(f"Cloning {setup_args.ver} from {setup_args.repo} for {setup_args.runid}")
         git_tools.recursive_clone(setup_args.repo, super_repo_source, setup_args.ver)
-    elif setup_args.fetch_method == 'link':
-        print(f'Soft linking source from {setup_args.repo} for {setup_args.runid}')
+    elif setup_args.fetch_method == "link":
+        print(f"Soft linking source from {setup_args.repo} for {setup_args.runid}")
         os.symlink(setup_args.repo, super_repo_source)
-    elif setup_args.fetch_method == 'copy':
-        print(f'Copying source from {setup_args.repo} for {setup_args.runid}')
-        shutil.copytree(setup_args.repo, super_repo_source, symlinks=True, ignore_dangling_symlinks=True)  
+    elif setup_args.fetch_method == "copy":
+        print(f"Copying source from {setup_args.repo} for {setup_args.runid}")
+        shutil.copytree(
+            setup_args.repo,
+            super_repo_source,
+            symlinks=True,
+            ignore_dangling_symlinks=True,
+        )
 
     src_dir = Path.cwd() / super_repo_source
-    imsi_config_path = Path(src_dir) / 'imsi-config' # Requirement that imsi-config appears at the highest setup_args.repo level of a supported setup_args.model setup_args.repo.
+    imsi_config_path = (
+        Path(src_dir) / "imsi-config"
+    )  # Requirement that imsi-config appears at the highest setup_args.repo level of a supported setup_args.model setup_args.repo.
     if not imsi_config_path.exists():
-        raise ValueError("\n\n **ERROR**: setup_args.'imsi-config' directory not found at the top setup_args.repo level, but is required. Is this a valid imsi configured setup_args.code base?")
+        raise ValueError(
+            "\n\n **ERROR**: setup_args.'imsi-config' directory not found at the top setup_args.repo level, but is required. Is this a valid imsi configured setup_args.code base?"
+        )
 
-    imsi_venv=get_active_venv()
-    os.chdir(cwd) # TODO: remove anywhere in imsi where the directory is changed like this
+    imsi_venv = get_active_venv()
+    os.chdir(
+        cwd
+    )  # TODO: remove anywhere in imsi where the directory is changed like this
 
     setup_params = {
-       "model_name" : setup_args.model,       # user input
-       "experiment_name" : setup_args.exp,    # user input
-       "machine_name" : setup_args.machine,   # user input - optional
-       "compiler_name" : setup_args.compiler, # user input - optional
-       "runid" : setup_args.runid,
-       "work_dir" : str(cwd),         # implicitly set by user
-       "source_path" : str(src_dir),  # Make settable in upstream imsi (machine) config? and/or at cmd line?
-       "source_repo" :  setup_args.repo,  # about tracking, but not so used
-       "source_version" : setup_args.ver, # "
-       "run_config_path" : str(Path.cwd() / 'config'), # convention. Make settable?
-       "imsi_config_path" : str(imsi_config_path),            # convention. Make settable?
-       "fetch_method" : setup_args.fetch_method,
-       "sequencer_name": setup_args.seq,
-       "flow_name": setup_args.flow,
-       "imsi_venv": imsi_venv,
-       "postproc_profile": setup_args.postproc
+        "model_name": setup_args.model,  # user input
+        "experiment_name": setup_args.exp,  # user input
+        "machine_name": setup_args.machine,  # user input - optional
+        "compiler_name": setup_args.compiler,  # user input - optional
+        "runid": setup_args.runid,
+        "work_dir": str(cwd),  # implicitly set by user
+        "source_path": str(
+            src_dir
+        ),  # Make settable in upstream imsi (machine) config? and/or at cmd line?
+        "source_repo": setup_args.repo,  # about tracking, but not so used
+        "source_version": setup_args.ver,  # "
+        "run_config_path": str(Path.cwd() / "config"),  # convention. Make settable?
+        "imsi_config_path": str(imsi_config_path),  # convention. Make settable?
+        "fetch_method": setup_args.fetch_method,
+        "sequencer_name": setup_args.seq,
+        "flow_name": setup_args.flow,
+        "imsi_venv": imsi_venv,
+        "postproc_profile": setup_args.postproc
     }
 
     # Everything above this could be extracted to an "external" setup command, while everything else
@@ -171,4 +199,6 @@ def setup_run(setup_args: ValidatedSetupOptions, force: bool = False):
 
     # the expected result should be that at the end of this function, we are left in the
     # same directory that the command was called from. Not somewhere else implicictly set elsewhere in imsi
-    os.chdir(original_cwd) # TODO: remove anywhere in imsi where the directory is changed like this
+    os.chdir(
+        original_cwd
+    )  # TODO: remove anywhere in imsi where the directory is changed like this
