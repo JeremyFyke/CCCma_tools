@@ -21,9 +21,12 @@
         <TASK name="model_run">
             <DEPENDS_ON dep_name="/canesm/model/dada_prep_zero"
                     index="dada_prep_zero=0"/>
+            <!--Model highly unlikely to get ahead of prep stage as it will likely take longer than 5-10 minutes to run a chunk...
+                If, however, it does get ahead, then one can simply run in serial by uncommenting below.
             <DEPENDS_ON dep_name="/canesm/model/dada_prep_loop"
                     index="model_loop=$((LOOP_INDEX))"
                     local_index="model_loop=$((LOOP_INDEX))"/>
+            -->
         </TASK>
         <TASK name="clean_loop_files">
             <DEPENDS_ON dep_name="/canesm/model/model_loop/model_run"
