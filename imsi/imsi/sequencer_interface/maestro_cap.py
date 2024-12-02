@@ -78,6 +78,41 @@ class MaestroSequencerInterface(Sequencer):
         'processors': 'cpu'
     }
 
+    # FIXME temporary
+    # The information required (all resources by platform, which is
+    # >= one machine) should be made available in the Configuration
+    # object, not hard-coded here.
+    _PLATFORM_CONFIG_ALL = {
+        "ppp5": {
+            "resources": {
+                "cores_per_node": 80,
+                "mem_per_node": "512GB",
+                "max_mem_per_node": "187GB"
+            }
+        },
+        "ppp6": {
+            "resources": {
+                "cores_per_node": 80,
+                "mem_per_node": "512GB",
+                "max_mem_per_node": "187GB"
+            }
+        },
+        "underhill": {
+            "resources": {
+                "cores_per_node": 80,
+                "mem_per_node": "512GB",
+                "max_mem_per_node": "443GB"
+            }
+        },
+        "robert": {
+            "resources": {
+                "cores_per_node": 80,
+                "mem_per_node": "512GB",
+                "max_mem_per_node": "443GB"
+            }
+        }
+    }
+
     def __init__(self):
         # v not great v
         _check_execs_available()
@@ -198,13 +233,25 @@ class MaestroSequencerInterface(Sequencer):
 
         update_exp = maestro_config.get('experiment.cfg', {})
 
+        # get all the names of machines that will be used to filter
+        # the list available
+        # FIXME: this should be moved to part of the Configuration object
+        # in the future, but at the moment we do not have a way that
+        # relates multiple machines to a single platform (and only
+        # a single machines information is available on the Configuration
+        # object)
+        mset = set([spec['resources'].get('machine', None) for spec in flow_config['jobs'].values()])
+        machines = [name for name in mset if name is not None]
+        platform_config = {k:v for k,v in self._PLATFORM_CONFIG_ALL.items() if k in machines}
+
         config_maestro_from_src(defaults_dir, exp_root_dir, runid, flow_files,
                     dependency_loop_ratio=target_dependency_loop_ratio,
                     dependency_loop_adjustments=loop_adjustments,
                     dependency_loop_iter=n_postproc_chunks,
                     resource_def_config=updates,
                     experiment_def_config=update_exp,
-                    job_resource_config=flow_config['jobs'])
+                    job_resource_config=flow_config['jobs'],
+                    platform_config=platform_config)
 
     def submit(self, configuration: Configuration):
         """Submit a maestro job using `expbegin`.
@@ -642,7 +689,8 @@ def set_resources_def(resource_file: str, updates: dict = None):
     """Update parameters in resources.def file"""
     update_env_file(resource_file, updates=updates, key_value_only=True)
 
-def config_node_resource_file(filename: str, resources: dict, aliases: dict = None):
+def config_node_resource_file(filename: str, resources: dict, aliases: dict = None,
+                              max_bytes=None):
     """Set attributes in node resource job file.
 
     Parameters:
@@ -720,7 +768,8 @@ def config_node_resource_file(filename: str, resources: dict, aliases: dict = No
             _maestro_check_wallclock(v)
         elif k == 'memory':
             proc = int(resources.get('processors', 1))
-            v = _imsi_to_maestro_memory_resource(v, processors=proc, unit='G')
+            mpi = bool(batch_node.get('mpi', False))
+            v = _imsi_to_maestro_memory_resource(v, processors=proc, unit='G', mpi=mpi, max_bytes=max_bytes)
 
         batch_node.set(k, v)
 
@@ -796,7 +845,8 @@ def config_maestro_from_src(
         dependency_loop_adjustments: dict = None,
         resource_def_config: dict = None,
         experiment_def_config : dict = None,
-        job_resource_config: dict = None):
+        job_resource_config: dict = None,
+        platform_config: dict = None):
     """Configure the maestro experiment resources from templates (source).
     Set the main `flow.xml` files and configure the job node resource
     `.xml` files with requested resources.
@@ -824,6 +874,7 @@ def config_maestro_from_src(
             {'job_name_A' : {'resources': {'wallclock': '120'}}}
     """
     validate_maestro = True
+    max_bytes_fallback = 1.87E11   # bytes (= 187000 MB)
 
     # src / templates
     resources_src_dir = os.path.join(src, 'resources')
@@ -913,9 +964,34 @@ def config_maestro_from_src(
         resources = spec['resources']
 
         for tf in taskfiles:
+
+            # if the machine is specified in the resources, then
+            # it will be used for configuration of the job via
+            # config_node_resource_file(). This means we can
+            # grab the corresponding max_bytes memory for that machine
+            # here.
+            # if machine is not set in resources, then it could be
+            # defined in the xml resource file itself (or not). this
+            # information is only available once the xml file is read
+            # (which currently happens inside the next function call),
+            # which then makes it clumsy to try to determine the correct
+            # max_byte memory from inside.
+            # FIXME: instead, set the max_mem in this case to a reasonable
+            # guess for now.
+            machine_name = resources.get('machine', None)
+            if machine_name is None or platform_config is None:
+                max_bytes = max_bytes_fallback
+            else:
+                max_mem = platform_config.get(machine_name, {}).get('resources', {}).get('max_mem_per_node', None)
+                if max_mem is None:
+                    max_bytes = max_bytes_fallback
+                else:
+                    max_bytes = parse_memory_string_to_bytes(max_mem, base=10)
+
             config_node_resource_file(
                 tf, resources=resources,
-                aliases=MaestroSequencerInterface._NODE_RESOURCE_BATCH_ATTRIBUTE_ALIASES
+                aliases=MaestroSequencerInterface._NODE_RESOURCE_BATCH_ATTRIBUTE_ALIASES,
+                max_bytes=max_bytes
             )
 
     if validate_maestro:
@@ -985,7 +1061,7 @@ def _maestro_format_resource_memory(nbytes, unit='G', precision=0, base=2):
     cm = nbytes / unit_map[unit]
     return '{cm:.{n}f}{unit}'.format(cm=cm, unit=unit, n=precision)
 
-def _imsi_to_maestro_memory_resource(imsi_memory: str, processors=1, unit='G', precision=0):
+def _imsi_to_maestro_memory_resource(imsi_memory: str, processors=1, unit='G', precision=0, mpi=False, max_bytes=None):
     """Convert memory specified in imsi (total memory) to maestro
     requirement (memory per cpu/processor).
 
@@ -999,29 +1075,35 @@ def _imsi_to_maestro_memory_resource(imsi_memory: str, processors=1, unit='G', p
         [1] https://wiki.cmc.ec.gc.ca/wiki/Maestro/sequencer#Batch_System_Resources
         [2] https://portal.science.gc.ca/confluence/display/SCIDOCS/ord_soumet+Usage
     """
-    base = 10    # set (though maestro/ord_soumet uses base 10) -- reconsider?
+    base = 10    # maestro/ord_soumet uses base 10
     nbytes = parse_memory_string_to_bytes(imsi_memory, base=base)
-    cm_bytes = nbytes / processors    # mem per cpu
-    fmt = _maestro_format_resource_memory(cm_bytes, unit=unit, precision=precision, base=base)
 
-    # check if cm_bytes exceeds maximum allowed
-    # when max is exceeded, maestro will throw an abort in the submission
-    # listing that says the memory "maximum possible is 187000MB".
-    # note: may need to refactor this section once behaviour of ord_soumet
-    # is better understood re: mpi
-    max_bytes = 1.87E11  # 187000 MB, base 10
-    if cm_bytes > max_bytes:
-        # ord_soumet is base 10
-        nbytes_fmt = _maestro_format_resource_memory(
-            nbytes, unit=unit, precision=precision, base=base
-            )
-        max_bytes_fmt = _maestro_format_resource_memory(
-            max_bytes, unit=unit, precision=precision, base=10
-            )
-        raise ValueError(
-            f"memory per cpu ({fmt}) exceeds maximum allowed ({max_bytes_fmt}); "
-            f"check total memory ({nbytes_fmt}) and processors requested ({processors})."
-            )
+    if max_bytes is not None:
+        # check if cm_bytes exceeds maximum allowed
+        # when max is exceeded, maestro will throw an abort in the submission
+        # listing that says the memory "maximum possible is 187000MB".
+        # note: may need to refactor this section once behaviour of ord_soumet
+        # is better understood re: mpi
+        if nbytes > max_bytes:
+            # ord_soumet is base 10
+            nbytes_fmt = _maestro_format_resource_memory(
+                nbytes, unit=unit, precision=precision, base=base
+                )
+            max_bytes_fmt = _maestro_format_resource_memory(
+                max_bytes, unit=unit, precision=precision, base=base
+                )
+            raise ValueError(
+                f"memory per cpu ({imsi_memory}) exceeds maximum allowed ({max_bytes_fmt}); "
+                f"check total memory ({nbytes_fmt}) and processors requested ({processors})."
+                )
+
+    # FIXME this is not quite right but gets the behaviour
+    # we want for now
+    if mpi:
+        cm_bytes = nbytes / processors    # mem per cpu
+    else:
+        cm_bytes = nbytes
+    fmt = _maestro_format_resource_memory(cm_bytes, unit=unit, precision=precision, base=base)
 
     return fmt
 
