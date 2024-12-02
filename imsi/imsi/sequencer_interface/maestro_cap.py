@@ -172,6 +172,7 @@ class MaestroSequencerInterface(Sequencer):
         # TODO consider removing this imsi dependency just to access
         # the number of model/postproc iterations
         n_model_chunks, n_postproc_chunks = _get_run_chunking(sequencing_config['run_dates'])
+
         target_dependency_loop_ratio = n_model_chunks/n_postproc_chunks  # dynamic adj
 
         if not float(target_dependency_loop_ratio).is_integer():
@@ -791,11 +792,12 @@ def _get_run_chunking(run_dates_dict):
     # this could be more explicit (ie only use args needed to generate
     # chunk sizes), but using built in object for now:
     # sim_timers = SimulationTime.from_kwargs(**run_dates_dict)
+    chunks = {}
     for timer_name in ['model_submission_job', 'postproc_submission_job']:
         sim_timer = SimTimeFactory(run_dates_dict, timer_name)
-        locals()[f'n_{sim_timer.chunk_prefix}s'] = sim_timer.NumChunks
-
-    return n_model_chunks, n_postproc_chunks
+        chunks[f"n_{sim_timer.chunk_prefix}s"] = sim_timer.NumChunks
+    
+    return chunks['n_model_chunks'], chunks['n_postproc_chunks']
 
 def _create_basename_lookup(filelist):
     """Given a list of files (`filelist`), create lookup dictionary
