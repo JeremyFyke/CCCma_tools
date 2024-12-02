@@ -499,17 +499,22 @@ class ConfigManager:
         setup_params = self.create_SetupParams(setup_params, machine) # improvable
         utilities = self.create_utilities()
         sequencing = self.create_sequencing(machine, setup_params.parameters['sequencer_name'], flow_name, experiment)
-        postproc = self.create_postproc(postproc_profile)
 
         # This is important. Combining the model and experiment configurations, with the experiment
-        # values taking precedence in the case of overlap.
+        # values taking precedence in the case of overlap.  
         merged_model_experiment = update(copy.deepcopy(model.parameters),
                                          copy.deepcopy(experiment.parameters))
 
-        # Create the postproc object, depending on the post_proc profile specified in model/experiment
-        # postproc_profile = merged_model_experiment.get('postproc_profile')
-
-        # postproc = self.create_postproc(postproc_profile)
+        #below, quick and dirty way of setting postproc from cmd line or setting postproc default 
+        #this should be done more cleanly in postproc object
+        #as is, the resolved postproc_profile under merged_model_experiment will be wrong, even though
+        #settings are all correct
+        if postproc_profile:
+            postproc = self.create_postproc(postproc_profile)
+        else:
+            # Create the postproc object, depending on the post_proc profile specified in model/experiment
+            postproc_profile = merged_model_experiment.get('postproc_profile')
+            postproc = self.create_postproc(postproc_profile)
 
         # Probably a bad idea, and replaced/improved with postproc_profile concept.
         # Merge postproc with experiment postproc if present
