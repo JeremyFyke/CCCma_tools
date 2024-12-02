@@ -46,7 +46,12 @@ def test_cli_subcommands_requiring_repo(runner, command_name):
 def test_cli_wrk_dir(runner):
     with runner.isolated_filesystem(".") as tmp_dir:
         os.environ["WRK_DIR"] = "."
-        result = runner.invoke(cli, ["setup", "--help"])
+        result = runner.invoke(
+            cli,
+            [
+                "config",
+            ],
+        )
         assert result.exit_code == 1
         assert result.exception
     shutil.rmtree(tmp_dir)
@@ -59,7 +64,7 @@ def test_cli_both_directories(runner):
         # spoof a setup directory by making src
         (Path.cwd() / "src").mkdir()
         with pytest.warns(UserWarning):
-            result = runner.invoke(cli, ["setup", "--help"])
+            result = runner.invoke(cli, ["config"])
         del os.environ["WRK_DIR"]
     shutil.rmtree(tmp_dir)
 
