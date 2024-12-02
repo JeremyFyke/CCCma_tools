@@ -9,6 +9,33 @@ import click
 import logging
 from pathlib import Path
 import shutil
+import os
+import warnings
+
+
+def force_dirs(
+    path: Path = Path("src"),
+):
+    user_in_path = path.exists()
+    wrk_dir_env_set = os.getenv("WRK_DIR") is not None
+
+    if wrk_dir_env_set and not Path(os.getenv("WRK_DIR"), path).exists():
+        raise ValueError(
+            f"⚠️  $WRK_DIR = {os.getenv('WRK_DIR')} is not a valid imsi directory. Please check the path and try again."
+        )
+
+    if not any([user_in_path, wrk_dir_env_set]):
+        raise ValueError(
+            f"⚠️  {path} directory not found! Possibly because:\n"
+            "1. You are not currently in your setup directory or one hasn't been created.\n"
+            "    or \n"
+            "2. The environment variable WRK_DIR is not set to the correct directory."
+        )
+
+    if wrk_dir_env_set and user_in_path:
+        warnings.warn(
+            f"\n\n**WARNING**: Both WRK_DIR and {path} directory found. Defaulting to CWD {path} at {Path('.').resolve()}\n"
+        )
 
 
 def construct_setup_command(**kwargs):
@@ -79,7 +106,7 @@ def setup(ctx, **kwargs):
 @click.command(help="Configure a simulation with updated settings.")
 @click.pass_context
 def config(ctx):
-    ctx.obj["force_dirs"](Path("src"))
+    force_dirs(Path("src"))
     uim.update_config_from_json(force=ctx.obj["FORCE"])
     click.echo("IMSI Config")
 
@@ -89,7 +116,7 @@ def config(ctx):
 )
 @click.pass_context
 def reload(ctx):
-    ctx.obj["force_dirs"](Path("src"))
+    force_dirs(Path("src"))
     uim.reload_config_from_source(force=ctx.obj["FORCE"])
     click.echo("IMSI Update")
 
@@ -112,7 +139,7 @@ def reload(ctx):
 )
 @click.pass_context
 def set(ctx, file, selections, options):
-    ctx.obj["force_dirs"](Path("src"))
+    force_dirs(Path("src"))
     if any([file, selections, options]):
         uim.set_selections(file, selections, options, force=ctx.obj["FORCE"])
     else:
@@ -139,7 +166,7 @@ def set(ctx, file, selections, options):
 @click.pass_context
 def list(ctx, repo, experiments, models, platforms, compilers, options):
     if not repo:
-        ctx.obj["force_dirs"](Path("src"))
+        force_dirs(Path("src"))
     if not any([experiments, models, platforms, compilers, options]):
         click.echo("Error: You must select at least one category to list.", err=True)
     else:
@@ -147,24 +174,21 @@ def list(ctx, repo, experiments, models, platforms, compilers, options):
 
 
 @click.command(help="Build executables for a simulation")
-@click.pass_context
-def build(ctx):
-    ctx.obj["force_dirs"](Path("src"))
+def build():
+    force_dirs(Path("src"))
     click.echo("IMSI Build")
     uim.compile_model_execs()
 
 
 @click.command(help="Submit a simulation to run")
-@click.pass_context
-def submit(ctx):
-    ctx.obj["force_dirs"](Path("src"))
+def submit():
+    force_dirs(Path("src"))
     click.echo("IMSI submit")
     uim.submit_run()
 
 
 @click.command(help="Execute save restarts script.")
-@click.pass_context
-def save_restarts(ctx):
-    ctx.obj["force_dirs"](Path("src"))
+def save_restarts():
+    force_dirs(Path("src"))
     click.echo("IMSI save restarts")
     uim.save_restarts()
