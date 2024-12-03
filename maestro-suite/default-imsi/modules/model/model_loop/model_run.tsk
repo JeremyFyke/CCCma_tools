@@ -9,7 +9,7 @@ source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 # readarray -t chunk_start_stop_dates < "$internal_dates_file"
 
 #assumes an integer ratio below--this should be enforced by imsi
-inner_loop_count = $(( number_of_model_internal_chunks / number_of_model_chunks ))
+inner_loop_count=$(( number_of_model_internal_chunks / number_of_model_chunks ))
 
 # This loop goes through all dates in the file, and checks if chunk dates are within the range
 # of (submission) job start and stop, then run the model for these chunk dates.
