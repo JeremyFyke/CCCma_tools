@@ -137,6 +137,7 @@ class SimTimer:
         self.stop = stop
         self.date_prefix = date_prefix
         self.chunk_prefix = chunk_prefix
+        self.chunk_size_str = chunk_duration
         self.ChunkDuration = Duration(chunk_duration)
         (self.ChunkIndexStart, 
         self.ChunkIndexStop) = self._generate_job_start_end_date_lists(self.start,
@@ -200,7 +201,9 @@ class SimTimer:
 
         # Need to assess where this is needed and if there's another way
         multiplier = int(self.ChunkDuration.duration.months)
-        formatted_time_vars[f'{self.chunk_prefix}_size'.upper()] = multiplier
+        formatted_time_vars[f'{self.chunk_prefix}_size_months'.upper()] = multiplier
+
+        formatted_time_vars[f'{self.chunk_prefix}_size'] = self.chunk_size_str
 
         return formatted_time_vars
 
