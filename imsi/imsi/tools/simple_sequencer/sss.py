@@ -63,7 +63,6 @@ class SimpleShellSequencer:
             batch_script = batch_job.construct_job_script(self.scheduler)
             write_shell_script(job.submission_script_fullpath, batch_script, mode='w')
 
-            import pdb; pdb.set_trace()
             # Configure timers in timing file
             chunk_manager.init_tracking_file(chunk_file=job.sequencing_dates_file, 
                       tracking_file=job.tracking_file, 

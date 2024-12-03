@@ -54,7 +54,7 @@ def init(chunk_file, tracking_file, timer_name):
 @click.option('--prefix', required=True, help="Prefix for environment variables.")
 @click.option('--output-file', required=True, type=click.Path(), help="Path to the output shell file.")
 @click.option('--calendar', default="noleap", help="Calendar system for cftime (e.g., 'gregorian', 'noleap', '360_day').")
-def shell_timer_file(chunk_file, tracking_file, timer_name, prefix, output_file, calendar):
+def shell_timer_file_from_tracker(chunk_file, tracking_file, timer_name, prefix, output_file, calendar):
     """Create a shell file with environment variables based on the current chunk data."""
     
     # Get the current chunk data
