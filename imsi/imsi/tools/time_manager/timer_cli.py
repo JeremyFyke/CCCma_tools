@@ -7,7 +7,7 @@ from imsi.tools.time_manager.chunk_manager import (
     init_tracking_file,
     date_strings_to_cftime,
     date_start_duration_to_cftime,
-    segment_num_chunks_to_cftime,
+    segment_chunk_size_to_cftime,
     write_env_variables_to_file,
 )
 import json
