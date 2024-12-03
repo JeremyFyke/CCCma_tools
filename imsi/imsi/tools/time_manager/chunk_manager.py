@@ -191,26 +191,87 @@ def init_tracking_file(chunk_file, tracking_file, timer_name):
     else:
         print(f"Timer '{timer_name}' is already initialized.")
 
-def write_env_variables_to_file(restart_date, start_date, stop_date, prefix, output_file, calendar="gregorian"):
+def parse_cftime(date_string, calendar):
+        """Parse ISO 8601 date string into a cftime object."""
+        parsed, _ = _parse_iso8601_with_reso(get_date_type(calendar), date_string)
+        return parsed
+
+def segment_num_chunks_to_cftime(start_date_str, stop_date_str, num_chunks, loop_index, calendar):
     """
-    Write environment variables based on restart, start, and stop dates into a shell script.
-    These variables can be sourced in a shell session.
+    Calculate current dates from segment dates, number of chunks, and loop index.
+    Return in cftime object format.
+    """
+    #Need to test some scenarios and add error handling!
+
+    start_date_cf = parse_cftime(start_date_str, calendar)
+    stop_date_cf = parse_cftime(stop_date_str, calendar)
+
+    chunk_time_delta = (stop_date_cf + timedelta(seconds=1) - start_date_cf) / num_chunks
+
+    current_start_date = start_date_cf + (loop_index-1) * chunk_time_delta
+    current_stop_date = current_start_date + chunk_time_delta - timedelta(seconds=1)
+    current_restart_date = current_start_date - timedelta(seconds=1)
+
+    return current_restart_date, current_start_date, current_stop_date
+
+def date_strings_to_cftime(restart_date_str, start_date_str, stop_date_str, calendar="gregorian"):
+    """
+    Take current time strings and convert to cftime objects.
+
     The restart, start, and stop dates are expected in ISO 8601 format but are processed using `cftime`
     to handle a wide range of calendar systems.
     
     :param restart_date: Date string in format YYYY-MM-DDTHH:MM:SS (ISO 8601)
     :param start_date: Date string in format YYYY-MM-DDTHH:MM:SS (ISO 8601)
     :param stop_date: Date string in format YYYY-MM-DDTHH:MM:SS (ISO 8601)
+    :param calendar: Calendar system for cftime (e.g., "gregorian", "noleap", "360_day")
+    """
+
+    start_date_cftime = parse_cftime(start_date_str, calendar)
+    stop_date_cftime = parse_cftime(stop_date_str, calendar)
+    restart_date_cftime = parse_cftime(restart_date_str, calendar)
+
+    return restart_date_cftime, start_date_cftime, stop_date_cftime
+
+def date_start_duration_to_cftime(start_date_str, duration_str, calendar="gregorian"):
+    """
+    Take start time and duration strings and convert to cftime objects.
+
+    The date and duration are expected in ISO 8601 format but are processed using `cftime`
+    to handle a wide range of calendar systems.
+    
+    :param start_date: Date string in format YYYY-MM-DDTHH:MM:SS (ISO 8601)
+    :param duration: Duration string in format PnYnMnDTnHnMnS (ISO 8601)
+    :param calendar: Calendar system for cftime (e.g., "gregorian", "noleap", "360_day")
+    """
+
+    start_date_cftime, reso = _parse_iso8601_with_reso(get_date_type(calendar), start_date_str)
+    duration = Duration(duration_str)
+
+    stop_date_cftime = start_date_cftime + duration.duration - timedelta(seconds=1)   
+    restart_date_cftime = start_date_cftime - timedelta(seconds=1)
+
+    return restart_date_cftime, start_date_cftime, stop_date_cftime
+
+def write_env_variables_to_file(restart_date, start_date, stop_date, prefix, output_file):
+    """
+    Write environment variables based on restart, start, and stop dates into a shell script.
+    These variables can be sourced in a shell session.
+    The restart, start, and stop dates are expected in ISO 8601 format but are processed using `cftime`
+    to handle a wide range of calendar systems.
+    
+    :param restart_date: Date as a cftime object
+    :param start_date: Date as a cftime object
+    :param stop_date: Date as a cftime object
     :param prefix: String prefix for environment variables
     :param output_file: Path to output shell file
     :param calendar: Calendar system for cftime (e.g., "gregorian", "noleap", "360_day")
     """
     
-    def parse_cftime(date_string, calendar):
-        """Parse ISO 8601 date string into a cftime object."""
-        parsed, _ = _parse_iso8601_with_reso(get_date_type(calendar), date_string)
-        import pdb; pdb.set_trace()
-        return parsed
+    # def parse_cftime(date_string, calendar):
+    #     """Parse ISO 8601 date string into a cftime object."""
+    #     parsed, _ = _parse_iso8601_with_reso(get_date_type(calendar), date_string)
+    #     return parsed
 
     def extract_cftime_fields(cftime_obj):
         """Extract year, month, day, and hour fields from a cftime object."""
@@ -226,9 +287,9 @@ def write_env_variables_to_file(restart_date, start_date, stop_date, prefix, out
         }
 
     # Parse the restart, start, and stop dates using cftime
-    restart_info = extract_cftime_fields(parse_cftime(restart_date, calendar))
-    start_info = extract_cftime_fields(parse_cftime(start_date, calendar))
-    stop_info = extract_cftime_fields(parse_cftime(stop_date, calendar))
+    restart_info = extract_cftime_fields(restart_date)
+    start_info = extract_cftime_fields(start_date)
+    stop_info = extract_cftime_fields(stop_date)
 
     # Create a list to hold all the environment variable strings
     env_vars = [
@@ -267,7 +328,7 @@ def write_env_variables_to_file(restart_date, start_date, stop_date, prefix, out
     with open(output_file, "w") as f:
         f.write("\n".join(env_vars) + "\n")
 
-
+#RD: below is deprecated?
 @click.group()
 def cli():
     """CLI for managing chunk progression based on tracking and chunk files.

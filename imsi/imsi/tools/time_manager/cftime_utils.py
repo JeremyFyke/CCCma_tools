@@ -16,11 +16,11 @@ import pdb  #remove later
 # Possibly replacable with xarray.coding.to_cftime_datetime, but that does not have start/end logic.
 def parse_time(time_str: str, cftime_calendar:cftime.datetime, date_type: str = 'start') -> cftime.datetime:
     """
-    Parse a time string in iso8061 format and return a cftime date-time object
+    Parse a time string in iso8601 format and return a cftime date-time object
     for the specified calendar type and date_type.
     
     Args:
-        time_str (str): The time string to parse (iso8061_).
+        time_str (str): The time string to parse (iso8601_).
         cftime_calendar (cftime.Datetime): cftime calendar object (e.g. cftime.DatetimeNoleap) 
         date_type (str): Specifies if the date is a 'start' or 'end' date (default is 'start').
     Returns:

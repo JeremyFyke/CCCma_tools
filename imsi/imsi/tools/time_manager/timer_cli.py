@@ -5,10 +5,12 @@ from imsi.tools.time_manager.chunk_manager import (
     get_current_chunk,
     increment_chunk_logic,
     init_tracking_file,
+    date_strings_to_cftime,
+    date_start_duration_to_cftime,
+    segment_num_chunks_to_cftime,
     write_env_variables_to_file,
 )
 import json
-
 
 @click.group()
 def chunk_manager():
@@ -66,6 +68,46 @@ def shell_timer_file(chunk_file, tracking_file, timer_name, prefix, output_file,
     start_date = chunk_data["START"]
     stop_date = chunk_data["END"]
 
+    # Convert strings into cftime objects
+    restart_date_cf, start_date_cf, stop_date_cf = date_strings_to_cftime(restart_date, start_date, stop_date, calendar)
+
     # Call the function to write the environment variables to a file
-    write_env_variables_to_file(restart_date, start_date, stop_date, prefix, output_file, calendar)
+    write_env_variables_to_file(restart_date_cf, start_date_cf, stop_date_cf, prefix, output_file)
+    click.echo(f"Environment variables written to {output_file}.")
+
+@chunk_manager.command()
+@click.argument('isostr', type=str)  #convert to options for clarity
+@click.argument('chunk_delta', type=str)
+@click.option('--prefix', required=True, help="Prefix for environment variables.")
+@click.option('--output-file', required=True, type=click.Path(), help="Path to the output shell file.")
+@click.option('--calendar', default="noleap", help="Calendar system for cftime (e.g., 'gregorian', 'noleap', '360_day').")
+def shell_timer_file_from_iso8601(isostr, chunk_delta, prefix, output_file, calendar):
+    """Create a shell file with environment variables based on the current chunk data."""
+
+    restart_date, start_date, stop_date = date_start_duration_to_cftime(isostr, chunk_delta, calendar)
+
+    # Call the function to write the environment variables to a file
+    write_env_variables_to_file(restart_date, start_date, stop_date, prefix, output_file)
+    click.echo(f"Environment variables written to {output_file}.")
+
+@chunk_manager.command()
+@click.option('--start-time', required=True, type=str)
+@click.option('--stop-time', required=True, type=str)
+@click.option('--number-of-chunks', required=True, type=int)
+@click.option('--loop-index', required=True, type=int)
+@click.option('--prefix', required=True, help="Prefix for environment variables.")
+@click.option('--output-file', required=True, type=click.Path(), help="Path to the output shell file.")
+@click.option('--calendar', default="noleap", help="Calendar system for cftime (e.g., 'gregorian', 'noleap', '360_day').")
+def shell_timer_file_from_index(start_time, stop_time, number_of_chunks, loop_index, prefix, output_file, calendar):
+    """
+    Take the current loop index and segment environment variables to produce a string of
+    the current time in iso8601 format. 
+
+    Primarily used for Maestro sequencer.
+    """
+
+    restart_date, start_date, stop_date = segment_num_chunks_to_cftime(start_time, stop_time, number_of_chunks, loop_index, calendar)
+
+    # Call the function to write the environment variables to a file
+    write_env_variables_to_file(restart_date, start_date, stop_date, prefix, output_file)
     click.echo(f"Environment variables written to {output_file}.")
