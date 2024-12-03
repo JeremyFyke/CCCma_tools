@@ -16,7 +16,7 @@ import json
 import sys
 import os
 from imsi.tools.time_manager.cftime_utils import _parse_iso8601_with_reso, get_date_type
-from imsi.tools.time_manager.time_manager import Duration
+from imsi.tools.time_manager.time_manager import Duration, SimTimer
 from datetime import timedelta
 
 """
@@ -196,7 +196,7 @@ def parse_cftime(date_string, calendar):
         parsed, _ = _parse_iso8601_with_reso(get_date_type(calendar), date_string)
         return parsed
 
-def segment_num_chunks_to_cftime(start_date_str, stop_date_str, num_chunks, loop_index, calendar):
+def segment_num_chunks_to_cftime_try1(start_date_str, stop_date_str, num_chunks, loop_index, calendar):
     """
     Calculate current dates from segment dates, number of chunks, and loop index.
     Return in cftime object format.
@@ -210,6 +210,20 @@ def segment_num_chunks_to_cftime(start_date_str, stop_date_str, num_chunks, loop
 
     current_start_date = start_date_cf + (loop_index-1) * chunk_time_delta
     current_stop_date = current_start_date + chunk_time_delta - timedelta(seconds=1)
+    current_restart_date = current_start_date - timedelta(seconds=1)
+
+    return current_restart_date, current_start_date, current_stop_date
+
+def segment_num_chunks_to_cftime(start_date_str, stop_date_str, chunk_size, loop_index, calendar):
+    """
+    Calculate current dates from segment dates, number of chunks, and loop index.
+    Return in cftime object format.
+    """
+
+    sim_timer = SimTimer.from_iso('job', start_date_str, stop_date_str, chunk_size, 
+                      'job', 'job', calendar=calendar)
+    current_start_date = sim_timer.ChunkIndexStart[loop_index-1]
+    current_stop_date = sim_timer.ChunkIndexStop[loop_index-1]
     current_restart_date = current_start_date - timedelta(seconds=1)
 
     return current_restart_date, current_start_date, current_stop_date

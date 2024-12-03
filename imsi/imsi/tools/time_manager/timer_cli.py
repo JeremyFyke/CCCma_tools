@@ -93,12 +93,12 @@ def shell_timer_file_from_iso8601(isostr, chunk_delta, prefix, output_file, cale
 @chunk_manager.command()
 @click.option('--start-time', required=True, type=str)
 @click.option('--stop-time', required=True, type=str)
-@click.option('--number-of-chunks', required=True, type=int)
+@click.option('--chunk-size', required=True, type=str)
 @click.option('--loop-index', required=True, type=int)
 @click.option('--prefix', required=True, help="Prefix for environment variables.")
 @click.option('--output-file', required=True, type=click.Path(), help="Path to the output shell file.")
 @click.option('--calendar', default="noleap", help="Calendar system for cftime (e.g., 'gregorian', 'noleap', '360_day').")
-def shell_timer_file_from_index(start_time, stop_time, number_of_chunks, loop_index, prefix, output_file, calendar):
+def shell_timer_file_from_index(start_time, stop_time, chunk_size, loop_index, prefix, output_file, calendar):
     """
     Take the current loop index and segment environment variables to produce a string of
     the current time in iso8601 format. 
@@ -106,7 +106,7 @@ def shell_timer_file_from_index(start_time, stop_time, number_of_chunks, loop_in
     Primarily used for Maestro sequencer.
     """
 
-    restart_date, start_date, stop_date = segment_num_chunks_to_cftime(start_time, stop_time, number_of_chunks, loop_index, calendar)
+    restart_date, start_date, stop_date = segment_num_chunks_to_cftime(start_time, stop_time, chunk_size, loop_index, calendar)
 
     # Call the function to write the environment variables to a file
     write_env_variables_to_file(restart_date, start_date, stop_date, prefix, output_file)
