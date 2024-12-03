@@ -442,7 +442,7 @@ def format_time_vars(time_dict: dict) -> dict:
     """
     formatted_time_vars={}
     for prefix, this_cftime in time_dict.items():
-        formatted_time_vars[prefix + '_date'] = this_cftime.strftime("%Y-%m-%d %H:%M:%S")
+        formatted_time_vars[prefix + '_date'] = this_cftime.strftime("%Y-%m-%dT%H:%M:%S")
         for freq in ['year', 'month', 'day', 'hour', 'minute', 'second']:
             formatted_time_vars[prefix + '_' + freq] = getattr(this_cftime, freq)
     return formatted_time_vars
