@@ -30,7 +30,7 @@ def generate_timers_config(run_dates: dict, timer_name: str) -> dict:
     #simTime = SimulationTime.from_kwargs(**run_dates)
 
     simTime = SimTimeFactory(run_dates, timer_name)
-    format_str="%Y-%m-%d %H:%M:%S"
+    #format_str="%Y-%m-%dT%H:%M:%S"
     cftime_start_list = getattr(simTime, 'ChunkIndexStart')
     cftime_stop_list = getattr(simTime, 'ChunkIndexStop')
     if not (cftime_start_list and cftime_stop_list):
@@ -38,5 +38,5 @@ def generate_timers_config(run_dates: dict, timer_name: str) -> dict:
     timeliststr=[]
     for (start_time, stop_time) in zip(cftime_start_list, cftime_stop_list):
         restart_time=start_time - timedelta(seconds=1)
-        timeliststr.append(f"{restart_time},{start_time.strftime(format_str)},{stop_time.strftime(format_str)}")
+        timeliststr.append(f"{restart_time.isoformat(timespec='seconds')},{start_time.isoformat(timespec='seconds')},{stop_time.isoformat(timespec='seconds')}")
     return timeliststr  

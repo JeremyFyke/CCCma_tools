@@ -214,7 +214,7 @@ def segment_num_chunks_to_cftime_try1(start_date_str, stop_date_str, num_chunks,
 
     return current_restart_date, current_start_date, current_stop_date
 
-def segment_num_chunks_to_cftime(start_date_str, stop_date_str, chunk_size, loop_index, calendar):
+def segment_chunk_size_to_cftime(start_date_str, stop_date_str, chunk_size, loop_index, calendar):
     """
     Calculate current dates from segment dates, number of chunks, and loop index.
     Return in cftime object format.
@@ -307,7 +307,7 @@ def write_env_variables_to_file(restart_date, start_date, stop_date, prefix, out
 
     # Create a list to hold all the environment variable strings
     env_vars = [
-        f'export {prefix}_restart_date="{restart_date}"',
+        f'export {prefix}_restart_date="{restart_date.isoformat()}"',
         f"export {prefix}_restart_year={restart_info['year']}",
         f"export {prefix}_restart_month={restart_info['month']}",
         f"export {prefix}_restart_day={restart_info['day']}",
@@ -317,7 +317,7 @@ def write_env_variables_to_file(restart_date, start_date, stop_date, prefix, out
         f"export {prefix}_restart_DD={restart_info['DD']}",
         f"export {prefix}_restart_HH={restart_info['HH']}",
 
-        f'export {prefix}_start_date="{start_date}"',
+        f'export {prefix}_start_date="{start_date.isoformat()}"',
         f"export {prefix}_start_year={start_info['year']}",
         f"export {prefix}_start_month={start_info['month']}",
         f"export {prefix}_start_day={start_info['day']}",
@@ -327,7 +327,7 @@ def write_env_variables_to_file(restart_date, start_date, stop_date, prefix, out
         f"export {prefix}_start_DD={start_info['DD']}",
         f"export {prefix}_start_HH={start_info['HH']}",
 
-        f'export {prefix}_stop_date="{stop_date}"',
+        f'export {prefix}_stop_date="{stop_date.isoformat()}"',
         f"export {prefix}_stop_year={stop_info['year']}",
         f"export {prefix}_stop_month={stop_info['month']}",
         f"export {prefix}_stop_day={stop_info['day']}",

@@ -106,7 +106,7 @@ def shell_timer_file_from_index(start_time, stop_time, chunk_size, loop_index, p
     Primarily used for Maestro sequencer.
     """
 
-    restart_date, start_date, stop_date = segment_num_chunks_to_cftime(start_time, stop_time, chunk_size, loop_index, calendar)
+    restart_date, start_date, stop_date = segment_chunk_size_to_cftime(start_time, stop_time, chunk_size, loop_index, calendar)
 
     # Call the function to write the environment variables to a file
     write_env_variables_to_file(restart_date, start_date, stop_date, prefix, output_file)
