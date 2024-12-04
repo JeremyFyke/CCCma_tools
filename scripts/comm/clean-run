@@ -285,16 +285,16 @@ if (( use_pattern == 1 )); then
         echo "Aborting deletion"
     fi
 else
-check_env
-determine_target_machines
+    check_env
+    determine_target_machines
 
-if (( clean_temp_dir == 1 )); then
+    if (( clean_temp_dir == 1 )); then
         clean_run_temp_files
-fi
-if (( clean_data_dir == 1 )); then
+    fi
+    if (( clean_data_dir == 1 )); then
         clean_run_data_directories
-fi
-if (( clean_setup_dir == 1 )); then
+    fi
+    if (( clean_setup_dir == 1 )); then
         clean_run_setup_directory
-fi
+    fi
 fi
