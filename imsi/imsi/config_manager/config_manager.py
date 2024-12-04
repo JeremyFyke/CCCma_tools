@@ -383,6 +383,29 @@ class SequencingFactory:
                               f"flow definition for flow: {flow_name}. Supported (base) flows are: {supported_base_flows}")
         return flow_config
 
+class PostprocFactory:
+    '''Class containing methods to instantiate an instance of Postprocessing.
+    Like for machines, several parsing functions are required and encapsulated here.
+    '''
+    @staticmethod
+    def create_from_database(db: ConfigDatabase, model: Model, experiment: Experiment, postproc_name: str = None):
+        if postproc_name is None or postproc_name == '':   # FIXME temp check '', refactor create_configuration required
+            postproc_name = PostprocFactory.get_default_postproc(model, experiment)
+        
+        postproc_config = db.get_parsed_config('post-processing', postproc_name)
+
+        return PostProcessing(parameters=postproc_config)
+
+    @staticmethod
+    def get_default_postproc(model, experiment) -> str:
+        """Retrieve the default postproc_profile"""
+        if 'postproc_profile' in experiment.parameters:
+            return experiment.parameters['postproc_profile']
+        elif 'postproc_profile' in model.parameters:
+            return model.parameters['postproc_profile'] 
+        else:
+            raise ValueError(f"No default postproc_profile defined for {experiment.name} or {model.name}")
+
 class ExperimentFactory:
     '''Class containing methods to instantiate an instance of Experiment.
     On particular check that the model and experiment are consistent
@@ -500,6 +523,7 @@ class ConfigManager:
         utilities = self.create_utilities()
         sequencing = self.create_sequencing(machine, setup_params.parameters['sequencer_name'], flow_name, experiment)
 
+        postproc = self.create_postproc(model, experiment, postproc_profile)
         # This is important. Combining the model and experiment configurations, with the experiment
         # values taking precedence in the case of overlap.  
         merged_model_experiment = update(copy.deepcopy(model.parameters),
@@ -509,12 +533,12 @@ class ConfigManager:
         #this should be done more cleanly in postproc object
         #as is, the resolved postproc_profile under merged_model_experiment will be wrong, even though
         #settings are all correct
-        if postproc_profile:
-            postproc = self.create_postproc(postproc_profile)
-        else:
-            # Create the postproc object, depending on the post_proc profile specified in model/experiment
-            postproc_profile = merged_model_experiment.get('postproc_profile')
-            postproc = self.create_postproc(postproc_profile)
+        # if postproc_profile:
+        #     postproc = self.create_postproc(postproc_profile)
+        # else:
+        #     # Create the postproc object, depending on the post_proc profile specified in model/experiment
+        #     postproc_profile = merged_model_experiment.get('postproc_profile')
+        #     postproc = self.create_postproc(postproc_profile)
 
         # Probably a bad idea, and replaced/improved with postproc_profile concept.
         # Merge postproc with experiment postproc if present
@@ -546,9 +570,10 @@ class ConfigManager:
     def create_compiler(self, machine: Machine, compiler_name: str = None) -> Compiler:
         return CompilerFactory.create_from_database(self.db, machine, compiler_name)
 
-    def create_postproc(self, postproc_profile:str) -> PostProcessing:
-        postproc_data = self.db.get_parsed_config('post-processing', postproc_profile)
-        return PostProcessing(parameters=postproc_data)
+    def create_postproc(self, model: Model, experiment: Experiment, postproc_profile:str) -> PostProcessing:
+        # postproc_data = self.db.get_parsed_config('post-processing', postproc_profile)
+        # return PostProcessing(parameters=postproc_data)
+        return PostprocFactory.create_from_database(self.db, model, experiment, postproc_profile)
 
     def create_SetupParams(self, setup_params: Dict, machine: Machine) -> SetupParams:
         if 'sequencer_name' in setup_params:
