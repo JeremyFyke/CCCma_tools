@@ -15,12 +15,13 @@ maestro_canesm_links="${HOME}/.suites/canesm"
 clean_setup_dir=0 # 0 = no, 1 = yes
 clean_temp_dir=0 # 0 = no, 1 = yes
 clean_data_dir=0 # 0 = no, 1 = yes
+use_pattern=0 # 0 = no, 1 = yes
 
 #~~~~~~~~~~~~~~~~~
 # Define functions
 #~~~~~~~~~~~~~~~~~
 function usage(){
-    echo "$(basename $0) [-h] [-s] [-t] [-d] RUNID"
+    echo "$(basename $0) [-h] [-s] [-t] [-d] [-p] RUNID"
     echo "  Delete any combination of temporary run files [-t], run data files [-d], and"
     echo "    the run's local setup directory [-s] (which must exist in the PWD"
     echo "    to be cleaned). Where the temporary run files"
@@ -36,16 +37,18 @@ function usage(){
     echo "        -s : clean local setup directory"
     echo "        -t : clean temp data directory"
     echo "        -d : clean run data directory"
+    echo "        -p : clean all runs with PATTERN"
     echo ""
 }
 
 function parse_args(){
     local _num_args _flag
-    while getopts hstd _flag; do
+    while getopts hstdp _flag; do
         case ${_flag} in
             s) clean_setup_dir=1 ;;
             t) clean_temp_dir=1 ;;
             d) clean_data_dir=1 ;;
+            p) use_pattern=1 ;;
             h) usage; exit 0 ;;
             *) usage; exit 1 ;;
         esac
@@ -53,18 +56,20 @@ function parse_args(){
     shift $(( OPTIND - 1 ))
 
     # Check if no options were processed, then activate temp and data
-    if [ "$OPTIND" -eq 1 ]; then
+    # if [ "$OPTIND" -eq 1 ]; then
+    if [ "$clean_setup_dir" -eq 0 ] && [ "$clean_temp_dir" -eq 0 ] && [ "$clean_data_dir" -eq 0 ]; then
         clean_temp_dir=1
         clean_data_dir=1
     fi
 
     _num_args=$#
-    if (( _num_args != 1 )); then
+    echo $_num_args
+    if (( _num_args != 1 )) && [ "$use_pattern" -eq 0 ]; then
         echo "$(basename $0) expects a single runid at the command line!"
         usage
         exit 1
     fi
-    RUNID=$1
+    RUNID="$1"
 }
 
 function check_env(){
@@ -226,6 +231,23 @@ function delete_legacy_data_directory_template(){
     fi
 }
 
+function get_runids_from_pattern(){
+    # Find all directories containing the pattern in their names
+    pattern=$RUNID
+    DIRECTORY=. 
+    runid_list=()
+
+    while IFS= read -r dir; do
+    runid_list+=("$dir")
+    done < <(find "$DIRECTORY" -type d -name "$pattern")
+
+    echo "Directories containing '$pattern' in $DIRECTORY:"
+    for item in "${runid_list[@]}"; do
+    echo "$item"
+    done
+}
+
+
 #~~~~~~~~~~~~~~
 # Main Program
 #~~~~~~~~~~~~~~
@@ -233,11 +255,14 @@ parse_args $@
 check_env
 determine_target_machines
 if (( clean_temp_dir == 1 )); then
-    clean_run_temp_files
+    echo clean_run_temp_files
 fi
 if (( clean_data_dir == 1 )); then
-    clean_run_data_directories
+    echo clean_run_data_directories
 fi
 if (( clean_setup_dir == 1 )); then
-    clean_run_setup_directory
+    echo clean_run_setup_directory
+fi
+if (( use_pattern == 1 )); then
+    echo use pattern $RUNID
 fi
