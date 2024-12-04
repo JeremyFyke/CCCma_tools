@@ -48,7 +48,7 @@ def validate_timers_config(run_dates: dict):
     and the resulting start and stop times must line up. 
     This essentially means that all of the outer loop dates
     (model_submission_job) must be present in the list of 
-    inner loop dates (model_execution_loop).
+    inner loop dates (model_inner_loop).
 
     Parameters:
         run_dates (dict ) : A dict of run dates, in iso8061 format, with keys
@@ -58,14 +58,14 @@ def validate_timers_config(run_dates: dict):
     """
 
     outer = SimTimeFactory(run_dates, 'model_submission_job')
-    inner = SimTimeFactory(run_dates, 'model_execution_loop')
+    inner = SimTimeFactory(run_dates, 'model_inner_loop')
 
     for chunk in outer.ChunkIndexStart:
         if chunk not in inner.ChunkIndexStart:
-            raise ValueError("Misaligned start dates in model_submission_job and model_execution_loop! " +
+            raise ValueError("Misaligned start dates in model_submission_job and model_inner_loop! " +
                              "Must set model_internal_chunk_size / model_chunk_size to have an integer ratio less than 1.")
     
     for chunk in outer.ChunkIndexStop:
         if chunk not in inner.ChunkIndexStop:
-            raise ValueError("Misaligned stop dates in model_submission_job and model_execution_loop! " +
+            raise ValueError("Misaligned stop dates in model_submission_job and model_inner_loop! " +
                              "Must set model_internal_chunk_size / model_chunk_size to have an integer ratio less than 1.")

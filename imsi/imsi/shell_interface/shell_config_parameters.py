@@ -51,7 +51,7 @@ def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dic
             local_shell_config[f'{component}_CONFIG'] = component_config["config"]
 
     # Use the time_manager module to get detailed timers for insertion into shell_parameters
-    for timer in ['model_submission_job', 'model_execution_loop', 'postproc_submission_job']:
+    for timer in ['model_submission_job', 'model_inner_loop', 'postproc_submission_job']:
         sim_timer = SimTimeFactory(sequencing_config['parameters']['run_dates'], timer)
         tvars = sim_timer.shell_formatted_time_vars()
         local_shell_config.update(tvars)

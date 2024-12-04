@@ -114,9 +114,9 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, for
                        si.shell_timing_vars.generate_timers_config(run_dates, 
                                                                    'model_submission_job'))
 
-    write_shell_script(os.path.join(run_config_path, 'model_execution_loop_start-stop_dates'),
+    write_shell_script(os.path.join(run_config_path, 'model_inner_loop_start-stop_dates'),
                        si.shell_timing_vars.generate_timers_config(run_dates, 
-                                                                   'model_execution_loop'))
+                                                                   'model_inner_loop'))
     
     write_shell_script(os.path.join(run_config_path, 'postproc_submission_job_start-stop_dates'),
                        si.shell_timing_vars.generate_timers_config(run_dates, 
