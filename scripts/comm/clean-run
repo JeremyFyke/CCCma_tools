@@ -21,7 +21,7 @@ use_pattern=0 # 0 = no, 1 = yes
 # Define functions
 #~~~~~~~~~~~~~~~~~
 function usage(){
-    echo "$(basename $0) [-h] [-s] [-t] [-d] [-p] RUNID"
+    echo "$(basename $0) [-h] [-s] [-t] [-d] [-p] RUNID/PATTERN"
     echo "  Delete any combination of temporary run files [-t], run data files [-d], and"
     echo "    the run's local setup directory [-s] (which must exist in the PWD"
     echo "    to be cleaned). Where the temporary run files"
@@ -38,6 +38,9 @@ function usage(){
     echo "        -t : clean temp data directory"
     echo "        -d : clean run data directory"
     echo "        -p : clean all runs with PATTERN"
+    echo ""
+    echo "          NOTE: Make sure when flag '-p' is set you put quotes around PATTERN"
+    echo "          For example, clean-run -p \"test*\" would be all runs beginning with test"
     echo ""
 }
 
@@ -56,20 +59,19 @@ function parse_args(){
     shift $(( OPTIND - 1 ))
 
     # Check if no options were processed, then activate temp and data
-    # if [ "$OPTIND" -eq 1 ]; then
     if [ "$clean_setup_dir" -eq 0 ] && [ "$clean_temp_dir" -eq 0 ] && [ "$clean_data_dir" -eq 0 ]; then
         clean_temp_dir=1
         clean_data_dir=1
     fi
+    RUNID="$1"
 
     _num_args=$#
-    echo $_num_args
-    if (( _num_args != 1 )) && [ "$use_pattern" -eq 0 ]; then
+    if (( _num_args != 1 )); then
         echo "$(basename $0) expects a single runid at the command line!"
+        echo "if '-p' set, wildcard may have expanded to multiple items. Use quotes around PATTERN to avoid this."
         usage
         exit 1
     fi
-    RUNID="$1"
 }
 
 function check_env(){
@@ -233,36 +235,66 @@ function delete_legacy_data_directory_template(){
 
 function get_runids_from_pattern(){
     # Find all directories containing the pattern in their names
-    pattern=$RUNID
-    DIRECTORY=. 
+    # DIRECTORY=$RUNPATH_ROOT/users/$(whoami)/canesm_runs/  # data directory
+    DIRECTORY=. # setup directory
     runid_list=()
 
     while IFS= read -r dir; do
-    runid_list+=("$dir")
-    done < <(find "$DIRECTORY" -type d -name "$pattern")
+        runid_list+=("$(basename "$dir")")
+    done < <(find "$DIRECTORY" -maxdepth 1 -type d -name "$pattern")
 
-    echo "Directories containing '$pattern' in $DIRECTORY:"
-    for item in "${runid_list[@]}"; do
-    echo "$item"
-    done
 }
 
 
 #~~~~~~~~~~~~~~
 # Main Program
 #~~~~~~~~~~~~~~
-parse_args $@
+parse_args "$@"
+if (( use_pattern == 1 )); then
+    pattern="$RUNID"
+    echo use pattern "$pattern"
+    get_runids_from_pattern
+    if [ ${#runid_list[@]} == 0 ]; then
+        echo "This patten does not delete any runs. "
+        usage
+        exit 1
+    fi
+    echo "WARNING: This will be deleting ${#runid_list[@]} runs."
+    echo "The names of the runs you are deleting are as follows:"
+    for item in "${runid_list[@]}"; do
+        echo - "$item"
+    done
+    read -p "Do you want to proceed with deletion? (y/[n]) " -r 
+    if  [[ $REPLY =~ ^[Yy]$ ]] ; then
+        check_env
+        determine_target_machines
+        for item in "${runid_list[@]}"; do
+            RUNID=$item
+            echo deleting run "$RUNID"
+            if (( clean_temp_dir == 1 )); then
+                clean_run_temp_files
+            fi
+            if (( clean_data_dir == 1 )); then
+                clean_run_data_directories
+            fi
+            if (( clean_setup_dir == 1 )); then
+                clean_run_setup_directory
+            fi
+        done
+    else
+        echo "Aborting deletion"
+    fi
+else
 check_env
 determine_target_machines
+
 if (( clean_temp_dir == 1 )); then
-    echo clean_run_temp_files
+        clean_run_temp_files
 fi
 if (( clean_data_dir == 1 )); then
-    echo clean_run_data_directories
+        clean_run_data_directories
 fi
 if (( clean_setup_dir == 1 )); then
-    echo clean_run_setup_directory
+        clean_run_setup_directory
 fi
-if (( use_pattern == 1 )); then
-    echo use pattern $RUNID
 fi
