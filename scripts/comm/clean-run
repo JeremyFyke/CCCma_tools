@@ -252,7 +252,6 @@ function get_runids_from_pattern(){
 parse_args "$@"
 if (( use_pattern == 1 )); then
     pattern="$RUNID"
-    echo use pattern "$pattern"
     get_runids_from_pattern
     if [ ${#runid_list[@]} == 0 ]; then
         echo "This patten does not delete any runs. "
