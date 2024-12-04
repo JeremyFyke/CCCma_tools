@@ -16,7 +16,7 @@ import json
 import sys
 import os
 from imsi.tools.time_manager.cftime_utils import _parse_iso8601_with_reso, get_date_type
-from imsi.tools.time_manager.time_manager import Duration, SimTimer
+from imsi.tools.time_manager.time_manager import SimDuration, SimTimer
 from datetime import timedelta
 
 """

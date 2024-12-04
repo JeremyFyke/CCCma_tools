@@ -5,8 +5,6 @@ from typing import List, Tuple, Type
 from datetime import timedelta
 import isodate
 import re
-import pdb #remove later
-#from imsi.tools.time_manager.cftime_utils import parse_time
 
 ############################################################
 # Durations allowed by IMSI
@@ -62,7 +60,7 @@ class SimStopDateTime(SimDateTime):
         self.time = cftime_utils.parse_time(self.time_string, self.cftime_calendar, date_type='end')
 
 
-class Duration:
+class SimDuration:
     def __init__(self, user_string: str):
         self.str = user_string
       
@@ -138,7 +136,7 @@ class SimTimer:
         self.date_prefix = date_prefix
         self.chunk_prefix = chunk_prefix
         self.chunk_size_str = chunk_duration
-        self.ChunkDuration = Duration(chunk_duration)
+        self.ChunkDuration = SimDuration(chunk_duration)
         (self.ChunkIndexStart, 
         self.ChunkIndexStop) = self._generate_job_start_end_date_lists(self.start,
                                                                 self.stop, 
@@ -160,7 +158,7 @@ class SimTimer:
     def get_chunk_by_index(self, index):
         return (self.ChunkIndexStart[index], self.ChunkIndexStop[index])
     
-    def _generate_job_start_end_date_lists(self, start: cftime.datetime, end: cftime.datetime, duration: Duration, periods = None, adjust_start = True):
+    def _generate_job_start_end_date_lists(self, start: cftime.datetime, end: cftime.datetime, duration: SimDuration, periods = None, adjust_start = True):
         start_times = [start]
         # stop_times = [start - timedelta(seconds=1)]  #RD: not sure if this needs to be here 
         stop_times = [start + duration.duration - timedelta(seconds=1)]
