@@ -260,7 +260,7 @@ def date_start_duration_to_cftime(start_date_str, duration_str, calendar="gregor
     """
 
     start_date_cftime, reso = _parse_iso8601_with_reso(get_date_type(calendar), start_date_str)
-    duration = Duration(duration_str)
+    duration = SimDuration(duration_str)
 
     stop_date_cftime = start_date_cftime + duration.duration - timedelta(seconds=1)   
     restart_date_cftime = start_date_cftime - timedelta(seconds=1)
