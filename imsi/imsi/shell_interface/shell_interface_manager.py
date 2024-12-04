@@ -108,11 +108,12 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, for
     os.chmod(output_path, st.st_mode | stat.S_IEXEC)
 
     # 8. Write timing files
+    si.shell_timing_vars.validate_timers_config(run_dates)
+
     write_shell_script(os.path.join(run_config_path, 'model_submission_job_start-stop_dates'),
                        si.shell_timing_vars.generate_timers_config(run_dates, 
                                                                    'model_submission_job'))
 
-    
     write_shell_script(os.path.join(run_config_path, 'model_execution_loop_start-stop_dates'),
                        si.shell_timing_vars.generate_timers_config(run_dates, 
                                                                    'model_execution_loop'))

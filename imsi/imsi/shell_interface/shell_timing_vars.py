@@ -40,3 +40,32 @@ def generate_timers_config(run_dates: dict, timer_name: str) -> dict:
         restart_time=start_time - timedelta(seconds=1)
         timeliststr.append(f"{restart_time.isoformat(timespec='seconds')},{start_time.isoformat(timespec='seconds')},{stop_time.isoformat(timespec='seconds')}")
     return timeliststr  
+
+def validate_timers_config(run_dates: dict):
+    """
+    Validate the model timers supplied by the IMSI config json. 
+    model_internal_chunk_size must be less than model_chunk_size 
+    and the resulting start and stop times must line up. 
+    This essentially means that all of the outer loop dates
+    (model_submission_job) must be present in the list of 
+    inner loop dates (model_execution_loop).
+
+    Parameters:
+        run_dates (dict ) : A dict of run dates, in iso8061 format, with keys
+                            [run_, run_segment]_[start,stop]_date, and keys
+                            for model_chunk_size, model_internal_chunk_size
+                            and postproc_chunk_size.
+    """
+
+    outer = SimTimeFactory(run_dates, 'model_submission_job')
+    inner = SimTimeFactory(run_dates, 'model_execution_loop')
+
+    for chunk in outer.ChunkIndexStart:
+        if chunk not in inner.ChunkIndexStart:
+            raise ValueError("Misaligned start dates in model_submission_job and model_execution_loop! " +
+                             "Must set model_internal_chunk_size / model_chunk_size to have an integer ratio less than 1.")
+    
+    for chunk in outer.ChunkIndexStop:
+        if chunk not in inner.ChunkIndexStop:
+            raise ValueError("Misaligned stop dates in model_submission_job and model_execution_loop! " +
+                             "Must set model_internal_chunk_size / model_chunk_size to have an integer ratio less than 1.")
