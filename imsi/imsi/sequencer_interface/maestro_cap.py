@@ -48,7 +48,7 @@ from xml.etree import ElementTree
 from imsi.config_manager.config_manager import Configuration
 from imsi.utils.general import parse_memory_string_to_bytes, _get_memory_unit_factors_to_bytes
 from imsi.utils.nml_tools import update_env_file
-from imsi.tools.time_manager.time_manager import SimulationTime, SimTimeFactory
+from imsi.tools.time_manager.time_manager import SimTimeFactory
 from imsi.sequencer_interface.sequencers import Sequencer
 
 _exec_requirements = [

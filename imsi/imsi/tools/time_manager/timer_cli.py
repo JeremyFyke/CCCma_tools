@@ -76,8 +76,8 @@ def shell_timer_file_from_tracker(chunk_file, tracking_file, timer_name, prefix,
     click.echo(f"Environment variables written to {output_file}.")
 
 @chunk_manager.command()
-@click.argument('isostr', type=str)  #convert to options for clarity
-@click.argument('chunk_delta', type=str)
+@click.option('--isostr', type=str, required=True, help="Date string in iso8601 format")  #convert to options for clarity
+@click.option('--chunk_delta', type=str, required=True, help="Duration string in iso8601 format")
 @click.option('--prefix', required=True, help="Prefix for environment variables.")
 @click.option('--output-file', required=True, type=click.Path(), help="Path to the output shell file.")
 @click.option('--calendar', default="noleap", help="Calendar system for cftime (e.g., 'gregorian', 'noleap', '360_day').")
@@ -100,8 +100,7 @@ def shell_timer_file_from_iso8601(isostr, chunk_delta, prefix, output_file, cale
 @click.option('--calendar', default="noleap", help="Calendar system for cftime (e.g., 'gregorian', 'noleap', '360_day').")
 def shell_timer_file_from_index(start_time, stop_time, chunk_size, loop_index, prefix, output_file, calendar):
     """
-    Take the current loop index and segment environment variables to produce a string of
-    the current time in iso8601 format. 
+    Create a shell file with environment variables based on start/stop dates, chunk size, and loop index
 
     Primarily used for Maestro sequencer.
     """

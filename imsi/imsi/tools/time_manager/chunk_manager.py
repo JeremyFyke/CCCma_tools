@@ -196,28 +196,16 @@ def parse_cftime(date_string, calendar):
         parsed, _ = _parse_iso8601_with_reso(get_date_type(calendar), date_string)
         return parsed
 
-def segment_num_chunks_to_cftime_try1(start_date_str, stop_date_str, num_chunks, loop_index, calendar):
-    """
-    Calculate current dates from segment dates, number of chunks, and loop index.
-    Return in cftime object format.
-    """
-    #Need to test some scenarios and add error handling!
-
-    start_date_cf = parse_cftime(start_date_str, calendar)
-    stop_date_cf = parse_cftime(stop_date_str, calendar)
-
-    chunk_time_delta = (stop_date_cf + timedelta(seconds=1) - start_date_cf) / num_chunks
-
-    current_start_date = start_date_cf + (loop_index-1) * chunk_time_delta
-    current_stop_date = current_start_date + chunk_time_delta - timedelta(seconds=1)
-    current_restart_date = current_start_date - timedelta(seconds=1)
-
-    return current_restart_date, current_start_date, current_stop_date
-
 def segment_chunk_size_to_cftime(start_date_str, stop_date_str, chunk_size, loop_index, calendar):
     """
-    Calculate current dates from segment dates, number of chunks, and loop index.
+    Calculate current dates from segment dates, chunk size, and loop index.
     Return in cftime object format.
+
+    :param start_date_str: Date string in format YYYY-MM-DDTHH:MM:SS (ISO 8601)
+    :param stop_dat_str: Date string in format YYYY-MM-DDTHH:MM:SS (ISO 8601)
+    :param chunk_size: Duration string in format PnYnMnDTnHnMnS (ISO 8601)
+    :param loop_index: Integer index of the desired chunk
+    :param calendar: Calendar system for cftime (e.g., "gregorian", "noleap", "360_day")
     """
 
     sim_timer = SimTimer.from_iso('job', start_date_str, stop_date_str, chunk_size, 
@@ -235,9 +223,9 @@ def date_strings_to_cftime(restart_date_str, start_date_str, stop_date_str, cale
     The restart, start, and stop dates are expected in ISO 8601 format but are processed using `cftime`
     to handle a wide range of calendar systems.
     
-    :param restart_date: Date string in format YYYY-MM-DDTHH:MM:SS (ISO 8601)
-    :param start_date: Date string in format YYYY-MM-DDTHH:MM:SS (ISO 8601)
-    :param stop_date: Date string in format YYYY-MM-DDTHH:MM:SS (ISO 8601)
+    :param restart_date_str: Date string in format YYYY-MM-DDTHH:MM:SS (ISO 8601)
+    :param start_date_str: Date string in format YYYY-MM-DDTHH:MM:SS (ISO 8601)
+    :param stop_date_str: Date string in format YYYY-MM-DDTHH:MM:SS (ISO 8601)
     :param calendar: Calendar system for cftime (e.g., "gregorian", "noleap", "360_day")
     """
 
@@ -254,8 +242,8 @@ def date_start_duration_to_cftime(start_date_str, duration_str, calendar="gregor
     The date and duration are expected in ISO 8601 format but are processed using `cftime`
     to handle a wide range of calendar systems.
     
-    :param start_date: Date string in format YYYY-MM-DDTHH:MM:SS (ISO 8601)
-    :param duration: Duration string in format PnYnMnDTnHnMnS (ISO 8601)
+    :param start_date_str: Date string in format YYYY-MM-DDTHH:MM:SS (ISO 8601)
+    :param duration_str: Duration string in format PnYnMnDTnHnMnS (ISO 8601)
     :param calendar: Calendar system for cftime (e.g., "gregorian", "noleap", "360_day")
     """
 

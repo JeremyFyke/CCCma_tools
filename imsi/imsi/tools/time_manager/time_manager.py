@@ -23,6 +23,7 @@ import re
 # the third from Mar 1 to Mar 31, etc. With P1M, however,
 # each segment will start on the 15th of the month.
 # Not all sequencers have this behavior enabled at present.
+# The above should be added to IMSI documentation and schema.
 
 @dataclass
 class SimDateTime:
@@ -84,6 +85,11 @@ class SimDuration:
             self.adjust_start = False
 
 class SimStartStop:
+    """
+    Class for start and stop data for the run and run segment.
+    Does not contain chunk information, as it is used in different
+    contexts. 
+    """
     def __init__(self, calendar: str, run_start: str, run_stop: str,
                  run_segment_start: str, run_segment_stop):
 
@@ -96,7 +102,7 @@ class SimStartStop:
     @classmethod
     def from_kwargs(cls, **kwargs):
         '''
-        Instantiate SimStarStop instance from KW args
+        Instantiate SimStartStop instance from KW args
         '''
         calendar = kwargs.get('calendar', 'noleap')
 
@@ -160,7 +166,6 @@ class SimTimer:
     
     def _generate_job_start_end_date_lists(self, start: cftime.datetime, end: cftime.datetime, duration: SimDuration, periods = None, adjust_start = True):
         start_times = [start]
-        # stop_times = [start - timedelta(seconds=1)]  #RD: not sure if this needs to be here 
         stop_times = [start + duration.duration - timedelta(seconds=1)]
 
         if duration.adjust_start:
@@ -173,16 +178,13 @@ class SimTimer:
             # Generate exactly 'periods' number of times
             for _ in range(periods):
                 start_times.append(next(time_gen))
-            end_time_tmp = next(time_gen) - timedelta(seconds=1)
         elif end is not None:
             # Generate times until the end_time is reached
             for current_time, prev_stop_time in time_gen:
-                #print(current_time, end)
                 if current_time > end:
                     break
                 start_times.append(current_time)
                 stop_times.append(prev_stop_time)
-            end_time_tmp = end
         else:
             raise ValueError("Either 'end_time' or 'periods' must be specified.")
 
@@ -201,14 +203,25 @@ class SimTimer:
         multiplier = int(self.ChunkDuration.duration.months)
         formatted_time_vars[f'{self.chunk_prefix}_size_months'.upper()] = multiplier
 
+        # Add chunk size string to environment 
+        # This is needed to compute correct date from a loop index (e.g. in Maestro)
         formatted_time_vars[f'{self.chunk_prefix}_size'] = self.chunk_size_str
 
         return formatted_time_vars
 
 def SimTimeFactory(run_dates: dict, timer_name: str):
-    #special function for generating specific well-known run timers
-    #overlays SimTimer and selects the correct run_dates based on argument
+    """
+    Special function for generating specific well-known run timers
+    Overlays SimTimer and selects the correct run_dates based on argument
 
+    Parameters:
+        run_dates (dict): dictionary of run start/stop times and chunk sizes
+        timer_name (str): for now, only "model_submission_job", 
+                                        "model_inner_loop",
+                                        "postproc_submission_job"
+    """
+
+    #maps timer_name to variable prefixes in run_dates
     timer_map = {  'model_submission_job'   : {'date_prefix': 'run_segment',
                                                'chunk_prefix': 'model_chunk'},
                    'model_inner_loop'       : {'date_prefix': 'run_segment',
@@ -231,12 +244,9 @@ def time_interval_generator(start_time, duration):
     """
     Generator that yields cftime objects, starting from `start_time`, and
     increments by `duration` each time it's called.
-
-    Distinct from above in that it takes a string duration and calls
-    apply_duration, which allows iterating months and years instead of days
     
     :param start_time: A cftime object representing the starting time
-    :param duration: string from IMSI json 
+    :param duration: isodate duration object
     """
     current_time = start_time
 

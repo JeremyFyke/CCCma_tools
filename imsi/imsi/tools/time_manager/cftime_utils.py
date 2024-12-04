@@ -11,7 +11,6 @@ import cftime
 import re
 from datetime import timedelta
 from typing import Tuple
-import pdb  #remove later
 
 # Possibly replacable with xarray.coding.to_cftime_datetime, but that does not have start/end logic.
 def parse_time(time_str: str, cftime_calendar:cftime.datetime, date_type: str = 'start') -> cftime.datetime:
@@ -31,13 +30,13 @@ def parse_time(time_str: str, cftime_calendar:cftime.datetime, date_type: str = 
     the end of the period. 
 
     Examples:
-        _parse_time('2016-01', cftime_calendar=cftime.DatetimeNoLeap, date_type='start)
+        parse_time('2016-01', cftime_calendar=cftime.DatetimeNoLeap, date_type='start)
             cftime.DatetimeNoLeap(2016, 1, 1, 0, 0, 0, 0, has_year_zero=True)
 
-        _parse_time('2016-01', cftime_calendar=cftime.DatetimeNoLeap, date_type='end)
+        parse_time('2016-01', cftime_calendar=cftime.DatetimeNoLeap, date_type='end)
             cftime.DatetimeNoLeap(2016, 1, 31, 23, 59, 59, 999999, has_year_zero=True)
         
-        _parse_time('2016-01-15 16:00', cftime_calendar=cftime.DatetimeNoLeap)
+        parse_time('2016-01-15 16:00', cftime_calendar=cftime.DatetimeNoLeap)
             cftime.DatetimeNoLeap(2016, 1, 15, 16, 0, 0, 0, has_year_zero=True)
     """
     if not time_str:
@@ -94,24 +93,8 @@ def adjust_start_date(start, duration) -> cftime.datetime:
         cftime_utils.adjust_start_date(cftime.DatetimeNoLeap(2016,1,14,16,00), '1D')
             cftime.DatetimeNoLeap(2016, 1, 14, 0, 0, 0, 0, has_year_zero=True)            
     '''
-    # _, base_freq = parse_frequency(freq)
-    # pdb.set_trace()
-    base_freq = duration.unit
 
-    #with freq = an isodate object
-    # if freq.years > 0:  #enforce year start condition
-    #     if freq.months > 0 or freq.tdelta != timedelta(0):
-    #         raise ValueError(f"Cannot set chunk duration {freq} and enforce year start conditions. Must use only whole year durations.")
-    #     else: 
-    #         base_freq = 'YS'
-    # elif freq.years == 0 and freq.months > 0:
-    #     if freq.tdelta != timedelta(0):
-    #         raise ValueError(f"Cannot set chunk duration {freq} and enforce month start conditions. Must use only whole month durations.")
-    #     else:
-    #         base_freq = 'MS'  #enforce month start condition
-    # else: 
-    #     #this just has to be one of the options that changes nothing, since real time units are respected
-    #     base_freq = 'S'
+    base_freq = duration.unit
     
     #some of the units follow xarray conventions, and some also are deprecated in xarray
     date_attrs = {
@@ -127,88 +110,6 @@ def adjust_start_date(start, duration) -> cftime.datetime:
         return start.replace(**date_attrs[base_freq])
     except KeyError:
         raise ValueError(f"Frequency '{base_freq}' is not supported.")
-
-def change_year(start, delta_year):
-    return start.replace(year=start.year + delta_year)
-
-def change_month(start, delta_month):
-    #todo: add check on day of month to make sure we're not over daysinmonth
-    #will need to create a temporary cftime object for that with day = 1
-    current_month = start.month
-
-    if current_month + delta_month > 12:
-        #need to increment the year
-        delta_year = int((current_month + delta_month)/12)
-        new_year = change_year(start, delta_year)
-
-        new_month = (new_year.month + delta_month)%12
-
-        #may not be necessary!? only if we get rid of adjust_start_date
-        #need to check that we don't overrun the day in the month
-        day_tmp = new_year.day
-        #temporarily set day = 1 to check number of days in month
-        new = new_year.replace(month=new_month, day=1)
-        if day_tmp > new.daysinmonth:
-            day_tmp = new.daysinmonth 
-
-        return new.replace(day=day_tmp)
-
-    elif current_month + delta_month <= 0:
-        #need to decrease the year
-        delta_year = int((1+delta_month)/12) - 1
-        new_year = change_year(start, delta_year)
-
-        delta_month = delta_month%12
-        return new_year.replace(month=current_month + delta_month)
-
-    else:
-        #may not be necessary!? only if we get rid of adjust_start_date
-        #need to check that we don't overrun the day in the month
-        day_tmp = start.day
-        #temporarily set day = 1 to check number of days in month
-        new = start.replace(day=1, month=current_month + delta_month)
-
-        if day_tmp > new.daysinmonth:
-            day_tmp = new.daysinmonth 
-
-        return new.replace(day=day_tmp)
-
-def change_day(start, delta_day):
-    return start + timedelta(days=delta_day)
-
-def apply_duration(start, duration):
-
-    num, unit = parse_frequency(duration)
-
-    #some of the units follow xarray conventions, and some also are deprecated in xarray
-    unit_mapping = {
-        'YS': 'year',
-        'MS': 'month',
-        'D': 'days',
-        'H': 'hours',
-        'h': 'hours',
-        'T': 'minutes',
-        'min': 'minutes',
-        'm': 'minutes',
-        'S': 'seconds',
-        's': 'seconds'
-    }
-
-    #current_value = getattr(start,u nit_mapping[unit])
-
-    #use special functions above to change year and month,
-    #otherwise, can use timedelta
-   
-    if unit == 'YS':
-        new = change_year(start, num)
-    elif unit == 'MS':
-        new = change_month(start, num)
-    else:
-        td_args = { unit_mapping[unit]: num }
-        new = start + timedelta(**td_args)    
-
-    return new
-
 
 # Function below are borrowed from xarray, specifically 
 # xarray.coding.cftime_range, cftimeindex, times
