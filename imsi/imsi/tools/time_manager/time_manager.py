@@ -202,6 +202,8 @@ class SimTimer:
         # Need to assess where this is needed and if there's another way
         multiplier = int(self.ChunkDuration.duration.months)
         formatted_time_vars[f'{self.chunk_prefix}_size_months'.upper()] = multiplier
+        # Should probably replace this^^ with some parsing and calculation of the 
+        # string variable below VV
 
         # Add chunk size string to environment 
         # This is needed to compute correct date from a loop index (e.g. in Maestro)
