@@ -21,11 +21,9 @@ for index in $(seq 1 $inner_loop_count); do
     # Check if the chunk dates fall within the job start and stop dates, and if so proceed
     #if is_within_range "$job_start_date" "$chunk_start_date" "start" && is_within_range "$chunk_stop_date" "$job_stop_date" "stop"; then
     
-    source /home/rrd001/venvs/time-man/bin/activate   #replace with canned env later or some other way to load/set venv
-    imsi chunk-manager shell-timer-file-from-index --start-time=$job_start_date --stop-time=$job_stop_date \
+    with_venv "$IMSI_VENV" imsi chunk-manager shell-timer-file-from-index --start-time=$job_start_date --stop-time=$job_stop_date \
                       --chunk-size=$model_internal_chunk_size --loop-index=$index --prefix="inner_loop" --output-file="inner_loop_time_params" 
     source inner_loop_time_params
-    deactivate
     
     echo "Processing inner loop: $inner_loop_start_date to $inner_loop_stop_date"
     

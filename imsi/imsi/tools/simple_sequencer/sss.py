@@ -131,7 +131,7 @@ class SimpleShellSequencer:
             "cd $IMSI_SCRATCH\n\n",   
 
             # Parse timers for this job, and set appropriate shell variables
-            f'with_venv "$IMSI_VENV" imsi chunk-manager shell-timer-file '
+            f'with_venv "$IMSI_VENV" imsi chunk-manager shell-timer-file-from-tracker '
             f"--chunk-file {sequencing_dates_file} "
             f"--tracking-file {tracking_file} --timer-name {time_counter} "
             f"--prefix 'job' "
