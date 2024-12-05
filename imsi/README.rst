@@ -46,7 +46,7 @@ Basic usage
     #
     # Setup a CanESM5.1 p1 CMIP6 piControl run
     imsi setup --repo=https://gitlab.com/cccma/canesm --ver=develop_canesm --exp=cmip6-piControl --model=canesm51_p1 --runid=imsi-test
-    imsi build  # compile executables 
-    ./save_restart_files.sh
-    imsi submit # submit the run
+    imsi build          # compile executables
+    imsi save-restarts  # save desired restarts
+    imsi submit         # submit the run
 
