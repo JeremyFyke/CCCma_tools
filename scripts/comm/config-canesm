@@ -288,6 +288,9 @@ function config_agcm_classic_settings(){
     # Set the runtime options for changed settings in the CLASSIC runmodes.
 
     mod_nl classic_settings dofire         \
+                            fracSnowParam  \
+                            ZSNMIN         \
+                            turbationON    \
                             transientPOPD  \
                             fixedYearPOPD  \
                             PFTCompetition \
