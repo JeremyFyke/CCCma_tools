@@ -110,7 +110,6 @@ def resolve_inheritance(configs, selected_config, config_hierarchy):
     """
 
     config = configs[selected_config]
-    config['name'] = selected_config
   
     if 'inherits_from' in config and config['inherits_from']:
         parent_configs = config['inherits_from']
