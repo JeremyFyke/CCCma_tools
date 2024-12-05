@@ -385,7 +385,8 @@ class SequencingFactory:
 
 class PostprocFactory:
     '''Class containing methods to instantiate an instance of Postprocessing.
-    Like for machines, several parsing functions are required and encapsulated here.
+    Fetch default from Experiment object (preferred) or Model object (backup)
+    if postproc is not set by the user. 
     '''
     @staticmethod
     def create_from_database(db: ConfigDatabase, model: Model, experiment: Experiment, postproc_name: str = None):
@@ -522,36 +523,12 @@ class ConfigManager:
         setup_params = self.create_SetupParams(setup_params, machine) # improvable
         utilities = self.create_utilities()
         sequencing = self.create_sequencing(machine, setup_params.parameters['sequencer_name'], flow_name, experiment)
-
         postproc = self.create_postproc(model, experiment, postproc_profile)
+
         # This is important. Combining the model and experiment configurations, with the experiment
         # values taking precedence in the case of overlap.  
         merged_model_experiment = update(copy.deepcopy(model.parameters),
                                          copy.deepcopy(experiment.parameters))
-
-        #below, quick and dirty way of setting postproc from cmd line or setting postproc default 
-        #this should be done more cleanly in postproc object
-        #as is, the resolved postproc_profile under merged_model_experiment will be wrong, even though
-        #settings are all correct
-        # if postproc_profile:
-        #     postproc = self.create_postproc(postproc_profile)
-        # else:
-        #     # Create the postproc object, depending on the post_proc profile specified in model/experiment
-        #     postproc_profile = merged_model_experiment.get('postproc_profile')
-        #     postproc = self.create_postproc(postproc_profile)
-
-        # Probably a bad idea, and replaced/improved with postproc_profile concept.
-        # Merge postproc with experiment postproc if present
-        #if 'post-processing' in merged_model_experiment:
-        #    postproc.parameters = update(copy.deepcopy(postproc.parameters),
-        #                                    copy.deepcopy(merged_model_experiment['post-processing']))
-
-        # This is almost certainly a bad idea too. Maybe a sequencing baseflow could be
-        # specified in experiment? Gets tricky due to dimensions with machines / sequencers etc.
-        # Merge sequencing with experiment sequencing if present
-        #if 'sequencing' in merged_model_experiment:
-        #    sequencing.parameters = update(copy.deepcopy(sequencing.parameters),
-        #                                   copy.deepcopy(merged_model_experiment['sequencing']))
 
         return Configuration(merged_model_experiment, machine, compiler, postproc,
                              setup_params, utilities, sequencing)

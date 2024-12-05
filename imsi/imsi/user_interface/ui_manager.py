@@ -158,7 +158,6 @@ def set_selections(parm_file=None, selections=None, options=None, force=False):
         # selections are few bu options possibly many.
         # This is updating the ._config dict in place
         updated_setup_params = update(updated_setup_params, file_values)
-
     if selections:
         values = parse_vars(selections)
         print(values)
