@@ -48,30 +48,6 @@ def cli(ctx, force, log):
     https://imsi.readthedocs.io/en/latest/readme.html
     """
     ctx.ensure_object(dict)
-
-    src_dir_exempt_cmds = ["setup", "ensemble", "chunk-manager"]
-    is_user_in_setup_dir = Path("./src").exists()
-    is_work_dir_env_set = os.getenv("WRK_DIR") is not None
-    is_exempt_cmd = ctx.invoked_subcommand in src_dir_exempt_cmds
-
-    if is_work_dir_env_set and not (Path(os.getenv("WRK_DIR")) / "src").exists():
-        raise ValueError(
-            f"⚠️  $WRK_DIR = {os.getenv('WRK_DIR')} is not a valid imsi directory. Please check the path and try again."
-        )
-
-    if not any([is_user_in_setup_dir, is_work_dir_env_set, is_exempt_cmd]):
-        raise ValueError(
-            "⚠️  src directory not found! This is likely caused by:\n"
-            "1. You are not currently in your setup directory or one hasn't been created.\n"
-            "    or \n"
-            "2. The environment variable WRK_DIR is not set to the correct directory."
-        )
-
-    if is_work_dir_env_set and is_user_in_setup_dir:
-        warnings.warn(
-            f"\n\n**WARNING**: Both WRK_DIR and src directory found. Defaulting to src at {Path('.').resolve()}\n"
-        )
-
     ctx.obj["FORCE"] = force
     ctx.obj["LOG"] = log
 

@@ -9,6 +9,7 @@ from typing import Dict
 import subprocess
 from pathlib import Path
 
+
 def save_run_specific_configuration(configuration: cm.Configuration):
     """
     Utility function that implements the convention the imsi_configuration_${runid}.json is
@@ -63,7 +64,8 @@ def build_run_config_on_disk(
 
     # Do other config hooks (only if constraints are met as defined in current
     # config, which will be checked via call_hooks)
-    call_hooks(configuration, 'config')
+    call_hooks(configuration, "config")
+
 
 def load_run_config() -> cm.Configuration:
     """Try to load a imsi_configuation_{runid}.json either from $WRK_DIR if it exists, or if not, try the local path
@@ -318,7 +320,8 @@ def save_restarts():
     """Execute the save restarts script"""
     # check if the script exists
     if Path("./save_restart_files.sh").exists():
-        subprocess.Popen(["./save_restart_files.sh"])
+        p = subprocess.Popen(["./save_restart_files.sh"])
+        p.wait()
     else:
         raise FileNotFoundError(
             "Could not find the save_restart_files.sh script. Are you in the correct directory?"
