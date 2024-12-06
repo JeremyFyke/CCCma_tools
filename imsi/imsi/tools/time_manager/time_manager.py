@@ -166,12 +166,14 @@ class SimTimer:
     
     def _generate_job_start_end_date_lists(self, start: cftime.datetime, end: cftime.datetime, duration: SimDuration, periods = None, adjust_start = True):
         start_times = [start]
-        stop_times = [start + duration.duration - timedelta(seconds=1)]
 
         if duration.adjust_start:
             adjusted_start = cftime_utils.adjust_start_date(start, duration)
         else:
             adjusted_start = start
+
+        stop_times = [adjusted_start + duration.duration - timedelta(seconds=1)]
+
         time_gen = time_interval_generator(adjusted_start, duration.duration)
 
         if periods is not None:  #RD: I think this can be safely removed, if we are requiring users to enter an iso8601 duration
@@ -200,7 +202,18 @@ class SimTimer:
         formatted_time_vars= {f'number_of_{self.chunk_prefix}s': self.NumChunks}
 
         # Need to assess where this is needed and if there's another way
-        multiplier = int(self.ChunkDuration.duration.months)
+        # The variables created here are only used in the archive_run_files task
+        # There is the assumption that the model will create history/restarts
+        # labeled by month. This will fail if using units smaller than 1 month
+        try:
+            multiplier = int(self.ChunkDuration.duration.months)
+            if int(self.ChunkDuration.duration.years):
+                multiplier += int(self.ChunkDuration.duration.years*12)
+        except:
+            multiplier = 1
+            # raise ValueError('Currently, chunk sizes must be at least one month (P1M)')
+        if multiplier == 0:
+            raise ValueError(f'Number of months for {self.chunk_prefix} = 0')
         formatted_time_vars[f'{self.chunk_prefix}_size_months'.upper()] = multiplier
         # Should probably replace this^^ with some parsing and calculation of the 
         # string variable below VV
@@ -287,21 +300,23 @@ def format_time_vars(time_dict: dict) -> dict:
 def example_usage():
     run_dates = {
         'run_segment_start_time': '6000-01',
-        'run_segment_stop_time': '6001-01-01',
-        'model_chunk_size': '1MS',
-        'postproc_chunk_size': '12MS'
+        'run_segment_stop_time': '6001-12-31',
+        'model_chunk_size': 'P1MS',
+        'postproc_chunk_size': 'P12MS'
     }
-    run_segement_timer = SimTimer.from_iso('run_segement_timer',
+    run_segment_timer = SimTimer.from_iso('run_segment_timer',
                                            run_dates['run_segment_start_time'],
                                            run_dates['run_segment_stop_time'],
-                                           run_dates['model_chunk_size'])
+                                           run_dates['model_chunk_size'],
+                                           'run_segment', 'model_chunk')
     postproc_timer = SimTimer.from_iso('postproc_timer',
                                            run_dates['run_segment_start_time'],
                                            run_dates['run_segment_stop_time'],
-                                           run_dates['postproc_chunk_size'])
-    print(run_segement_timer.name, ':', run_segement_timer.NumChunks, run_segement_timer.start, run_segement_timer.stop)
+                                           run_dates['postproc_chunk_size'],
+                                           'run_segment', 'model_chunk')
+    print(run_segment_timer.name, ':', run_segment_timer.NumChunks, run_segment_timer.start, run_segment_timer.stop)
     print(postproc_timer.name, ':', postproc_timer.NumChunks, postproc_timer.start, postproc_timer.stop)
     print(postproc_timer.ChunkIndexStart)
-
+    print(postproc_timer.ChunkIndexStop)
 if __name__ == '__main__':
    example_usage()

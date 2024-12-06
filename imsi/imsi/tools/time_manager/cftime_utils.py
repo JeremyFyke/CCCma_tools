@@ -264,27 +264,27 @@ def _parsed_string_to_bounds(date_type, resolution, parsed):
     if resolution == "year":
         return (
             date_type(parsed.year, 1, 1),
-            date_type(parsed.year + 1, 1, 1) - timedelta(microseconds=1),
+            date_type(parsed.year + 1, 1, 1) - timedelta(seconds=1),
         )
     elif resolution == "month":
         if parsed.month == 12:
-            end = date_type(parsed.year + 1, 1, 1) - timedelta(microseconds=1)
+            end = date_type(parsed.year + 1, 1, 1) - timedelta(seconds=1)
         else:
             end = date_type(parsed.year, parsed.month + 1, 1) - timedelta(
-                microseconds=1
+                seconds=1
             )
         return date_type(parsed.year, parsed.month, 1), end
     elif resolution == "day":
         start = date_type(parsed.year, parsed.month, parsed.day)
-        return start, start + timedelta(days=1, microseconds=-1)
+        return start, start + timedelta(days=1, seconds=-1)
     elif resolution == "hour":
         start = date_type(parsed.year, parsed.month, parsed.day, parsed.hour)
-        return start, start + timedelta(hours=1, microseconds=-1)
+        return start, start + timedelta(hours=1, seconds=-1)
     elif resolution == "minute":
         start = date_type(
             parsed.year, parsed.month, parsed.day, parsed.hour, parsed.minute
         )
-        return start, start + timedelta(minutes=1, microseconds=-1)
+        return start, start + timedelta(minutes=1, seconds=-1)
     elif resolution == "second":
         start = date_type(
             parsed.year,
@@ -294,7 +294,9 @@ def _parsed_string_to_bounds(date_type, resolution, parsed):
             parsed.minute,
             parsed.second,
         )
-        return start, start + timedelta(seconds=1, microseconds=-1)
+        #return start, start + timedelta(seconds=1, microseconds=-1)
+        #currently we don't support sub-second units, so start = end when specifying down to the second
+        return start, start
     else:
         raise KeyError
 
