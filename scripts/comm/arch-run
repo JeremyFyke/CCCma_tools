@@ -339,7 +339,6 @@ def archive_rundirs(runid, setup_dir, archname, archproj, delete=False, store_da
     """
     # get location of code/source directory
     ccrnsrc_dir = get_ccrnsrc(setup_dir)
-    run_src_dir = os.path.dirname(ccrnsrc_dir)
 
     # tar up setup and source/code directories
     setup_tarf  = "{0}-setup.tar".format(runid)
@@ -391,7 +390,6 @@ def archive_rundirs(runid, setup_dir, archname, archproj, delete=False, store_da
     # removed run directories if desired
     if delete:
         shutil.rmtree(setup_dir)
-        shutil.rmtree(run_src_dir)
         if store_data:
             data_dir = save_data_files(runid)
             shutil.rmtree(data_dir)
