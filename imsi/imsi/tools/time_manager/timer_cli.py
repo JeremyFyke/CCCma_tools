@@ -48,13 +48,12 @@ def init(chunk_file, tracking_file, timer_name):
     init_tracking_file(chunk_file, tracking_file, timer_name)
 
 @chunk_manager.command()
-@click.option('--chunk-file', required=True, type=click.Path(exists=True), help="Path to the chunks file.")
 @click.option('--tracking-file', default="tracking.json", help="Path to the tracking file.")
 @click.option('--timer-name', required=True, help="The name of the timer to track the chunking session.")
 @click.option('--prefix', required=True, help="Prefix for environment variables.")
 @click.option('--output-file', required=True, type=click.Path(), help="Path to the output shell file.")
 @click.option('--calendar', default="noleap", help="Calendar system for cftime (e.g., 'gregorian', 'noleap', '360_day').")
-def shell_timer_file_from_tracker(chunk_file, tracking_file, timer_name, prefix, output_file, calendar):
+def shell_timer_file_from_tracker(tracking_file, timer_name, prefix, output_file, calendar):
     """Create a shell file with environment variables based on the current chunk data."""
     
     # Get the current chunk data
@@ -77,7 +76,7 @@ def shell_timer_file_from_tracker(chunk_file, tracking_file, timer_name, prefix,
 
 @chunk_manager.command()
 @click.option('--isostr', type=str, required=True, help="Date string in iso8601 format")  #convert to options for clarity
-@click.option('--chunk_delta', type=str, required=True, help="Duration string in iso8601 format")
+@click.option('--chunk-delta', type=str, required=True, help="Duration string in iso8601 format")
 @click.option('--prefix', required=True, help="Prefix for environment variables.")
 @click.option('--output-file', required=True, type=click.Path(), help="Path to the output shell file.")
 @click.option('--calendar', default="noleap", help="Calendar system for cftime (e.g., 'gregorian', 'noleap', '360_day').")

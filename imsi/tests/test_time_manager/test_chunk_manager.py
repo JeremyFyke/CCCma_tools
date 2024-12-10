@@ -1,0 +1,93 @@
+from imsi.cli.entry import cli
+import shutil
+# import pytest
+from pathlib import Path
+from click.testing import CliRunner
+import os
+import subprocess
+from imsi.tools.time_manager.time_manager import SimTimeFactory
+from imsi.shell_interface.shell_timing_vars import generate_timers_config
+from imsi.utils.general import write_shell_script
+
+#WIP: testing ground for time-manager and chunk-manager routines
+#Need to implement testing protocol (pytest?) 
+#and test a number of configurations.
+#Also, diff output files and cleanup afterwards.
+
+# Test settings
+run_dates = {
+        "run_start_time": "6000-01-01T00:00:00",
+        "run_stop_time": "6010-12-31T23:59:59",
+        "run_segment_start_time": "6000-01-01T00:00:00",
+        "run_segment_stop_time": "6001-12-31T23:59:59",
+        "model_chunk_size": "P12MS",
+        "model_internal_chunk_size": "P12MS",
+        "postproc_chunk_size": "P12MS"
+}
+prefix = "job"
+output_file = "job_time_params"
+
+
+#First output the dates file using the time manager. 
+#This file is still in use by ISS/SSS though will 
+#not be used anymore by Maestro. We need to do some
+#more careful work to see if we can remove the need
+#for dates files in ISS/SSS
+run_config_path = Path('dates_files')
+run_config_path.mkdir(exist_ok=True)
+dates_list = run_config_path / 'model_submission_job_start-stop_dates'
+if dates_list.exists():
+    dates_list.unlink()
+write_shell_script(os.path.join(str(run_config_path), 'model_submission_job_start-stop_dates'),
+                  generate_timers_config(run_dates, 'model_submission_job'))
+
+#test loop index method (maestro and model inner loop)
+#put in nested directory
+new_dir = Path("chunk_index_method")
+new_dir.mkdir(exist_ok=True)
+
+for loop_index in range(1,4):
+    cmd = f"imsi chunk-manager shell-timer-file-from-index --start-time={run_dates['run_segment_start_time']} " + \
+        f"--stop-time={run_dates['run_segment_stop_time']} --chunk-size={run_dates['model_chunk_size']} " + \
+        f"--loop-index={loop_index} --prefix={prefix} --output-file={str(new_dir)}/{output_file}_loop_{loop_index}"
+    proc = subprocess.run(cmd, shell=True)
+#do same for smaller loops
+
+
+
+#test tracker file routines (iss/sss)
+new_dir = Path("chunk_tracker_method")
+new_dir.mkdir(exist_ok=True)
+
+# test init for creation of tracker file
+chunk_file = Path(run_config_path) / 'model_submission_job_start-stop_dates'
+tracker = new_dir / '.simulation.time.state'
+if tracker.exists():
+    tracker.unlink()
+timer = 'model-submission'
+cmd = f"imsi chunk-manager init --chunk-file={str(chunk_file)} --tracking-file={str(tracker)} --timer-name={timer}"
+proc = subprocess.run(cmd, shell=True)
+
+for loop_index in range(1,4):
+    cmd = f"imsi chunk-manager shell-timer-file-from-tracker --tracking-file={tracker} " + \
+        f"--timer-name={timer} --prefix={prefix} --output-file={str(new_dir)}/{output_file}_loop_{loop_index}"
+    proc = subprocess.run(cmd, shell=True)
+
+    #increment to the next timer
+    cmd = f"imsi chunk-manager increment --chunk-file={str(chunk_file)} --tracking-file={tracker} --timer-name={timer}"
+    proc = subprocess.run(cmd, shell=True)
+
+
+
+#test isodate method (cylc)
+new_dir = Path("chunk_iso8601_method")
+new_dir.mkdir(exist_ok=True)
+
+simTime =  SimTimeFactory(run_dates, 'model_submission_job')
+
+loop_index = 1
+for chunk in simTime.ChunkIndexStart:
+    cmd = f"imsi chunk-manager shell-timer-file-from-iso8601 --isostr={chunk.isoformat()} --chunk-delta={simTime.chunk_size_str} " + \
+          f"--prefix={prefix} --output-file={str(new_dir)}/{output_file}_loop_{loop_index}"
+    proc = subprocess.run(cmd, shell=True)
+    loop_index += 1
