@@ -258,16 +258,7 @@ function get_runids_from_pattern(){
         done < <(find "$DIRECTORY" -maxdepth 1 -type d -name "$pattern")
     fi
 
-    for item in "${runid_list[@]}"; do
-        echo - "$item"
-    done
-
     runid_list=($(printf "%s\n" "${runid_list[@]}" | sort -u))  # removes duplicate entries
-
-    echo "Unique matching directories:"
-    for item in "${runid_list[@]}"; do
-        echo "- $item"
-    done
 
 }
 
@@ -276,6 +267,8 @@ function get_runids_from_pattern(){
 # Main Program
 #~~~~~~~~~~~~~~
 parse_args "$@"
+check_env
+determine_target_machines
 if (( use_pattern == 1 )); then
     pattern="$RUNID"
     get_runids_from_pattern
@@ -287,12 +280,11 @@ if (( use_pattern == 1 )); then
     echo "WARNING: This will be deleting ${#runid_list[@]} runs."
     echo "The names of the runs you are deleting are as follows:"
     for item in "${runid_list[@]}"; do
-        echo - "$item"
+        echo - $item
     done
     read -p "Do you want to proceed with deletion? (y/[n]) " -r 
     if  [[ $REPLY =~ ^[Yy]$ ]] ; then
-        check_env
-        determine_target_machines
+
         for item in "${runid_list[@]}"; do
             RUNID=$item
             echo deleting run "$RUNID"
@@ -310,8 +302,7 @@ if (( use_pattern == 1 )); then
         echo "Aborting deletion"
     fi
 else
-    check_env
-    determine_target_machines
+
 
     if (( clean_temp_dir == 1 )); then
         clean_run_temp_files
