@@ -392,6 +392,9 @@ def archive_rundirs(runid, setup_dir, archname, archproj, delete=False, store_da
     if delete:
         shutil.rmtree(setup_dir)
         shutil.rmtree(run_src_dir)
+        if store_data:
+            data_dir = save_data_files(runid)
+            shutil.rmtree(data_dir)
 
 def extract_rundirs(runid, setup_dir, archname, archproj, store_data=False, pad_fname='PAD_FILE'):
     """
@@ -519,7 +522,7 @@ if __name__ == '__main__':
     # Define command line argument parser
     #====================================
     description = ("Either archive to tape, or extract from tape, tar'd setup and source directories"+
-                   " for the given RUNID using hpcarchive.")
+                   " and optionally run data for the given RUNID using hpcarchive.")
     parser = argparse.ArgumentParser(description=description)
     
     # REQUIRED
@@ -540,8 +543,7 @@ if __name__ == '__main__':
                       "the setup directory, and restore the source/code directory to its original location."))
     parser.add_argument("-s", "--store_data", action="store_true", default=False,
                 help=("When archiving and extracting, allows you to store/extract data alongside src and setup. " +
-                      "No effect when extracting." + 
-                      "If run with --delete does not delete data directiory"))
+                      "If run with --delete will also delete data directiory"))
     parser.add_argument("--archproj", metavar="ARCHIVE_PROJECT", action="store", default='crd_cccma',
                 help=("The hpcarchive project to archive to, or containing the desired archive. Defaults to 'crd_cccma' if not given."))
     parser.add_argument("--archname", metavar="ARCHIVE_NAME", action="store", default=None,
