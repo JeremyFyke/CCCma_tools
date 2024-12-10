@@ -1654,3 +1654,17 @@ function is_within_range() {
     esac
 }
 
+function is_file_or_valid_link() {
+    local obj
+    local exit_status
+    obj=$1
+    if [[ -L $obj ]]; then
+        obj=$(readlink $obj)
+    fi
+    if [[ -e $obj ]]; then
+        exit_status=0
+    else
+        exit_status=1
+    fi
+    return $exit_status
+}
