@@ -303,7 +303,7 @@ if (( use_pattern == 1 )); then
     fi
 else
 
-
+    RUNID="${RUNID%/}"  # removes trailing "/" if there
     if (( clean_temp_dir == 1 )); then
         clean_run_temp_files
     fi
