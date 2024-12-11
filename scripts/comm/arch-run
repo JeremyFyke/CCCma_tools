@@ -390,6 +390,7 @@ def archive_rundirs(runid, setup_dir, archname, archproj, delete=False, store_da
     # removed run directories if desired
     if delete:
         shutil.rmtree(setup_dir)
+        shutil.rmtree(ccrnsrc_dir)
         if store_data:
             data_dir = save_data_files(runid)
             shutil.rmtree(data_dir)
