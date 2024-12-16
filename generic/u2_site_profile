@@ -11,10 +11,10 @@ export CANESM_UDUNITS_INSTALL_DIR=/home/scrd102/cccma_libs/udunits-1.12.11      
 export CCC_TMPFSDIR=${PBSTMPFSDIR}
 
 # setup ORDENV environment
-export ORDENV_SITE_PROFILE=20230929
+export ORDENV_SITE_PROFILE=20241031
 export ORDENV_COMM_PROFILE=eccc/20240318
 export ORDENV_GROUP_PROFILE=eccc/cmc/1.16.0
-. /fs/ssm/main/env/ordenv-boot-20231110.sh > /dev/null 2>&1
+. /fs/ssm/main/env/ordenv-boot-20240709.sh > /dev/null 2>&1
 
 # update environment to speed up short shell commands (from RPN-SI)
 export EC_ATOMIC_PROFILE_VERSION=1.24.0
@@ -28,7 +28,7 @@ export EC_ATOMIC_PROFILE_VERSION=1.24.0
 . ssmuse-sh -x main/opt/intelcomp/inteloneapi-2022.1.2/intelcomp+mpi+mkl > /dev/null 2>&1
 . ssmuse-sh -x main/opt/hdf5-netcdf4/parallel/intelmpi-2022.1.2/static/inteloneapi-2022.1.2/01 
 . ssmuse-sh -x hpci/opt/hpcarchive-latest
-. ssmuse-sh -d eccc/cmo/isst/maestro/1.8.4
+. ssmuse-sh -d /fs/ssm/eccc/cmo/isst/maestro/20240402
 
 # nco / cdo and who knows what else.
 . ssmuse-sh -x eccc/cmd/cmds/ext/20220331
