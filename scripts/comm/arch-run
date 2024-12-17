@@ -421,7 +421,73 @@ def extract_rundirs(runid, setup_dir, archname, archproj, store_data=False, pad_
     os.mkdir(tmpdir)
     os.chdir(tmpdir)
 
+    # extract contents of archname into scratch space
+    hpcarch_cmd = "hpcarchive -r . -c {0} -p {1}".format(archname,archproj).split()
+    proc, tmp_otp, err = call_hpcarchive(hpcarch_cmd)
+
+    if not proc.returncode == 0:
+        print("A problem occured when trying to extract {0} from {1}".format(archname,archproj),file=sys.stderr)
+        print(err,file=sys.stderr)
+        sys.exit(1)
+    else:
+        print("{0} extracted".format(archname))
+
+    # store list of current files to allow for finding new files as they are extracted
+    filelist = os.listdir('.')
+
+    # extract setup directory
+    setup_tarf = glob.glob("*-setup.tar")[0]
+    with closing(tarfile.open(setup_tarf,"r")) as f:
+        f.extractall()
+
+    # get name of extracted directory and extract the CCRNSRC location
+    extrct_setup_dir = [ d for d in os.listdir('.') if d not in filelist ][0]
+    ccrnsrc_dir = get_ccrnsrc(extrct_setup_dir)
+    old_runid = ccrnsrc_dir.split('/')[-1]
+    if old_runid != runid:
+        print("Warning: You have changed the runid for this run! It will NOT function as a run")
+        print(f"The old runid was {old_runid}. The new runid is {runid}")
+        user_input = input("Would you like to change the runid back to the orignal one? (y/n) ").strip().lower()
+        if user_input == "y":
+            runid = old_runid
+            setup_dir = os.path.join(os.path.dirname(setup_dir), runid)            
+    run_src_dir = f"{os.path.dirname(ccrnsrc_dir)}/{runid}"
+
+    # move the extracted setup directory to the desired location
+    try:
+        shutil.move(extrct_setup_dir, setup_dir)
+        print("Setup directory extracted to {0}".format(setup_dir))
+    except OSError:
+        print("Failed to move the extracted setup directory to your specified location",file=sys.stderr)
+        print("This is likely because the directory already exists...",file=sys.stderr)
+        print(traceback.format_exc(),file=sys.stderr)
+        sys.exit(1)
+     
+    # extract source/code directory
+    src_tarf = glob.glob("*-src.tar")[0]
+    with closing(tarfile.open(src_tarf,"r")) as f:
+        f.extractall()
+
+    # get name of extracted directory and move to desired location
+    extrct_run_src_dir = [ d for d in os.listdir('.') if d not in filelist ][0]
+    try:
+        shutil.move(extrct_run_src_dir, run_src_dir)
+        print("Source directory extracted to {0}".format(run_src_dir))
+    except OSError:
+        print("Failed to move the extracted source directory to the original location:",file=sys.stderr)
+        print("\t {0}".format(run_src_dir),file=sys.stderr)
+        print("This is likely because the directory already exists...",file=sys.stderr)
+        print(traceback.format_exc(),file=sys.stderr)
+        sys.exit(1)
+
+    # navigate back into user's cwd and remove scratch space
+    os.chdir(cwd)
+    shutil.rmtree(tmpdir)
+
+    print("Setup archive extracted : Check that WRK_DIR in the environment setup file is as expected! ")
+
     if store_data:
+        print("Extracting data...")
         data_archname = f"{archname}_data"
         hpcarch_cmd = "hpcarchive -r . -c {0} -p {1}".format(data_archname,archproj).split()
         proc, tmp_otp, err = call_hpcarchive(hpcarch_cmd)
@@ -456,63 +522,6 @@ def extract_rundirs(runid, setup_dir, archname, archproj, store_data=False, pad_
             sys.exit(1)
         os.remove(data_tarf)
 
-    # extract contents of archname into scratch space
-    hpcarch_cmd = "hpcarchive -r . -c {0} -p {1}".format(archname,archproj).split()
-    proc, tmp_otp, err = call_hpcarchive(hpcarch_cmd)
-
-    if not proc.returncode == 0:
-        print("A problem occured when trying to extract {0} from {1}".format(archname,archproj),file=sys.stderr)
-        print(err,file=sys.stderr)
-        sys.exit(1)
-    else:
-        print("{0} extracted".format(archname))
-
-    # store list of current files to allow for finding new files as they are extracted
-    filelist = os.listdir('.')
-
-    # extract setup directory
-    setup_tarf = glob.glob("*-setup.tar")[0]
-    with closing(tarfile.open(setup_tarf,"r")) as f:
-        f.extractall()
-
-    # get name of extracted directory and extract the CCRNSRC location
-    extrct_setup_dir = [ d for d in os.listdir('.') if d not in filelist ][0]
-    ccrnsrc_dir = get_ccrnsrc(extrct_setup_dir)
-    run_src_dir = f"{os.path.dirname(ccrnsrc_dir)}/{runid}"
-
-    # move the extracted setup directory to the desired location
-    try:
-        shutil.move(extrct_setup_dir, setup_dir)
-        print("Setup directory extracted to {0}".format(setup_dir))
-    except OSError:
-        print("Failed to move the extracted setup directory to your specified location",file=sys.stderr)
-        print("This is likely because the directory already exists...",file=sys.stderr)
-        print(traceback.format_exc(),file=sys.stderr)
-        sys.exit(1)
-     
-    # extract source/code directory
-    src_tarf = glob.glob("*-src.tar")[0]
-    with closing(tarfile.open(src_tarf,"r")) as f:
-        f.extractall()
-
-    # get name of extracted directory and move to desired location
-    extrct_run_src_dir = [ d for d in os.listdir('.') if d not in filelist ][0]
-    try:
-        shutil.move(extrct_run_src_dir, run_src_dir)
-        print("Source directory extracted to {0}".format(run_src_dir))
-    except OSError:
-        print("Failed to move the extracted source directory to the original location:",file=sys.stderr)
-        print("\t {0}".format(run_src_dir),file=sys.stderr)
-        print("This is likely because the directory already exists...",file=sys.stderr)
-        print(traceback.format_exc(),file=sys.stderr)
-        sys.exit(1)
-
-    # navigate back into user's cwd and remove scratch space
-    os.chdir(cwd)
-    shutil.rmtree(tmpdir)
-
-    print("Archive extracted : Check that WRK_DIR in the environment setup file is as expected! ")
-
 if __name__ == '__main__':
 
     scrpt_name = os.path.basename(__file__)
@@ -526,9 +535,11 @@ if __name__ == '__main__':
     
     # REQUIRED
     parser.add_argument("RUNID", action="store", 
-                help=("The runid defining what dirs are to be extracted or archived. If '--stpdir' isn't used"+
+                help=("The runid defining what dirs are to be extracted or archived. If '--stpdir' isn't used   "+
                       "then {0} will look for, or create, a directory matching given runid in the ".format(scrpt_name)+
-                      "current working directory."))
+                      "current working directory. WARNING: If you are extracting data, and the runid you provide does not match the " 
+                      "original runid, you will get a prompt to change it back to the orignal if you prefer. If you do not " 
+                      "switch back to the orignal runid, this will NOT function as a run."))
 
     # OPTIONAL
     parser.add_argument("--stpdir", metavar="SETUP_DIRECTORY", action="store", default=None,
