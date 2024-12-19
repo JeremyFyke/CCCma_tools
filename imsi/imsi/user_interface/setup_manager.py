@@ -47,6 +47,7 @@ class ValidatedSetupOptions(BaseModel):
     machine: Optional[str]
     flow: Optional[str]
     compiler: Optional[str] = None
+    postproc: Optional[str]
 
     @field_validator("runid")
     def validate_runid(cls, value):
@@ -183,6 +184,7 @@ def setup_run(setup_args: ValidatedSetupOptions, force: bool = False):
         "sequencer_name": setup_args.seq,
         "flow_name": setup_args.flow,
         "imsi_venv": imsi_venv,
+        "postproc_profile": setup_args.postproc
     }
 
     # Everything above this could be extracted to an "external" setup command, while everything else
