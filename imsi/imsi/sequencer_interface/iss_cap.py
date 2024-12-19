@@ -63,6 +63,10 @@ class ImsiSimpleShellSequencerInterface(Sequencer):
         shell_sequencer.save_to_json(os.path.join(sequencer_dir, '.iss.json'))
  
     def submit(self, configuration: Configuration):
+        """Submits the job to the queue.
+        Also checks that this command is being run from the location (machine)
+        that was used for configuration.
+        """
         sequencer_dir = configuration.get_unique_key_value('sequencer_dir')
         shell_sequencer = sss.SimpleShellSequencer.load_from_json(os.path.join(sequencer_dir, '.iss.json'))
 
