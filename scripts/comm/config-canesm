@@ -289,6 +289,9 @@ function config_agcm_classic_settings(){
 
     mod_nl classic_settings dofire         \
                             fracSnowParam  \
+                            EcTResistancePart \
+                            turbationON    \
+                            perlayerfireON \
                             ZSNMIN         \
                             turbationON    \
                             transientPOPD  \
