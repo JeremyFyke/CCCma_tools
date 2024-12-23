@@ -687,9 +687,10 @@ function config_nemo_namelist(){
 
     if [[ $nemo_ln_rnf == "on" ]]; then
       ln_rnf=".true."
+      ln_rnf_depth=$nemo_ln_rnf_depth
       ln_rnf_mouth=$nemo_ln_rnf_mouth
-      sn_rnf=$nemo_sn_rnf; sn_cnf=$nemo_sn_cnf
-      mod_nl namelist_cfg ln_rnf ln_rnf_mouth sn_rnf sn_cnf >> ${mod_nl_log_file} 2>&1
+      sn_rnf=$nemo_sn_rnf; sn_cnf=$nemo_sn_cnf; sn_dep_rnf=$nemo_sn_dep
+      mod_nl namelist_cfg ln_rnf ln_rnf_mouth ln_rnf_depth sn_rnf sn_cnf sn_dep_rnf  >> ${mod_nl_log_file} 2>&1
     else
       ln_rnf=".false."
       mod_nl namelist_cfg ln_rnf >> ${mod_nl_log_file} 2>&1
