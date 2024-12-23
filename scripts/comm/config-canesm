@@ -324,33 +324,6 @@ function config_agcm_gem_settings(){
     ! is_defined $isbeg && bail "isbeg must be defined!"
     ! is_defined $isgg  && bail "isgg must be defined!"
 
-<<<<<<< HEAD
-    # handle the experiment start date for the AGCM
-    #   - NOTE: it is assumed that this has been populated by set_simulation_time_vars
-    [[ -z $initialization_time ]] && { >&2 echo "config_agcm_gem_settings: initialization_time must be defined!"; exit 1; }
-    if ! [[ "$initialization_time" =~ ^[0-9]{4}$ || "$initialization_time" =~ ^[0-9]{4}:[0-1][0-9]$ ]]; then
-        >&2 echo "config_agcm_gem_settings: initialization_time must match the following format --> YYYY or YYYY:MM <--"
-        >&2 echo "  but it received --> $initialization_time <--"
-        exit 1
-    fi
-    _init_time=${initialization_time}
-    [[ "${_init_time}" =~ ^[0-9]{4}$ ]] && _init_time="${_init_time}:1"
-    _init_year=$( strip_leading_zeros ${_init_time%:*})
-    _init_month=$( strip_leading_zeros ${_init_time#*:})
-
-    _agcm_date_string=$(printf "%04d%02d01.000000" ${_init_year} ${_init_month})
-    rpy.nml_set -f ${_nl_file} canam_gem_cfgs/run_start_s=\'${_agcm_date_string}\'
-
-    # handle the Physics restart type
-    if [ "${phys_restart_type}" == "fst" ] ; then
-       _phy_fst_restart_l=.true.
-    else
-       _phy_fst_restart_l=.false.
-    fi
-    rpy.nml_set -f ${_nl_file} canam_gem_cfgs/phy_fst_restart_l=${_phy_fst_restart_l}
-
-=======
->>>>>>> aya001/phys_init_mode
     # calculate hourly frequencies
     _isbeg_hr=$(( isbeg / 3600 ))
     _isgg_hr=$(( isgg / 3600 ))
