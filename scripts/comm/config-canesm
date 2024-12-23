@@ -314,19 +314,17 @@ function config_agcm_gem_settings(){
     #       - we only set params if they exist - defaults should be applied in the stored versions
     #           of the file
     local _nl_file="gem_settings.nml"
-    local _agcm_date_string
     local _isgg_hr
     local _isbeg_hr
     local _israd_hr
     local _outfreq
     local _sortie_int
     local _gem_out3_nbitg
-    local _phy_fst_restart_l
-    local _init_time _init_year _init_month
 
     ! is_defined $isbeg && bail "isbeg must be defined!"
     ! is_defined $isgg  && bail "isgg must be defined!"
 
+<<<<<<< HEAD
     # handle the experiment start date for the AGCM
     #   - NOTE: it is assumed that this has been populated by set_simulation_time_vars
     [[ -z $initialization_time ]] && { >&2 echo "config_agcm_gem_settings: initialization_time must be defined!"; exit 1; }
@@ -351,6 +349,8 @@ function config_agcm_gem_settings(){
     fi
     rpy.nml_set -f ${_nl_file} canam_gem_cfgs/phy_fst_restart_l=${_phy_fst_restart_l}
 
+=======
+>>>>>>> aya001/phys_init_mode
     # calculate hourly frequencies
     _isbeg_hr=$(( isbeg / 3600 ))
     _isgg_hr=$(( isgg / 3600 ))
