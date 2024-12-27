@@ -476,7 +476,6 @@ function config_nemo_namelist_pisces(){
 
 # CMOC placeholder
 function config_nemo_namelist_cmoc(){
-    echo "CMOC NAMELIST CONFIG NOT YET IMPLEMENTED"
     # local ln_c14int
     local nn_co2int
     local nn_patmint
@@ -489,7 +488,6 @@ function config_nemo_namelist_cmoc(){
 
 # CanOE placeholder
 function config_nemo_namelist_canoe(){
-    echo "CANOE NAMELIST CONFIG NOT YET IMPLEMENTED"
     # local ln_c14int
     local nn_co2int
     local nn_patmint
