@@ -68,7 +68,6 @@ def validate_timers_config(run_dates: dict):
     
     for chunk in outer.ChunkIndexStop:
         if chunk not in inner.ChunkIndexStop:
-            import pdb; pdb.set_trace()
             raise ValueError("Misaligned stop dates in model_submission_job and model_inner_loop! " +
                              "Must set model_internal_chunk_size / model_chunk_size to have an integer ratio less than 1, "+
                              "and the boundaries between chunks must align.")

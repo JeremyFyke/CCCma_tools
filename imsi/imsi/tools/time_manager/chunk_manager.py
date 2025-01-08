@@ -269,11 +269,6 @@ def write_env_variables_to_file(restart_date, start_date, stop_date, prefix, out
     :param output_file: Path to output shell file
     :param calendar: Calendar system for cftime (e.g., "gregorian", "noleap", "360_day")
     """
-    
-    # def parse_cftime(date_string, calendar):
-    #     """Parse ISO 8601 date string into a cftime object."""
-    #     parsed, _ = _parse_iso8601_with_reso(get_date_type(calendar), date_string)
-    #     return parsed
 
     def extract_cftime_fields(cftime_obj):
         """Extract year, month, day, and hour fields from a cftime object."""

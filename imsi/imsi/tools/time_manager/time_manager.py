@@ -211,7 +211,7 @@ class SimTimer:
                 multiplier += int(self.ChunkDuration.duration.years*12)
         except:
             multiplier = 1
-            # raise ValueError('Currently, chunk sizes must be at least one month (P1M)')
+            raise ValueError('Currently, chunk sizes must be at least one month (P1M)')
         if multiplier == 0:
             raise ValueError(f'Number of months for {self.chunk_prefix} = 0')
         formatted_time_vars[f'{self.chunk_prefix}_size_months'.upper()] = multiplier

@@ -62,7 +62,6 @@ def parse_frequency(freq) -> Tuple[int, str]:
     if not match:
         raise ValueError(f"Frequency '{freq}' is not supported.")
 
-    #multiplier = int(match.group(1)) if match.group(1) else 1
     multiplier = int(match.group(2))
     base_freq = match.group(1) + match.group(3)
     return multiplier, base_freq
@@ -294,7 +293,6 @@ def _parsed_string_to_bounds(date_type, resolution, parsed):
             parsed.minute,
             parsed.second,
         )
-        #return start, start + timedelta(seconds=1, microseconds=-1)
         #currently we don't support sub-second units, so start = end when specifying down to the second
         return start, start
     else:
