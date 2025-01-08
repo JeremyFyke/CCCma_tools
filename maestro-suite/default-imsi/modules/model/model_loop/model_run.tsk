@@ -14,11 +14,11 @@ for index in $(seq 1 $inner_loop_count); do
     echo "Processing inner loop: $inner_loop_start_date to $inner_loop_stop_date"
     
     # set time params needed for accessing files. Consider replacing with consistent
-    # timers (e.g. chunk_start). Interface like this maybe should be defined in
+    # timers (e.g. inner_loop_start). Interface like this maybe should be defined in
     # shell parameters.
     year=${inner_loop_start_YYYY} 
 
-    # Sourcing this file will populate variables relying on "chunk" timers, set directly above
+    # Sourcing this file will populate variables relying on "inner loop" timers, set directly above
     # Notably $model and $model_rs 
     source ${WRK_DIR}/config/shell_parameters
 
@@ -29,7 +29,7 @@ for index in $(seq 1 $inner_loop_count); do
     # the internal loop >12m. In this case, the model run will span multiple years, but
     # only the input files for the first year will be obtained (due to getting split files).
     # So currently, while a submission can be run for >12m, each execution should be <=12m.
-    # It is possible to add logic to relax this, ala, for year in chunk_start_year:chunk_stop_year.
+    # It is possible to add logic to relax this, ala, for year in inner_loop_start_year:inner_loop_stop_year.
     # Note, the assumption is not different from the config-canesm system. Indeed, the solution here
     # is far more robust, because the config-canesm system obtains files even outside the inner loop.
     # that makes very hard assumptions that were not advertised!

@@ -27,10 +27,7 @@ def generate_timers_config(run_dates: dict, timer_name: str) -> dict:
     # function. In fact, those calls might really belong here.
 
     # Use the time_manager module to get detailed timers for insertion into shell_parameters
-    #simTime = SimulationTime.from_kwargs(**run_dates)
-
     simTime = SimTimeFactory(run_dates, timer_name)
-    #format_str="%Y-%m-%dT%H:%M:%S"
     cftime_start_list = getattr(simTime, 'ChunkIndexStart')
     cftime_stop_list = getattr(simTime, 'ChunkIndexStop')
     if not (cftime_start_list and cftime_stop_list):

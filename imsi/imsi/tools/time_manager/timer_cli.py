@@ -48,13 +48,18 @@ def init(chunk_file, tracking_file, timer_name):
     init_tracking_file(chunk_file, tracking_file, timer_name)
 
 @chunk_manager.command()
-@click.option('--tracking-file', default="tracking.json", help="Path to the tracking file.")
+@click.option('--tracking-file', default="tracking.json", help="Path to the tracking file that contains the current time information for the simulation.")
 @click.option('--timer-name', required=True, help="The name of the timer to track the chunking session.")
 @click.option('--prefix', required=True, help="Prefix for environment variables.")
 @click.option('--output-file', required=True, type=click.Path(), help="Path to the output shell file.")
 @click.option('--calendar', default="noleap", help="Calendar system for cftime (e.g., 'gregorian', 'noleap', '360_day').")
 def shell_timer_file_from_tracker(tracking_file, timer_name, prefix, output_file, calendar):
-    """Create a shell file with environment variables based on the current chunk data."""
+    """
+    Create a shell file with environment variables based on the current chunk data.
+    The tracking file contains only the current date/time information for the simulation,
+    usually named something like ".simulation.time.state", ie. start, stop, and restart times
+    for the current segment.
+    """
     
     # Get the current chunk data
     chunk_data = get_current_chunk(tracking_file, timer_name)
@@ -75,7 +80,7 @@ def shell_timer_file_from_tracker(tracking_file, timer_name, prefix, output_file
     click.echo(f"Environment variables written to {output_file}.")
 
 @chunk_manager.command()
-@click.option('--isostr', type=str, required=True, help="Date string in iso8601 format")  #convert to options for clarity
+@click.option('--isostr', type=str, required=True, help="Date string in iso8601 format. This will be the start date of a simulation segment.")  
 @click.option('--chunk-delta', type=str, required=True, help="Duration string in iso8601 format")
 @click.option('--prefix', required=True, help="Prefix for environment variables.")
 @click.option('--output-file', required=True, type=click.Path(), help="Path to the output shell file.")

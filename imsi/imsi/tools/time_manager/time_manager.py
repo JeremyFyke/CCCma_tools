@@ -259,10 +259,15 @@ def time_interval_generator(start_time, duration):
     """
     Generator that yields cftime objects, starting from `start_time`, and
     increments by `duration` each time it's called.
+
+    Warning: this is an infinite generator (will run until stopped
+    externally with "break", eg.). See _generate_job_start_end_date_lists
+    for example usage. 
     
     :param start_time: A cftime object representing the starting time
     :param duration: isodate duration object
     """
+    #TODO: refactor this so it contains its own break condition
     current_time = start_time
 
     while True:
@@ -291,7 +296,6 @@ def format_time_vars(time_dict: dict) -> dict:
     """
     formatted_time_vars={}
     for prefix, this_cftime in time_dict.items():
-        #formatted_time_vars[prefix + '_date'] = this_cftime.strftime("%Y-%m-%dT%H:%M:%S")
         formatted_time_vars[prefix + '_date'] = this_cftime.isoformat(timespec='seconds')  #iso8601 format, truncated at seconds
         for freq in ['year', 'month', 'day', 'hour', 'minute', 'second']:
             formatted_time_vars[prefix + '_' + freq] = getattr(this_cftime, freq)
