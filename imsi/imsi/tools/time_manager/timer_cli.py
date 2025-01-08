@@ -80,7 +80,7 @@ def shell_timer_file_from_tracker(tracking_file, timer_name, prefix, output_file
     click.echo(f"Environment variables written to {output_file}.")
 
 @chunk_manager.command()
-@click.option('--isostr', type=str, required=True, help="Date string in iso8601 format. This will be the start date of a simulation segment.")  
+@click.option('--isostr', type=str, required=True, help="Date string in iso8601 format representing the start date of a simulation segment")  
 @click.option('--chunk-delta', type=str, required=True, help="Duration string in iso8601 format")
 @click.option('--prefix', required=True, help="Prefix for environment variables.")
 @click.option('--output-file', required=True, type=click.Path(), help="Path to the output shell file.")
@@ -95,10 +95,10 @@ def shell_timer_file_from_iso8601(isostr, chunk_delta, prefix, output_file, cale
     click.echo(f"Environment variables written to {output_file}.")
 
 @chunk_manager.command()
-@click.option('--start-time', required=True, type=str)
-@click.option('--stop-time', required=True, type=str)
-@click.option('--chunk-size', required=True, type=str)
-@click.option('--loop-index', required=True, type=int)
+@click.option('--start-time', required=True, type=str, help="Date string in iso8601 format representing the start date of a simulation segment.)
+@click.option('--stop-time', required=True, type=str, help="Date string in iso8601 format represent the stop date of a simulation segment.)
+@click.option('--chunk-size', required=True, type=str, help="Duration string in iso8601 format representing the size of a simulation segment.)
+@click.option('--loop-index', required=True, type=int, help="Integer value representing the index of a simulation segment")
 @click.option('--prefix', required=True, help="Prefix for environment variables.")
 @click.option('--output-file', required=True, type=click.Path(), help="Path to the output shell file.")
 @click.option('--calendar', default="noleap", help="Calendar system for cftime (e.g., 'gregorian', 'noleap', '360_day').")
