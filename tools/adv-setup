@@ -84,6 +84,7 @@ function setup_run_directory(){
         ln -s $temp_canesm_clone_location $SRC_DIR
     else
         # copied or cloned into temp location.. move it
+        [[ -e $SRC_DIR ]] && rm -rf $SRC_DIR
         mv $temp_canesm_clone_location $SRC_DIR
 
         # Reset git index after moving repos
