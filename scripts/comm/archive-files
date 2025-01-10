@@ -5,7 +5,7 @@
 #~~~~~~~~~~~~~~~~~~~~~~~~
 call_dir=$(pwd)
 max_archive_attempts=10 # define how many times to retry archiving if originally unsuccessful
-min_archive_size_mb=501 # defines the minimum required size for archives
+min_archive_size_mb=502 # defines the minimum required size for archives
 
 #~~~~~~~~~~~
 # Functions

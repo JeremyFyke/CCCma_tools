@@ -396,13 +396,15 @@ function update_gem_counters(){
     # values that get updated
     local Step_runstrt_S
     local Fcst_end_S
-    local Fcst_spinphy_S # may not be necessary
+    local Fcst_spinphy_S
+    local phys_init_mode
 
     # input params
     local start_date
     local stop_date
     local namelist_file
     local output_settings_file
+    local phys_from_rest_switch
 
     # worker vars
     local var val arg
@@ -419,6 +421,7 @@ function update_gem_counters(){
                                  stop_date) stop_date="$val";;                      # YYYY-MM-DD
                              namelist_file) namelist_file="$val" ;;                 # absolute path to namelist file
                       output_settings_file) output_settings_file="$val" ;;          # absolute path to output settings file
+                     phys_from_rest_switch) phys_from_rest_switch="$val" ;;         # Physics initialization mode switch
                prefinal_output_step_offset) prefinal_output_step_offset="$val" ;;   # the hour offset desired for LAST_OUTPUT_STEP_NUM-1
                                          *) bail "Invalid command line arg --> $arg <--" ;;
                 esac ;;
@@ -431,6 +434,7 @@ function update_gem_counters(){
     is_defined $stop_date               || bail "stop_date variable is empty!"
     is_defined $namelist_file           || bail "namelist_file variable is empty!"
     is_defined $output_settings_file    || bail "output_settings_file variable is empty"
+    is_defined $phys_from_rest_switch   || bail "phys_from_rest_switch variable is empty"
 
     # determine how many days/hours we're running
     num_days=$(days_between $start_date $stop_date)
@@ -438,11 +442,13 @@ function update_gem_counters(){
     Fcst_end_S="${num_days}d"
     Fcst_spinphy_S="${num_days}d"
 
+    phys_init_mode=${phys_from_rest_switch}
+
     # determine the GEM startdate string
     Step_runstrt_S="${start_date//-/}.000000"
 
     # replace in namelist file
-    mod_nl $namelist_file _char_Fcst_end_S _char_Fcst_spinphy_S _char_Step_runstrt_S
+    mod_nl $namelist_file _char_Fcst_end_S _char_Fcst_spinphy_S _char_Step_runstrt_S phys_init_mode
 
     # replace in the output settings file
     sed -i 's/laststep/'"${num_hours}"'/g' $output_settings_file
@@ -622,8 +628,7 @@ function update_coupler_counters(){
     is_defined $runid           || bail "runid is empty!"
 
     # set start date values
-    #   NOTE: we currently assume we start on the first day of the month at 00:00
-    start_date_array=( ${start_date//-/ } 1 0 0)
+    start_date_array=( ${start_date//-/ } 0 0)
     sim_start_year=${start_date_array[0]}
     sim_start_month=${start_date_array[1]}
     sim_start_day=${start_date_array[2]}
@@ -634,7 +639,7 @@ function update_coupler_counters(){
     #   NOTE: because the sequencing assumes end of day on the stop date, and the coupler explicitly
     #       uses 00:00 date barrier, we need to increment the stop date by one day so we get NEXT_DAY @ 00:00
     incremented_stop_date=$( increment_day $stop_date 1 )
-    stop_date_array=( ${incremented_stop_date//-/ } 1 0 0 )
+    stop_date_array=( ${incremented_stop_date//-/ } 0 0 )
     sim_stop_year=${stop_date_array[0]}
     sim_stop_month=${stop_date_array[1]}
     sim_stop_day=${stop_date_array[2]}
@@ -652,7 +657,9 @@ function update_coupler_counters(){
     env_start="mc_${runid}_${incremented_start_year}_m${incremented_start_month}_"
 
     # make changes
-    mod_nl $namelist_file sim_start_year sim_start_month sim_stop_year sim_stop_month _char_env_model _char_env_start
+    mod_nl $namelist_file sim_start_year sim_start_month sim_start_day sim_start_hour sim_start_min \
+                          sim_stop_year sim_stop_month sim_stop_day sim_stop_hour sim_stop_min \
+                          _char_env_model _char_env_start
 }
 
 function update_agcm_counters(){
