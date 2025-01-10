@@ -5,36 +5,6 @@
 # Set chunk string and run conversion code
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 if (( with_netcdf_conv == 1 )); then
-
-    # From what Clint did for Niagara. To be moved earlier in configuration
-    echo "Run netcdf conversion"
-    #-- get the run conversion tables if not already created
-    run_netcdf_conv_config_dir=${WRK_DIR}/config/netcdf_conv
-    ncconv_dir=${CANESM_SRC_ROOT}/CCCma_tools/data_conv/ncconv
-    if ! is_directory ${run_netcdf_conv_config_dir}; then
-        # build up flag string
-        flags="-a $CANESM_SRC_ROOT/CONFIG/COMMON/ncconv_cccma_json_files "
-        is_defined $ncconv_override_license && flags="$flags -l $ncconv_override_license "
-
-        # get and config tables
-        ${ncconv_dir}/tools/config_conversion_tables $flags ncconv_dir=$ncconv_dir dest_dir=$run_netcdf_conv_config_dir\
-                                                     conv_project=$ncconv_conv_project runid=$runid source_id=$source_id exp_id=$experiment_id\
-                                                     activity_id=$activity_id subexp_id=$subexperiment_id
-    fi
-
-    #--- populate an experiment table for this run
-    if ! is_file $ncconv_exptab; then
-        # first populate a blank table
-        mkdir -p $(dirname $ncconv_exptab)
-        cp ${ncconv_exptab_template} $ncconv_exptab
-
-        # produce the entry for this run and inject it into the table
-        NEW_ENTRY=$(${ncconv_dir}/tools/create_experiment_entry runid=$runid run_start=$run_start_year run_stop=$run_stop_year\
-                                                    variant_label=$variant_label parent_runid=$parent_runid parent_branch_time=$parent_branch_time\
-                                                    source_id=$source_id experiment_id=$experiment_id activity_id=$activity_id\
-                                                    subexperiment_id=${subexperiment_id})
-        echo $NEW_ENTRY >> $ncconv_exptab
-    fi
     chunk=$(printf "%04d%02d_%04d%02d" $job_start_year $job_start_month $job_stop_year $job_stop_month)
     source ncconv.sh
 fi

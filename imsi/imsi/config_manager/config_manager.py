@@ -186,6 +186,7 @@ class JsonConfigDatabase(ConfigDatabase):
             raise NameError(f'{config_key} not found in {config_name} in the configuration '
                             f'database created from {self.imsi_config_path}')
         return parse_config_inheritance(config_realm_data, config_key)
+
 class MachineFactory:
     '''A class to create instances of Machines
        Implemented to encapsulate the several methods required,
@@ -382,6 +383,30 @@ class SequencingFactory:
                               f"flow definition for flow: {flow_name}. Supported (base) flows are: {supported_base_flows}")
         return flow_config
 
+class PostprocFactory:
+    '''Class containing methods to instantiate an instance of Postprocessing.
+    Fetch default from Experiment object (preferred) or Model object (backup)
+    if postproc is not set by the user. 
+    '''
+    @staticmethod
+    def create_from_database(db: ConfigDatabase, model: Model, experiment: Experiment, postproc_name: str = None):
+        if postproc_name is None or postproc_name == '':   # FIXME temp check '', refactor create_configuration required
+            postproc_name = PostprocFactory.get_default_postproc(model, experiment)
+        
+        postproc_config = db.get_parsed_config('post-processing', postproc_name)
+
+        return PostProcessing(parameters=postproc_config)
+
+    @staticmethod
+    def get_default_postproc(model, experiment) -> str:
+        """Retrieve the default postproc_profile"""
+        if 'postproc_profile' in experiment.parameters:
+            return experiment.parameters['postproc_profile']
+        elif 'postproc_profile' in model.parameters:
+            return model.parameters['postproc_profile'] 
+        else:
+            raise ValueError(f"No default postproc_profile defined for {experiment.name} or {model.name}")
+
 class ExperimentFactory:
     '''Class containing methods to instantiate an instance of Experiment.
     On particular check that the model and experiment are consistent
@@ -480,7 +505,7 @@ class ConfigManager:
     def create_configuration(self, model_name:str, experiment_name: str,
                              machine_name: str='', compiler_name: str='',
                              sequencer_name: str='', flow_name: str='',
-                            **kwargs):
+                             postproc_profile: str='', **kwargs):
 
         '''Create the individual instances of config elements and return a configuration composed of these'''
         # Capture all key=value pairs passed, filtering out "self" and kwargs (else it would be nested below a kwargs key)
@@ -498,28 +523,12 @@ class ConfigManager:
         setup_params = self.create_SetupParams(setup_params, machine) # improvable
         utilities = self.create_utilities()
         sequencing = self.create_sequencing(machine, setup_params.parameters['sequencer_name'], flow_name, experiment)
+        postproc = self.create_postproc(model, experiment, postproc_profile)
 
         # This is important. Combining the model and experiment configurations, with the experiment
-        # values taking precedence in the case of overlap.
+        # values taking precedence in the case of overlap.  
         merged_model_experiment = update(copy.deepcopy(model.parameters),
                                          copy.deepcopy(experiment.parameters))
-
-        # Create the postproc object, depending on the post_proc profile specified in model/experiment
-        postproc_profile = merged_model_experiment.get('postproc_profile')
-        postproc = self.create_postproc(postproc_profile)
-
-        # Probably a bad idea, and replaced/improved with postproc_profile concept.
-        # Merge postproc with experiment postproc if present
-        #if 'post-processing' in merged_model_experiment:
-        #    postproc.parameters = update(copy.deepcopy(postproc.parameters),
-        #                                    copy.deepcopy(merged_model_experiment['post-processing']))
-
-        # This is almost certainly a bad idea too. Maybe a sequencing baseflow could be
-        # specified in experiment? Gets tricky due to dimensions with machines / sequencers etc.
-        # Merge sequencing with experiment sequencing if present
-        #if 'sequencing' in merged_model_experiment:
-        #    sequencing.parameters = update(copy.deepcopy(sequencing.parameters),
-        #                                   copy.deepcopy(merged_model_experiment['sequencing']))
 
         return Configuration(merged_model_experiment, machine, compiler, postproc,
                              setup_params, utilities, sequencing)
@@ -538,9 +547,10 @@ class ConfigManager:
     def create_compiler(self, machine: Machine, compiler_name: str = None) -> Compiler:
         return CompilerFactory.create_from_database(self.db, machine, compiler_name)
 
-    def create_postproc(self, postproc_profile:str) -> PostProcessing:
-        postproc_data = self.db.get_parsed_config('post-processing', postproc_profile)
-        return PostProcessing(parameters=postproc_data)
+    def create_postproc(self, model: Model, experiment: Experiment, postproc_profile:str) -> PostProcessing:
+        # postproc_data = self.db.get_parsed_config('post-processing', postproc_profile)
+        # return PostProcessing(parameters=postproc_data)
+        return PostprocFactory.create_from_database(self.db, model, experiment, postproc_profile)
 
     def create_SetupParams(self, setup_params: Dict, machine: Machine) -> SetupParams:
         if 'sequencer_name' in setup_params:

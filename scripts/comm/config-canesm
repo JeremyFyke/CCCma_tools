@@ -1,6 +1,5 @@
 #!/bin/bash
 set -e
-
 THIS_SCRIPT_PATH=$(type $0|awk '{print $3}') # pathname of this script
 THIS_SCRIPT_NAME=$(basename $THIS_SCRIPT_PATH)
 #~~~~~~~~~~
@@ -192,7 +191,6 @@ function config_agcm_canam_settings(){
     mod_nl canam_settings    ntld            \
                              ntlk            \
                              ntwt            \
-                             initpool        \
                              lndcvrmod       \
                              lndcvr_offset   \
                              ioztyp          \
@@ -323,20 +321,35 @@ function config_agcm_gem_settings(){
     local _outfreq
     local _sortie_int
     local _gem_out3_nbitg
+    local _phy_fst_restart_l
+    local _init_time _init_year _init_month
 
     ! is_defined $isbeg && bail "isbeg must be defined!"
     ! is_defined $isgg  && bail "isgg must be defined!"
 
     # handle the experiment start date for the AGCM
     #   - NOTE: it is assumed that this has been populated by set_simulation_time_vars
-    [[ -z $run_start_date ]] && { >&2 echo "config_agcm_gem_settings: run_segment_start_date must be defined!"; exit 1; }
-    if ! [[ $run_start_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
-        >&2 echo "config_agcm_gem_settings: run_segment_start_date must match the following format --> YYYY-MM-DD <--"
-        >&2 echo "  but it received --> $run_start_date <--"
+    [[ -z $initialization_time ]] && { >&2 echo "config_agcm_gem_settings: initialization_time must be defined!"; exit 1; }
+    if ! [[ "$initialization_time" =~ ^[0-9]{4}$ || "$initialization_time" =~ ^[0-9]{4}:[0-1][0-9]$ ]]; then
+        >&2 echo "config_agcm_gem_settings: initialization_time must match the following format --> YYYY or YYYY:MM <--"
+        >&2 echo "  but it received --> $initialization_time <--"
         exit 1
     fi
-    _agcm_date_string="${run_start_date//-/}.000000"
+    _init_time=${initialization_time}
+    [[ "${_init_time}" =~ ^[0-9]{4}$ ]] && _init_time="${_init_time}:1"
+    _init_year=$( strip_leading_zeros ${_init_time%:*})
+    _init_month=$( strip_leading_zeros ${_init_time#*:})
+
+    _agcm_date_string=$(printf "%04d%02d01.000000" ${_init_year} ${_init_month})
     rpy.nml_set -f ${_nl_file} canam_gem_cfgs/run_start_s=\'${_agcm_date_string}\'
+
+    # handle the Physics restart type
+    if [ "${phys_restart_type}" == "fst" ] ; then
+       _phy_fst_restart_l=.true.
+    else
+       _phy_fst_restart_l=.false.
+    fi
+    rpy.nml_set -f ${_nl_file} canam_gem_cfgs/phy_fst_restart_l=${_phy_fst_restart_l}
 
     # calculate hourly frequencies
     _isbeg_hr=$(( isbeg / 3600 ))
@@ -360,8 +373,8 @@ function config_agcm_gem_settings(){
     [[ -z ${_gem_out3_nbitg} ]]  || rpy.nml_set -f ${_nl_file} out/Out3_nbitg=${_gem_out3_nbitg:-16}
     [[ -z $cplocn_l ]]           || rpy.nml_set -f ${_nl_file} canam_gem_cfgs/cplocn_l=${cplocn_l}
     [[ -z $cpl_gtio_l ]]         || rpy.nml_set -f ${_nl_file} canam_gem_cfgs/cpl_gtio_l=${cpl_gtio_l}
-    [[ -z $agcm_river_routing ]] || rpy.nml_set -f ${_nl_file} canam_gem_cfgs/river_routing_l=${agcm_river_routing}
     [[ -z $biogeochem ]]         || rpy.nml_set -f ${_nl_file} canam_gem_cfgs/biogeochem_l=${biogeochem}
+    [[ -z $phy_rstr_anydate_l ]] || rpy.nml_set -f ${_nl_file} gem_cfgs/phy_rstr_anydate_l=${phy_rstr_anydate_l}
     return 0
 }
 
@@ -1260,59 +1273,35 @@ function link_data_dirs(){
 function create_data_dirs(){
     # using the compute system config file, hop to each needed machine and create the data
     #   directories on the necessary machines
-    # Question/Notes:
-    #   - TODO: need to think how this will work on external systems
-    local remote_command
+    #
+    #   Assumes shared data directories for backend/frontend within same hall
     local remote_env_setup_command
-    local remote_make_dir_command
     local remote_check_dir_command
-    local fe_dir_exists be_dir_exists
-
-    echo "Setting up data dirs on $FRONTEND and $BACKEND"
+    local remote_make_dir_command
+    local remote_command
     remote_env_setup_command="cd $WRK_DIR; source env_setup_file"
-    remote_make_dir_command='mkdir -p $RUNPATH'
     remote_check_dir_command='[[ -d $RUNPATH ]]'
+    remote_make_dir_command='mkdir -p $RUNPATH'
+    remote_command="$remote_env_setup_command; $remote_check_dir_command || $remote_make_dir_command"
 
-    # first check if the data dirs already exist
-    fe_dir_exists=0
-    be_dir_exists=0
-    remote_command="$remote_env_setup_command; $remote_check_dir_command"
-    ssh $FRONTEND "$remote_command" 2>/dev/null && fe_dir_exists=1
-    ssh $BACKEND "$remote_command"  2>/dev/null && be_dir_exists=1
-
-    # make the directories if they don't exist
-    remote_command="$remote_env_setup_command; $remote_make_dir_command"
-    if (( fe_dir_exists == 0 )); then
-        ssh $FRONTEND "$remote_command"
-    else
-        >&2 echo "$FRONTEND data dir already exist!"
-    fi
-    if (( be_dir_exists == 0 )); then
-        ssh $BACKEND "$remote_command"
-    else
-        >&2 echo "$BACKEND data dir already exist!"
-    fi
+    # make dirs on main machines
+    echo "Creating data directories on $FRONTEND"
+    ssh $FRONTEND "$remote_command" 2>/dev/null
 
     # if system supports it, create link between RUNID_ROOT
-    #   to the alt machine RUNID_ROOT
-    if (( LINK_FRONTEND_DATA_DIRS == 1 )); then
-        echo "Attempting to link RUNID_ROOT between frontends"
-        if is_defined $FRONTEND_ALT; then
+    #   to the alt machine RUNID_ROOT, else create directories on other machines
+    if is_defined $FRONTEND_ALT; then
+        if (( LINK_FRONTEND_DATA_DIRS == 1 )); then
+            echo "Linking data directories onto $FRONTEND_ALT"
             link_data_dirs primary_machine=$FRONTEND alt_machine=$FRONTEND_ALT data_dir_var=RUNID_ROOT
         else
-            >&2 echo "No alternate backend defined.. unable to link data dirs"
+            echo "Creating data directories on $FRONTEND_ALT"
+            ssh $FRONTEND_ALT "$remote_command" 2>/dev/null
         fi
-    fi
-    if (( LINK_BACKEND_DATA_DIRS == 1 )); then
-        echo "Attempting to link RUNID_ROOT between backends"
-        if is_defined $BACKEND_ALT; then
-            link_data_dirs primary_machine=$BACKEND alt_machine=$BACKEND_ALT data_dir_var=RUNID_ROOT
-        else
-            >&2 echo "No alternate backend defined.. unable to link data dirs"
-        fi
+    else
+        >&2 echo "No alternate frontend defined.."
     fi
 }
-
 
 #~~~~~~~~~~~~~~
 # MAIN PROGRAM
