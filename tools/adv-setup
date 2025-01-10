@@ -251,7 +251,7 @@ function ref_env_alter_vcs_env_files(){
     local _vardef
     local _varname
     local _varvalue
-    local _mach_specific_env_location=${canesm_source_dir}/CCCma_tools/generic
+    local _mach_specific_env_location=${SRC_DIR}/CCCma_tools/generic
 
     echo "... tweaking machine environment files"
 
@@ -275,7 +275,7 @@ function ref_env_compile_utils(){
     local _machine_config_file=${WRK_DIR}/config/hall5.compute_system.cfg
     local _make_template=${WRK_DIR}/config/make.template.intel
     local _comp_env_file=${WRK_DIR}/config/compilation_environment
-    local _candiag_build_dir=${canesm_source_dir}/CanDIAG/build
+    local _candiag_build_dir=${SRC_DIR}/CanDIAG/build
     local _remote_command
 
     echo "... compiling utilities and diagnostics"
@@ -303,7 +303,7 @@ function ref_env_compile_utils(){
     ( cd $WRK_DIR ; \
       mkdir executables; \
       cd executables; \
-      ln -s ${canesm_source_dir}/CanDIAG/build/bin bin_diag )
+      ln -s ${SRC_DIR}/CanDIAG/build/bin bin_diag )
 
     echo "... compiled!"
     return 0
