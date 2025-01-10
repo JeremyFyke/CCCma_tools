@@ -759,7 +759,7 @@ def config_node_resource_file(filename: str, resources: dict, aliases: dict = No
         elif k == 'memory':
             proc = int(resources.get('processors', 1))
             mpi = bool(batch_node.get('mpi', False))
-            v = _imsi_to_maestro_memory_resource(v, processors=proc, unit='G', mpi=mpi, max_bytes=max_bytes)
+            v = _imsi_to_maestro_memory_resource(v, processors=proc, unit='G', mpi=mpi, max_bytes=max_bytes, target_file=filename )
 
         batch_node.set(k, v)
 
@@ -1049,7 +1049,7 @@ def _maestro_format_resource_memory(nbytes, unit='G', precision=0, base=2):
     cm = nbytes / unit_map[unit]
     return '{cm:.{n}f}{unit}'.format(cm=cm, unit=unit, n=precision)
 
-def _imsi_to_maestro_memory_resource(imsi_memory: str, processors=1, unit='G', precision=0, mpi=False, max_bytes=None):
+def _imsi_to_maestro_memory_resource(imsi_memory: str, processors=1, unit='G', precision=0, mpi=False, max_bytes=None, target_file=None):
     """Convert memory specified in imsi (total memory) to maestro
     requirement (memory per cpu/processor).
 
@@ -1080,10 +1080,11 @@ def _imsi_to_maestro_memory_resource(imsi_memory: str, processors=1, unit='G', p
             max_bytes_fmt = _maestro_format_resource_memory(
                 max_bytes, unit=unit, precision=precision, base=base
                 )
-            raise ValueError(
-                f"memory per cpu ({imsi_memory}) exceeds maximum allowed ({max_bytes_fmt}); "
-                f"check total memory ({nbytes_fmt}) and processors requested ({processors})."
-                )
+            err_string = ( f"memory per cpu ({imsi_memory}) exceeds maximum allowed ({max_bytes_fmt}); "
+                           f"check total memory ({nbytes_fmt}) and processors requested ({processors})." )
+            if target_file :
+                err_string += f"\n target resource file: {target_file}"
+            raise ValueError(err_string)
 
     # FIXME this is not quite right but gets the behaviour
     # we want for now
