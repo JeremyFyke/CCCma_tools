@@ -752,8 +752,12 @@
     "experiments": "  abrupt-4xCO2 (C4MIP:1), amip (C4MIP:1), 1pctCO2 (C4MIP:1), historical (C4MIP:1,LUMIP:1), piControl (C4MIP:1)"
   },
   "fNleach": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
+    "CCCma TS var name": "NFLH",
+    "CCCma diag file": "tp",
+    "CCCma units": "kg m-2 s-1",
+    "CCCma hist file": "tm",
+    "CCCma hist var names": "NFLH",
+    "CCCma hist var frequency": "daily",
     "CCCma check": "Vivek says - not provided.",
     "MIPs (requesting)": "  C4MIP(1,1,1,1), LUMIP(1), PMIP(1,1,1,1,1)",
     "experiments": "  abrupt-4xCO2 (C4MIP:1,PMIP:1), amip (PMIP:1), 1pctCO2 (C4MIP:1,PMIP:1), historical (C4MIP:1,LUMIP:1,PMIP:1), piControl (C4MIP:1,PMIP:1)"
