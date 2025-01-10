@@ -3,7 +3,7 @@ import re
 import shutil
 from typing import List
 import os
-from patlib import Path
+from pathlib import Path
 import sys
 
 def get_active_venv():
