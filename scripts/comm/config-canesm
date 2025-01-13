@@ -262,6 +262,7 @@ function config_agcm_canam_settings(){
     # Note that some of the settings will be removed at the end of the v5.2 release development cycles.
     mod_nl canam_settings cslm_mod        \
                           with_2022_emissions \
+                          switch_new_lltrans \
                           use_tke \
                           _char_scheme_deep_conv \
                           _char_scheme_rad \
@@ -314,42 +315,15 @@ function config_agcm_gem_settings(){
     #       - we only set params if they exist - defaults should be applied in the stored versions
     #           of the file
     local _nl_file="gem_settings.nml"
-    local _agcm_date_string
     local _isgg_hr
     local _isbeg_hr
     local _israd_hr
     local _outfreq
     local _sortie_int
     local _gem_out3_nbitg
-    local _phy_fst_restart_l
-    local _init_time _init_year _init_month
 
     ! is_defined $isbeg && bail "isbeg must be defined!"
     ! is_defined $isgg  && bail "isgg must be defined!"
-
-    # handle the experiment start date for the AGCM
-    #   - NOTE: it is assumed that this has been populated by set_simulation_time_vars
-    [[ -z $initialization_time ]] && { >&2 echo "config_agcm_gem_settings: initialization_time must be defined!"; exit 1; }
-    if ! [[ "$initialization_time" =~ ^[0-9]{4}$ || "$initialization_time" =~ ^[0-9]{4}:[0-1][0-9]$ ]]; then
-        >&2 echo "config_agcm_gem_settings: initialization_time must match the following format --> YYYY or YYYY:MM <--"
-        >&2 echo "  but it received --> $initialization_time <--"
-        exit 1
-    fi
-    _init_time=${initialization_time}
-    [[ "${_init_time}" =~ ^[0-9]{4}$ ]] && _init_time="${_init_time}:1"
-    _init_year=$( strip_leading_zeros ${_init_time%:*})
-    _init_month=$( strip_leading_zeros ${_init_time#*:})
-
-    _agcm_date_string=$(printf "%04d%02d01.000000" ${_init_year} ${_init_month})
-    rpy.nml_set -f ${_nl_file} canam_gem_cfgs/run_start_s=\'${_agcm_date_string}\'
-
-    # handle the Physics restart type
-    if [ "${phys_restart_type}" == "fst" ] ; then
-       _phy_fst_restart_l=.true.
-    else
-       _phy_fst_restart_l=.false.
-    fi
-    rpy.nml_set -f ${_nl_file} canam_gem_cfgs/phy_fst_restart_l=${_phy_fst_restart_l}
 
     # calculate hourly frequencies
     _isbeg_hr=$(( isbeg / 3600 ))
@@ -485,7 +459,6 @@ function config_nemo_namelist_pisces(){
 
 # CMOC placeholder
 function config_nemo_namelist_cmoc(){
-    echo "CMOC NAMELIST CONFIG NOT YET IMPLEMENTED"
     # local ln_c14int
     local nn_co2int
     local nn_patmint
@@ -498,7 +471,6 @@ function config_nemo_namelist_cmoc(){
 
 # CanOE placeholder
 function config_nemo_namelist_canoe(){
-    echo "CANOE NAMELIST CONFIG NOT YET IMPLEMENTED"
     # local ln_c14int
     local nn_co2int
     local nn_patmint
@@ -687,9 +659,10 @@ function config_nemo_namelist(){
 
     if [[ $nemo_ln_rnf == "on" ]]; then
       ln_rnf=".true."
+      ln_rnf_depth=$nemo_ln_rnf_depth
       ln_rnf_mouth=$nemo_ln_rnf_mouth
-      sn_rnf=$nemo_sn_rnf; sn_cnf=$nemo_sn_cnf
-      mod_nl namelist_cfg ln_rnf ln_rnf_mouth sn_rnf sn_cnf >> ${mod_nl_log_file} 2>&1
+      sn_rnf=$nemo_sn_rnf; sn_cnf=$nemo_sn_cnf; sn_dep_rnf=$nemo_sn_dep
+      mod_nl namelist_cfg ln_rnf ln_rnf_mouth ln_rnf_depth sn_rnf sn_cnf sn_dep_rnf  >> ${mod_nl_log_file} 2>&1
     else
       ln_rnf=".false."
       mod_nl namelist_cfg ln_rnf >> ${mod_nl_log_file} 2>&1
