@@ -3,6 +3,7 @@ from imsi.utils import git_tools
 from imsi.user_interface.ui_manager import (
     create_imsi_configuration,
     build_run_config_on_disk,
+    validate_version_reqs
 )
 
 from pydantic import BaseModel, field_validator, Field, model_validator
@@ -160,6 +161,7 @@ def setup_run(setup_args: ValidatedSetupOptions, force: bool = False):
         raise ValueError(
             "\n\n **ERROR**: setup_args.'imsi-config' directory not found at the top setup_args.repo level, but is required. Is this a valid imsi configured setup_args.code base?"
         )
+    validate_version_reqs(imsi_config_path)
 
     imsi_venv = get_active_venv()
     os.chdir(

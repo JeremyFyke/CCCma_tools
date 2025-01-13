@@ -3,12 +3,43 @@ from imsi.shell_interface import shell_interface_manager
 from imsi.utils.dict_tools import parse_vars, update, load_json
 from imsi.sequencer_interface.sequencers import create_sequencer
 from imsi.shell_interface.config_hooks_manager import call_hooks
+from imsi import __version__
 
 import os, glob, copy, json
 from typing import Dict
 import subprocess
 from pathlib import Path
 
+def validate_version_reqs(source_config_path: Path = Path("src/imsi-config"), version_req_file: str = "version_requirements.json" ):
+    """
+    Checks the version requirements contained in the version controlled
+    config files.
+
+    The imsi minor version is toggled when there are config breaking changes, as such we
+    only require the major and minor version match.
+
+    TODO:
+        - update output to better inform users on how to find/build the right environments
+    """
+    path_to_version_req_file = source_config_path/version_req_file
+    current_version_no_patch = ".".join(__version__.split(".")[:2])
+
+    # check that req file exists
+    if not path_to_version_req_file.exists():
+        raise ValueError(f"{path_to_version_req_file} doesn't exist! This is likely because your repo hasn't been setup" 
+                         f" to work with {current_version_no_patch}. Please update your config files or use an older version of imsi.")
+
+    # using json for now to be consistent with other config files
+    #   - can easily be updated
+    required_version = load_json(path_to_version_req_file)["imsi_version_requirements"]
+
+    # confirm major/minor version match
+    if current_version_no_patch != required_version:
+        raise ValueError(f"IMSI VERSION MIS-MATCH! Your source repo's config filess are setup to use\n"
+                         f"     -> {required_version}.* <-\n"
+                         f"But you are using\n"
+                         f"     -> {__version__} <-\n"
+                         f"the Major and Minor version must match!")
 
 def save_run_specific_configuration(configuration: cm.Configuration):
     """
