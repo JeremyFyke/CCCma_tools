@@ -12,10 +12,11 @@ to support submissions to different batch schedulers.
 # Should add an overall description of how ISS works. e.g. has a .simulation.time.state file,
 # relies on job scripts to alter the resubmit, creates a listing dir in wrk_dir, etc, etc.
 
+import sys
 import os
 from imsi.sequencer_interface.sequencers import Sequencer
 from imsi.scheduler_interface.schedulers import create_scheduler, Scheduler
-from imsi.config_manager.config_manager import Configuration
+from imsi.config_manager.config_manager import Configuration, MachineFactory
 import imsi.tools.simple_sequencer.sss as sss
 
 class ImsiSimpleShellSequencerInterface(Sequencer):
@@ -62,6 +63,28 @@ class ImsiSimpleShellSequencerInterface(Sequencer):
         shell_sequencer.save_to_json(os.path.join(sequencer_dir, '.iss.json'))
  
     def submit(self, configuration: Configuration):
+        """Submits the job to the queue.
+        Also checks that this command is being run from the location (machine)
+        that was used for configuration.
+        """
+        sequencer_dir = configuration.get_unique_key_value('sequencer_dir')
+        shell_sequencer = sss.SimpleShellSequencer.load_from_json(os.path.join(sequencer_dir, '.iss.json'))
+
+        machine_name = configuration.get_subconfig('setup_params').get('parameters').get('machine_name', None)
+        current_hostname = MachineFactory.get_hostname()
+
+        # exploit - reconstruct the machines config so that we can exploit the functions
+        # in MachineFactory
+        machine_config = {machine_name: configuration.get_subconfig('machine')['parameters']}
+
+        base_message = f"  run configured for: {machine_name}\n  submitting from: {current_hostname} "
+
+        try:
+            current_matched_machine = MachineFactory.find_matching_machine(machine_config)
+            print(f"{base_message} ({current_matched_machine})\n")
+        except NameError:
+            sys.exit(f'imsi error: Not on the machine configured. Make sure you run imsi submit for iss on the requested machine:\n{base_message}\n')
+
         sequencer_dir = configuration.get_unique_key_value('sequencer_dir')
         shell_sequencer = sss.SimpleShellSequencer.load_from_json(os.path.join(sequencer_dir, '.iss.json'))
         shell_sequencer.run()
