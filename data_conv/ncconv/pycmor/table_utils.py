@@ -183,8 +183,8 @@ def convert_table(
         retracted_basefile='cmip6_experiments/retracted_vars.json',
         retracted_addfiles=None,
         exptable='cmip6_experiments/cmip6_experiment.txt',
-        usertable="cccma_user_table.json"#,
-        #deflate=1
+        usertable="cccma_user_table.json",
+        deflate=1
     ):
     """
     Loads the desired CCCCma variable table and loops over the variables, converting 

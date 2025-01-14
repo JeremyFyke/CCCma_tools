@@ -45,7 +45,7 @@ parser.add_argument("-n", "--new_version", type=str, default='',
 parser.add_argument("--exptable", type=str, default='cmip6_experiments/cmip6_experiment.txt',
                         help="path to experiment table (Defaults to cmip6_experiments/cmip6_experiment.txt)")
 parser.add_argument('--usertable', type=str, default="cccma_user_table.json", help="Name of the user table file.")
-parser.add_argument('--deflate-level', type=int, default=1, help="deflate-level for CMORized netCDF files.")
+parser.add_argument('--deflatelevel', type=int, default=1, help="deflatelevel for CMORized netCDF files.")
 parser.add_argument("--prod", action='store_true', default=False, 
                         help=("make pycmor run conversion if 'production' mode. As of 2019-03-04, this only controls the presence "+
                               " a disclaimer in the resulting meta data."))
@@ -106,7 +106,7 @@ for tab in ctable_list:
             no_exclusions=args.no_exclusions,
             exptable=args.exptable,
             usertable=args.usertable,
-            deflate=args.deflate-level
+            deflate=args.deflatelevel
         )
         print("Completed CMOR table: {}".format(tab))
     except Exception as exc:
