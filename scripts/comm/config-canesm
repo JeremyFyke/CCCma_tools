@@ -520,7 +520,7 @@ function config_nemo_namelist(){
     if [[ $dada_run == 1 ]] ; then
       # CanESM T and RH is at 2-m, not default 10 m.
       # Ideally, this would be changed in config-canesm...
-      if [[ $runmode != *"CanTODS"* ]] || [[ $ctds_dnscle == 2 ]] ; then
+      if [[ $runmode != *"CanTODS"* ]] || [[ $ctds_dnscl != 0 ]] ; then
         rn_zqt=2.
         mod_nl namelist_cfg rn_zqt >> ${mod_nl_log_file} 2>&1
       fi
