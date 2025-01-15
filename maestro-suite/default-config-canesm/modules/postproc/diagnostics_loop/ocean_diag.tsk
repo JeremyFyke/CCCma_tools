@@ -3,7 +3,6 @@
 
 # safe guard, rdt need the rebuild ocean tiles to work
 merged1y=$(( with_merge_1y_nemo==1 || months==12 )) 
-echo $merged1y
 [ $with_rbld_nemo != 1 -o $merged1y != 1 ] &&  bail "The ocean_runtime_diag needs the files to be re-tiled and merged. Put with_rbld_nemo = 1 and with_merge_1y_nemo = 1 in the configuration file"
 
 year=$(pad_integer ${job_stop_year} 4)
