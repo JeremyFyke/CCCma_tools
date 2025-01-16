@@ -9,9 +9,13 @@
         <DEPENDS_ON dep_name="/canesm/model/model_loop" index="model_loop=$((LOOP_INDEX))" local_index="rebuild_loop=$((LOOP_INDEX))" />
         <SUBMITS sub_name="rebuild_agcm_tiles" />
         <SUBMITS sub_name="clean_loop_files" />
-        <TASK name="rebuild_agcm_tiles" />
+        <TASK name="rebuild_agcm_tiles">
+            <SUBMITS sub_name="convert_agcm_data_format"/>
+        </TASK>
+        <TASK name="convert_agcm_data_format"/>
         <TASK name="clean_loop_files">
             <DEPENDS_ON dep_name="/canesm/postproc/rebuild_loop/rebuild_agcm_tiles" index="rebuild_loop=$((LOOP_INDEX))" local_index="rebuild_loop=$((LOOP_INDEX))" />
+            <DEPENDS_ON dep_name="/canesm/postproc/rebuild_loop/convert_agcm_data_format" index="rebuild_loop=$((LOOP_INDEX))" local_index="rebuild_loop=$((LOOP_INDEX))" />
             </TASK>
     </LOOP>
 
