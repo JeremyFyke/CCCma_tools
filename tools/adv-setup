@@ -7,6 +7,7 @@ set -e
 # Set defaults
 #~~~~~~~~~~~~~~
 DEFAULT_SITE_PROFILE=u2_site_profile
+ref_env_creation=0
 
 #~~~~~~~~~~~~~~~~~~~
 # Define Functions
@@ -16,6 +17,11 @@ function process_setup_params(){
     [[ -z $canesm_config              ]] && { echo "canesm-setup: canesm_config is required from parent script!"; return 1;}
     [[ -z $temp_canesm_clone_location ]] && { echo "canesm-setup: temp_canesm_clone_location is required from parent script!"; return 1;}
     [[ -z $fetch_method               ]] && { echo "canesm-setup: fetch_method is required from parent script!"; return 1;}
+    [[ -z $delete_existing_dirs       ]] && delete_existing_dirs=0
+
+    if (( delete_existing_dirs == 1 )); then
+        echo "-f(orce) setup recognized.. will delete existing setup (experiment/source) dirs if they exist.."
+    fi
 
     # Confirm that the given runid conforms to known restrictions
     #-- Allowed length
@@ -38,6 +44,18 @@ function process_setup_params(){
         fi
     fi
 
+	#-- Config consideration
+    case $canesm_config in
+        ESM|OMIP|AMIP) : ;; # allowed
+        REFENV)
+            # we're creating a reference environment, which uses the ESM config
+            ref_env_creation=1
+            canesm_config=ESM ;;
+        *)
+            echo "Your given CONFIG ---> $canesm_config <--- is unsupported!"
+            echo "It must be one of ESM|AMIP|OMIP|REFENV"
+            exit 1 ;;
+    esac
     return 0
 }
 
@@ -84,6 +102,7 @@ function setup_run_directory(){
         ln -s $temp_canesm_clone_location $SRC_DIR
     else
         # copied or cloned into temp location.. move it
+        [[ -e $SRC_DIR ]] && rm -rf $SRC_DIR
         mv $temp_canesm_clone_location $SRC_DIR
 
         # Reset git index after moving repos
@@ -173,6 +192,131 @@ function set_env_file(){
     return 0
 }
 
+function ref_env_setup(){
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    # Build up a CanESM Run "like" environment to be used by other users,
+    #   giving them access to scripts like clean-run and setup-canesm, and
+    #   compiled diagnostic programs
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    echo ""
+    echo "Setting up a reference environment..."
+    echo ""
+
+    # setup the configuration files (needed for compilation)
+    cd $WRK_DIR
+    source env_setup_file
+    config-canesm > ${WRK_DIR}/config-canesm.log 2>&1 || { echo "Failure in config-canesm!"; exit 1; }
+
+    # setup environment files
+    ref_env_alter_env_setup_file # the extracted 'env_setup_file'
+    ref_env_alter_vcs_env_files  # the version controlled env files
+
+    # compile utilities (diags, etc)
+    ref_env_compile_utils
+
+    # set permissions
+    ref_env_set_permissions
+
+    echo ""
+    echo "Reference env setup at $WRK_DIR"
+    echo ""
+    return 0
+}
+
+function ref_env_alter_env_setup_file(){
+    # alter the env_setup_file such that it doesn't have the run user
+    #   hard coded and has some variables removed that only really pertain
+    #   to a simulation.
+    local _var
+    local _file2mod=${WRK_DIR}/env_setup_file
+    local _vars2remove="DIAGJOB_SFX PRODUCTION CANESM_DFFSFX DATAPATH_DB TOPDOG SEQ_EXP_HOME"
+
+    echo "... tweaking env setup file"
+
+    # remove lines with pertinent variables
+    for _var in ${_vars2remove}; do
+        sed -i "/${_var}=.*/d" ${_file2mod}
+    done
+
+    # set the RUN_OWNER to $(whoami) so downstream vars are set different for each
+    #   user
+    sed -i 's|RUN_OWNER=.*;|RUN_OWNER=$(whoami);|' ${_file2mod}
+    return 0
+}
+
+function ref_env_alter_vcs_env_files(){
+    # alter the machine specific, version controlled environment files
+    #   to give definitions of variables that aren't run specific
+    local _vars2set
+    local _vardef
+    local _varname
+    local _varvalue
+    local _mach_specific_env_location=${SRC_DIR}/CCCma_tools/generic
+
+    echo "... tweaking machine environment files"
+
+    # Define the varname/varvalue pairs
+    _vars2set='  RUNID_ROOT:${RUNPATH_ROOT}/users/${RUN_OWNER}'
+    _vars2set+=' RUNPATH:${RUNID_ROOT}'
+    _vars2set+=' CCRNTMP:${RUNPATH_ROOT}/ccrn_tmp/${RUN_OWNER}'
+
+    # perform replacements
+    for _vardef in ${_vars2set}; do
+        _varvalue=${_vardef##*:}
+        _varname=${_vardef%%:*}
+        ( cd ${_mach_specific_env_location}; \
+          sed -i "s|${_varname}=.*|${_varname}=${_varvalue} ; export ${_varname}|g" *_setup_profile )
+    done
+    return 0
+}
+
+function ref_env_compile_utils(){
+    local _env_setup_file=${WRK_DIR}/env_setup_file
+    local _machine_config_file=${WRK_DIR}/config/hall5.compute_system.cfg
+    local _make_template=${WRK_DIR}/config/make.template.intel
+    local _comp_env_file=${WRK_DIR}/config/compilation_environment
+    local _candiag_build_dir=${SRC_DIR}/CanDIAG/build
+    local _remote_command
+
+    echo "... compiling utilities and diagnostics"
+
+    # get machine names
+    source ${_machine_config_file}
+
+    # compile non-plotting candiag programs
+    _remote_command="source ${_env_setup_file} "
+    _remote_command+="&& source ${_comp_env_file} "
+    _remote_command+="&& cd ${_candiag_build_dir} "
+    _remote_command+="&& make all_diag_bins COMPILER_TEMPLATE=${_make_template} > ${WRK_DIR}/diag_bin_comp.log 2>&1"
+    ssh $BACKEND "${_remote_command}" >> remote_cmd.log 2>&1
+
+    # compile plotting candiag programs
+    #   - Must be done on the front ends to link properly
+    _remote_command="source ${_env_setup_file} "
+    _remote_command+="source ${_comp_env_file} "
+    _remote_command+="&& cd ${_candiag_build_dir} "
+    _remote_command+="&& make plot_pgms COMPILER_TEMPLATE=${_make_template} > ${WRK_DIR}/plot_bin_comp.log 2>&1"
+    ssh $FRONTEND "${_remote_command}" >> remote_cmd.log 2>&1
+
+    # Add compiled locations to locations that will be placed on the user's $PATH
+    #-- diagnostics
+    ( cd $WRK_DIR ; \
+      mkdir executables; \
+      cd executables; \
+      ln -s ${SRC_DIR}/CanDIAG/build/bin bin_diag )
+
+    echo "... compiled!"
+    return 0
+}
+
+function ref_env_set_permissions(){
+    # remove write permissions from everyone so files aren't further modified on accident
+    ( cd ${WRK_DIR}; \
+      chmod -R a-w * )
+    return 0
+}
+
+
 function on_exit(){
     # clean up on error
     if (( $1 != 0 )); then
@@ -208,8 +352,12 @@ process_setup_params
 load_site_profile
 setup_run_directory
 log_setup
-source ${canesm_runid}/env_setup_file
-mkdir -p $RUNPATH
+if (( ref_env_creation == 1)); then
+	ref_env_setup
+else
+	source ${canesm_runid}/env_setup_file
+	mkdir -p $RUNPATH
+fi
 
 echo ""
 echo "Setup complete! Now:"
