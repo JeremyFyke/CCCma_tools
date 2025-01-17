@@ -751,6 +751,8 @@ function config_coupler_nl_coupler_par(){
     local pressure
     local tracer
     local zero_runoff_sent_to_ocean
+    local use_runoff_spreading
+    local balance_hc_watermass
     local use_routehandle_files
 
     # match variable in coupler namelist
@@ -765,6 +767,8 @@ function config_coupler_nl_coupler_par(){
     pressure=${cancpl_pressure}
     tracer=${cancpl_tracer}
     zero_runoff_sent_to_ocean=${cancpl_zero_runoff_sent_to_ocean}
+    use_runoff_spreading=${cancpl_use_runoff_spreading}
+    balance_hc_watermass=${cancpl_balance_hc_watermass}
     specified_bc_year_offset=${cancpl_specified_bc_year_offset}
     specified_bc_file=${cancpl_specified_bc_file}
     specified_bc_type=${cancpl_specified_bc_type}
@@ -784,6 +788,8 @@ function config_coupler_nl_coupler_par(){
     mod_nl nl_coupler_par  landfrac_bug                  \
                            cpl_rs_abort_if_missing_field \
                            zero_runoff_sent_to_ocean     \
+	            		   use_runoff_spreading          \
+	            		   balance_hc_watermass          \
                            use_routehandle_files         \
                            bulk_in_cpl                   \
                            specified_bc_year_offset      \
