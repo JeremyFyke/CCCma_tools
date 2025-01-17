@@ -328,6 +328,7 @@ function config_agcm_gem_settings(){
     local _outfreq
     local _sortie_int
     local _gem_out3_nbitg
+    local _phy_fst_restart_l
 
     ! is_defined $isbeg && bail "isbeg must be defined!"
     ! is_defined $isgg  && bail "isgg must be defined!"
@@ -356,6 +357,15 @@ function config_agcm_gem_settings(){
     [[ -z $cpl_gtio_l ]]         || rpy.nml_set -f ${_nl_file} canam_gem_cfgs/cpl_gtio_l=${cpl_gtio_l}
     [[ -z $biogeochem ]]         || rpy.nml_set -f ${_nl_file} canam_gem_cfgs/biogeochem_l=${biogeochem}
     [[ -z $phy_rstr_anydate_l ]] || rpy.nml_set -f ${_nl_file} gem_cfgs/phy_rstr_anydate_l=${phy_rstr_anydate_l}
+
+    # handle the Physics restart type
+    if [ "${phys_restart_type}" == "fst" ] ; then
+       _phy_fst_restart_l=.true.
+    else
+       _phy_fst_restart_l=.false.
+    fi
+    rpy.nml_set -f ${_nl_file} canam_gem_cfgs/phy_fst_restart_l=${_phy_fst_restart_l}
+
     return 0
 }
 
@@ -466,7 +476,6 @@ function config_nemo_namelist_pisces(){
 
 # CMOC placeholder
 function config_nemo_namelist_cmoc(){
-    echo "CMOC NAMELIST CONFIG NOT YET IMPLEMENTED"
     # local ln_c14int
     local nn_co2int
     local nn_patmint
@@ -479,7 +488,6 @@ function config_nemo_namelist_cmoc(){
 
 # CanOE placeholder
 function config_nemo_namelist_canoe(){
-    echo "CANOE NAMELIST CONFIG NOT YET IMPLEMENTED"
     # local ln_c14int
     local nn_co2int
     local nn_patmint
@@ -668,9 +676,10 @@ function config_nemo_namelist(){
 
     if [[ $nemo_ln_rnf == "on" ]]; then
       ln_rnf=".true."
+      ln_rnf_depth=$nemo_ln_rnf_depth
       ln_rnf_mouth=$nemo_ln_rnf_mouth
-      sn_rnf=$nemo_sn_rnf; sn_cnf=$nemo_sn_cnf
-      mod_nl namelist_cfg ln_rnf ln_rnf_mouth sn_rnf sn_cnf >> ${mod_nl_log_file} 2>&1
+      sn_rnf=$nemo_sn_rnf; sn_cnf=$nemo_sn_cnf; sn_dep_rnf=$nemo_sn_dep
+      mod_nl namelist_cfg ln_rnf ln_rnf_mouth ln_rnf_depth sn_rnf sn_cnf sn_dep_rnf  >> ${mod_nl_log_file} 2>&1
     else
       ln_rnf=".false."
       mod_nl namelist_cfg ln_rnf >> ${mod_nl_log_file} 2>&1
