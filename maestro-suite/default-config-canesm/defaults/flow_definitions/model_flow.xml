@@ -11,7 +11,7 @@
         <SUBMITS sub_name='dada_run_prep'/>
         <TASK name="dada_wait"/>
         <TASK name="dada_run_prep">
-            <DEPENDS_ON dep_name="/canesm/model/dada_loop/dada_wait"
+            <DEPENDS_ON dep_name="/canesm/model/dada_prep_loop/dada_wait"
                     index="dada_prep_loop=$((LOOP_INDEX))"
                     local_index="dada_prep_loop=$((LOOP_INDEX))"/>
         </TASK>
