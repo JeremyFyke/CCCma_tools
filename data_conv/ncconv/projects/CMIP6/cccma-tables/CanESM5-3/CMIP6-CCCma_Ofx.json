@@ -4,6 +4,10 @@
     "MIP table": "Ofx"
   }, 
   "areacello": {
+    "CCCma TS var name": "areacello ",
+    "CCCma diag file": "1ts_cfg",
+    "CCCma units": " m2 ",
+    "CCCma hist file": "1ts_cfg",
     "CCCma check": "NL; DY ", 
     "CCCma hist file": "1ts_cfg", 
     "CCCma hist var names": null, 
@@ -26,6 +30,8 @@
     "CCCma hist var frequency": null, 
     "CCCma TS var name": "basins", 
     "CCCma diag file": "1ts_cfg", 
+    "CCCma TS var name": "basins",
+    "CCCma diag file": "1ts_cfg",
     "CCCma units": " ", 
     "CCCma optional deck": " ", 
     "CCCma comment": "1. The file on T grid is downloaded from PCMDI website (CNRM-CM5) with MB's help, /rc40/data/ORCA/ORCA1/pcmdi_ar5_fx/basin_fx_CNRM-CM5-2_1pctCO2_r0i0p0.nc, DY. 2. Post-processing: \"For some grid staggering, the tracer mask differs from the velocity mask, in which case a mask for the velocity cells should be provided to the CMIP6 archive as a distinct output variable, with  the  same  standard  name  of  region.  The  two variables are distinguished in netCDF by their coordinates, one  being  on  the  tracer  grid  and  the  other  on  the  velocity grid.\". In our NEMO case, we will have U and V grids in addition to the T grid, DY. Please comment!", 
@@ -36,6 +42,11 @@
     "experiments": "  abrupt-4xCO2 (CFMIP:1,CMIP:1,CMIP:1,OMIP:1,PMIP:1), amip (CFMIP:1,CMIP:1,PMIP:1,VIACSAB:1), 1pctCO2 (CFMIP:1,CMIP:1,OMIP:1,PMIP:1,VIACSAB:1), historical (CFMIP:1,CMIP:1,DCPP:1,OMIP:1,PAMIP:1,PMIP:1,VIACSAB:1), piControl (CFMIP:1,CMIP:1,OMIP:1,PMIP:1)"
   }, 
   "deptho": {
+    "CCCma TS var name": "deptho",
+    "CCCma diag file": "1ts_cfg",
+    "CCCma optional deck": " ",
+    "CCCma units": " m",
+    "CCCma hist file": "1ts_cfg",
     "CCCma check": "NL; DY", 
     "CCCma hist file": "1ts_cfg", 
     "CCCma hist var names": null, 
@@ -52,15 +63,15 @@
     "experiments": "  abrupt-4xCO2 (CMIP:1,CMIP:1,OMIP:1,PMIP:1), amip (CMIP:1,PMIP:1,VIACSAB:1), 1pctCO2 (CMIP:1,OMIP:1,PMIP:1,VIACSAB:1), historical (CMIP:1,DCPP:1,OMIP:1,PAMIP:1,PMIP:1,VIACSAB:1,VIACSAB:1), piControl (CMIP:1,OMIP:1,PMIP:1,VIACSAB:1,VIACSAB:1)"
   }, 
   "hfgeou": {
-    "CCCma check": "NL", 
-    "CCCma hist file": "1ts_cfg", 
+    "CCCma TS var name": "hfgeou",
+    "CCCma diag file": "1ts_cfg",
+    "CCCma optional deck": " ",
+    "CCCma units": " w/m2",
+    "CCCma hist file": "1ts_cfg",
+    "CCCma check": "NL; DY",
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
-    "CCCma TS var name": "hfgeou", 
-    "CCCma diag file": "1ts_cfg", 
-    "CCCma units": "W m-2", 
-    "CCCma optional deck": null, 
-    "CCCma comment": "Introduced in CanESM6.0", 
+    "CCCma comment": " ", 
     "CCCma NetCDF comment": null, 
     "CCCma target vertical grid": null, 
     "CCCma target horizontal grid": null, 
@@ -68,6 +79,11 @@
     "experiments": "  abrupt-4xCO2 (CMIP:1,CMIP:1,OMIP:1,CMIP:2,PMIP:2), amip (CMIP:1,CMIP:2,PMIP:2), 1pctCO2 (CMIP:1,OMIP:1,CMIP:2,PMIP:2), historical (CMIP:1,OMIP:1,CMIP:2,DCPP:2,PAMIP:2,PMIP:2), piControl (CMIP:1,OMIP:1,CMIP:2,PMIP:2)"
   }, 
   "masscello": {
+    "CCCma TS var name": "masscello",
+    "CCCma diag file": "1ts_cfg",
+    "CCCma optional deck": " ",
+    "CCCma units": " m",
+    "CCCma hist file": "1ts_cfg",
     "CCCma check": "DY", 
     "CCCma hist file": "1ts_cfg", 
     "CCCma hist var names": null, 
@@ -100,6 +116,10 @@
     "experiments": "  abrupt-4xCO2 (CMIP:1,CMIP:1,OMIP:1,PMIP:1), amip (CMIP:1,PMIP:1,VIACSAB:1), 1pctCO2 (CMIP:1,OMIP:1,PMIP:1,VIACSAB:1), historical (CMIP:1,DCPP:1,OMIP:1,PAMIP:1,PMIP:1,VIACSAB:1,VIACSAB:1), piControl (CMIP:1,OMIP:1,PMIP:1,VIACSAB:1)"
   }, 
   "thkcello": {
+    "CCCma TS var name": "thkcello",
+    "CCCma diag file": "1ts_cfg",
+    "CCCma units": "m",
+    "CCCma hist file": "1ts_cfg",
     "CCCma check": "DY", 
     "CCCma hist file": "1ts_cfg", 
     "CCCma hist var names": null, 
