@@ -10,7 +10,9 @@ mon=$(pad_integer ${job_stop_month} 2)
 start_rtdiag_array=(${start_rtdiag//:/ })
 year_rtdiag_start=${start_rtdiag_array[0]:-1}
 month_rtdiag_start=${start_rtdiag_array[1]:-1}
-nemo_rtd_mons=$( echo $months_gs | tr ',' ' ' | xargs printf "%02d ")
+[ $with_merge_1y_nemo = 1 ] && nemo_rtd_mons=$( echo $months_gs | tr ',' ' ' | xargs printf "%02d " | cut -d " " -f1 ) || \
+                               nemo_rtd_mons=$( echo $months_gs | tr ',' ' ' | xargs printf "%02d ")
+
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Run the Physical diagnostics
