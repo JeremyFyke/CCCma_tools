@@ -9,6 +9,7 @@ from imsi.tools.time_manager.chunk_manager import (
     date_start_duration_to_cftime,
     segment_chunk_size_to_cftime,
     write_env_variables_to_file,
+    check_if_first_chunk
 )
 import json
 
@@ -114,3 +115,11 @@ def shell_timer_file_from_index(start_time, stop_time, chunk_size, loop_index, p
     # Call the function to write the environment variables to a file
     write_env_variables_to_file(restart_date, start_date, stop_date, prefix, output_file)
     click.echo(f"Environment variables written to {output_file}.")
+
+@chunk_manager.command()
+@click.option('--chunk-file', required=True, type=click.Path(exists=True), help="Path to the chunks file.")
+@click.option('--tracking-file', default="tracking.json", help="Path to the tracking file.")
+@click.option('--timer-name', required=True, help="The name of the timer to track the chunking session.")
+def is_first_chunk(chunk_file, tracking_file, timer_name):
+    # boolean is cast to int
+    click.echo(int(check_if_first_chunk(timer_name, chunk_file, tracking_file)))
