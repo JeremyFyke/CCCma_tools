@@ -22,19 +22,144 @@ from imsi.utils.general import get_date_string, write_shell_script
 # - On increment_chunk, add a "status" message. Basically we need to 1. no submit jobs if they
 #  are already running and 2. if they have crashed don't keep resubmitting. 
 
+
+# simple containers
+Parent = namedtuple('Parent', ['job_name', 'run_conditional_on'])
+Dependent = namedtuple('Dependent', ['job_name', 'run_conditional_on'])
+
 @dataclass
 class SSSjob:
     ''' A class to contain an individal job run in the sequencer'''
-    submission_script_fullpath: str   # Name/path of the batch job script 
+    # only the ingredients that make the job
+    # job status is handled through run-time tooling
+
+    submission_script_fullpath: str   # Name/path of the batch job script
     job_identifier: str               # Job name to be used in queue/listings/scratch dirs
     user_script_to_source: str        # This is an extant shell script that will be sourced within this job.
     directives: list = field(default_factory=list)                  # These are directives for the scheduler, like wallclock, cores, etc
-    listing_prefix: str ='output'              # Path/prefix name where to place job listings.
-    dependencies: list = field(default_factory=list)                # A list of other jobs that this job should submit
+    listings_basename: str ='output'              # Path/prefix name where to place job listings.
+
     sequencing_dates_file: str = '' # This is a fullpath to the csv file with rows being each job chunk, and columns RETART, START, END (from imsi time manager)
-    tracking_file: str = ''         # typically .simulation.time.state, used to track job timers
-    time_counter: str = ''          # The name of the counter to use for this job in the time tracking file
+    timer_name: str = ''          # The name of the counter to use for this job in the time tracking file
+
+    submit_next: bool = True                       # if the job should submit the next iteration of the job
+    submit_dependents_on_complete: bool = True     # if the job should submit where it is listed in depends_on
+    depends_on: Optional[Dict[str, str]] = None  # empty list if not provided
+
     clean_scratch: bool = True      # Remove the scratch directory if the job completes
+
+def get_job_dependents(jobs: dict, job_name: str):
+    """
+    an ugly way to construct a relationship 'lookup' by flattening
+    the config structure
+    returns the information for a SINGLE job_name
+    """
+    if job_name not in jobs:
+        raise KeyError()
+    dependents = []
+    for job,spec in jobs.items():
+        if job == job_name:
+            continue
+        depends_on = spec.get('depends_on', None)
+        if depends_on is not None:
+            for dep in depends_on:
+                if job_name == dep:
+                    transposed_dep = Dependent(job, depends_on.get(job_name))
+                    dependents.append(transposed_dep)
+    return dependents
+
+def get_job_parents(jobs: dict, job_name: str):
+    """get parent job names for a requested job_name"""
+    if job_name not in jobs:
+        raise KeyError()
+    r = jobs[job_name].get('depends_on', None)
+    parents = []
+    if r:
+        for item in r.items():
+            parents.append(Parent(*item))
+    return parents
+
+class SSSFlow:
+    """A simple flow object to help establish relationships between
+    SSSjob objects.
+
+    Note: This is not akin to a formal tree/DAG and there is limited
+    functionality.
+    """
+
+    # Note: it is tempting to define this class as a @dataclass(frozen=True)
+    # since we are limited in recreating properoties with setters; however,
+    # to do so would complicate setting the generated properties in
+    # __post_init__.
+
+    def __init__(self, jobs: List[SSSjob]):
+        if isinstance(jobs, SSSjob):
+            jobs = [jobs]
+        self._jobs = jobs
+        self.entry = self._resolve_entry()
+        self.job_dependents = self.__get_job_relationship("dependents")
+        self.job_parents = self.__get_job_relationship("parents")
+
+    @property
+    def jobs(self):
+        jobids = [j.job_identifier for j in self._jobs]
+        if len(jobids) != len(set(jobids)):
+            raise AttributeError("job identifiers must be unique")
+        return {job.job_identifier: job for job in self._jobs}
+
+    @jobs.setter
+    def jobs(self, val: List[SSSjob]):
+        # FUTURE TODO dev if needed -- could do set self._jobs = val
+        # and reset all other related props
+        raise AttributeError("can't reset jobs once instantiated")
+
+    @cached_property
+    def __jobsdict(self):
+        # convenience property
+        return {job.job_identifier: asdict(job) for job in self.jobs.values()}
+
+    def _resolve_entry(self):
+        # validation
+        # determine the entry job, ie. the one that doesn't have a `depends_on`
+        # (which should 'None' by definition of the SSSjob property)
+        assumed_entry = [k.job_identifier for k in self._jobs if k.depends_on == None]
+        if len(assumed_entry) == 1:
+            # entry is defined
+            self._validate_dependencies()
+            return assumed_entry[0]
+        elif len(self._jobs) == 1:
+            # this means there is one job and it also has a depends_on
+            raise AttributeError("single job flow cant have 'depends_on' attribute")
+        else:
+            raise AttributeError("bad flow design; can't have more than one entry job")
+
+    def _validate_dependencies(self):
+        # check properties of dependency job names (keys) and conditions (values)
+        for name, j in self.__jobsdict.items():
+            if j['depends_on']:
+                for jn,val in j['depends_on'].items():
+                    if jn == name:
+                        raise KeyError(f"dependent of job '{name}' cannot be itself")
+                    if jn not in self.__jobsdict:
+                        raise KeyError(f"job '{name}' cannot depend on non-existent job '{jn}'")
+                    if val not in cm.TIME_CHUNK_INDICES:
+                        raise ValueError(f"job dependency condition for '{name}' cannot be '{val}'")
+
+    def __get_job_relationship(self, generation):
+        # get the relationship between jobs, either the job's 'parents'
+        # (upstream) or 'dependents' (downstream)
+        if generation == 'parents':
+            handler = get_job_parents
+        elif generation == 'dependents':
+            handler = get_job_dependents
+        else:
+            raise ValueError(
+                f"handler must be one of 'parents' or 'dependents', not '{generation}'"
+                )
+        m = {}
+        for job in self.jobs:
+            m[job] = handler(self.__jobsdict, job)
+        return m
 
 @dataclass
 class SimpleShellSequencer:
