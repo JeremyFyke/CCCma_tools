@@ -105,8 +105,8 @@ def generate_input_script_content(component_dict: dict, shell_config: dict) -> L
                     if not v:
                         raise ValueError(f"\n ** No input file is specified for the required input {k} by component {component}. \n\n")    
                     if is_path(v):
-                        # a path has been given.. use copy
-                        script_content.append(f"cp {k} {v}")
+                        # a path has been given.. use link
+                        script_content.append(f"ln -s {k} {v}")
                     else:
                         # as base filename as been given.. assume its being routed through a database
                         script_content.append(f"access {k} {v}")
