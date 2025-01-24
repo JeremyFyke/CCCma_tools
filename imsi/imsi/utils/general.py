@@ -35,7 +35,7 @@ def is_path(var : str) -> bool:
         is_path("boo/woo") => True
     """
     pth = Path(var)
-    return pth.parent != "." # '.' is returned if there is no path component
+    return pth.parent != Path(".") # '.' is returned if there is no path component
         
 def write_shell_script(file_path: str, script_content: List[str], mode='a'):
     """Write shell script content to a file."""
