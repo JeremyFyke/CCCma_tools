@@ -53,6 +53,8 @@ def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dic
             local_shell_config[f'{component}_OMPTHREADS'] = component_config["resources"]["ompthreads"]
         if "config" in component_config.keys():
             local_shell_config[f'{component}_CONFIG'] = component_config["config"]
+        if "env_params" in component_config:
+            local_shell_config.update(component_config["env_params"])
 
     local_shell_config.update(tvars)
     return local_shell_config
