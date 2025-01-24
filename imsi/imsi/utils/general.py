@@ -1,8 +1,9 @@
 from datetime import datetime
-import re
-import shutil
-from typing import List
 import os
+import re
+from typing import List
+import shutil
+import stat
 import sys
 
 def get_active_venv():
@@ -17,11 +18,14 @@ def get_active_venv():
             return sys.prefix
         else:
             return None
-        
-def write_shell_script(file_path: str, script_content: List[str], mode='a'):
+
+def write_shell_script(file_path: str, script_content: List[str], mode='a', make_executable=False):
     """Write shell script content to a file."""
     with open(file_path, mode) as f:
         f.write('\n'.join(script_content))
+    if make_executable:
+        st = os.stat(file_path)
+        os.chmod(file_path, st.st_mode | stat.S_IEXEC)
 
 def get_date_string():
     """Return a datestring of now time"""
