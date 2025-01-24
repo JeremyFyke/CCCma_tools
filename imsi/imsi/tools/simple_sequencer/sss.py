@@ -1,14 +1,20 @@
-from typing import List, Optional
-from typing import OrderedDict as TypingOrderedDict
-from imsi.scheduler_interface.schedulers import Scheduler, BatchJob
-from imsi.utils.general import get_date_string
+from collections import namedtuple
 from dataclasses import dataclass, field, asdict
-from collections import OrderedDict
-import subprocess
-from imsi.utils.general import write_shell_script
-import os
+import datetime
+from functools import cached_property
 import json
-from imsi.tools.time_manager import chunk_manager 
+import os
+import re
+import subprocess
+import textwrap
+from typing import List, Dict, Optional
+from functools import cached_property
+
+from imsi.scheduler_interface.schedulers import Scheduler, BatchJob
+from imsi.tools.time_manager import chunk_manager as cm
+from imsi.tools.time_manager.cftime_utils import parse_iso8601_like
+from imsi.utils.general import get_date_string, write_shell_script
+
 
 # TODO:
 #
