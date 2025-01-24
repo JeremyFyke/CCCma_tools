@@ -59,12 +59,32 @@ def load_tracking_data(tracking_file):
     - tracking_file (str): Path to the tracking file.
 
     Returns:
-    - data (dict): The tracking data as a dictionary. If no file exists, return an empty dict.
+    - data (dict): The tracking data as a dictionary. Will raise:
+       - FileNotFoundError if file does not exist
+       - json.JSONDecodeError if file is mangled
     """
-    if os.path.exists(tracking_file):
+    try:
         with open(tracking_file, 'r') as f:
             return json.load(f)
-    return {}
+    except FileNotFoundError as e:
+        raise e
+    except json.JSONDecodeError as e:
+        raise e
+
+def get_tracking_data(tracking_file):
+    """Get the tracking data from the JSON tracking file.
+
+    Parameters:
+    - tracking_file (str): Path to the tracking file.
+
+    Returns:
+    - data (dict): The tracking data as a dictionary. If no file exists,
+    return an empty dict.
+    """
+    try:
+        return load_tracking_data(tracking_file)
+    except FileNotFoundError:
+        return {}
 
 def save_tracking_data(tracking_file, data):
     """Save the tracking data to the JSON tracking file.
@@ -99,7 +119,7 @@ def set_current_chunk(tracking_file, timer_name, restart, start, end):
     - start (str): The START time of the chunk.
     - end (str): The END time of the chunk.
     """
-    data = load_tracking_data(tracking_file)
+    data = get_tracking_data(tracking_file)
     data[timer_name] = {
         "RESTART": restart,
         "START": start,
@@ -178,7 +198,7 @@ def init_tracking_file(chunk_file, tracking_file, timer_name):
     first_chunk = chunks[0]
 
     # Load existing tracking data
-    data = load_tracking_data(tracking_file)
+    data = get_tracking_data(tracking_file)
 
     # Only add if the timer does not already exist
     if timer_name not in data:
