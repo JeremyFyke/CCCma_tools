@@ -275,6 +275,20 @@ def date_start_duration_to_cftime(start_date_str, duration_str, calendar="gregor
 
     return restart_date_cftime, start_date_cftime, stop_date_cftime
 
+def check_if_first_chunk(timer_name, chunk_file, tracking_file):
+    # compare time in timer tracking file with FIRST entry of list in
+    # chunk file for the given timer
+
+    # chunk file:
+    chunk_times = read_chunks(chunk_file)
+    first_chunk_times = chunk_times[0]
+
+    # timer tracking file:
+    current_timer = get_current_chunk(tracking_file, timer_name)
+
+    is_first_chunk = list(current_timer.values()) == first_chunk_times
+    return is_first_chunk
+
 def write_env_variables_to_file(restart_date, start_date, stop_date, prefix, output_file):
     """
     Write environment variables based on restart, start, and stop dates into a shell script.
