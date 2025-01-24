@@ -1066,32 +1066,33 @@ def _imsi_to_maestro_memory_resource(imsi_memory: str, processors=1, unit='G', p
     base = 10    # maestro/ord_soumet uses base 10
     nbytes = parse_memory_string_to_bytes(imsi_memory, base=base)
 
-    if max_bytes is not None:
-        # check if cm_bytes exceeds maximum allowed
-        # when max is exceeded, maestro will throw an abort in the submission
-        # listing that says the memory "maximum possible is 187000MB".
-        # note: may need to refactor this section once behaviour of ord_soumet
-        # is better understood re: mpi
-        if nbytes > max_bytes:
-            # ord_soumet is base 10
-            nbytes_fmt = _maestro_format_resource_memory(
-                nbytes, unit=unit, precision=precision, base=base
-                )
-            max_bytes_fmt = _maestro_format_resource_memory(
-                max_bytes, unit=unit, precision=precision, base=base
-                )
-            err_string = ( f"memory per cpu ({imsi_memory}) exceeds maximum allowed ({max_bytes_fmt}); "
-                           f"check total memory ({nbytes_fmt}) and processors requested ({processors})." )
-            if target_file :
-                err_string += f"\n target resource file: {target_file}"
-            raise ValueError(err_string)
-
     # FIXME this is not quite right but gets the behaviour
     # we want for now
     if mpi:
         cm_bytes = nbytes / processors    # mem per cpu
     else:
         cm_bytes = nbytes
+
+    if max_bytes is not None:
+        # check if cm_bytes exceeds maximum allowed
+        # when max is exceeded, maestro will throw an abort in the submission
+        # listing that says the memory "maximum possible is 187000MB".
+        # note: may need to refactor this section once behaviour of ord_soumet
+        # is better understood re: mpi
+        if cm_bytes > max_bytes:
+            # ord_soumet is base 10
+            cm_bytes_fmt = _maestro_format_resource_memory(
+                cm_bytes, unit=unit, precision=precision, base=base
+                )
+            max_bytes_fmt = _maestro_format_resource_memory(
+                max_bytes, unit=unit, precision=precision, base=base
+                )
+            err_string = ( f"memory per cpu ({imsi_memory}) exceeds maximum allowed ({max_bytes_fmt}); "
+                           f"check total memory ({cm_bytes_fmt}) and processors requested ({processors})." )
+            if target_file :
+                err_string += f"\n target resource file: {target_file}"
+            raise ValueError(err_string)
+
     fmt = _maestro_format_resource_memory(cm_bytes, unit=unit, precision=precision, base=base)
 
     return fmt
