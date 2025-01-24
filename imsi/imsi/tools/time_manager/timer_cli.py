@@ -19,10 +19,9 @@ def chunk_manager():
     pass
 
 @chunk_manager.command()
-@click.option('--chunk-file', required=True, type=click.Path(exists=True), help="Path to the chunks file.")
 @click.option('--tracking-file', default="tracking.json", help="Path to the tracking file.")
 @click.option('--timer-name', required=True, help="The name of the timer to track the chunking session.")
-def current(chunk_file, tracking_file, timer_name):
+def current(tracking_file, timer_name):
     """Get the current chunk for a specific timer from the chunk_file."""
     chunk_data = get_current_chunk(tracking_file, timer_name)
     if chunk_data is not None:
@@ -33,7 +32,7 @@ def current(chunk_file, tracking_file, timer_name):
 
 @chunk_manager.command()
 @click.option('--chunk-file', required=True, type=click.Path(exists=True), help="Path to the chunks file.")
-@click.option('--tracking-file', default="tracking.json", help="Path to the tracking file.")
+@click.option('--tracking-file', required=True, default="tracking.json", help="Path to the tracking file.")
 @click.option('--timer-name', required=True, help="The name of the timer to track the chunking session.")
 def increment(chunk_file, tracking_file, timer_name):
     """Move to the next time chunk for a given timer and update the tracking file."""
