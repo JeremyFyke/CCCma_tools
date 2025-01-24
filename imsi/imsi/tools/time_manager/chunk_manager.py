@@ -183,7 +183,7 @@ def increment_chunk_logic(chunk_file, tracking_file, timer_name):
         return "2"  # initialized_first_chunk
 
 
-def init_tracking_file(chunk_file, tracking_file, timer_name):
+def init_tracking_file(chunk_file, tracking_file, timer_name, overwrite_timer=False):
     """
     Initialize the tracking file with the first chunk for a specified timer.
 
@@ -200,8 +200,8 @@ def init_tracking_file(chunk_file, tracking_file, timer_name):
     # Load existing tracking data
     data = get_tracking_data(tracking_file)
 
-    # Only add if the timer does not already exist
-    if timer_name not in data:
+    # Only add if the timer does not already exist or overwrite is on (True)
+    if (timer_name not in data) or overwrite_timer:
         data[timer_name] = {
             "RESTART": first_chunk[0],
             "START": first_chunk[1],
