@@ -15,7 +15,7 @@ import os
 from imsi.sequencer_interface.sequencers import Sequencer
 from imsi.scheduler_interface.schedulers import create_scheduler, Scheduler
 from imsi.config_manager.config_manager import Configuration, MachineFactory
-import imsi.tools.simple_sequencer.sss as sss
+import imsi.tools.simple_sequencer.iss as iss
 
 # for future development
 _ALLOWED_JOB_NAMES = ['model', 'postproc']
@@ -79,7 +79,7 @@ class IMSISimpleSequencerInterface(Sequencer):
         that was used for configuration.
         """
         sequencer_dir = configuration.get_unique_key_value('sequencer_dir')
-        shell_sequencer = sss.IMSISimpleSequencer.load_from_json(os.path.join(sequencer_dir, '.iss.json'))
+        shell_sequencer = iss.IMSISimpleSequencer.load_from_json(os.path.join(sequencer_dir, '.iss.json'))
 
         machine_name = configuration.get_subconfig('setup_params').get('parameters').get('machine_name', None)
         current_hostname = MachineFactory.get_hostname()
@@ -97,7 +97,7 @@ class IMSISimpleSequencerInterface(Sequencer):
             sys.exit(f'imsi error: Not on the machine configured. Make sure you run imsi submit for iss on the requested machine:\n{base_message}\n')
 
         sequencer_dir = configuration.get_unique_key_value('sequencer_dir')
-        shell_sequencer = sss.IMSISimpleSequencer.load_from_json(os.path.join(sequencer_dir, '.iss.json'))
+        shell_sequencer = iss.IMSISimpleSequencer.load_from_json(os.path.join(sequencer_dir, '.iss.json'))
         shell_sequencer.run()
 
 def create_shell_sequencer(configuration: Configuration, scheduler: Scheduler=None):
@@ -163,14 +163,14 @@ def create_shell_sequencer(configuration: Configuration, scheduler: Scheduler=No
                     )
 
     # automatically makes the timer tracking file
-    return  sss.IMSISimpleSequencer(
+    return  iss.IMSISimpleSequencer(
                 runid=runid,
                 run_config_dir=config_dir,
                 sequencer_config_dir=sequencer_dir,
                 sequencing_scratch_dir=configuration.get_unique_key_value('scratch_dir'),
                 work_dir=configuration.get_unique_key_value('work_dir'),
                 scheduler=scheduler,
-                flow=sss.SimpleFlow(jobs)
+                flow=iss.SimpleFlow(jobs)
             )
 
 def create_job(run_id, job_name, script_dir, dates_file, user_script, \
@@ -192,7 +192,7 @@ def create_job(run_id, job_name, script_dir, dates_file, user_script, \
         # (this is currently set to the default from SimpleJob, which we shouldnt know here)
         listings_basename = "output"
 
-    job = sss.SimpleJob(
+    job = iss.SimpleJob(
         job_identifier=job_name,
         submission_script_fullpath=os.path.join(script_dir, f'{job_name}-{run_id}.sh'), # will be created
         user_script_to_source=user_script,
