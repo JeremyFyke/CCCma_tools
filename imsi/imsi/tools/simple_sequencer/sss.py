@@ -505,3 +505,99 @@ class SimpleShellSequencer:
             json_str = file.read()
         return SimpleShellSequencer.from_json(json_str)
 
+def iso8601_to_unaware(timestring):
+    """Convert iso8601-like datetime string and convert to unaware
+    time string (year through second, no sep).
+    """
+    # lazy type check -- will raise inside function if format isn't valid
+    timeinfo = parse_iso8601_like(timestring)
+    return "{year}{month}{day}{hour}{minute}{second}".format(**timeinfo)
+
+def is_unaware_datetime_str(timestring):
+    if re.match(UNAWARE_DATETIME_PATTERN, timestring) is None:
+        return 0
+    else:
+        return 1
+
+def to_unaware_datetime_str(timestring):
+    if is_unaware_datetime_str(timestring):
+        # already unaware format
+        return timestring
+    else:
+        return iso8601_to_unaware(timestring)
+
+def to_unaware_datetime(timestring):
+    return datetime.datetime.strptime(to_unaware_datetime_str(timestring), UNAWARE_DATETIME_FORMAT)
+
+def create_status_basename(job_name, start_time, stop_time):
+    """Create the filename basename (including extension) the given job
+    parameters
+
+    Parameters:
+        job_name : str
+        start_time, stop_time : str
+            datetimes as strings that are iso8601-like OR are in 14-digit
+            "unaware" format (`YYYYmmDDHHMMSS`).
+
+    Returns:
+        basename of status file: {job_name}_{starttimestr}_{stoptimestr}.status
+        where start and stop time strings are in "unaware" format.
+    """
+    start_info_fmt = to_unaware_datetime_str(start_time)
+    stop_info_fmt = to_unaware_datetime_str(stop_time)
+
+    basename = JOB_STATUS_FILENAME_TEMPLATE.format(
+        job_name=job_name,
+        start_time=start_info_fmt,
+        stop_time=stop_info_fmt
+        )
+    return basename
+
+def set_job_status(job_name, status, start_time, stop_time, tracking_dir=None):
+    """set the status of a job in a job state file
+
+    a function that creates a file like
+        {RUNID}_{JOB_NAME}_{job_start_date}_{job_stop_date}.state
+    that contains:
+        the current status, one of allowed sss.ALLOWED_JOB_STATUSES
+    """
+    if status not in ALLOWED_JOB_STATUSES.values():
+        raise ValueError(
+            "status '{status}' invalid; status must be one of: {options}".format(status=status, options=', '.join(ALLOWED_JOB_STATUSES.values()))
+            )
+
+    if tracking_dir is None:
+        tracking_dir = os.getcwd()
+    elif not os.path.exists(tracking_dir):
+        raise FileNotFoundError(f"can't set status because tracking directory does not exist: {tracking_dir}")
+
+    basename = create_status_basename(job_name, start_time, stop_time)
+
+    # note: always overwrite file
+    state_file = os.path.join(tracking_dir, basename)
+    with open(state_file, 'w') as f:
+        print(status, file=f)
+
+def get_job_status(job_name, start_time, stop_time, tracking_dir=None):
+
+    if tracking_dir is None:
+        tracking_dir = os.getcwd()
+
+    basename = create_status_basename(job_name, start_time, stop_time)
+    state_file = os.path.join(tracking_dir, basename)
+    if not os.path.exists(state_file):
+        raise FileNotFoundError(f"no tracking file found at: {state_file}")
+
+    with open(state_file, 'r') as f:
+        status_contents = f.readlines()
+
+    # ensure that this file is valid (one line, status only)
+    if len(status_contents) == 1:
+        status = status_contents[0].strip()
+        if status not in ALLOWED_JOB_STATUSES.values():
+            raise ValueError(f'invalid status file content: {status}')
+    else:
+        raise ValueError('invalid status file content')
+
+    return status
+
