@@ -299,60 +299,82 @@ class SSSFlow:
 @dataclass
 class SimpleShellSequencer:
     ''' A class to contain the top level information of a sequencer'''
-    runid: str 
-    run_config_dir: str    
-    sequencer_config_dir: str      
-    sequencing_scratch_dir: str 
-    work_dir: str 
-    scheduler: Scheduler              
-    scheduler_submission_command: str # e.g. qsub or sbatch
-    # All jobs handled by this scheduler.
-    jobs: TypingOrderedDict[str, SSSjob] = field(default_factory=OrderedDict)
+    runid: str
+    run_config_dir: str
+    sequencer_config_dir: str
+    sequencing_scratch_dir: str
+    work_dir: str
+    scheduler: Scheduler
+    flow: SSSFlow
+    timer_tracking_file: str = field(init=False)     # required here for
+    listings_dir: str = field(init=False)            #    serialization (re: asdict() vs through setter)
 
-    def add_job(self, job):
-        """Add a job to the jobs OrderedDict."""
-        if not isinstance(job, SSSjob):
-            raise TypeError("job must be an instance of SSSjob")
-        self.jobs[job.job_identifier] = job
-        
+    def __post_init__(self):
+        # just defining the path here (file created in self.configure())
+        self.timer_tracking_file = os.path.join(self.sequencer_config_dir, ".simulation.time.state")
+        self.listings_dir = os.path.join(self.sequencer_config_dir, "listings")
+
     def configure(self):
         '''Do the on disk setup of required files'''
-        
-        for jobname, job in self.jobs.items():
-            script_content = self.generate_simple_shell_sequencing_content(**asdict(job))
-            # now need to create/write the batch job using scheduler module
+
+        redirect_template = self.scheduler.output_redirect      # template
+
+        for job_name, job in self.flow.jobs.items():
+            kwargs = asdict(job)
+
+            # create simple header
+            # TODO this could be moved to SSSJob instead
+            # (could pass in more metadata from the Configuration object)
+            entry_flag = to_shell_bool(self.flow.entry == job_name)
+            kwargs['header_str'] = f'runid:  {self.runid}    job:  {job_name}    entry: {entry_flag}'
+
+            # create/write the batch job using scheduler
             directives=job.directives
             if not directives:
-                directives = self.scheduler.default_directives # backwards compatibility. Don't love the coupling here!
-            directives = directives + [self.scheduler.output_redirect.format(PATH=job.listing_prefix)] # Add the redirect of listings to directives > to improve.
-            batch_job = BatchJob(user_script=script_content, job_directives=directives)
+                # TODO catch None or empty list
+                directives = self.scheduler.default_directives
+            output_path = os.path.join(self.listings_dir, job.listings_basename)
+            output_redirect_cmd = redirect_template.format(PATH=output_path)       # not great
+            directives = directives + [output_redirect_cmd]
+
+            kwargs['output_redirect_path'] = output_redirect_cmd.split()[-1]       # not great
+            script_content = self.generate_simple_shell_sequencing_content(**kwargs)
+
+            # note: input to BatchJob must be a list
+            batch_job = BatchJob(user_script=script_content.split('\n'), job_directives=directives)
             batch_script = batch_job.construct_job_script(self.scheduler)
             write_shell_script(job.submission_script_fullpath, batch_script, mode='w')
 
             # Configure timers in timing file
-            chunk_manager.init_tracking_file(chunk_file=job.sequencing_dates_file, 
-                      tracking_file=job.tracking_file, 
-                      timer_name=job.time_counter)
+            # note: this is within the loop because, though the tracking
+            # file is the same, the individual timers are written to the
+            # same file here
+            cm.init_tracking_file(chunk_file=job.sequencing_dates_file,
+                      tracking_file=self.timer_tracking_file,
+                      timer_name=job.timer_name,
+                      overwrite_timer=True)
 
-    def run(self): 
+    def run(self, job_name=None, init_first_job_status=True):
         """
         Submits the first batch job in the list to the queue. 
         """
-        os.chdir(self.work_dir)
-        job_identifier, job = self.jobs.popitem(last=False)
-        submission_fullpath = job.submission_script_fullpath
-        # Should use the scheduler submit command.
-        subprocess.run(self.scheduler_submission_command.split() + [submission_fullpath])
+        if job_name is None:
+            # run the entry job if no job name provided
+            job_name = self.flow.entry
+        elif job_name not in self.flow.jobs:
+            raise KeyError(f"can't run job '{job_name}' because it does not exist")
+        job = self.flow.jobs[job_name]
+        cmd_run = self.scheduler['submission_command'].split() + [job.submission_script_fullpath]
+        subprocess.run(cmd_run, cwd=self.work_dir)
+
 
     def generate_simple_shell_sequencing_content(self,
-                                        submission_script_fullpath, 
-                                        job_identifier, 
-                                        user_script_to_source=None, 
-                                        dependencies=None, 
-                                        time_counter: str='',
+                                        job_identifier,
+                                        user_script_to_source=None,
+                                        timer_name: str='',
                                         sequencing_dates_file=None,
-                                        tracking_file=None,
                                         clean_scratch=True,
+                                        header_str: str=None,
                                         **kwargs,
                                         ) -> List:
         """
@@ -369,80 +391,87 @@ class SimpleShellSequencer:
             resubmit_from : path
                 A location to do the submission from
 
-        This is effectively a bootstraped imsi/shell sequencer. 
         """
-        # This creates a list, whose content reflects the core sequencing logic of SSS
+        # This creates a string (filled template), whose content reflects
+        # the core sequencing logic of SSS
 
-        datestr = get_date_string()
+        def format_text_block(text):
+            return textwrap.dedent(text).strip()
 
-        content = [
-            "#!/bin/bash",
-            "\n# Imsi created shell environment file"
-            f"# Simple Shell Sequencer Created on date: {datestr}\n", # add machine, compiler, experiment, model info?
+        submit_next = to_shell_bool(kwargs.get('submit_next', True))
+        submit_dependents = to_shell_bool(kwargs.get('submit_dependents_on_complete', True))
+        output_redirect_path = kwargs.get('output_redirect_path', None)
 
-            'with_venv() {',
-            'local venv_path="$1"',
-            'shift',
-            '( source "$venv_path/bin/activate" && "$@" )',
-            '}\n',
+        # FIXME lazy test
+        # if isinstance(self.scheduler, PBSScheduler):
+        if (self.scheduler.directive_prefix == "#PBS") and (output_redirect_path is not None):
+            # add some trap method to header to help with keeping output files
+            # per run (only for previously run file -- and not fool proof!)
+            methods = """
+            listings_output={PATH}
+            function cleanup_previous {{
+                [[ -n $PBS_JOBID ]] && jid=$PBS_JOBID || jid=$$
+                stem="${{listings_output%.*}}"
+                ext="${{listings_output##*.}}"
+                [[ -e $listings_output ]] && cp $listings_output "$stem"_"$jid"."$ext"
+            }}
+            trap cleanup_previous EXIT
+            """.format(PATH=output_redirect_path)
+        else:
+            methods = ""
 
-            # source required input information regarding env vars, settings and timers.
-            f"source {self.run_config_dir}/computational_environment",
-            f"source {self.run_config_dir}/shell_parameters",
+        # format a string for the name of this tool (plain, avoiding import re)
+        pretty_tool_name = ' '.join(re.split(r'(?=[A-Z][a-z])', self.__class__.__name__)).strip()
 
-            # Create and go to the run scratch directory
-            "\n# Create a scratch directory\n",                                              
-            f"IMSI_SCRATCH={self.sequencing_scratch_dir}/{self.runid}/{self.runid}_scratch_{job_identifier}_${{{time_counter}}}_$$",
-            "mkdir -p $IMSI_SCRATCH\n",
-            "cd $IMSI_SCRATCH\n\n",   
+        if header_str is not None:
+            if not (header_str).startswith(SCRIPT_COMMENT_CHAR):
+                header_str = f'{SCRIPT_COMMENT_CHAR} {header_str}'
+        else:
+            header_str = ''
 
-            # Parse timers for this job, and set appropriate shell variables
-            f'with_venv "$IMSI_VENV" imsi chunk-manager shell-timer-file-from-tracker '
-            f"--chunk-file {sequencing_dates_file} "
-            f"--tracking-file {tracking_file} --timer-name {time_counter} "
-            f"--prefix 'job' "
-            f"--output-file={self.run_config_dir}/job_env_dates_{time_counter}\n",
-            f"source {self.run_config_dir}/job_env_dates_{time_counter}\n\n"
+        # create and fill in the script templates
 
-            # Run the logic script provided 
-            "# User defined scripting\n",
-            f"source {user_script_to_source}\n",
+        header = SCRIPT_HEADER_TEMPLATE.format(
+            interpreter=SCRIPT_INTERPRETER_DIRECTIVE,
+            tool_title=pretty_tool_name,
+            date_string=get_date_string(),
+            header_comments=header_str,
+            methods=SCRIPT_IMSI_ENV_COMMAND + '\n' + format_text_block(methods)
+        )
 
-            # Go back to the run directory
-            "# Wrap and job cycling",
-            f"cd {self.work_dir}",
-        ]
+        body = SCRIPT_BODY_TEMPLATE.format(
+            runid=self.runid,
+            work_dir=self.work_dir,
+            job_name=job_identifier,
+            timer_name=timer_name,
+            timer_tracking_file=self.timer_tracking_file,
+            sequencing_dates_file=sequencing_dates_file,
+            listings_dir=self.listings_dir,
+            submit_next_bool=submit_next,
+            submit_dependents_bool=submit_dependents,
+            iss_config_file=os.path.join(self.sequencer_config_dir, '.iss.json'),
+            clean_scratch_bool=to_shell_bool(clean_scratch),
+            user_script=user_script_to_source,
+            run_config_dir=self.run_config_dir,
+            sequencing_scratch_dir=self.sequencing_scratch_dir
+        )
 
-        # Resubmit if necessary
-        if time_counter:        
-            content += [
-                # Source timing file to determine restartability. The run script above would have altered this.
-                f'INCREMENT_STATUS=$( with_venv "$IMSI_VENV" imsi chunk-manager increment '
-                f"--chunk-file {sequencing_dates_file} "
-                f"--tracking-file {tracking_file} "
-                f"--timer-name {time_counter})\n"
-                'if [ "${INCREMENT_STATUS}" == "0" ] ; then',
-                f"   {self.scheduler_submission_command} {submission_script_fullpath}",
-                'fi',
-            ]
-        # Submit dependencies if they exist:
-        if dependencies:
-            for dep in dependencies:
-                content += [
-                    f"   {self.scheduler_submission_command} {dep}"
-                ]
-        if clean_scratch:
-            content += [
-            "rm -rf $IMSI_SCRATCH"
-            ]
+        footer = SCRIPT_FOOTER                    # dev: as is for now
+
+        # dedent, strip trailing \s, join
+        content = []
+        for component in [header, body, footer]:
+            content.append(format_text_block(component))
+        content = '\n\n'.join(content) + '\n'
+
         return content
-    
+
     def to_json(self) -> str:
-        # Convert to dictionary, handling OrderedDict conversion
         data = asdict(self)
-        data['jobs'] = {k: asdict(v) for k, v in self.jobs.items()}
+        data.pop('flow')   # remove
+        data['jobs'] = {k: asdict(v) for k, v in self.flow.jobs.items()}
         return json.dumps(data, indent=4)
-    
+
     def save_to_json(self, file_path: str):
         json_str = self.to_json()
         with open(file_path, 'w') as file:
@@ -451,8 +480,24 @@ class SimpleShellSequencer:
     @staticmethod
     def from_json(json_str: str) -> 'SimpleShellSequencer':
         data = json.loads(json_str)
-        data['jobs'] = OrderedDict((k, SSSjob(**v)) for k, v in data['jobs'].items())
-        return SimpleShellSequencer(**data)
+
+        # preserve objects and structure to pass
+        # back to constructor:
+        data['flow'] = SSSFlow([SSSjob(**j) for j in data['jobs'].values()])
+
+        # remove so that these are not passed to the SimpleShellSequencer constructor
+        data.pop('jobs')
+        ttf = data.pop('timer_tracking_file')
+        ld = data.pop('listings_dir')
+
+        # init
+        seq = SimpleShellSequencer(**data)
+
+        # reset / preserve from original input
+        seq.timer_tracking_file = ttf
+        seq.listings_dir = ld
+
+        return seq
 
     @staticmethod
     def load_from_json(file_path: str) -> 'SimpleShellSequencer':

@@ -26,11 +26,11 @@ class BatchJob:
             script_body = self.user_script
 
         job_header = scheduler.construct_job_header(self.job_directives)
-        
-        # Combine the shebang, job header, and script body
+
+        # Combine the shebang, job header, and script body (space before)
         job_script = [shebang] if shebang else []
         job_script.extend(job_header)
-        job_script.extend(script_body)
+        job_script.extend([''] + script_body)
 
         return job_script
 
