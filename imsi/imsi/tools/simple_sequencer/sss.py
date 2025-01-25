@@ -356,7 +356,8 @@ class SimpleShellSequencer:
 
     def run(self, job_name=None, init_first_job_status=True):
         """
-        Submits the first batch job in the list to the queue. 
+        Submits the batch job to the queue.
+        Optionally also set the initial status file of the job
         """
         if job_name is None:
             # run the entry job if no job name provided
@@ -367,6 +368,33 @@ class SimpleShellSequencer:
         cmd_run = self.scheduler['submission_command'].split() + [job.submission_script_fullpath]
         subprocess.run(cmd_run, cwd=self.work_dir)
 
+        # v TODO this is sort of messy because the job status is usually set
+        # through the iss job scripts -- but this is the current implementation
+        # to get the FIRST submission of the job to create a status file.
+        # (it is NOT required for iss job scripts to work, but it is
+        # ideal for the user).
+        if init_first_job_status:
+            job = self.flow.jobs[job_name]
+            is_first = is_first_iteration(
+                job_name,
+                self.timer_tracking_file,
+                job.sequencing_dates_file,
+                timer_name=job.timer_name,
+                listings_dir=self.listings_dir
+                )
+            if is_first:
+                # set the status of job submitted
+                # (timeinfo is needed to construct the name of the status file)
+                timeinfo = cm.get_current_chunk(self.timer_tracking_file, job.timer_name)
+                set_job_status(
+                    job_name,
+                    ALLOWED_JOB_STATUSES['queued'],
+                    timeinfo['START'],
+                    timeinfo['END'],
+                    tracking_dir=self.listings_dir
+                    )
+
+        return job_name
 
     def generate_simple_shell_sequencing_content(self,
                                         job_identifier,
