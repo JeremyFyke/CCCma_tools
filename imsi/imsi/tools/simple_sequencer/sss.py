@@ -626,3 +626,142 @@ def get_job_name(timer_name, cfg_file):
         raise KeyError(f"no timer named '{timer_name}' in sequencing config {cfg_file}")
     return job_name
 
+def ready_to_submit(job_name, iss_config_file):
+    """
+    next should proceed
+    True or False: is the NEXT job ready to go?
+
+    what makes a job "ready to go"?
+    1. there is another chunk of dates to run
+    2. all the dependency conditions are met, ie.:
+         - if the job has a dependency (`depends_on` exists), check that
+          the time meets the criteria specified and the previous job
+          is completed
+    """
+
+    sequencer = SimpleShellSequencer.load_from_json(iss_config_file)
+    listings_dir = os.path.join(sequencer.sequencer_config_dir, "listings")
+    timer_tracking_file = sequencer.timer_tracking_file
+
+    job = sequencer.flow.jobs.get(job_name)
+    if job is None:
+        raise KeyError(f"job '{job_name}' doesnt exist")
+
+    chunk_file = job.sequencing_dates_file
+    timer_name = job.timer_name
+
+    chunks = cm.read_chunks(chunk_file)
+    current_chunk = cm.get_current_chunk(timer_tracking_file, timer_name)
+
+    try:
+        status = get_job_status(job_name, current_chunk['START'], current_chunk['END'], tracking_dir=listings_dir)
+    except FileNotFoundError:
+        # if the status file doesn't exist yet
+        status = None
+
+    # TODO FIXME: note that cm.get_chunk_by_start should be updated, it should
+    # NOT not return -1 for index if not found (this is a valid index in python)
+    _, idx = cm.get_chunk_by_start(chunks, current_chunk['START'])
+
+    if (status is not None):
+        # safety check
+        # AND catch if chunk already active/complete
+        proceed = False
+    elif idx < len(chunks):
+        # within list of chunks
+
+        ref_chunk = chunks[idx]
+
+        # use the definitions in the flow (rather than individual jobs)
+        # to use convenience objects next
+        depends_on = sequencer.flow.job_parents[job_name]
+
+        if not depends_on:
+            # no dependencies to check
+            proceed = True
+
+        else:
+            # check that ALL dependencies are met
+            all_dependencies_met = []
+
+            for parent in depends_on:
+                p_job = parent.job_name
+                p_cond = parent.run_conditional_on
+                p_timer_name = sequencer.flow.jobs.get(p_job).timer_name
+                p_chunk = cm.get_current_chunk(timer_tracking_file, p_timer_name)
+
+                # get datetimes for dependency and next chunk for the requested condition (START, etc)
+                dt_p = to_unaware_datetime(p_chunk[p_cond])
+                dt_ref = to_unaware_datetime(ref_chunk[cm.TIME_CHUNK_INDICES[p_cond]])
+
+                # the following ensures that the check is for conditions
+                # of the 'most recent' parent job
+
+                if dt_p > dt_ref:
+                    # parent is further along than dependent
+                    all_dependencies_met.append(True)
+
+                elif dt_ref == dt_p:
+                    # if parent and dependent are at the same time then
+                    # check that the parent is complete
+
+                    try:
+                        p_job_status = get_job_status(
+                            p_job, p_chunk["START"], p_chunk["END"], tracking_dir=listings_dir
+                            )
+                    except FileNotFoundError:
+                        # note: this exception is unlikely unless there was
+                        # intervention since the timer should not have
+                        # advanced on the parent without a status file existing.
+                        # since this will cause one condition failure, we can skip
+                        # (break from) any other checks
+                        all_dependencies_met.append(False)
+                        break
+
+                    status_condition_met = True if p_job_status == ALLOWED_JOB_STATUSES['success'] else False
+                    all_dependencies_met.append(status_condition_met)
+
+                else:
+                    all_dependencies_met.append(False)
+
+            if all(all_dependencies_met):
+                # submit this next job
+                proceed = True
+            else:
+                # not able to submit this next job
+                proceed = False
+
+    else:
+        # safety - ran out of chunks
+        proceed = False
+
+    return proceed
+
+def is_first_iteration(job_name, timer_tracking_file, chunk_file, timer_name=None, listings_dir=None):
+    # resolve the state of the job status between the timer tracking info
+    # and the job's state
+    if timer_name is None:
+        timer_name = job_name
+
+    is_first_chunk = cm.check_if_first_chunk(timer_name, chunk_file, timer_tracking_file)
+
+    if is_first_chunk:
+        timeinfo = cm.get_current_chunk(timer_tracking_file, timer_name)
+        start_fmt = iso8601_to_unaware(timeinfo['START'])
+        stop_fmt = iso8601_to_unaware(timeinfo['END'])
+
+        try:
+            status = get_job_status(job_name, start_fmt, stop_fmt, tracking_dir=listings_dir)
+        except FileNotFoundError:
+            status = None
+
+        if status is None or (status == ALLOWED_JOB_STATUSES['fail']):
+            # status didn't exist or previously failed (treated equivalently)
+            first_iter = True
+        else:
+            first_iter = False
+
+    else:
+        first_iter = False
+
+    return first_iter
