@@ -31,6 +31,12 @@ It includes a command-line interface
 (CLI) for easy interaction.
 """
 
+# these are the indices of the "columns" in a sequencing dates file.
+# these are defined so that we can easily map between the date file
+# and a timer file (which has a dict/json structure with key,value pairs).
+# TODO: this may be changed to a class or better named data structure.
+TIME_CHUNK_INDICES = {'RESTART': 0, 'START': 1, 'END': 2}
+
 def read_chunks(file_path):
     """Read the chunk file and return the chunks as a list of lists.
 
