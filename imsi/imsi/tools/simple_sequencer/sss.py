@@ -343,7 +343,7 @@ class SimpleShellSequencer:
             # note: input to BatchJob must be a list
             batch_job = BatchJob(user_script=script_content.split('\n'), job_directives=directives)
             batch_script = batch_job.construct_job_script(self.scheduler)
-            write_shell_script(job.submission_script_fullpath, batch_script, mode='w')
+            write_shell_script(job.submission_script_fullpath, batch_script, mode='w', make_executable=True)
 
             # Configure timers in timing file
             # note: this is within the loop because, though the tracking
