@@ -13,9 +13,9 @@ def create_sequencer(seq_name):
     Create and return a sequencer object
     """
     if seq_name == 'iss':
-        from imsi.sequencer_interface.iss_cap import ImsiSimpleShellSequencerInterface
-        return ImsiSimpleShellSequencerInterface()
-    elif seq_name == 'maestro':    
+        from imsi.sequencer_interface.iss_cap import IMSISimpleSequencerInterface
+        return IMSISimpleSequencerInterface()
+    elif seq_name == 'maestro':
         from imsi.sequencer_interface.maestro_cap import MaestroSequencerInterface
         return MaestroSequencerInterface()
     else:

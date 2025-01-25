@@ -1,16 +1,14 @@
 """
-Imsi shell sequencer (ISS)
+IMSI Simple Sequencer (ISS)
 ===========================
 
-The ISS is a simple, highly portable shell batch sequencer for running model simulations,
-and built directly adjacent to the main imsi source. 
+The ISS is a simple, highly portable batch sequencer for running model simulations,
+and built directly adjacent to the main imsi source.
 
-The ISS provides a simple time-looping mechanism to handle job resubmission, and supports
-submission of downstream dependencies. The iss leverages knowledge from :mod:`imsi.scheduler_tools`
-to support submissions to different batch schedulers. 
+The ISS provides a simple time-looping mechanism to handle job resubmission,
+and supports submission of downstream dependencies. The ISS helps
+connect job requirements to different schedulers.
 """
-# Should add an overall description of how ISS works. e.g. has a .simulation.time.state file,
-# relies on job scripts to alter the resubmit, creates a listing dir in wrk_dir, etc, etc.
 
 import sys
 import os
@@ -22,9 +20,11 @@ import imsi.tools.simple_sequencer.sss as sss
 # for future development
 _ALLOWED_JOB_NAMES = ['model', 'postproc']
 
-class ImsiSimpleShellSequencerInterface(Sequencer):
+class IMSISimpleSequencerInterface(Sequencer):
     """
-    The imsi shell sequencer cap
+    The imsi simple sequencer cap
+
+    An interface between imsi tooling and the IMSISimpleSequencer.
     """
     def setup(self,configuration: Configuration):
         # Update to include explicit paths to write files at.
@@ -79,7 +79,7 @@ class ImsiSimpleShellSequencerInterface(Sequencer):
         that was used for configuration.
         """
         sequencer_dir = configuration.get_unique_key_value('sequencer_dir')
-        shell_sequencer = sss.SimpleShellSequencer.load_from_json(os.path.join(sequencer_dir, '.iss.json'))
+        shell_sequencer = sss.IMSISimpleSequencer.load_from_json(os.path.join(sequencer_dir, '.iss.json'))
 
         machine_name = configuration.get_subconfig('setup_params').get('parameters').get('machine_name', None)
         current_hostname = MachineFactory.get_hostname()
@@ -97,11 +97,11 @@ class ImsiSimpleShellSequencerInterface(Sequencer):
             sys.exit(f'imsi error: Not on the machine configured. Make sure you run imsi submit for iss on the requested machine:\n{base_message}\n')
 
         sequencer_dir = configuration.get_unique_key_value('sequencer_dir')
-        shell_sequencer = sss.SimpleShellSequencer.load_from_json(os.path.join(sequencer_dir, '.iss.json'))
+        shell_sequencer = sss.IMSISimpleSequencer.load_from_json(os.path.join(sequencer_dir, '.iss.json'))
         shell_sequencer.run()
 
 def create_shell_sequencer(configuration: Configuration, scheduler: Scheduler=None):
-    '''Create a SimpleShellSequencer instance from a Configuration and Scheduler'''
+    '''Create a IMSISimpleSequencer instance from a Configuration and Scheduler'''
 
     if scheduler is None:
         # FIXME this could be dangerous as the scheduler and configuration
@@ -141,7 +141,7 @@ def create_shell_sequencer(configuration: Configuration, scheduler: Scheduler=No
         # flow settings -- sensible defaults if dne
         flow_settings = sequencing['sequencer']['baseflows']['flow'].get(job_name, {})
         depends_on = flow_settings.get('depends_on', None)
-        submit_next = bool(flow_settings.get('submit_next', True))  # to type required by SSSJob
+        submit_next = bool(flow_settings.get('submit_next', True))  # to type required by SimpleJob
 
         job_specs = job_config[job_name]
         directives = job_specs['resources'].get('directives', [])
@@ -163,21 +163,21 @@ def create_shell_sequencer(configuration: Configuration, scheduler: Scheduler=No
                     )
 
     # automatically makes the timer tracking file
-    return  sss.SimpleShellSequencer(
+    return  sss.IMSISimpleSequencer(
                 runid=runid,
                 run_config_dir=config_dir,
                 sequencer_config_dir=sequencer_dir,
                 sequencing_scratch_dir=configuration.get_unique_key_value('scratch_dir'),
                 work_dir=configuration.get_unique_key_value('work_dir'),
                 scheduler=scheduler,
-                flow=sss.SSSFlow(jobs)
+                flow=sss.SimpleFlow(jobs)
             )
 
 def create_job(run_id, job_name, script_dir, dates_file, user_script, \
                directives=None, clean_scratch=True, depends_on=None, \
                submit_next=True, submit_dependents=True, listings_basename=None):
     """
-    Creates an SSSjob object for a given configuration.
+    Creates a SimpleJob object for a given configuration.
 
     script_dir: str, Path
         where the generated script file will go and be sourced from (make
@@ -189,10 +189,10 @@ def create_job(run_id, job_name, script_dir, dates_file, user_script, \
 
     if listings_basename is None:
         # TODO not great
-        # (this is currently set to the default from SSSJob, which we shouldnt know here)
+        # (this is currently set to the default from SimpleJob, which we shouldnt know here)
         listings_basename = "output"
 
-    job = sss.SSSjob(
+    job = sss.SimpleJob(
         job_identifier=job_name,
         submission_script_fullpath=os.path.join(script_dir, f'{job_name}-{run_id}.sh'), # will be created
         user_script_to_source=user_script,
