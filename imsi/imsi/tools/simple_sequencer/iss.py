@@ -607,7 +607,7 @@ def set_job_status(job_name, status, start_time, stop_time, tracking_dir=None):
     a function that creates a file like
         {RUNID}_{JOB_NAME}_{job_start_date}_{job_stop_date}.state
     that contains:
-        the current status, one of allowed sss.ALLOWED_JOB_STATUSES
+        the current status, one of allowed iss.ALLOWED_JOB_STATUSES
     """
     if status not in ALLOWED_JOB_STATUSES.values():
         raise ValueError(
