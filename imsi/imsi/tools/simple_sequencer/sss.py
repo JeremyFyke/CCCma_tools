@@ -163,7 +163,7 @@ Parent = namedtuple('Parent', ['job_name', 'run_conditional_on'])
 Dependent = namedtuple('Dependent', ['job_name', 'run_conditional_on'])
 
 @dataclass
-class SSSjob:
+class SimpleJob:
     ''' A class to contain an individal job run in the sequencer'''
     # only the ingredients that make the job
     # job status is handled through run-time tooling
@@ -214,9 +214,9 @@ def get_job_parents(jobs: dict, job_name: str):
             parents.append(Parent(*item))
     return parents
 
-class SSSFlow:
+class SimpleFlow:
     """A simple flow object to help establish relationships between
-    SSSjob objects.
+    SimpleJob objects.
 
     Note: This is not akin to a formal tree/DAG and there is limited
     functionality.
@@ -227,8 +227,8 @@ class SSSFlow:
     # to do so would complicate setting the generated properties in
     # __post_init__.
 
-    def __init__(self, jobs: List[SSSjob]):
-        if isinstance(jobs, SSSjob):
+    def __init__(self, jobs: List[SimpleJob]):
+        if isinstance(jobs, SimpleJob):
             jobs = [jobs]
         self._jobs = jobs
         self.entry = self._resolve_entry()
@@ -243,7 +243,7 @@ class SSSFlow:
         return {job.job_identifier: job for job in self._jobs}
 
     @jobs.setter
-    def jobs(self, val: List[SSSjob]):
+    def jobs(self, val: List[SimpleJob]):
         # FUTURE TODO dev if needed -- could do set self._jobs = val
         # and reset all other related props
         raise AttributeError("can't reset jobs once instantiated")
@@ -256,7 +256,7 @@ class SSSFlow:
     def _resolve_entry(self):
         # validation
         # determine the entry job, ie. the one that doesn't have a `depends_on`
-        # (which should 'None' by definition of the SSSjob property)
+        # (which should 'None' by definition of the SimpleJob property)
         assumed_entry = [k.job_identifier for k in self._jobs if k.depends_on == None]
         if len(assumed_entry) == 1:
             # entry is defined
@@ -297,7 +297,7 @@ class SSSFlow:
         return m
 
 @dataclass
-class SimpleShellSequencer:
+class IMSISimpleSequencer:
     """A class to contain the top level information of a sequencer.
 
     Properties:
@@ -307,7 +307,7 @@ class SimpleShellSequencer:
         sequencer_config_dir : str, Path
         sequencing_scratch_dir : str, Path
         scheduler : Scheduler
-        flow : SSSFlow
+        flow : SimpleFlow
     """
     runid: str
     run_config_dir: str
@@ -315,7 +315,7 @@ class SimpleShellSequencer:
     sequencing_scratch_dir: str
     work_dir: str
     scheduler: Scheduler
-    flow: SSSFlow
+    flow: SimpleFlow
     timer_tracking_file: str = field(init=False)     # required here for
     listings_dir: str = field(init=False)            #    serialization (re: asdict() vs through setter)
 
@@ -333,7 +333,7 @@ class SimpleShellSequencer:
             kwargs = asdict(job)
 
             # create simple header
-            # TODO this could be moved to SSSJob instead
+            # TODO this could be moved to SimpleJob instead
             # (could pass in more metadata from the Configuration object)
             entry_flag = to_shell_bool(self.flow.entry == job_name)
             kwargs['header_str'] = f'runid:  {self.runid}    job:  {job_name}    entry: {entry_flag}'
@@ -526,20 +526,20 @@ class SimpleShellSequencer:
             file.write(json_str)
 
     @staticmethod
-    def from_json(json_str: str) -> 'SimpleShellSequencer':
+    def from_json(json_str: str) -> 'IMSISimpleSequencer':
         data = json.loads(json_str)
 
         # preserve objects and structure to pass
         # back to constructor:
-        data['flow'] = SSSFlow([SSSjob(**j) for j in data['jobs'].values()])
+        data['flow'] = SimpleFlow([SimpleJob(**j) for j in data['jobs'].values()])
 
-        # remove so that these are not passed to the SimpleShellSequencer constructor
+        # remove so that these are not passed to the IMSISimpleSequencer constructor
         data.pop('jobs')
         ttf = data.pop('timer_tracking_file')
         ld = data.pop('listings_dir')
 
         # init
-        seq = SimpleShellSequencer(**data)
+        seq = IMSISimpleSequencer(**data)
 
         # reset / preserve from original input
         seq.timer_tracking_file = ttf
@@ -548,10 +548,10 @@ class SimpleShellSequencer:
         return seq
 
     @staticmethod
-    def load_from_json(file_path: str) -> 'SimpleShellSequencer':
+    def load_from_json(file_path: str) -> 'IMSISimpleSequencer':
         with open(file_path, 'r') as file:
             json_str = file.read()
-        return SimpleShellSequencer.from_json(json_str)
+        return IMSISimpleSequencer.from_json(json_str)
 
 def iso8601_to_unaware(timestring):
     """Convert iso8601-like datetime string and convert to unaware
@@ -653,7 +653,7 @@ def get_timer_name(job_name, cfg_file):
     """get associated timer name for a specific job_name"""
     # NOTE this is to avoid assuming that (job_name == timer_name), though
     # this should be the case.
-    seq = SimpleShellSequencer.load_from_json(cfg_file)
+    seq = IMSISimpleSequencer.load_from_json(cfg_file)
     if job_name not in seq.flow.jobs:
         raise KeyError(f"no job named '{job_name}' in sequencing config {cfg_file}")
     return seq.flow.jobs[job_name].timer_name
@@ -662,7 +662,7 @@ def get_job_name(timer_name, cfg_file):
     """get the job_name from the given timer_name"""
     # NOTE this is to avoid assuming that (timer_name == job_name), though
     # this should be the case.
-    seq = SimpleShellSequencer.load_from_json(cfg_file)
+    seq = IMSISimpleSequencer.load_from_json(cfg_file)
     job_name = None
     for job, spec in seq.flow.jobs.items():
         if spec.timer_name == timer_name:
@@ -687,7 +687,7 @@ def ready_to_submit(job_name, iss_config_file):
           is completed
     """
 
-    sequencer = SimpleShellSequencer.load_from_json(iss_config_file)
+    sequencer = IMSISimpleSequencer.load_from_json(iss_config_file)
     listings_dir = os.path.join(sequencer.sequencer_config_dir, "listings")
     timer_tracking_file = sequencer.timer_tracking_file
 
