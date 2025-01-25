@@ -16,11 +16,7 @@ from imsi.tools.time_manager.cftime_utils import parse_iso8601_like
 from imsi.utils.general import get_date_string, write_shell_script
 
 
-# TODO:
 #
-# - Move contents from chunk_manager, used only for sss timing, into sss or a module side by side
-# - On increment_chunk, add a "status" message. Basically we need to 1. no submit jobs if they
-#  are already running and 2. if they have crashed don't keep resubmitting. 
 
 
 # simple containers
@@ -325,15 +321,3 @@ class SimpleShellSequencer:
             json_str = file.read()
         return SimpleShellSequencer.from_json(json_str)
 
-## Not used:
-def __write_path_configration(self):
-    def write_mk_and_link(path, f):
-        f.write(f"mkdir -p {path}\n")
-        f.write("mkdir -p ${WRK_DIR}/hub ; cd ${WRK_DIR}/hub\n")
-        f.write(f"ln -s {path} .\n")
-    with open(f'path_configuration.sh', 'w') as f: 
-        f.write("# Imsi created path config file\n")
-        datestr = get_date_string()
-        f.write(f"# Created for machine: {self.sim.machine} on date: {datestr}\n")
-        write_mk_and_link("$EXEC_STORAGE_DIR", f)
-        write_mk_and_link("$RUNPATH", f)
