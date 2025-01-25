@@ -601,3 +601,28 @@ def get_job_status(job_name, start_time, stop_time, tracking_dir=None):
 
     return status
 
+def get_timer_name(job_name, cfg_file):
+    """get associated timer name for a specific job_name"""
+    # NOTE this is to avoid assuming that (job_name == timer_name), though
+    # this should be the case.
+    seq = SimpleShellSequencer.load_from_json(cfg_file)
+    if job_name not in seq.flow.jobs:
+        raise KeyError(f"no job named '{job_name}' in sequencing config {cfg_file}")
+    return seq.flow.jobs[job_name].timer_name
+
+def get_job_name(timer_name, cfg_file):
+    """get the job_name from the given timer_name"""
+    # NOTE this is to avoid assuming that (timer_name == job_name), though
+    # this should be the case.
+    seq = SimpleShellSequencer.load_from_json(cfg_file)
+    job_name = None
+    for job, spec in seq.flow.jobs.items():
+        if spec.timer_name == timer_name:
+            job_name = job
+            break
+        else:
+            pass
+    if job_name is None:
+        raise KeyError(f"no timer named '{timer_name}' in sequencing config {cfg_file}")
+    return job_name
+
