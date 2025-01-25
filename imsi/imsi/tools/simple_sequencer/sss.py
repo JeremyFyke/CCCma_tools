@@ -298,7 +298,17 @@ class SSSFlow:
 
 @dataclass
 class SimpleShellSequencer:
-    ''' A class to contain the top level information of a sequencer'''
+    """A class to contain the top level information of a sequencer.
+
+    Properties:
+        runid : str
+        work_dir: str, Path
+        run_config_dir : str, Path
+        sequencer_config_dir : str, Path
+        sequencing_scratch_dir : str, Path
+        scheduler : Scheduler
+        flow : SSSFlow
+    """
     runid: str
     run_config_dir: str
     sequencer_config_dir: str
@@ -405,20 +415,30 @@ class SimpleShellSequencer:
                                         header_str: str=None,
                                         **kwargs,
                                         ) -> List:
-        """
-        V Docstring out of date V
-        Generate submission file content for the simple shell sequencer,  with depenedcy and resubmission logic, relying on 
-        config/.simulation.time.state time tracking.  
-        Inputs:
-            script_name : str
-                name / path of the file to write
-            job_identifier : str
-                string to insert into the job name / scratch directory name
-            user_script_to_source : str
-                name/fullpath of the script to run
-            resubmit_from : path
-                A location to do the submission from
+        """Generate job script contents for the simple sequencer.
 
+        Each job will have a unique shell script generated. The parameters
+        passed here are namely used to fill the script templates defined
+        in the `sss` module.
+
+        Parameters:
+            job_identifier : str
+                job ID, nominally the name of the job
+            user_script_to_source : str
+                full filename (including path) to the user's job script
+            timer_name : str
+                name of job's timer (used in the .simulation.time.state file)
+            sequencing_dates_file : str
+                full filename to list of all dates for the simulation
+            clean_scratch : bool
+                whether to clean the scratch directory (default True)
+            header_str : str
+                a string that will be written as a comment at the top of
+                the job script
+            kwargs :
+                submit_next : bool
+                submit_dependents_on_complete : bool
+                output_redirect_path : str (PBSScheduler only)
         """
         # This creates a string (filled template), whose content reflects
         # the core sequencing logic of SSS
