@@ -53,9 +53,9 @@ with_venv() {
     ( source "$venv_path/bin/activate" && "$@" )
 }
 """
-# note that this is a raw literal string (prefix r) so that we don't
-# have to enter escapes on slashes; and r can still be used with f
-# formatted literal string
+# note that the body this is a raw literal string (prefix r) so that
+# escapes on slashes are not needed; and it can still be used with
+# f-formatted literal string
 SCRIPT_BODY_TEMPLATE = r"""
 job_name={job_name}
 timer_name={timer_name}
@@ -167,7 +167,7 @@ Dependent = namedtuple('Dependent', ['job_name', 'run_conditional_on'])
 @dataclass
 class SimpleJob:
     ''' A class to contain an individal job run in the sequencer'''
-    # only the ingredients that make the job
+    # Note: these are only the ingredients that make the job, where the
     # job status is handled through run-time tooling
 
     submission_script_fullpath: str   # Name/path of the batch job script
@@ -223,11 +223,6 @@ class SimpleFlow:
     Note: This is not akin to a formal tree/DAG and there is limited
     functionality.
     """
-
-    # Note: it is tempting to define this class as a @dataclass(frozen=True)
-    # since we are limited in recreating properoties with setters; however,
-    # to do so would complicate setting the generated properties in
-    # __post_init__.
 
     def __init__(self, jobs: List[SimpleJob]):
         if isinstance(jobs, SimpleJob):
@@ -470,7 +465,7 @@ class IMSISimpleSequencer:
         else:
             methods = ""
 
-        # format a string for the name of this tool (plain, avoiding import re)
+        # format a string for the name of this tool
         pretty_tool_name = ' '.join(re.split(r'(?=[A-Z][a-z])', self.__class__.__name__)).strip()
 
         if header_str is not None:
@@ -531,8 +526,7 @@ class IMSISimpleSequencer:
     def from_json(json_str: str) -> 'IMSISimpleSequencer':
         data = json.loads(json_str)
 
-        # preserve objects and structure to pass
-        # back to constructor:
+        # preserve objects and structure to pass back to constructor:
         data['flow'] = SimpleFlow([SimpleJob(**j) for j in data['jobs'].values()])
 
         # remove so that these are not passed to the IMSISimpleSequencer constructor
