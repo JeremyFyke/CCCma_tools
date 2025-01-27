@@ -117,7 +117,6 @@ def create_shell_sequencer(configuration: Configuration, scheduler: Scheduler=No
     job_config = sequencing['sequencing_flow']['jobs']
     job_list = job_config.keys()
 
-
     # TODO: the name of the jobs is essentially HARD-CODED because of the
     # dependency on the shell env timer files for the datetime chunk information
     # produced through shell_interface.shell_interface_manager.write_shell_script()
@@ -183,9 +182,6 @@ def create_job(run_id, job_name, script_dir, dates_file, user_script, \
         where the generated script file will go and be sourced from (make
         sure this is accesible by your system/scheduling system)
     """
-
-    # This is a simple convenience wrapper to handle instantiating jobs.
-    # It could handle setting more reasonable defaults.
 
     if listings_basename is None:
         # TODO not great
