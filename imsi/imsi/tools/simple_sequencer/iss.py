@@ -36,6 +36,8 @@ SCRIPT_COMMENT_CHAR = "#"
 
 SCRIPT_HEADER_TEMPLATE = """
 {interpreter}
+set -e
+
 # Imsi created shell environment file
 # {tool_title} created on date: {date_string}
 {header_comments}
