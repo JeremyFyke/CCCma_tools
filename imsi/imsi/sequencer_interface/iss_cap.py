@@ -1,13 +1,9 @@
 """
-IMSI Simple Sequencer (ISS)
-===========================
+An interface between IMSI upstream configuration and tooling and the iss.
 
-The ISS is a simple, highly portable batch sequencer for running model simulations,
-and built directly adjacent to the main imsi source.
-
-The ISS provides a simple time-looping mechanism to handle job resubmission,
-and supports submission of downstream dependencies. The ISS helps
-connect job requirements to different schedulers.
+imsi configuration is taken and processed into the configuration required for
+iss. Specifically, the IMSISimpleSequencerInterface exposes methods that correspond
+to imsi setup, config, and submit.
 """
 
 import sys
@@ -21,11 +17,8 @@ import imsi.tools.simple_sequencer.iss as iss
 _ALLOWED_JOB_NAMES = ['model', 'postproc']
 
 class IMSISimpleSequencerInterface(Sequencer):
-    """
-    The imsi simple sequencer cap
+    """An interface between upstream imsi tooling and the IMSISimpleSequencer."""
 
-    An interface between imsi tooling and the IMSISimpleSequencer.
-    """
     def setup(self,configuration: Configuration):
         # Update to include explicit paths to write files at.
         work_dir = configuration.get_unique_key_value('work_dir')
