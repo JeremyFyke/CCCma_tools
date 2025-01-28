@@ -116,9 +116,8 @@ if [[ "$submit_dependents" = true ]]; then
 
             # get timer info
             d_tn=$( with_venv "$IMSI_VENV" imsi iss get-timer-name -j $dep_job -c $iss_cfg )
-            d_timestr=$( with_venv "$IMSI_VENV" imsi iss get-timer-state -n $d_tn -i $timer_tracking_file )
-            d_st=$(echo "$d_timestr" | sed -n 's/.*START=\([^,]*\).*/\1/p')
-            d_et=$(echo "$d_timestr" | sed -n 's/.*END=\([^,]*\).*/\1/p')
+            d_st=$( with_venv "$IMSI_VENV" imsi iss get-timer-state -n $d_tn -i $timer_tracking_file --element START )
+            d_et=$( with_venv "$IMSI_VENV" imsi iss get-timer-state -n $d_tn -i $timer_tracking_file --element END )
 
             # submit and update status
             with_venv "$IMSI_VENV" imsi iss submit -j $dep_job -c $iss_cfg
@@ -138,9 +137,8 @@ if [[ "$submit_next" = true ]]; then
     if (( job_is_ready == 1 )); then
 
         # get timer info
-        timestr=$( with_venv "$IMSI_VENV" imsi iss get-timer-state -n $timer_name -i $timer_tracking_file )
-        st=$(echo "$timestr" | sed -n 's/.*START=\([^,]*\).*/\1/p')
-        et=$(echo "$timestr" | sed -n 's/.*END=\([^,]*\).*/\1/p')
+        st=$( with_venv "$IMSI_VENV" imsi iss get-timer-state -n $timer_name -i $timer_tracking_file --element START )
+        et=$( with_venv "$IMSI_VENV" imsi iss get-timer-state -n $timer_name -i $timer_tracking_file --element END )
 
         # submit and update status
         with_venv "$IMSI_VENV" imsi iss submit -j $job_name -c $iss_cfg

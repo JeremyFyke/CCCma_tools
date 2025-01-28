@@ -52,12 +52,24 @@ def set_status(status, job_name, start_time, stop_time, tracking_dir):
 def get_status(job_name, start_time, stop_time, tracking_dir):
     click.echo(ssi.get_job_status(job_name, start_time, stop_time, tracking_dir=tracking_dir))
 
-@iss.command(help="Get current timer information for the timer")
-@click.option('-n', '--timer-name')
-@click.option('-i', '--tracking-file')
-def get_timer_state(timer_name, tracking_file):
+@iss.command(short_help="Get current timer information for the timer.",
+             help="""Get current timer information for the timer.
+
+             By default, this function returns all timer elements, where the
+             element and it's value are separated by an equal sign (=), and
+             multiple elements are separated by a single comma.
+             """)
+@click.option('-n', '--timer-name', required=True,
+              help="Timer name.")
+@click.option('-i', '--tracking-file', required=True, default=".simulation.time.state", type=click.Path(exists=True),
+              help="Timer tracking file (state file).")
+@click.option('--element', required=False, default=None, type=click.Choice(list(cm.TIME_CHUNK_INDICES.keys())))
+def get_timer_state(timer_name, tracking_file, element):
     timer_info = cm.get_current_chunk(tracking_file, timer_name)
-    click.echo(",".join(["{}={}".format(k, v) for k,v in timer_info.items()]))
+    if element is None:
+        click.echo(",".join(["{}={}".format(k, v) for k,v in timer_info.items()]))
+    else:
+        click.echo(timer_info[element])
 
 @iss.command(short_help="Submit the job to the scheduler.",
              help="""Submit the job to the scheduler.
