@@ -1,3 +1,15 @@
+"""
+IMSI Simple Sequencer (ISS)
+===========================
+
+ISS (iss) is a simple, portable batch sequencer for running jobs.
+
+iss provides a simple time-looping mechanism to handle sequential job
+submissions, and supports submission of downstream dependencies.
+
+iss is: a set of classes and functions, a CLI (which exposes some of
+the functions), and preset job script template.
+"""
 from collections import namedtuple
 from dataclasses import dataclass, field, asdict
 import datetime
@@ -164,24 +176,65 @@ Dependent = namedtuple('Dependent', ['job_name', 'run_conditional_on'])
 
 @dataclass
 class SimpleJob:
-    ''' A class to contain an individal job run in the sequencer'''
+    """An individal job
+
+    Parameters:
+        submission_script_fullepath (str) : Name/path of the job script.
+        job_identifier (str) : Job name.
+        user_script_to_source (path) :  A shell script that run's the
+            job's contents (will be sourced).
+        directives (list) : A list of directives for the scheduler (e.g.
+            wallclock, cores).
+        listings_basename (str) : Path/prefix of where to write job listings.
+            [default: 'output']
+        sequencing_dates_file (str) : The path to the sequencing dates file
+            (CSV) which contains rows of time information for run "chunks"
+            (from imsi chunk manager)
+        timer_name (str) : The name of the timer for the job that will be used
+            in the timer tracking file
+        submit_next (bool) : If the job should submit the next iteration
+            [default: True]
+        submit_dependents_on_complete (bool) : if the job should submit its
+            dependent jobs (listed in `depends_on`).
+        depends_on (dict) : a dictionary that defines the dependent job
+            names (keys) and the timer conditions for which they will be
+            checked against this job (the parent) (values). See example below.
+            [default: None]
+        clean_scratch (bool) : Remove (delete) the scratch directory
+            [default: True]
+
+    Illustration:
+
+        Suppose there are two jobs, `job_a` and `job_b`. `job_b` is instatiated as:
+
+        ```
+        job_b = SimpleJob(job_identifier="job_b", depends_on={"job_a": "END"}, **kwargs)
+        ```
+
+        This indicates that any iteration of `job_b` should depend on the
+        previous iteration of `job_a` being successfully completed, and that
+        the "END" time of `job_b` is no further along in time than the "END" of
+        `job_a`.
+
+        Do note that the `depends_on` is simply the *definition* of the
+        relationship between `job_a` and `job_b`; other iss tooling can be used
+        to check whether the depedency conditions are met for any job
+        at any time for a particular run once set up.
+    """
     # Note: these are only the ingredients that make the job, where the
     # job status is handled through run-time tooling
 
-    submission_script_fullpath: str   # Name/path of the batch job script
-    job_identifier: str               # Job name to be used in queue/listings/scratch dirs
-    user_script_to_source: str        # This is an extant shell script that will be sourced within this job.
-    directives: list = field(default_factory=list)                  # These are directives for the scheduler, like wallclock, cores, etc
-    listings_basename: str ='output'              # Path/prefix name where to place job listings.
-
-    sequencing_dates_file: str = '' # This is a fullpath to the csv file with rows being each job chunk, and columns RETART, START, END (from imsi time manager)
-    timer_name: str = ''          # The name of the counter to use for this job in the time tracking file
-
-    submit_next: bool = True                       # if the job should submit the next iteration of the job
-    submit_dependents_on_complete: bool = True     # if the job should submit where it is listed in depends_on
-    depends_on: Optional[Dict[str, str]] = None  # empty list if not provided
-
-    clean_scratch: bool = True      # Remove the scratch directory if the job completes
+    submission_script_fullpath: str
+    job_identifier: str
+    user_script_to_source: str
+    directives: list = field(default_factory=list)
+    listings_basename: str ='output'
+    sequencing_dates_file: str = ''
+    timer_name: str = ''
+    submit_next: bool = True
+    submit_dependents_on_complete: bool = True
+    depends_on: Optional[Dict[str, str]] = None
+    clean_scratch: bool = True
 
 def get_job_dependents(jobs: dict, job_name: str):
     """
@@ -360,9 +413,10 @@ class IMSISimpleSequencer:
                       overwrite_timer=True)
 
     def run(self, job_name=None, init_first_job_status=True):
-        """
-        Submits the batch job to the queue.
-        Optionally also set the initial status file of the job
+        """Submits the batch job to the queue.
+
+        Optionally sets the initial status file of the job
+        (`init_first_job_status=True`).
         """
         if job_name is None:
             # run the entry job if no job name provided
@@ -401,15 +455,10 @@ class IMSISimpleSequencer:
 
         return job_name
 
-    def generate_simple_shell_sequencing_content(self,
-                                        job_identifier,
-                                        user_script_to_source=None,
-                                        timer_name: str='',
-                                        sequencing_dates_file=None,
-                                        clean_scratch=True,
-                                        header_str: str=None,
-                                        **kwargs,
-                                        ) -> List:
+    def generate_simple_shell_sequencing_content(
+            self, job_identifier: str, user_script_to_source: str=None,
+            timer_name: str='', sequencing_dates_file: str=None,
+            clean_scratch: bool=True, header_str: str=None, **kwargs) -> str:
         """Generate job script contents for the simple sequencer.
 
         Each job will have a unique shell script generated. The parameters
@@ -556,12 +605,14 @@ def iso8601_to_unaware(timestring):
     return "{year}{month}{day}{hour}{minute}{second}".format(**timeinfo)
 
 def is_unaware_datetime_str(timestring):
+    """Return 1 if timestring is in unaware datetime timestring format, otherwise return 0."""
     if re.match(UNAWARE_DATETIME_PATTERN, timestring) is None:
         return 0
     else:
         return 1
 
 def to_unaware_datetime_str(timestring):
+    """Convert iso8601 timestring to unaware datetime timestring format."""
     if is_unaware_datetime_str(timestring):
         # already unaware format
         return timestring
@@ -621,6 +672,11 @@ def set_job_status(job_name, status, start_time, stop_time, tracking_dir=None):
         print(status, file=f)
 
 def get_job_status(job_name, start_time, stop_time, tracking_dir=None):
+    """Get the status of the job (a specific instance).
+
+    The job name, start time, and stop time must all be provided (these form
+    the basename of the status file).
+    """
 
     if tracking_dir is None:
         tracking_dir = os.getcwd()
@@ -643,8 +699,8 @@ def get_job_status(job_name, start_time, stop_time, tracking_dir=None):
 
     return status
 
-def get_timer_name(job_name, cfg_file):
-    """get associated timer name for a specific job_name"""
+def get_timer_name(job_name, cfg_file) -> str:
+    """Get associated timer name for a specific job_name"""
     # NOTE this is to avoid assuming that (job_name == timer_name), though
     # this should be the case.
     seq = IMSISimpleSequencer.load_from_json(cfg_file)
@@ -652,8 +708,8 @@ def get_timer_name(job_name, cfg_file):
         raise KeyError(f"no job named '{job_name}' in sequencing config {cfg_file}")
     return seq.flow.jobs[job_name].timer_name
 
-def get_job_name(timer_name, cfg_file):
-    """get the job_name from the given timer_name"""
+def get_job_name(timer_name, cfg_file) -> str:
+    """Get the job_name from the given timer_name"""
     # NOTE this is to avoid assuming that (timer_name == job_name), though
     # this should be the case.
     seq = IMSISimpleSequencer.load_from_json(cfg_file)
@@ -668,17 +724,15 @@ def get_job_name(timer_name, cfg_file):
         raise KeyError(f"no timer named '{timer_name}' in sequencing config {cfg_file}")
     return job_name
 
-def ready_to_submit(job_name, iss_config_file):
-    """
-    next should proceed
-    True or False: is the NEXT job ready to go?
+def ready_to_submit(job_name, iss_config_file) -> bool:
+    """Determine if the job is ready to submit to the scheduler.
 
-    what makes a job "ready to go"?
-    1. there is another chunk of dates to run
-    2. all the dependency conditions are met, ie.:
-         - if the job has a dependency (`depends_on` exists), check that
-          the time meets the criteria specified and the previous job
-          is completed
+    A job is deemed "ready to submit" when the job status and timer state
+    are resolved and the dependency criteria are met.
+
+    Returns:
+        True : the job is NOT ready to submit.
+        False : the job is ready to submit (state and dependency conditions are met).
     """
 
     sequencer = IMSISimpleSequencer.load_from_json(iss_config_file)
@@ -779,7 +833,8 @@ def ready_to_submit(job_name, iss_config_file):
 
     return proceed
 
-def is_first_iteration(job_name, timer_tracking_file, chunk_file, timer_name=None, listings_dir=None):
+def is_first_iteration(job_name, timer_tracking_file, chunk_file,
+                       timer_name=None, listings_dir=None):
     # resolve the state of the job status between the timer tracking info
     # and the job's state
     if timer_name is None:
