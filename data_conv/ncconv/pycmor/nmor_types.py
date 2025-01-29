@@ -364,9 +364,14 @@ class nmor_var( object ):
                 cftime.num2date(self.vardata['time_counter'], original_units, original_calendar),
                 new_units, new_calendar)
         # Do the same for the time bounds
-        self.shifted_time_bnds = cftime.date2num(
-                cftime.num2date(self.vardata['time_counter_bnds'], original_units, original_calendar),
+        try:
+            self.shifted_time_bnds = cftime.date2num(
+                cftime.num2date(self.vardata['time_counter_bounds'], original_units, original_calendar),
                 new_units, new_calendar)
+        except Exception as e:
+            self.shifted_time_bnds = cftime.date2num(
+                cftime.num2date(self.vardata['time_counter_bnds'], original_units, original_calendar),
+                new_units, new_calendar)            
 
     def __init__(self, vardata, filename, cccvar, cmor_dims):
         """
