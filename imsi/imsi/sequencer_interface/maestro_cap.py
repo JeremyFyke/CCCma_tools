@@ -796,7 +796,7 @@ def _get_run_chunking(run_dates_dict):
     for timer_name in ['model_submission_job', 'postproc_submission_job']:
         sim_timer = SimTimeFactory(run_dates_dict, timer_name)
         chunks[f"n_{sim_timer.chunk_prefix}s"] = sim_timer.NumChunks
-    
+
     return chunks['n_model_chunks'], chunks['n_postproc_chunks']
 
 def _create_basename_lookup(filelist):
