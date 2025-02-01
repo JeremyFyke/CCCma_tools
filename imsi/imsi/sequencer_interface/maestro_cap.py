@@ -1105,6 +1105,7 @@ def _imsi_to_maestro_memory_resource(imsi_memory: str, processors=1, unit='G', p
             raise ValueError(
                 f"memory per cpu ({cm_bytes_fmt}) exceeds maximum allowed ({max_bytes_fmt}); "
                 f"check total memory ({imsi_memory}) and processors requested ({processors}). "
+                f"(mpi = {mpi})"
                 )
 
     fmt = _maestro_format_resource_memory(cm_bytes, unit=unit, precision=precision, base=base)
