@@ -5,11 +5,18 @@ import imsi.tools.time_manager.chunk_manager as cm
 import imsi.tools.simple_sequencer.iss as ssi
 
 def _input_check_timestr_fmt(ctx, param, value):
-    try:
-        ssi.to_unaware_datetime_str(value)
-    except Exception as e:
-        raise ValueError("input time string must be in format: YYYYmmDDHHMMSS or iso8601") from e
-    return value
+    pprint = ctx.params.get('print_all')  # for handling mutex args
+    if pprint is None or pprint is False:
+        if value is not None:
+            try:
+                ssi.to_unaware_datetime_str(value)
+            except Exception as e:
+                raise ValueError("input time string must be in format: YYYYmmDDHHMMSS or iso8601") from e
+            return value
+        else:
+            return value
+    else:
+        return value
 
 @click.group(short_help="Commands for imsi simple sequencer (ISS).",
              help="""Commands for imsi simple sequencer (ISS).
@@ -39,18 +46,34 @@ def iss():
 def set_status(status, job_name, start_time, stop_time, tracking_dir):
     ssi.set_job_status(job_name, status, start_time, stop_time, tracking_dir)
 
-@iss.command(help="Get the current status of a job (a specific instance).",
+@iss.command(short_help="Get the current status of a job (a specific instance).",
+             help="Get the current status of a job (a specific instance).",
              epilog="A job's status file is stored under the `tracking_dir` with the format: {}".format(ssi.JOB_STATUS_FILENAME_TEMPLATE))
 @click.option('-j', '--job-name', required=True,
               help="Job name.")
-@click.option('-s', '--start-time', required=True, callback=_input_check_timestr_fmt,
+@click.option('-s', '--start-time', required=False, callback=_input_check_timestr_fmt,
               help="Start time string (format: YYYYmmDDHHMMSS or iso8601).")
-@click.option('-e', '--stop-time', required=True, callback=_input_check_timestr_fmt,
+@click.option('-e', '--stop-time', required=False, callback=_input_check_timestr_fmt,
               help="Start time string (format: YYYYmmDDHHMMSS or iso8601).")
 @click.option('-o', '--tracking-dir', required=False, default=None, type=click.Path(),
               help="Path to tracking directory, ie. where status files are accessed (usually under the run's `/sequencer/listings`)")
-def get_status(job_name, start_time, stop_time, tracking_dir):
-    click.echo(ssi.get_job_status(job_name, start_time, stop_time, tracking_dir=tracking_dir))
+@click.option('--print-all', is_flag=True,
+              help="print all statuses for the job in the tracking dir provided")
+def get_status(job_name, start_time, stop_time, tracking_dir, print_all):
+    # cli options and mutex (mutually exclusive) arguemnts handled here, within
+    # option callback, and option params (note required=False)
+    mutex_args = {'start_time': start_time, 'stop_time': stop_time}  # w/ print_all
+    if print_all:
+        for k,v in mutex_args.items():
+            if v is not None:
+                click.echo(f"INFO: ignored --{k} {v}")
+        click.echo(ssi.get_job_status_summary_message(job_name, tracking_dir=tracking_dir))
+    else:
+        # extra check for cleaner user message
+        for k,v in mutex_args.items():
+            if v is None:
+                raise click.BadParameter(f"--{k} is required")
+        click.echo(ssi.get_job_status(job_name, start_time, stop_time, tracking_dir=tracking_dir))
 
 @iss.command(short_help="Get current timer information for the timer.",
              help="""Get current timer information for the timer.
