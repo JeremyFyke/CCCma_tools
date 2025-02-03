@@ -671,6 +671,20 @@ def set_job_status(job_name, status, start_time, stop_time, tracking_dir=None):
     with open(state_file, 'w') as f:
         print(status, file=f)
 
+def read_job_status_file_contents(state_file):
+    with open(state_file, 'r') as f:
+        status_contents = f.readlines()
+
+    # ensure that this file is valid (one line, status only)
+    if len(status_contents) == 1:
+        status = status_contents[0].strip()
+        if status not in ALLOWED_JOB_STATUSES.values():
+            raise ValueError(f'invalid status file content: {status}')
+    else:
+        raise ValueError('invalid status file content')
+
+    return status
+
 def get_job_status(job_name, start_time, stop_time, tracking_dir=None):
     """Get the status of the job (a specific instance).
 
@@ -686,16 +700,7 @@ def get_job_status(job_name, start_time, stop_time, tracking_dir=None):
     if not os.path.exists(state_file):
         raise FileNotFoundError(f"no tracking file found at: {state_file}")
 
-    with open(state_file, 'r') as f:
-        status_contents = f.readlines()
-
-    # ensure that this file is valid (one line, status only)
-    if len(status_contents) == 1:
-        status = status_contents[0].strip()
-        if status not in ALLOWED_JOB_STATUSES.values():
-            raise ValueError(f'invalid status file content: {status}')
-    else:
-        raise ValueError('invalid status file content')
+    status = read_job_status_file_contents(state_file)
 
     return status
 
@@ -862,3 +867,55 @@ def is_first_iteration(job_name, timer_tracking_file, chunk_file,
         first_iter = False
 
     return first_iter
+
+def get_job_status_summary(job_name, tracking_dir=None):
+    if tracking_dir is None:
+        tracking_dir = os.getcwd()
+
+    status_filelist = glob(os.path.join(tracking_dir, f"{job_name}*.status"))
+
+    stats = {}
+    error_files = []
+
+    if len(status_filelist) == 0:
+        pass
+    else:
+        for f in status_filelist:
+            try:
+                status = read_job_status_file_contents(f)
+            except ValueError:
+                error_files.append(f)
+                continue
+            stats[f] = status
+
+    return stats, error_files
+
+def get_job_status_summary_message(job_name, tracking_dir=None):
+    if tracking_dir is None:
+        tracking_dir = os.getcwd()
+
+    statuses, error_files = get_job_status_summary(job_name, tracking_dir=tracking_dir)
+
+    header_strs = [f'job status for: {job_name}', f'listings in: {tracking_dir}']
+    output_strs = header_strs
+
+    if statuses:
+        status_strs = []
+        for f,s in statuses.items():
+            f_display = os.path.basename(f).replace('.status', '')
+            status_strs.append("{}  {}".format(f_display, s))
+        output_strs += status_strs
+    else:
+        output_strs += ['no status files found.']
+
+    output_msgs = ['\n'.join(output_strs)]
+
+    if error_files:
+        error_str = "\n".join(error_files)
+        output_msgs += ["\n".join([
+            f'job status could not be read from the following file(s):',
+            f'{error_str}'
+            ])
+        ]
+    msg = '\n\n'.join(output_msgs)
+    return msg
