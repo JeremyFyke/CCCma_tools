@@ -1095,7 +1095,6 @@ def _imsi_to_maestro_memory_resource(imsi_memory: str, processors=1, unit='G', p
         # is better understood re: mpi
         if cm_bytes > max_bytes:
             # ord_soumet is base 10
-            print(cm_bytes)
             cm_bytes_fmt = _maestro_format_resource_memory(
                 cm_bytes, unit=unit, precision=precision, base=base
                 )
