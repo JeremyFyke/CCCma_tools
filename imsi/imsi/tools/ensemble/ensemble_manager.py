@@ -167,7 +167,7 @@ def get_keys_not_in_setup_args(
             yield from get_keys_not_in_setup_args(value, setup_args, full_key)
         else:
             # Yield the key path if the key is not in setup_args
-            if key not in setup_args:
+            if full_key not in setup_args:
                 yield full_key, value
 
 
