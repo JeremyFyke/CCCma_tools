@@ -796,7 +796,7 @@ def _get_run_chunking(run_dates_dict):
     for timer_name in ['model_submission_job', 'postproc_submission_job']:
         sim_timer = SimTimeFactory(run_dates_dict, timer_name)
         chunks[f"n_{sim_timer.chunk_prefix}s"] = sim_timer.NumChunks
-    
+
     return chunks['n_model_chunks'], chunks['n_postproc_chunks']
 
 def _create_basename_lookup(filelist):
@@ -1080,31 +1080,34 @@ def _imsi_to_maestro_memory_resource(imsi_memory: str, processors=1, unit='G', p
     base = 10    # maestro/ord_soumet uses base 10
     nbytes = parse_memory_string_to_bytes(imsi_memory, base=base)
 
-    if max_bytes is not None:
-        # check if cm_bytes exceeds maximum allowed
-        # when max is exceeded, maestro will throw an abort in the submission
-        # listing that says the memory "maximum possible is 187000MB".
-        # note: may need to refactor this section once behaviour of ord_soumet
-        # is better understood re: mpi
-        if nbytes > max_bytes:
-            # ord_soumet is base 10
-            nbytes_fmt = _maestro_format_resource_memory(
-                nbytes, unit=unit, precision=precision, base=base
-                )
-            max_bytes_fmt = _maestro_format_resource_memory(
-                max_bytes, unit=unit, precision=precision, base=base
-                )
-            raise ValueError(
-                f"memory per cpu ({imsi_memory}) exceeds maximum allowed ({max_bytes_fmt}); "
-                f"check total memory ({nbytes_fmt}) and processors requested ({processors})."
-                )
-
     # FIXME this is not quite right but gets the behaviour
     # we want for now
     if mpi:
         cm_bytes = nbytes / processors    # mem per cpu
     else:
         cm_bytes = nbytes
+
+    if max_bytes is not None:
+        # check if cm_bytes exceeds maximum allowed
+        # when max is exceeded, maestro will throw an abort in the submission
+        # listing that says the memory "maximum possible is 187000MB".
+        # note: may need to refactor this section once behaviour of ord_soumet
+        # is better understood re: mpi
+        if cm_bytes > max_bytes:
+            # ord_soumet is base 10
+            print(cm_bytes)
+            cm_bytes_fmt = _maestro_format_resource_memory(
+                cm_bytes, unit=unit, precision=precision, base=base
+                )
+            max_bytes_fmt = _maestro_format_resource_memory(
+                max_bytes, unit=unit, precision=precision, base=base
+                )
+            raise ValueError(
+                f"memory per cpu ({cm_bytes_fmt}) exceeds maximum allowed ({max_bytes_fmt}); "
+                f"check total memory ({imsi_memory}) and processors requested ({processors}). "
+                f"(mpi = {mpi})"
+                )
+
     fmt = _maestro_format_resource_memory(cm_bytes, unit=unit, precision=precision, base=base)
 
     return fmt
