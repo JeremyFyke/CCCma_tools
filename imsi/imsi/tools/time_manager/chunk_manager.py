@@ -31,6 +31,12 @@ It includes a command-line interface
 (CLI) for easy interaction.
 """
 
+# these are the indices of the "columns" in a sequencing dates file.
+# these are defined so that we can easily map between the date file
+# and a timer file (which has a dict/json structure with key,value pairs).
+# TODO: this may be changed to a class or better named data structure.
+TIME_CHUNK_INDICES = {'RESTART': 0, 'START': 1, 'END': 2}
+
 def read_chunks(file_path):
     """Read the chunk file and return the chunks as a list of lists.
 
@@ -59,12 +65,32 @@ def load_tracking_data(tracking_file):
     - tracking_file (str): Path to the tracking file.
 
     Returns:
-    - data (dict): The tracking data as a dictionary. If no file exists, return an empty dict.
+    - data (dict): The tracking data as a dictionary. Will raise:
+       - FileNotFoundError if file does not exist
+       - json.JSONDecodeError if file is mangled
     """
-    if os.path.exists(tracking_file):
+    try:
         with open(tracking_file, 'r') as f:
             return json.load(f)
-    return {}
+    except FileNotFoundError as e:
+        raise e
+    except json.JSONDecodeError as e:
+        raise e
+
+def get_tracking_data(tracking_file):
+    """Get the tracking data from the JSON tracking file.
+
+    Parameters:
+    - tracking_file (str): Path to the tracking file.
+
+    Returns:
+    - data (dict): The tracking data as a dictionary. If no file exists,
+    return an empty dict.
+    """
+    try:
+        return load_tracking_data(tracking_file)
+    except FileNotFoundError:
+        return {}
 
 def save_tracking_data(tracking_file, data):
     """Save the tracking data to the JSON tracking file.
@@ -99,7 +125,7 @@ def set_current_chunk(tracking_file, timer_name, restart, start, end):
     - start (str): The START time of the chunk.
     - end (str): The END time of the chunk.
     """
-    data = load_tracking_data(tracking_file)
+    data = get_tracking_data(tracking_file)
     data[timer_name] = {
         "RESTART": restart,
         "START": start,
@@ -163,7 +189,7 @@ def increment_chunk_logic(chunk_file, tracking_file, timer_name):
         return "2"  # initialized_first_chunk
 
 
-def init_tracking_file(chunk_file, tracking_file, timer_name):
+def init_tracking_file(chunk_file, tracking_file, timer_name, overwrite_timer=False):
     """
     Initialize the tracking file with the first chunk for a specified timer.
 
@@ -178,10 +204,10 @@ def init_tracking_file(chunk_file, tracking_file, timer_name):
     first_chunk = chunks[0]
 
     # Load existing tracking data
-    data = load_tracking_data(tracking_file)
+    data = get_tracking_data(tracking_file)
 
-    # Only add if the timer does not already exist
-    if timer_name not in data:
+    # Only add if the timer does not already exist or overwrite is on (True)
+    if (timer_name not in data) or overwrite_timer:
         data[timer_name] = {
             "RESTART": first_chunk[0],
             "START": first_chunk[1],
@@ -254,6 +280,20 @@ def date_start_duration_to_cftime(start_date_str, duration_str, calendar="gregor
     restart_date_cftime = start_date_cftime - timedelta(seconds=1)
 
     return restart_date_cftime, start_date_cftime, stop_date_cftime
+
+def check_if_first_chunk(timer_name, chunk_file, tracking_file):
+    # compare time in timer tracking file with FIRST entry of list in
+    # chunk file for the given timer
+
+    # chunk file:
+    chunk_times = read_chunks(chunk_file)
+    first_chunk_times = chunk_times[0]
+
+    # timer tracking file:
+    current_timer = get_current_chunk(tracking_file, timer_name)
+
+    is_first_chunk = list(current_timer.values()) == first_chunk_times
+    return is_first_chunk
 
 def write_env_variables_to_file(restart_date, start_date, stop_date, prefix, output_file):
     """
