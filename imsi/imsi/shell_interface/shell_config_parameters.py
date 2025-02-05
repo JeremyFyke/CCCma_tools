@@ -11,13 +11,13 @@ def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dic
     Parameters:
         shell_config_template : dict
            A template of the shell config, from the database (contains {{}} enclosed strings to be replaced)
-        
+
         full_config_dict : dict
             The full configuration as a single dictionary, which will be searched for key=value in order to
             do the replacements in the template above
     """
     # This should possibly be in the config_manager, as technically it is setting a config, not
-    # just creating the shell interface. On the other hand, this is pretty specific to the 
+    # just creating the shell interface. On the other hand, this is pretty specific to the
     # parameters required by shell downstream. More generall the broader
     # use of templates (beyond just shell_config) could be explored. Implicitly other "shell_" functions
     # are defining a type of template (e.g. for computational_env), but `shell_config` is the
@@ -29,7 +29,7 @@ def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dic
     # Since we will set shell_config below, we need to first clear it, because it might already contain info
     # raw mapping of imsi to shell variables defined in shell_config.json
     # i.e. raw_shell_config is a template, containing {{var}}, where <var> is to be replaced
-    raw_shell_config = copy.deepcopy(shell_config_template) 
+    raw_shell_config = copy.deepcopy(shell_config_template)
     full_config_dict = copy.deepcopy(full_config_dict) # avoid accidentally modifying upstream mutable dict
 
     sequencing_config = full_config_dict.get('sequencing')
@@ -55,7 +55,7 @@ def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dic
         sim_timer = SimTimeFactory(sequencing_config['parameters']['run_dates'], timer)
         tvars = sim_timer.shell_formatted_time_vars()
         local_shell_config.update(tvars)
-    
+
     sim_start_stop = SimStartStop.from_kwargs(**sequencing_config['parameters']['run_dates'])
     tvars = sim_start_stop.shell_formatted_time_vars()
     local_shell_config.update(tvars)
@@ -65,12 +65,12 @@ def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dic
 def generate_shell_parameters(shell_config: dict):
     """
     This creates a shell_parameters file contents for the simulation, that contains
-    variable definitions required by downstream shell scripting. What appears in 
+    variable definitions required by downstream shell scripting. What appears in
     this file is defined by the "shell_config" template in the imsi json.
 
     Here we just generate and return a list of strings, that will be written
     to file elsewhere using a common tool.
-    """                
+    """
     shell_config = copy.deepcopy(shell_config)
 
     shell_parameters_content = list()
@@ -91,7 +91,7 @@ def generate_flattened_config(full_config_dict: dict):
 
     Here we just generate and return a list of strings, that will be written
     to file elsewhere using a common tool.
-    """                
+    """
     flattened_config = flatten(copy.deepcopy(full_config_dict))
     flattened_config_contents = list()
 
@@ -100,7 +100,7 @@ def generate_flattened_config(full_config_dict: dict):
     #f.write(f"# Created for the compiler: {self.compiler} on machine: {self.machine} on date: {datestr}\n")
     for k,v in flattened_config.items():
         flattened_config_contents.append(f'export {k}={v}')
-    
+
     return flattened_config_contents
 
 if __name__ == "__main__":

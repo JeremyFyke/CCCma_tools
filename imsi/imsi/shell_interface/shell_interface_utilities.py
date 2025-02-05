@@ -16,7 +16,7 @@ def create_config_dirs(run_config_path: str, components: List[str], force=False)
             shutil.rmtree(run_config_path)
         else:
             delete_or_abort(run_config_path)
-        
+
     os.makedirs(run_config_path)
     for component in components:
         os.makedirs(os.path.join(run_config_path, component))

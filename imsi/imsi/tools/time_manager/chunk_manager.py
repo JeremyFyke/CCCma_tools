@@ -234,7 +234,7 @@ def segment_chunk_size_to_cftime(start_date_str, stop_date_str, chunk_size, loop
     :param calendar: Calendar system for cftime (e.g., "gregorian", "noleap", "360_day")
     """
 
-    sim_timer = SimTimer.from_iso('job', start_date_str, stop_date_str, chunk_size, 
+    sim_timer = SimTimer.from_iso('job', start_date_str, stop_date_str, chunk_size,
                       'job', 'job', calendar=calendar)
     current_start_date = sim_timer.ChunkIndexStart[loop_index-1]
     current_stop_date = sim_timer.ChunkIndexStop[loop_index-1]
@@ -248,7 +248,7 @@ def date_strings_to_cftime(restart_date_str, start_date_str, stop_date_str, cale
 
     The restart, start, and stop dates are expected in ISO 8601 format but are processed using `cftime`
     to handle a wide range of calendar systems.
-    
+
     :param restart_date_str: Date string in format YYYY-MM-DDTHH:MM:SS (ISO 8601)
     :param start_date_str: Date string in format YYYY-MM-DDTHH:MM:SS (ISO 8601)
     :param stop_date_str: Date string in format YYYY-MM-DDTHH:MM:SS (ISO 8601)
@@ -267,7 +267,7 @@ def date_start_duration_to_cftime(start_date_str, duration_str, calendar="gregor
 
     The date and duration are expected in ISO 8601 format but are processed using `cftime`
     to handle a wide range of calendar systems.
-    
+
     :param start_date_str: Date string in format YYYY-MM-DDTHH:MM:SS (ISO 8601)
     :param duration_str: Duration string in format PnYnMnDTnHnMnS (ISO 8601)
     :param calendar: Calendar system for cftime (e.g., "gregorian", "noleap", "360_day")
@@ -276,7 +276,7 @@ def date_start_duration_to_cftime(start_date_str, duration_str, calendar="gregor
     start_date_cftime, reso = _parse_iso8601_with_reso(get_date_type(calendar), start_date_str)
     duration = SimDuration(duration_str)
 
-    stop_date_cftime = start_date_cftime + duration.duration - timedelta(seconds=1)   
+    stop_date_cftime = start_date_cftime + duration.duration - timedelta(seconds=1)
     restart_date_cftime = start_date_cftime - timedelta(seconds=1)
 
     return restart_date_cftime, start_date_cftime, stop_date_cftime
@@ -301,7 +301,7 @@ def write_env_variables_to_file(restart_date, start_date, stop_date, prefix, out
     These variables can be sourced in a shell session.
     The restart, start, and stop dates are expected in ISO 8601 format but are processed using `cftime`
     to handle a wide range of calendar systems.
-    
+
     :param restart_date: Date as a cftime object
     :param start_date: Date as a cftime object
     :param stop_date: Date as a cftime object

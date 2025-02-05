@@ -10,7 +10,7 @@ from imsi.shell_interface.shell_timing_vars import generate_timers_config
 from imsi.utils.general import write_shell_script
 
 #WIP: testing ground for time-manager and chunk-manager routines
-#Need to implement testing protocol (pytest?) 
+#Need to implement testing protocol (pytest?)
 #and test a number of configurations.
 #Also, diff output files and cleanup afterwards.
 
@@ -20,14 +20,14 @@ from imsi.utils.general import write_shell_script
 output_path = Path('timer_dates')
 output_path.mkdir(exist_ok=True)
 
-config_list = [ 
+config_list = [
                 {"name": "12MS-12MS-Jan1", "run_segment_start_time": "6000-01-01T00:00:00",  "model_chunk_size": "P12MS", "model_internal_chunk_size": "P12MS"},
                 {"name": "1MS-1MS-Jan1", "run_segment_start_time": "6000-01-01T00:00:00", "model_chunk_size": "P1MS", "model_internal_chunk_size": "P1MS"},
                 {"name": "12M-12M-Jan15", "run_segment_start_time": "6000-01-15T00:00:00", "model_chunk_size": "P12M", "model_internal_chunk_size": "P12M"},
                 {"name": "1M-1M-Jan15", "run_segment_start_time": "6000-01-15T00:00:00", "model_chunk_size": "P1M", "model_internal_chunk_size": "P1M"},
                 {"name": "12MS-12MS-Jan15", "run_segment_start_time": "6000-01-15T00:00:00",  "model_chunk_size": "P12MS", "model_internal_chunk_size": "P12MS"},
                 {"name": "1MS-1MS-Jan15", "run_segment_start_time": "6000-01-15T00:00:00", "model_chunk_size": "P1MS", "model_internal_chunk_size": "P1MS"},
-                {"name": "12MS-1MS-Jan1", "run_segment_start_time": "6000-01-01T00:00:00",  "model_chunk_size": "P12MS", "model_internal_chunk_size": "P1MS"}, 
+                {"name": "12MS-1MS-Jan1", "run_segment_start_time": "6000-01-01T00:00:00",  "model_chunk_size": "P12MS", "model_internal_chunk_size": "P1MS"},
                 {"name": "12MS-1DS-Jan1", "run_segment_start_time": "6000-01-01T00:00:00",  "model_chunk_size": "P12MS", "model_internal_chunk_size": "P1DS"},
                 {"name": "1DS-1DS-Jan1-12pm", "run_segment_start_time": "6000-01-01T12:00:00",  "model_chunk_size": "P1DS", "model_internal_chunk_size": "P1DS"},
                 {"name": "1D-1D-Jan1-12pm", "run_segment_start_time": "6000-01-01T12:00:00",  "model_chunk_size": "P1D", "model_internal_chunk_size": "P1D"},
@@ -48,8 +48,8 @@ for config in config_list:
 
     run_dates.update(config)
 
-    #First output the dates file using the time manager. 
-    #This file is still in use by ISS/SSS though will 
+    #First output the dates file using the time manager.
+    #This file is still in use by ISS/SSS though will
     #not be used anymore by Maestro. We need to do some
     #more careful work to see if we can remove the need
     #for dates files in ISS/SSS

@@ -9,7 +9,7 @@ import sys
 def get_active_venv():
     # Check if the VIRTUAL_ENV environment variable is set
     venv_path = os.getenv('VIRTUAL_ENV')
-    
+
     if venv_path:
         return venv_path
     else:

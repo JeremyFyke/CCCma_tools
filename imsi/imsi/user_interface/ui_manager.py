@@ -26,7 +26,7 @@ def validate_version_reqs(source_config_path: Path = Path("src/imsi-config"), ve
 
     # check that req file exists
     if not path_to_version_req_file.exists():
-        raise ValueError(f"{path_to_version_req_file} doesn't exist! This is likely because your repo hasn't been setup" 
+        raise ValueError(f"{path_to_version_req_file} doesn't exist! This is likely because your repo hasn't been setup"
                          f" to work with {current_version_no_patch}. Please update your config files or use an older version of imsi.")
 
     # using json for now to be consistent with other config files

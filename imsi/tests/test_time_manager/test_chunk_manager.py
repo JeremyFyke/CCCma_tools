@@ -10,7 +10,7 @@ from imsi.shell_interface.shell_timing_vars import generate_timers_config
 from imsi.utils.general import write_shell_script
 
 #WIP: testing ground for time-manager and chunk-manager routines
-#Need to implement testing protocol (pytest?) 
+#Need to implement testing protocol (pytest?)
 #and test a number of configurations.
 #Also, diff output files and cleanup afterwards.
 
@@ -38,8 +38,8 @@ output_file = "job_time_params"
 output_path = Path('chunk_manager_2yr_test')
 output_path.mkdir(exist_ok=True)
 
-#First output the dates file using the time manager. 
-#This file is still in use by ISS/SSS though will 
+#First output the dates file using the time manager.
+#This file is still in use by ISS/SSS though will
 #not be used anymore by Maestro. We need to do some
 #more careful work to see if we can remove the need
 #for dates files in ISS/SSS

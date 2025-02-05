@@ -1,5 +1,5 @@
 import cftime
-from imsi.tools.time_manager import cftime_utils 
+from imsi.tools.time_manager import cftime_utils
 from dataclasses import dataclass, field
 from typing import List, Tuple, Type
 from datetime import timedelta
@@ -14,12 +14,12 @@ import re
 # PTnH   or    PTnHS    : duration in hours
 # PTnM   or    PTnMS    : duration in minutes
 # PTnS   or    PTnSS    : duration in seconds   RD: we probably don't need SS, maybe?
-# Placing and "S" after the unit forces time segments 
+# Placing and "S" after the unit forces time segments
 # to fall on clean boundaries (start and end of months, e.g.),
 # only after the FIRST segment.
 # For example, if run_segment_start_date = 6000-01-15 and
-# model_chunk_size = P1MS, the first segment will run 
-# from Jan 15 to Jan 31, the second from Feb 1 to Feb 28/29, 
+# model_chunk_size = P1MS, the first segment will run
+# from Jan 15 to Jan 31, the second from Feb 1 to Feb 28/29,
 # the third from Mar 1 to Mar 31, etc. With P1M, however,
 # each segment will start on the 15th of the month.
 # Not all sequencers have this behavior enabled at present.
@@ -29,7 +29,7 @@ import re
 class SimDateTime:
     """
     Base class for representing an individual time point.
-    
+
     Attributes:
         time_string (str): The time string in ISO 8601 format.
         calendar (str): The calendar type.
@@ -47,7 +47,7 @@ class SimDateTime:
 @dataclass
 class SimStartDateTime(SimDateTime):
     """Class for handling the start time of a simulation."""
-    
+
     def __post_init__(self):
         super().__post_init__()
         self.time = cftime_utils.parse_time(self.time_string, self.cftime_calendar, date_type='start')
@@ -55,7 +55,7 @@ class SimStartDateTime(SimDateTime):
 @dataclass
 class SimStopDateTime(SimDateTime):
     """Class for handling the stop time of a simulation."""
-    
+
     def __post_init__(self):
         super().__post_init__()
         self.time = cftime_utils.parse_time(self.time_string, self.cftime_calendar, date_type='end')
@@ -64,7 +64,7 @@ class SimStopDateTime(SimDateTime):
 class SimDuration:
     def __init__(self, user_string: str):
         self.str = user_string
-      
+
         #matches P or PT, integer, unit, and optional "S"
         #returns a string without "S" if found
         #the result will conform to iso8601 format
@@ -81,14 +81,14 @@ class SimDuration:
         if str_match.group(5):
             #if there is the trailing "S" denoting start of duration units
             self.adjust_start = True
-        else: 
+        else:
             self.adjust_start = False
 
 class SimStartStop:
     """
     Class for start and stop data for the run and run segment.
     Does not contain chunk information, as it is used in different
-    contexts. 
+    contexts.
     """
     def __init__(self, calendar: str, run_start: str, run_stop: str,
                  run_segment_start: str, run_segment_stop):
@@ -98,7 +98,7 @@ class SimStartStop:
         self.run_stop_time = SimStopDateTime(run_stop, calendar).time
         self.run_segment_start_time = SimStartDateTime(run_segment_start, calendar).time
         self.run_segment_stop_time = SimStopDateTime(run_segment_stop, calendar).time
-    
+
     @classmethod
     def from_kwargs(cls, **kwargs):
         '''
@@ -110,19 +110,19 @@ class SimStartStop:
         run_stop_time = kwargs.get('run_stop_time')
         run_segment_start_time = kwargs.get('run_segment_start_time')
         run_segment_stop_time = kwargs.get('run_segment_stop_time')
-        
+
         return cls(calendar, run_start_time, run_stop_time, run_segment_start_time, run_segment_stop_time)
 
     def shell_formatted_time_vars(self):
         """
         Create a dict of formatted time/chunk vars to meet the current canesm scripting interface
         """
-        dates2process={'run_start': self.run_start_time, 
-                       'run_stop': self.run_stop_time, 
-                       'run_segment_start': self.run_segment_start_time, 
+        dates2process={'run_start': self.run_start_time,
+                       'run_stop': self.run_stop_time,
+                       'run_segment_start': self.run_segment_start_time,
                        'run_segment_stop': self.run_segment_stop_time
                        }
-        
+
         formatted_time_vars=format_time_vars(dates2process)
         return formatted_time_vars
 
@@ -130,8 +130,8 @@ class SimTimer:
     '''
     A generic class for holding chunk info
     '''
-    def __init__(self, name: str, calendar:str, 
-                 start: SimStartDateTime, 
+    def __init__(self, name: str, calendar:str,
+                 start: SimStartDateTime,
                  stop: SimStopDateTime, chunk_duration: str,
                  date_prefix: str, chunk_prefix: str):
 
@@ -143,14 +143,14 @@ class SimTimer:
         self.chunk_prefix = chunk_prefix
         self.chunk_size_str = chunk_duration
         self.ChunkDuration = SimDuration(chunk_duration)
-        (self.ChunkIndexStart, 
+        (self.ChunkIndexStart,
         self.ChunkIndexStop) = self._generate_job_start_end_date_lists(self.start,
-                                                                self.stop, 
+                                                                self.stop,
                                                                 self.ChunkDuration)
         self.NumChunks = len(self.ChunkIndexStart)
-                 
+
     @classmethod
-    def from_iso(cls, name, start, stop, ChunkDuration, date_prefix, 
+    def from_iso(cls, name, start, stop, ChunkDuration, date_prefix,
                  chunk_prefix, calendar='noleap'):
         '''
         Instantiate a SimulationTime instance from iso8601 strings
@@ -158,12 +158,12 @@ class SimTimer:
         Parse times into CFTIMES, using start/end logic
         '''
         StartTime = SimStartDateTime(start, calendar).time
-        StopTime = SimStopDateTime(stop, calendar).time        
+        StopTime = SimStopDateTime(stop, calendar).time
         return cls(name, calendar, StartTime, StopTime, ChunkDuration, date_prefix, chunk_prefix)
-    
+
     def get_chunk_by_index(self, index):
         return (self.ChunkIndexStart[index], self.ChunkIndexStop[index])
-    
+
     def _generate_job_start_end_date_lists(self, start: cftime.datetime, end: cftime.datetime, duration: SimDuration, periods = None, adjust_start = True):
         start_times = [start]
 
@@ -194,7 +194,7 @@ class SimTimer:
             stop_times[-1] = end
 
         return start_times, stop_times
-        
+
     def shell_formatted_time_vars(self):
         """
         Create a dict of formatted time/chunk vars to meet the current canesm scripting interface
@@ -215,10 +215,10 @@ class SimTimer:
         if multiplier == 0:
             raise ValueError(f'Number of months for {self.chunk_prefix} = 0')
         formatted_time_vars[f'{self.chunk_prefix}_size_months'.upper()] = multiplier
-        # Should probably replace this^^ with some parsing and calculation of the 
+        # Should probably replace this^^ with some parsing and calculation of the
         # string variable below VV
 
-        # Add chunk size string to environment 
+        # Add chunk size string to environment
         # This is needed to compute correct date from a loop index (e.g. in Maestro)
         formatted_time_vars[f'{self.chunk_prefix}_size'] = self.chunk_size_str
 
@@ -231,7 +231,7 @@ def SimTimeFactory(run_dates: dict, timer_name: str):
 
     Parameters:
         run_dates (dict): dictionary of run start/stop times and chunk sizes
-        timer_name (str): for now, only "model_submission_job", 
+        timer_name (str): for now, only "model_submission_job",
                                         "model_inner_loop",
                                         "postproc_submission_job"
     """
@@ -240,7 +240,7 @@ def SimTimeFactory(run_dates: dict, timer_name: str):
     timer_map = {  'model_submission_job'   : {'date_prefix': 'run_segment',
                                                'chunk_prefix': 'model_chunk'},
                    'model_inner_loop'       : {'date_prefix': 'run_segment',
-                                               'chunk_prefix': 'model_internal_chunk'},   
+                                               'chunk_prefix': 'model_internal_chunk'},
                    'postproc_submission_job': {'date_prefix': 'run_segment',
                                                'chunk_prefix': 'postproc_chunk'}
                 }
@@ -248,7 +248,7 @@ def SimTimeFactory(run_dates: dict, timer_name: str):
     date_prefix = timer_map[timer_name]['date_prefix']
     chunk_prefix = timer_map[timer_name]['chunk_prefix']
 
-    return SimTimer.from_iso(timer_name, 
+    return SimTimer.from_iso(timer_name,
                              run_dates[f'{date_prefix}_start_time'],
                              run_dates[f'{date_prefix}_stop_time'],
                              run_dates[f'{chunk_prefix}_size'],
@@ -262,8 +262,8 @@ def time_interval_generator(start_time, duration):
 
     Warning: this is an infinite generator (will run until stopped
     externally with "break", eg.). See _generate_job_start_end_date_lists
-    for example usage. 
-    
+    for example usage.
+
     :param start_time: A cftime object representing the starting time
     :param duration: isodate duration object
     """

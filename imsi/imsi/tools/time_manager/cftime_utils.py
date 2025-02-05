@@ -17,17 +17,17 @@ def parse_time(time_str: str, cftime_calendar:cftime.datetime, date_type: str = 
     """
     Parse a time string in iso8601 format and return a cftime date-time object
     for the specified calendar type and date_type.
-    
+
     Args:
         time_str (str): The time string to parse (iso8601_).
-        cftime_calendar (cftime.Datetime): cftime calendar object (e.g. cftime.DatetimeNoleap) 
+        cftime_calendar (cftime.Datetime): cftime calendar object (e.g. cftime.DatetimeNoleap)
         date_type (str): Specifies if the date is a 'start' or 'end' date (default is 'start').
     Returns:
         (cftime.datetime): The parsed date-time object for the specified calendar.
 
     If `date_type=start`, any date parameters not specified get set to the beginning
     of the period. If `date_type=end`, any date parameters not specified get set to
-    the end of the period. 
+    the end of the period.
 
     Examples:
         parse_time('2016-01', cftime_calendar=cftime.DatetimeNoLeap, date_type='start)
@@ -35,7 +35,7 @@ def parse_time(time_str: str, cftime_calendar:cftime.datetime, date_type: str = 
 
         parse_time('2016-01', cftime_calendar=cftime.DatetimeNoLeap, date_type='end)
             cftime.DatetimeNoLeap(2016, 1, 31, 23, 59, 59, 999999, has_year_zero=True)
-        
+
         parse_time('2016-01-15 16:00', cftime_calendar=cftime.DatetimeNoLeap)
             cftime.DatetimeNoLeap(2016, 1, 15, 16, 0, 0, 0, has_year_zero=True)
     """
@@ -49,10 +49,10 @@ def parse_time(time_str: str, cftime_calendar:cftime.datetime, date_type: str = 
     except KeyError:
         raise ValueError(f'date_type must be one of "start" or "end". Received: {date_type}')
 
-        
+
 # Part of the hack below
 def parse_frequency(freq) -> Tuple[int, str]:
-    '''split a frequency string into the multiplier and the 
+    '''split a frequency string into the multiplier and the
     base frequency (e.g. P12MS n=12, base_freq=MS)
     '''
     #below, matches strings like P1MS, P1Y, PT6H
@@ -71,7 +71,7 @@ def parse_frequency(freq) -> Tuple[int, str]:
 # just have to figure out which functions
 def adjust_start_date(start, duration) -> cftime.datetime:
     '''Given a start date with a specified resolution (precision)
-       and a frequency (perhaps better duration), adjust the start 
+       and a frequency (perhaps better duration), adjust the start
        so that it corresponds to the beginning of the "resolution"
        specified in frequency.
 
@@ -84,17 +84,17 @@ def adjust_start_date(start, duration) -> cftime.datetime:
         cftime.DatetimeNoLeap(2016, 1, 1, 0, 0, 0, 0, has_year_zero=True)
 
         -> notice the resulting cftime starts on Jan 1, whereas the input time
-           started on Jan 14. 
+           started on Jan 14.
 
         cftime_utils.adjust_start_date(cftime.DatetimeNoLeap(2016,1,14,16,00), '12MS')
             cftime.DatetimeNoLeap(2016, 1, 1, 0, 0, 0, 0, has_year_zero=True)
 
         cftime_utils.adjust_start_date(cftime.DatetimeNoLeap(2016,1,14,16,00), '1D')
-            cftime.DatetimeNoLeap(2016, 1, 14, 0, 0, 0, 0, has_year_zero=True)            
+            cftime.DatetimeNoLeap(2016, 1, 14, 0, 0, 0, 0, has_year_zero=True)
     '''
 
     base_freq = duration.unit
-    
+
     #some of the units follow xarray conventions, and some also are deprecated in xarray
     date_attrs = {
         'MS': {'day': 1, 'hour': 0, 'minute': 0, 'second': 0},
@@ -110,7 +110,7 @@ def adjust_start_date(start, duration) -> cftime.datetime:
     except KeyError:
         raise ValueError(f"Frequency '{base_freq}' is not supported.")
 
-# Function below are borrowed from xarray, specifically 
+# Function below are borrowed from xarray, specifically
 # xarray.coding.cftime_range, cftimeindex, times
 # In some cases functions were slightly modified for sensible usage here
 
@@ -180,7 +180,7 @@ def get_date_type(calendar, use_cftime=True):
     except KeyError:
         raise ValueError(f"Unsupported calendar type: {calendar}")
 
-    
+
 def named(name, pattern):
     return "(?P<" + name + ">" + pattern + ")"
 
@@ -218,7 +218,7 @@ def parse_iso8601_like(datetime_string):
     Given a time string, return a dict, with keys of
     year, month, day, hour, minute, second, and the values
     being the integer date value, or None if it was not
-    specified in the input string 
+    specified in the input string
     (NCS inference, undocumented in xarray).
     '''
     for pattern in _PATTERNS:
