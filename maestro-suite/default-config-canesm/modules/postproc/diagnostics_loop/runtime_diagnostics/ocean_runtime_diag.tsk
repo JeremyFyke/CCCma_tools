@@ -10,8 +10,12 @@ if (( with_rtd_nemo == 1 )); then
     start_rtdiag_array=(${start_rtdiag//:/ })
     year_rtdiag_start=${start_rtdiag_array[0]:-1}
     month_rtdiag_start=${start_rtdiag_array[1]:-1}
-    [ $with_merge_1y_nemo = 1 ] && nemo_rtd_mons=$( echo $months_gs | tr ',' ' ' | xargs printf "%02d " | cut -d " " -f1 ) || \
+    if (( $with_merge_1y_nemo == 1 ));then  
+        # with_merge_1y_nemo merged the sub-yearly files, nemo_rtd_mons list now only use the first element of months_gs
+        nemo_rtd_mons=$( echo $months_gs | tr ',' ' ' | xargs printf "%02d " | cut -d " " -f1 )  
+    else # with_merge_1y_nemo disabled, nemo_rtd_mons list stay complete
         nemo_rtd_mons=$( echo $months_gs | tr ',' ' ' | xargs printf "%02d ")
+    fi
 
     #~~~~~~~~~~~~~~~~~~~~~
     # Run the diagnostics
