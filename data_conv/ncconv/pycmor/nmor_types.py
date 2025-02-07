@@ -364,9 +364,18 @@ class nmor_var( object ):
                 cftime.num2date(self.vardata['time_counter'], original_units, original_calendar),
                 new_units, new_calendar)
         # Do the same for the time bounds
+        if 'time_counter_bounds' in self.vardata.keys():
+            time_bounds = self.vardata['time_counter_bounds']
+        elif 'time_counter_bnds' in self.vardata.keys():
+            time_bounds = self.vardata['time_counter_bnds']
+        else:
+            raise KeyError('Time counter bounds ("time_counter_bounds" or "time_counter_bnds") not found in {}'.format(self.vardata))
+
+
+        # Do the same kind of conversion as self.shifted_time but for the time bounds
         self.shifted_time_bnds = cftime.date2num(
-                cftime.num2date(self.vardata['time_counter_bnds'], original_units, original_calendar),
-                new_units, new_calendar)
+            cftime.num2date(time_bounds, original_units, original_calendar),
+            new_units, new_calendar)
 
     def __init__(self, vardata, filename, cccvar, cmor_dims):
         """
