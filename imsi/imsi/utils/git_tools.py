@@ -6,7 +6,7 @@ This is a module to collect common version control operations.
 
 It might be worth checking out e.g. https://gitpython.readthedocs.io/en/stable/
 
-However, for now to reduce dependencies, and given the basic operations needed, 
+However, for now to reduce dependencies, and given the basic operations needed,
 I'm just implementing a few functions here.
 
 NCS, 10/2021
@@ -32,9 +32,9 @@ def recursive_clone(repo_address, local_name, ver):
     gitout = subprocess.run(["git", "clone", "--recursive", repo_address, local_name])
     os.chdir(local_name)
     gitout = subprocess.run(["git", "checkout", "--recurse-submodules", ver])
-    gitout = subprocess.run(["git", "submodule", "update", "--recursive", "--init", "--checkout"]) 
+    gitout = subprocess.run(["git", "submodule", "update", "--recursive", "--init", "--checkout"])
     os.chdir(cwd)
-    
+
 def clone(repo_address, local_name, ver=None, recursive=True):
     """
 
@@ -55,11 +55,11 @@ def clone(repo_address, local_name, ver=None, recursive=True):
     """
 
     # Trying to be smart and collect all commands in an ordered dict, to
-    # avoid repeated if branching. However, it is not clear how to mix 
+    # avoid repeated if branching. However, it is not clear how to mix
     # python and os commands.
     if recursive:
         recursive_clone(repo_address, local_name, ver)
-    else:   
+    else:
         cwd = os.getcwd()
         gitout = subprocess.run(["git", "clone", repo_address, local_name])
         os.chdir(local_name)

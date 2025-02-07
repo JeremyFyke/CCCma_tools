@@ -1775,6 +1775,12 @@ function is_within_range() {
     esac
 }
 
+function with_venv() {
+    local venv_path="$1"
+    shift
+    ( source "$venv_path/bin/activate" && "$@" )
+}
+
 function is_file_or_valid_link() {
     local obj
     local exit_status

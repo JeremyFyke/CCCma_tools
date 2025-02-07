@@ -48,7 +48,7 @@ from xml.etree import ElementTree
 from imsi.config_manager.config_manager import Configuration
 from imsi.utils.general import parse_memory_string_to_bytes, _get_memory_unit_factors_to_bytes
 from imsi.utils.nml_tools import update_env_file
-from imsi.tools.time_manager.time_manager import SimulationTime
+from imsi.tools.time_manager.time_manager import SimTimeFactory
 from imsi.sequencer_interface.sequencers import Sequencer
 
 _exec_requirements = [
@@ -172,7 +172,17 @@ class MaestroSequencerInterface(Sequencer):
         # TODO consider removing this imsi dependency just to access
         # the number of model/postproc iterations
         n_model_chunks, n_postproc_chunks = _get_run_chunking(sequencing_config['run_dates'])
+
         target_dependency_loop_ratio = n_model_chunks/n_postproc_chunks  # dynamic adj
+
+        if not float(target_dependency_loop_ratio).is_integer():
+            raise ValueError(f'(number of model chunks) / (number of postproc chunks) must be integer greater than one, not {target_dependency_loop_ratio};'+\
+                              ' check settings under "run_dates".')
+
+        #RD: I'm not sure what conditions will trigger this. If postproc_chunk_size > run length, it will still have 1 chunk
+        if n_postproc_chunks < 1:
+            raise ValueError(f'number of postproc chunks must be integer greater than one, not {n_postproc_chunks};'+\
+                              ' check settings under "run_dates".')
 
         # folder structure
         # root_dir is the path to the maetro experiment, ie SEQ_EXP_HOME
@@ -612,6 +622,7 @@ def set_dependency_loop_index_by_ratio(
     # dynamically.
     # https://gitlab.science.gc.ca/CMOI/maestro/-/issues/423
 
+    #RD: this check should probably be done earlier if it is indeed necessary
     if not float(ratio).is_integer():
         raise ValueError(f'ratio must be integer greater than one, not {ratio}')
 
@@ -780,10 +791,13 @@ def _get_run_chunking(run_dates_dict):
     # object using the from_kwargs method.
     # this could be more explicit (ie only use args needed to generate
     # chunk sizes), but using built in object for now:
-    sim_timers = SimulationTime.from_kwargs(**run_dates_dict)
-    n_model_chunks = sim_timers.number_of_model_chunks
-    n_postproc_chunks = sim_timers.number_of_postproc_chunks
-    return n_model_chunks, n_postproc_chunks
+    # sim_timers = SimulationTime.from_kwargs(**run_dates_dict)
+    chunks = {}
+    for timer_name in ['model_submission_job', 'postproc_submission_job']:
+        sim_timer = SimTimeFactory(run_dates_dict, timer_name)
+        chunks[f"n_{sim_timer.chunk_prefix}s"] = sim_timer.NumChunks
+
+    return chunks['n_model_chunks'], chunks['n_postproc_chunks']
 
 def _create_basename_lookup(filelist):
     """Given a list of files (`filelist`), create lookup dictionary

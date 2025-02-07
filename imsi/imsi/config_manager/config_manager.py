@@ -386,13 +386,13 @@ class SequencingFactory:
 class PostprocFactory:
     '''Class containing methods to instantiate an instance of Postprocessing.
     Fetch default from Experiment object (preferred) or Model object (backup)
-    if postproc is not set by the user. 
+    if postproc is not set by the user.
     '''
     @staticmethod
     def create_from_database(db: ConfigDatabase, model: Model, experiment: Experiment, postproc_name: str = None):
         if postproc_name is None or postproc_name == '':   # FIXME temp check '', refactor create_configuration required
             postproc_name = PostprocFactory.get_default_postproc(model, experiment)
-        
+
         postproc_config = db.get_parsed_config('post-processing', postproc_name)
 
         return PostProcessing(parameters=postproc_config)
@@ -403,7 +403,7 @@ class PostprocFactory:
         if 'postproc_profile' in experiment.parameters:
             return experiment.parameters['postproc_profile']
         elif 'postproc_profile' in model.parameters:
-            return model.parameters['postproc_profile'] 
+            return model.parameters['postproc_profile']
         else:
             raise ValueError(f"No default postproc_profile defined for {experiment.name} or {model.name}")
 
@@ -526,7 +526,7 @@ class ConfigManager:
         postproc = self.create_postproc(model, experiment, postproc_profile)
 
         # This is important. Combining the model and experiment configurations, with the experiment
-        # values taking precedence in the case of overlap.  
+        # values taking precedence in the case of overlap.
         merged_model_experiment = update(copy.deepcopy(model.parameters),
                                          copy.deepcopy(experiment.parameters))
 

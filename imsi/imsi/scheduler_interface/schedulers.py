@@ -16,7 +16,7 @@ class BatchJob:
 
     def construct_job_script(self, scheduler: 'Scheduler') -> List[str]:
         '''Constructs the entire job script from the header and user script using the scheduler's directives'''
-        
+
         # A bit of a messy hack. We could insist that shebangs are provided separately....
         if self.user_script and self.user_script[0].startswith('#!'):
             shebang = self.user_script[0]
@@ -26,11 +26,11 @@ class BatchJob:
             script_body = self.user_script
 
         job_header = scheduler.construct_job_header(self.job_directives)
-        
-        # Combine the shebang, job header, and script body
+
+        # Combine the shebang, job header, and script body (space before)
         job_script = [shebang] if shebang else []
         job_script.extend(job_header)
-        job_script.extend(script_body)
+        job_script.extend([''] + script_body)
 
         return job_script
 
@@ -135,13 +135,13 @@ def create_scheduler(scheduler_name: str) -> Scheduler:
 # Example usage (out of date)
 def main():
     user_script_content = "echo 'Hello, World!'"
-    
+
     pbs_scheduler = create_scheduler('pbs')
     pbs_job = Job(user_script=user_script_content, job_directives={'nodes': '1', 'walltime': '01:00:00', 'account': 'my_account', 'queue': 'my_queue'})
-    
+
     print("PBS Job Script:")
     print(pbs_job.construct_job_script(pbs_scheduler))
-    
+
     job_id = pbs_scheduler.submit(pbs_job)
     print(f"PBS Job ID: {job_id}")
 
@@ -155,10 +155,10 @@ def main():
 
     slurm_scheduler = create_scheduler('slurm')
     slurm_job = Job(user_script=user_script_content, job_directives={'nodes': '1', 'walltime': '01:00:00', 'account': 'my_account', 'queue': 'my_partition'})
-    
+
     print("SLURM Job Script:")
     print(slurm_job.construct_job_script(slurm_scheduler))
-    
+
     job_id = slurm_scheduler.submit(slurm_job)
     print(f"SLURM Job ID: {job_id}")
 

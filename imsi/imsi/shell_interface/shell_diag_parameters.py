@@ -17,7 +17,7 @@ def generate_diag_parameters_content(diag_config):
     for k, v in flat_diag_config.items():
         key = k.split('>')[-1]
         flat_diag_config_onekey[key] = v
-    
+
     diag_parameters_content.append("# Imsi created diag environment file\n")
     datestr = get_date_string()
     diag_parameters_content.append(f"# Created on date: {datestr}\n")
@@ -31,7 +31,7 @@ def generate_diag_parameters_content(diag_config):
         else:
             # Handle unexpected types, or log an error
             raise TypeError(f"Unsupported type {type(v)} for key {k}")
-        
+
         # Append the export command to the list
         diag_parameters_content.append(f'export {k}="{var_string}"')
     return diag_parameters_content

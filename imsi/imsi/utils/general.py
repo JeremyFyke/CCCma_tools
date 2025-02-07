@@ -1,15 +1,16 @@
 from datetime import datetime
-import re
-import shutil
-from typing import List
 import os
+import re
+from typing import List
 from pathlib import Path
+import shutil
+import stat
 import sys
 
 def get_active_venv():
     # Check if the VIRTUAL_ENV environment variable is set
     venv_path = os.getenv('VIRTUAL_ENV')
-    
+
     if venv_path:
         return venv_path
     else:
@@ -37,10 +38,13 @@ def is_path(var : str) -> bool:
     pth = Path(var)
     return pth.parent != Path(".") # '.' is returned if there is no path component
         
-def write_shell_script(file_path: str, script_content: List[str], mode='a'):
+def write_shell_script(file_path: str, script_content: List[str], mode='a', make_executable=False):
     """Write shell script content to a file."""
     with open(file_path, mode) as f:
         f.write('\n'.join(script_content))
+    if make_executable:
+        st = os.stat(file_path)
+        os.chmod(file_path, st.st_mode | stat.S_IEXEC)
 
 def get_date_string():
     """Return a datestring of now time"""
@@ -94,7 +98,7 @@ def parse_memory_string_to_bytes(memory : str, base=2):
     """
     unit_map = _get_memory_unit_factors_to_bytes(base)
     M = memory.upper()
-    valid = re.search(r'([0-9]+)\s?([K|G|M]{1}[B]{0,1})', M)
+    valid = re.search(r"([0-9]+)\s?([KMG]B?\b)", M)
     if valid is None:
         raise ValueError(f"unsupported memory format for '{memory}'; units must be one of {{K, G, M, KB, GB, MB}} (case insensitive)")
     value = int(valid.group(1))

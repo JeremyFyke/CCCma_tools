@@ -108,6 +108,7 @@ def setup(ctx, **kwargs):
 @click.pass_context
 def config(ctx):
     force_dirs(Path("src"))
+    uim.validate_version_reqs()
     uim.update_config_from_json(force=ctx.obj["FORCE"])
     click.echo("IMSI Config")
 
@@ -118,6 +119,7 @@ def config(ctx):
 @click.pass_context
 def reload(ctx):
     force_dirs(Path("src"))
+    uim.validate_version_reqs()
     uim.reload_config_from_source(force=ctx.obj["FORCE"])
     click.echo("IMSI Update")
 
@@ -141,6 +143,7 @@ def reload(ctx):
 @click.pass_context
 def set(ctx, file, selections, options):
     force_dirs(Path("src"))
+    uim.validate_version_reqs()
     if any([file, selections, options]):
         uim.set_selections(file, selections, options, force=ctx.obj["FORCE"])
     else:
@@ -168,6 +171,9 @@ def set(ctx, file, selections, options):
 def list(ctx, repo, experiments, models, platforms, compilers, options):
     if not repo:
         force_dirs(Path("src"))
+        uim.validate_version_reqs()
+    else:
+        uim.validate_version_reqs(Path(repo)/"imsi-config")
     if not any([experiments, models, platforms, compilers, options]):
         click.echo("Error: You must select at least one category to list.", err=True)
     else:
@@ -177,6 +183,7 @@ def list(ctx, repo, experiments, models, platforms, compilers, options):
 @click.command(help="Build executables for a simulation")
 def build():
     force_dirs(Path("src"))
+    uim.validate_version_reqs()
     click.echo("IMSI Build")
     uim.compile_model_execs()
 
@@ -184,6 +191,7 @@ def build():
 @click.command(help="Submit a simulation to run")
 def submit():
     force_dirs(Path("src"))
+    uim.validate_version_reqs()
     click.echo("IMSI submit")
     uim.submit_run()
 
@@ -191,5 +199,6 @@ def submit():
 @click.command(help="Execute save restarts script.")
 def save_restarts():
     force_dirs(Path("src"))
+    uim.validate_version_reqs()
     click.echo("IMSI save restarts")
     uim.save_restarts()

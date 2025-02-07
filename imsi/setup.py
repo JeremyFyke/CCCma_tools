@@ -9,6 +9,7 @@ with open("README.rst") as readme_file:
 history = ""
 
 requirements = [
+    "isodate",
     "cftime",
     "xarray",
     "dataclasses",

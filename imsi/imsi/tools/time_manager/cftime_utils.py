@@ -15,28 +15,28 @@ from typing import Tuple
 # Possibly replacable with xarray.coding.to_cftime_datetime, but that does not have start/end logic.
 def parse_time(time_str: str, cftime_calendar:cftime.datetime, date_type: str = 'start') -> cftime.datetime:
     """
-    Parse a time string in iso8061 format and return a cftime date-time object
+    Parse a time string in iso8601 format and return a cftime date-time object
     for the specified calendar type and date_type.
-    
+
     Args:
-        time_str (str): The time string to parse (iso8061_).
-        cftime_calendar (cftime.Datetime): cftime calendar object (e.g. cftime.DatetimeNoleap) 
+        time_str (str): The time string to parse (iso8601_).
+        cftime_calendar (cftime.Datetime): cftime calendar object (e.g. cftime.DatetimeNoleap)
         date_type (str): Specifies if the date is a 'start' or 'end' date (default is 'start').
     Returns:
         (cftime.datetime): The parsed date-time object for the specified calendar.
 
     If `date_type=start`, any date parameters not specified get set to the beginning
     of the period. If `date_type=end`, any date parameters not specified get set to
-    the end of the period. 
+    the end of the period.
 
     Examples:
-        _parse_time('2016-01', cftime_calendar=cftime.DatetimeNoLeap, date_type='start)
+        parse_time('2016-01', cftime_calendar=cftime.DatetimeNoLeap, date_type='start)
             cftime.DatetimeNoLeap(2016, 1, 1, 0, 0, 0, 0, has_year_zero=True)
 
-        _parse_time('2016-01', cftime_calendar=cftime.DatetimeNoLeap, date_type='end)
+        parse_time('2016-01', cftime_calendar=cftime.DatetimeNoLeap, date_type='end)
             cftime.DatetimeNoLeap(2016, 1, 31, 23, 59, 59, 999999, has_year_zero=True)
-        
-        _parse_time('2016-01-15 16:00', cftime_calendar=cftime.DatetimeNoLeap)
+
+        parse_time('2016-01-15 16:00', cftime_calendar=cftime.DatetimeNoLeap)
             cftime.DatetimeNoLeap(2016, 1, 15, 16, 0, 0, 0, has_year_zero=True)
     """
     if not time_str:
@@ -49,54 +49,60 @@ def parse_time(time_str: str, cftime_calendar:cftime.datetime, date_type: str = 
     except KeyError:
         raise ValueError(f'date_type must be one of "start" or "end". Received: {date_type}')
 
-        
+
 # Part of the hack below
 def parse_frequency(freq) -> Tuple[int, str]:
-    '''split a frequency string into the multiplier and the 
-    base frequency (e.g. 12MS n=12, base_freq=MS)
+    '''split a frequency string into the multiplier and the
+    base frequency (e.g. P12MS n=12, base_freq=MS)
     '''
-    match = re.match(r"(\d+)?(\D+)", freq)
+    #below, matches strings like P1MS, P1Y, PT6H
+    #T is optional
+    #capture group 1: P or PT; group 2: integer; group 3: time unit
+    match = re.match(r"P(T?)(\d+)?(\D+)", freq)
     if not match:
         raise ValueError(f"Frequency '{freq}' is not supported.")
 
-    multiplier = int(match.group(1)) if match.group(1) else 1
-    base_freq = match.group(2)
+    multiplier = int(match.group(2))
+    base_freq = match.group(1) + match.group(3)
     return multiplier, base_freq
 
 
 # This is a hack, and better replaced with xarray logic
 # just have to figure out which functions
-def adjust_start_date(start, freq) -> cftime.datetime:
+def adjust_start_date(start, duration) -> cftime.datetime:
     '''Given a start date with a specified resolution (precision)
-       and a frequency (perhaps better duration), adjust the start 
+       and a frequency (perhaps better duration), adjust the start
        so that it corresponds to the beginning of the "resolution"
        specified in frequency.
 
        Args:
             start (cftime) : a cftime instance
-            freq (str) : the time duration/frequency
+            duration (str) : the time duration/frequency
 
        Examples:
        cftime_utils.adjust_start_date(cftime.DatetimeNoLeap(2016,1,14), '12MS')
         cftime.DatetimeNoLeap(2016, 1, 1, 0, 0, 0, 0, has_year_zero=True)
 
         -> notice the resulting cftime starts on Jan 1, whereas the input time
-           started on Jan 14. 
+           started on Jan 14.
 
         cftime_utils.adjust_start_date(cftime.DatetimeNoLeap(2016,1,14,16,00), '12MS')
             cftime.DatetimeNoLeap(2016, 1, 1, 0, 0, 0, 0, has_year_zero=True)
 
         cftime_utils.adjust_start_date(cftime.DatetimeNoLeap(2016,1,14,16,00), '1D')
-            cftime.DatetimeNoLeap(2016, 1, 14, 0, 0, 0, 0, has_year_zero=True)            
+            cftime.DatetimeNoLeap(2016, 1, 14, 0, 0, 0, 0, has_year_zero=True)
     '''
-    _, base_freq = parse_frequency(freq)
+
+    base_freq = duration.unit
+
+    #some of the units follow xarray conventions, and some also are deprecated in xarray
     date_attrs = {
         'MS': {'day': 1, 'hour': 0, 'minute': 0, 'second': 0},
         'YS': {'month': 1, 'day': 1, 'hour': 0, 'minute': 0, 'second': 0},
-        'D': {'hour': 0, 'minute': 0, 'second': 0},
-        'H': {'minute': 0, 'second': 0},
-        'T': {'second': 0},
-        'S': {}
+        'DS': {'hour': 0, 'minute': 0, 'second': 0},
+        'THS': {'minute': 0, 'second': 0},
+        'TMS': {'second': 0},
+        'TSS': {},
     }
 
     try:
@@ -104,8 +110,7 @@ def adjust_start_date(start, freq) -> cftime.datetime:
     except KeyError:
         raise ValueError(f"Frequency '{base_freq}' is not supported.")
 
-    
-# Function below are borrowed from xarray, specifically 
+# Function below are borrowed from xarray, specifically
 # xarray.coding.cftime_range, cftimeindex, times
 # In some cases functions were slightly modified for sensible usage here
 
@@ -175,7 +180,7 @@ def get_date_type(calendar, use_cftime=True):
     except KeyError:
         raise ValueError(f"Unsupported calendar type: {calendar}")
 
-    
+
 def named(name, pattern):
     return "(?P<" + name + ">" + pattern + ")"
 
@@ -213,7 +218,7 @@ def parse_iso8601_like(datetime_string):
     Given a time string, return a dict, with keys of
     year, month, day, hour, minute, second, and the values
     being the integer date value, or None if it was not
-    specified in the input string 
+    specified in the input string
     (NCS inference, undocumented in xarray).
     '''
     for pattern in _PATTERNS:
@@ -258,27 +263,27 @@ def _parsed_string_to_bounds(date_type, resolution, parsed):
     if resolution == "year":
         return (
             date_type(parsed.year, 1, 1),
-            date_type(parsed.year + 1, 1, 1) - timedelta(microseconds=1),
+            date_type(parsed.year + 1, 1, 1) - timedelta(seconds=1),
         )
     elif resolution == "month":
         if parsed.month == 12:
-            end = date_type(parsed.year + 1, 1, 1) - timedelta(microseconds=1)
+            end = date_type(parsed.year + 1, 1, 1) - timedelta(seconds=1)
         else:
             end = date_type(parsed.year, parsed.month + 1, 1) - timedelta(
-                microseconds=1
+                seconds=1
             )
         return date_type(parsed.year, parsed.month, 1), end
     elif resolution == "day":
         start = date_type(parsed.year, parsed.month, parsed.day)
-        return start, start + timedelta(days=1, microseconds=-1)
+        return start, start + timedelta(days=1, seconds=-1)
     elif resolution == "hour":
         start = date_type(parsed.year, parsed.month, parsed.day, parsed.hour)
-        return start, start + timedelta(hours=1, microseconds=-1)
+        return start, start + timedelta(hours=1, seconds=-1)
     elif resolution == "minute":
         start = date_type(
             parsed.year, parsed.month, parsed.day, parsed.hour, parsed.minute
         )
-        return start, start + timedelta(minutes=1, microseconds=-1)
+        return start, start + timedelta(minutes=1, seconds=-1)
     elif resolution == "second":
         start = date_type(
             parsed.year,
@@ -288,7 +293,8 @@ def _parsed_string_to_bounds(date_type, resolution, parsed):
             parsed.minute,
             parsed.second,
         )
-        return start, start + timedelta(seconds=1, microseconds=-1)
+        #currently we don't support sub-second units, so start = end when specifying down to the second
+        return start, start
     else:
         raise KeyError
 

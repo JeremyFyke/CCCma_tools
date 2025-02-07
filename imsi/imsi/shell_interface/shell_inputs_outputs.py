@@ -6,8 +6,8 @@ from imsi.utils import nml_tools
 from imsi.utils.general import is_path
 import imsi
 
-def process_model_config_files(component: str, component_config: dict, 
-                               imsi_config_path: str, run_config_path: str, 
+def process_model_config_files(component: str, component_config: dict,
+                               imsi_config_path: str, run_config_path: str,
                                file_type: str, shell_config: dict):
     """Process namelist and cpp files for all component defined in component_config
 
@@ -19,7 +19,7 @@ def process_model_config_files(component: str, component_config: dict,
         return
 
     os.chdir(os.path.join(run_config_path, component))
-    
+
     # For backwards compatibility
     if file_type == 'cpp_defs':
         dirname='compilation'
@@ -103,7 +103,7 @@ def generate_input_script_content(component_dict: dict, shell_config: dict) -> L
             if 'input_files' in component_config:
                 for k, v in component_config['input_files'].items():
                     if not v:
-                        raise ValueError(f"\n ** No input file is specified for the required input {k} by component {component}. \n\n")    
+                        raise ValueError(f"\n ** No input file is specified for the required input {k} by component {component}. \n\n")
                     if is_path(v):
                         # a path has been given.. use link
                         script_content.append(f"ln -s {v} {k}")
@@ -124,7 +124,7 @@ def generate_directory_packing_content(component_dict: dict) -> List[str]:
                 packing_content.append(f'csf_mv_files_to_dir "{source_dir}" "{target_dir}"')
 
     return packing_content
-    
+
 def generate_final_file_saving_content(component_dict: dict) -> List[str]:
     """Generate all required saved commands for final outputs based on an imsi "components" config (dict) to be called
     post model run and post directory packing"""

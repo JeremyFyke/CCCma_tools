@@ -11,7 +11,7 @@ import collections
 # used to inform this writing, rather than implicitly constructing a template through code below.
 # Some things here might be more appropriate in config_manager. In a sense they have been
 # brought out here as they were messy, and hence, might change in future, but that might not
-# be a logical way to proceed. 
+# be a logical way to proceed.
 
 def generate_computational_environment(configuration: Configuration):
     """Generate content of a file that can be sourced in a shell
@@ -34,14 +34,14 @@ def generate_computational_environment(configuration: Configuration):
     # The below code combines the module actions under "all" with those under the specific
     # compiler being used and writes these out to the file.
     # It is important NOT to change the order of the keys below, as module command
-    # order is important. 
+    # order is important.
     # ---
     # This is definitely a "configuration" step, not an interface step!
     if compiler_name in machine_config['modules']:
         module_config_compiler = machine_config['modules'][compiler_name]
     else:
         module_config_compiler = {}
-    #---    
+    #---
     module_config =  machine_config['modules']['all']
     if module_config:
         # Surely there is a better way than this V!
