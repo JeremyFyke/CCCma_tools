@@ -37,6 +37,7 @@ class BatchJob:
 @dataclass
 class Scheduler(ABC):
     '''Defines an abstract interface for scheduler classes'''
+    name: str
     directive_prefix: str
     submission_command: str
     queue_info_command: str
@@ -71,6 +72,7 @@ class Scheduler(ABC):
 
 @dataclass
 class PBSScheduler(Scheduler):
+    name: str = "PBS"
     directive_prefix: str = '#PBS'
     submission_command: str = 'qsub'
     queue_info_command: str = 'qstat'
@@ -98,6 +100,7 @@ class PBSScheduler(Scheduler):
 
 @dataclass
 class SLURMScheduler(Scheduler):
+    name: str = "SLURM"
     directive_prefix: str = '#SBATCH'
     submission_command: str = 'sbatch'
     queue_info_command: str = 'squeue'

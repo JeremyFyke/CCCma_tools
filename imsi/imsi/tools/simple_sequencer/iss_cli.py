@@ -163,5 +163,17 @@ def get_timer_name(job_name, cfg_file):
     timer_name = ssi.get_timer_name(job_name, cfg_file)
     click.echo(timer_name)
 
+@iss.command(help="Query information for argument specified.")
+@click.argument('arg', type=click.Choice(['jobs', 'scheduler', 'submit']))
+@click.option('-c', '--cfg-file', required=False, default='.iss.json', type=click.Path(exists=True, dir_okay=False),
+              help="The iss configuration file (json).")
+def which(arg, cfg_file):
+    if arg == "jobs":
+        click.echo(ssi.which_jobs(cfg_file))
+    elif arg == "scheduler":
+        click.echo(ssi.which_scheduler(cfg_file))
+    elif arg == "submit":
+        click.echo(ssi.which_submit(cfg_file))
+
 if __name__ == "__main__":
     iss()

@@ -14,6 +14,7 @@ from collections import namedtuple
 from dataclasses import dataclass, field, asdict
 import datetime
 from functools import cached_property
+from glob import glob
 import json
 import os
 import re
@@ -936,3 +937,57 @@ def get_job_status_summary_message(job_name, tracking_dir=None):
         ]
     msg = '\n\n'.join(output_msgs)
     return msg
+
+def _get_iss_cfg_file(cfg_file):
+    # returns path to iss config file (json), in current location
+    # if not specified
+    if cfg_file is None:
+        cfg_file = os.path.join(os.getcwd(), '.iss.json')
+    return cfg_file
+
+def which_scheduler(cfg_file=None):
+    """Return the scheduler name for the iss run."""
+    cfg_file = _get_iss_cfg_file(cfg_file)
+    sequencer = IMSISimpleSequencer.load_from_json(cfg_file)
+    n = sequencer.scheduler.get('name', None)
+    if n is None:
+        n = sequencer.scheduler.get('directive_prefix')
+    return n
+
+def which_submit(cfg_file=None):
+    """Return the scheduler submission command for the iss run."""
+    cfg_file = _get_iss_cfg_file(cfg_file)
+    sequencer = IMSISimpleSequencer.load_from_json(cfg_file)
+    n = sequencer.scheduler.get('submission_command', None)
+    if n is None:
+        raise AttributeError('no command specified')
+    return n
+
+def get_job_chunk_dict(cfg_file):
+    """Return the list of time chunks for a specific job for the iss run."""
+    cfg = _get_iss_cfg_file(cfg_file)
+    sequencer = IMSISimpleSequencer.load_from_json(cfg)
+
+    jobs = sequencer.flow.jobs.keys()
+    job_chunks = {}
+    for j in jobs:
+        chunk_file = sequencer.flow.jobs[j].sequencing_dates_file
+        job_chunks[j] = cm.read_chunks(chunk_file)
+    return job_chunks
+
+def which_jobs(cfg_file=None):
+    """Return a formatted string of the time chunks for each jobs
+    of the iss run.
+    """
+    job_chunks = get_job_chunk_dict(cfg_file)
+
+    LINE_TEMPLATE = "{:>7}{:>22}{:>22}{:>22}"
+    header = list(cm.TIME_CHUNK_INDICES.keys())
+
+    msgs = ["jobs:"]
+    for j,c in job_chunks.items():
+        msgs.append("{job} (n = {n})".format(job=j, n=len(c)))
+        msgs.append(LINE_TEMPLATE.format(*([''] + header)))
+        msgs.append(('\n'.join([LINE_TEMPLATE.format(*([i+1] + row)) for i,row in enumerate(c)])))
+
+    return '\n'.join(msgs)
