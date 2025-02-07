@@ -49,3 +49,16 @@ if (( with_rbld_nemo == 1 )); then
 else
     echo "Skipping ocean rebuilding as with_rbld_nemo != 1"
 fi
+
+if  [ $with_merge_1y_nemo == 1 ]; then
+  #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  # Merge sub-yearly files in a full 1y file
+  #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   int_year=${job_start_year}
+   nemo_rtd_mons=$( echo $months_gs | tr ',' ' ' | xargs printf "%02d ")
+   echo "Merge sub-yearly files inot a full 1y file"
+   year=$(pad_integer $int_year 4);        \
+   source $CANESM_SRC_ROOT/CanNEMO/lib/nemo_merge_1y.sh
+else
+    echo "Skipping ocean merge sub-yearly files as with_merge_1y_nemo != 1"
+fi

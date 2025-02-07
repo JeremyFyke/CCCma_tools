@@ -259,6 +259,13 @@ def translate_resource_requests(config_settings : dict):
             updated_processor_request = original_node_request*processors_per_node
         return updated_processor_request
 
+    def _get_processors( key: str, cfg_settings : dict):
+        """
+            Simple get function that has the same args as other translation functions above.
+            Does no modification.. simply tries to retrieve from config dict.
+        """
+        return cfg_settings.get(key,None)
+
     # note that the way the model_run procs gets set will need to be updated when we no longer
     #   use a request node count
     resource_request_mods = {
@@ -276,6 +283,19 @@ def translate_resource_requests(config_settings : dict):
         "rebuild_agcm_tiles" : {
             "processors" : config_settings.get("nprocs_rebuild_agcm_tiles", None)
         }}
+
+    # check for specific "GENERICJOBNAME_[memory|processors|wallclock]"
+    #   - note: we could probably generate the pattern dynamically
+    general_resource_request_mods = {
+        "memory"     : { "pattern" : r"^(.*)_memory$",    "translation_function" : _set_memory },
+        "wallclock"  : { "pattern" : r"^(.*)_wallclock$", "translation_function" : _set_wallclock },
+        "processors" : { "pattern" : r"^(.*)_processors$","translation_function" : _get_processors }}
+    for resource, specs in general_resource_request_mods.items():
+        patt = specs['pattern']
+        func_name = specs['translation_function']
+        job_names = [re.match(patt,key).group(1) for key in config_settings if re.match(patt,key)]
+        for job_name in job_names:
+            resource_request_mods[job_name] = { resource: func_name(f"{job_name}_{resource}", config_settings) }
 
     # populate fields in config_settings, if modifications are actually requested
     for task_name in resource_request_mods:
