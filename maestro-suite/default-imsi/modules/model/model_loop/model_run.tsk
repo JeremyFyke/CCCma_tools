@@ -56,7 +56,7 @@ for index in $(seq 1 $inner_loop_count); do
 
     if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "OMIP" ]; then
         source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_nemo_imsi.sh
-        nemo_end_step=`get_namelist_var nn_itend namelist` # this is required by directory packing below to know the RS to use
+        nemo_end_step=$(get_namelist_var nn_itend namelist_cfg) # this is required by directory packing below to know the RS to use
         total_mpi_tasks=$(( total_mpi_tasks + CanNEMO_MPIPROCS ))
     fi
 
