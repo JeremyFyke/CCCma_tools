@@ -20,7 +20,7 @@ def generate_computational_environment(configuration: Configuration):
        Here we just generate and return a list of strings, that will be written
        to file elsewhere using a common tool.
     """
-    machine_config = copy.deepcopy(configuration.machine.parameters)
+    machine_config = copy.deepcopy(configuration.machine.parameters['computational_environment'])
     compiler_name = configuration.compiler.name
 
     comp_env_content = list()
@@ -64,14 +64,24 @@ def generate_computational_environment(configuration: Configuration):
             if modcmd in module_config.keys():
                 argstr += " " + " ".join(module_config[modcmd])
             comp_env_content.append(f'module {modcmd} {argstr}')
+
+    #
+    # environment variables
+    #
     comp_env_content.append("\n# Environment variables")
     env_variable_config =  machine_config['environment_variables']['all']
     for k,v in env_variable_config.items():
         comp_env_content.append(f'export {k}={v}')
+
+    #
+    # environment commands
+    #
     comp_env_content.append("\n # Environment commands")
     env_command_config =  machine_config['environment_commands']['all']
+
     for k,v in env_command_config.items():
         comp_env_content.append(f'{k} {v}')
+
     return comp_env_content
 
 def generate_compilation_template(configuration: Configuration):

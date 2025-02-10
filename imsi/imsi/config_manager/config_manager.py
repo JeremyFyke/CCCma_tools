@@ -56,6 +56,7 @@ class Machine:
     '''Machine configuration dataclass'''
     name: str
     parameters: dict
+    site: dict
     # This exists because it is required by CompilerFactory
     # However, of course there are many other elements of `parameters`
     # So whether this is an OK approach, or if the actual contents of
@@ -194,9 +195,34 @@ class MachineFactory:
     '''
     @staticmethod
     def create_from_database(db: ConfigDatabase, machine_name: str = None):
+
+        site_keys = ['resources', 'computational_environment', 'nodename_regex']  # TODO
+
         machine_name = machine_name or MachineFactory.get_machine_name_from_hostname(db)
         machine_data = db.get_parsed_config('machines', machine_name)
-        return Machine(name=machine_name, parameters=machine_data)
+
+        site_configs = db.get_config('sites')
+        site = {k: v for k,v in site_configs.items() if machine_name in v}
+        if len(site) == 0:
+            raise Exception('bad config; machine must belong to a site')
+        elif len(site) > 1:
+            raise Exception('bad config; machine can only belong to one site')
+        else:
+            site_name, site_machines = site.popitem()
+            site_machines = [m for m in site_machines if m != machine_name]
+
+        # for every machine name in the site info, get the machine site info:
+        sites = {}
+        machine_data['site_name'] = site_name
+        for ms in site_machines:
+            ms_data = db.get_parsed_config("machines", ms)
+            try:
+                # explicit required keys
+                sites[ms] = {k: ms_data[k] for k in site_keys}
+            except KeyError:
+                raise KeyError(f'missing config for {ms}')
+
+        return Machine(name=machine_name, parameters=machine_data, site=sites)
 
     @staticmethod
     def get_machine_name_from_hostname(db: ConfigDatabase) -> str:
