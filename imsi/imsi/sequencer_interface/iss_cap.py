@@ -74,7 +74,7 @@ class IMSISimpleSequencerInterface(Sequencer):
         sequencer_dir = configuration.get_unique_key_value('sequencer_dir')
         shell_sequencer = iss.IMSISimpleSequencer.load_from_json(os.path.join(sequencer_dir, '.iss.json'))
 
-        machine_name = configuration.get_subconfig('setup_params').get('parameters').get('machine_name', None)
+        machine_name = configuration.get_subconfig('machine').get('name')
         current_hostname = MachineFactory.get_hostname()
 
         # exploit - reconstruct the machines config so that we can exploit the functions
