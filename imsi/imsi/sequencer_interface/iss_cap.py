@@ -81,13 +81,14 @@ class IMSISimpleSequencerInterface(Sequencer):
         # in MachineFactory
         machine_config = {machine_name: configuration.get_subconfig('machine')['parameters']}
 
-        base_message = f"  run configured for: {machine_name}\n  submitting from: {current_hostname} "
+        base_message = f"  submitting from: {current_hostname} "
 
         try:
             current_matched_machine = MachineFactory.find_matching_machine(machine_config)
             print(f"{base_message} ({current_matched_machine})\n")
         except NameError:
-            sys.exit(f'imsi error: Not on the machine configured. Make sure you run imsi submit for iss on the requested machine:\n{base_message}\n')
+            config_mismatch_message = f"{base_message}\n  run configured for: {machine_name}"
+            sys.exit(f'imsi error: Not on the machine configured. Make sure you run imsi submit for iss on the requested machine:\n{config_mismatch_message}\n')
 
         sequencer_dir = configuration.get_unique_key_value('sequencer_dir')
         shell_sequencer = iss.IMSISimpleSequencer.load_from_json(os.path.join(sequencer_dir, '.iss.json'))
