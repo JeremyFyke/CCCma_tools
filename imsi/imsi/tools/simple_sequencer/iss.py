@@ -503,7 +503,8 @@ class IMSISimpleSequencer:
             methods = """
             listings_output={PATH}
             function cleanup_previous {{
-                [[ -n $PBS_JOBID ]] && jid=$PBS_JOBID || jid=$$
+                jid=$( echo $job_restart_date | sed 's/[ -:_T]//g' )
+                [[ -z $jid ]] && [[ -n $PBS_JOBID ]] && jid=$PBS_JOBID || [[ -z $jid ]] && [[ ! -n $PBS_JOBID ]] && jid=$$
                 stem="${{listings_output%.*}}"
                 ext="${{listings_output##*.}}"
                 [[ -e $listings_output ]] && cp $listings_output "$stem"_"$jid"."$ext"
