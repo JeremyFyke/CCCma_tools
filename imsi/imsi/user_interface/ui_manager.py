@@ -39,7 +39,9 @@ def validate_version_reqs(source_config_path: Path = Path("src/imsi-config"), ve
                          f"     -> {required_version}.* <-\n"
                          f"But you are using\n"
                          f"     -> {__version__} <-\n"
-                         f"the Major and Minor version must match!")
+                         f"the Major and Minor version must match!\n"
+                         f"\n"
+                         f"See https://imsi.readthedocs.io/en/main/config_breaking_changes.html for more information")
 
 def save_run_specific_configuration(configuration: cm.Configuration):
     """
