@@ -74,20 +74,21 @@ class IMSISimpleSequencerInterface(Sequencer):
         sequencer_dir = configuration.get_unique_key_value('sequencer_dir')
         shell_sequencer = iss.IMSISimpleSequencer.load_from_json(os.path.join(sequencer_dir, '.iss.json'))
 
-        machine_name = configuration.get_subconfig('setup_params').get('parameters').get('machine_name', None)
+        machine_name = configuration.get_subconfig('machine').get('name')
         current_hostname = MachineFactory.get_hostname()
 
         # exploit - reconstruct the machines config so that we can exploit the functions
         # in MachineFactory
         machine_config = {machine_name: configuration.get_subconfig('machine')['parameters']}
 
-        base_message = f"  run configured for: {machine_name}\n  submitting from: {current_hostname} "
+        base_message = f"  submitting from: {current_hostname} "
 
         try:
             current_matched_machine = MachineFactory.find_matching_machine(machine_config)
             print(f"{base_message} ({current_matched_machine})\n")
         except NameError:
-            sys.exit(f'imsi error: Not on the machine configured. Make sure you run imsi submit for iss on the requested machine:\n{base_message}\n')
+            config_mismatch_message = f"{base_message}\n  run configured for: {machine_name}"
+            sys.exit(f'imsi error: Not on the machine configured. Make sure you run imsi submit for iss on the requested machine:\n{config_mismatch_message}\n')
 
         sequencer_dir = configuration.get_unique_key_value('sequencer_dir')
         shell_sequencer = iss.IMSISimpleSequencer.load_from_json(os.path.join(sequencer_dir, '.iss.json'))
@@ -144,7 +145,7 @@ def create_shell_sequencer(configuration: Configuration, scheduler: Scheduler=No
         # which may not have been called yet)
         job_dates_file = os.path.join(config_dir, f"{job_name}_submission_job_start-stop_dates")
 
-        # TODO could be better:
+        # basename of job's stdout file
         listings_basename = job_specs.get('listings_basename', None)
         if listings_basename is None:
             listings_basename = f"{job_name}_{runid}"
