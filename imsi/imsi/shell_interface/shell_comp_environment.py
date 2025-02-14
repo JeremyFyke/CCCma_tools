@@ -1,12 +1,14 @@
  # Pure test to see if we can use the config_manager to do something.
 # i.e. create a way to use the config manager in downstream utilities
 
-from imsi.config_manager.config_manager import Configuration
+from imsi.config_manager.config_manager import Configuration, Machine
 from imsi.utils.dict_tools import flatten
 from imsi.utils.general import get_date_string
 from typing import List
+import textwrap
 import copy
 import collections
+import os
 
 # t could be asked whether a template in the imsi input database (jsons) could be
 # used to inform this writing, rather than implicitly constructing a template through code below.
@@ -88,6 +90,40 @@ def generate_computational_environment(comp_env: dict, machine_name, compiler_na
         comp_env_content.append(f'{k} {v}')
 
     return comp_env_content
+
+def generate_computational_environment_controller(
+        machine_config: Machine, run_config_path: str, basename_prefix: str = None) -> List[str]:
+    if basename_prefix is None:
+        basename_prefix = "computational_environment_"
+
+    # map machine name -> host name regex
+    machine_name = machine_config.name
+    machine_host_lookup = {machine_name: machine_config.parameters['nodename_regex']}
+    machine_host_lookup |= {k:v['nodename_regex'] for k,v in machine_config.site.items()}
+
+    # regex transform for for shell case statement
+    machine_host_lookup_shell = {k:v.replace('.*', "*") for k,v in machine_host_lookup.items()}
+
+    # case block - options
+    CASE_OPTION_TEMPLATE = """{cs})\n    COMP_ENV_MAC="{machine}"\n    ;;"""
+    case_options = [textwrap.indent(CASE_OPTION_TEMPLATE.format(cs=r, machine=m), " "*4) for m,r in machine_host_lookup_shell.items()]
+
+    # case block - full
+    CASE_BLOCK_TEMPLATE_l = (
+        ["case $HOSTNAME in"]
+        + case_options
+        + ['    *)', '        >&2 echo "Unknown machine for $HOSTNAME"', "exit 1", "        ;;", "esac;"]
+    )
+
+    # full script
+    filename_template = os.path.join(run_config_path, f'{basename_prefix}$COMP_ENV_MAC')
+    script_contents = (
+        ['#!/bin/bash', 'HOSTNAME=$( hostname )']
+        + CASE_BLOCK_TEMPLATE_l
+        + [f'source {filename_template}']
+    )
+
+    return script_contents
 
 def generate_compilation_template(configuration: Configuration):
     """Generate the compilation_template file contents based on a Configuraiton instance

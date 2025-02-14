@@ -58,14 +58,23 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, for
     for k,v in configuration.machine.site.items():
         machine_comp_env[k] = v['computational_environment']
 
+    basename_prefix = 'computational_environment_'
     for m,c in machine_comp_env.items():
         write_shell_script(
-            os.path.join(run_config_path, f'computational_environment_{m}'),
+            os.path.join(run_config_path, f'{basename_prefix}{m}'),
             si.shell_comp_environment.generate_computational_environment(
                 c, m,
                 compiler_name=configuration.compiler.name  # !!
                 )
             )
+
+    # write  the computational environment 'controller'
+    write_shell_script(
+        os.path.join(run_config_path, 'computational_environment'),
+        si.shell_comp_environment.generate_computational_environment_controller(
+            configuration.machine, run_config_path, basename_prefix
+            )
+        )
 
     write_shell_script(os.path.join(run_config_path,'compilation_template'),
                        si.shell_comp_environment.generate_compilation_template(configuration))
