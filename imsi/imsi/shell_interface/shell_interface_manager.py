@@ -4,10 +4,12 @@ Generates the shell interface to the modelling system.
 In general this means creating a "config" directory with various files that the
 model and downstream utilities ingest, such as namelists, and shell_parameters files.
 '''
-from imsi.config_manager import config_manager as cm
+import os
+import stat
+
 from imsi import shell_interface as si
+from imsi.config_manager import config_manager as cm
 from imsi.utils.general import write_shell_script
-import os, stat
 from imsi.utils.dict_tools import recursive_lookup
 
 # Main manager function

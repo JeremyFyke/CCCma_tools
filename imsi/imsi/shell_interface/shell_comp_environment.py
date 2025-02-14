@@ -1,14 +1,15 @@
  # Pure test to see if we can use the config_manager to do something.
 # i.e. create a way to use the config manager in downstream utilities
 
-from imsi.config_manager.config_manager import Configuration, Machine
-from imsi.utils.dict_tools import flatten
-from imsi.utils.general import get_date_string
-from typing import List
-import textwrap
 import copy
 import collections
 import os
+import textwrap
+from typing import List
+
+from imsi.config_manager.config_manager import Configuration, Machine
+from imsi.utils.dict_tools import flatten
+from imsi.utils.general import get_date_string
 
 # t could be asked whether a template in the imsi input database (jsons) could be
 # used to inform this writing, rather than implicitly constructing a template through code below.
