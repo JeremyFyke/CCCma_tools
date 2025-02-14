@@ -30,7 +30,10 @@ def generate_computational_environment(configuration: Configuration):
     comp_env_content.append("# Imsi created model environment file for compiling and running\n")
     datestr = get_date_string()
     comp_env_content.append(f"# Created for {configuration.machine.name} on date: {datestr}")
-    comp_env_content.append("\n# Module definitions")
+
+    #
+    # modules
+    #
     # The below code combines the module actions under "all" with those under the specific
     # compiler being used and writes these out to the file.
     # It is important NOT to change the order of the keys below, as module command
@@ -57,6 +60,8 @@ def generate_computational_environment(configuration: Configuration):
         # Note that this is purely additive. We might consider changing the machine
         # config to have an "append" feature, for appending or overwriting, as is done
         # for the compiler_config using OrderedDicts.
+        if module_cmd_keys:
+            comp_env_content.append("\n# Module definitions")
         for modcmd in module_cmd_keys:
             argstr = ""
             if modcmd in module_config_compiler.keys():
