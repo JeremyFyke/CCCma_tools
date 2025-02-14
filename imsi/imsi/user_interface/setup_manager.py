@@ -6,8 +6,8 @@ from imsi.user_interface.ui_manager import (
     validate_version_reqs
 )
 
-from pydantic import BaseModel, field_validator, Field, model_validator, AfterValidator, ValidationError
-from typing import Optional, Annotated
+from pydantic import BaseModel, field_validator, Field, model_validator
+from typing import Optional
 from pathlib import Path
 import shutil
 import os
@@ -104,7 +104,7 @@ class ValidatedSetupOptions(BaseModel):
     def error_if_version_unused(self):
         if self.fetch_method == "clone" and self.ver is None:
             raise InvalidSetupConfig(
-                f"\n\n**ERROR**: When --fetch_method is clone, --ver must be specified."
+                "\n\n**ERROR**: When --fetch_method is clone, --ver must be specified."
             )
         return self
 
@@ -113,7 +113,7 @@ class ValidatedSetupOptions(BaseModel):
     def error_if_version_used(self):
         if self.fetch_method in ["copy", "link"] and self.ver is not None:
             raise InvalidSetupConfig(
-                f"\n\n**ERROR**: When --fetch_method is copy or link, --ver cannot be specified."
+                "\n\n**ERROR**: When --fetch_method is copy or link, --ver cannot be specified."
             )
         return self
 

@@ -3,7 +3,6 @@ from pathlib import Path
 from unittest.mock import patch
 from pydantic import ValidationError
 from imsi.user_interface.setup_manager import ValidatedSetupOptions, InvalidSetupConfig
-import re
 
 # Fixtures
 @pytest.fixture
