@@ -4,6 +4,7 @@
 from imsi.config_manager.config_manager import Configuration
 from imsi.utils.dict_tools import flatten
 from imsi.utils.general import get_date_string
+from typing import List
 import copy
 import collections
 
@@ -13,23 +14,20 @@ import collections
 # brought out here as they were messy, and hence, might change in future, but that might not
 # be a logical way to proceed.
 
-def generate_computational_environment(configuration: Configuration):
+def generate_computational_environment(comp_env: dict, machine_name, compiler_name: str = None) -> List[str]:
     """Generate content of a file that can be sourced in a shell
        to set the computational environment for compiling and running the model.
 
        Here we just generate and return a list of strings, that will be written
        to file elsewhere using a common tool.
     """
-    machine_config = copy.deepcopy(configuration.machine.parameters['computational_environment'])
-    compiler_name = configuration.compiler.name
-
     comp_env_content = list()
     # There is an issue with the below, in that the unordered dict can put
     # e.g. module purge after the module load sections. Ordereddict might be necessary
     # -> were in imsi v0.1.
     comp_env_content.append("# Imsi created model environment file for compiling and running\n")
     datestr = get_date_string()
-    comp_env_content.append(f"# Created for {configuration.machine.name} on date: {datestr}")
+    comp_env_content.append(f"# Created for {machine_name} on date: {datestr}")
 
     #
     # modules
@@ -40,12 +38,13 @@ def generate_computational_environment(configuration: Configuration):
     # order is important.
     # ---
     # This is definitely a "configuration" step, not an interface step!
-    if compiler_name in machine_config['modules']:
-        module_config_compiler = machine_config['modules'][compiler_name]
+    if compiler_name in comp_env['modules']:
+        module_config_compiler = comp_env['modules'][compiler_name]
     else:
         module_config_compiler = {}
     #---
-    module_config =  machine_config['modules']['all']
+
+    module_config =  comp_env['modules']['all']
     if module_config:
         # Surely there is a better way than this V!
         # Combine the lists of keys, strictly preserving the order of the
@@ -74,7 +73,7 @@ def generate_computational_environment(configuration: Configuration):
     # environment variables
     #
     comp_env_content.append("\n# Environment variables")
-    env_variable_config =  machine_config['environment_variables']['all']
+    env_variable_config =  comp_env['environment_variables']['all']
     for k,v in env_variable_config.items():
         comp_env_content.append(f'export {k}={v}')
 
@@ -82,8 +81,9 @@ def generate_computational_environment(configuration: Configuration):
     # environment commands
     #
     comp_env_content.append("\n # Environment commands")
-    env_command_config =  machine_config['environment_commands']['all']
+    env_command_config = comp_env['environment_commands']['all']
 
+    # script contents
     for k,v in env_command_config.items():
         comp_env_content.append(f'{k} {v}')
 

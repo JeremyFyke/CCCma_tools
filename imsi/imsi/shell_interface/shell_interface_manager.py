@@ -54,8 +54,18 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, for
 
     #3. Write computational env / compilation files
         # (to be refactored using common writing functions and to more explicitly specify paths etc)
-    write_shell_script(os.path.join(run_config_path,'computational_environment'),
-                       si.shell_comp_environment.generate_computational_environment(configuration))
+    machine_comp_env = {configuration.machine.name: configuration.machine.parameters['computational_environment']}
+    for k,v in configuration.machine.site.items():
+        machine_comp_env[k] = v['computational_environment']
+
+    for m,c in machine_comp_env.items():
+        write_shell_script(
+            os.path.join(run_config_path, f'computational_environment_{m}'),
+            si.shell_comp_environment.generate_computational_environment(
+                c, m,
+                compiler_name=configuration.compiler.name  # !!
+                )
+            )
 
     write_shell_script(os.path.join(run_config_path,'compilation_template'),
                        si.shell_comp_environment.generate_compilation_template(configuration))
