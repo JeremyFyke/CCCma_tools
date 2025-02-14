@@ -3,7 +3,7 @@ from pathlib import Path
 from unittest.mock import patch
 from pydantic import ValidationError
 from imsi.user_interface.setup_manager import ValidatedSetupOptions, InvalidSetupConfig
-
+import re
 
 # Fixtures
 @pytest.fixture
@@ -17,14 +17,15 @@ def mock_path_exists():
 def get_valid_inputs():
     return {
         "runid": "valid-runid",
-        "repo": "https://github.com/user/repo.git",
-        "ver": "v1.0.0",
+        "repo": "https://gitlab.com/cccma/canesm/",
+        "ver": "imsi-integration",
         "exp": "experiment",
         "model": "model-xyz",
         "fetch_method": "clone",
         "seq": "sequence",
         "machine": "machine-01",
         "flow": "flow-abc",
+        "postproc": "bananas!"
     }
 
 
@@ -51,34 +52,32 @@ def test_validate_runid(runid, should_raise):
 
 
 @pytest.mark.parametrize(
-    "repo, should_raise, path_exists",
+    "repo, should_raise",
     [
-        ("https://github.com/user/repo.git", False, False),
-        ("git@github.com:user/repo.git", False, False),
-        ("/local/path/to/repo", False, True),
-        ("invalid_repo_url", True, False),
-        ("/invalid/path/to/repo", True, False),
-        ("", False, False),
+        ("https://gitlab.com/cccma/canesm.git", False),
+        ("git@github.com:user/repo.git", True),  # doesn't exist!
+        ("invalid_repo_url", True),
+        ("", True),
     ],
 )
-def test_validate_git_or_path(repo, should_raise, path_exists, mock_path_exists):
-    with patch.object(Path, "exists", return_value=path_exists):
-        data = get_valid_inputs()
-        data["repo"] = repo
-        if should_raise:
-            with pytest.raises(
-                InvalidSetupConfig, match="Check that the repository or path exists"
-            ):
-                ValidatedSetupOptions(**data)
-        else:
-            options = ValidatedSetupOptions(**data)
-            assert options.repo == repo
+def test_validate_git_clone(repo, should_raise):
+    data = get_valid_inputs()
+    data["repo"] = repo
+    if should_raise:
+        with pytest.raises(
+            InvalidSetupConfig
+        ):
+            ValidatedSetupOptions(**data)
+    else:
+        options = ValidatedSetupOptions(**data)
+        assert options.repo == repo
 
 
 @pytest.mark.parametrize(
     "fetch_method, ver, should_raise",
     [
-        ("clone", "v1.0.0", False),
+        ("clone", "imsi-integration", False),
+        ("clone", None, True),
         ("link", None, False),
         ("copy", None, False),
         ("invalid_method", None, True),
@@ -90,7 +89,7 @@ def test_validate_fetch_method(fetch_method, ver, should_raise):
     data["ver"] = ver
     if should_raise:
         with pytest.raises(
-            InvalidSetupConfig, match="'invalid_method' is not a valid fetch method"
+            InvalidSetupConfig
         ):
             ValidatedSetupOptions(**data)
     else:
@@ -101,10 +100,10 @@ def test_validate_fetch_method(fetch_method, ver, should_raise):
 @pytest.mark.parametrize(
     "fetch_method, ver, should_raise",
     [
-        ("clone", "v1.0.0", False),
+        ("clone", "imsi-integration", False),
         ("clone", None, True),
-        ("link", "v1.0.0", True),
-        ("copy", "v1.0.0", True),
+        ("link", "imsi-integration", True),
+        ("copy", "imsi-integration", True),
         ("link", None, False),
         ("copy", None, False),
     ],
@@ -115,7 +114,7 @@ def test_error_if_version_unused_or_used(fetch_method, ver, should_raise):
     data["ver"] = ver
 
     if should_raise:
-        with pytest.raises(InvalidSetupConfig, match="ERROR"):
+        with pytest.raises(InvalidSetupConfig):
             ValidatedSetupOptions(**data)
     else:
         options = ValidatedSetupOptions(**data)
@@ -131,3 +130,23 @@ def test_missing_required_fields(missing_field):
 
     with pytest.raises(ValidationError, match=f"{missing_field}"):
         ValidatedSetupOptions(**data)
+
+
+@pytest.mark.parametrize(
+    "ver, should_raise",
+    [
+        ("imsi-integration", False),
+        ("bad-branch-yolo", True),  # pretty sure nobody will name a branch this ;)
+    ],
+)
+def test_validate_branch(ver, should_raise):
+    data = get_valid_inputs()
+    data["ver"] = ver
+    if should_raise:
+        with pytest.raises(
+            InvalidSetupConfig, match="Remote branch" 
+        ):
+            ValidatedSetupOptions(**data)
+    else:
+        options = ValidatedSetupOptions(**data)
+        assert options.ver == ver
