@@ -78,41 +78,6 @@ class MaestroSequencerInterface(Sequencer):
         'processors': 'cpu'
     }
 
-    # FIXME temporary
-    # The information required (all resources by platform, which is
-    # >= one machine) should be made available in the Configuration
-    # object, not hard-coded here.
-    _PLATFORM_CONFIG_ALL = {
-        "ppp5": {
-            "resources": {
-                "cores_per_node": 80,
-                "mem_per_node": "512GB",
-                "max_mem_per_node": "187GB"
-            }
-        },
-        "ppp6": {
-            "resources": {
-                "cores_per_node": 80,
-                "mem_per_node": "512GB",
-                "max_mem_per_node": "187GB"
-            }
-        },
-        "underhill": {
-            "resources": {
-                "cores_per_node": 80,
-                "mem_per_node": "512GB",
-                "max_mem_per_node": "443GB"
-            }
-        },
-        "robert": {
-            "resources": {
-                "cores_per_node": 80,
-                "mem_per_node": "512GB",
-                "max_mem_per_node": "443GB"
-            }
-        }
-    }
-
     def __init__(self):
         # v not great v
         _check_execs_available()
@@ -236,14 +201,39 @@ class MaestroSequencerInterface(Sequencer):
 
         # get all the names of machines that will be used to filter
         # the list available
-        # FIXME: this should be moved to part of the Configuration object
-        # in the future, but at the moment we do not have a way that
-        # relates multiple machines to a single platform (and only
-        # a single machines information is available on the Configuration
-        # object)
         mset = set([spec['resources'].get('machine', None) for spec in flow_config['jobs'].values()])
         machines = [name for name in mset if name is not None]
-        platform_config = {k:v for k,v in self._PLATFORM_CONFIG_ALL.items() if k in machines}
+
+        platform_config = {}
+
+        # error handling: check if information for the machine an other site
+        # machines are available:
+        # (this is a little messy since for the setup machine the resources
+        # are set within parameters, whereas for other machines in the site they
+        # are set under site)
+        error = False
+        for m in machines:
+            if m == configuration.machine.name:
+                try:
+                    mm = configuration.machine.parameters
+                except KeyError:
+                    error = True
+                    break
+            else:
+                try:
+                    mm = configuration.machine.site[m]
+                except KeyError:
+                    error = True
+                    break
+
+            m_res = mm.get('resources', None)
+
+            # error handling: check if configured for machine
+            # and also raise if any site was missing
+            if m_res is None or error is True:
+                raise KeyError(f"resources must be configured for machine '{m}'")
+            else:
+                platform_config[m] = {'resources': m_res}
 
         config_maestro_from_src(defaults_dir, exp_root_dir, runid, flow_files,
                     dependency_loop_ratio=target_dependency_loop_ratio,
