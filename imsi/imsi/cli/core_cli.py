@@ -180,12 +180,16 @@ def list(ctx, repo, experiments, models, platforms, compilers, options):
         uim.list_choices(repo, experiments, models, platforms, compilers, options)
 
 
-@click.command(help="Build executables for a simulation")
-def build():
+@click.command(
+    context_settings=dict(ignore_unknown_options=True,),
+    add_help_option=False  # Disable automatic help flag
+)
+@click.argument("args", nargs=-1, type=click.UNPROCESSED)
+def build(args):
     force_dirs(Path("src"))
     uim.validate_version_reqs()
     click.echo("IMSI Build")
-    uim.compile_model_execs()
+    uim.compile_model_execs(args)
 
 
 @click.command(help="Submit a simulation to run")
@@ -196,9 +200,13 @@ def submit():
     uim.submit_run()
 
 
-@click.command(help="Execute save restarts script.")
-def save_restarts():
+@click.command(
+    context_settings=dict(ignore_unknown_options=True,),
+    add_help_option=False  # Disable automatic help flag
+)
+@click.argument("args", nargs=-1, type=click.UNPROCESSED)
+def save_restarts(args):
     force_dirs(Path("src"))
     uim.validate_version_reqs()
     click.echo("IMSI save restarts")
-    uim.save_restarts()
+    uim.save_restarts(args)
