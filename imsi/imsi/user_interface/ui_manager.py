@@ -314,7 +314,7 @@ def list_choices(repo, experiments, models, platforms, compilers, options):
 # an abtract interface, with specific implementations (so support different models).
 # Also, this is a utility, which should not be mixed directly with the core configuration
 # classes.
-def compile_model_execs():
+def compile_model_execs(args):
     """
     Builds all component executables by calling an upstream script from the
     repository. Pretty rough go. Is it useful abstracting this in imsi TDB.
@@ -331,9 +331,9 @@ def compile_model_execs():
         raise FileNotFoundError(
             f"Could not find compilation file: ./imsi-tmp-compile.sh"
         )
-    compile_task = subprocess.Popen(["./imsi-tmp-compile.sh"])
+    compile_task = subprocess.Popen(["./imsi-tmp-compile.sh"]+list(args))
     compile_task.wait()
-    # streamdata = compile_task.communicate()[0]
+    streamdata = compile_task.communicate()[0]
     rc = compile_task.returncode
     if rc != 0:
         raise ValueError("Error: Compiling failed with imsi-tmp-compile")
@@ -347,11 +347,11 @@ def submit_run():
     sequencer.submit(configuration)
 
 
-def save_restarts():
+def save_restarts(args):
     """Execute the save restarts script"""
     # check if the script exists
     if Path("./save_restart_files.sh").exists():
-        p = subprocess.Popen(["./save_restart_files.sh"])
+        p = subprocess.Popen(["./save_restart_files.sh"]+list(args))
         p.wait()
     else:
         raise FileNotFoundError(
