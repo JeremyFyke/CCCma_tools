@@ -10,9 +10,8 @@
    includes abstract classes such as ConfigDatabase for defining an abstract
    interface for a configuration database and its concrete implementation JsonConfigDatabase.
 
-   Lastly, the module contains Factory classes such as MachineFactory and CompilerFactory,
-   which provide methods for creating instances of Machines and Compilers respectively,
-   and applying machine-specific compiler options.
+   Lastly, the module contains Factory classes (eg. CompilerFactory),
+   which provide methods for creating instances of analogous classes (eg. Compiler).
 
    The module is designed to support flexibility in configuration management,
    allowing configurations to be composed, serialized, and deserialized.
@@ -150,10 +149,9 @@ class JsonConfigDatabase(ConfigDatabase):
 # TODO this class is slated for revision given that it no longer contains
 # a constructor (moved to Machine to handle machine/site config).
 class MachineFactory:
-    '''A class to create instances of Machines
-       Implemented to encapsulate the several methods required,
-       this keeping the Machine class itself simple.
-    '''
+    #  Implemented to encapsulate the several methods required,
+    #  this keeping the Machine class itself simple.
+
     @staticmethod
     def get_machine_name_from_hostname(db: ConfigDatabase) -> str:
         machine_configs = db.get_config('machines')
