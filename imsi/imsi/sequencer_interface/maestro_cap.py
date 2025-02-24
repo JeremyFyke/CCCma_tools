@@ -58,6 +58,20 @@ _exec_requirements = [
     'nodeinfo'
 ]
 
+# required by maestro
+MAESTRO_FOLDERS = [
+    'hub',         # host-specific dirs (static -  ~/.suites/.default_links)
+
+    'modules',     # flow (flow/tsk/cfg) <- imsi config
+    'resources',   # resources (xml) <- imsi config
+
+    'sequencing',  # for running exp (once sequencener executed), status, output, etc.
+    'listings',    # log files of maestro tasks
+    'logs',        # execution logs of maestro (used by xflow UI)
+    ]
+# subset of folders - used when running the experiment
+MAESTRO_FOLDERS_RUNTMP = ['sequencing', 'listings', 'logs']
+
 class MaestroSequencerInterface(Sequencer):
     """
     The maestro sequencer interface
@@ -295,7 +309,7 @@ def _check_execs_available(names=_exec_requirements):
     for n in names:
         _get_exec_fullpath(n)
 
-def setup_maestro_from_src(src: str, dst: str, modules: list[str], runid: str = ''):
+def setup_maestro_from_src(src: str, dst: str, modules: list[str], runid: str = '', force=False):
     """Setup a maestro experiment from a template source `src` at the
     destination path `dst`.
 
@@ -311,18 +325,20 @@ def setup_maestro_from_src(src: str, dst: str, modules: list[str], runid: str = 
         runid : model run ID specified by user (usually corresponds
             to filename of $SEQ_EXP_HOME)
     """
-    prepare_dst_directory(dst)
-    init_folders(src, dst, modules)
+    prepare_dst_directory(dst, force=force)
+    init_folders(src, dst, modules, force=force)
     config_hub(dst, runid)
 
-def prepare_dst_directory(dst: str):
+def prepare_dst_directory(dst: str, force=False):
     """Create a folder for a maestro experiment
     (the desired path for maestro's `$SEQ_EXP_HOME`).
     """
-    shutil.rmtree(dst, ignore_errors=True)
-    os.makedirs(dst)
+    ex = not force
+    if force:
+        shutil.rmtree(dst, ignore_errors=True)
+    os.makedirs(dst, exist_ok=ex)
 
-def init_folders(src: str, dst: str, modules: list[str]):
+def init_folders(src: str, dst: str, modules: list[str], force=False):
     """Initialize maestro experiment folder structure at a destination
     path `dst` using a template source `src`.
 
@@ -337,7 +353,7 @@ def init_folders(src: str, dst: str, modules: list[str]):
         modules : list of folder (module) names, created under `/modules`.
     """
     # initialize maestro folder structure
-    init_maestro_experiment_folders(dst)
+    init_maestro_experiment_folders(dst, force=force)
 
     copy_default_main_config(src, dst)
 
@@ -408,8 +424,9 @@ def init_maestro_module_folders(path: str, entry_module: str = 'module', modules
     """
 
     modules_path = os.path.join(path, 'modules')
-    if not os.path.exists(modules_path):
-        os.makedirs(modules_path)
+    if os.path.exists(modules_path):
+        shutil.rmtree(modules_path)
+    os.makedirs(modules_path)
 
     if modules is None:
         modules = [entry_module]
@@ -421,9 +438,15 @@ def init_maestro_module_folders(path: str, entry_module: str = 'module', modules
         os.makedirs(os.path.join(modules_path, m))
 
     # this is a relative symlink
-    os.symlink(os.path.join('modules', entry_module), os.path.join(path, "EntryModule"))
+    entry_src = os.path.join('modules', entry_module)
+    entry_dst = os.path.join(path, "EntryModule")
+    if os.path.exists(entry_dst):
+        print(f'removing symlink {entry_dst}')
+        os.remove(entry_dst)
+    print(f'creating symlink {entry_dst}')
+    os.symlink(entry_src, entry_dst)
 
-def init_maestro_experiment_folders(path: str):
+def init_maestro_experiment_folders(path: str, force=False):
     """Initialize the experiment folder structure at `path` as
     required by maestro. Only the folder structure is created;
     no folders are populated.
@@ -431,12 +454,18 @@ def init_maestro_experiment_folders(path: str):
     References:
         [1] https://wiki.cmc.ec.gc.ca/wiki/Maestro_Files_and_Folders
     """
-
-    # required by maestro
-    folders = ['modules', 'resources', 'hub', 'listings', 'logs', 'sequencing']
-
-    for f in folders:
-        os.makedirs(os.path.join(path, f))
+    for f in MAESTRO_FOLDERS:
+        fpath = os.path.join(path, f)
+        exists = os.path.exists(fpath)
+        if f in MAESTRO_FOLDERS_RUNTMP:
+            if force and exists:
+                shutil.rmtree(fpath)
+            os.makedirs(fpath, exist_ok=True)
+        else:
+            # always remake this folder
+            if os.path.exists(fpath):
+                shutil.rmtree(fpath)
+            os.makedirs(fpath)
 
 def get_entrymodule_name(path):
     """Given the `path` to EntryModule, get the real name of the module"""
@@ -770,7 +799,7 @@ def config_node_resource_file(filename: str, resources: dict, aliases: dict = No
         elif k == 'memory':
             proc = int(resources.get('processors', 1))
             mpi = bool(batch_node.get('mpi', False))
-            v = _imsi_to_maestro_memory_resource(v, processors=proc, unit='G', mpi=mpi, max_bytes=max_bytes, target_file=filename )
+            v = _imsi_to_maestro_memory_resource(v, processors=proc, unit='G', mpi=mpi, max_bytes=max_bytes)
 
         batch_node.set(k, v)
 
@@ -1063,7 +1092,7 @@ def _maestro_format_resource_memory(nbytes, unit='G', precision=0, base=2):
     cm = nbytes / unit_map[unit]
     return '{cm:.{n}f}{unit}'.format(cm=cm, unit=unit, n=precision)
 
-def _imsi_to_maestro_memory_resource(imsi_memory: str, processors=1, unit='G', precision=0, mpi=False, max_bytes=None, target_file=None):
+def _imsi_to_maestro_memory_resource(imsi_memory: str, processors=1, unit='G', precision=0, mpi=False, max_bytes=None):
     """Convert memory specified in imsi (total memory) to maestro
     requirement (memory per cpu/processor).
 
@@ -1101,11 +1130,11 @@ def _imsi_to_maestro_memory_resource(imsi_memory: str, processors=1, unit='G', p
             max_bytes_fmt = _maestro_format_resource_memory(
                 max_bytes, unit=unit, precision=precision, base=base
                 )
-            err_string = ( f"memory per cpu ({imsi_memory}) exceeds maximum allowed ({max_bytes_fmt}); "
-                           f"check total memory ({cm_bytes_fmt}) and processors requested ({processors})." )
-            if target_file :
-                err_string += f"\n target resource file: {target_file}"
-            raise ValueError(err_string)
+            raise ValueError(
+                f"memory per cpu ({cm_bytes_fmt}) exceeds maximum allowed ({max_bytes_fmt}); "
+                f"check total memory ({imsi_memory}) and processors requested ({processors}). "
+                f"(mpi = {mpi})"
+                )
 
     fmt = _maestro_format_resource_memory(cm_bytes, unit=unit, precision=precision, base=base)
 
