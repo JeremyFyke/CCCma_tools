@@ -173,10 +173,6 @@ function config_agcm_modl_dat(){
 
 function config_agcm_canam_settings(){
     local gas_chem
-    local lightning
-    local ctem_fire
-    local cffeps_plume
-    local switch_new_lltrans 
     local radforce_trop_idx
     local lonp
     local nnodex
@@ -257,15 +253,12 @@ function config_agcm_canam_settings(){
 
 # Set the runtime model options for changed settings in the verified runmodes
     gas_chem=$gaschem
-    lightning=$with_lightning
-    ctem_fire=$with_ctem_fire
-    cffeps_plume=$with_cffeps_plume
     mod_nl canam_settings with_solvar     \
                           gas_chem        \
                           lightning       \
                           ctem_fire       \
                           cffeps_plume    \
-			  mam             \
+                          mam             \
                           co2_mult        \
                           co2_1ppy        \
                           pla             \
