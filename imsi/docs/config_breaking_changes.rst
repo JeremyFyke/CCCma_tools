@@ -232,7 +232,7 @@ or
          #~~~~~~~~~~~~~~~~~~~~~~
     -    months_gcm=${MODEL_INTERNAL_CHUNK_SIZE} # defines how big the model chunk size was
     +    months_gcm=${MODEL_INTERNAL_CHUNK_SIZE_MONTHS} # defines how big the model chunk size was
-     
+
          #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
          # Check if we need to rebuild the initial restart files
     @@ -15,7 +15,7 @@ if (( with_rbld_nemo == 1 )); then
@@ -253,6 +253,47 @@ or
          int_year=${job_start_year}
          for n in $(seq ${num_model_chunks_per_post_proc}); do
              int_mon=$(( (n-1) * months_gcm + job_start_month ))
+
+
+.. _machine-comp-env:
+
+Machine: Computational environment
+""""""""""""""""""""""""""""""""""
+
+Under a machine in the ``"machines"`` configuration files, the following
+keys must moved under a new ``"computational_environment"`` key:
+
+- ``"modules"``
+- ``"environment_variables"``
+- ``"environment_commands"``
+
+These parameters are already part of the machine configuration so must
+simply be rearranged.
+
+For downstream resolved imsi configuration file (``imsi_configuration_{runid}.json``),
+the change is analogous:
+
+.. code-block:: json
+
+    {
+        "machine": {
+            "name": "machine-A",
+            "parameters": {
+                // ... other parameters ...
+                "computational_environment": {    // new
+                    "modules": {
+                        // ...
+                    },
+                    "environment_variables": {
+                        // ...
+                    },
+                    "environment_commands": {
+                        // ...
+                    }
+                }
+            }
+        }
+    }
 
 ISS Configuration Changes
 """""""""""""""""""""""""
