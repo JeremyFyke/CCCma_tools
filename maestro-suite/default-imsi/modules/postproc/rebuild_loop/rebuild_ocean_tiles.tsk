@@ -5,6 +5,10 @@ if (( with_rbld_nemo == 1 )); then
     # Set static variables
     #~~~~~~~~~~~~~~~~~~~~~~
     months_gcm=${MODEL_INTERNAL_CHUNK_SIZE_MONTHS} # defines how big the model chunk size was
+    
+    # Set the name of the coordinates file. We only need the first one so just use the job_start year/month
+    # This'll be fetched in nemo_rebuild.sh
+    nemo_coordinates=${prefix}_${job_start_YYYY}_m${job_start_MM}_domain_cfg.nc
 
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # Check if we need to rebuild the initial restart files
