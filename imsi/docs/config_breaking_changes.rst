@@ -295,6 +295,103 @@ the change is analogous:
         }
     }
 
+Machine sites
+"""""""""""""
+
+High performance computing platforms are often comprised of several interconnected
+machines. In imsi, certain modelling components can be set up across multiple machines
+for a single experiment. In imsi ``0.4``, an explicit definition of a machine "site"
+is required to establish the relationship between various machines.
+This is used to pull specific attributes from different machines onto the machine
+specified at setup/config time.
+
+Suppose you have machine configuration for three machines:
+
+.. code-block:: json
+
+    {
+        "machines": {
+            "machine-A": {
+                // ...
+            },
+            "machine-B": {
+                // ...
+            },
+            "machine-C": {
+                // ...
+            }
+        }
+    }
+
+A "site" is simply a list of machines that are already defined in the imsi configuration
+json files. No changes are required to the ``"machines"`` configuration themselves
+(other than those described in :ref:`machine-comp-env`), and no changes are required
+when initilizing a run via ``imsi setup``. Rather, there must be a file
+that contains a ``"sites"`` configuration:
+
+.. code-block:: json
+
+    {
+        "sites": {
+            "site-name-1": ["machine-A", "machine-B"],
+            "site-name-2": ["machine-C"],
+        }
+    }
+
+The requirements are that:
+
+1. a site is comprised of one or more machines.
+2. **each** machine (defined in jsons under the ``"machines"`` key) must be
+   associated with a site.
+
+Once a run folder is setup (``imsi setup --runid={runid} ...``) and the resolved
+configuration file (``imsi_configuration_{runid}.json``) is generated, the ``"machine"``
+configuration will contain the ``"site_name"`` under ``"parameters"`` and an additional
+key called ``"site"``, which contains the names of associated machines across the
+site and their attributes.
+
+In this version, the attributes that are required are:
+
+- ``nodename_regex``
+- ``resources``
+- ``computational_environment`` (see :ref:`machine-comp-env`)
+
+Following the example above, to setup an experiment run on ``machine-A``:
+
+.. code-block:: bash
+
+    imsi setup --runid=sample-runid --machine=machine-A ...   # no change
+
+
+The resolved configuration file for ``machine-A`` (``./sample-runid/imsi_configuration_sample-runid.json``)
+contains:
+
+.. code-block:: json
+
+    {
+        "machine": {
+            "name": "machine-A",
+            "parameters": {
+                // ...
+                "site_name": "site-name-1"     // new
+            },
+            "site": {                          // new
+                "machine-B": {
+                    "nodename_regex": "mb.*",
+                    "resources": {
+                        // ...
+                    },
+                    "computational_environment": {
+                        // ...
+                    }
+                }
+            }
+        }
+    }
+
+While ``"sites"`` is configured as a top-level key in the imsi configuration files,
+``"site"`` is resolved as a sub-key of a ``"machine"`` for the resolved configuration.
+
 ISS Configuration Changes
 """""""""""""""""""""""""
 To improve the functionality of the "imsi simple sequencer" (``iss``), there were notable updates to the ``iss`` codes between 0.3 and 0.4, which
