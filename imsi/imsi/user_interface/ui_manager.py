@@ -366,7 +366,7 @@ def get_sequencer_status():
     configuration = load_run_config()
     setup_params = configuration.get_subconfig("setup_params")["parameters"]
     sequencer = create_sequencer(setup_params.get("sequencer_name"))
-    sequencer.status(configuration)
+    sequencer.status(configuration, setup_params)
 
 
 # WIP

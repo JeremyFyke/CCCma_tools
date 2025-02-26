@@ -140,7 +140,14 @@ def filter_df(df: pd.DataFrame) -> pd.DataFrame:
     ].copy()
 
     # Extract job_file, loop_number, job_base, and job_status
-    filtered_df['job_file'] = filtered_df.apply(lambda row: row.dropna().iloc[-1], axis=1)
+    try:
+        filtered_df['job_file'] = filtered_df.apply(lambda row: row.dropna().iloc[-1], axis=1)
+    except ValueError:
+        msg = """The sequencer directory tree has not been filled with status files yet. 
+        If you recently submitted a job, please wait for maestro to create the files and try again.
+        """
+        print(msg)
+
     filtered_df['loop_number'] = filtered_df['job_file'].str.extract(r'\.\+(\d+)').fillna(-1).astype(int)
     filtered_df['job_base'] = filtered_df['job_file'].str.extract(r'^(.*?)(?:\.\+\d+\..*)?$')
     filtered_df['job_status'] = filtered_df['job_file'].apply(lambda x: Path(x).suffix[1:])

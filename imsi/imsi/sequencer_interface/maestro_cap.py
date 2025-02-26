@@ -49,6 +49,7 @@ from xml.etree import ElementTree
 
 from rich.console import Console
 from rich.table import Table
+from rich.panel import Panel
 
 from imsi.config_manager.config_manager import Configuration
 from imsi.utils.general import parse_memory_string_to_bytes, _get_memory_unit_factors_to_bytes
@@ -297,7 +298,7 @@ class MaestroSequencerInterface(Sequencer):
 
             raise ChildProcessError(f"Command failed: {cmd_string}\n{out}{err}") from e
 
-    def status(self, configuration: Configuration):
+    def status(self, configuration: Configuration, setup_params):
         """
         Check the status of a maestro job from the command line.
 
@@ -324,9 +325,7 @@ class MaestroSequencerInterface(Sequencer):
             "submit": "grey70",
         }
 
-        _setup_params = configuration.get_subconfig('setup_params')['parameters']
-
-        root_module = maestro_status.get_root_module(Path(_setup_params['work_dir']))
+        root_module = maestro_status.get_root_module(Path(setup_params['work_dir']))
         status_dir = Path(
             configuration.get_subconfig('sequencing')['parameters']['sequencer']['SEQ_EXP_HOME'],
             "sequencing",
@@ -337,9 +336,9 @@ class MaestroSequencerInterface(Sequencer):
 
         console = Console()
         legend_str = ", ".join([f"[{v}]{k}[/{v}]" for k, v in color_map.items()])
-        table = Table(title=f"{root_module} status [{legend_str}]", show_header=True, box=None, padding=(0, 1))
+        table = Table(show_header=True, box=None, padding=(0, 1))
 
-        table.add_column(f"{_setup_params['runid']}", justify="left")
+        table.add_column(f"{setup_params['runid']}", justify="left")
         table.add_column("Status...", justify="left")
 
         for date in date_dirs:
@@ -350,7 +349,8 @@ class MaestroSequencerInterface(Sequencer):
             df = maestro_status.filter_df(df)
             # update table
             table = maestro_status.update_table(table, date, df, color_map) 
-        console.print(table)
+        panel = Panel(table, title=f"{root_module} status [{legend_str}]", border_style="cyan")
+        console.print(panel)
 
 
 def _check_execs_available(names=_exec_requirements):
