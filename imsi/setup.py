@@ -17,6 +17,8 @@ requirements = [
     "click",
     "pydantic",
     "omegaconf",
+    "pandas",
+    "rich",
 ]
 test_requires = ["coverage", "pytest"]
 extras = {

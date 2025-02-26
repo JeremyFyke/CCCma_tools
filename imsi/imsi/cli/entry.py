@@ -9,9 +9,6 @@ the sub-groups are implemented in the relevant downstream modules.
 """
 
 import click
-from pathlib import Path
-import os
-import warnings
 
 from imsi.cli.core_cli import (
     setup,
@@ -22,6 +19,7 @@ from imsi.cli.core_cli import (
     set,
     list,
     save_restarts,
+    status
 )
 from imsi.tools.time_manager.timer_cli import chunk_manager
 from imsi.tools.ensemble.ensemble_cli import ensemble
@@ -54,7 +52,7 @@ def cli(ctx, force, log):
 
 
 # add top-level commands
-for command in [setup, config, build, submit, reload, set, list, save_restarts]:
+for command in [setup, config, build, submit, reload, set, list, save_restarts, status]:
     cli.add_command(command)
 
 # add nested groups

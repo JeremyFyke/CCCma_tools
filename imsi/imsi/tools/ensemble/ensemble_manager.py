@@ -1,5 +1,5 @@
 from imsi.tools.ensemble.table_utils.table_utils import convert_to_bracket_notation
-from imsi.cli.core_cli import setup, config, build, submit, save_restarts
+from imsi.cli.core_cli import setup, config, build, submit, save_restarts, status
 from imsi.user_interface.setup_manager import InvalidSetupConfig
 
 import os
@@ -55,6 +55,11 @@ def submit_ensemble(ensemble_config: DictConfig, tables: list) -> None:
     """Submit each member in the ensemble."""
     run_path = Path(ensemble_config.ensemble_level.run_directory).resolve()
     loop_click_command_on_table(submit, run_path, tables)
+
+
+def status_ensemble(ensemble_config: DictConfig, tables: list) -> None:
+    run_path = Path(ensemble_config.ensemble_level.run_directory).resolve()
+    loop_click_command_on_table(status, run_path, tables)
 
 
 def setup_ensemble_members(run_path: Path, tables: list) -> None:

@@ -43,13 +43,20 @@ import glob
 import shutil
 import subprocess
 import time
+from pathlib import Path
+import re
 from xml.etree import ElementTree
+
+from rich.console import Console
+from rich.table import Table
 
 from imsi.config_manager.config_manager import Configuration
 from imsi.utils.general import parse_memory_string_to_bytes, _get_memory_unit_factors_to_bytes
 from imsi.utils.nml_tools import update_env_file
 from imsi.tools.time_manager.time_manager import SimTimeFactory
 from imsi.sequencer_interface.sequencers import Sequencer
+from imsi.sequencer_interface import maestro_status
+
 
 _exec_requirements = [
     'maestro',
@@ -290,10 +297,67 @@ class MaestroSequencerInterface(Sequencer):
 
             raise ChildProcessError(f"Command failed: {cmd_string}\n{out}{err}") from e
 
+    def status(self, configuration: Configuration):
+        """
+        Check the status of a maestro job from the command line.
+
+        This method retrieves and displays the status of a maestro job by reading 
+        the status files from the sequencer and presenting it in a formatted 
+        table with color-coded statuses.
+
+        Args:
+            configuration (Configuration): The configuration object containing 
+                setup parameters and sequencing parameters.
+        Notes:
+            - The status is displayed in a table format using the `rich` library.
+            - Only directories with names matching the pattern with 14 numeric digits are considered.
+            - Only recognized statuses will be displayed in the table.
+            - This command is not robustly tested for all possible maestro statuses/outputs
+        """
+
+        # recognized statuses
+        color_map = {
+            "begin": "green4",
+            "stop": "bright_red",
+            "end": "dodger_blue1",
+            "catchup": "purple",
+            "submit": "grey70",
+        }
+
+        _setup_params = configuration.get_subconfig('setup_params')['parameters']
+
+        root_module = maestro_status.get_root_module(Path(_setup_params['work_dir']))
+        status_dir = Path(
+            configuration.get_subconfig('sequencing')['parameters']['sequencer']['SEQ_EXP_HOME'],
+            "sequencing",
+            "status",
+        )
+        # extract experiment folder names from status directory
+        date_dirs = sorted([d for d in status_dir.iterdir() if d.is_dir() and re.match(r"^\d{14}$", d.name)])[::-1]
+
+        console = Console()
+        legend_str = ", ".join([f"[{v}]{k}[/{v}]" for k, v in color_map.items()])
+        table = Table(title=f"{root_module} status [{legend_str}]", show_header=True, box=None, padding=(0, 1))
+
+        table.add_column(f"{_setup_params['runid']}", justify="left")
+        table.add_column("Status...", justify="left")
+
+        for date in date_dirs:
+            df = maestro_status.check_entry_and_get_dataframe(root_module, date)
+            # ignore empty dataframes
+            if df is None:
+                continue
+            df = maestro_status.filter_df(df)
+            # update table
+            table = maestro_status.update_table(table, date, df, color_map) 
+        console.print(table)
+
+
 def _check_execs_available(names=_exec_requirements):
     # lazy check if executables are available
     for n in names:
         _get_exec_fullpath(n)
+
 
 def setup_maestro_from_src(src: str, dst: str, modules: list[str], runid: str = ''):
     """Setup a maestro experiment from a template source `src` at the
@@ -315,12 +379,14 @@ def setup_maestro_from_src(src: str, dst: str, modules: list[str], runid: str = 
     init_folders(src, dst, modules)
     config_hub(dst, runid)
 
+
 def prepare_dst_directory(dst: str):
     """Create a folder for a maestro experiment
     (the desired path for maestro's `$SEQ_EXP_HOME`).
     """
     shutil.rmtree(dst, ignore_errors=True)
     os.makedirs(dst)
+
 
 def init_folders(src: str, dst: str, modules: list[str]):
     """Initialize maestro experiment folder structure at a destination
@@ -349,6 +415,7 @@ def init_folders(src: str, dst: str, modules: list[str]):
     init_maestro_module_folders(dst, entry_module=entrymodule_name, modules=modules)
 
     create_maestro_modules_from_src(src_modules, dst_modules)
+
 
 def config_hub(seq_exp_home, experiment):
     """Create the host-specific directories in the maestro
