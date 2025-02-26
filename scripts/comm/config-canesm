@@ -291,7 +291,7 @@ function config_agcm_classic_settings(){
     # Set the runtime options for changed settings in the CLASSIC runmodes.
 
     mod_nl classic_settings dofire         \
-                            fracSnowParam  \
+                            _char_fracSnowParam  \
                             EcTResistancePart \
                             turbationON    \
                             perlayerfireON \
@@ -605,7 +605,6 @@ function config_nemo_namelist(){
     local ln_use_calving #  "   "    "    "
     local ln_boost     # regional boost of Cd0
     local rn_boost     # regional boost of Cd0
-    local ln_diaptr    # diaptr
     local ln_subbas    # Poleward Transport Diagnostic
     local ln_tra_trd   # for on-the-fly trend calculation
 
