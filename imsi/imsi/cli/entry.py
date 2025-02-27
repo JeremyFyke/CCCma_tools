@@ -26,6 +26,7 @@ from imsi.cli.core_cli import (
 from imsi.tools.time_manager.timer_cli import chunk_manager
 from imsi.tools.ensemble.ensemble_cli import ensemble
 from imsi.tools.simple_sequencer.iss_cli import iss
+from imsi.tools.disk_tools.disk_tools_cli import clean
 
 CONTEXT_SETTINGS = dict(help_option_names=["-h", "--help"])
 
@@ -62,3 +63,4 @@ for command in [setup, config, build, submit, reload, set, list, save_restarts]:
 cli.add_command(ensemble)
 cli.add_command(chunk_manager)
 cli.add_command(iss)
+cli.add_command(clean)
