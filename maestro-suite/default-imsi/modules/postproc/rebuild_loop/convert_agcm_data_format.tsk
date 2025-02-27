@@ -3,6 +3,14 @@ export job_start_date=${job_start_YYYY}-${job_start_MM}-${job_start_DD}
 export POSTPROC_CHUNK_SIZE=$POSTPROC_CHUNK_SIZE_MONTHS
 export months=$MODEL_CHUNK_SIZE_MONTHS
 
+#get some time step information from model namelist
+namelist_file=${WRK_DIR}/config/CanAM/namelists/model_settings.nml
+isgg=$(get_namelist_var isgg ${namelist_file}); export isgg
+isbeg=$(get_namelist_var isbeg ${namelist_file}); export isbeg
+israd=$(get_namelist_var israd ${namelist_file}); export israd
+issp=$(get_namelist_var issp ${namelist_file}); export issp
+delt=$(get_namelist_var Step_dt ${namelist_file}); export delt
+
 if (( with_fst2cccma == 1 )); then
     source ${CANESM_SRC_ROOT}/CanAM/scripts/rpnfstd_2_cccma.sh
 fi
