@@ -1,5 +1,6 @@
-import os, glob
+import os, glob, getpass
 from pathlib import Path
+import shutil
 
 from imsi.tools.ensemble.ensemble_manager import change_dir
 from imsi.user_interface.ui_manager import load_run_config
@@ -12,13 +13,25 @@ class WRK_DIRConflictException(Exception):
     pass
 
 
+def get_path(starting_path, runid):
+    '''Finds a specific path given a runid and starting location'''
+    dir_list = [Path(p) for p in glob.glob(f"{starting_path}/*/{runid}")] + [Path(p) for p in glob.glob(f"{starting_path}/*/*/{runid}")]
+    if len(dir_list) == 0:
+        raise FileNotFoundError(f"Could not find a folder {runid} from starting location {starting_path}")
+    elif len(dir_list) > 1:
+        raise Exception(f"Found more than one folder {runid} from starting location {starting_path}")
+    return dir_list[0]
+
+
 def clean_run(runid_path, setup, temp, data):
     '''Cleans disk space for a run'''
+
+    runid_path = Path(runid_path)
 
     # Check to see if WRK_DIR is set. If it is, make sure the path is the same as runid_path
     # If they are not the same we bail to prevent edge cases where you can accidentally clean 
     # the wrong run
-    if Path(os.getenv("WRK_DIR", runid_path)).resolve() != Path(runid_path).resolve():
+    if Path(os.getenv("WRK_DIR", runid_path)).resolve() != runid_path.resolve():
         raise ValueError(
             "Your 'WRK_DIR' is currently set to a location that differs from the runid_path you used."
             "Please make sure to unset 'WRK_DIR' before using imsi clean."
@@ -29,22 +42,29 @@ def clean_run(runid_path, setup, temp, data):
         force_dirs(Path("src"))
         config = load_run_config()
 
-
+    runid = runid_path.name
     parameters = config.get_subconfig("machine")['parameters']
 
-    # print(parameters)
+    # Make an assumption that the run is being cleaned by the user who created the run.
+    # user_id = str(os.getuid())
+    user_id = getpass.getuser()
 
     # deletes the information in the temp space
     if temp:
-        temp_dir = parameters['scratch_dir']
-        print(f"delete temp directory {temp_dir}")
+        temp_dir = parameters['scratch_dir'].replace('${USER}', user_id)
+        temp_runid_dir = get_path(temp_dir, runid)
+        shutil.rmtree(temp_runid_dir)
+        print(f"cleaned space {temp_runid_dir}")
 
     # deletes the data from the run
     if data:
-        data_dir = parameters['storage_dir']
-        print(f"delete data directory {data_dir}")
-    
+        data_dir = parameters['storage_dir'].replace('${USER}', user_id)
+        data_runid_dir = get_path(data_dir, runid)
+        shutil.rmtree(data_runid_dir)
+        print(f"cleaned space {data_runid_dir}")
+
     # deletes the setup directory. 
     if setup:
-        print(f"delete setup directory {Path(runid_path).resolve()}")
+        shutil.rmtree(runid_path)
+        print(f"cleaned space {Path(runid_path).resolve()}")
 
