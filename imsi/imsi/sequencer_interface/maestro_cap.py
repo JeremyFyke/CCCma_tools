@@ -798,7 +798,7 @@ def config_node_resource_file(filename: str, resources: dict, aliases: dict = No
             _maestro_check_wallclock(v)
         elif k == 'memory':
             proc = int(resources.get('processors', 1))
-            mpi = bool(batch_node.get('mpi', False))
+            mpi = bool(int(batch_node.get('mpi', False)))
             v = _imsi_to_maestro_memory_resource(v, processors=proc, unit='G', mpi=mpi, max_bytes=max_bytes)
 
         batch_node.set(k, v)
