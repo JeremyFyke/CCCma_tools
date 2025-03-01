@@ -49,7 +49,10 @@
             <SUBMITS sub_name="split_agcm_files"/>
         </TASK>
         <TASK name="split_agcm_files"/>
-        <TASK name="ocean_diag"/>
+        <TASK name="ocean_diag">
+            <SUBMITS sub_name="split_ocean_files"/>
+        </TASK>
+        <TASK name="split_ocean_files"/>
         <TASK name="clean_loop_files">
             <DEPENDS_ON dep_name="/canesm/postproc/diagnostics_loop/runtime_diagnostics"
                         index="diagnostics_loop=$((LOOP_INDEX))"
@@ -57,7 +60,7 @@
             <DEPENDS_ON dep_name="/canesm/postproc/diagnostics_loop/split_agcm_files"
                         index="diagnostics_loop=$((LOOP_INDEX))"
                         local_index="diagnostics_loop=$((LOOP_INDEX))"/>
-            <DEPENDS_ON dep_name="/canesm/postproc/diagnostics_loop/ocean_diag"
+            <DEPENDS_ON dep_name="/canesm/postproc/diagnostics_loop/split_ocean_files"
                         index="diagnostics_loop=$((LOOP_INDEX))"
                         local_index="diagnostics_loop=$((LOOP_INDEX))"/>
         </TASK>
