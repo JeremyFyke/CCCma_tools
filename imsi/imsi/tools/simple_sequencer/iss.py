@@ -74,6 +74,7 @@ job_name={job_name}
 timer_name={timer_name}
 timer_tracking_file={timer_tracking_file}
 sequencing_dates_file={sequencing_dates_file}
+sequencing_dir={sequencing_dir}
 listings_dir={listings_dir}
 submit_next={submit_next_bool}
 submit_dependents={submit_dependents_bool}
@@ -90,8 +91,8 @@ mkdir -p $IMSI_SCRATCH
 cd $IMSI_SCRATCH
 
 # Parse timers for this job, and set appropriate shell variables
-with_venv "$IMSI_VENV" imsi chunk-manager shell-timer-file-from-tracker --timer-name $timer_name --tracking-file $timer_tracking_file --output-file {run_config_dir}/job_env_dates_$timer_name --prefix 'job'
-source {run_config_dir}/job_env_dates_$timer_name
+with_venv "$IMSI_VENV" imsi chunk-manager shell-timer-file-from-tracker --timer-name $timer_name --tracking-file $timer_tracking_file --output-file {sequencing_dir}/job_env_dates_$timer_name --prefix 'job'
+source {sequencing_dir}/job_env_dates_$timer_name
 
 # Update job status
 with_venv "$IMSI_VENV" imsi iss set-status -t RUNNING -j $job_name -s "$job_start_date" -e "$job_stop_date" -o "$listings_dir"
@@ -540,6 +541,7 @@ class IMSISimpleSequencer:
             timer_name=timer_name,
             timer_tracking_file=self.timer_tracking_file,
             sequencing_dates_file=sequencing_dates_file,
+            sequencing_dir=self.sequencer_config_dir,
             listings_dir=self.listings_dir,
             submit_next_bool=submit_next,
             submit_dependents_bool=submit_dependents,
