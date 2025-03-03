@@ -90,7 +90,7 @@ mkdir -p $IMSI_SCRATCH
 cd $IMSI_SCRATCH
 
 # Parse timers for this job, and set appropriate shell variables
-with_venv "$IMSI_VENV" imsi chunk-manager shell-timer-file-from-tracker --timer-name $timer_name --tracking-file $timer_tracking_file --output-file {run_config_dir}/job_env_dates_$timer_name --prefix 'job'
+with_venv "$IMSI_VENV" imsi chunk-manager create-time-env-file from-tracking-file --timer-name $timer_name --tracking-file $timer_tracking_file --output-file {run_config_dir}/job_env_dates_$timer_name --prefix 'job'
 source {run_config_dir}/job_env_dates_$timer_name
 
 # Update job status
