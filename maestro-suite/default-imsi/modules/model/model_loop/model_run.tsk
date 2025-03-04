@@ -88,7 +88,7 @@ for index in $(seq 1 $inner_loop_count); do
     #  ------------------------------- Exit if model is aborted
     if (( model_status != 0 )) ; then
       bail_message="The model exited with a non-zero exit status!"
-      bail_message+=" See saved ${model_rs}*_stdout_stderr files or rank specific files at $(pwd)!"
+      bail_message+=" See rank specific files and ocean.output (if running NEMO) at $(pwd)!"
       bail "$bail_message"
     fi
 
