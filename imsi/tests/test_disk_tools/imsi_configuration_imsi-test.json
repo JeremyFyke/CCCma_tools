@@ -1,0 +1,1128 @@
+{
+  "merged_model_experiment": {
+    "postproc_profile": "postproc_esm",
+    "uxxx": "mc",
+    "prefix": "mc_${runid}",
+    "model_filename_prefix": "${prefix}_${inner_loop_start_YYYY}_m${inner_loop_start_MM}_",
+    "model_rs_filename_prefix": "${prefix}_${inner_loop_stop_YYYY}_m${inner_loop_stop_MM}_",
+    "components": {
+      "ENV": {
+        "output_files": {
+          "${model_rs}env": "${model_rs}env"
+        }
+      },
+      "CanNEMO": {
+        "exec": "cannemo.exe",
+        "resources": {
+          "ompthreads": 1,
+          "mpiprocs": 160
+        },
+        "namelists": {
+          "namelist": {
+            "namrun": {
+              "cn_exp": "{{runid}}",
+              "cn_ocerst_in": "restart",
+              "cn_ocerst_out": "restart",
+              "ln_clobber": ".true."
+            },
+            "namdom": {
+              "nn_closea": "1",
+              "nn_msh": "1"
+            },
+            "namsbc": {
+              "ln_rnf": ".true."
+            },
+            "namsbc_cpl": {
+              "sn_snd_co2": "'none' , 'no' , '' , '' , ''",
+              "sn_rcv_co2": "'none' , 'no' , '' , '' , ''"
+            },
+            "namctl": {
+              "ln_ctl": ".true."
+            },
+            "namptr": {
+              "ln_diaznl": ".false.",
+              "nn_fwri": "24",
+              "ln_diaptr": ".true."
+            },
+            "nammpp": {
+              "jpni": "16",
+              "jpnj": "10",
+              "jpnij": "160"
+            }
+          },
+          "namelist_ice": {
+            "namicerun": {
+              "cn_icerst_out": "restart_ice",
+              "cn_icerst_in": "restart_ice"
+            }
+          },
+          "namelist_cmoc": {},
+          "namelist_pisces": {},
+          "namelist_top": {
+            "namtrc": {
+              "cn_trcrst_out": "restart_trc",
+              "ln_rsttr": ".true.",
+              "cn_trcrst_in": "restart_trc"
+            }
+          },
+          "xmlio_server.def": {},
+          "iodef.xml": {}
+        },
+        "input_files": {
+          "NEMORS_IN": "mc_${runid}_${inner_loop_restart_YYYY}_m${inner_loop_restart_MM}_nemors na",
+          "NEMORS_IN_tiled": "mc_${runid}_${inner_loop_restart_YYYY}_m${inner_loop_restart_MM}_tiled_nemors na",
+          "ahmcoef": "nemo_3.4_orca1_ahmcoef",
+          "bathy_meter.nc": "nemo_3.4_orca1_bathy_meter_050308_ukmo_mod.nc",
+          "bathy.orca.nc": "uncs_orca1_bathy.orca.nc",
+          "chlorophyll.nc": "nemo_3.4_orca1_chlorophyll-orca1_1m.nc",
+          "coordinates.nc": "nemo_3.4_orca1_coordinates_ukorca1.nc",
+          "dust.orca.nc": "uncs_orca1_dust.orca.nc",
+          "Eddyengf.nc": "nemo_3.4_orca1_eddy_mix.nc",
+          "fermask.orca.nc": "nemo_3.4_orca1_femask.orca.nc",
+          "K1rowdrg.nc": "nemo_3.4_orca1_k1rowdrg_r1_modif.nc",
+          "M2rowdrg.nc": "nemo_3.4_orca1_m2rowdrg_r1_modif.nc",
+          "mask_itf.nc": "nemo_3.4_orca1_mask_itf_orca1_new.nc",
+          "ndeposition.orca.nc": "uncs_orca1_ndeposition.orca.nc",
+          "subbasins.nc": "nemo_3.4_orca1_basinmask_050308_ukmo_modified.nc",
+          "presatm.nc": "uncs_orca1_presatm.nc",
+          "data_1m_salinity_nomask.nc": "omip6_orca1_data_salt_nomask.nc",
+          "runoff_core_monthly.nc": "nemo_3.4_orca1_rout_socoeff_month_r1i1p1_1979-2005-mean.nc",
+          "data_si_nomask.nc": "uncs_orca1_data_si_nomask.nc"
+        },
+        "directory_packing": {
+          "1m_grid_T": "${runid}_1m_*[0-9]_*[0-9]*_grid_T_[0-9][0-9][0-9][0-9].nc",
+          "1m_grid_U": "${runid}_1m_*[0-9]_*[0-9]*_grid_U_[0-9][0-9][0-9][0-9].nc",
+          "1m_grid_V": "${runid}_1m_*[0-9]_*[0-9]*_grid_V_[0-9][0-9][0-9][0-9].nc",
+          "1m_grid_W": "${runid}_1m_*[0-9]_*[0-9]*_grid_W_[0-9][0-9][0-9][0-9].nc",
+          "1m_ptrc_T": "${runid}_1m_*[0-9]_*[0-9]*_ptrc_T_[0-9][0-9][0-9][0-9].nc",
+          "1m_diad_T": "${runid}_1m_*[0-9]_*[0-9]*_diad_T_[0-9][0-9][0-9][0-9].nc",
+          "1m_icemod": "${runid}_1m_*[0-9]_*[0-9]_icemod_[0-9][0-9][0-9][0-9].nc",
+          "1m_grid_T_ar6": "${runid}_1m_*[0-9]_*[0-9]_grid_T_ar6_[0-9][0-9][0-9][0-9].nc",
+          "1m_grid_U_ar6": "${runid}_1m_*[0-9]_*[0-9]_grid_U_ar6_[0-9][0-9][0-9][0-9].nc",
+          "1m_grid_V_ar6": "${runid}_1m_*[0-9]_*[0-9]_grid_V_ar6_[0-9][0-9][0-9][0-9].nc",
+          "1m_grid_W_ar6": "${runid}_1m_*[0-9]_*[0-9]_grid_W_ar6_[0-9][0-9][0-9][0-9].nc",
+          "1d_grid_T_ar6": "${runid}_1d_*[0-9]_*[0-9]_grid_T_ar6_[0-9][0-9][0-9][0-9].nc",
+          "1d_grid_U_ar6": "${runid}_1d_*[0-9]_*[0-9]_grid_U_ar6_[0-9][0-9][0-9][0-9].nc",
+          "1d_grid_V_ar6": "${runid}_1d_*[0-9]_*[0-9]_grid_V_ar6_[0-9][0-9][0-9][0-9].nc",
+          "1y_grid_T_ar6": "${runid}_1y_*[0-9]_*[0-9]_grid_T_ar6_[0-9][0-9][0-9][0-9].nc",
+          "3h_grid_T_ar6": "${runid}_3h_*[0-9]_*[0-9]_grid_T_ar6_[0-9][0-9][0-9][0-9].nc",
+          "1d_icemod": "${runid}_1d_*[0-9]_*[0-9]_icemod_[0-9][0-9][0-9][0-9].nc",
+          "mesh_mask": "mesh_mask_[0-9][0-9][0-9][0-9].nc",
+          "tiled_nemors": "${runid}_*[0]${nemo_end_step}_restart_[0-9][0-9][0-9][0-9].nc ${runid}_*[0]${nemo_end_step}_restart_ice_[0-9][0-9][0-9][0-9].nc ${runid}_*[0]${nemo_end_step}_restart_trc_[0-9][0-9][0-9][0-9].nc rs_ocean.output rs_namelist* rs_timing.output rs_final.state rs_${CanNEMO_EXEC} rs_time.step",
+          "1d_diaptr": "${runid}_1d_*[0-9]_*[0-9]_diaptr_[0-9][0-9][0-9][0-9].nc"
+        },
+        "output_files": {
+          "1m_grid_T": "${model}1m_grid_t",
+          "1m_grid_U": "${model}1m_grid_u",
+          "1m_grid_V": "${model}1m_grid_v",
+          "1m_grid_W": "${model}1m_grid_w",
+          "1m_ptrc_T": "${model}1m_ptrc_t",
+          "1m_diad_T": "${model}1m_diad_t",
+          "1m_icemod": "${model}1m_icemod",
+          "1m_grid_T_ar6": "${model}1m_grid_t_ar6",
+          "1m_grid_U_ar6": "${model}1m_grid_u_ar6",
+          "1m_grid_V_ar6": "${model}1m_grid_v_ar6",
+          "1m_grid_W_ar6": "${model}1m_grid_w_ar6",
+          "1d_grid_T_ar6": "${model}1d_grid_t_ar6",
+          "1d_grid_U_ar6": "${model}1d_grid_u_ar6",
+          "1d_grid_V_ar6": "${model}1d_grid_v_ar6",
+          "1y_grid_T_ar6": "${model}1y_grid_t_ar6",
+          "3h_grid_T_ar6": "${model}3h_grid_t_ar6",
+          "1d_icemod": "${model}1d_icemod",
+          "mesh_mask": "${model}mesh_mask",
+          "${runid}_1m_*[0-9]_*[0-9]_scalar_ar6.nc": "${model}1m_scalar_ar6.nc",
+          "tiled_nemors": "${model_rs}tiled_nemors",
+          "1d_diaptr": "${model}1d_diaptr"
+        },
+        "config": "CCC_CANCPL_ORCA1_LIM_CMOC",
+        "config_dir": "ocn/CCC_CANCPL_ORCA1_LIM_CMOC/EXP00",
+        "cpp_defs": {
+          "../cpp_CCC_CANCPL_ORCA1_LIM_CMOC.fcm": {}
+        }
+      },
+      "CanAM": {
+        "exec": "canam.exe",
+        "config": "CanAM51_T63L48",
+        "config_dir": "atm/CanAM51_T63L48",
+        "resources": {
+          "mpiprocs": 32,
+          "ompthreads": 2
+        },
+        "namelists": {
+          "modl.dat": {},
+          "canam_settings": {}
+        },
+        "cpp_defs": {
+          "mkmf.template": {}
+        },
+        "input_files": {
+          "AGCMRS_IN": "mc_${runid}_${inner_loop_restart_YYYY}_m${inner_loop_restart_MM}_agcmrs",
+          "ALBTABLE": "nasa_albedo_lookup_table_v3",
+          "CHEM": "ipemi_cl_128_64_duemi_orilai_l10_suz0",
+          "CTEM_AN_FILE": "ctem_an_file_for_cmip6_sep_2017_129_64",
+          "EMCO2S": "zero_emissions",
+          "EM_CO2": "zero_emissions",
+          "LAKES": "gcm3.5_128x64_v5_lake_parameters_v2",
+          "LNDCVR18502100": "uva_cmip6_luh_v2h_land_cover_1850_2014_linear_128_64_aug_2017_1850",
+          "GHG_SCENARIO": "mole_fraction_in_air_input4mips_ghgconcentrations_cmip_uom-cmip-1-2-0_gr1-gmnhsh_0000-2014_v1",
+          "HISTOZ_RAD": "cmip6_radozone_picontrol_1850_monthly_128_64",
+          "OXI": "iphoxlp_cmam-961v_128x64_19plev",
+          "SNOWRTLUT": "snow_rt_lut2",
+          "SOLVAR": "solarforcing-ref-mon_input4mips_solar_cmip_solaris-heppa-3-2_gn_18500101-22991231_anom_v1",
+          "SPFILT": "hoskfilt_r_12_n61_t63_tst",
+          "TARGET": "uva_river_parameters_128_64_may_2017_cmip6_with_caspian_inland_lakes_t63_to_orca1_fland_caspian",
+          "TRANS": "historical_slcf_em_input4mips_1850_1869_clim_v3",
+          "TROPC": "trop_clim_ms_z_t63_monthly",
+          "VTAU": "cmip_canesm_strat_aerosol_radiation_1850_control_v3_v4"
+        },
+        "directory_packing": {
+          "OUTGCM": "OUTGCM[0-9][0-9][0-9][0-9][0-1][0-9]_[0-9][0-9]",
+          "OUTINV": "OUTINV[0-9][0-9][0-9][0-9][0-1][0-9]_[0-9][0-9]",
+          "OUT3HR": "OUT3HR[0-9][0-9][0-9][0-9][0-1][0-9]_[0-9][0-9]",
+          "OUTEND": "OUTEND[0-9][0-9][0-9][0-9][0-1][0-9]_[0-9][0-9]",
+          "OUTCTM": "OUTCTM[0-9][0-9][0-9][0-9][0-1][0-9]_[0-9][0-9]",
+          "AGCMRS": "agcmrs_OLDRS agcmrs_OLDTS agcmrs_${CanAM_EXEC} agcmrs_agcm.final.state agcmrs_modl.dat agcmrs_canam_settings"
+        },
+        "output_files": {
+          "OUTGCM": "${model}gcm",
+          "OUTINV": "${model}inv",
+          "OUT3HR": "${model}3hr",
+          "OUTCTM": "${model}ctm",
+          "AGCMRS": "${model_rs}agcmrs",
+          "TRACERS_INFO": "${model_rs}tracers_info"
+        }
+      },
+      "CanCPL": {
+        "exec": "cancpl.exe",
+        "config": "CanCPL51_T63_ORCA1",
+        "config_dir": "cpl/CanCPL51_T63_ORCA1",
+        "resources": {
+          "mpiprocs": 1,
+          "ompthreads": 1
+        },
+        "namelists": {
+          "nl_coupler_par": {
+            "main_coupler_par": {
+              "landfrac_bug": ".false.",
+              "windstress_remap": "bilinear"
+            }
+          }
+        },
+        "cpp_defs": {},
+        "input_files": {
+          "CPLRS_IN": "mc_${runid}_${inner_loop_restart_YYYY}_m${inner_loop_restart_MM}_cplrs"
+        },
+        "directory_packing": {
+          "CPLRS": "cplrs_cpl_restart.nc cplrs_nl_coupler_par cplrs_atm_grid.nc cplrs_ocn_grid.nc cplrs_${CanCPL_EXEC}"
+        },
+        "output_files": {
+          "CPLRS": "${model_rs}cplrs"
+        }
+      }
+    },
+    "source_id": "CanESM5-1",
+    "variant_id": "i1p1f1",
+    "short_name": "canesm51_p1",
+    "inherits_from": "",
+    "description": "Canadian Earth System Model version 5-1",
+    "Scientifically_validated": "True",
+    "repository_tag": "v5.1.6",
+    "experiment_id": "piControl",
+    "subexperiment_id": "none",
+    "activity_id": "CMIP",
+    "mip_era": "CMIP6",
+    "model_config": "ESM",
+    "start_time": "6000",
+    "end_time": "6010",
+    "parent_runid": "v510-pict",
+    "parent_branch_time": "5999_m12",
+    "supported_models": [
+      "canesm51_p1"
+    ]
+  },
+  "machine": {
+    "name": "hpcr-vis",
+    "parameters": {
+      "inherits_from": "robert",
+      "nodename_regex": "hpcr.*-vis",
+      "supported_compilers": [
+        "intel-u2"
+      ],
+      "default_compiler": "intel-u2",
+      "modules": {
+        "all": ""
+      },
+      "environment_variables": {
+        "all": {
+          "UCX_NET_DEVICES": "mlx5_0:1",
+          "I_MPI_HYDRA_BOOTSTRAP": "ssh",
+          "I_MPI_JOB_RESPECT_PROCESS_PLACEMENT": "no",
+          "I_MPI_PIN_DOMAIN": "auto:scatter",
+          "F_UFMTENDIAN": "big",
+          "OMP_STACKSIZE": "1G",
+          "LD_LIBRARY_PATH": "${LD_LIBRARY_PATH}:/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/lib/",
+          "FORT_BUFFERED": "TRUE",
+          "BUFFERED": "yes",
+          "KMP_AFFINITY": "compact",
+          "PMI_MMAP_SYNC_WAIT_TIME": "180",
+          "PMI_CONNECT_RETRIES": "100",
+          "MPICH_VERSION_DISPLAY": "1",
+          "MPICH_ENV_DISPLAY": "1",
+          "MPICH_CPUMASK_DISPLAY": "1",
+          "MPICH_RANK_REORDER_DISPLAY": "1",
+          "MPICH_GNI_MAX_EAGER_MSG_SIZE": "131072",
+          "CCC_TMPFSDIR": "${PBSTMPFSDIR}",
+          "CANESM_UDUNITS_INSTALL_DIR": "/home/scrd102/cccma_libs/udunits-1.12.11",
+          "PYCMOR_DEPS": "/home/scrd102/canesm_libs/pycmor_deps",
+          "CANDIAG_REF_PATH": "/home/ords/crd/ccrn/scrd102/canesm_runs/v5.1.5-0.0.4/CanESM/CanDIAG",
+          "CCCMA_CONDA_PATH": "/home/ords/crd/ccrn/scrd102/cccma_conda/4.12.0/bin",
+          "CCCMA_CONDA_ENV_PATH": "/home/ords/crd/ccrn/scrd102/cccma_conda/envs/",
+          "ORDENV_SITE_PROFILE": "20230929",
+          "ORDENV_COMM_PROFILE": "eccc/20240318",
+          "ORDENV_GROUP_PROFILE": "eccc/cmc/1.16.0"
+        }
+      },
+      "environment_commands": {
+        "all": {
+          "ulimit": "-all -s unlimited || :",
+          ". /fs/ssm/main/env/ordenv-boot-20231110.sh > /dev/null 2>&1": "",
+          ". ssmuse-sh -x main/opt/intelcomp/inteloneapi-2022.1.2/intelcomp+mpi+mkl": "",
+          ". ssmuse-sh -x /fs/ssm/main/opt/hdf5-netcdf4/serial/static/inteloneapi-2022.1.2/01": "",
+          ". ssmuse-sh -x eccc/cmd/cmds/ext/20220331": "",
+          "export PATH=${PATH}:${CCCMA_CONDA_PATH}": ""
+        }
+      },
+      "sequencers": [
+        "maestro",
+        "iss"
+      ],
+      "default_sequencing_suffix": "hall6",
+      "canam_rtd_staging_dir": "/space/hall6/sitestore/eccc/crd/ccrn/rtd_files/canam",
+      "cannemo_rtd_staging_dir": "/space/hall6/sitestore/eccc/crd/ccrn/rtd_files/cannemo",
+      "ncconv_env_setup_command": "source activate ${CCCMA_CONDA_ENV_PATH}/py2_cmor_v1",
+      "input_file_database": "/space/hall6/sitestore/eccc/crd/ccrn/forcing/databases/datapath.db",
+      "scratch_dir": "/space/hall6/sitestore/eccc/crd/ccrn/ccrn_tmp/${USER}",
+      "storage_dir": "/space/hall6/sitestore/eccc/crd/ccrn/users/${USER}",
+      "batch_commands": {
+        "scheduler": "pbs",
+        "mpi_exec": "mpirun"
+      }
+    }
+  },
+  "compiler": {
+    "name": "intel-u2",
+    "parameters": {
+      "description": "Intel compiler settings on U2 platform",
+      "implementation": "intel",
+      "fortran": {
+        "FC": "mpif90",
+        "LD": "mpif90",
+        "FFLAGS": {
+          "DEFAULT": [
+            "-traceback",
+            "-fpp",
+            "-D_IMPI_=4",
+            "-Qoption,link,--noinhibit-exec",
+            "-list",
+            "-convert big_endian",
+            "-threads",
+            "-DIntelFTN",
+            "-qmkl",
+            "-static-intel",
+            "-assume buffered_stdout,protect_parens"
+          ],
+          "DEFAULT_NEMO": [
+            "-traceback",
+            "-fpp",
+            "-D_IMPI_=4",
+            "-Qoption,link,--noinhibit-exec",
+            "-list",
+            "-convert big_endian",
+            "-threads",
+            "-DIntelFTN",
+            "-qmkl",
+            "-r8",
+            "-O2",
+            "-mp1",
+            "-align array64byte"
+          ],
+          "64BIT_REAL": [
+            "-r8 -mcmodel=medium -shared-intel"
+          ],
+          "64BIT_INT": [
+            "-i8 -mcmodel=medium -shared-intel"
+          ],
+          "64BIT": [
+            "-r8 -i8 -mcmodel=medium -shared-intel"
+          ],
+          "OPENMP": [
+            "-qopenmp"
+          ],
+          "OPT": [
+            "-O2 -mp1 -align array64byte",
+            "-O2 -mp1 -xCORE-AVX512 -align array64byte"
+          ],
+          "REPRO": [
+            "-O2 -fp-model precise"
+          ],
+          "DEBUG": [
+            "-O0 -g"
+          ],
+          "FLOAT_CONTROL": [
+            "-mp1 -fp-model strict"
+          ],
+          "MOD": [
+            "-module"
+          ],
+          "CPP": [
+            "-fpp"
+          ],
+          "NETCDF": [
+            "-I/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.4.5-inteloneapi-2022.1.2-serial-static_rhel-8-amd64-64/include"
+          ],
+          "MPI": [],
+          "STATIC": [
+            "-static-intel"
+          ],
+          "PIC": [
+            "-fpic"
+          ],
+          "INCLUDE_DEFAULT": [
+            "-I."
+          ],
+          "INCLUDE_ESMF": [
+            "-I/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/mod -I/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/include"
+          ]
+        },
+        "LDFLAGS": {
+          "DEFAULT": [
+            "-mkl"
+          ],
+          "OPENMP": [
+            "-qopenmp"
+          ],
+          "ESMF": [
+            "-L/home/scrd102/cccma_libs/esmf/ESMF_8_1_1/lib -lesmf"
+          ],
+          "NETCDF": [
+            "-L/fs/ssm/main/opt/hdf5-netcdf4/master/netcdf-fortran_4.4.5-inteloneapi-2022.1.2-serial-static_rhel-8-amd64-64/lib -lnetcdff -lnetcdf -lnetcdf -lhdf5_hl -lhdf5 -lsz -lz -lcurl -lm"
+          ]
+        }
+      },
+      "c": {
+        "CC": "cc",
+        "CFLAGS": []
+      },
+      "inherits_from": "intel-base"
+    }
+  },
+  "postproc": {
+    "parameters": {
+      "inherits_from": [
+        "postproc_agcm",
+        "postproc_ocean-lev-1"
+      ],
+      "with_postprocessing": 1,
+      "float1": "on",
+      "netcdf_conversion": {
+        "with_netcdf_conv": "1",
+        "variant_label": "r1${variant_id}",
+        "override_source_id": "",
+        "override_activity_id": "",
+        "override_experiment_id": "",
+        "override_subexperiment_id": "",
+        "add_cccma_vars": "0",
+        "with_dump_nc": 0,
+        "with_del_nc": 0,
+        "ncconv_commit": "",
+        "ncconv_exptab_src": "${SRC_PATH}/CCCma_tools/data_conv/ncconv/tables/experiment_table_template.txt",
+        "ncconv_exptab_commit": "",
+        "ncconv_exptab": "${WRK_DIR}/config/netcdf_conv/experiments_table/experiments.txt",
+        "ncconv_user_table": "cccma_user_input.json",
+        "ncconv_override_license": "^.*$",
+        "ncconv_conv_project": "CMIP6",
+        "ncconv_tabs2conv": "fx Ofx Efx IfxAnt IfxGre 3hr 6hrLev 6hrPlev 6hrPlevPt AERday AERhr AERmon AERmonZ Amon CF3hr CFday CFmon CFsubhr day | E1hr E3hr E3hrPt Eday EdayZ Emon EmonZ Eyr ImonAnt ImonGre LImon Lmon Oclim Oday Omon Oyr SIday SImon",
+        "keep_vartab_pairs": ""
+      },
+      "runtime_diagnostics": {
+        "with_rtd": 1,
+        "rtd_xtrachem": "on",
+        "rtd_ssvars": "off",
+        "rtd_sstrac": "off",
+        "keep_old_rtdiag": "off",
+        "with_rtd_cpl": 0,
+        "year_rtdiag_start": "${run_start_year}",
+        "month_rtdiag_start": "${run_start_month}",
+        "with_rtd_nemo": 1,
+        "nemo_physical_rtd_exe": "nemo_physical_rtd.exe",
+        "nemo_ice_rtd_exe": "nemo_ice_rtd.exe",
+        "nemo_carbon_rtd_exe": "nemo_carbon-cmoc_rtd.exe"
+      },
+      "file_handling": {
+        "with_delhist": 1,
+        "with_del_tiled_hist": 1,
+        "with_dump_hist": 0,
+        "with_dump_rs": 1,
+        "with_load_hist": 0,
+        "with_load_rs": 0,
+        "with_delrs": 1,
+        "with_deldiag": 1,
+        "with_load_diag": 0,
+        "with_dump_tser": 0,
+        "with_del_tser": 1,
+        "with_load_tser": 0,
+        "with_dump_diag": 0,
+        "tser_load_vars": "",
+        "keep_old_rtdiag": "off",
+        "canesm_dump_nc_short_term": "on",
+        "canesm_dump_hist_short_term": "on",
+        "canesm_dump_histRS_short_term": "on",
+        "hpcarc_user": "unknown",
+        "canesm_dump_diag_short_term": "on",
+        "canesm_dump_tser_short_term": "on",
+        "hpcarchive_checksum": "off",
+        "mdeleteHIST_leave_last_mon": "off",
+        "mdeleteRS_leave_last_mon": "on",
+        "mdeleteDIAG_leave_last_mon": "off",
+        "mdeleteTILEDHIST_leave_last_mon": "off",
+        "lists": {
+          "canesm_dump_histRS_prefix": [
+            "rs"
+          ],
+          "canesm_dump_histRS_suffix_list_common": [
+            "env+months_ab"
+          ],
+          "canesm_dump_histRS0_prefix": [
+            "rs"
+          ],
+          "canesm_dump_histRS0_suffix_list_common": [
+            "$canesm_dump_histRS_suffix_list_common"
+          ],
+          "canesm_dump_hist_prefix": [
+            "mc"
+          ],
+          "canesm_dump_hist_suffix_list_common": [
+            ""
+          ],
+          "canesm_dump_diag_suffix_list_common": [
+            ""
+          ],
+          "canesm_load_histRS_prefix": [
+            "$canesm_dump_histRS_prefix"
+          ],
+          "canesm_load_histRS_suffix_list_common": [
+            "$canesm_dump_histRS_suffix_list_common"
+          ],
+          "canesm_load_histRS0_prefix": [
+            "$canesm_dump_histRS0_prefix"
+          ],
+          "canesm_load_histRS0_suffix_list_common": [
+            "$canesm_dump_histRS0_suffix_list_common"
+          ],
+          "canesm_load_hist_prefix": [
+            "$canesm_dump_hist_prefix"
+          ],
+          "canesm_load_hist_suffix_list_common": [
+            "$canesm_dump_hist_suffix_list_common"
+          ],
+          "mdeleteHIST_suffix_list_common": [
+            ""
+          ],
+          "mdeleteTILEDHIST_suffix_list_common": [
+            ""
+          ],
+          "mdeleteRS_suffix_list_common": [
+            "env"
+          ],
+          "mdeleteDIAG_suffix_list_common": [
+            ""
+          ],
+          "mdeleteDIAG_prefix_list": [
+            "dc"
+          ],
+          "canesm_dump_histRS_suffix_list_ocean": [
+            "nemors+months_rs"
+          ],
+          "canesm_dump_histRS0_suffix_list_ocean": [
+            "$canesm_dump_histRS_suffix_list_ocean"
+          ],
+          "canesm_dump_hist_suffix_list_ocean": [
+            "1m_grid_t.nc+months_gs",
+            "1m_grid_u.nc+months_gs",
+            "1m_grid_v.nc+months_gs",
+            "1m_grid_w.nc+months_gs",
+            "1m_icemod.nc+months_gs",
+            "1m_ptrc_t.nc+months_gs",
+            "1m_diad_t.nc+months_gs",
+            "mesh_mask.nc+months_gs",
+            "1m_grid_t_ar6.nc+months_gs",
+            "1m_grid_u_ar6.nc+months_gs",
+            "1m_grid_v_ar6.nc+months_gs",
+            "1m_grid_w_ar6.nc+months_gs",
+            "1m_scalar_ar6.nc+months_gs",
+            "1d_grid_t_ar6.nc+months_gs",
+            "1d_grid_u_ar6.nc+months_gs",
+            "1d_grid_v_ar6.nc+months_gs",
+            "1d_icemod.nc+months_gs",
+            "1d_diaptr.nc+months_gs",
+            "1y_grid_t_ar6.nc+months_gs",
+            "3h_grid_t_ar6.nc+months_gs"
+          ],
+          "canesm_dump_diag_suffix_list_ocean": [
+            ""
+          ],
+          "canesm_load_histRS_suffix_list_ocean": [
+            "$canesm_dump_histRS_suffix_list_ocean"
+          ],
+          "canesm_load_histRS0_suffix_list_ocean": [
+            "$canesm_dump_histRS0_suffix_list_ocean"
+          ],
+          "canesm_load_hist_suffix_list_ocean": [
+            "$canesm_dump_hist_suffix_list_ocean"
+          ],
+          "nemo_rbld_hist_file_suffix_list": [
+            "1m_grid_T",
+            "1m_grid_U",
+            "1m_grid_V",
+            "1m_grid_W",
+            "1m_icemod",
+            "1m_ptrc_T",
+            "1m_diad_T",
+            "1m_grid_T_ar6",
+            "1m_grid_U_ar6",
+            "1m_grid_V_ar6",
+            "1m_grid_W_ar6",
+            "1d_grid_T_ar6",
+            "1d_grid_U_ar6",
+            "1d_grid_V_ar6",
+            "1d_icemod",
+            "1d_diaptr",
+            "1y_grid_T_ar6",
+            "3h_grid_T_ar6"
+          ],
+          "nemo_diag_file_suffix_list": [
+            "1m_grid_t",
+            "1m_grid_u",
+            "1m_grid_v",
+            "1m_grid_w",
+            "1m_icemod",
+            "1m_ptrc_t",
+            "1m_diad_t",
+            "1m_grid_t_ar6",
+            "1m_grid_u_ar6",
+            "1m_grid_v_ar6",
+            "1m_grid_w_ar6",
+            "1d_grid_t_ar6",
+            "1d_grid_u_ar6",
+            "1d_grid_v_ar6",
+            "1d_icemod",
+            "1d_diaptr",
+            "3h_grid_t_ar6",
+            "1m_scalar_ar6"
+          ],
+          "nemo_diag_file_1y_suffix_list": [
+            "1y_grid_t_ar6"
+          ],
+          "mdeleteHIST_suffix_list_ocean": [
+            "1m_grid_t.nc",
+            "1m_grid_u.nc",
+            "1m_grid_v.nc",
+            "1m_grid_w.nc",
+            "1m_icemod.nc",
+            "1m_ptrc_t.nc",
+            "1m_diad_t.nc",
+            "mesh_mask.nc",
+            "1m_grid_t_ar6.nc",
+            "1m_grid_u_ar6.nc",
+            "1m_grid_v_ar6.nc",
+            "1m_grid_w_ar6.nc",
+            "1m_scalar_ar6.nc",
+            "1d_grid_t_ar6.nc",
+            "1d_grid_u_ar6.nc",
+            "1d_grid_v_ar6.nc",
+            "1d_icemod.nc",
+            "1d_diaptr.nc",
+            "1y_grid_t_ar6.nc",
+            "3h_grid_t_ar6.nc"
+          ],
+          "mdeleteTILEDHIST_suffix_list_ocean": [
+            "$nemo_rbld_hist_file_suffix_list",
+            "mesh_mask"
+          ],
+          "mdeleteRS_suffix_list_ocean": [
+            "nemors",
+            "tiled_nemors",
+            "ocn_stdout_stderr",
+            "ocean_output"
+          ],
+          "mdeleteDIAG_suffix_list_ocean": [
+            ""
+          ],
+          "canesm_dump_histRS_suffix_list_agcm": [
+            "agcmrs+months_rs",
+            "cplrs+months_rs"
+          ],
+          "canesm_dump_histRS0_suffix_list_agcm": [
+            "$canesm_dump_histRS_suffix_list_agcm"
+          ],
+          "canesm_dump_hist_suffix_list_agcm": [
+            "gs",
+            "ss",
+            "3h",
+            "tm",
+            "cplhist.nc+months_gs"
+          ],
+          "canesm_dump_diag_suffix_list_agcm": [
+            "gp",
+            "xp",
+            "zp",
+            "tp",
+            "dd",
+            "dp",
+            "6h",
+            "1h",
+            "dx"
+          ],
+          "canesm_load_histRS_suffix_list_agcm": [
+            "$canesm_dump_histRS_suffix_list_agcm"
+          ],
+          "canesm_load_histRS0_suffix_list_agcm": [
+            "$canesm_dump_histRS0_suffix_list_agcm"
+          ],
+          "canesm_load_hist_suffix_list_agcm": [
+            "$canesm_dump_hist_suffix_list_agcm"
+          ],
+          "mdeleteHIST_suffix_list_agcm": [
+            "gs",
+            "ss",
+            "3h",
+            "tm",
+            "cplhist.nc"
+          ],
+          "mdeleteTILEDHIST_suffix_list_agcm": [
+            "gcm",
+            "inv",
+            "3hr",
+            "ctm",
+            "tnd",
+            "sit"
+          ],
+          "mdeleteRS_suffix_list_agcm": [
+            "rs",
+            "ts",
+            "agcmrs",
+            "cplrs",
+            "cplrs.tar",
+            "tracers_info",
+            "agcm_stdout_stderr",
+            "cpl_stdout_stderr"
+          ],
+          "mdeleteDIAG_suffix_list_agcm": [
+            "gp",
+            "zp",
+            "tp",
+            "dd",
+            "dp",
+            "6h",
+            "1h",
+            "dx",
+            "xp"
+          ]
+        }
+      },
+      "nemo_diagnostics": {
+        "output_level": 1,
+        "with_rbld_nemo": 1,
+        "canesm_nemo_rbld_save_hist": "1",
+        "canesm_nemo_rbld1st_save_hist": "0",
+        "with_nemo_diag": 1,
+        "with_nemo_bgc_diag": 1,
+        "nemo_calc_diag": 1
+      },
+      "canam_diagnostics": {
+        "with_diag": 1,
+        "with_dpar": 0,
+        "with_gcmpak": 1,
+        "with_time_series": 1,
+        "diag2ts_prefix_list": "dc:mc",
+        "diag2ts_suffix_list": "gp zp tp dd dp 6h 1h dx:3h",
+        "agcm_diag_parallel": 1,
+        "parallel_io": "on",
+        "diag_basefile": "canesm_diag_parallel",
+        "diag_uxxx": "dc",
+        "AWK": "awk",
+        "canesm_diag_decks": "delmodinfo.dk gpintstat2.dk gsstats7.dk xstats5.dk xtrachem.dk xtraconv2.dk effrdsrbc1.dk aodpth_volc1.dk lakestats.dk sfctile.dk xtradust_bulk.dk tmstats.dk daily_cmip6.dk epflux_cmip6.dk gwdiag_cmip6.dk cosp4_monthly.dk cleanall.dk",
+        "year_offset": 0,
+        "nsavesgw_per_day": "   4",
+        "nbands": "0",
+        "daily_cmip6_tiers": "1 2",
+        "trac": " BCO  BCY  OCO  OCY  SSA  SSC  DUA  DUC  DMS  SO2  SO4  CO2",
+        "stat2nd": "off",
+        "datatype": "specsig",
+        "gcmtsav": "on",
+        "gcm2plus": "on",
+        "wxstats": "on",
+        "splitfiles": "on",
+        "vorstat": "on",
+        "gssave": "off",
+        "spsave": "off",
+        "gpxsave": "off",
+        "dxsave": "on",
+        "nocleanup": "off",
+        "tdfiles": "off",
+        "delt": "    900.0",
+        "lrt": "   63",
+        "lmt": "   63",
+        "typ": "    2",
+        "lon": "  128",
+        "lat": "   64",
+        "npg": "    2",
+        "issp": "   24",
+        "isgg": "   24",
+        "israd": "   12",
+        "isbeg": "   12",
+        "t1": "        1",
+        "t2": "999999999",
+        "t3": "   1",
+        "s3": "   1",
+        "r1": "        1",
+        "r2": "999999999",
+        "r3": "   1",
+        "g1": "        1",
+        "g2": "999999999",
+        "g3": "   1",
+        "a1": "        1",
+        "a2": "999999999",
+        "a3": "   1",
+        "lml": "  995",
+        "d": "B",
+        "lay": "    2",
+        "coord": " ET15",
+        "topsig": "-1.00",
+        "plid": "      50.0",
+        "m01": "  012",
+        "plv": "   44",
+        "p01": "-0100",
+        "p02": "-0150",
+        "p03": "-0200",
+        "p04": "-0300",
+        "p05": "-0500",
+        "p06": "-0700",
+        "p07": "   10",
+        "p08": "   15",
+        "p09": "   20",
+        "p10": "   30",
+        "p11": "   50",
+        "p12": "   70",
+        "p13": "   80",
+        "p14": "   90",
+        "p15": "  100",
+        "p16": "  115",
+        "p17": "  125",
+        "p18": "  130",
+        "p19": "  150",
+        "p20": "  170",
+        "p21": "  175",
+        "p22": "  200",
+        "p23": "  225",
+        "p24": "  250",
+        "p25": "  300",
+        "p26": "  350",
+        "p27": "  400",
+        "p28": "  450",
+        "p29": "  500",
+        "p30": "  550",
+        "p31": "  600",
+        "p32": "  650",
+        "p33": "  700",
+        "p34": "  750",
+        "p35": "  775",
+        "p36": "  800",
+        "p37": "  825",
+        "p38": "  850",
+        "p39": "  875",
+        "p40": "  900",
+        "p41": "  925",
+        "p42": "  950",
+        "p43": "  975",
+        "p44": " 1000",
+        "p45": "     ",
+        "p46": "     ",
+        "p47": "     ",
+        "p48": "     ",
+        "p49": "     ",
+        "p50": "     "
+      }
+    }
+  },
+  "setup_params": {
+    "parameters": {
+      "model_name": "canesm51_p1",
+      "experiment_name": "cmip6-piControl",
+      "machine_name": null,
+      "compiler_name": null,
+      "sequencer_name": "maestro",
+      "flow_name": null,
+      "postproc_profile": null,
+      "runid": "imsi-test",
+      "work_dir": "/fs/site5/eccc/crd/ccrn/users/sts000/CanESM_runs/imsi-test",
+      "source_path": "/fs/site5/eccc/crd/ccrn/users/sts000/CanESM_runs/imsi-test/src",
+      "source_repo": "https://gitlab.science.gc.ca/CanESM/CanESM5.git",
+      "source_version": "imsi-integration",
+      "run_config_path": "/fs/site5/eccc/crd/ccrn/users/sts000/CanESM_runs/imsi-test/config",
+      "imsi_config_path": "/fs/site5/eccc/crd/ccrn/users/sts000/CanESM_runs/imsi-test/src/imsi-config",
+      "fetch_method": "clone",
+      "imsi_venv": "/fs/homeu2/eccc/crd/ccrn_shr/scrd102/cccma_libs/imsi/pyenv_3.10_imsi_v0.4.0_2025-02-17"
+    }
+  },
+  "utilities": {
+    "parameters": {
+      "files_to_extract": {
+        "save_restart_files.sh": "models/save_restart_files.sh",
+        "imsi-tmp-compile.sh": "imsi-tmp-compile.sh"
+      }
+    }
+  },
+  "sequencing": {
+    "parameters": {
+      "run_dates": {
+        "comment": "times will be filled from experiment",
+        "run_start_time": "6000",
+        "run_stop_time": "6010",
+        "run_segment_start_time": "6000",
+        "run_segment_stop_time": "6010",
+        "model_chunk_size": "P12MS",
+        "model_internal_chunk_size": "P12MS",
+        "postproc_chunk_size": "P12MS"
+      },
+      "sequencer": {
+        "supported_machines": [
+          "robert",
+          "underhill",
+          "ppp5",
+          "ppp6",
+          "hpcr-vis"
+        ],
+        "SEQ_EXP_HOME": "/fs/site5/eccc/crd/ccrn/users/sts000/CanESM_runs/imsi-test/sequencer",
+        "baseflows": {
+          "maestro_defaults_src": "/fs/site5/eccc/crd/ccrn/users/sts000/CanESM_runs/imsi-test/src/CCCma_tools/maestro-suite/default-imsi",
+          "flow_definitions": {
+            "canesm": "/fs/site5/eccc/crd/ccrn/users/sts000/CanESM_runs/imsi-test/src/CCCma_tools/maestro-suite/default-imsi/flow_definitions/canesm_flow.xml",
+            "model": "/fs/site5/eccc/crd/ccrn/users/sts000/CanESM_runs/imsi-test/src/CCCma_tools/maestro-suite/default-imsi/flow_definitions/model_flow.xml",
+            "postproc": "/fs/site5/eccc/crd/ccrn/users/sts000/CanESM_runs/imsi-test/src/CCCma_tools/maestro-suite/default-imsi/flow_definitions/esm_postproc_flow.xml"
+          }
+        },
+        "experiment.cfg": {
+          "MAESTRO_CLEAN_TMPDIRS": 1,
+          "MAESTRO_CLEANUP_LAG": 0
+        }
+      },
+      "sequencing_flow": {
+        "inherits_from": "canesm_split_job_flow",
+        "base_flow": "canesm_split_job_flow",
+        "jobs": {
+          "model_run": {
+            "jobscript": "gcmrun.sh",
+            "depends_on": "model_run",
+            "resources": {
+              "memory": "430GB",
+              "wallclock": "120",
+              "nodes": "",
+              "processors": "240",
+              "mpiprocs": "",
+              "ompthreads": "",
+              "machine": "robert",
+              "queue": "development",
+              "model_run_commands": [
+                "AGCM_COUPLER_MPI_PROCS=$((CanAM_MPIPROCS + CanCPL_MPIPROCS))",
+                "NUM_MPI_PROCS=$AGCM_COUPLER_MPI_PROCS",
+                "# now remove entries from the PBS_NODEFILE (by producing a new one)",
+                "#   that correspond to the first node such that we only have NUM_MPI_PROCS",
+                "#   available on it",
+                "for node in $(sort -u $PBS_NODEFILE); do",
+                "    for i in $(seq $NUM_MPI_PROCS); do",
+                "        echo $node >> $PWD/pbs_nodefile.$PBS_JOBID ",
+                "    done",
+                "",
+                "    # after the first node, we reset the number of mpi procs back to the",
+                "    #   allowed number",
+                "    if (( NUM_MPI_PROCS == AGCM_COUPLER_MPI_PROCS )); then",
+                "        NUM_MPI_PROCS=80",
+                "    fi",
+                "done",
+                " ",
+                "# make it so the updated node file is used",
+                "export PBS_NODEFILE=$PWD/pbs_nodefile.$PBS_JOBID",
+                "",
+                "mpirun -outfile-pattern rank.%r.oe -errfile-pattern rank.%r.oe \\",
+                "       -n ${CanAM_MPIPROCS} -env OMP_NUM_THREADS ${CanAM_OMPTHREADS} ./${CanAM_EXEC} : \\",
+                "       -n ${CanCPL_MPIPROCS} -env OMP_NUM_THREADS ${CanCPL_OMPTHREADS}  ./${CanCPL_EXEC} : \\",
+                "       -n ${CanNEMO_MPIPROCS} -env OMP_NUM_THREADS ${CanNEMO_OMPTHREADS} ./${CanNEMO_EXEC}"
+              ]
+            }
+          },
+          "rebuild_agcm_tiles": {
+            "jobscript": "gcmpak.sh",
+            "depends_on": "model_run",
+            "resources": {
+              "memory": "32GB",
+              "wallclock": "120",
+              "nodes": "",
+              "processors": "1",
+              "mpiprocs": "",
+              "ompthreads": "",
+              "machine": "ppp6",
+              "queue": "development"
+            }
+          },
+          "rebuild_ocean_tiles": {
+            "jobscript": "nemo_rebuild.sh",
+            "depends_on": "model_run",
+            "resources": {
+              "memory": "4GB",
+              "wallclock": "240",
+              "nodes": "",
+              "processors": "1",
+              "mpiprocs": "",
+              "ompthreads": "",
+              "machine": "ppp6",
+              "queue": "development"
+            }
+          },
+          "agcm_runtime_diag": {
+            "resources": {
+              "memory": "80GB",
+              "wallclock": "60",
+              "nodes": "",
+              "processors": "1",
+              "mpiprocs": "",
+              "ompthreads": "",
+              "machine": "ppp6",
+              "queue": "development"
+            }
+          },
+          "ocean_runtime_diag": {
+            "resources": {
+              "memory": "8GB",
+              "wallclock": "60",
+              "nodes": "",
+              "processors": "1",
+              "mpiprocs": "",
+              "ompthreads": "",
+              "machine": "ppp6",
+              "queue": "development"
+            }
+          },
+          "agcm_diag": {
+            "resources": {
+              "memory": "80GB",
+              "wallclock": "60",
+              "nodes": "",
+              "processors": "12",
+              "mpiprocs": "",
+              "ompthreads": "",
+              "machine": "ppp6",
+              "queue": "development"
+            }
+          },
+          "clean_loop_files": {
+            "resources": {
+              "memory": "2GB",
+              "wallclock": "60",
+              "nodes": "",
+              "processors": "1",
+              "mpiprocs": "",
+              "ompthreads": "",
+              "machine": "ppp6",
+              "queue": "development"
+            }
+          },
+          "split_agcm_files": {
+            "resources": {
+              "memory": "12GB",
+              "wallclock": "60",
+              "nodes": "",
+              "processors": "1",
+              "mpiprocs": "",
+              "ompthreads": "",
+              "machine": "ppp6",
+              "queue": "development"
+            }
+          },
+          "ocean_diag": {
+            "resources": {
+              "memory": "12GB",
+              "wallclock": "120",
+              "nodes": "",
+              "processors": "1",
+              "mpiprocs": "",
+              "ompthreads": "",
+              "machine": "ppp6",
+              "queue": "development"
+            }
+          },
+          "netcdf_conv": {
+            "resources": {
+              "memory": "8GB",
+              "wallclock": "120",
+              "nodes": "",
+              "processors": "2",
+              "mpiprocs": "",
+              "ompthreads": "",
+              "machine": "ppp6",
+              "queue": "development"
+            }
+          },
+          "archive_data": {
+            "resources": {
+              "memory": "2GB",
+              "wallclock": "180",
+              "nodes": "",
+              "processors": "1",
+              "mpiprocs": "",
+              "ompthreads": "",
+              "machine": "ppp6",
+              "queue": "development"
+            }
+          },
+          "clean_run_files": {
+            "resources": {
+              "memory": "2GB",
+              "wallclock": "60",
+              "nodes": "",
+              "processors": "1",
+              "mpiprocs": "",
+              "ompthreads": "",
+              "machine": "ppp6",
+              "queue": "development"
+            }
+          },
+          "netcdf_concat": {
+            "resources": {
+              "memory": "50GB",
+              "wallclock": "240",
+              "nodes": "",
+              "processors": "40",
+              "mpiprocs": "",
+              "ompthreads": "",
+              "machine": "ppp6",
+              "queue": "development"
+            }
+          },
+          "clean_exp_workspace": {
+            "resources": {
+              "memory": "2GB",
+              "wallclock": "30",
+              "nodes": "",
+              "processors": "1",
+              "mpiprocs": "",
+              "ompthreads": "",
+              "machine": "ppp6",
+              "queue": "development"
+            }
+          }
+        }
+      }
+    }
+  }
+}
