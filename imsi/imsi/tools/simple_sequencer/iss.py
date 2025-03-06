@@ -374,12 +374,13 @@ class IMSISimpleSequencer:
         self.timer_tracking_file = os.path.join(self.sequencer_config_dir, ".simulation.time.state")
         self.listings_dir = os.path.join(self.sequencer_config_dir, "listings")
 
-    def configure(self):
+    def configure(self, force=True):
         '''Do the on disk setup of required files'''
 
         redirect_template = self.scheduler.output_redirect      # template
 
         for job_name, job in self.flow.jobs.items():
+
             kwargs = asdict(job)
 
             # create simple header
@@ -412,7 +413,7 @@ class IMSISimpleSequencer:
             cm.init_tracking_file(chunk_file=job.sequencing_dates_file,
                       tracking_file=self.timer_tracking_file,
                       timer_name=job.timer_name,
-                      overwrite_timer=True)
+                      overwrite_timer=force)
 
     def run(self, job_name=None, init_first_job_status=True):
         """Submits the batch job to the queue.

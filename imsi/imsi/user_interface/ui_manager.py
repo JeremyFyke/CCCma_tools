@@ -92,8 +92,8 @@ def build_run_config_on_disk(
     # Do scheduler/sequencer setup
     setup_params = configuration.get_subconfig("setup_params")["parameters"]
     sequencer = create_sequencer(setup_params.get("sequencer_name"))
-    sequencer.setup(configuration)
-    sequencer.config(configuration)
+    sequencer.setup(configuration, force=force)
+    sequencer.config(configuration, force=force)
 
     # Do other config hooks (only if constraints are met as defined in current
     # config, which will be checked via call_hooks)
