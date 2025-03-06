@@ -887,7 +887,7 @@ def get_job_status_summary(job_name, tracking_dir=None):
     if tracking_dir is None:
         tracking_dir = os.getcwd()
 
-    status_filelist = glob(os.path.join(tracking_dir, f"{job_name}*.status"))
+    status_filelist = sorted(glob(os.path.join(tracking_dir, f"{job_name}*.status")))
 
     stats = {}
     error_files = []
