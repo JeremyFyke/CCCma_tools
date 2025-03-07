@@ -11,6 +11,7 @@ from typing import Optional
 from pathlib import Path
 import shutil
 import os
+import subprocess
 import re
 
 # Matches valid Git repository URLs in SSH or HTTPS format:
@@ -35,12 +36,39 @@ class InvalidSetupConfig(Exception):
     pass
 
 
+class GitRepositoryValidator(BaseModel):
+    repo_url: str
+    remote_branch: Optional[str] = None
+
+    @field_validator("repo_url", mode="after")
+    def is_valid_repo_url(url: str) -> bool:
+        """Check if a given URL is a valid Git repository."""
+        result = subprocess.run([
+                    "git", "ls-remote", "--heads", url
+                    ], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+
+        if result.returncode != 0:
+            raise InvalidSetupConfig(f"Invalid Git repository URL: '{url}'.")
+        return url
+
+    @model_validator(mode="after")
+    def is_valid_remote_branch(self):
+        """Check if a given branch exists in the remote repository."""
+        result = subprocess.run([
+                "git", "ls-remote", "--heads", self.repo_url
+                ], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        branches = [line.split()[-1].split("/")[-1] for line in result.stdout.splitlines()]
+        if self.remote_branch not in branches:
+            raise InvalidSetupConfig(f"Remote branch '{self.remote_branch}' does not exist in the repository.")
+        return self
+
+
 class ValidatedSetupOptions(BaseModel):
     """Validate setup inputs early in single location."""
 
     runid: str = Field(..., max_length=21)
-    repo: str | None
-    ver: Optional[str]
+    repo: str
+    ver: Optional[str] = None
     exp: str | None
     model: Optional[str]
     fetch_method: str
@@ -62,17 +90,6 @@ class ValidatedSetupOptions(BaseModel):
             "Examples: runid=ncs-tst-ctrl-01"
         )
 
-    @field_validator("repo")
-    def validate_git_or_path(cls, value):
-        if not value:
-            return value
-
-        if not Path(value).exists() and not GIT_URL_PATTERN.match(value):
-            raise InvalidSetupConfig(
-                f"Check that the repository or path exists : {value}"
-            )
-        else:
-            return value
 
     @field_validator("fetch_method")
     def validate_fetch_method(cls, value):
@@ -87,16 +104,32 @@ class ValidatedSetupOptions(BaseModel):
     def error_if_version_unused(self):
         if self.fetch_method == "clone" and self.ver is None:
             raise InvalidSetupConfig(
-                f"\n\n**ERROR**: When --fetch_method is clone, --ver must be specified."
+                "\n\n**ERROR**: When --fetch_method is clone, --ver must be specified."
             )
         return self
+
 
     @model_validator(mode="after")
     def error_if_version_used(self):
         if self.fetch_method in ["copy", "link"] and self.ver is not None:
             raise InvalidSetupConfig(
-                f"\n\n**ERROR**: When --fetch_method is copy or link, --ver cannot be specified."
+                "\n\n**ERROR**: When --fetch_method is copy or link, --ver cannot be specified."
             )
+        return self
+
+    @field_validator("repo")
+    def validate_git_or_path(cls, value):
+        if not Path(value).exists() and not GIT_URL_PATTERN.match(value):
+            raise InvalidSetupConfig(
+                f"Check that the repository or path exists: {value}. Ensure remote patterns match: git@<remote>:<project>/<repo> or is a valid URL if using https."
+            )
+        else:
+            return value    
+
+    @model_validator(mode="after")
+    def error_if_bad_git(self):
+        if self.fetch_method == "clone":
+            GitRepositoryValidator(repo_url=self.repo, remote_branch=self.ver)
         return self
 
 
@@ -126,7 +159,8 @@ def setup_run(setup_args: ValidatedSetupOptions, force: bool = False):
 
     overwrite_or_abort(setup_args.runid, force)
 
-    # TODO: TIU but it's a workaround to the known issue
+    # TODO: TIU but it's a workaround to the known issue: 
+    # serial setup commands leave users in a subdir of the repo in the setup dir
     original_cwd = os.getcwd()
 
     Path(setup_args.runid).mkdir(parents=True, exist_ok=True)

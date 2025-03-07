@@ -12,6 +12,7 @@ IMSI documentation
    modules
    ensemble
    developing_imsi
+   config_breaking_changes
 
 
 Indices and tables
