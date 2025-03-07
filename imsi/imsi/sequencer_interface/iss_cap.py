@@ -24,7 +24,6 @@ class IMSISimpleSequencerInterface(Sequencer):
         work_dir = configuration.get_unique_key_value('work_dir')
         if not os.path.isdir(work_dir):
             raise FileExistsError(f'The run working directory at {work_dir} does not exist')
-        os.chdir(work_dir)
 
         sequencer_dir = configuration.get_unique_key_value('sequencer_dir')
         if not os.path.isdir(sequencer_dir):
@@ -43,7 +42,6 @@ class IMSISimpleSequencerInterface(Sequencer):
         sequencer_dir = configuration.get_unique_key_value('sequencer_dir')
         if not os.path.isdir(sequencer_dir):
             os.mkdir(sequencer_dir)
-        os.chdir(sequencer_dir)
 
         # Creates scheduler and SSS sequencer/job objects
         scheduler = create_scheduler(configuration.get_unique_key_value('scheduler'))
