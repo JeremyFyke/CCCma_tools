@@ -17,7 +17,7 @@ def process_model_config_files(component: str, component_config: dict,
     if not component_config:
         return
 
-    os.chdir(os.path.join(run_config_path, component))
+    config_path = os.path.join(run_config_path, component)
 
     # For backwards compatibility
     if file_type == 'cpp_defs':
@@ -25,15 +25,18 @@ def process_model_config_files(component: str, component_config: dict,
     else:
         dirname=file_type
 
-    os.makedirs(dirname, exist_ok=True)
+    os.makedirs(os.path.join(config_path, dirname), exist_ok=True)
     # There is a bit of configuration by convention here.
     if component_config and "config_dir" in component_config:
         component_config_path = os.path.join(imsi_config_path, 'models', component_config['config_dir'])
 
     if file_type in component_config:
         for file_name, file_content in component_config[file_type].items():
-            ref_file_path = os.path.join(component_config_path, file_name)
-            target_file_path = os.path.join(dirname, os.path.basename(file_name))
+            ref_file_path = os.path.abspath(os.path.join(component_config_path, file_name))
+            if not os.path.exists(ref_file_path):
+                raise FileNotFoundError(f"Can't find template file {file_name} in {component_config_path}")
+
+            target_file_path = os.path.join(config_path, dirname, os.path.basename(file_name))
 
             if file_content:
                 print(f"Updating {file_type}: {file_name}")
