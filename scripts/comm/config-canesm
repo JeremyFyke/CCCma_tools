@@ -254,6 +254,9 @@ function config_agcm_canam_settings(){
     gas_chem=$gaschem
     mod_nl canam_settings with_solvar     \
                           gas_chem        \
+                          lightning       \
+                          ctem_fire       \
+                          cffeps_plume    \
                           mam             \
                           co2_mult        \
                           co2_1ppy        \
