@@ -327,18 +327,21 @@ def compile_model_execs(args):
         raise FileNotFoundError(
             f"Could not find the run working directory at: {work_dir}"
         )
-    os.chdir(work_dir)
 
-    if not os.path.exists("./imsi-tmp-compile.sh"):
+    comp_script_basename = 'imsi-tmp-compile.sh'
+    comp_script = os.path.join(work_dir, comp_script_basename)
+
+
+    if not os.path.exists(comp_script):
         raise FileNotFoundError(
-            f"Could not find compilation file: ./imsi-tmp-compile.sh"
+            f"Could not find compilation file {comp_script_basename} at: {work_dir}"
         )
-    compile_task = subprocess.Popen(["./imsi-tmp-compile.sh"]+list(args))
+    compile_task = subprocess.Popen([os.path.join('.', comp_script_basename)] + list(args), cwd=work_dir)
     compile_task.wait()
     streamdata = compile_task.communicate()[0]
     rc = compile_task.returncode
     if rc != 0:
-        raise ValueError("Error: Compiling failed with imsi-tmp-compile")
+        raise ValueError(f"Error: Compiling failed with {comp_script}")
 
 
 def submit_run():
