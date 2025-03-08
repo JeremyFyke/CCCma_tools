@@ -75,6 +75,13 @@ def add_atmos_forcing_preamble(component_config, script_content):
     script_content.append("fyl=`expr ${fy} - '(' '(' ${yearca} - 1 ')' / ${yd} ')' \* ${yd}`")
     script_content.append("forcing_year=`expr ${fyl} | awk  '{printf \"%04d\",$1}'`")
 
+def add_ocean_forcing_preamble(component_config, script_content):
+    #AMIP in v6 requires a specification of the ocean surface forcing files
+    #we add some logic to make sure imsi_get_input_files.sh pulls the correct ones
+    script_content.append("yearc_m1=`expr ${job_start_year} - 1 | awk  '{printf \"%04d\",$1}'`")
+    script_content.append("yearc=`expr ${job_start_year} | awk  '{printf \"%04d\",$1}'`")
+    script_content.append("yearc_p1=`expr ${job_start_year} + 1 | awk  '{printf \"%04d\",$1}'`")
+
 def generate_input_script_content(component_dict: dict, shell_config: dict) -> List[str]:
     """Generate content for the input files script (to be called at runtime with access' etc)"""
     script_content = ["# Imsi created input file", "# Obtain executables and namelists"]
@@ -98,6 +105,8 @@ def generate_input_script_content(component_dict: dict, shell_config: dict) -> L
             if 'forcing' in component_config:
                 if 'atmos_forcing' in component_config['forcing']:
                     add_atmos_forcing_preamble(component_config, script_content)
+                if 'ocean_forcing' in component_config['forcing']:
+                    add_ocean_forcing_preamble(component_config, script_content)
 
             # Obtain files listed in component 'input_files' config
             if 'input_files' in component_config:
