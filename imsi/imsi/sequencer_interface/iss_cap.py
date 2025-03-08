@@ -94,6 +94,9 @@ class IMSISimpleSequencerInterface(Sequencer):
         shell_sequencer = iss.IMSISimpleSequencer.load_from_json(os.path.join(sequencer_dir, '.iss.json'))
         shell_sequencer.run()
 
+    def status(self, configuration: Configuration, setup_params: dict):
+        raise NotImplementedError("status command not implemented for IMSISimpleSequencerInterface")
+
 def create_shell_sequencer(configuration: Configuration, scheduler: Scheduler=None):
     '''Create a IMSISimpleSequencer instance from a Configuration and Scheduler'''
 
