@@ -15,7 +15,7 @@ import os
 import subprocess
 from collections import OrderedDict
 
-def recursive_clone(repo_address, local_name, ver):
+def recursive_clone(repo_address, local_name, ver, path=None):
     """
     Clone a git repository recursively, and consistently
     checkout a specified version across all submodules.
@@ -27,13 +27,19 @@ def recursive_clone(repo_address, local_name, ver):
             The name to use for the on disk code
         ver : str
             The reference to checkout
+        path : str, None
+            Path of where to clone the repo, path/local_name. If None, cwd used.
     """
-    cwd = os.getcwd()
-    gitout = subprocess.run(["git", "clone", "--recursive", repo_address, local_name])
-    os.chdir(local_name)
-    gitout = subprocess.run(["git", "checkout", "--recurse-submodules", ver])
-    gitout = subprocess.run(["git", "submodule", "update", "--recursive", "--init", "--checkout"])
-    os.chdir(cwd)
+    if path is None:
+        path = os.getcwd()
+    local_name_path = os.path.join(path, local_name)
+
+    # for clone: passing local_name instead of '.' with cwd set,
+    # thus local_folder_path is not created in this function
+    subprocess.run(["git", "clone", "--recursive", repo_address, local_name], cwd=path)
+    subprocess.run(["git", "checkout", "--recurse-submodules", ver], cwd=local_name_path)
+    subprocess.run(["git", "submodule", "update", "--recursive", "--init", "--checkout"], cwd=local_name_path)
+
 
 def clone(repo_address, local_name, ver=None, recursive=True):
     """
