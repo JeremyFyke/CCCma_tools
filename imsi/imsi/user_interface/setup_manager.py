@@ -124,7 +124,7 @@ class ValidatedSetupOptions(BaseModel):
                 f"Check that the repository or path exists: {value}. Ensure remote patterns match: git@<remote>:<project>/<repo> or is a valid URL if using https."
             )
         else:
-            return value    
+            return value
 
     @model_validator(mode="after")
     def error_if_bad_git(self):
@@ -159,37 +159,30 @@ def setup_run(setup_args: ValidatedSetupOptions, force: bool = False):
 
     overwrite_or_abort(setup_args.runid, force)
 
-    # TODO: TIU but it's a workaround to the known issue: 
-    # serial setup commands leave users in a subdir of the repo in the setup dir
-    original_cwd = os.getcwd()
-
-    Path(setup_args.runid).mkdir(parents=True, exist_ok=True)
-    os.chdir(
-        setup_args.runid
-    )  # TODO: remove anywhere in imsi where the directory is changed like this
-
-    cwd = Path.cwd()
+    work_dir = Path(setup_args.runid).resolve()
+    work_dir.mkdir(parents=True, exist_ok=True)
 
     # Clone, soft link or copy the source code
     super_repo_source = "src"
+    src_dir = work_dir / super_repo_source
+
     if setup_args.fetch_method == "clone":
         print(f"Cloning {setup_args.ver} from {setup_args.repo} for {setup_args.runid}")
-        git_tools.recursive_clone(setup_args.repo, super_repo_source, setup_args.ver)
+        git_tools.recursive_clone(setup_args.repo, super_repo_source, setup_args.ver, path=work_dir)
     elif setup_args.fetch_method == "link":
         print(f"Soft linking source from {setup_args.repo} for {setup_args.runid}")
-        os.symlink(setup_args.repo, super_repo_source)
+        os.symlink(setup_args.repo, src_dir)
     elif setup_args.fetch_method == "copy":
         print(f"Copying source from {setup_args.repo} for {setup_args.runid}")
         shutil.copytree(
-            setup_args.repo,
-            super_repo_source,
+            setup_args.repo,  # src
+            src_dir,          # dst
             symlinks=True,
             ignore_dangling_symlinks=True,
         )
 
-    src_dir = Path.cwd() / super_repo_source
     imsi_config_path = (
-        Path(src_dir) / "imsi-config"
+        src_dir / "imsi-config"
     )  # Requirement that imsi-config appears at the highest setup_args.repo level of a supported setup_args.model setup_args.repo.
     if not imsi_config_path.exists():
         raise ValueError(
@@ -198,9 +191,6 @@ def setup_run(setup_args: ValidatedSetupOptions, force: bool = False):
     validate_version_reqs(imsi_config_path)
 
     imsi_venv = get_active_venv()
-    os.chdir(
-        cwd
-    )  # TODO: remove anywhere in imsi where the directory is changed like this
 
     setup_params = {
         "model_name": setup_args.model,  # user input
@@ -208,13 +198,13 @@ def setup_run(setup_args: ValidatedSetupOptions, force: bool = False):
         "machine_name": setup_args.machine,  # user input - optional
         "compiler_name": setup_args.compiler,  # user input - optional
         "runid": setup_args.runid,
-        "work_dir": str(cwd),  # implicitly set by user
+        "work_dir": str(work_dir),  # implicitly set by user
         "source_path": str(
             src_dir
         ),  # Make settable in upstream imsi (machine) config? and/or at cmd line?
         "source_repo": setup_args.repo,  # about tracking, but not so used
         "source_version": setup_args.ver,  # "
-        "run_config_path": str(Path.cwd() / "config"),  # convention. Make settable?
+        "run_config_path": str(work_dir / "config"),  # convention. Make settable?
         "imsi_config_path": str(imsi_config_path),  # convention. Make settable?
         "fetch_method": setup_args.fetch_method,
         "sequencer_name": setup_args.seq,
@@ -227,14 +217,10 @@ def setup_run(setup_args: ValidatedSetupOptions, force: bool = False):
     # could in theory come from within the repo, ala current setup/adv-setup. Not sure how to manage
     # that in the context of python packaging though!
     configuration, db = create_imsi_configuration(imsi_config_path, setup_params)
+
     build_run_config_on_disk(configuration, db)
     print(
         f"\nIMSI setup complete. You can now: \n\n\t\t cd {setup_args.runid} \n"
         f"to continue with configuration/compilation/submission, see:\n\t\t imsi -h"
     )
 
-    # the expected result should be that at the end of this function, we are left in the
-    # same directory that the command was called from. Not somewhere else implicictly set elsewhere in imsi
-    os.chdir(
-        original_cwd
-    )  # TODO: remove anywhere in imsi where the directory is changed like this
