@@ -40,38 +40,5 @@ def recursive_clone(repo_address, local_name, ver, path=None):
     subprocess.run(["git", "checkout", "--recurse-submodules", ver], cwd=local_name_path)
     subprocess.run(["git", "submodule", "update", "--recursive", "--init", "--checkout"], cwd=local_name_path)
 
-
-def clone(repo_address, local_name, ver=None, recursive=True):
-    """
-
-    ** general implementation, not functional**
-
-    Clone a git repository, optionally recursively, and consistently
-    checkout a version, across all submodules if needed.
-
-    Inputs:
-        repo_address : str
-            The address to clone from, typically a url.
-        local_name : str
-            The name to use for the on disk code
-        ver : str
-            The reference to checkout
-        recursive : boolean
-            Whether to recursively clone or not
-    """
-
-    # Trying to be smart and collect all commands in an ordered dict, to
-    # avoid repeated if branching. However, it is not clear how to mix
-    # python and os commands.
-    if recursive:
-        recursive_clone(repo_address, local_name, ver)
-    else:
-        cwd = os.getcwd()
-        gitout = subprocess.run(["git", "clone", repo_address, local_name])
-        os.chdir(local_name)
-        if ver:
-            gitout = subprocess.run(["git", "checkout", ver])
-        os.chdir(cwd)
-
 if __name__ == '__main__':
     SystemExit('Version control module not directly callable')
