@@ -2,7 +2,6 @@
     <SUBMITS sub_name="rebuild_loop" />
     <SUBMITS sub_name="diagnostics_loop" />
     <SUBMITS sub_name="wrap_up_loop" />
-    <SUBMITS sub_name="netcdf_concat" />
     <LOOP name="rebuild_loop">
         <DEPENDS_ON dep_name="/canesm/model/model_loop" index="model_loop=$((LOOP_INDEX))" local_index="rebuild_loop=$((LOOP_INDEX))" />
         <SUBMITS sub_name="rebuild_ocean_tiles" />
