@@ -51,9 +51,4 @@
         </TASK>
     </LOOP>
 
-    <TASK name="netcdf_concat">
-        <DEPENDS_ON dep_name="/canesm/model" />
-        <DEPENDS_ON dep_name="/canesm/postproc/wrap_up_loop" />
-    </TASK>
-
     </MODULE>
