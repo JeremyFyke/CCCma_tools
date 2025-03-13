@@ -15,7 +15,6 @@ from imsi.tools.disk_tools.disk_tools import clean_run
 @click.option("-d", "--data", is_flag=True, help="Set flag if you want to clean stored data")
 def clean(runid_path, setup, temp, data):
     # If no options selected by default cleans data and temp directories
-    if not temp and not setup and not data:
-        temp = True
-        data = True
+    temp, data = (True, True) if not any([temp, setup, data]) else (temp, data)
+
     clean_run(runid_path, setup, temp, data)
