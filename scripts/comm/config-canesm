@@ -381,7 +381,7 @@ function config_agcm_output_settings(){
     #   - this file is also updated in update_gem_counters (CanESM_shell_functions.sh) as the the final hour
     #       needs to be calculated via the actual job dates
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    local _settings_file="output_settings"
+    local _settings_file_pattern="output_settings"
     local _isgg_hr
     local _isbeg_hr
     local _israd_hr
@@ -402,9 +402,9 @@ function config_agcm_output_settings(){
     fi
 
     # perform replacements
-    sed -i 's/outfreq/'"${_outfreq}"'/g' ${_settings_file}
-    sed -i 's/isbeg_hr/'"${_isbeg_hr}"'/g' ${_settings_file}
-    sed -i 's/israd_hr/'"${_israd_hr}"'/g' ${_settings_file}
+    sed -i 's/outfreq/'"${_outfreq}"'/g' ${_settings_file_pattern}
+    sed -i 's/isbeg_hr/'"${_isbeg_hr}"'/g' ${_settings_file_pattern}
+    sed -i 's/israd_hr/'"${_israd_hr}"'/g' ${_settings_file_pattern}
     return 0
 }
 
