@@ -6,8 +6,6 @@
   "machine": {
     "name": "hpcr-vis",
     "parameters": {
-      "scratch_dir": "/space/hall6/sitestore/eccc/crd/ccrn/ccrn_tmp/${USER}",
-      "storage_dir": "/space/hall6/sitestore/eccc/crd/ccrn/users/${USER}"
     }
   },
   "compiler": {
