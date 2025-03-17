@@ -46,6 +46,8 @@ def check_entry_and_get_dataframe(root_module: str, entry_path: Path) -> pd.Data
     if not (entry_path / root_module).exists():
         console.print(f"[bright_red]Experiment '{entry_path.name}' for the root module '{root_module}' does not exist.[/bright_red]")
         console.print(f"Files found: {[file.name for file in files]}. Did the model submit properly?")
+        console.print("If a new experiment date folder was created after re-submitting, this error will persist until the stale directory is removed.")
+
         return None
 
     return create_maestro_dataframe(entry_path=entry_path)
@@ -143,20 +145,20 @@ def filter_df(df: pd.DataFrame) -> pd.DataFrame:
     try:
         filtered_df['job_file'] = filtered_df.apply(lambda row: row.dropna().iloc[-1], axis=1)
     except ValueError:
-        msg = """The sequencer directory tree has not been filled with status files yet. 
+        msg = """The sequencer directory tree has not been filled with any status files yet. 
         If you recently submitted a job, please wait for maestro to create the files and try again.
         """
-        print(msg)
+        raise ValueError(msg)
+    finally:
+        filtered_df['loop_number'] = filtered_df['job_file'].str.extract(r'\.\+(\d+)').fillna(-1).astype(int)
+        filtered_df['job_base'] = filtered_df['job_file'].str.extract(r'^(.*?)(?:\.\+\d+\..*)?$')
+        filtered_df['job_status'] = filtered_df['job_file'].apply(lambda x: Path(x).suffix[1:])
 
-    filtered_df['loop_number'] = filtered_df['job_file'].str.extract(r'\.\+(\d+)').fillna(-1).astype(int)
-    filtered_df['job_base'] = filtered_df['job_file'].str.extract(r'^(.*?)(?:\.\+\d+\..*)?$')
-    filtered_df['job_status'] = filtered_df['job_file'].apply(lambda x: Path(x).suffix[1:])
+        # Sort and drop duplicates
+        filtered_df = filtered_df.sort_values('loop_number', ascending=False).drop_duplicates('job_base')
+        filtered_df = filtered_df.transpose().dropna().transpose()
 
-    # Sort and drop duplicates
-    filtered_df = filtered_df.sort_values('loop_number', ascending=False).drop_duplicates('job_base')
-    filtered_df = filtered_df.transpose().dropna().transpose()
-
-    return filtered_df
+        return filtered_df
 
 
 def update_table(table: Table, exp: str, filtered_df: pd.DataFrame, color_map: Dict[str, str]) -> Table:

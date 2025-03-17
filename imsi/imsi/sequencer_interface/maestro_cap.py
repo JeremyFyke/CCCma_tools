@@ -46,6 +46,8 @@ import time
 from pathlib import Path
 import re
 from xml.etree import ElementTree
+import traceback
+
 
 from rich.console import Console
 from rich.table import Table
@@ -331,8 +333,25 @@ class MaestroSequencerInterface(Sequencer):
             "sequencing",
             "status",
         )
+
+        if not status_dir.exists():
+            try:
+                raise FileNotFoundError(
+                    f"Status directory not found at: {status_dir}. Was the run properly submitted?"
+                )
+            except FileNotFoundError:
+                traceback.print_exc(limit=1)
+                exit(1)
+
         # extract experiment folder names from status directory
         date_dirs = sorted([d for d in status_dir.iterdir() if d.is_dir() and re.match(r"^\d{14}$", d.name)])[::-1]
+
+        if len(date_dirs) == 0:
+            try:
+                raise FileNotFoundError(f"No experiment directories found in the status directory {status_dir}. Was the run properly submitted?")
+            except FileNotFoundError:
+                traceback.print_exc(limit=1)
+                exit(1)
 
         console = Console()
         legend_str = ", ".join([f"[{v}]{k}[/{v}]" for k, v in color_map.items()])
@@ -348,7 +367,7 @@ class MaestroSequencerInterface(Sequencer):
                 continue
             df = maestro_status.filter_df(df)
             # update table
-            table = maestro_status.update_table(table, date, df, color_map) 
+            table = maestro_status.update_table(table, date, df, color_map)
         panel = Panel(table, title=f"{root_module} status [{legend_str}]", border_style="cyan")
         console.print(panel)
 
