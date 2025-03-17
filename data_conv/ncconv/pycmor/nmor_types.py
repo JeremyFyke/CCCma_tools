@@ -39,6 +39,28 @@ class nmor_var( object ):
     vardata = None
     ntime = 0
 
+    def __init__(self, vardata, filename, cccvar, cmor_dims):
+        """
+        As part of the initialization set the filename, load the data, and set all the coordinate info needed
+        Inputs:
+            vardata  (xr.dataset) : The dataset containing data from a previous call to xr.open_dataset
+            filename (str)        : The filename containing this variable
+            cccvar   (str)        : The 'CCCma' name for this variable
+            cmor_dims (list)      : A list containing all the CMOR-specified dimensions
+        """
+        self.filename = filename
+        self.cccvar   = cccvar
+        self.vardata  = vardata.copy()
+        self.set_variable_coords(cmor_dims)
+
+    def __repr__(self):
+        print("has_x: {} has_y: {} has_z: {} has_t: {}".format(self.has_x, self.has_y, self.has_z, self.has_t))
+        print("depth_var: {} field_type: {} filename: {} hor_stagger: {} ver_stagger: {}".format(self.depth_var, self.field_type, self.filename, self.hor_stagger, self.ver_stagger))
+        print(self.vardata)
+
+        return "Contents of nnmor_var"
+
+
     def set_variable_coords( self, cmor_dims ):
         """
         Determine various properties of a variable given and deduce the type of field that exists
@@ -68,6 +90,8 @@ class nmor_var( object ):
 
         # Check CMOR-dims to see if this variable should have a time dimension
         self.has_t = any([True for dim in cmor_dims if 'time' in dim])
+        if self.has_t and 'time_counter' not in self.vardata.coords:
+            raise Exception(f"Time dimension specified in CMOR dims but not found in variable {self.cccvar}")
         if self.has_t: # Store the number of time variables
             self.ntime = len(self.vardata.time_counter.values)
         else: # Remove the time_counter dimension
@@ -374,25 +398,5 @@ class nmor_var( object ):
 
         # Do the same kind of conversion as self.shifted_time but for the time bounds
         self.shifted_time_bnds = cftime.date2num(
-            cftime.num2date(time_bounds, original_units, original_calendar),
-            new_units, new_calendar)
-
-    def __init__(self, vardata, filename, cccvar, cmor_dims):
-        """
-        As part of the initialization set the filename, load the data, and set all the coordinate info needed
-        Inputs:
-            vardata  (xr.dataset) : The dataset containing data from a previous call to xr.open_dataset
-            filename (str)        : The filename containing this variable
-            cccvar   (str)        : The 'CCCma' name for this variable
-            cmor_dims (list)      : A list containing all the CMOR-specified dimensions
-        """
-        self.filename = filename
-        self.cccvar   = cccvar
-        self.vardata  = vardata.copy()
-        self.set_variable_coords(cmor_dims)
-    def __repr__(self):
-        print("has_x: {} has_y: {} has_z: {} has_t: {}".format(self.has_x, self.has_y, self.has_z, self.has_t))
-        print("depth_var: {} field_type: {} filename: {} hor_stagger: {} ver_stagger: {}".format(self.depth_var, self.field_type, self.filename, self.hor_stagger, self.ver_stagger))
-        print(self.vardata)
-
-        return "Contents of nnmor_var"
+                cftime.num2date(self.vardata['time_counter_bnds'], original_units, original_calendar),
+                new_units, new_calendar)
