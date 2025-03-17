@@ -56,12 +56,11 @@ for index in $(seq 1 $inner_loop_count); do
       total_mpi_tasks=$(( total_mpi_tasks + CanAM_MPIPROCS + CanCPL_MPIPROCS ))
     fi
 
-    if [ -n ${CanNEMO_CONFIG} ]; then
-       # if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "OMIP"] || [ "${USE_SAS}" = "True" ]; then
+    if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "OMIP" ] || (( USE_SAS == 1 )); then
         source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_nemo_imsi.sh
         nemo_end_step=$(get_namelist_var nn_itend namelist_cfg) # this is required by directory packing below to know the RS to use
         total_mpi_tasks=$(( total_mpi_tasks + CanNEMO_MPIPROCS ))
-        if [[ "${CanNEMO_CONFIG}" == *"SAS"* ]]; then
+        if (( USE_SAS == 1 )); then
           ln -s  namelist_cfg namelist_sas_cfg && ln -s namelist_ref namelist_sas_ref
           ln -s time_sas.step time.step && ln -s sas.output ocean.output && ln -s timing_sas.output timing.output 
         fi
@@ -103,8 +102,7 @@ for index in $(seq 1 $inner_loop_count); do
           source ${CANESM_SRC_ROOT}/imsi-config/lib/post_canam_imsi.sh
           source ${CANESM_SRC_ROOT}/imsi-config/lib/post_cpl_imsi.sh
         fi
-        #if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "OMIP" ]; then
-        if [ -n ${CanNEMO_CONFIG} ]; then
+        if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "OMIP" ] || (( USE_SAS == 1 )); then
             source ${CANESM_SRC_ROOT}/imsi-config/lib/post_nemo_imsi.sh
         fi
 
