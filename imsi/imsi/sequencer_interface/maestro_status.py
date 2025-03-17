@@ -80,6 +80,9 @@ def create_maestro_dataframe(entry_path: Path):
                 if file.is_file():
                     leaf_files.append(file)
 
+    if len(leaf_files) == 0:
+        raise ValueError("No status files found in the sequencer directory tree.")
+
     # Split paths and normalize to the same depth
     split_paths = [list(path.parts) for path in leaf_files]
     max_depth = max(len(path) for path in split_paths)
