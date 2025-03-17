@@ -81,7 +81,7 @@ def create_maestro_dataframe(entry_path: Path):
                     leaf_files.append(file)
 
     if len(leaf_files) == 0:
-        raise ValueError("No status files found in the sequencer directory tree.")
+        raise ValueError("No status files found in the sequencer/experiment directory tree.")
 
     # Split paths and normalize to the same depth
     split_paths = [list(path.parts) for path in leaf_files]
@@ -148,8 +148,9 @@ def filter_df(df: pd.DataFrame) -> pd.DataFrame:
     try:
         filtered_df['job_file'] = filtered_df.apply(lambda row: row.dropna().iloc[-1], axis=1)
     except ValueError:
-        msg = """The sequencer directory tree has not been filled with any status files yet. 
-        If you recently submitted a job, please wait for maestro to create the files and try again.
+        msg = """The sequencer directory tree has not been filled with status files that match status patterns yet.
+        This edge case occurs when there are status files that exist in the sequencer/experiment subtree, but don't
+        match the status patterns. If you recently submitted a job, please wait for maestro to create the files and try again.
         """
         raise ValueError(msg)
     finally:
