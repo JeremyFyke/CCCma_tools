@@ -65,7 +65,7 @@ def summarize_driver_logs(runid,work_dir=os.getcwd(),dlog_prefix='pycmor-driver-
 
         # add stats to conversion summary
         for key,cnt in tabstats.items():
-            if conv_stats.has_key(key):
+            if key in conv_stats:
                 conv_stats[key] += cnt
             else:
                 conv_stats[key] = cnt

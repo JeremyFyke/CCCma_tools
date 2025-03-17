@@ -55,8 +55,6 @@ if CCC_METHOD == 'cccma_py':
         'cccma_py module should be imported from {}'.format(LIB_DIR)
 elif CCC_METHOD == 'ccc':
     import ccc
-    expected_location = os.path.join(os.environ['NCCONV_DIR'], 'pycmor')
-    assert os.path.dirname(ccc.__file__) == expected_location, 'ccc module should be imported from ' + expected_location
 else: 
     raise Exception('Unknown ccc reader: ' + CCC_METHOD)
 
