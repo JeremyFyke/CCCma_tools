@@ -109,7 +109,7 @@ class MaestroSequencerInterface(Sequencer):
         if not any([os.path.exists(f) for f in _required_structure]) or _empty:
             raise OSError("maestro sequencer folder not setup; can't continue configuration.")
 
-    def setup(self, configuration: Configuration):
+    def setup(self, configuration: Configuration, force=True):
         """Setup the maestro experiment folder."""
         # Note: this setup function currently mimics most of the
         # functionality and function structure of the CanESM system
@@ -125,9 +125,9 @@ class MaestroSequencerInterface(Sequencer):
         maestro_dst = maestro_config['SEQ_EXP_HOME']            # destination for setup
         modules_provided = exp_flow['flow_definitions'].keys()  # ie folder names
 
-        setup_maestro_from_src(maestro_src, maestro_dst, modules_provided, runid=runid)
+        setup_maestro_from_src(maestro_src, maestro_dst, modules_provided, runid=runid, force=force)
 
-    def config(self, configuration: Configuration):
+    def config(self, configuration: Configuration, **kwargs):
         """Configure maestro experiment."""
         # Note: the original config-maestro script in
         #   CCCma_tools/maestro-suite/default-config-canesm
