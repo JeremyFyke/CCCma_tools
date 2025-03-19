@@ -2,6 +2,7 @@ from imsi.config_manager import config_manager as cm
 from imsi.shell_interface import shell_interface_manager
 from imsi.utils.dict_tools import parse_vars, update, load_json
 from imsi.sequencer_interface.sequencers import create_sequencer
+from imsi.sequencer_interface.sequencers import Sequencer
 from imsi.shell_interface.config_hooks_manager import call_hooks
 from imsi import __version__
 
@@ -362,6 +363,13 @@ def save_restarts(args):
         raise FileNotFoundError(
             "Could not find the save_restart_files.sh script. Are you in the correct directory?"
         )
+
+
+def get_sequencer_status():
+    configuration = load_run_config()
+    setup_params = configuration.get_subconfig("setup_params")["parameters"]
+    sequencer = create_sequencer(setup_params.get("sequencer_name"))
+    sequencer.status(configuration, setup_params)
 
 
 # WIP

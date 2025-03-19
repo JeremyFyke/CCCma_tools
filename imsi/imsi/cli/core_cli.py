@@ -210,3 +210,10 @@ def save_restarts(args):
     uim.validate_version_reqs()
     click.echo("IMSI save restarts")
     uim.save_restarts(args)
+
+
+@click.command(help="Get sequencer status information.")
+def status():
+    force_dirs(Path("src"))
+    uim.validate_version_reqs()
+    uim.get_sequencer_status()

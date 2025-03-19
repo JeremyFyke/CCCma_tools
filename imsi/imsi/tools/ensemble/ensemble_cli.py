@@ -65,3 +65,12 @@ def submit(ctx):
     ensemble_manager.submit_ensemble(
         ensemble_config=ctx.obj["ensemble_config"], tables=ctx.obj["table"]
     )
+
+
+@ensemble.command(help="Check the status of the ensemble jobs.")
+@click.pass_context
+def status(ctx):
+    click.echo("Checking the status of the ensemble jobs.")
+    ensemble_manager.status_ensemble(
+        ensemble_config=ctx.obj["ensemble_config"], tables=ctx.obj["table"]
+    )
