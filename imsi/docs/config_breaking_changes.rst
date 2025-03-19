@@ -91,7 +91,7 @@ Configuration Breaking Changes
 
 ISO Durations and More Explicit Date Units
 """"""""""""""""""""""""""""""""""""""""""
-To help better handle durations in the ``imsi`` backend and downstream utilities, ``0.4`` now expects durations in ISO 8061 format, i.e.
+To help better handle durations in the ``imsi`` backend and downstream utilities, ``0.4`` now expects ``iso`` durations, i.e.
 
 .. code-block::
 
@@ -148,7 +148,7 @@ the diff on the file should be:
 Now its worth noting that there are likely downstream effects that your codes will need to be adapted to. Notably:
 
 * if your codes relies on internal looping of the model, within the model job, note that the file containing the internal dates is now named ``model_inner_loop_start-stop_dates`` instead of the previous ``model_execution_loop_start-stop_dates``
-* the main date variables will now adhere to the following syntax, ``YYYY-MM-DDTHH:MM:SS``, matching the ``iso861`` standard. As such, if your scripting is using these variables beyond simple comparisons, you'll need to account for the addition of the internal ``T`` as opposed to the previous space.
+* the main date variables will now adhere to the following syntax, ``YYYY-MM-DDTHH:MM:SS``, matching the ``iso861`` standard. As such, if you're scripting is using these variables beyond simple comparisons, you'll need to account for the addition of the internal ``T`` as opposed to the previous space.
 * some chunk size variables in the scripting implicitly assumed they were using months, i.e. ``POSTPROC_CHUNK_SIZE``, ``MODEL_INTERNAL_CHUNK_SIZE``, ``MODEL_CHUNK_SIZE``. These variables are now produced with ``_MONTHS`` appended to the end. As such, if your scripting uses these vars, they need to be updated.
 
 
@@ -254,155 +254,209 @@ or
          for n in $(seq ${num_model_chunks_per_post_proc}); do
              int_mon=$(( (n-1) * months_gcm + job_start_month ))
 
-.. _sequencing-job-dir:
+ISS Configuration Changes
+"""""""""""""""""""""""""
+To improve the functionality of the "imsi simple sequencer" (``iss``), there were notable updates to the ``iss`` codes between 0.3 and 0.4, which
+require changes to the following configuration files **if you're application uses** ``iss``:
 
-Sequencing: Job directives
-""""""""""""""""""""""""""
+* the ``iss`` sequencing config files and
+* the flow configuration files that get **used** by ``iss``
 
-The directives for a job were previously defined under batch commands in
-the ``"machines"`` configuration (as``"directives"`` for a model run job
-and ``"diag_directives"`` for a diagnostics/post-processing job) .
-In ``0.4`` the directives are specified under the ``"sequencing"`` configuration
-for the job they apply to. Specifically, under
-``["sequencing"]["sequencing_flow"][{flow_name}]["jobs"][{job_name}]``, the
-configuration should be defined as:
+Specifically:
+
+1. ``iss`` flows now supports two job names -> ``model`` and ``postproc``. So your config files will now need to adhere to this if using ``iss``, largely due to the two job assumption that ``iss`` makes.
+2. ``iss`` now requires some extra information under ``["sequencing"]["sequencers"]["iss"]``, specifically under the ``baseflows`` section.
+
+   For example, in earlier ``CanESM`` configs, we just had:
+
+   .. code-block:: json
+
+    "ESM" :{
+        "canesm_two_job_flow" : {
+            "model_run_script": "{{source_path}}/CCCma_tools/maestro-suite/default-imsi/modules/model/model_loop/model_run.tsk",
+            "diagnostic_run_script": "{{imsi_config_path}}/lib/iss/imsi_diag_canesm.sh"
+        }
+    }
+
+   but now we have:
+
+   .. code-block:: json
+
+    "ESM" :{
+        "canesm_two_job_flow" : {
+            "flow_definitions": {
+                "model": "{{source_path}}/CCCma_tools/maestro-suite/default-imsi/modules/model/model_loop/model_run.tsk",
+                "postproc": "{{imsi_config_path}}/lib/iss/imsi_diag_canesm.sh"
+                }
+            "flow" : {
+                "model": {
+                    "submit_next": 1
+                },
+                "postproc": {
+                    "submit_next": 1,
+                    "depends_on" : {"model": "END"}
+                }
+            }
+        }
+    }
+
+   where the "``flow_definitions``" section defines the user scripts to be used, and the "``flow``" section defines how
+   the jobs depend on each other. For example, ``submit_next`` is used to say if the job should try to submit itself, and
+   ``depends_on`` is used to define the dependencies.
+
+3. ``iss`` now expects batch directives, for jobs that will be ran as part of ``iss``, to be part of the sequencer agnostic flow definitions - generally the machine specific extensions of them, as resources/schedulers depend on the individual machines. This is necessary because ``iss`` does not have the ability to translate general definitions under ``resources`` into scheduler specific directives. As such, in order for ``iss`` to support the given baseflow, it needs a section like
+
+   .. code-block:: json
+
+    "model": {
+        ...
+        "resources" : {
+            ...
+            "directives" : [
+                "-S /bin/bash",
+                "-q development",
+                "-j oe",
+                "-l walltime=03:00:00",
+                "-lplace=scatter -lselect=1:ncpus=80:mpiprocs=33:ompthreads=2:mem=130gb+2:ncpus=80:mpiprocs=80:ompthreads=1:mem=120gb"
+            ]
+        }
+
+0.4 to 0.5
+^^^^^^^^^^
+
+.. _machine-comp-env:
+
+Machine: Computational environment
+""""""""""""""""""""""""""""""""""
+
+Under a machine in the ``"machines"`` configuration files, the following
+keys must moved under a new ``"computational_environment"`` key:
+
+- ``"modules"``
+- ``"environment_variables"``
+- ``"environment_commands"``
+
+These parameters are already part of the machine configuration so must
+simply be rearranged.
+
+For downstream resolved imsi configuration file (``imsi_configuration_{runid}.json``),
+the change is analogous:
 
 .. code-block:: json
 
     {
-        "sequencing": {
-            "sequencing_flow": {
-                "sample-flow-model1-site1": {
-                    // ...
-                    "jobs": {
-                        "jobA":
-                            // ...
-                            "resources": {
-                                // ...
-                                "machine": "machine-A",
-                                "wallclock": "180"
-                                "queue": "development",
-                                "directives": [
-                                    // specific resource directives, scheduler-specific
-                                    // eg for qsub:
-                                    "-q development",
-                                    "-j oe",
-                                    "-l walltime=03:00:00"
-                                ]
-                            }
-                        }
+        "machine": {
+            "name": "machine-A",
+            "parameters": {
+                // ... other parameters ...
+                "computational_environment": {    // new
+                    "modules": {
+                        // ...
+                    },
+                    "environment_variables": {
+                        // ...
+                    },
+                    "environment_commands": {
+                        // ...
                     }
                 }
             }
         }
     }
 
-.. WARNING::
+Machine sites
+"""""""""""""
 
-    Users must manually configure the ``"directives"``.
-    They are not automatically generated from the other parameters under ``"resources"``,
-    even if defined for the same job.
+High performance computing platforms are often comprised of several interconnected
+machines. In imsi, certain modelling components can be set up across multiple machines
+for a single experiment. In imsi ``0.4``, an explicit definition of a machine "site"
+is required to establish the relationship between various machines.
+This is used to pull specific attributes from different machines onto the machine
+specified at setup/config time.
 
-.. NOTE::
+Suppose you have machine configuration for three machines:
 
-    ``"directives"`` are required when using the imsi ``iss`` sequencer; they
-    are ignored when using ``maestro``.
-
-
-ISS Configuration Changes
-"""""""""""""""""""""""""
-
-In ``0.4``, the configuration, CLI tooling, and downstream files generated by the
-imsi Simple Sequencer (``iss``) were significantly updated. Notably, this was done
-so that ``iss`` can handle an n-to-1 ratio of loop between jobs (rather than simply 1-to-1).
-
-For ``iss``, the following is required for the imsi configuration files:
-
-1. Batch job directives for each job in an ``iss`` flow are defined under the
-   ``"sequencing"`` configuration, as described in :ref:`sequencing-job-dir`.
-
-2. Job names must match exactly ``"model"`` and/or ``"postproc"``. Experiments set up
-   through imsi using ``iss`` are limited to only these job names (``job_name``) across the
-   configuration files (this is due to an underlying assumption that there are only two
-   main job loops through the imsi infrastructure in the current version of imsi).
-   These specific job names must be used under:
-
-   - ``["sequencing"]["sequencing_flow"][{flow_name}]["jobs"][{job_name}]``
-   - ``["sequencing"]["sequencers"]["iss"][{model_config}][{flow_name}]["flow_definitions"][{job_name}]`` (new)
-   - ``["sequencing"]["sequencers"]["iss"][{model_config}][{flow_name}]["flow"][{job_name}]`` (new)
-
-   The latter two are further illustrated in (3).
-
-.. NOTE::
-    It is possible to add more jobs for the ``iss`` outside of the imsi workflow; the details
-    are not covered here.
-
-3. Additional flow information under ``["sequencing"]["sequencers"]["iss"]`` that
-   define the (user-provided) scripts that each job loop will use (under
-   ``["flow_definitions"]``), and how the jobs should be run (under ``"flow"``).
-
-   For illustration, earlier versions of the ``"sequencing"`` config for ``iss`` was:
-
-   .. code-block:: json
+.. code-block:: json
 
     {
-        "sequencing": {
-            "sequencers" : {
-                "iss" : {
-                    // ...
-                    "baseflows" : {
-                        "modelmode" :{
-                            "sample-flow-model1" : {
-                                "model_run_script": "/path/to/model_job_script.sh",
-                                "diagnostic_run_script": "/path/to/diag_job_script.sh"
-                            }
-                        }
-                    }
-                }
+        "machines": {
+            "machine-A": {
+                // ...
+            },
+            "machine-B": {
+                // ...
+            },
+            "machine-C": {
+                // ...
             }
         }
     }
 
-   In ``0.4``:
+A "site" is simply a list of machines that are already defined in the imsi configuration
+json files. No changes are required to the ``"machines"`` configuration themselves
+(other than those described in :ref:`machine-comp-env`), and no changes are required
+when initilizing a run via ``imsi setup``. Rather, there must be a file
+that contains a ``"sites"`` configuration:
 
-   .. code-block:: json
+.. code-block:: json
 
     {
-        "sequencing": {
-            "sequencers" : {
-                "iss" : {
-                    // ...
-                    "baseflows" : {
-                        "modelmode" :{
-                            "sample-flow-model1" : {
-                                "flow_definitions": {
-                                    "model": "/path/to/model_job_script.sh",
-                                    "postproc": "/path/to/diag_job_script.sh"
-                                },
-                                "flow" : {              // new
-                                    "model": {
-                                        "submit_next": 1,
-                                        "submit_dependents_on_complete": 1
-                                    },
-                                    "postproc": {
-                                        "submit_next": 1,
-                                        "depends_on" : {"model": "END"}
-                                    }
-                                }
-                            }
-                        }
+        "sites": {
+            "site-name-1": ["machine-A", "machine-B"],
+            "site-name-2": ["machine-C"],
+        }
+    }
+
+The requirements are that:
+
+1. a site is comprised of one or more machines.
+2. **each** machine (defined in jsons under the ``"machines"`` key) must be
+   associated with a site.
+
+Once a run folder is setup (``imsi setup --runid={runid} ...``) and the resolved
+configuration file (``imsi_configuration_{runid}.json``) is generated, the ``"machine"``
+configuration will contain the ``"site_name"`` under ``"parameters"`` and an additional
+key called ``"site"``, which contains the names of associated machines across the
+site and their attributes.
+
+In this version, the attributes that are required are:
+
+- ``nodename_regex``
+- ``resources``
+- ``computational_environment`` (see :ref:`machine-comp-env`)
+
+Following the example above, to setup an experiment run on ``machine-A``:
+
+.. code-block:: bash
+
+    imsi setup --runid=sample-runid --machine=machine-A ...   # no change
+
+
+The resolved configuration file for ``machine-A`` (``./sample-runid/imsi_configuration_sample-runid.json``)
+contains:
+
+.. code-block:: json
+
+    {
+        "machine": {
+            "name": "machine-A",
+            "parameters": {
+                // ...
+                "site_name": "site-name-1"     // new
+            },
+            "site": {                          // new
+                "machine-B": {
+                    "nodename_regex": "mb.*",
+                    "resources": {
+                        // ...
+                    },
+                    "computational_environment": {
+                        // ...
                     }
                 }
             }
         }
     }
 
-..
-
-    The definition of how jobs relate to each other are specified under ``"flow"`` using
-    the ``"depends_on"`` key. The keys ``"submit_next"`` and ``"submit_dependents_on_complete"``
-    are optional (and can be changed in downstream files).
-
-The above configuration changes in imsi configuration json files also impact
-the format and contents of the ``iss`` configuration file
-(``./{runid}/sequencer/.iss.json``).
+While ``"sites"`` is configured as a top-level key in the imsi configuration files,
+``"site"`` is resolved as a sub-key of a ``"machine"`` for the resolved configuration.
