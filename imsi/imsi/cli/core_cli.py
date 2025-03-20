@@ -154,6 +154,7 @@ def setup(ctx, **kwargs):
 
 @click.command(help="Configure a simulation with updated settings.")
 @click.pass_context
+@log_cli
 def config(ctx):
     force_dirs(Path("src"))
     uim.validate_version_reqs()
@@ -165,6 +166,7 @@ def config(ctx):
     help="Reload the imsi configuration from the on-disk repo jsons and update the simulation configuration"
 )
 @click.pass_context
+@log_cli
 def reload(ctx):
     force_dirs(Path("src"))
     uim.validate_version_reqs()
@@ -189,6 +191,7 @@ def reload(ctx):
     help="A series of KEY=VALUE option pairs.",
 )
 @click.pass_context
+@log_cli
 def set(ctx, file, selections, options):
     force_dirs(Path("src"))
     uim.validate_version_reqs()
@@ -233,6 +236,7 @@ def list(ctx, repo, experiments, models, platforms, compilers, options):
     add_help_option=False  # Disable automatic help flag
 )
 @click.argument("args", nargs=-1, type=click.UNPROCESSED)
+@log_cli
 def build(args):
     force_dirs(Path("src"))
     uim.validate_version_reqs()
@@ -241,6 +245,7 @@ def build(args):
 
 
 @click.command(help="Submit a simulation to run")
+@log_cli
 def submit():
     force_dirs(Path("src"))
     uim.validate_version_reqs()
@@ -253,6 +258,7 @@ def submit():
     add_help_option=False  # Disable automatic help flag
 )
 @click.argument("args", nargs=-1, type=click.UNPROCESSED)
+@log_cli
 def save_restarts(args):
     force_dirs(Path("src"))
     uim.validate_version_reqs()
