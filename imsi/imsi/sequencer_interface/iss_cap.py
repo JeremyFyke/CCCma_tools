@@ -8,6 +8,7 @@ to imsi setup, config, and submit.
 
 import sys
 import os
+import shutil
 from imsi.sequencer_interface.sequencers import Sequencer
 from imsi.scheduler_interface.schedulers import create_scheduler, Scheduler
 from imsi.config_manager.config_manager import Configuration, MachineFactory
@@ -19,7 +20,7 @@ _ALLOWED_JOB_NAMES = ['model', 'postproc']
 class IMSISimpleSequencerInterface(Sequencer):
     """An interface between upstream imsi tooling and the IMSISimpleSequencer."""
 
-    def setup(self,configuration: Configuration):
+    def setup(self,configuration: Configuration, force=True):
         # Update to include explicit paths to write files at.
         work_dir = configuration.get_unique_key_value('work_dir')
         if not os.path.isdir(work_dir):
@@ -27,19 +28,21 @@ class IMSISimpleSequencerInterface(Sequencer):
         os.chdir(work_dir)
 
         sequencer_dir = configuration.get_unique_key_value('sequencer_dir')
-        if not os.path.isdir(sequencer_dir):
-            os.mkdir(sequencer_dir)
 
+        if force:
+            shutil.rmtree(sequencer_dir)
+
+        # makes /sequencer and /sequencer/listings
         listings_dir = os.path.join(sequencer_dir, 'listings')
-        if not os.path.isdir(listings_dir):
-            os.mkdir(listings_dir)
+        os.makedirs(listings_dir, exist_ok=True)
 
-    def config(self, configuration: Configuration):
+    def config(self, configuration: Configuration, force=True):
         """
         Write files needed for the imsi shell sequencer, including
         the `.simulation.time.state` file, and the submission files
         for the model and diagnostics.
         """
+
         sequencer_dir = configuration.get_unique_key_value('sequencer_dir')
         if not os.path.isdir(sequencer_dir):
             os.mkdir(sequencer_dir)
@@ -61,7 +64,7 @@ class IMSISimpleSequencerInterface(Sequencer):
         shell_sequencer = create_shell_sequencer(configuration, scheduler)
 
         # Configure the files on disk
-        shell_sequencer.configure()
+        shell_sequencer.configure(force=force)
 
         # Save this sequencer object for later resuse
         shell_sequencer.save_to_json(os.path.join(sequencer_dir, '.iss.json'))

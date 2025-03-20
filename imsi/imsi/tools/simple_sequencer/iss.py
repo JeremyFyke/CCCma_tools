@@ -74,6 +74,7 @@ job_name={job_name}
 timer_name={timer_name}
 timer_tracking_file={timer_tracking_file}
 sequencing_dates_file={sequencing_dates_file}
+sequencing_dir={sequencing_dir}
 listings_dir={listings_dir}
 submit_next={submit_next_bool}
 submit_dependents={submit_dependents_bool}
@@ -90,8 +91,8 @@ mkdir -p $IMSI_SCRATCH
 cd $IMSI_SCRATCH
 
 # Parse timers for this job, and set appropriate shell variables
-with_venv "$IMSI_VENV" imsi chunk-manager shell-timer-file-from-tracker --timer-name $timer_name --tracking-file $timer_tracking_file --output-file {run_config_dir}/job_env_dates_$timer_name --prefix 'job'
-source {run_config_dir}/job_env_dates_$timer_name
+with_venv "$IMSI_VENV" imsi chunk-manager shell-timer-file-from-tracker --timer-name $timer_name --tracking-file $timer_tracking_file --output-file {sequencing_dir}/job_env_dates_$timer_name --prefix 'job'
+source {sequencing_dir}/job_env_dates_$timer_name
 
 # Update job status
 with_venv "$IMSI_VENV" imsi iss set-status -t RUNNING -j $job_name -s "$job_start_date" -e "$job_stop_date" -o "$listings_dir"
@@ -373,12 +374,13 @@ class IMSISimpleSequencer:
         self.timer_tracking_file = os.path.join(self.sequencer_config_dir, ".simulation.time.state")
         self.listings_dir = os.path.join(self.sequencer_config_dir, "listings")
 
-    def configure(self):
+    def configure(self, force=True):
         '''Do the on disk setup of required files'''
 
         redirect_template = self.scheduler.output_redirect      # template
 
         for job_name, job in self.flow.jobs.items():
+
             kwargs = asdict(job)
 
             # create simple header
@@ -411,7 +413,7 @@ class IMSISimpleSequencer:
             cm.init_tracking_file(chunk_file=job.sequencing_dates_file,
                       tracking_file=self.timer_tracking_file,
                       timer_name=job.timer_name,
-                      overwrite_timer=True)
+                      overwrite_timer=force)
 
     def run(self, job_name=None, init_first_job_status=True):
         """Submits the batch job to the queue.
@@ -540,6 +542,7 @@ class IMSISimpleSequencer:
             timer_name=timer_name,
             timer_tracking_file=self.timer_tracking_file,
             sequencing_dates_file=sequencing_dates_file,
+            sequencing_dir=self.sequencer_config_dir,
             listings_dir=self.listings_dir,
             submit_next_bool=submit_next,
             submit_dependents_bool=submit_dependents,
@@ -884,7 +887,7 @@ def get_job_status_summary(job_name, tracking_dir=None):
     if tracking_dir is None:
         tracking_dir = os.getcwd()
 
-    status_filelist = glob(os.path.join(tracking_dir, f"{job_name}*.status"))
+    status_filelist = sorted(glob(os.path.join(tracking_dir, f"{job_name}*.status")))
 
     stats = {}
     error_files = []

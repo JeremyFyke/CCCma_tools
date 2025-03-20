@@ -69,7 +69,7 @@ MAESTRO_FOLDERS = [
     'listings',    # log files of maestro tasks
     'logs',        # execution logs of maestro (used by xflow UI)
     ]
-# subset of folders - used when running the experiment
+# subset of folders - used when running the experiment (not used for config)
 MAESTRO_FOLDERS_RUNTMP = ['sequencing', 'listings', 'logs']
 
 class MaestroSequencerInterface(Sequencer):
@@ -441,9 +441,7 @@ def init_maestro_module_folders(path: str, entry_module: str = 'module', modules
     entry_src = os.path.join('modules', entry_module)
     entry_dst = os.path.join(path, "EntryModule")
     if os.path.exists(entry_dst):
-        print(f'removing symlink {entry_dst}')
         os.remove(entry_dst)
-    print(f'creating symlink {entry_dst}')
     os.symlink(entry_src, entry_dst)
 
 def init_maestro_experiment_folders(path: str, force=False):
