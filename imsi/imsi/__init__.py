@@ -2,4 +2,4 @@
 
 __author__ = """CCCma Technical Development Team"""
 __email__ = ""
-__version__ = "0.4.0"
+__version__ = "0.4.1"
