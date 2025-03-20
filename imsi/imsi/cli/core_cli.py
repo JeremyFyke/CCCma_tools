@@ -1,16 +1,20 @@
+import imsi
 from imsi.user_interface.setup_manager import (
     setup_run,
     ValidatedSetupOptions,
     InvalidSetupConfig,
 )
 import imsi.user_interface.ui_manager as uim
-from imsi.cli.core_logging import cli_logger
+from imsi.utils.general import get_active_venv
+from imsi.cli.core_logging import cli_logger_file
 
 import click
+from functools import wraps
 import logging
 from pathlib import Path
 import shutil
 import os
+import sys
 import warnings
 
 
@@ -62,6 +66,49 @@ def log_setup_file(setup_path: Path, args: dict):
     logging.info(f"🚀 IMSI setup for {args['runid']} 🚀")
     setup_args = construct_setup_command(**args)
     logging.info(f"Setup command used: \n\t{shutil.which('imsi')} setup {setup_args}")
+
+
+def log_cli(func=None):
+    # decorator for logging imsi cli click commands
+    def decorator_func(func):
+        # the actual decorator
+        @wraps(func)
+        def wrapper_func(*args, **kwargs):
+            # the actual function being wrapped
+
+
+            if args:
+                if isinstance(args[0], click.core.Context):
+                    # get the cli func name from the context rather than
+                    # func.__name__ (because of how click invokes func names)
+                    ctx = args[0]
+                    func_name = ctx.info_name
+            else:
+                # FIXME TODO fallback
+                func_name = func.__name__
+
+            # imsi metadata
+            imsi_meta = f"imsi {imsi.__version__} {imsi.__path__[0]}"
+            imsi_venv = get_active_venv()
+
+            # init log
+            cli_logger = cli_logger_file(cwd)
+            cli_logger.info(f'INVOKING {func_name}')
+            cli_logger.info(' '.join(sys.argv))
+            cli_logger.info(imsi_meta)
+            cli_logger.info(f'VIRTUAL_ENV {imsi_venv}')
+            try:
+                result = func(*args, **kwargs)
+            except Exception as e:
+                cli_logger.error(f'ERROR {func_name} {type(e).__name__}')
+                raise e
+            cli_logger.info(f'COMPLETED {func_name}')
+            return result
+        return wrapper_func
+    if func:
+        # hack to handle decorator without kwargs (style)
+        return decorator_func(func)
+    return decorator_func
 
 
 @click.command()
