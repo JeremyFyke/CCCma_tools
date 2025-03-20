@@ -300,7 +300,7 @@ def get_hor_grid(model):
         lat_min = -90 + lat_spacing/2
         lat_max = 90 - lat_spacing/2
         n = 1 + (lat_max - lat_min)/lat_spacing
-        lat = np.linspace(lat_min, lat_max, n)
+        lat = np.linspace(lat_min, lat_max, int(n))
         lat_bnds = get_bounds(lat, -90, 90)
 
         # longitude grid
@@ -308,7 +308,7 @@ def get_hor_grid(model):
         lon_min = 0.
         lon_max = 360 - lon_spacing
         n = 1 + (lon_max - lon_min)/lon_spacing
-        lon = np.linspace(lon_min, lon_max, n)
+        lon = np.linspace(lon_min, lon_max, int(n))
         lon_bnds = get_bounds(lon)
 
     elif horizontal_res == 'T63':
