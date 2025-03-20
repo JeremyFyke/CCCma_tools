@@ -4,10 +4,12 @@ Generates the shell interface to the modelling system.
 In general this means creating a "config" directory with various files that the
 model and downstream utilities ingest, such as namelists, and shell_parameters files.
 '''
-from imsi.config_manager import config_manager as cm
+import os
+import stat
+
 from imsi import shell_interface as si
+from imsi.config_manager import config_manager as cm
 from imsi.utils.general import write_shell_script
-import os, stat
 from imsi.utils.dict_tools import recursive_lookup
 
 # Main manager function
@@ -54,8 +56,27 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, for
 
     #3. Write computational env / compilation files
         # (to be refactored using common writing functions and to more explicitly specify paths etc)
-    write_shell_script(os.path.join(run_config_path,'computational_environment'),
-                       si.shell_comp_environment.generate_computational_environment(configuration))
+    machine_comp_env = {configuration.machine.name: configuration.machine.parameters['computational_environment']}
+    for k,v in configuration.machine.site.items():
+        machine_comp_env[k] = v['computational_environment']
+
+    basename_prefix = 'computational_environment_'
+    for m,c in machine_comp_env.items():
+        write_shell_script(
+            os.path.join(run_config_path, f'{basename_prefix}{m}'),
+            si.shell_comp_environment.generate_computational_environment(
+                c, m,
+                compiler_name=configuration.compiler.name  # !!
+                )
+            )
+
+    # write  the computational environment 'controller'
+    write_shell_script(
+        os.path.join(run_config_path, 'computational_environment'),
+        si.shell_comp_environment.generate_computational_environment_controller(
+            configuration.machine, run_config_path, basename_prefix
+            )
+        )
 
     write_shell_script(os.path.join(run_config_path,'compilation_template'),
                        si.shell_comp_environment.generate_compilation_template(configuration))

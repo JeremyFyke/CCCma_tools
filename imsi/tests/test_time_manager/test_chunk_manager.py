@@ -58,11 +58,10 @@ new_dir = output_path / "chunk_index_method"
 new_dir.mkdir(exist_ok=True)
 
 for loop_index in range(1,4):
-    cmd = f"imsi chunk-manager shell-timer-file-from-index --start-time={run_dates['run_segment_start_time']} " + \
+    cmd = f"imsi chunk-manager create-time-env-file from-index --start-time={run_dates['run_segment_start_time']} " + \
         f"--stop-time={run_dates['run_segment_stop_time']} --chunk-size={run_dates['model_chunk_size']} " + \
         f"--loop-index={loop_index} --prefix={prefix} --output-file={str(new_dir)}/{output_file}_loop_{loop_index}"
     proc = subprocess.run(cmd, shell=True)
-
 
 ###################################### tracker method
 #test tracker file routines (iss/sss)
@@ -79,7 +78,7 @@ cmd = f"imsi chunk-manager init --chunk-file={str(chunk_file)} --tracking-file={
 proc = subprocess.run(cmd, shell=True)
 
 for loop_index in range(1,4):
-    cmd = f"imsi chunk-manager shell-timer-file-from-tracker --tracking-file={tracker} " + \
+    cmd = f"imsi chunk-manager create-time-env-file from-tracking-file --tracking-file={tracker} " + \
         f"--timer-name={timer} --prefix={prefix} --output-file={str(new_dir)}/{output_file}_loop_{loop_index}"
     proc = subprocess.run(cmd, shell=True)
 
@@ -97,7 +96,7 @@ simTime =  SimTimeFactory(run_dates, 'model_submission_job')
 
 loop_index = 1
 for chunk in simTime.ChunkIndexStart:
-    cmd = f"imsi chunk-manager shell-timer-file-from-iso8601 --isostr={chunk.isoformat()} --chunk-delta={simTime.chunk_size_str} " + \
+    cmd = f"imsi chunk-manager create-time-env-file from-date --isostr={chunk.isoformat()} --chunk-delta={simTime.chunk_size_str} " + \
           f"--prefix={prefix} --output-file={str(new_dir)}/{output_file}_loop_{loop_index}"
     proc = subprocess.run(cmd, shell=True)
     loop_index += 1

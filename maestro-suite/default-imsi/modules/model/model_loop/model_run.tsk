@@ -20,8 +20,8 @@ mkdir -p $RUNPATH
 #~~~~~~~~~~~~~~~~~~~
 inner_loop_count=$(( number_of_model_internal_chunks / number_of_model_chunks ))
 for index in $(seq 1 $inner_loop_count); do
-    with_venv "$IMSI_VENV" imsi chunk-manager shell-timer-file-from-index --start-time=$job_start_date --stop-time=$job_stop_date \
-                      --chunk-size=$model_internal_chunk_size --loop-index=$index --prefix="inner_loop" --output-file="inner_loop_time_params" 
+    with_venv "$IMSI_VENV" imsi chunk-manager create-time-env-file from-index --start-time=$job_start_date --stop-time=$job_stop_date \
+                      --chunk-size=$model_internal_chunk_size --loop-index=$index --prefix="inner_loop" --output-file="inner_loop_time_params"
     source inner_loop_time_params
     
     echo "Processing inner loop: $inner_loop_start_date to $inner_loop_stop_date"

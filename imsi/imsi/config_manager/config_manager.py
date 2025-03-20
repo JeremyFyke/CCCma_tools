@@ -10,9 +10,8 @@
    includes abstract classes such as ConfigDatabase for defining an abstract
    interface for a configuration database and its concrete implementation JsonConfigDatabase.
 
-   Lastly, the module contains Factory classes such as MachineFactory and CompilerFactory,
-   which provide methods for creating instances of Machines and Compilers respectively,
-   and applying machine-specific compiler options.
+   Lastly, the module contains Factory classes (eg. CompilerFactory),
+   which provide methods for creating instances of analogous classes (eg. Compiler).
 
    The module is designed to support flexibility in configuration management,
    allowing configurations to be composed, serialized, and deserialized.
@@ -28,7 +27,7 @@
 
 from abc import ABC, abstractmethod
 import collections
-from typing import Dict, Any
+from typing import Dict, Any, ClassVar
 from dataclasses import dataclass, asdict
 import copy
 import json
@@ -50,46 +49,6 @@ class Model:
     '''
     name: str
     parameters: dict
-
-@dataclass
-class Machine:
-    '''Machine configuration dataclass'''
-    name: str
-    parameters: dict
-    # This exists because it is required by CompilerFactory
-    # However, of course there are many other elements of `parameters`
-    # So whether this is an OK approach, or if the actual contents of
-    # parameters should be more explicitly resolved as class variables
-    # is a good question (also see below).
-    def assert_compiler_supported(self, compiler_name: str):
-        supported_compilers = self.parameters.get('supported_compilers', [])
-        if not supported_compilers:
-            raise ValueError("No supported_compilers found in machine configuration")
-        if compiler_name not in supported_compilers:
-            supported_compilers_str = ', '.join(supported_compilers)
-            raise ValueError(f"Compiler {compiler_name} not in supported_compilers ({supported_compilers_str})")
-
-    def get_default_compiler(self) -> str:
-        """Retrieve the default compiler from the machine configuration"""
-        compiler_profile_name = self.parameters.get('default_compiler')
-        if compiler_profile_name is None:
-            raise ValueError('"default_compiler" must be set in machine configuration')
-        self.assert_compiler_supported(compiler_profile_name)
-        return compiler_profile_name
-
-    def get_default_sequencer(self) -> str:
-        """Retrieve the default compiler from the machine configuration"""
-        sequencers = self.parameters.get('sequencers', [])
-        if not sequencers:
-            raise ValueError("No seqeuncers found in machine configuration")
-        return sequencers[0]
-
-    def get_default_sequencing_suffix(self) -> str:
-        """Retrieve the default sequencing suffix from the machine configuration"""
-        flow = self.parameters.get('default_sequencing_suffix')
-        if not flow:
-            raise ValueError("No default_sequencing_suffix found in machine configuration")
-        return flow
 
 @dataclass
 class Compiler:
@@ -187,16 +146,11 @@ class JsonConfigDatabase(ConfigDatabase):
                             f'database created from {self.imsi_config_path}')
         return parse_config_inheritance(config_realm_data, config_key)
 
+# TODO this class is slated for revision given that it no longer contains
+# a constructor (moved to Machine to handle machine/site config).
 class MachineFactory:
-    '''A class to create instances of Machines
-       Implemented to encapsulate the several methods required,
-       this keeping the Machine class itself simple.
-    '''
-    @staticmethod
-    def create_from_database(db: ConfigDatabase, machine_name: str = None):
-        machine_name = machine_name or MachineFactory.get_machine_name_from_hostname(db)
-        machine_data = db.get_parsed_config('machines', machine_name)
-        return Machine(name=machine_name, parameters=machine_data)
+    #  Implemented to encapsulate the several methods required,
+    #  this keeping the Machine class itself simple.
 
     @staticmethod
     def get_machine_name_from_hostname(db: ConfigDatabase) -> str:
@@ -217,6 +171,83 @@ class MachineFactory:
             return socket.gethostname()
         except OSError as e:
             raise ValueError(f"Could not determine the hostname: {e}")
+
+@dataclass
+class Machine:
+    """Machine configuration"""
+    name: str
+    parameters: dict
+    site: dict
+
+    site_attrs: ClassVar[list] = ['resources', 'computational_environment', 'nodename_regex']
+    # FUTURE: if site_attrs shuold be strictly enforced at construction, validation
+    # could be done through __post_init__ on the Machine instance and site dict
+
+    # This exists because it is required by CompilerFactory
+    # However, of course there are many other elements of `parameters`
+    # So whether this is an OK approach, or if the actual contents of
+    # parameters should be more explicitly resolved as class variables
+    # is a good question (also see below).
+    def assert_compiler_supported(self, compiler_name: str):
+        supported_compilers = self.parameters.get('supported_compilers', [])
+        if not supported_compilers:
+            raise ValueError("No supported_compilers found in machine configuration")
+        if compiler_name not in supported_compilers:
+            supported_compilers_str = ', '.join(supported_compilers)
+            raise ValueError(f"Compiler {compiler_name} not in supported_compilers ({supported_compilers_str})")
+
+    def get_default_compiler(self) -> str:
+        """Retrieve the default compiler from the machine configuration"""
+        compiler_profile_name = self.parameters.get('default_compiler')
+        if compiler_profile_name is None:
+            raise ValueError('"default_compiler" must be set in machine configuration')
+        self.assert_compiler_supported(compiler_profile_name)
+        return compiler_profile_name
+
+    def get_default_sequencer(self) -> str:
+        """Retrieve the default compiler from the machine configuration"""
+        sequencers = self.parameters.get('sequencers', [])
+        if not sequencers:
+            raise ValueError("No seqeuncers found in machine configuration")
+        return sequencers[0]
+
+    def get_default_sequencing_suffix(self) -> str:
+        """Retrieve the default sequencing suffix from the machine configuration"""
+        flow = self.parameters.get('default_sequencing_suffix')
+        if not flow:
+            raise ValueError("No default_sequencing_suffix found in machine configuration")
+        return flow
+
+    @classmethod
+    def create_from_database(cls, db: ConfigDatabase, machine_name: str = None):
+        """Create an instance of Machine from the ConfigDatabase given the desired machine name"""
+
+        machine_name = machine_name or MachineFactory.get_machine_name_from_hostname(db)
+        machine_data = db.get_parsed_config('machines', machine_name)
+
+        site_configs = db.get_config('sites')
+        site = {k: v for k,v in site_configs.items() if machine_name in v}
+        if len(site) == 0:
+            raise Exception('bad config; machine must belong to a site')
+        elif len(site) > 1:
+            raise Exception('bad config; machine can only belong to one site')
+        else:
+            site_name, site_machines = site.popitem()
+            site_machines = [m for m in site_machines if m != machine_name]
+
+        # for every machine name in the site info, get the machine site info:
+        sites = {}
+        machine_data['site_name'] = site_name
+        for ms in site_machines:
+            ms_data = db.get_parsed_config("machines", ms)
+            try:
+                # explicit required keys
+                sites[ms] = {k: ms_data[k] for k in cls.site_attrs}
+            except KeyError:
+                raise KeyError(f'missing config for {ms}')
+
+        return cls(name=machine_name, parameters=machine_data, site=sites)
+
 class CompilerFactory:
     '''Class containing methods to instantiate an instance of Compiler.
     Like for machines, several parsing functions are required and encapsulated here.
@@ -542,7 +573,7 @@ class ConfigManager:
         return Model(name=model_name, parameters=model_data)
 
     def create_machine(self, machine_name: str = None) -> Machine:
-        return MachineFactory.create_from_database(self.db, machine_name)
+        return Machine.create_from_database(self.db, machine_name)
 
     def create_compiler(self, machine: Machine, compiler_name: str = None) -> Compiler:
         return CompilerFactory.create_from_database(self.db, machine, compiler_name)

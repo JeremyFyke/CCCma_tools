@@ -56,5 +56,10 @@ class Sequencer(ABC):
         """
         raise NotImplementedError("sequencer submit method must be defined")
 
-
-
+    @abstractmethod
+    def status(self, configuration: Configuration):
+        """
+        Steps needed to configure sequencer files based on updated imsi
+        input. Examples might include editing resource files.
+        """
+        raise NotImplementedError("sequencer status method must be defined")
