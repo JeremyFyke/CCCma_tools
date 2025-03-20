@@ -4,6 +4,7 @@ from imsi.user_interface.setup_manager import (
     InvalidSetupConfig,
 )
 import imsi.user_interface.ui_manager as uim
+from imsi.cli.core_logging import cli_logger
 
 import click
 import logging
