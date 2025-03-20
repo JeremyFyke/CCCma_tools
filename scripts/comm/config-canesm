@@ -910,9 +910,9 @@ function config_coupler_nl_coupler_par(){
     # determine the ocean dimensions
     case $nemo_config in
           *ORCA1_*) 
-                  { nlon_o=360  ; nlat_o=332  ; nlon_i=360  ; nlat_i=332 ; } ;;
+                  { nlon_o=360  ; nlat_o=331   ; nlon_i=360  ; nlat_i=331 ; } ;;
         *_eORCA025_*)
-                  { nlon_o=1440 ; nlat_o=1207 ; nlon_i=1440 ; nlat_i=1207 ; } ;;
+                  { nlon_o=1440 ; nlat_o=1206 ; nlon_i=1440 ; nlat_i=1206 ; } ;;
     esac
 
     # make the modifications
