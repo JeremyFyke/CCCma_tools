@@ -122,7 +122,7 @@ function setup_run_directory(){
     set_experiment_bin ${WRK_DIR}/bin
 
     # setup maestro
-    setup-maestro ${SRC_DIR}/CCCma_tools/maestro-suite ${WRK_DIR}/sequencer ${RUNID_TMP_STRG_DIR}/tmp_sequencing_files ${canesm_runid} ${WRK_DIR}/env_setup_file
+    setup-maestro ${SRC_DIR}/CCCma_tools/maestro-suite/default-config-canesm ${WRK_DIR}/sequencer ${RUNID_TMP_STRG_DIR}/tmp_sequencing_files ${canesm_runid} ${WRK_DIR}/env_setup_file
     return 0
 }
 
@@ -156,7 +156,7 @@ function set_experiment_bin(){
     ln -s ${SRC_DIR}/CONFIG/COMMON/compile-canesm.sh ${_experiment_bin}/
     ln -s ${SRC_DIR}/CONFIG/COMMON/save_restart_files ${_experiment_bin}/
     ln -s ${SRC_DIR}/CONFIG/COMMON/tapeload_rs ${_experiment_bin}/
-    ln -s ${SRC_DIR}/CCCma_tools/maestro-suite/bin/* ${_experiment_bin}/
+    ln -s ${SRC_DIR}/CCCma_tools/maestro-suite/default-config-canesm/bin/* ${_experiment_bin}/
 }
 
 
