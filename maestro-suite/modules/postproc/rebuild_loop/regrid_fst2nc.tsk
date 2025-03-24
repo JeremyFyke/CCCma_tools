@@ -1,0 +1,3 @@
+if (( with_fst2nc == 1 )); then
+    source ${CANESM_SRC_ROOT}/CanAM/scripts/regrid_fst2nc.sh
+fi

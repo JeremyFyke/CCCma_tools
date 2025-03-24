@@ -13,8 +13,10 @@
         <SUBMITS sub_name="clean_loop_files"/>
         <TASK name="rebuild_agcm_tiles">
             <SUBMITS sub_name="convert_agcm_data_format"/>
+            <SUBMITS sub_name="regrid_fst2nc"/>
         </TASK>
         <TASK name="convert_agcm_data_format"/>
+        <TASK name="regrid_fst2nc"/>
         <TASK name="rebuild_ocean_tiles"/>
         <TASK name="clean_loop_files">
             <DEPENDS_ON dep_name="/canesm/postproc/rebuild_loop/rebuild_agcm_tiles"
