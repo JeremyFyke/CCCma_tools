@@ -72,7 +72,7 @@ def create_imsi_configuration(
         )
 
     # create a DB / cm
-    db = cm.JsonConfigDatabase(imsi_config_path)
+    db = cm.get_config_database(imsi_config_path)
     config_manager = cm.ConfigManager(db)
 
     configuration = config_manager.create_configuration(**setup_params)
@@ -166,7 +166,7 @@ def update_config_from_json(force=False):
     configuration = load_run_config()
     # This will rebuild the config directory completely based on what is in the configuration file.
     # It would be good if there were nominal validity testing.
-    db = cm.JsonConfigDatabase(configuration.get_unique_key_value("imsi_config_path"))
+    db = cm.get_config_database(configuration.get_unique_key_value("imsi_config_path"))
     build_run_config_on_disk(configuration, db, force=force)
 
 
@@ -180,7 +180,7 @@ def set_selections(parm_file=None, selections=None, options=None, force=False):
     configuration = load_run_config()
     # This will rebuild the config directory completely based on what is in the configuration file.
     # It would be good if there were nominal validity testing.
-    db = cm.JsonConfigDatabase(configuration.get_unique_key_value("imsi_config_path"))
+    db = cm.get_config_database(configuration.get_unique_key_value("imsi_config_path"))
     config_manager = cm.ConfigManager(db)
 
     # Would be best to get this from a query to a class method probably,
@@ -275,7 +275,7 @@ def list_choices(repo, experiments, models, platforms, compilers, options):
             "Imsi list: You must specify a valid path to an imsi config directory (repo) or be within an imsi configured directory."
         )
 
-    db = cm.JsonConfigDatabase(imsi_config_path)
+    db = cm.get_config_database(imsi_config_path)
 
     print(f"Options relating to imsi-config at {imsi_config_path}")
     print("\n")
