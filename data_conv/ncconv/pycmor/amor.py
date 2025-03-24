@@ -152,7 +152,19 @@ D_MODEL[model]['resolution']['sdepth']=np.array([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0
 del model
 
 model = 'CanESM5-GEM'
-D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5'])
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-2'])
+D_MODEL[model]['resolution']['alevel'] = '''
+                h01="-0125"; h02="-0165"; h03="-0218"; h04="-0286"; h05="-0373";
+                h06="-0484"; h07="-0624"; h08="-0800"; h09="-0997"; h10="   13";
+                h11="   16"; h12="   20"; h13="   25"; h14="   31"; h15="   39";
+                h16="   47"; h17="   58"; h18="   70"; h19="   84"; h20="  101";
+                h21="  120"; h22="  142"; h23="  167"; h24="  195"; h25="  227";
+                h26="  263"; h27="  303"; h28="  347"; h29="  394"; h30="  446";
+                h31="  502"; h32="  561"; h33="  619"; h34="  673"; h35="  720";
+                h36="  761"; h37="  796"; h38="  827"; h39="  853"; h40="  875";
+                h41="  893"; h42="  909"; h43="  923"; h44="  937"; h45="  951";
+                h46="  965"; h47="  979"; h48="  990"; h49="  997"; h50="     ";
+            '''
 D_MODEL[model]['resolution'].update({
     'delt'          : 1800.,  # AGCM timestep, units: seconds
     'nlon'          : 360,   # no. of longitudes
