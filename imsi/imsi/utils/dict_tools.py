@@ -8,7 +8,6 @@ and updating, searching and modifying nested python dicts.
 """
 import json5
 import collections
-from collections import OrderedDict
 import fnmatch
 import os
 import re
@@ -18,7 +17,7 @@ def load_json(config_file):
     """Reads a json config file"""
     with open(config_file) as f:
         # Note order can be important so use ordered dicts
-        config = json5.load(f, object_pairs_hook=OrderedDict)
+        config = json5.load(f, object_pairs_hook={})
     return config
 
 def update(d,u, verbose=False):
@@ -42,7 +41,7 @@ def update(d,u, verbose=False):
         if verbose:
             print(f"Updating {k}={v}")
         if isinstance(v, collections.abc.Mapping):
-            d[k] = update(d.get(k, OrderedDict()), v)
+            d[k] = update(d.get(k, {}), v)
         else:
             d[k] = v
     return d

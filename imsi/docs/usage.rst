@@ -214,13 +214,13 @@ Altering resource settings
 
     With ``imsi``, the resource specifications are defined under the ``sequencing_flow`` section of the configuration,
     which specific job resources under ``jobs``. Which one is selected depends on the ``sequencer`` (currently
-    defaults to ``maestro`` for ECCC systems, and ``iss`` for Niagara), according the value of the model/experiment ``model_config``
+    defaults to ``maestro`` for ECCC systems, and ``iss`` for Niagara), according the value of the model/experiment ``model_type``
     value.
 
     So to alter default resources:
 
         1. navigate to ``imsi_config`` in the source repo
-        2. determine the ``model_config`` used in your model/experiment
+        2. determine the ``model_type`` used in your model/experiment
         3. determine the ``baseflow`` used your sequencer
         4. find the appropriate ``baseflow`` definition
         5. modify the desired settings

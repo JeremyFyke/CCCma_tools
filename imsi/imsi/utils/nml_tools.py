@@ -12,7 +12,7 @@ NCS, 10/2021
 """
 import os
 import re
-from collections import OrderedDict
+
 
 def nml_update(nml_input_file, nml_output_file, nml_changes):
    """
@@ -80,7 +80,7 @@ def nml_read(nml_input_file):
    with open(nml_input_file, 'r') as infile:
       filedata = infile.read()
 
-   nml = OrderedDict()
+   nml = {}
    for line in filedata.split('\n'):
       if line.strip().startswith('&'):
           key = re.sub(r'!.*', '', line).replace('&','').strip()
