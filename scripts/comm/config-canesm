@@ -1350,7 +1350,7 @@ fi
 
 # if desired, setup conversion tables for cmorization
 if (( with_netcdf_conv == 1 )); then
-    pop_nc_tables config=${WRK_DIR}/config/canesm-shell-params.sh srcdir=$CCRNSRC/CanESM
+    pop_nc_tables config=${WRK_DIR}/config/canesm-shell-params.sh srcdir=$CANESM_SRC_ROOT
 fi
 
 echo "Config directory created!"
