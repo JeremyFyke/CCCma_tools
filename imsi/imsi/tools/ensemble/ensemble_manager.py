@@ -1,6 +1,6 @@
 from imsi.tools.ensemble.table_utils.table_utils import convert_to_bracket_notation
 from imsi.cli.core_cli import setup, config, build, submit, save_restarts, status
-from imsi.user_interface.setup_manager import InvalidSetupConfig
+from imsi.user_interface.setup_manager import InvalidSetupConfig, change_dir
 
 import os
 import json
@@ -10,17 +10,6 @@ import click
 from omegaconf import OmegaConf, DictConfig
 from typing import Any, Generator
 from pathlib import Path
-
-
-@contextlib.contextmanager
-def change_dir(path: Path) -> Generator:
-    """Temporarily changes the working context to the given path."""
-    cwd = os.getcwd()
-    os.chdir(path)
-    try:
-        yield
-    finally:
-        os.chdir(cwd)
 
 
 def loop_click_command_on_table(command: callable, run_path: Path, tables) -> None:

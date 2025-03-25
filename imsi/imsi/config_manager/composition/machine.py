@@ -1,7 +1,7 @@
 import re
 import socket
 
-from pydantic import BaseModel, field_validator, Field, ConfigDict
+from pydantic import BaseModel, model_validator, Field, ConfigDict
 from typing import Optional, Union, List, ClassVar
 
 from imsi.config_manager.databases import ConfigDatabase
@@ -43,12 +43,17 @@ class BatchCommands(BaseModel):
     # TODO Make required 
     # (maestro cap should be updated to use these once the site 
     # config is added and these are added for each machine)
-    pes_per_node: Optional[int] = Field(..., description="Number of PEs per node")
+    pes_per_node: Optional[int] = Field(None, description="Number of PEs per node")
 
 
-class MachineDefinition(BaseModel):
-    '''Machine configuration dataclass'''
+class Machine(BaseModel, validate_assignment=True):
+    """Machine configuration"""
     model_config = ConfigDict(extra="allow")
+    name: str = Field(..., description="Machine name")
+    site: dict
+    site_attrs: ClassVar[list] = ['resources', 'computational_environment', 'nodename_regex']
+    # FUTURE: if site_attrs shuold be strictly enforced at construction, validation
+    # could be done through __post_init__ on the Machine instance and site dict
     nodename_regex: str = Field(..., description="Regular expression to match the machine name")
     supported_compilers: list = Field(..., description="List of supported compilers")
     default_compiler: str = Field(..., description="Default compiler")
@@ -62,34 +67,20 @@ class MachineDefinition(BaseModel):
     environment_variables: Optional[dict] = Field(None, description="Environment variables")
     environment_commands: Optional[dict] = Field(None, description="Environment commands") 
 
-    @field_validator("supported_compilers")
-    def check_supported_compilers(cls, supported_compilers):
+    @model_validator(mode="after")
+    def check_compilers(data):
         """Ensure the default compiler is in the supported compilers list."""
-        if not supported_compilers:
+        if not data.supported_compilers:
             raise ValueError("No supported_compilers found in machine configuration")
 
-        return supported_compilers
+        if data.default_compiler not in data.supported_compilers:
+            raise ValueError(f"Default compiler {data.default_compiler} not in supported compilers")
 
+        return data
 
-class Machine(BaseModel):
-    """Machine configuration"""
-    name: str = Field(..., description="Machine name")
-    parameters: dict
-    site: MachineDefinition
-    site_attrs: ClassVar[list] = ['resources', 'computational_environment', 'nodename_regex']
-    # FUTURE: if site_attrs shuold be strictly enforced at construction, validation
-    # could be done through __post_init__ on the Machine instance and site dict
-
-    # This exists because it is required by CompilerFactory
-    # However, of course there are many other elements of `parameters`
-    # So whether this is an OK approach, or if the actual contents of
-    # parameters should be more explicitly resolved as class variables
-    # is a good question (also see below).
-    def assert_compiler_supported(self, compiler_name: str):
-        supported_compilers = self.parameters.supported_compilers
-        if compiler_name not in supported_compilers:
-            supported_compilers_str = ', '.join(supported_compilers)
-            raise ValueError(f"Compiler {compiler_name} not in supported_compilers ({supported_compilers_str})")
+    def get_default_sequencer(self) -> str:
+        """Retrieve the default compiler from the machine configuration"""
+        return self.sequencers[0]
 
     @classmethod
     def create_from_database(cls, db: ConfigDatabase, machine_name: str = None):
@@ -99,14 +90,14 @@ class Machine(BaseModel):
         machine_data = db.get_parsed_config('machines', machine_name)
 
         site_configs = db.get_config('sites')
-        site = {k: v for k,v in site_configs.items() if machine_name in v}
-        if len(site) == 0:
-            raise Exception('bad config; machine must belong to a site')
-        elif len(site) > 1:
-            raise Exception('bad config; machine can only belong to one site')
-        else:
-            site_name, site_machines = site.popitem()
-            site_machines = [m for m in site_machines if m != machine_name]
+        site = {k: v for k, v in site_configs.items() if machine_name in v}
+        if not site:
+            raise ValueError("Bad config: machine must belong to a site.")
+        if len(site) > 1:
+            raise ValueError("Bad config: machine can only belong to one site.")
+
+        site_name, site_machines = site.popitem()
+        site_machines = [m for m in site_machines if m != machine_name]
 
         # for every machine name in the site info, get the machine site info:
         sites = {}
@@ -117,17 +108,6 @@ class Machine(BaseModel):
                 # explicit required keys
                 sites[ms] = {k: ms_data[k] for k in cls.site_attrs}
             except KeyError:
-                raise KeyError(f'missing config for {ms}')
+                raise KeyError(f'Missing config for {ms}')
 
-        return cls(name=machine_name, parameters=machine_data, site=sites)
-
-    def get_default_compiler(self) -> str:
-        """Retrieve the default compiler from the machine configuration"""
-        compiler_profile_name = self.parameters.model_dump()['default_compiler']
-        self.assert_compiler_supported(compiler_profile_name)
-        return compiler_profile_name
-
-    def get_default_sequencer(self) -> str:
-        """Retrieve the default compiler from the machine configuration"""
-        sequencers = self.parameters.model_dump()['sequencers']
-        return sequencers[0]
+        return cls(name=machine_name, site=sites, **machine_data)

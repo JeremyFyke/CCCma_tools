@@ -23,7 +23,7 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, for
     config_dict = configuration.to_dict()
     component_dict = configuration.get_subconfig('merged_model_experiment')['components']
     sequencing_config = configuration.get_subconfig('sequencing')
-    run_dates = sequencing_config['parameters']['run_dates']
+    run_dates = sequencing_config['run_dates']
     imsi_config_path = configuration.get_unique_key_value('imsi_config_path')
     run_config_path = configuration.get_unique_key_value('run_config_path')
     work_dir = configuration.get_unique_key_value('work_dir')

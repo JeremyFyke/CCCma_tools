@@ -72,7 +72,6 @@ def get_config_database(
         raise ValueError(f"Invalid config_type: {config_type}")
 
 
-
 class CompilerFactory:
     """Class containing methods to instantiate an instance of Compiler.
     Like for machines, several parsing functions are required and encapsulated here.
@@ -81,21 +80,16 @@ class CompilerFactory:
     @staticmethod
     def create_from_database(
         db: ConfigDatabase, machine: Machine, compiler_name: str = None
-    ):
-        if (
-            compiler_name is None or compiler_name == ""
-        ):  # FIXME temp check '', refactor create_configuration required
-            compiler_name = CompilerFactory.get_default_compiler(machine)
-        else:
-            machine.assert_compiler_supported(compiler_name)
+    ):    
+        # FIXME temp check '', refactor create_configuration required
+        compiler_name = compiler_name or machine.default_compiler
+        if compiler_name not in machine.supported_compilers:
+            raise ValueError(
+                f"Compiler '{compiler_name}' not in machine's supported compilers: {machine.supported_compilers}"
+            )
+
         compiler_config = db.get_parsed_config("compilers", compiler_name)
-
         return Compiler(name=compiler_name, parameters=compiler_config)
-
-    @staticmethod
-    def get_default_compiler(machine: Machine) -> str:
-        """Retrieve the default compiler from the machine configuration"""
-        return machine.get_default_compiler()
 
 
 class SequencingFactory:
@@ -201,15 +195,15 @@ class SequencingFactory:
         # This will return the first baseflow/machine specific flow in the list (which is constrain to be
         # only those suppoting the specific model_type)
         for baseflow in base_flows:
-            machine_specific_flow = f"{baseflow}-{machine.parameters.default_sequencing_suffix}"  # convention for the naming
+            machine_specific_flow = f"{baseflow}-{machine.default_sequencing_suffix}"  # convention for the naming
             if machine_specific_flow in flows:
                 return machine_specific_flow
         supported_base_flows = ", ".join(base_flows)
         raise KeyError(
             f"Could not determine a default sequencing flow for sequencer: {sequencer_name} "
-            f"on machine: {machine.name}/{machine.parameters.default_sequencing_suffix} that supports model_type: {model_type}. "
+            f"on machine: {machine.name}/{machine.default_sequencing_suffix} that supports model_type: {model_type}. "
             f"Support baseflows found for {model_type} are: {supported_base_flows}. "
-            f"Machine specific version(s) for {machine.parameters.default_sequencing_suffix} are "
+            f"Machine specific version(s) for {machine.default_sequencing_suffix} are "
             "not implemented but required."
         )
 
@@ -304,10 +298,10 @@ class PostprocFactory:
     @staticmethod
     def get_default_postproc(model, experiment) -> str:
         """Retrieve the default postproc_profile"""
-        if "postproc_profile" in experiment.model_dump()['parameters']:
-            return experiment.parameters.postproc_profile
-        elif "postproc_profile" in model.model_dump()['parameters']:
-            return model.parameters.postproc_profile
+        if "postproc_profile" in experiment.model_dump():
+            return experiment.postproc_profile
+        elif "postproc_profile" in model.model_dump():
+            return model.postproc_profile
         else:
             raise ValueError(
                 f"No default postproc_profile defined for {experiment.name} or {model.name}"
@@ -328,7 +322,7 @@ class ExperimentFactory:
         # via imsi set)
         experiment_data = db.get_parsed_config("experiments", experiment_name)
 
-        return Experiment(name=experiment_name, parameters=experiment_data)
+        return Experiment(name=experiment_name, **experiment_data)
 
 
 # @dataclass
@@ -350,7 +344,7 @@ class Configuration(BaseModel):
     # This would avoid needing the DB downstream in shell_interface, and make the
     # Configuration complete.
 
-    def __post_init__(self):
+    def model_post_init(self, __context):
         """
         Used to specifically update defaults only for specific configs
         """
@@ -449,8 +443,8 @@ class ConfigManager:
         # This is important. Combining the model and experiment configurations, with the experiment
         # values taking precedence in the case of overlap.
         merged_model_experiment = update(
-            copy.deepcopy((model.model_dump()['parameters'])),
-            copy.deepcopy(experiment.model_dump()['parameters']),
+            copy.deepcopy((model.model_dump())),
+            copy.deepcopy(experiment.model_dump()),
         )
 
         return Configuration(
@@ -471,8 +465,7 @@ class ConfigManager:
 
     def create_model(self, model_name: str) -> Model:
         model_data = self.db.get_parsed_config("models", model_name)
-        Model(name=model_name, parameters=model_data).model_json_schema()
-        return Model(name=model_name, parameters=model_data)
+        return Model(name=model_name, **model_data)
 
     def create_machine(self, machine_name: str = None) -> Machine:
         return Machine.create_from_database(self.db, machine_name)
@@ -513,7 +506,7 @@ class ConfigManager:
             machine=machine,
             sequencer_name=sequencer_name,
             flow_name=flow_name,
-            model_type=experiment.parameters.model_type,
+            model_type=experiment.model_type,
         )
 
     # Simple serialization

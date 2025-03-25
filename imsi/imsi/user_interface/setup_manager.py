@@ -7,12 +7,24 @@ from imsi.user_interface.ui_manager import (
 )
 
 from pydantic import BaseModel, field_validator, Field, model_validator
-from typing import Optional
+from typing import Optional, Generator
 from pathlib import Path
 import shutil
 import os
 import subprocess
 import re
+import contextlib
+
+
+@contextlib.contextmanager
+def change_dir(path: Path) -> Generator:
+    """Temporarily changes the working context to the given path."""
+    cwd = os.getcwd()
+    os.chdir(path)
+    try:
+        yield
+    finally:
+        os.chdir(cwd)
 
 # Matches valid Git repository URLs in SSH or HTTPS format:
 # - Starts with either 'https://' or 'git@'.
@@ -216,11 +228,12 @@ def setup_run(setup_args: ValidatedSetupOptions, force: bool = False):
     # Everything above this could be extracted to an "external" setup command, while everything else
     # could in theory come from within the repo, ala current setup/adv-setup. Not sure how to manage
     # that in the context of python packaging though!
-    configuration, db = create_imsi_configuration(imsi_config_path, setup_params)
+    with change_dir(work_dir):
+        configuration, db = create_imsi_configuration(imsi_config_path, setup_params)
 
-    build_run_config_on_disk(configuration, db)
-    print(
-        f"\nIMSI setup complete. You can now: \n\n\t\t cd {setup_args.runid} \n"
-        f"to continue with configuration/compilation/submission, see:\n\t\t imsi -h"
-    )
+        build_run_config_on_disk(configuration, db)
+        print(
+            f"\nIMSI setup complete. You can now: \n\n\t\t cd {setup_args.runid} \n"
+            f"to continue with configuration/compilation/submission, see:\n\t\t imsi -h"
+        )
 

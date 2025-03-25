@@ -38,7 +38,7 @@ class Component(BaseModel):
                 if not full_path.exists():
                     raise FileNotFoundError(f"File {filename} expected at {full_path} does not exist.")
         return namelist_paths
-    
+
     @field_validator("cpp_defs")
     def cpp_file_must_exist(cls, cpp_paths: Optional[Dict[str, Path]], values):
         config_dir = values.data.get("config_dir")
@@ -49,7 +49,9 @@ class Component(BaseModel):
                     raise FileNotFoundError(f"File {filename} expected at {full_path} does not exist.")
 
 
-class ModelDefinition(BaseModel):
+class Model(BaseModel):
+    '''Model configuration Pydantic model'''
+    name: str
     model_config = ConfigDict(extra="allow")
     source_id: str
     variant_id: str
@@ -64,9 +66,3 @@ class ModelDefinition(BaseModel):
     model_filename_prefix: Optional[str] = None
     model_rs_filename_prefix: Optional[str] = None
     components: Dict[str, Component] = Field(..., min_items=1, description="At least one component is required.")
-
-
-class Model(BaseModel):
-    '''Model configuration Pydantic model'''
-    name: str
-    parameters: ModelDefinition  # Ensure dictionary values conform to ModelDefinition
