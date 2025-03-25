@@ -1,8 +1,7 @@
-from dataclasses import dataclass
+from pydantic import BaseModel, ConfigDict
 
 
-@dataclass
-class PostProcessing:
+class PostProcessing(BaseModel):
     '''Post-processing configuration dataclass
     '''
     # Current this is just a big dict, ingested straight from
@@ -10,4 +9,4 @@ class PostProcessing:
     # need to be developed to make it more useful.
     # Likely, these settings need to also appear and be modifiable within
     # experiment definitions (ala components).
-    parameters: dict
+    model_config = ConfigDict(extra="allow")

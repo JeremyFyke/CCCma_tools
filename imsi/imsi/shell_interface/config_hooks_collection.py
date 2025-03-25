@@ -29,10 +29,9 @@ def config_postproc_netcdf_conversion(configuration: Configuration):
         # get configuration sections/parameters required for ncconv config
 
         # from setup_params
-        setup_params = configuration.get_subconfig('setup_params')['parameters']
         setup_config = {
-            'WRK_DIR': setup_params['work_dir'],
-            'runid': setup_params['runid']
+            "WRK_DIR": configuration.setup_params.work_dir,
+            "runid": configuration.setup_params.runid,
         }
 
         # from model/experiment - required metadata
@@ -40,26 +39,32 @@ def config_postproc_netcdf_conversion(configuration: Configuration):
             'activity_id', 'experiment_id', 'parent_branch_time', 'parent_runid',
             'source_id', 'subexperiment_id', 'variant_id'
             ]
-        modex_config = dict((k,configuration.get_subconfig('merged_model_experiment')[k]) for k in required_modex)
+        modex_config = dict(
+            (k, configuration.merged_model_experiment.model_dump()[k])
+            for k in required_modex
+        )
 
         # from sequencing - time params
-        rundt = configuration.get_subconfig('sequencing')['parameters']['run_dates']
+        rundt = configuration.sequencing.run_dates
         seq_config = {
             'run_start_time': rundt['run_start_time'],
             'run_stop_time': rundt['run_stop_time']
         }
 
         # from postproc netcdf_conversion - processing info / metadata
-        ncconv_config = configuration.get_subconfig('postproc')['parameters']['netcdf_conversion']
+
+        ncconv_config = configuration.postproc.netcdf_conversion
 
         configout = {
-            'setup_params': setup_config, 'modex': modex_config,
-            'sequencing': seq_config, 'postproc': ncconv_config
-            }
+            "setup_params": setup_config,
+            "modex": modex_config,
+            "sequencing": seq_config,
+            "postproc": ncconv_config,
+        }
 
         return configout
 
-    SRC_PATH = configuration.setup_params.parameters['source_path']    # /src -> /CanESM super-repo
+    SRC_PATH = configuration.setup_params.source_path  # /src -> /CanESM super-repo
     pop_nc_tables_exec = os.path.join(SRC_PATH, 'CCCma_tools', 'scripts', 'comm', 'pop_nc_tables')
 
     #--------------------

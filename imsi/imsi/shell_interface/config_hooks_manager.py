@@ -49,7 +49,7 @@ def call_hooks(configuration: Configuration, step='config'):
     constraint_subconfigs_requested = [l for s in [c['constraints'].keys() for c in config_hooks] for l in s]
     for c in constraint_subconfigs_requested:
         try:
-            configuration.get_subconfig(c)
+            configuration.model_dump()[c]
         except (ValueError, KeyError, AttributeError) as e:
             raise e
 
@@ -61,10 +61,12 @@ def call_hooks(configuration: Configuration, step='config'):
         constraints = hook['constraints']
         constraints_met = []
 
-        for subconfig_name,subconfig in constraints.items():
+        for subconfig_name, subconfig in constraints.items():
 
             # leverage flattened keys to do easy nested-dict comparisons
-            flat_config = flatten(configuration.get_subconfig(subconfig_name)['parameters'], sep=key_sep)
+            flat_config = flatten(
+                configuration.model_dump()[subconfig_name], sep=key_sep
+            )
             flat_constraints = flatten(subconfig, sep=key_sep)
 
             for keypath, rule in flat_constraints.items():

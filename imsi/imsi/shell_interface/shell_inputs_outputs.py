@@ -34,7 +34,9 @@ def process_model_config_files(component: str, component_config: dict,
     os.makedirs(os.path.join(config_path, dirname), exist_ok=True)
 
     # There is a bit of configuration by convention here.
-    component_config_path = os.path.join(imsi_config_path, 'models', component_config['config_dir'])
+    component_config_path = os.path.join(
+        imsi_config_path, component_config["config_dir"]
+    )
 
     for file_name, file_content in component_config[file_type].items():
         ref_file_path = os.path.abspath(os.path.join(component_config_path, file_name))

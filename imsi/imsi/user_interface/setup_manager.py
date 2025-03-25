@@ -230,7 +230,6 @@ def setup_run(setup_args: ValidatedSetupOptions, force: bool = False):
     # that in the context of python packaging though!
     with change_dir(work_dir):
         configuration, db = create_imsi_configuration(imsi_config_path, setup_params)
-
         build_run_config_on_disk(configuration, db)
         print(
             f"\nIMSI setup complete. You can now: \n\n\t\t cd {setup_args.runid} \n"

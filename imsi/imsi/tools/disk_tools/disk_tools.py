@@ -49,7 +49,7 @@ def clean_run(runid_path, setup, temp, data):
         config = load_run_config()
 
     runid = runid_path.name
-    parameters = config.get_subconfig("machine")['parameters']
+    parameters = config.machine.parameters
 
     # Make an assumption that the run is being cleaned by the user who created the run.
     user_id = getpass.getuser()

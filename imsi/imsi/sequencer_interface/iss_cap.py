@@ -75,12 +75,12 @@ class IMSISimpleSequencerInterface(Sequencer):
         sequencer_dir = configuration.get_unique_key_value('sequencer_dir')
         shell_sequencer = iss.IMSISimpleSequencer.load_from_json(os.path.join(sequencer_dir, '.iss.json'))
 
-        machine_name = configuration.get_subconfig('machine').get('name')
+        machine_name = configuration.machine.name
         current_hostname = MachineFactory.get_hostname()
 
         # exploit - reconstruct the machines config so that we can exploit the functions
         # in MachineFactory
-        machine_config = {machine_name: configuration.get_subconfig('machine')['parameters']}
+        machine_config = {machine_name: configuration.machine}
 
         base_message = f"  submitting from: {current_hostname} "
 
@@ -108,7 +108,7 @@ def create_shell_sequencer(configuration: Configuration, scheduler: Scheduler=No
         scheduler = create_scheduler(configuration.get_unique_key_value('scheduler'))
 
     runid = configuration.get_unique_key_value('runid')
-    sequencing = configuration.get_subconfig('sequencing')['parameters']
+    sequencing = configuration.sequencing['parameters']
 
     config_dir = configuration.get_unique_key_value('run_config_path')
     sequencer_dir = sequencing['sequencer']['sequencer_dir']

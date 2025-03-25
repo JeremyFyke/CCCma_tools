@@ -52,11 +52,11 @@ def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dic
 
     # Use the time_manager module to get detailed timers for insertion into shell_parameters
     for timer in ['model_submission_job', 'model_inner_loop', 'postproc_submission_job']:
-        sim_timer = SimTimeFactory(sequencing_config['parameters']['run_dates'], timer)
+        sim_timer = SimTimeFactory(sequencing_config['run_dates'], timer)
         tvars = sim_timer.shell_formatted_time_vars()
         local_shell_config.update(tvars)
 
-    sim_start_stop = SimStartStop.from_kwargs(**sequencing_config['parameters']['run_dates'])
+    sim_start_stop = SimStartStop.from_kwargs(**sequencing_config['run_dates'])
     tvars = sim_start_stop.shell_formatted_time_vars()
     local_shell_config.update(tvars)
 
@@ -102,6 +102,3 @@ def generate_flattened_config(full_config_dict: dict):
         flattened_config_contents.append(f'export {k}={v}')
 
     return flattened_config_contents
-
-if __name__ == "__main__":
-    pass

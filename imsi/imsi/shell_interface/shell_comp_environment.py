@@ -28,7 +28,6 @@ def generate_computational_environment(comp_env: dict, machine_name, compiler_na
     datestr = get_date_string()
     comp_env_content.append(f"# Created for {machine_name} on date: {datestr}")
 
-    #
     # modules
     #
 
@@ -38,13 +37,12 @@ def generate_computational_environment(comp_env: dict, machine_name, compiler_na
     # order is important.
     # ---
     # TODO This is definitely a "configuration" step, not an interface step!
-    if compiler_name in comp_env['modules']:
-        module_config_compiler = comp_env['modules'][compiler_name]
+    if compiler_name in comp_env["modules"]:
+        module_config_compiler = comp_env["modules"][compiler_name]
     else:
         module_config_compiler = {}
-    #---
 
-    module_config =  comp_env['modules']['all']
+    module_config = comp_env["modules"]["all"]
     if module_config:
         # Surely there is a better way than this V!
         # Combine the lists of keys, strictly preserving the order of the
@@ -65,27 +63,28 @@ def generate_computational_environment(comp_env: dict, machine_name, compiler_na
                 argstr += " ".join(module_config_compiler[modcmd])
             if modcmd in module_config.keys():
                 argstr += " " + " ".join(module_config[modcmd])
-            comp_env_content.append(f'module {modcmd} {argstr}')
+            comp_env_content.append(f"module {modcmd} {argstr}")
 
     #
     # environment variables
     #
     comp_env_content.append("\n# Environment variables")
-    env_variable_config =  comp_env['environment_variables']['all']
-    for k,v in env_variable_config.items():
-        comp_env_content.append(f'export {k}={v}')
+    env_variable_config = comp_env["environment_variables"]["all"]
+    for k, v in env_variable_config.items():
+        comp_env_content.append(f"export {k}={v}")
 
     #
     # environment commands
     #
     comp_env_content.append("\n # Environment commands")
-    env_command_config = comp_env['environment_commands']['all']
+    env_command_config = comp_env["environment_commands"]["all"]
 
     # script contents
-    for k,v in env_command_config.items():
-        comp_env_content.append(f'{k} {v}')
+    for k, v in env_command_config.items():
+        comp_env_content.append(f"{k} {v}")
 
     return comp_env_content
+
 
 def generate_computational_environment_controller(
         machine_config: Machine, run_config_path: str, basename_prefix: str = None) -> List[str]:
@@ -114,7 +113,7 @@ def generate_computational_environment_controller(
 
     # map machine name -> host name regex
     machine_name = machine_config.name
-    machine_host_lookup = {machine_name: machine_config.parameters['nodename_regex']}
+    machine_host_lookup = {machine_name: machine_config.nodename_regex}
     machine_host_lookup |= {k:v['nodename_regex'] for k,v in machine_config.site.items()}
 
     # regex transform for for shell case statement
@@ -122,7 +121,10 @@ def generate_computational_environment_controller(
 
     # case block - options
     CASE_OPTION_TEMPLATE = """{cs})\n    COMP_ENV_MAC="{machine}"\n    ;;"""
-    case_options = [textwrap.indent(CASE_OPTION_TEMPLATE.format(cs=r, machine=m), " "*4) for m,r in machine_host_lookup_shell.items()]
+    case_options = [
+        textwrap.indent(CASE_OPTION_TEMPLATE.format(cs=r, machine=m), " " * 4)
+        for m, r in machine_host_lookup_shell.items()
+    ]
 
     # case block - full
     CASE_BLOCK_TEMPLATE_l = (
@@ -149,7 +151,7 @@ def generate_compilation_template(configuration: Configuration):
     """
     machine_name = configuration.machine.name
     compiler_name = configuration.compiler.name
-    compiler_config =  copy.deepcopy(configuration.compiler.parameters)
+    compiler_config = copy.deepcopy(configuration.compiler.model_dump())
     comp_env_content = list()
 
     comp_env_content.append("# Imsi created model environment file for compilation\n")

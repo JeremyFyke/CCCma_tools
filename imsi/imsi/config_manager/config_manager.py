@@ -25,36 +25,27 @@ Neil Swart, April 2024
 #   - Add a setup / user config (selections incoming from setup / subsequent "config" calls)
 #   - Perhaps represent/process shell_parameters more explicitly
 
-from abc import ABC, abstractmethod
-import collections
-from typing import Dict, Any, ClassVar
-from dataclasses import dataclass, asdict
-from typing import Dict, Any
+from typing import Dict
 import copy
 import json
-import re
-import socket
-import os
 from imsi.utils.dict_tools import (
-    combine_configs,
     parse_config_inheritance,
     update,
     recursive_lookup,
     replace_curlies_in_dict,
 )
+from pydantic import BaseModel, Field
 
-from imsi.config_manager.composition.machine import Machine
-from imsi.config_manager.composition.model import Model
-from imsi.config_manager.composition.experiment import Experiment
-from imsi.config_manager.composition.compiler import Compiler
-from imsi.config_manager.composition.sequencing import Sequencing
-from imsi.config_manager.composition.postprocessing import PostProcessing
-from imsi.config_manager.composition.setup_params import SetupParams
-from imsi.config_manager.composition.utilities import Utilities
 from imsi.config_manager.databases import ConfigDatabase, JsonConfigDatabase
-
-
-from pydantic import BaseModel
+from imsi.config_manager.schema.merged_model_experiment import MergedModelExperiment
+from imsi.config_manager.schema.machine import Machine
+from imsi.config_manager.schema.model import Model
+from imsi.config_manager.schema.experiment import Experiment
+from imsi.config_manager.schema.compiler import Compiler
+from imsi.config_manager.schema.sequencing import Sequencing
+from imsi.config_manager.schema.post_processing import PostProcessing
+from imsi.config_manager.schema.setup_params import SetupParams
+from imsi.config_manager.schema.utilities import Utilities
 
 
 def get_config_database(
@@ -89,7 +80,7 @@ class CompilerFactory:
             )
 
         compiler_config = db.get_parsed_config("compilers", compiler_name)
-        return Compiler(name=compiler_name, parameters=compiler_config)
+        return Compiler(name=compiler_name, **compiler_config)
 
 
 class SequencingFactory:
@@ -150,7 +141,7 @@ class SequencingFactory:
             raise KeyError(
                 "Error is setting sequencer_config, using the flow name: {flow_name}. Is the flow_name valid?"
             )
-        return Sequencing(parameters=sequencing_config)
+        return Sequencing(**sequencing_config)
 
     @staticmethod
     def verify_sequencing_structure(sequencing_config: dict):
@@ -293,7 +284,7 @@ class PostprocFactory:
 
         postproc_config = db.get_parsed_config("post-processing", postproc_name)
 
-        return PostProcessing(parameters=postproc_config)
+        return PostProcessing(**postproc_config)
 
     @staticmethod
     def get_default_postproc(model, experiment) -> str:
@@ -333,7 +324,7 @@ class Configuration(BaseModel):
     """
 
     # maybe better to include model (header), experiment (header) and a new component object (merged)??
-    merged_model_experiment: dict
+    merged_model_experiment: MergedModelExperiment = Field(..., description="Merged (overrides) model and experiment configurations")
     machine: Machine
     compiler: Compiler
     postproc: PostProcessing
@@ -353,34 +344,9 @@ class Configuration(BaseModel):
         # We are handling similar replacements in shell_parameters in the shell
         # config. However, generalizing templates might be important (see #22)
 
-        sequencing_dict = self.get_subconfig("sequencing")
-        sequencing_dict = replace_curlies_in_dict(sequencing_dict, self.to_dict())
+        sequencing_dict = self.sequencing.model_dump()
+        sequencing_dict = replace_curlies_in_dict(sequencing_dict, self.model_dump())
         self.sequencing = Sequencing(**sequencing_dict)
-
-    def to_dict(self) -> Dict:
-        return self.model_dump()
-
-    @classmethod
-    def from_dict(cls, config_dict: Dict[str, Any]) -> "Configuration":
-        """Create a Configuration instance from a dictionary."""
-        return cls(
-            merged_model_experiment=config_dict["merged_model_experiment"],
-            machine=Machine(**config_dict["machine"]),
-            compiler=Compiler(**config_dict["compiler"]),
-            postproc=PostProcessing(**config_dict["postproc"]),
-            setup_params=SetupParams(**config_dict["setup_params"]),
-            utilities=Utilities(**config_dict["utilities"]),
-            sequencing=Sequencing(**config_dict["sequencing"]),
-        )
-
-    def get_subconfig(self, config_name: str) -> Dict:
-        selfdict = self.to_dict()
-        if config_name in selfdict:
-            return copy.deepcopy(selfdict[config_name])
-        else:
-            raise ValueError(
-                f"The requested sub-configuration: '{config_name}' is not found."
-            )
 
     def get_unique_key_value(self, key: str):
         """Search recursively through the nested dicts of the configuration to try and find a specified key
@@ -396,6 +362,7 @@ class Configuration(BaseModel):
             raise ValueError(f"Could not find a unique imsi definition of {key}")
         else:
             return result.pop()
+
 
 
 class ConfigManager:
@@ -436,16 +403,14 @@ class ConfigManager:
         setup_params = self.create_SetupParams(setup_params, machine)  # improvable
         utilities = self.create_utilities()
         sequencing = self.create_sequencing(
-            machine, setup_params.parameters["sequencer_name"], flow_name, experiment
+            machine, setup_params.sequencer_name, flow_name, experiment
         )
         postproc = self.create_postproc(model, experiment, postproc_profile)
 
         # This is important. Combining the model and experiment configurations, with the experiment
         # values taking precedence in the case of overlap.
-        merged_model_experiment = update(
-            copy.deepcopy((model.model_dump())),
-            copy.deepcopy(experiment.model_dump()),
-        )
+        merged_model_experiment = MergedModelExperiment(**update(model.model_dump(), experiment.model_dump()))
+
 
         return Configuration(
             merged_model_experiment=merged_model_experiment,
@@ -476,8 +441,6 @@ class ConfigManager:
     def create_postproc(
         self, model: Model, experiment: Experiment, postproc_profile: str
     ) -> PostProcessing:
-        # postproc_data = self.db.get_parsed_config('post-processing', postproc_profile)
-        # return PostProcessing(parameters=postproc_data)
         return PostprocFactory.create_from_database(
             self.db, model, experiment, postproc_profile
         )
@@ -488,11 +451,11 @@ class ConfigManager:
                 setup_params["sequencer_name"] = (
                     machine.get_default_sequencer()
                 )
-        return SetupParams(parameters=copy.deepcopy(setup_params))
+        return SetupParams(**setup_params)
 
     def create_utilities(self) -> Utilities:
         utilities_data = copy.deepcopy(self.db.get_config("utility_config"))
-        return Utilities(parameters=utilities_data)
+        return Utilities(**utilities_data)
 
     def create_sequencing(
         self,
@@ -523,8 +486,7 @@ class ConfigManager:
         try:
             with open(filepath, "r") as file:
                 config_data = json.load(file)
-                # Create Configuration object
-                return Configuration.from_dict(config_data)
+                return Configuration(**config_data)
         except FileNotFoundError:
             print(f"Could not open imsi config file at: {filepath}")
             return None

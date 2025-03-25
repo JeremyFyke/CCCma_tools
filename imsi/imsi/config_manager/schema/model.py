@@ -24,29 +24,27 @@ class Component(BaseModel):
     @field_validator("config_dir")
     def config_dir_must_exist(cls, config_dir: Path):
         """This modifies config_dir to be at the defined subconfig."""
-        config_dir = Path("src", "imsi-config", config_dir)
-        if not config_dir.exists():
+        if not Path("src", "imsi-config", config_dir).exists():
             raise FileNotFoundError(f"Config directory {config_dir} does not exist.")
         return config_dir
 
     @field_validator("namelists")
     def namelist_files_must_exist(cls, namelist_paths: Optional[Dict[str, Path]], values):
-        config_dir = values.data.get("config_dir")
         if namelist_paths:
             for filename in namelist_paths:
-                full_path = Path(config_dir, filename)
+                full_path = Path("src", "imsi-config", values.data.get("config_dir"), filename)
                 if not full_path.exists():
                     raise FileNotFoundError(f"File {filename} expected at {full_path} does not exist.")
         return namelist_paths
 
     @field_validator("cpp_defs")
     def cpp_file_must_exist(cls, cpp_paths: Optional[Dict[str, Path]], values):
-        config_dir = values.data.get("config_dir")
         if cpp_paths:
             for filename in cpp_paths:
-                full_path = Path(config_dir, filename)
+                full_path = Path("src", "imsi-config", values.data.get("config_dir"), filename)
                 if not full_path.exists():
                     raise FileNotFoundError(f"File {filename} expected at {full_path} does not exist.")
+        return cpp_paths
 
 
 class Model(BaseModel):

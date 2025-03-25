@@ -91,8 +91,7 @@ def build_run_config_on_disk(
     shell_interface_manager.build_config_dir(db, configuration, force=force)
 
     # Do scheduler/sequencer setup
-    setup_params = configuration.get_subconfig("setup_params")["parameters"]
-    sequencer = create_sequencer(setup_params.get("sequencer_name"))
+    sequencer = create_sequencer(configuration.setup_params.sequencer_name)
     sequencer.setup(configuration, force=force)
     sequencer.config(configuration, force=force)
 
@@ -154,7 +153,7 @@ def reload_config_from_source(force=False):
     imsi_config_path = original_configuration.get_unique_key_value("imsi_config_path")
     new_configuration, db = create_imsi_configuration(
         imsi_config_path,
-        original_configuration.get_subconfig("setup_params")["parameters"],
+        original_configuration.setup_params["parameters"],
     )
     build_run_config_on_disk(new_configuration, db, force=force)
 
@@ -240,7 +239,7 @@ def apply_options(
                     # Add to list of applied options
                     # self.options[option] = selection
                     # Set the options in the simulations internal state
-                    new_config_dict = configuration.to_dict()
+                    new_config_dict = configuration.model_dump()
                     update(new_config_dict[target_config], target_values)
                 print(f"Updated {option} with {selection}")
             else:
@@ -252,7 +251,7 @@ def apply_options(
             raise ValueError(
                 f"\n**ERROR**: there is no option named {option}. Available options are {list(options_config.keys())}"
             )
-        return cm.Configuration.from_dict(new_config_dict)
+        return cm.Configurationt(**new_config_dict)
 
 
 def list_choices(repo, experiments, models, platforms, compilers, options):
@@ -348,7 +347,7 @@ def compile_model_execs(args):
 def submit_run():
     """Instantiate the configuration object and submit job to queue"""
     configuration = load_run_config()
-    setup_params = configuration.get_subconfig("setup_params")["parameters"]
+    setup_params = configuration.setup_params["parameters"]
     sequencer = create_sequencer(setup_params.get("sequencer_name"))
     sequencer.submit(configuration)
 
@@ -367,7 +366,7 @@ def save_restarts(args):
 
 def get_sequencer_status():
     configuration = load_run_config()
-    setup_params = configuration.get_subconfig("setup_params")["parameters"]
+    setup_params = configuration.setup_params["parameters"]
     sequencer = create_sequencer(setup_params.get("sequencer_name"))
     sequencer.status(configuration, setup_params)
 
@@ -376,4 +375,4 @@ def get_sequencer_status():
 def query_time():
     """Instantiate the configuration / SimulationTime instances and enable querying timers"""
     configuration = load_run_config()
-    sequencing_config = configuration.get_subconfig("sequencing")["parameters"]
+    sequencing_config = configuration.sequencing["parameters"]

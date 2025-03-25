@@ -125,9 +125,8 @@ class MaestroSequencerInterface(Sequencer):
         # functionality and function structure of the CanESM system
         # setup-maestro script in CCCma_tools/maestro-suite/default-config-canesm
 
-        runid = configuration.get_subconfig('setup_params')['parameters']['runid']
-        sequencing_config = configuration.get_subconfig('sequencing')['parameters']
-        maestro_config = sequencing_config.get('sequencer')
+        runid = configuration.setup_params.runid
+        maestro_config = configuration.sequencing.sequencer
 
         exp_flow = maestro_config['baseflows']
 
@@ -150,28 +149,32 @@ class MaestroSequencerInterface(Sequencer):
         #     set_expoptions_file())
         # The steps can be done in any order.
 
-        runid = configuration.get_subconfig('setup_params')['parameters']['runid']
-        sequencing_config = configuration.get_subconfig('sequencing')['parameters']
-        maestro_config = sequencing_config.get('sequencer')
-        flow_config = sequencing_config.get('sequencing_flow')
+        maestro_config = configuration.sequencing.sequencer
+        flow_config = configuration.sequencing.sequencing_flow
 
         exp_flow = maestro_config['baseflows']
         flow_files = exp_flow['flow_definitions']
 
         # TODO consider removing this imsi dependency just to access
         # the number of model/postproc iterations
-        n_model_chunks, n_postproc_chunks = _get_run_chunking(sequencing_config['run_dates'])
+        n_model_chunks, n_postproc_chunks = _get_run_chunking(
+            configuration.sequencing.run_dates
+        )
 
         target_dependency_loop_ratio = n_model_chunks/n_postproc_chunks  # dynamic adj
 
         if not float(target_dependency_loop_ratio).is_integer():
-            raise ValueError(f'(number of model chunks) / (number of postproc chunks) must be integer greater than one, not {target_dependency_loop_ratio};'+\
-                              ' check settings under "run_dates".')
+            raise ValueError(
+                "Target dependency loop ratio must be an integer greater than one, "
+                f"but got {target_dependency_loop_ratio}. Check the settings under 'run_dates'."
+            )
 
         #RD: I'm not sure what conditions will trigger this. If postproc_chunk_size > run length, it will still have 1 chunk
         if n_postproc_chunks < 1:
-            raise ValueError(f'number of postproc chunks must be integer greater than one, not {n_postproc_chunks};'+\
-                              ' check settings under "run_dates".')
+            raise ValueError(
+                "Number of post-processing chunks must be an integer greater than zero, "
+                f"but got {n_postproc_chunks}. Check the settings under 'run_dates'."
+            )
 
         # folder structure
         # root_dir is the path to the maetro experiment, ie SEQ_EXP_HOME
@@ -184,7 +187,6 @@ class MaestroSequencerInterface(Sequencer):
                 f"no folder for maestro experiment template files found: {defaults_dir}"
                 )
 
-        #-- check
         self._check_if_setup(exp_root_dir)
 
         # FIXME: suppose this could be part of the experiment flow
@@ -201,31 +203,39 @@ class MaestroSequencerInterface(Sequencer):
         #             },
         #         }
         # for now, define separate dict hardcoded here (otherwise would just use exp_flow)
-        exp_flow_adj = {'flow_adjust_loop_dependency_ratio': {
-            "postproc" : {
-                "rebuild_loop": "/canesm/model/model_loop",
-                 "diagnostics_loop": "/canesm/model/model_loop",
-                 "wrap_up_loop": "/canesm/model/model_loop"
+        exp_flow_adj = {
+            "flow_adjust_loop_dependency_ratio": {
+                "postproc": {
+                    "rebuild_loop": "/canesm/model/model_loop",
+                    "diagnostics_loop": "/canesm/model/model_loop",
+                    "wrap_up_loop": "/canesm/model/model_loop",
                 }
             }
         }
-        loop_adjustments = exp_flow_adj.get('flow_adjust_loop_dependency_ratio', {})
+        loop_adjustments = exp_flow_adj.get("flow_adjust_loop_dependency_ratio", {})
 
         # note: in the imsi framework, most resources for maestro jobs
         # are specific at the job-level, so this section is quite
         # small
         # FIXME still some assumptions about naming/structure here
         updates = {
-            'SEQ_JOBNAME_PREFIX': generate_maestro_jobname_prefix(runid),
-            'NUMBER_OF_POSTPROC_LOOPS': n_postproc_chunks,
-            'NUMBER_OF_MODEL_LOOPS': n_model_chunks
+            "SEQ_JOBNAME_PREFIX": generate_maestro_jobname_prefix(
+                configuration.setup_params.runid
+            ),
+            "NUMBER_OF_POSTPROC_LOOPS": n_postproc_chunks,
+            "NUMBER_OF_MODEL_LOOPS": n_model_chunks,
         }
 
-        update_exp = maestro_config.get('experiment.cfg', {})
+        update_exp = maestro_config.get("experiment.cfg", {})
 
         # get all the names of machines that will be used to filter
         # the list available
-        mset = set([spec['resources'].get('machine', None) for spec in flow_config['jobs'].values()])
+        mset = set(
+            [
+                spec["resources"].get("machine", None)
+                for spec in flow_config["jobs"].values()
+            ]
+        )
         machines = [name for name in mset if name is not None]
 
         platform_config = {}
@@ -235,38 +245,56 @@ class MaestroSequencerInterface(Sequencer):
         # (this is a little messy since for the setup machine the resources
         # are set within parameters, whereas for other machines in the site they
         # are set under site)
-        error = False
         for m in machines:
-            if m == configuration.machine.name:
-                try:
-                    mm = configuration.machine.parameters
-                except KeyError:
-                    error = True
-                    break
-            else:
-                try:
-                    mm = configuration.machine.site[m]
-                except KeyError:
-                    error = True
-                    break
+            # Determine the source of machine configuration
+            mm = configuration.machine if m == configuration.machine.name else configuration.machine.site.get(m)
 
-            m_res = mm.get('resources', None)
+            # Extract resources, handle missing cases
+            m_res = getattr(mm, 'resources', None) if m == configuration.machine.name else mm.get("resources")
 
-            # error handling: check if configured for machine
-            # and also raise if any site was missing
-            if m_res is None or error is True:
-                raise KeyError(f"resources must be configured for machine '{m}'")
-            else:
-                platform_config[m] = {'resources': m_res}
+            if m_res is None:
+                raise KeyError(f"Resources must be configured for machine '{m}'")
 
-        config_maestro_from_src(defaults_dir, exp_root_dir, runid, flow_files,
-                    dependency_loop_ratio=target_dependency_loop_ratio,
-                    dependency_loop_adjustments=loop_adjustments,
-                    dependency_loop_iter=n_postproc_chunks,
-                    resource_def_config=updates,
-                    experiment_def_config=update_exp,
-                    job_resource_config=flow_config['jobs'],
-                    platform_config=platform_config)
+            platform_config[m] = {'resources': m_res}
+
+        # error = False
+        # for m in machines:
+        #     m_res = None
+        #     if m == configuration.machine.name:
+        #         try:
+        #             mm = configuration.machine
+        #             m_res = mm.resources
+        #         except KeyError:
+        #             error = True
+        #             break
+        #     else:
+        #         try:
+        #             mm = configuration.machine.site[m]
+        #             m_res = mm["resources"]
+        #         except KeyError:
+        #             error = True
+        #             break
+
+        #     # error handling: check if configured for machine
+        #     # and also raise if any site was missing
+        #     if m_res is None or error is True:
+        #         raise KeyError(f"resources must be configured for machine '{m}'")
+        #     else:
+        #         platform_config[m] = {'resources': m_res}
+
+        config_maestro_from_src(
+            defaults_dir,
+            exp_root_dir,
+            configuration.setup_params.runid,
+            flow_files,
+            dependency_loop_ratio=target_dependency_loop_ratio,
+            dependency_loop_adjustments=loop_adjustments,
+            dependency_loop_iter=n_postproc_chunks,
+            resource_def_config=updates,
+            experiment_def_config=update_exp,
+            job_resource_config=flow_config["jobs"],
+            platform_config=platform_config,
+        )
 
     def submit(self, configuration: Configuration):
         """Submit a maestro job using `expbegin`.
@@ -285,7 +313,9 @@ class MaestroSequencerInterface(Sequencer):
         dtstring = get_maestro_current_datetime_string()
 
         expbegin_path = _get_exec_fullpath('expbegin')
-        SEQ_EXP_HOME = configuration.get_subconfig('sequencing')['parameters']['sequencer']['SEQ_EXP_HOME']
+        SEQ_EXP_HOME = configuration.sequencing["parameters"]["sequencer"][
+            "SEQ_EXP_HOME"
+        ]
 
         cmd = [expbegin_path, '-e', SEQ_EXP_HOME, '-d', dtstring]
 
@@ -333,7 +363,7 @@ class MaestroSequencerInterface(Sequencer):
 
         root_module = maestro_status.get_root_module(Path(setup_params['work_dir']))
         status_dir = Path(
-            configuration.get_subconfig('sequencing')['parameters']['sequencer']['SEQ_EXP_HOME'],
+            configuration.sequencing["parameters"]["sequencer"]["SEQ_EXP_HOME"],
             "sequencing",
             "status",
         )
@@ -1270,4 +1300,4 @@ if __name__ == "__main__":
     sequencer.setup(configuration)
     sequencer.config(configuration)
 
-    print(json.dumps(configuration.get_subconfig('sequencing').get('parameters'), indent=2))
+    print(json.dumps(configuration.sequencing.get("parameters"), indent=2))

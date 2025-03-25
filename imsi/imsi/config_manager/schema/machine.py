@@ -65,7 +65,9 @@ class Machine(BaseModel, validate_assignment=True):
     login_nodes: Optional[Union[List[str], str]] = Field(None, description="List of login nodes or a single login node")
     modules: Optional[dict] = Field(None, description="Modules to load")
     environment_variables: Optional[dict] = Field(None, description="Environment variables")
-    environment_commands: Optional[dict] = Field(None, description="Environment commands") 
+    environment_commands: Optional[dict] = Field(None, description="Environment commands")
+    resources: Optional[dict] = Field(None, description="Resources")
+
 
     @model_validator(mode="after")
     def check_compilers(data):
