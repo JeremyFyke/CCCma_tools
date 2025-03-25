@@ -759,10 +759,10 @@ function config_nemo_namelist(){
 
     if [[ $nemo_ln_use_calving == "on" ]]; then
       ln_use_calving=".true."
-      ln_icebergs="true."
+      ln_icebergs=".true."
     else
       ln_use_calving=".false."
-      ln_icebergs="false."
+      ln_icebergs=".false."
     fi
     mod_nl namelist_cfg ln_icebergs ln_use_calving >> ${mod_nl_log_file} 2>&1
 
