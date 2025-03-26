@@ -3,7 +3,7 @@ from typing import List, Dict
 import shutil
 from imsi.utils.dict_tools import replace_variables
 from imsi.utils import nml_tools
-import imsi
+
 
 def process_model_config_files(component: str, component_config: dict,
                                imsi_config_path: str, run_config_path: str,
@@ -57,6 +57,7 @@ def process_model_config_files(component: str, component_config: dict,
         else:
             shutil.copyfile(ref_file_path, target_file_path)
 
+
 def process_cpp_file(ref_file_path, target_file_path, file_content):
     """Process cpp files
     Updates default cpp files from ref_file_path with "file_content"
@@ -72,6 +73,7 @@ def process_namelist_file(ref_file_path, target_file_path, file_content, shell_c
     file_content = replace_variables(file_content, shell_config)
     nml_tools.nml_update(ref_file_path, target_file_path, file_content)
 
+
 def add_atmos_forcing_preamble(component_config, script_content):
     #ocean only runs require a specification of the atmos forcing files
     #we add some logic to make sure imsi_get_input_files.sh pulls the correct ones
@@ -83,6 +85,7 @@ def add_atmos_forcing_preamble(component_config, script_content):
     script_content.append("yd=`expr ${iaf_loop_year} - ${iaf_year_offset}`")
     script_content.append("fyl=`expr ${fy} - '(' '(' ${yearca} - 1 ')' / ${yd} ')' \* ${yd}`")
     script_content.append("forcing_year=`expr ${fyl} | awk  '{printf \"%04d\",$1}'`")
+
 
 def generate_input_script_content(component_dict: dict, shell_config: dict) -> List[str]:
     """Generate content for the input files script (to be called at runtime with access' etc)"""
@@ -117,6 +120,7 @@ def generate_input_script_content(component_dict: dict, shell_config: dict) -> L
 
     return script_content
 
+
 def generate_directory_packing_content(component_dict: dict) -> List[str]:
     """Generate directory packing commands based on content in an imsi "components" config, to be called post model run"""
     packing_content = ["\n# Imsi created directory packing list"]
@@ -128,6 +132,7 @@ def generate_directory_packing_content(component_dict: dict) -> List[str]:
                 packing_content.append(f'csf_mv_files_to_dir "{source_dir}" "{target_dir}"')
 
     return packing_content
+
 
 def generate_final_file_saving_content(component_dict: dict) -> List[str]:
     """Generate all required saved commands for final outputs based on an imsi "components" config (dict) to be called
@@ -141,6 +146,7 @@ def generate_final_file_saving_content(component_dict: dict) -> List[str]:
                 saving_content.append(f'save {file_name} {target_dir}')
 
     return saving_content
+
 
 def extract_utility_files(files_to_extract: Dict, imsi_config_path: str, work_dir: str):
     '''Extract utility files from the source repository into workdir for use.

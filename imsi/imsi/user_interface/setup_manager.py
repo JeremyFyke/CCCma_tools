@@ -235,4 +235,3 @@ def setup_run(setup_args: ValidatedSetupOptions, force: bool = False):
             f"\nIMSI setup complete. You can now: \n\n\t\t cd {setup_args.runid} \n"
             f"to continue with configuration/compilation/submission, see:\n\t\t imsi -h"
         )
-
