@@ -82,6 +82,7 @@ def add_atmos_forcing_preamble(component_config, script_content):
     script_content.append("yd=`expr ${iaf_loop_year} - ${iaf_year_offset}`")
     script_content.append("fyl=`expr ${fy} - '(' '(' ${yearca} - 1 ')' / ${yd} ')' \* ${yd}`")
     script_content.append("forcing_year=`expr ${fyl} | awk  '{printf \"%04d\",$1}'`")
+    script_content.append("forcing_year_plus1=`expr ${fyl} + 1 | awk  '{printf \"%04d\",$1}'`")
 
 def generate_input_script_content(component_dict: dict, shell_config: dict) -> List[str]:
     """Generate content for the input files script (to be called at runtime with access' etc)"""
