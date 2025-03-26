@@ -1,5 +1,6 @@
-from imsi.tools.time_manager.time_manager import SimTimer, SimTimeFactory
+from imsi.tools.time_manager.time_manager import sim_time_factory
 from datetime import timedelta
+
 
 def generate_timers_config(run_dates: dict, timer_name: str) -> dict:
     """Generate lists of timer variables for various jobs, to be written out and used
@@ -27,16 +28,17 @@ def generate_timers_config(run_dates: dict, timer_name: str) -> dict:
     # function. In fact, those calls might really belong here.
 
     # Use the time_manager module to get detailed timers for insertion into shell_parameters
-    simTime = SimTimeFactory(run_dates, timer_name)
+    simTime = sim_time_factory(run_dates, timer_name)
     cftime_start_list = getattr(simTime, 'ChunkIndexStart')
     cftime_stop_list = getattr(simTime, 'ChunkIndexStop')
     if not (cftime_start_list and cftime_stop_list):
         raise ValueError(f"The timer name: {timer_name} did not return any content.")
-    timeliststr=[]
+    timeliststr = []
     for (start_time, stop_time) in zip(cftime_start_list, cftime_stop_list):
-        restart_time=start_time - timedelta(seconds=1)
+        restart_time = start_time - timedelta(seconds=1)
         timeliststr.append(f"{restart_time.isoformat(timespec='seconds')},{start_time.isoformat(timespec='seconds')},{stop_time.isoformat(timespec='seconds')}")
     return timeliststr
+
 
 def validate_timers_config(run_dates: dict):
     """
@@ -54,8 +56,8 @@ def validate_timers_config(run_dates: dict):
                             and postproc_chunk_size.
     """
 
-    outer = SimTimeFactory(run_dates, 'model_submission_job')
-    inner = SimTimeFactory(run_dates, 'model_inner_loop')
+    outer = sim_time_factory(run_dates, 'model_submission_job')
+    inner = sim_time_factory(run_dates, 'model_inner_loop')
 
     for chunk in outer.ChunkIndexStart:
         if chunk not in inner.ChunkIndexStart:

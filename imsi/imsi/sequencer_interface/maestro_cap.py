@@ -48,7 +48,6 @@ import re
 from xml.etree import ElementTree
 import traceback
 
-
 from rich.console import Console
 from rich.table import Table
 from rich.panel import Panel
@@ -56,7 +55,7 @@ from rich.panel import Panel
 from imsi.config_manager.config_manager import Configuration
 from imsi.utils.general import parse_memory_string_to_bytes, _get_memory_unit_factors_to_bytes
 from imsi.utils.nml_tools import update_env_file
-from imsi.tools.time_manager.time_manager import SimTimeFactory
+from imsi.tools.time_manager.time_manager import sim_time_factory
 from imsi.sequencer_interface.sequencers import Sequencer
 from imsi.sequencer_interface import maestro_status
 
@@ -158,7 +157,7 @@ class MaestroSequencerInterface(Sequencer):
         # TODO consider removing this imsi dependency just to access
         # the number of model/postproc iterations
         n_model_chunks, n_postproc_chunks = _get_run_chunking(
-            configuration.sequencing.run_dates
+            configuration.sequencing.model_dump()['run_dates']
         )
 
         target_dependency_loop_ratio = n_model_chunks/n_postproc_chunks  # dynamic adj
@@ -924,7 +923,7 @@ def _get_run_chunking(run_dates_dict):
     # sim_timers = SimulationTime.from_kwargs(**run_dates_dict)
     chunks = {}
     for timer_name in ['model_submission_job', 'postproc_submission_job']:
-        sim_timer = SimTimeFactory(run_dates_dict, timer_name)
+        sim_timer = sim_time_factory(run_dates_dict, timer_name)
         chunks[f"n_{sim_timer.chunk_prefix}s"] = sim_timer.NumChunks
 
     return chunks['n_model_chunks'], chunks['n_postproc_chunks']

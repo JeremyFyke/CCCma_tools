@@ -1,10 +1,12 @@
 # Pure test to see if we can use the config_manager to do something.
 # i.e. create a way to use the config manager in downstream utilities
 
+import copy
+
+from imsi.tools.time_manager.time_manager import sim_time_factory, SimStartStop
 from imsi.utils.dict_tools import flatten, replace_curlies_in_dict
 from imsi.utils.general import get_date_string
-from imsi.tools.time_manager.time_manager import SimTimeFactory, SimStartStop
-import copy
+
 
 def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dict:
     """Set shell parameters based on shell_config.json and internal imsi variables
@@ -36,7 +38,6 @@ def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dic
     local_shell_config = {} # tmp structure to collect replacements
     # For each line of the template, look for {{variable}} to be replaced.
     local_shell_config = replace_curlies_in_dict(raw_shell_config, full_config_dict)
-    #sequencing_config = replace_curlies_in_dict(sequencing_config, full_config_dict)
 
     # This adds selected information from each component to the list of shell parameters, include exe names and MPI sizes.
     # Having this accessing of the values inside the dict reflects substantial coupling!
@@ -52,7 +53,7 @@ def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dic
 
     # Use the time_manager module to get detailed timers for insertion into shell_parameters
     for timer in ['model_submission_job', 'model_inner_loop', 'postproc_submission_job']:
-        sim_timer = SimTimeFactory(sequencing_config['run_dates'], timer)
+        sim_timer = sim_time_factory(sequencing_config['run_dates'], timer)
         tvars = sim_timer.shell_formatted_time_vars()
         local_shell_config.update(tvars)
 
@@ -61,6 +62,7 @@ def set_shell_config(shell_config_template: dict, full_config_dict: dict) -> dic
     local_shell_config.update(tvars)
 
     return local_shell_config
+
 
 def generate_shell_parameters(shell_config: dict):
     """
@@ -75,11 +77,10 @@ def generate_shell_parameters(shell_config: dict):
 
     shell_parameters_content = list()
     shell_parameters_content.append("# Imsi created shell environment file\n")
-    datestr = get_date_string()
-    #f.write(f"# Created for the compiler: {self.compiler} on machine: {self.machine} on date: {datestr}\n")
-    for k,v in shell_config.items():
+    for k, v in shell_config.items():
         shell_parameters_content.append(f'export {k}="{v}"')
     return shell_parameters_content
+
 
 def generate_flattened_config(full_config_dict: dict):
     """

@@ -5,7 +5,7 @@ from pathlib import Path
 from click.testing import CliRunner
 import os
 import subprocess
-from imsi.tools.time_manager.time_manager import SimTimeFactory
+from imsi.tools.time_manager.time_manager import sim_time_factory
 from imsi.shell_interface.shell_timing_vars import generate_timers_config
 from imsi.utils.general import write_shell_script
 
@@ -92,7 +92,7 @@ for loop_index in range(1,4):
 new_dir = output_path / "chunk_iso8601_method"
 new_dir.mkdir(exist_ok=True)
 
-simTime =  SimTimeFactory(run_dates, 'model_submission_job')
+simTime =  sim_time_factory(run_dates, 'model_submission_job')
 
 loop_index = 1
 for chunk in simTime.ChunkIndexStart:

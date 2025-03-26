@@ -1,5 +1,8 @@
-from pydantic import Field, BaseModel, field_validator, ConfigDict
 from typing import Dict, Optional, List
+
+from pydantic import Field, BaseModel, field_validator, ConfigDict
+
+from imsi.config_manager.schema.types import DateCoerce
 
 
 class Experiment(BaseModel):
@@ -11,8 +14,8 @@ class Experiment(BaseModel):
     activity_id: str
     mip_era: str
     model_type: str
-    start_time: str = Field(..., description="Start time of the experiment")
-    end_time: str
+    start_time: DateCoerce = Field(..., description="Start time of the experiment")
+    end_time: DateCoerce = Field(..., description="End time of the experiment")
     parent_runid: str
     parent_branch_time: str
     inherits_from: Optional[str] = None

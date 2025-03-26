@@ -45,7 +45,7 @@ def config_postproc_netcdf_conversion(configuration: Configuration):
         )
 
         # from sequencing - time params
-        rundt = configuration.sequencing.run_dates
+        rundt = configuration.sequencing.model_dump()['run_dates']
         seq_config = {
             'run_start_time': rundt['run_start_time'],
             'run_stop_time': rundt['run_stop_time']
