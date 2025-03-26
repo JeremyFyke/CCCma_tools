@@ -12,8 +12,32 @@ I'm just implementing a few functions here.
 NCS, 10/2021
 """
 import os
+import shlex
 import subprocess
 from collections import OrderedDict
+
+# NOTE: many git commands issued via subprocess are kept as full strings
+# so that they are more easily searchable, but then split using shlex so
+# that we don't have to use shell=True.
+
+class GitException(Exception):
+    """Exceptions from running git commands"""
+    # generic
+    def __init__(self, message, *args):
+        super().__init__(message, *args)
+        self.message = message
+    def __str__(self):
+        return str(self.message)
+
+def is_git_repo(path):
+    # simple check -- no subprocess  TODO replace
+    if path is None:
+        path = os.path.getcwd()
+    git_dir = os.path.join(path, '.git')
+    if os.path.exists(git_dir):
+        return True
+    else:
+        return False
 
 def recursive_clone(repo_address, local_name, ver, path=None):
     """
@@ -39,6 +63,16 @@ def recursive_clone(repo_address, local_name, ver, path=None):
     subprocess.run(["git", "clone", "--recursive", repo_address, local_name], cwd=path)
     subprocess.run(["git", "checkout", "--recurse-submodules", ver], cwd=local_name_path)
     subprocess.run(["git", "submodule", "update", "--recursive", "--init", "--checkout"], cwd=local_name_path)
+
+def is_repo_clean(path=None):
+    if path is None:
+        path = os.getcwd()
+    cmd_git_has_changes = "git status --porcelain=v1"           # strict version
+    try:
+        proc = subprocess.run(shlex.split(cmd_git_has_changes), capture_output=True, cwd=path)
+    except subprocess.CalledProcessError as e:
+        raise GitException(e.stderr.decode())
+    return (False if proc.stdout else True, proc.stdout.decode().strip())
 
 if __name__ == '__main__':
     SystemExit('Version control module not directly callable')
