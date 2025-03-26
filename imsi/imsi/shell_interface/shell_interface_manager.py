@@ -105,7 +105,7 @@ def build_config_dir(
             component_config,
             imsi_config_path,
             run_config_path,
-            "cpp_defs",
+            "compilation",
             shell_config=shell_config,
         )
 

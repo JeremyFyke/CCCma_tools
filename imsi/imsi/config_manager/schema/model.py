@@ -16,7 +16,7 @@ class Component(BaseModel):
     config_dir: Path = Field(..., description="Path to configuration directory.")
     # namelists are an option nested dictionaries
     namelists: Optional[Dict[str, dict]] = None
-    cpp_defs: Optional[Dict[str, dict]] = None
+    compilation: Optional[Dict[str, dict]] = None
     input_files: Optional[Dict[str, str]] = None
     output_files: Optional[Dict[str, str]] = None
     directory_packing: Optional[Any] = None
@@ -37,14 +37,14 @@ class Component(BaseModel):
                     raise FileNotFoundError(f"File {filename} expected at {full_path} does not exist.")
         return namelist_paths
 
-    @field_validator("cpp_defs")
-    def cpp_file_must_exist(cls, cpp_paths: Optional[Dict[str, Path]], values):
-        if cpp_paths:
-            for filename in cpp_paths:
+    @field_validator("compilation")
+    def compilation_file_must_exist(cls, compilation: Optional[Dict[str, Path]], values):
+        if compilation:
+            for filename in compilation:
                 full_path = Path("src", "imsi-config", values.data.get("config_dir"), filename)
                 if not full_path.exists():
                     raise FileNotFoundError(f"File {filename} expected at {full_path} does not exist.")
-        return cpp_paths
+        return compilation
 
 
 class Model(BaseModel):

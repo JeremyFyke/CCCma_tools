@@ -16,7 +16,7 @@ def process_model_config_files(component: str, component_config: dict,
     config_path = os.path.join(run_config_path, component)
 
     # For backwards compatibility
-    if file_type == 'cpp_defs':
+    if file_type == 'compilation':
         dirname='compilation'
     else:
         dirname=file_type
@@ -48,7 +48,7 @@ def process_model_config_files(component: str, component_config: dict,
         if file_content:
             print(f"Updating {file_type}: {file_name}")
 
-            if file_type == 'cpp_defs':
+            if file_type == 'compilation':
                 process_cpp_file(ref_file_path, target_file_path, file_content)
             elif file_type == 'namelists':
                 process_namelist_file(ref_file_path, target_file_path, file_content, shell_config)
