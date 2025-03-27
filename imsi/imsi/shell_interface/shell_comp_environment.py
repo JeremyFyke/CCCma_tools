@@ -6,7 +6,6 @@ from typing import List
 
 from imsi.config_manager.config_manager import Configuration, Machine
 from imsi.utils.dict_tools import flatten
-from imsi.utils.general import get_date_string
 
 # FUTURE: consider
 # - a template in the imsi input jsons rather than (implicitly) constructing a
@@ -25,8 +24,7 @@ def generate_computational_environment(comp_env: dict, machine_name, compiler_na
     # Note: order of keys is important (Ordereddict might be necessary) because they
     # represent the order of shell vars/commands
     comp_env_content.append("# Imsi created model environment file for compiling and running\n")
-    datestr = get_date_string()
-    comp_env_content.append(f"# Created for {machine_name} on date: {datestr}")
+    comp_env_content.append(f"# Created for {machine_name}\n")
 
     #
     # modules
@@ -153,9 +151,8 @@ def generate_compilation_template(configuration: Configuration):
     comp_env_content = list()
 
     comp_env_content.append("# Imsi created model environment file for compilation\n")
-    datestr = get_date_string()
-    comp_env_content.append(f"# Created for the compiler: {compiler_name} on machine: {machine_name} on date: {datestr}")
-    comp_env_content.append("\n#Compiler flag options")
+    comp_env_content.append(f"# Created for the compiler: {compiler_name} on machine: {machine_name}\n")
+    comp_env_content.append("# Compiler flag options")
     for language, lang_config in compiler_config.items():
         comp_env_content.append(f'\n#{language} options')
         if isinstance(lang_config, collections.abc.MutableMapping):

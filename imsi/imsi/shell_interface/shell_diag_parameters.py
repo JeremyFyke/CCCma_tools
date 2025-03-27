@@ -1,5 +1,4 @@
 from imsi.utils.dict_tools import flatten
-from imsi.utils.general import get_date_string
 
 def generate_diag_parameters_content(diag_config):
     """
@@ -19,8 +18,7 @@ def generate_diag_parameters_content(diag_config):
         flat_diag_config_onekey[key] = v
 
     diag_parameters_content.append("# Imsi created diag environment file\n")
-    datestr = get_date_string()
-    diag_parameters_content.append(f"# Created on date: {datestr}\n")
+
     for k, v in flat_diag_config_onekey.items():
         if isinstance(v, list):
             # Join list elements into a single string with spaces
