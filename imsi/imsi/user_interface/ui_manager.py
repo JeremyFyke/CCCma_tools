@@ -98,7 +98,7 @@ def build_run_config_on_disk(
 
     # Do other config hooks (only if constraints are met as defined in current
     # config, which will be checked via call_hooks)
-    call_hooks(configuration, "config")
+    call_hooks(configuration, "post-config")
 
 
 def load_run_config() -> cm.Configuration:

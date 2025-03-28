@@ -9,6 +9,7 @@ import stat
 
 from imsi import shell_interface as si
 from imsi.config_manager import config_manager as cm
+from imsi.shell_interface.config_hooks_manager import call_hooks
 from imsi.utils.general import write_shell_script
 from imsi.utils.dict_tools import recursive_lookup
 
@@ -142,6 +143,13 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, for
     write_shell_script(os.path.join(run_config_path, 'postproc_submission_job_start-stop_dates'),
                        si.shell_timing_vars.generate_timers_config(run_dates,
                                                                    'postproc_submission_job'))
+
+    #
+    # 9. call config_hooks:config
+    #
+    # (constraints checked from configuration)
+    call_hooks(configuration, "config")
+
 
 if __name__ == '__main__':
     # For testing purposes
