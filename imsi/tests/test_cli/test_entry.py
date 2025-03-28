@@ -1,5 +1,4 @@
 from imsi.cli.entry import cli
-import shutil
 import pytest
 from pathlib import Path
 from click.testing import CliRunner
@@ -33,46 +32,43 @@ def test_cli_subcommands_added(runner, command_name):
     ["config", "submit", "reload", "set", "list", "status"],
 )
 def test_cli_subcommands_requiring_repo(runner, command_name):
-    with runner.isolated_filesystem(".") as tmp_dir:
-        (Path.cwd() / "src").mkdir()
+    with runner.isolated_filesystem() as tmp_dir:
+        (Path(tmp_dir) / "src").mkdir()
         result = runner.invoke(cli, [command_name, "--help"])
 
         assert result.exit_code == 0
         assert f"Usage: cli {command_name}" in result.output
-    shutil.rmtree(tmp_dir)
 
 
 # test that error is raised with wrong WRK_DIR
 def test_cli_wrk_dir(runner):
-    with runner.isolated_filesystem(".") as tmp_dir:
-        os.environ["WRK_DIR"] = "."
+    with runner.isolated_filesystem() as tmp_dir:
+        os.environ["WRK_DIR"] = "bad_dir"
         result = runner.invoke(
             cli,
             [
                 "config",
             ],
         )
+        del os.environ["WRK_DIR"]
         assert result.exit_code == 1
         assert result.exception
-    shutil.rmtree(tmp_dir)
 
 
 # test that warning is raised if both WRK_DIR and src directory found
 def test_cli_both_directories(runner):
-    with runner.isolated_filesystem(".") as tmp_dir:
-        os.environ["WRK_DIR"] = str(Path.cwd())
+    with runner.isolated_filesystem() as tmp_dir:
+        os.environ["WRK_DIR"] = str(Path(tmp_dir).resolve())
         # spoof a setup directory by making src
-        (Path.cwd() / "src").mkdir()
+        (Path(tmp_dir).resolve() / "src").mkdir()
         with pytest.warns(UserWarning):
-            result = runner.invoke(cli, ["config"])
+            runner.invoke(cli, ["config"])
         del os.environ["WRK_DIR"]
-    shutil.rmtree(tmp_dir)
 
 
 # test that error is raised in src or WRK_DIR not set
 def test_cli_no_directories(runner):
-    with runner.isolated_filesystem(".") as tmp_dir:
+    with runner.isolated_filesystem() as tmp_dir:
         result = runner.invoke(cli, ["config"])
         assert result.exit_code == 1
         assert result.exception
-    shutil.rmtree(tmp_dir)

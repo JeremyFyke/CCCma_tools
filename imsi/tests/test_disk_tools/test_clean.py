@@ -12,9 +12,9 @@ import shutil
 def runner():
     return CliRunner()
 
+
 # sets up working directory for tests with data, temp_data, and a minimal setup directory 
 def setup_clean_test(fail_type = None):
-
     cwd = Path.cwd()    
 
     # create empty data and temp data directories
@@ -46,8 +46,8 @@ def setup_clean_test(fail_type = None):
     with open(source_config, 'r') as file:
         config_data = json.load(file)
 
-    config_data["machine"]["parameters"]["storage_dir"] = str(data_dir)
-    config_data["machine"]["parameters"]["scratch_dir"] = str(temp_dir)
+    config_data["machine"]["storage_dir"] = str(data_dir)
+    config_data["machine"]["scratch_dir"] = str(temp_dir)
 
     with open(config_file, "w") as f:
         json.dump(config_data, f, indent=4)
@@ -64,16 +64,13 @@ def setup_clean_test(fail_type = None):
     ]
 )
 def test_clean_run(runner, args, directories):
-    try:
-        with runner.isolated_filesystem(".") as tmp_dir:
-            setup_dir, data_dir, temp_dir = setup_clean_test()
-            result = runner.invoke(cli, ["clean", "--runid_path=imsi-test"] + args)
-            assert result.exit_code == 0, result.output
-            assert setup_dir.exists() == directories[0], "setup directory incorrect state"
-            assert data_dir.exists() == directories[1], "data directory incorrect state"
-            assert temp_dir.exists() == directories[2], "temp data directory incorrect state"
-    finally:
-        shutil.rmtree(tmp_dir)
+    with runner.isolated_filesystem():
+        setup_dir, data_dir, temp_dir = setup_clean_test()
+        result = runner.invoke(cli, ["clean", "--runid_path=imsi-test"] + args)
+        assert result.exit_code == 0, result.output
+        assert setup_dir.exists() == directories[0], "setup directory incorrect state"
+        assert data_dir.exists() == directories[1], "data directory incorrect state"
+        assert temp_dir.exists() == directories[2], "temp data directory incorrect state"
 
 
 @pytest.mark.parametrize(
@@ -84,27 +81,23 @@ def test_clean_run(runner, args, directories):
     ]
 )
 def test_multi_runids(runner, fail_type, exit_code, message):
-    try:
-        with runner.isolated_filesystem(".") as tmp_dir:
-            setup_dir, data_dir, temp_dir = setup_clean_test(fail_type)
-            result = runner.invoke(cli, ["clean", "--runid_path=imsi-test", "-t"])
-            assert result.exit_code == exit_code, result.output
-            if exit_code == 1:
-                assert message in str(result.exception)
-            else:
-                assert message in str(result.output)
-    finally:
-        shutil.rmtree(tmp_dir)
+    with runner.isolated_filesystem():
+        setup_dir, data_dir, temp_dir = setup_clean_test(fail_type)
+        result = runner.invoke(cli, ["clean", "--runid_path=imsi-test", "-t"])
+        assert result.exit_code == exit_code, result.output
+        if exit_code == 1:
+            assert message in str(result.exception)
+        else:
+            assert message in str(result.output)
 
 
 def test_wrk_dir_set(runner):
     try:
         os.environ["WRK_DIR"] = "abc/123/doremi/"
-        with runner.isolated_filesystem(".") as tmp_dir:
+        with runner.isolated_filesystem():
             setup_dir, data_dir, temp_dir = setup_clean_test()
             result = runner.invoke(cli, ["clean", "--runid_path=imsi-test"])
             assert result.exit_code == 1, result.output
             assert "Your 'WRK_DIR' is currently set" in str(result.exception)
     finally:
-        shutil.rmtree(tmp_dir)
         os.environ["WRK_DIR"] = ""

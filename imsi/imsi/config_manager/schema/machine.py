@@ -1,7 +1,7 @@
 import re
 import socket
 
-from pydantic import BaseModel, model_validator, Field, ConfigDict
+from pydantic import BaseModel, model_validator, field_validator, Field, ConfigDict
 from typing import Optional, Union, List, ClassVar
 
 from imsi.config_manager.databases import ConfigDatabase
@@ -68,6 +68,15 @@ class Machine(BaseModel, validate_assignment=True):
     environment_commands: Optional[dict] = Field(None, description="Environment commands")
     resources: Optional[dict] = Field(None, description="Resources")
 
+    @field_validator("nodename_regex")
+    def validate_nodename_regex(nodename_regex):
+        """Validate that nodename_regex is a valid regular expression."""
+        if nodename_regex:
+            try:
+                re.compile(nodename_regex)
+            except re.error as e:
+                raise ValueError(f"Invalid regular expression for nodename_regex: {e}")
+        return nodename_regex
 
     @model_validator(mode="after")
     def check_compilers(data):

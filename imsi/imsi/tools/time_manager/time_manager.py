@@ -68,7 +68,7 @@ class SimDuration:
         #matches P or PT, integer, unit, and optional "S"
         #returns a string without "S" if found
         #the result will conform to iso8601 format
-        str_match = re.match('(P)(T?)(\d+)(\D)(S?)$', self.str)
+        str_match = re.match(r"(P)(T?)(\d+)(\D)(S?)$", self.str)
 
         if str_match:
             iso_format = f'{str_match.group(1)}{str_match.group(2)}{str_match.group(3)}{str_match.group(4)}'

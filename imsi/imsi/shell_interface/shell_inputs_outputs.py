@@ -83,7 +83,9 @@ def add_atmos_forcing_preamble(component_config, script_content):
     script_content.append("yearca=`expr ${job_start_year} - ${run_start_year} + 1 | awk  '{printf \"%04d\",$1}'`")
     script_content.append("fy=`expr ${yearca} + ${iaf_year_offset} | awk  '{printf \"%04d\",$1}'`")
     script_content.append("yd=`expr ${iaf_loop_year} - ${iaf_year_offset}`")
-    script_content.append("fyl=`expr ${fy} - '(' '(' ${yearca} - 1 ')' / ${yd} ')' \* ${yd}`")
+    script_content.append(
+        r"fyl=`expr ${fy} - '(' '(' ${yearca} - 1 ')' / ${yd} ')' \* ${yd}`"
+    )
     script_content.append("forcing_year=`expr ${fyl} | awk  '{printf \"%04d\",$1}'`")
 
 

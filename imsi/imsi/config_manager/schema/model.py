@@ -63,4 +63,4 @@ class Model(BaseModel):
     prefix: Optional[str] = None
     model_filename_prefix: Optional[str] = None
     model_rs_filename_prefix: Optional[str] = None
-    components: Dict[str, Component] = Field(..., min_items=1, description="At least one component is required.")
+    components: Dict[str, Component] = Field(..., min_length=1, description="At least one component is required.")

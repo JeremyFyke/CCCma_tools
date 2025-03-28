@@ -11,7 +11,9 @@ import os
 import shutil
 from imsi.sequencer_interface.sequencers import Sequencer
 from imsi.scheduler_interface.schedulers import create_scheduler, Scheduler
-from imsi.config_manager.config_manager import Configuration, MachineFactory
+from imsi.config_manager.config_manager import Configuration
+from imsi.config_manager.schema.machine import MachineFactory
+
 import imsi.tools.simple_sequencer.iss as iss
 
 # for future development
@@ -108,7 +110,7 @@ def create_shell_sequencer(configuration: Configuration, scheduler: Scheduler=No
         scheduler = create_scheduler(configuration.get_unique_key_value('scheduler'))
 
     runid = configuration.get_unique_key_value('runid')
-    sequencing = configuration.sequencing['parameters']
+    sequencing = configuration.sequencing.model_dump()
 
     config_dir = configuration.get_unique_key_value('run_config_path')
     sequencer_dir = sequencing['sequencer']['sequencer_dir']

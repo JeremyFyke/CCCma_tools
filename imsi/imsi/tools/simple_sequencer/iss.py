@@ -40,7 +40,9 @@ ACTIVE_JOB_STATUSES = [
 ]
 
 UNAWARE_DATETIME_FORMAT = "%Y%m%d%H%M%S"
-UNAWARE_DATETIME_PATTERN = "(^\d{4})([0-2][0-9])([0-3][0-9])([0-2][0-9])([0-5][0-9])([0-5][0-9])"
+UNAWARE_DATETIME_PATTERN = (
+    r"(^\d{4})([0-2][0-9])([0-3][0-9])([0-2][0-9])([0-5][0-9])([0-5][0-9])"
+)
 
 JOB_STATUS_FILENAME_TEMPLATE = '{job_name}_{start_time}_{stop_time}.status'
 

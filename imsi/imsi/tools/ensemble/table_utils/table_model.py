@@ -47,7 +47,7 @@ class CSVTableVars(BaseModel):
         data = pd.read_csv(
             self.ensemble_level.config_table,
             comment="#",
-            sep="\s*,\s*",
+            sep=r"\s*,\s*",
             engine="python",
         )
         # replace missing values to be explicit None

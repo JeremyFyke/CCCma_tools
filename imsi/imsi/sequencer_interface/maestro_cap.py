@@ -256,30 +256,6 @@ class MaestroSequencerInterface(Sequencer):
 
             platform_config[m] = {'resources': m_res}
 
-        # error = False
-        # for m in machines:
-        #     m_res = None
-        #     if m == configuration.machine.name:
-        #         try:
-        #             mm = configuration.machine
-        #             m_res = mm.resources
-        #         except KeyError:
-        #             error = True
-        #             break
-        #     else:
-        #         try:
-        #             mm = configuration.machine.site[m]
-        #             m_res = mm["resources"]
-        #         except KeyError:
-        #             error = True
-        #             break
-
-        #     # error handling: check if configured for machine
-        #     # and also raise if any site was missing
-        #     if m_res is None or error is True:
-        #         raise KeyError(f"resources must be configured for machine '{m}'")
-        #     else:
-        #         platform_config[m] = {'resources': m_res}
 
         config_maestro_from_src(
             defaults_dir,
@@ -312,7 +288,7 @@ class MaestroSequencerInterface(Sequencer):
         dtstring = get_maestro_current_datetime_string()
 
         expbegin_path = _get_exec_fullpath('expbegin')
-        SEQ_EXP_HOME = configuration.sequencing["parameters"]["sequencer"][
+        SEQ_EXP_HOME = configuration.sequencing.sequencer[
             "SEQ_EXP_HOME"
         ]
 
@@ -362,7 +338,7 @@ class MaestroSequencerInterface(Sequencer):
 
         root_module = maestro_status.get_root_module(Path(setup_params['work_dir']))
         status_dir = Path(
-            configuration.sequencing["parameters"]["sequencer"]["SEQ_EXP_HOME"],
+            configuration.sequencing.sequencer["SEQ_EXP_HOME"],
             "sequencing",
             "status",
         )
@@ -1267,36 +1243,3 @@ def get_maestro_current_datetime_string() -> str:
     fmt = "%Y%m%d%H%M00"
     dts = time.strftime(fmt, t)
     return dts
-
-if __name__ == "__main__":
-    # development testing only
-    # TODO move to official tests
-
-    import sys, os, json
-    from imsi.sequencer_interface.sequencers import create_sequencer
-    from imsi.config_manager.config_manager import JsonConfigDatabase, ConfigManager
-
-    runid = "imsi-maestro-test"
-    setup_params = {
-        'model_name': 'canam51_p1',
-        'experiment_name': 'cmip6-amip',
-        'machine_name': 'ppp6',
-        'runid': runid,
-        'work_dir': '/home/ncs001/imsi/imsi/shell_interface',
-        'run_config_path': os.path.join('/home/ncs001/imsi/imsi/shell_interface', 'config'),
-        'source_path': '/home/path',
-        'imsi_config_path': '/home/ncs001/canesm/imsi-config/',
-        "sequencer_name": "maestro",
-        "flow_name": "canam_split_job_flow-hall6"  # resolved to 'machine'
-        # "flow_name": "canam_split_job_flow"      # should fail (not resolved to 'machine')
-    }
-
-    db = JsonConfigDatabase(imsi_config_path=setup_params.get('imsi_config_path'))
-    config_manager = ConfigManager(db)    # inject to db
-    configuration = config_manager.create_configuration(**setup_params)
-
-    sequencer = create_sequencer(setup_params.get('sequencer_name'))
-    sequencer.setup(configuration)
-    sequencer.config(configuration)
-
-    print(json.dumps(configuration.sequencing.get("parameters"), indent=2))

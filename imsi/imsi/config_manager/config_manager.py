@@ -311,8 +311,12 @@ class ExperimentFactory:
         # An issue with this check here is that if a users changes the model and does
         # imsi config, this will not be triggered, but it could be invalid (should only be done
         # via imsi set)
-        experiment_data = db.get_parsed_config("experiments", experiment_name)
 
+        experiment_data = db.get_parsed_config("experiments", experiment_name)
+        Experiment.model_validate(
+            {"name": experiment_name, **experiment_data},
+            context={"model_name": model_name}
+        )
         return Experiment(name=experiment_name, **experiment_data)
 
 
@@ -423,7 +427,6 @@ class ConfigManager:
         )
 
     def create_experiment(self, experiment_name: str, model_name: str) -> Experiment:
-        experiment_data = self.db.get_parsed_config("experiments", experiment_name)
         return ExperimentFactory.create_from_database(
             self.db, experiment_name, model_name
         )

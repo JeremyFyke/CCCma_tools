@@ -49,19 +49,18 @@ def clean_run(runid_path, setup, temp, data):
         config = load_run_config()
 
     runid = runid_path.name
-    parameters = config.machine.parameters
 
     # Make an assumption that the run is being cleaned by the user who created the run.
     user_id = getpass.getuser()
 
     # deletes the information in the temp space
     if temp:
-        temp_dir = parameters['scratch_dir'].replace('${USER}', user_id)
+        temp_dir = config.machine.scratch_dir.replace('${USER}', user_id)
         delete_location(temp_dir, runid)
 
     # deletes the data from the run
     if data:
-        data_dir = parameters['storage_dir'].replace('${USER}', user_id)
+        data_dir = config.machine.storage_dir.replace('${USER}', user_id)
         delete_location(data_dir, runid)
 
     # deletes the setup directory. 

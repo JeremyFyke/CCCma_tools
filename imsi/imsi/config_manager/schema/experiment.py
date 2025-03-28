@@ -14,8 +14,8 @@ class Experiment(BaseModel):
     activity_id: str
     mip_era: str
     model_type: str
-    start_time: DateCoerce = Field(..., description="Start time of the experiment")
-    end_time: DateCoerce = Field(..., description="End time of the experiment")
+    start_time: DateCoerce = Field(..., description="Start time of the experiment", pattern=r"^\d{4}$")
+    end_time: DateCoerce = Field(..., description="End time of the experiment", pattern=r"^\d{4}$")
     parent_runid: str
     parent_branch_time: str
     inherits_from: Optional[str] = None
@@ -23,15 +23,20 @@ class Experiment(BaseModel):
     components: Optional[Dict] = None
 
     @field_validator("supported_models")
-    def check_supported_models(cls, supported_models, values):
+    @classmethod
+    def check_supported_models(cls, supported_models, info):
         """Ensure the selected model is in the supported_models list."""
-        model_name = values.data.get("model_name")  # Get model name from input
-        experiment_name = values.data.get("experiment_id")  # Use experiment_id as identifier
 
-        if model_name and supported_models and model_name not in supported_models:
-            raise ValueError(
-                f"For the selected experiment '{experiment_name}', the selected model '{model_name}' "
-                f"is not supported. Valid models for this experiment are: {supported_models}."
-            )
+        # info.context allows external parameters to be passed to the validator (e.g. model_name)
+        # This is useful for validating the model_name against the supported_models list
+        if info.context:
+            model_name = info.context.get("model_name")
+            experiment_name = info.context.get("experiment_id")
+
+            if model_name not in supported_models:
+                raise ValueError(
+                    f"For the selected experiment '{experiment_name}', the selected model '{model_name}' "
+                    f"is not supported. Valid models for this experiment are: {supported_models}."
+                )
 
         return supported_models

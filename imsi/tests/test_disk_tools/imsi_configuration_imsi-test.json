@@ -5,7 +5,18 @@
   },
   "machine": {
     "name": "hpcr-vis",
-    "parameters": {
+    "site": {},
+    "site_attrs": ["1", "2"],
+    "nodename_regex": "^banana[0-9]+$",
+    "supported_compilers": ["banana"],
+    "default_compiler": "banana",
+    "scratch_dir": "/scratch",
+    "storage_dir": "/storage",
+    "sequencers": ["1"],
+    "default_sequencing_suffix": "1",
+    "batch_commands": {
+      "scheduler": "1",
+      "mpi_exec": "1"
     }
   },
   "compiler": {
@@ -26,7 +37,14 @@
     }
   },
   "sequencing": {
-    "parameters": {
+    "run_dates": {
+      "run_start_time": "1995",
+      "run_stop_time": "1996",
+      "run_segment_start_time": "1997",
+      "run_segment_stop_time": "1998",
+      "model_chunk_size": "123123MS",
+      "model_internal_chunk_size": "123123MS",
+      "postproc_chunk_size": "123123MS"
     }
   }
 }
