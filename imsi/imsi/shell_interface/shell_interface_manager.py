@@ -45,16 +45,6 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, for
     write_shell_script(os.path.join(run_config_path,'shell_parameters'),
                        si.shell_config_parameters.generate_shell_parameters(shell_config))
 
-        # example of how this could be the end point for imsi and shell utlities could take over
-        # That would be a failure, but is nonetheless possible. In this case, imsi could only be used
-        # to ingest data from jsons and do the basic inheritance, but not really much else.
-        # If nothing else, what this provides is super consistent variable naming in the system
-        # but also of course, the json organization. So even this would be an improvement on
-        # what we have, but would be a bit underwhelming given the potential for embracing
-        # python based utilities that can leverage the power of the data structures more effectively.
-    write_shell_script(os.path.join(run_config_path,'comprehensive_shell_parameter_example'),
-                       si.shell_config_parameters.generate_flattened_config(config_dict))
-
     #3. Write computational env / compilation files
         # (to be refactored using common writing functions and to more explicitly specify paths etc)
     machine_comp_env = {configuration.machine.name: configuration.machine.parameters['computational_environment']}
