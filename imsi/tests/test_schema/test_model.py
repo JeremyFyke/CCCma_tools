@@ -29,7 +29,7 @@ def valid_component(valid_component_resources):
 def mock_path_exists(monkeypatch):
     def mock_exists(path):
         # Simulate that all paths exist except "bad_dir"
-        return path != "bad_dir"
+        return path != Path("src", "imsi-config", "bad_dir")
 
     monkeypatch.setattr(Path, "exists", mock_exists)
 

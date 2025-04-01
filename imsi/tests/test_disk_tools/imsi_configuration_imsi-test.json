@@ -13,6 +13,7 @@
     "scratch_dir": "/scratch",
     "storage_dir": "/storage",
     "sequencers": ["1"],
+    "resources": {"1": "1"},
     "default_sequencing_suffix": "1",
     "batch_commands": {
       "scheduler": "1",

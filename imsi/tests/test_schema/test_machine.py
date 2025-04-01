@@ -60,13 +60,27 @@ def test_optional_fields(valid_machine_data):
     valid_machine_data["modules"] = None
     valid_machine_data["environment_variables"] = None
     valid_machine_data["environment_commands"] = None
-    valid_machine_data["resources"] = None
+    valid_machine_data["resources"] = {"1": "2"}
     machine = Machine(**valid_machine_data)
     assert machine.modules is None
     assert machine.login_nodes is None  # Should default to None
     assert machine.environment_variables is None
     assert machine.environment_commands is None
-    assert machine.resources is None
+
+
+def test_missing_resources(valid_machine_data):
+    """Ensure resources are defined in the site configuration or machine configuration."""
+    valid_machine_data["resources"] = None
+    valid_machine_data["site"] = {"resources": None}
+    with pytest.raises(ValueError, match="Resources must be defined"):
+        Machine(**valid_machine_data)
+
+
+def test_invalid_nodename_regex(valid_machine_data):
+    """Ensure nodename_regex is a valid regular expression."""
+    valid_machine_data["nodename_regex"] = "[a-z"
+    with pytest.raises(ValueError, match="Invalid regular expression for nodename_regex"):
+        Machine(**valid_machine_data)
 
 
 def test_create_from_database():
@@ -81,6 +95,7 @@ def test_create_from_database():
         "sequencers": ["seq1"],
         "default_sequencing_suffix": "_seq",
         "batch_commands": {"scheduler": "slurm", "mpi_exec": "mpirun"},
+        "resources": {"cpu": 64, "memory": "128GB"},
     }
     mock_db.get_config.side_effect = lambda section: {
         "sites": {"test_site": ["test_machine"]},

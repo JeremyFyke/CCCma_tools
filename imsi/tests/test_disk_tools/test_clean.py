@@ -26,10 +26,10 @@ def setup_clean_test(fail_type = None):
     data_runid.mkdir(parents=True)
 
     temp_runid = temp_dir.joinpath("maestro", "imsi-test")
-    if fail_type != "zero": # Makes it so there should be 0 runids in temp location
+    if fail_type != "zero":  # Makes it so there should be 0 runids in temp location
         temp_runid.mkdir(parents=True)
 
-    if fail_type == "multi": # makes there be two run_ids in the same location
+    if fail_type == "multi":  # makes there be two run_ids in the same location
         temp_runid2 = temp_dir.joinpath("imsi-test")
         temp_runid2.mkdir(parents=True)
 
