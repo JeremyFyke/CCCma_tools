@@ -410,7 +410,6 @@ function update_gem_counters(){
     local var val arg
     local num_days
     local num_hours
-    local num_hours_for_prefinal_output_step
     for arg in "$@"; do
         case $arg in
             *=*)
@@ -422,7 +421,6 @@ function update_gem_counters(){
                              namelist_file) namelist_file="$val" ;;                 # absolute path to namelist file
                       output_settings_file) output_settings_file="$val" ;;          # absolute path to output settings file
                      phys_from_rest_switch) phys_from_rest_switch="$val" ;;         # Physics initialization mode switch
-               prefinal_output_step_offset) prefinal_output_step_offset="$val" ;;   # the hour offset desired for LAST_OUTPUT_STEP_NUM-1
                                          *) bail "Invalid command line arg --> $arg <--" ;;
                 esac ;;
               *) bail "Invalid command line arg --> $arg <--" ;;
@@ -452,10 +450,6 @@ function update_gem_counters(){
 
     # replace in the output settings file
     sed -i 's/laststep/'"${num_hours}"'/g' $output_settings_file
-    if is_defined $prefinal_output_step_offset; then
-        num_hours_for_prefinal_output_step=$(( num_hours - prefinal_output_step_offset ))
-        sed -i 's/laststep_m1/'"${num_hours_for_prefinal_output_step}"'/g' $output_settings_file
-    fi
 }
 
 function update_nemo_counters(){
