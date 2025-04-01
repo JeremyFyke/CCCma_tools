@@ -68,6 +68,13 @@ class Machine(BaseModel, validate_assignment=True):
     environment_commands: Optional[dict] = Field(None, description="Environment commands")
     resources: Optional[dict] = Field(None, description="Resources")
 
+    @model_validator(mode="after")
+    def check_resources_defined(data):
+        """Ensure that resources are defined in the site configuration."""
+        if not data.site.get("resources") and not data.resources:
+            raise ValueError("Resources must be defined in either the site configuration or the machine configuration")
+        return data
+
     @field_validator("nodename_regex")
     def validate_nodename_regex(nodename_regex):
         """Validate that nodename_regex is a valid regular expression."""
