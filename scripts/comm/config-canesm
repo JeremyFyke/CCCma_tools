@@ -159,6 +159,7 @@ function config_agcm_modl_dat(){
                     delt            \
                     ksteps          \
                     agcm_river_routing \
+                    cpl_gtio_l      \
                     biogeochem         \
                     cf_sites           \
                     dynrhs             \
