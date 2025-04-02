@@ -19,7 +19,7 @@ def get_active_venv():
         else:
             return None
 
-def write_shell_script(file_path: str, script_content: List[str], mode='a', make_executable=False):
+def write_shell_script(file_path: str, script_content: List[str], mode='w', make_executable=False):
     """Write shell script content to a file."""
     with open(file_path, mode) as f:
         f.write('\n'.join(script_content))
