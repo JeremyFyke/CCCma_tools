@@ -5,7 +5,6 @@ In general this means creating a "config" directory with various files that the
 model and downstream utilities ingest, such as namelists, and shell_parameters files.
 '''
 import os
-import stat
 
 from imsi import shell_interface as si
 from imsi.config_manager import config_manager as cm
@@ -115,9 +114,7 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, for
     output_path = os.path.join(run_config_path,'imsi-model-run.sh')
     # V Don't love V
     run_commands = list(recursive_lookup('model_run_commands', sequencing_config))[0]
-    write_shell_script(output_path, run_commands)
-    st = os.stat(output_path)
-    os.chmod(output_path, st.st_mode | stat.S_IEXEC)
+    write_shell_script(output_path, run_commands, make_executable=True)
 
     # 8. Write timing files
     si.shell_timing_vars.validate_timers_config(run_dates)
