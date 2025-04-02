@@ -76,6 +76,13 @@ def log_cli(func=None):
         def wrapper_func(*args, **kwargs):
             # the actual function being wrapped
 
+            # hack - required to make sure that:
+            #  - this logging isn't possible for all imsi functions (eg setup)
+            #  - logs aren't written to files when imsi cli commands are invoked
+            #    from the wrong location
+            force_dirs()     # success -> pwd == work dir
+            cwd = os.getcwd()
+
 
             if args:
                 if isinstance(args[0], click.core.Context):
