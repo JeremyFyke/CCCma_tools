@@ -39,6 +39,36 @@ def is_git_repo(path):
     else:
         return False
 
+def git_add_commit(path=None, msg='commit'):
+    if path is None:
+        path = os.getcwd()
+    clean, _ = is_repo_clean(path)
+    if not clean:
+        subprocess.run(shlex.split('git add -A'), cwd=path)
+        subprocess.run(shlex.split(f'git commit -q -m "{msg}"'), cwd=path)
+
+def init_repo(path=None, branch=None):
+    # It is safe to run git init in a repo that is already initialized
+    # so there is no check for this
+    # see: https://git-scm.com/docs/git-init
+
+    if path is None:
+        path = os.getcwd()
+
+    # could make initial branch match runid with
+    #     git init -q --initial-branch branch-name
+    # if we checked git version (not available in older versions)
+    subprocess.run(shlex.split('git init -q'), cwd=path)
+
+    if branch is not None:
+        proc_branch = subprocess.run(shlex.split('git rev-parse --abbrev-ref HEAD'), cwd=path, capture_output=True)
+
+        # note: keep on current branch if set, forgo checking returned == branch
+        # otherwise:
+        if (proc_branch.returncode != 0):
+            # error = branch doesn't exist yet
+            subprocess.run(shlex.split(f'git checkout -b {branch} -q'), cwd=path)
+
 def recursive_clone(repo_address, local_name, ver, path=None):
     """
     Clone a git repository recursively, and consistently
