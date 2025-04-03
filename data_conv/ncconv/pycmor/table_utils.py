@@ -779,10 +779,16 @@ def convert_table(
                         kwargs=d)
                 amor_conversion_process.start()
                 amor_conversion_process.join()
+                if amor_conversion_process.exitcode != 0:
+                    # multiprocess doesn't reliably throw exceptions for all
+                    #   failures (specific example is OOM killers from the system)
+                    raise Exception(f"agcm_to_cmor failed for {var} - exit code {amor_conversion_process.exitcode}")
                 successful_conv     = d_return['success']
                 cmor_final_filename = d_return['cmor_final_filename']
             except Exception as exc:
                 amor_exception_handler(exc, d_return)
+            finally:
+                amor_conversion_process.terminate()
 
             if 'exc_type' in d_return: # indicates an exception occurred
                 #if type(exc) == cmor.CMORError:
