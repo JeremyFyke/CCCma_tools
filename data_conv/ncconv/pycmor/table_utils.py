@@ -183,7 +183,8 @@ def convert_table(
         retracted_basefile='cmip6_experiments/retracted_vars.json',
         retracted_addfiles=None,
         exptable='cmip6_experiments/cmip6_experiment.txt',
-        usertable="cccma_user_table.json"    
+        usertable="cccma_user_table.json",
+        deflate=1
     ):
     """
     Loads the desired CCCCma variable table and loops over the variables, converting 
@@ -252,6 +253,8 @@ def convert_table(
         exptable : str **optional**
             text file containing experiment information. Defaults to
             ``'cmip6_experiments/cmip6_experiment.txt'``.
+        deflate : int **optional**
+            desired deflate level for netCDF file
     """
 
     #=================
@@ -729,6 +732,7 @@ def convert_table(
                                                      cmor_logfile=cmor_logfile,
                                                      cmortables_dir=cmortables_dir,
                                                      project=project,
+                                                     deflate=deflate
                                                     )
 
                 cmor_final_filename = cmor.get_final_filename()

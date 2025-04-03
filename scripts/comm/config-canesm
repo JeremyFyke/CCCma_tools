@@ -485,8 +485,9 @@ function config_nemo_namelist(){
     local ln_qsr_2bd   # 2BD light penetration (two bands)
     local ln_qsr_bio   # bio-model light penetration
     local nn_chldta    # penetrative solar radiation (Chla data)
-    local ln_icebergs  #   iceberg parameters
-    local ln_use_calving #  "   "    "    "
+    local ln_icebergs  #     iceberg parameters
+    local ln_use_calving   #  "   "    "    "
+    local nn_test_icebergs # iceberg parameters
     local ln_boost     # regional boost of Cd0 
     local rn_boost     # regional boost of Cd0  
     local ln_diaptr    # diaptr
@@ -554,9 +555,10 @@ function config_nemo_namelist(){
 
     if [[ $nemo_ln_rnf == "on" ]]; then
       ln_rnf=".true."
+      ln_rnf_depth=$nemo_ln_rnf_depth
       ln_rnf_mouth=$nemo_ln_rnf_mouth
-      sn_rnf=$nemo_sn_rnf; sn_cnf=$nemo_sn_cnf
-      mod_nl namelist_cfg ln_rnf ln_rnf_mouth sn_rnf sn_cnf >> ${mod_nl_log_file} 2>&1
+      sn_rnf=$nemo_sn_rnf; sn_cnf=$nemo_sn_cnf; sn_dep_rnf=$nemo_sn_dep
+      mod_nl namelist_cfg ln_rnf ln_rnf_mouth ln_rnf_depth sn_rnf sn_cnf sn_dep_rnf  >> ${mod_nl_log_file} 2>&1
     else 
       ln_rnf=".false."
       mod_nl namelist_cfg ln_rnf >> ${mod_nl_log_file} 2>&1
@@ -638,14 +640,17 @@ function config_nemo_namelist(){
     nn_chldta=$nemo_nn_chldta
     mod_nl namelist_cfg nn_chldta >> ${mod_nl_log_file} 2>&1
 
-    if [[ $nemo_ln_use_calving == "on" ]]; then
-      ln_use_calving=".true."
+    if [[ $nemo_ln_icebergs == "on" ]]; then
       ln_icebergs=".true."
+      ln_use_calving=".true."                          # Default assignment
+      nn_test_icebergs=$nemo_nn_test_icebergs
+      if [[ $nemo_nn_test_icebergs -gt 0 && $nemo_ln_use_calving == "off" ]]; then
+          ln_use_calving=".false."
+      fi	
     else
-      ln_use_calving=".false."
       ln_icebergs=".false."
     fi 
-    mod_nl namelist_cfg ln_icebergs ln_use_calving >> ${mod_nl_log_file} 2>&1
+    mod_nl namelist_cfg ln_icebergs ln_use_calving nn_test_icebergs >> ${mod_nl_log_file} 2>&1
 
     if [[ $nemo_bfr_boost != 0 ]]; then
       ln_boost=".true."
@@ -756,6 +761,8 @@ function config_coupler_nl_coupler_par(){
     local pressure
     local tracer
     local zero_runoff_sent_to_ocean
+    local use_runoff_spreading
+    local balance_hc_watermass
     local use_routehandle_files
 
     # match variable in coupler namelist
@@ -770,6 +777,8 @@ function config_coupler_nl_coupler_par(){
     pressure=${cancpl_pressure}
     tracer=${cancpl_tracer}
     zero_runoff_sent_to_ocean=${cancpl_zero_runoff_sent_to_ocean}
+    use_runoff_spreading=${cancpl_use_runoff_spreading}
+    balance_hc_watermass=${cancpl_balance_hc_watermass}
     specified_bc_year_offset=${cancpl_specified_bc_year_offset}
     specified_bc_file=${cancpl_specified_bc_file}
     specified_bc_type=${cancpl_specified_bc_type}
@@ -780,15 +789,17 @@ function config_coupler_nl_coupler_par(){
     # determine the ocean dimensions
     case $nemo_config in
           *ORCA1_*) 
-                  { nlon_o=360  ; nlat_o=333  ; nlon_i=360  ; nlat_i=333 ; } ;;
+                  { nlon_o=360  ; nlat_o=331  ; nlon_i=360  ; nlat_i=331 ; } ;;
         *_eORCA025_*)
-                  { nlon_o=1440 ; nlat_o=1208 ; nlon_i=1440 ; nlat_i=1208 ; } ;;
+                  { nlon_o=1440 ; nlat_o=1206 ; nlon_i=1440 ; nlat_i=1206 ; } ;;
     esac
 
     # make the modifications
     mod_nl nl_coupler_par  landfrac_bug                  \
                            cpl_rs_abort_if_missing_field \
                            zero_runoff_sent_to_ocean     \
+	            		   use_runoff_spreading          \
+	            		   balance_hc_watermass          \
                            use_routehandle_files         \
                            bulk_in_cpl                   \
                            specified_bc_year_offset      \
