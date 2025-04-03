@@ -1,3 +1,4 @@
+from imsi.utils.git_tools import is_repo_clean
 from imsi.config_manager import config_manager as cm
 from imsi.shell_interface import shell_interface_manager
 from imsi.utils.dict_tools import parse_vars, update, load_json
@@ -10,6 +11,7 @@ import os, glob, copy, json
 from typing import Dict
 import subprocess
 from pathlib import Path
+import shlex
 
 def validate_version_reqs(source_config_path: Path = Path("src/imsi-config"), version_req_file: str = "version_requirements.json" ):
     """
@@ -84,11 +86,12 @@ def create_imsi_configuration(
 
 
 def build_run_config_on_disk(
-    configuration: cm.Configuration, db: cm.ConfigDatabase, force=False
+    configuration: cm.Configuration, db: cm.ConfigDatabase, track=True, force=False
 ):
     """This actually creates the physical config directory on disk, and extracts/modifies various relevant files"""
     # Build the actual config directory with contents for this configuration
-    shell_interface_manager.build_config_dir(db, configuration, force=force)
+
+    shell_interface_manager.build_config_dir(db, configuration, track=track, force=force)
 
     # Do scheduler/sequencer setup
     setup_params = configuration.get_subconfig("setup_params")["parameters"]
@@ -99,6 +102,14 @@ def build_run_config_on_disk(
     # Do other config hooks (only if constraints are met as defined in current
     # config, which will be checked via call_hooks)
     call_hooks(configuration, "post-config")
+
+    if track:
+        run_config_path = configuration.get_unique_key_value('run_config_path')
+        # hooks may have changed contents of config folder - track these
+        clean, _ = is_repo_clean(run_config_path)
+        if not clean:
+            subprocess.run(shlex.split('git add -A'), cwd=run_config_path)
+            subprocess.run(shlex.split('git commit -q -m "IMSI: config_hooks:post-hook"'), cwd=run_config_path)
 
 
 def load_run_config() -> cm.Configuration:

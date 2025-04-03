@@ -11,9 +11,10 @@ from imsi.config_manager import config_manager as cm
 from imsi.shell_interface.config_hooks_manager import call_hooks
 from imsi.utils.general import write_shell_script
 from imsi.utils.dict_tools import recursive_lookup
+from imsi.utils.git_tools import git_add_commit, repo_has_commits
 
 # Main manager function
-def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, force=False):
+def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, track=True, force=False):
     '''Composition function to manange the build the config directory with appropriately parsed content'''
     # The arugements should be reevaluated.
 
@@ -28,10 +29,16 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, for
     run_config_path = configuration.get_unique_key_value('run_config_path')
     work_dir = configuration.get_unique_key_value('work_dir')
 
+    first_pass = False
+    if track:
+        hc = repo_has_commits(run_config_path)
+        first_pass = False if hc else True
+
     # 1. Create config directory structure
     si.shell_interface_utilities.create_config_dirs(run_config_path,
                                                     component_dict.keys(),
-                                                    force=force) # setup the config_dir structure
+                                                    track=track,
+                                                    force=force)
 
     # 2. shell_parameters files
         # Almost certainly should be done in config_manager, not here.
@@ -136,6 +143,11 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, for
     #
     # (constraints checked from configuration)
     call_hooks(configuration, "config")
+
+    if track:
+        msg = "IMSI: init config" if first_pass else "IMSI: config update"
+        # note: pass the path explicitly incase any of the hooks cwd
+        git_add_commit(path=run_config_path, msg=msg)
 
 
 if __name__ == '__main__':
