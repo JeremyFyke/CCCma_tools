@@ -280,6 +280,7 @@ function config_agcm_canam_settings(){
 # v5.2 release cycle developmental settings. 
 # Note that some of the settings will be removed at the end of the v5.2 release development cycles.
     mod_nl canam_settings cslm_mod        \
+                          reduced_lake_levels \
                           with_2022_emissions \
                           switch_new_lltrans \
                           use_tke \
