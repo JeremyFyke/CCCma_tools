@@ -1300,7 +1300,7 @@ def load_ccc(
         # Dimensions are always these in ccc files
         ccc_dims = ['latitude', 'longitude', 'level', 'time']
 
-        ad = np.full((nlat, nlon, nlev, ntim), np.nan)
+        ad = np.full((nlat, nlon, nlev, ntim), np.nan, dtype=np.float32)
 
         # Loop over times & levels to fill the array
         for m in range(nlev):
@@ -1418,7 +1418,7 @@ def load_ccc(
                 if ind != sorted(ind):
                     b = np.empty_like(ad)
                     b[:] = np.nan
-                    g = np.zeros(nlev)
+                    g = np.zeros(nlev, dtype=np.float32)
                     g.fill(np.nan)
                     # Loop over ind to put the levels in the correct order
                     for k,m in enumerate(ind):
@@ -3117,8 +3117,10 @@ def agcm_to_cmor(
     # Create netcdf variable
     varid = cmor.variable(cmorvar, dv['units'], axis_ids, **d)
 
-    # Cast data array as single precision
-    ad = ad.astype('float32', copy=False)
+    # Cast data array as single precision if needed
+    if ad.dtype != np.float32:
+        ad = ad.astype('float32', copy=False)
+
     # CMOR seems to convert to single precision when it writes the netcdf file.
     # If conversion to single isn't done here then the nc metadata will say:
     #   altered by CMOR: Converted type from \'d\' to \'f\'." ;
