@@ -23,6 +23,7 @@ import inspect
 import traceback
 import functools
 import copy
+import gc
 try: 
     import cmor  
     # This is the python interface to the CMOR software, described at
@@ -1078,6 +1079,7 @@ def load_ccc(
         msg('\n * Using ccc.read() to open ccc file * \n')
         lr = ccc.read(filepath)
         lv = ccc.variables(lr)
+        del lr
         lv = [ccc.cccvar(v) for v in lv]
 
     else:
@@ -1298,7 +1300,7 @@ def load_ccc(
         # Dimensions are always these in ccc files
         ccc_dims = ['latitude', 'longitude', 'level', 'time']
 
-        ad = np.zeros((nlat, nlon, nlev, ntim))*np.nan
+        ad = np.full((nlat, nlon, nlev, ntim), np.nan)
 
         # Loop over times & levels to fill the array
         for m in range(nlev):
@@ -1407,22 +1409,28 @@ def load_ccc(
                 lt = sorted(lt) 
                 # lt is now sorted by the float values of the levels (g2)
                 ind = [t[2] for t in lt] 
+
                 # The last entry of the tuple is the index of the level in the
                 # data array, so 'ind' now indexes levels in the data array.
                 assert ind == chksme(ind), 'indices cannot be repeated'
                 assert len(ind) == nlev, 'levels are missing from index list'
                 ad = dv['field'] # ad = data array for the current variable
-                b = np.zeros(ad.shape)
-                b.fill(np.nan)
-                g = np.zeros(nlev)
-                g.fill(np.nan)
-                # Loop over ind to put the levels in the correct order
-                for k,m in enumerate(ind):
-                    b[:,:,k,:] = ad[:,:,m,:]
-                    g[k] = lt[k][0]
+                if ind != sorted(ind):
+                    b = np.empty_like(ad)
+                    b[:] = np.nan
+                    g = np.zeros(nlev)
+                    g.fill(np.nan)
+                    # Loop over ind to put the levels in the correct order
+                    for k,m in enumerate(ind):
+                        b[:,:,k,:] = ad[:,:,m,:]
+                        g[k] = lt[k][0]
+                else:
+                    b = ad
+                    g = np.array([lt[k][0] for k in range(nlev)])
                 del ad
+
                 # Ensure all the nan values were overwritten with data
-                assert not any( np.isnan( b.flatten() ) )    
+                assert not np.any(np.isnan(b))
                 assert not any( np.isnan( g ) )
                 # Ensure levels are ordered from highest altitude to lowest
                 # altitude. Since the levels are given as 1000*eta, which
@@ -1948,6 +1956,7 @@ def load_ccc(
     ###########################################################################
     # end of loop over variables in the ccc file
     ###########################################################################
+    del lv
     
     # Dict d_var now holds all variables found in the file. 
     # Each key of dict d_var is a variable.
@@ -1960,7 +1969,9 @@ def load_ccc(
 
     if show_d_var_info:
         show_all_field_info(d_var)
-    
+
+    # collect garbage and return
+    gc.collect()
     return d_var, d_table
 
 ###############################################################################
@@ -2938,7 +2949,7 @@ def agcm_to_cmor(
                     #   assert len(shp) == 4
 
                 # Ensure all nan values were overwritten with data
-                assert not any(np.isnan( b.flatten() ))
+                assert not np.any(np.isnan(b))
                 ad = b
                 # Change units of requested levels back to their original ones
                 gr *= g_conv
@@ -3107,7 +3118,7 @@ def agcm_to_cmor(
     varid = cmor.variable(cmorvar, dv['units'], axis_ids, **d)
 
     # Cast data array as single precision
-    ad = np.array(ad, 'float32')
+    ad = ad.astype('float32', copy=False)
     # CMOR seems to convert to single precision when it writes the netcdf file.
     # If conversion to single isn't done here then the nc metadata will say:
     #   altered by CMOR: Converted type from \'d\' to \'f\'." ;
