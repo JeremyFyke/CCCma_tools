@@ -81,7 +81,7 @@ def config_default_resource_file(default_resource_file: Path, resource_settings:
 
     aliases = {} if aliases is None else aliases
 
-    look_behind_regex_pattern = '(?<={name})\s*=\s*.*'
+    look_behind_regex_pattern = '(?<={name})\\s*=\\s*.*'
 
     with open(default_resource_file, "r+") as opened_shell_file:
         file_contents = opened_shell_file.read()
