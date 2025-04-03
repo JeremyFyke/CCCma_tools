@@ -53,7 +53,7 @@ def unpack_ccc_compression(ad: np.ndarray, ibuf: dict, params: dict) -> np.ndarr
     xMin, xMax = params['xMin'], params['xMax']
     NBITS = 64 / ibuf['PACK']
     XSCAL = (xMax-xMin)/(2.**(NBITS-1))
-    return ad*XSCAL + xMin
+    return (ad*XSCAL + xMin).astype(np.float32)
 
 
 def read(filepath, records='all'):
@@ -190,7 +190,8 @@ def variables(records, arrays=True):
             assert len(v['level,time']) == nrec
             shp = (nlat, nlon, nlev, ntim)
             v['dims'] = ['latitude', 'longitude', 'level', 'time']
-            ad = np.zeros(shp)
+            #ad = np.zeros(shp, dtype=np.float32)
+            ad = np.full(shp, np.nan, dtype=np.float32)
             ad.fill(np.nan)
             v['ibuf'] = {}
             for k, rec in enumerate(v['records']):
