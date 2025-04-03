@@ -11,6 +11,7 @@ I'm just implementing a few functions here.
 
 NCS, 10/2021
 """
+from getpass import getuser
 import os
 import shlex
 import subprocess
@@ -39,9 +40,28 @@ def is_git_repo(path):
     else:
         return False
 
+def ensure_git_config(id_as_fallback=True):
+    """ensures that git config for local repo is set if there isn't a global one.
+    (necessary for a commit).
+    """
+    USER_FALLBACK = "IMSI USER"
+    CONTACT_EMAIL_FALLBACK = '<>'   # TODO not great, better idea?
+    git_user = subprocess.run(shlex.split('git config user.name'), capture_output=True)
+    git_email = subprocess.run(shlex.split('git config user.email'), capture_output=True)
+
+    if not git_user.stdout.decode().strip():
+        if id_as_fallback:
+            USER = getuser()
+            subprocess.run(shlex.split(f'git config user.name {USER}'))
+        else:
+            subprocess.run(shlex.split(f'git config user.name {USER_FALLBACK}'))
+    if not git_email.stdout.decode().strip():
+        subprocess.run(shlex.split(f'git config user.email {CONTACT_EMAIL_FALLBACK}'))
+
 def git_add_commit(path=None, msg='commit'):
     if path is None:
         path = os.getcwd()
+    ensure_git_config()
     clean, _ = is_repo_clean(path)
     if not clean:
         subprocess.run(shlex.split('git add -A'), cwd=path)
