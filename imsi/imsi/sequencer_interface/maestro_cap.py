@@ -163,17 +163,14 @@ class MaestroSequencerInterface(Sequencer):
         target_dependency_loop_ratio = n_model_chunks/n_postproc_chunks  # dynamic adj
 
         if not float(target_dependency_loop_ratio).is_integer():
-            raise ValueError(
-                "Target dependency loop ratio must be an integer greater than one, "
-                f"but got {target_dependency_loop_ratio}. Check the settings under 'run_dates'."
-            )
+            raise ValueError(f'(number of model chunks) / (number of postproc chunks) must be integer greater than one, not {target_dependency_loop_ratio};'+\
+                              ' check settings under "run_dates".')
 
         #RD: I'm not sure what conditions will trigger this. If postproc_chunk_size > run length, it will still have 1 chunk
         if n_postproc_chunks < 1:
-            raise ValueError(
-                "Number of post-processing chunks must be an integer greater than zero, "
-                f"but got {n_postproc_chunks}. Check the settings under 'run_dates'."
-            )
+            raise ValueError(f'number of postproc chunks must be integer greater than one, not {n_postproc_chunks};'+\
+                              ' check settings under "run_dates".')
+
 
         # folder structure
         # root_dir is the path to the maetro experiment, ie SEQ_EXP_HOME
@@ -256,13 +253,12 @@ class MaestroSequencerInterface(Sequencer):
 
             platform_config[m] = {'resources': m_res}
 
-
         config_maestro_from_src(
             defaults_dir,
             exp_root_dir,
             configuration.setup_params.runid,
             flow_files,
-            dependency_loop_ratio=target_dependency_loop_ratio,
+            dependency_loop_ratio=n_model_chunks/n_postproc_chunks,
             dependency_loop_adjustments=loop_adjustments,
             dependency_loop_iter=n_postproc_chunks,
             resource_def_config=updates,
@@ -903,6 +899,7 @@ def _get_run_chunking(run_dates_dict):
         chunks[f"n_{sim_timer.chunk_prefix}s"] = sim_timer.NumChunks
 
     return chunks['n_model_chunks'], chunks['n_postproc_chunks']
+
 
 def _create_basename_lookup(filelist):
     """Given a list of files (`filelist`), create lookup dictionary

@@ -35,14 +35,22 @@ def config_postproc_netcdf_conversion(configuration: Configuration):
         }
 
         # from model/experiment - required metadata
-        required_modex = [
-            'activity_id', 'experiment_id', 'parent_branch_time', 'parent_runid',
-            'source_id', 'subexperiment_id', 'variant_id'
+        wanted_model_keys = ['source_id', 'variant_id']
+        wanted_experiment_keys = [
+            'activity_id', 'experiment_id', 'parent_branch_time', 'parent_runid', 'subexperiment_id'
             ]
-        modex_config = dict(
-            (k, configuration.merged_model_experiment.model_dump()[k])
-            for k in required_modex
+
+        model_config = dict(
+            (k, configuration.model.model_dump()[k])
+            for k in wanted_model_keys
         )
+        experiment_config = dict(
+            (k, configuration.experiment.model_dump()[k])
+            for k in wanted_experiment_keys
+        )
+        # merge model and experiment config
+        # into a single dictionary
+        modex_config = {**model_config, **experiment_config}
 
         # from sequencing - time params
         rundt = configuration.sequencing.model_dump()['run_dates']

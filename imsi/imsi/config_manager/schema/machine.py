@@ -36,7 +36,7 @@ class MachineFactory:
 
 
 class BatchCommands(BaseModel):
-    '''Batch commands'''
+    """Batch commands"""
     model_config = ConfigDict(extra="allow")
     scheduler: str = Field(..., description="Scheduler")
     mpi_exec: str = Field(..., description="MPI executable")

@@ -13,7 +13,6 @@ class RunDates(BaseModel):
 
 
 class Sequencing(BaseModel):
-    '''Sequencing configuration dataclass
-    '''
+    """Sequencing configuration dataclass"""
     model_config = ConfigDict(extra="allow")
     run_dates: RunDates

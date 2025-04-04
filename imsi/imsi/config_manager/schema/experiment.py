@@ -20,7 +20,7 @@ class Experiment(BaseModel):
     parent_branch_time: str
     inherits_from: Optional[str] = None
     supported_models: List[str]
-    components: Optional[Dict] = None
+
 
     @field_validator("supported_models")
     @classmethod

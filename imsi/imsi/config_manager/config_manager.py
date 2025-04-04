@@ -37,10 +37,10 @@ from imsi.utils.dict_tools import (
 from pydantic import BaseModel, Field
 
 from imsi.config_manager.databases import ConfigDatabase, JsonConfigDatabase
-from imsi.config_manager.schema.merged_model_experiment import MergedModelExperiment
 from imsi.config_manager.schema.machine import Machine
 from imsi.config_manager.schema.model import Model
 from imsi.config_manager.schema.experiment import Experiment
+from imsi.config_manager.schema.components import Components
 from imsi.config_manager.schema.compiler import Compiler
 from imsi.config_manager.schema.sequencing import Sequencing
 from imsi.config_manager.schema.post_processing import PostProcessing
@@ -328,7 +328,9 @@ class Configuration(BaseModel):
     """
 
     # maybe better to include model (header), experiment (header) and a new component object (merged)??
-    merged_model_experiment: MergedModelExperiment = Field(..., description="Merged (overrides) model and experiment configurations")
+    model: Model
+    experiment: Experiment
+    components: Components
     machine: Machine
     compiler: Compiler
     postproc: PostProcessing
@@ -351,6 +353,16 @@ class Configuration(BaseModel):
         sequencing_dict = self.sequencing.model_dump()
         sequencing_dict = replace_curlies_in_dict(sequencing_dict, self.model_dump())
         self.sequencing = Sequencing(**sequencing_dict)
+
+        # after model is validated, instantiate without components
+        self.model = Model(
+            **self.model.model_dump(exclude={"components"})
+        )
+
+        # after experiment is validated, instantiate without components
+        self.experiment = Experiment(
+            **self.experiment.model_dump(exclude={"components"})
+        )
 
     def get_unique_key_value(self, key: str):
         """Search recursively through the nested dicts of the configuration to try and find a specified key
@@ -403,6 +415,7 @@ class ConfigManager:
         experiment = self.create_experiment(experiment_name, model_name)
         model = self.create_model(model_name)
         machine = self.create_machine(machine_name)
+        components = self.create_components(model, experiment)
         compiler = self.create_compiler(machine, compiler_name)
         setup_params = self.create_SetupParams(setup_params, machine)  # improvable
         utilities = self.create_utilities()
@@ -411,13 +424,10 @@ class ConfigManager:
         )
         postproc = self.create_postproc(model, experiment, postproc_profile)
 
-        # This is important. Combining the model and experiment configurations, with the experiment
-        # values taking precedence in the case of overlap.
-        merged_model_experiment = MergedModelExperiment(**update(model.model_dump(), experiment.model_dump()))
-
-
         return Configuration(
-            merged_model_experiment=merged_model_experiment,
+            model=model,
+            experiment=experiment,
+            components=components,
             machine=machine,
             compiler=compiler,
             postproc=postproc,
@@ -434,6 +444,15 @@ class ConfigManager:
     def create_model(self, model_name: str) -> Model:
         model_data = self.db.get_parsed_config("models", model_name)
         return Model(name=model_name, **model_data)
+    
+    def create_components(
+        self, model: Model, experiment: Experiment
+    ) -> Components:
+        # deep merge the components of the experiment and model
+        # experiment overrides model when params are shared
+        components = update(model.components, experiment.components)
+        # Create the merged components object
+        return Components(**components)
 
     def create_machine(self, machine_name: str = None) -> Machine:
         return Machine.create_from_database(self.db, machine_name)

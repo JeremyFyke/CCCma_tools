@@ -22,7 +22,7 @@ def build_config_dir(
     # Obviously having to know what these are represent some coupling. Whether it is reducable is always a good question.
     # Try to use getter/setter implement upstream in the classes
     config_dict = configuration.model_dump()
-    component_dict = configuration.merged_model_experiment.components
+    component_dict = configuration.components.model_dump()
     sequencing_config = configuration.sequencing.model_dump()
     run_dates = sequencing_config["run_dates"]
     imsi_config_path = configuration.get_unique_key_value("imsi_config_path")

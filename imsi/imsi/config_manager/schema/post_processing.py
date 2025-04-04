@@ -2,8 +2,7 @@ from pydantic import BaseModel, ConfigDict
 
 
 class PostProcessing(BaseModel):
-    '''Post-processing configuration dataclass
-    '''
+    """Post-processing configuration dataclass"""
     # Current this is just a big dict, ingested straight from
     # what is in the database. Almost certainly though it will
     # need to be developed to make it more useful.
