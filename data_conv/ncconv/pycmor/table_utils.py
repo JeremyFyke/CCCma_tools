@@ -183,7 +183,8 @@ def convert_table(
         retracted_basefile='cmip6_experiments/retracted_vars.json',
         retracted_addfiles=None,
         exptable='cmip6_experiments/cmip6_experiment.txt',
-        usertable="cccma_user_table.json"    
+        usertable="cccma_user_table.json",
+        deflate=1
     ):
     """
     Loads the desired CCCCma variable table and loops over the variables, converting 
@@ -252,6 +253,8 @@ def convert_table(
         exptable : str **optional**
             text file containing experiment information. Defaults to
             ``'cmip6_experiments/cmip6_experiment.txt'``.
+        deflate : int **optional**
+            desired deflate level for netCDF file
     """
 
     #=================
@@ -705,7 +708,12 @@ def convert_table(
             nemo_grid = xr.open_dataset(nemo_mesh_mask_file)
             # Here we don't strip out the last z level because it is necessary to calculate the correct cell bound
             # for the depth cordinate
-            nemo_grid = nmor.strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False)
+            nemo_grid = nmor.strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False,
+                                      xidx = [], 
+                                      yidx = [])
+            #nemo_grid = nmor.strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False,
+             #                         xidx = [0,nemo_grid.dims['x']-1], 
+              #                        yidx = [nemo_grid.dims['y']-1])
 
             try:
                 # Read the dataset
@@ -724,6 +732,7 @@ def convert_table(
                                                      cmor_logfile=cmor_logfile,
                                                      cmortables_dir=cmortables_dir,
                                                      project=project,
+                                                     deflate=deflate
                                                     )
 
                 cmor_final_filename = cmor.get_final_filename()

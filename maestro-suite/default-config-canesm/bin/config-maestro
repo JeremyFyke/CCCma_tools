@@ -232,11 +232,11 @@ def translate_resource_requests(config_settings : dict):
         """
             Translate wallclock times given in seconds to minutes
         """
-        original_wallclock_request = int(cfg_settings.get(key,None))
+        original_wallclock_request = cfg_settings.get(key,None)
         updated_wallclock_request = None
         if original_wallclock_request:
-            updated_wallclock_request = original_wallclock_request // 60
-            remainder = original_wallclock_request % 60
+            updated_wallclock_request = int(original_wallclock_request) // 60
+            remainder = int(original_wallclock_request) % 60
             if remainder != 0:
                 raise ValueError("wallclock specifications must be divide evenly into minutes!")
         return updated_wallclock_request
@@ -272,6 +272,20 @@ def translate_resource_requests(config_settings : dict):
         },
         "agcm_runtime_diag" : {
             "memory" : _set_memory('memory_agcm_rtd', config_settings)
+        },
+        "rebuild_ocean_tiles" : {
+            "memory"    : _set_memory('rebuild_ocean_tiles_memory', config_settings),
+            "wallclock" : _set_wallclock('rebuild_ocean_tiles_wallclock', config_settings)
+        },
+        "ocean_diag" : {
+            "memory" : _set_memory('ocean_diag_memory', config_settings)
+        },
+        "split_ocean_files" : {
+            "memory" : _set_memory('split_ocean_files_memory', config_settings)
+        },
+        "netcdf_conv" : {
+            "memory"    : _set_memory('netcdf_conv_memory', config_settings),
+            "wallclock" : _set_wallclock('netcdf_conv_wallclock', config_settings)
         }}
 
     # populate fields in config_settings, if modifications are actually requested

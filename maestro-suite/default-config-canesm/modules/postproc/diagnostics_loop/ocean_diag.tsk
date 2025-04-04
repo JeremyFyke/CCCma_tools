@@ -1,11 +1,22 @@
 #!/bin/bash
 #   ocean_diag.tsk
+
+# safe guard, rdt need the rebuild ocean tiles to work
+merged1y=$(( with_merge_1y_nemo==1 || months==12 )) 
+[ $with_rbld_nemo != 1 -o $merged1y != 1 ] &&  bail "The ocean_runtime_diag needs the files to be re-tiled and merged. Put with_rbld_nemo = 1 and with_merge_1y_nemo = 1 in the configuration file"
+
 year=$(pad_integer ${job_stop_year} 4)
 mon=$(pad_integer ${job_stop_month} 2)
 start_rtdiag_array=(${start_rtdiag//:/ })
 year_rtdiag_start=${start_rtdiag_array[0]:-1}
 month_rtdiag_start=${start_rtdiag_array[1]:-1}
-nemo_rtd_mons=$( echo $months_gs | tr ',' ' ' | xargs printf "%02d ")
+if (( $with_merge_1y_nemo == 1 )); then  
+    # with_merge_1y_nemo merged the sub-yearly files, nemo_rtd_mons list now only use the first element of months_gs
+    nemo_rtd_mons=$( echo $months_gs | tr ',' ' ' | xargs printf "%02d " | cut -d " " -f1 )
+else # with_merge_1y_nemo disabled, nemo_rtd_mons list stay complete
+    nemo_rtd_mons=$( echo $months_gs | tr ',' ' ' | xargs printf "%02d ")
+fi
+
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Run the Physical diagnostics
@@ -22,7 +33,7 @@ fi
 #~~~~~~~~~~~~~~~~~~~~~~~~~
 # Run the BGC diagnositcs
 #~~~~~~~~~~~~~~~~~~~~~~~~~
-if (( with_nemo_bgc_diag == 1 )); then
+if (( with_nemo_bgc_diag == 1 )) && [[ "$nemo_carbon" == "on" ]]; then
     tmp_bgc_diag_dir=tmp_nemo_bgc_diag_$$
     mkdir $tmp_bgc_diag_dir
     (   cd $tmp_bgc_diag_dir;                   \
