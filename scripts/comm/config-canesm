@@ -112,36 +112,6 @@ function get_canesm_config_params(){
     done
 }
 
-function set_model_variant_settings() {
-    # Set downstream namelist settings for specific model versions/variants
-    case $model_version in
-        5.1)
-            case $model_variant in
-                p1)
-                    : # no additional changes on p1
-                ;;
-                p2)
-                    # Set adjustable canam_settings parameters
-                    ap_uicefac=5688.50406908683
-                    ap_facaut=0.235539137374664
-                    ap_facacc=5.3874285434851
-                    ap_scale_scmbf=0.0493452198378049
-                    ap_weight=0.816532120966597
-                    ap_drngat=0.174833656809892
-                    ap_alf=3970187.0502
-                    ap_taus1=2332.2139267756
-                    ap_ct=0.00115458389456105
-                ;;
-                *)
-                    bail "Invalid model version/variant combo! --> ${model_version}-${model_variant} <-- "
-                ;;
-            esac
-            ;;
-        *)
-            bail "Invalid model version! --> ${model_version} <-- "
-        ;;
-  esac
-}
 
 function determine_modl_dat_to_extract(){
     local modl_dat_to_extract
@@ -216,11 +186,11 @@ function config_agcm_canam_settings(){
                              ap_alf \
                              ap_taus1 \
                              ap_ct \
-			     ap_gwd_fcrit \
-			     ap_gwd_gphil \
-                             radforce \
-                             _char_radforce_scenario \
-                             radforce_trop_idx >> ${mod_nl_log_file} 2>&1
+                             ap_aero_cuscale \
+                             ap_vrtdf_almc_min_land \
+                             ap_vrtdf_almc_min_ocean \
+                             ap_gwd_fcrit \
+                             ap_gwd_gphil >> ${mod_nl_log_file} 2>&1
 
     mod_nl canam_settings    ntld            \
                              ntlk            \
@@ -272,7 +242,10 @@ function config_agcm_canam_settings(){
                           ghg_f11_scn_offset  \
                           ghg_f12_scn_offset  \
                           ghg_f113_scn_offset \
-                          ghg_f114_scn_offset >> ${mod_nl_log_file} 2>&1
+                          ghg_f114_scn_offset \
+                          radforce \
+                          _char_radforce_scenario \
+                          radforce_trop_idx >> ${mod_nl_log_file} 2>&1
 
 # Set the runtime model options for changed settings in the verified runmodes
     gas_chem=$gaschem
@@ -286,11 +259,42 @@ function config_agcm_canam_settings(){
                           pp_solar_const  \
                           xtrapla1        \
                           xtrapla2        \
+                          aodpth_masked   \
+                          switch_cosp_diag \
+                          switch_pbl_diag \
+                          agcm_classic    \
                           relax_lake      \
-                          cslm_mod        \
-                          with_2022_emissions \
                           specified_co2   \
                           specified_anncycle_co2_lowlev >> ${mod_nl_log_file} 2>&1
+
+# v5.2 release cycle developmental settings. 
+# Note that some of the settings will be removed at the end of the v5.2 release development cycles.
+    mod_nl canam_settings cslm_mod        \
+                          with_2022_emissions \
+                          use_tke \
+                          _char_scheme_deep_conv \
+                          _char_scheme_rad \
+                          _char_aeromxdata_resoln \
+                          rad_flux_nstrm >> ${mod_nl_log_file} 2>&1
+}
+
+function config_agcm_classic_settings(){
+
+    # Set the runtime options for changed settings in the CLASSIC runmodes.
+
+    mod_nl classic_settings dofire         \
+                            transientPOPD  \
+                            fixedYearPOPD  \
+                            PFTCompetition \
+                            inibioclim     \
+                            start_bare     \
+                            Ncycle_on      \
+                            fertilizeron   \
+                            transientFER   \
+                            fixedYearFER   \
+                            depositionon   \
+                            transientDEP   \
+                            fixedYearDEP  >> ${mod_nl_log_file} 2>&1
 }
 
 function get_and_config_agcm_namelists(){
@@ -341,6 +345,9 @@ function get_and_config_agcm_namelists(){
     fi
     if [[ "$namelists_to_extract" == *canam_settings* ]]; then
         config_agcm_canam_settings
+    fi
+    if [[ "$namelists_to_extract" == *classic_settings* ]]; then
+        config_agcm_classic_settings
     fi
 }
 
@@ -1082,7 +1089,6 @@ set_simulation_time_vars run_start_time=$run_start_time run_stop_time=$run_stop_
 ln -sfn ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/cppdefs cppdefs
 
 # get and configure namelists
-[[ "$CONFIG" == "ESM" ]] && set_model_variant_settings # apply model variant settings for coupled runs (i.e. p1/p2)
 namelist_storage_dir=${CANESM_SRC_ROOT}/CONFIG/COMMON/namelists
 mkdir -p namelists
 pushd namelists >> /dev/null
@@ -1112,7 +1118,7 @@ popd >> /dev/null
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # set up the data directories
 source config/${compute_system}.compute_system.cfg
-create_data_dirs 
+create_data_dirs
 
 if [[ $SEQUENCER == "MAESTRO" ]]; then
     config-maestro ${SEQ_EXP_HOME} ${WRK_DIR}/config

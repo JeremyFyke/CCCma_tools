@@ -25,7 +25,7 @@ set -e
 
   nocldo=off
   stat2nd=off
-  datatype=specsig
+  datatype=specsig # spectral model gaussian grid
   blckcld=on
   debug=off
   obsdat=on
@@ -43,6 +43,8 @@ set -e
     erafile=pd_era_int_200309_200808_${season}_;
     obspcp_cmap=pd_cmap_month_200309_200808_144x72_pcpn_${season};
     obspcp_gpcp=pd_gpcp2.3_month_200309_200808_144x72_pcp_${season};
+    obspcp_era5=pd_era5_200309_200808_gp_pcp_${season};
+    obspcpc_era5=pd_era5_200309_200808_gp_pcpc_${season};
     obsceres=pd_ceres_ebaf_toa_v2_7_200309-200808_grid_${season};
     obsceres_msk=pd_ceres_ebaf_toa_v2_7_200309-200808_grid_tmask_${season};
     ceres_cld=pd_ceres_syn1deg_terra_ed2_5_subset_200309_200808_grid_${season};
@@ -98,7 +100,7 @@ set -e
   land_mask="new_mask_128_64";
   shades1="              7  186  183  180  140  105  103  101";
   values1="               -100.      -50.      -0.1      +.01       50.      100.";
-  kax="    1"; kin="    1"; lxp="    0"; map="    0"; b="  +";
+  kax="    1"; kin="    1"; lxp="    0"; map="    0"; b="0  +";
 
   plpfn="${run}_${range}_heatrans";
 
