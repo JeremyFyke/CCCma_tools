@@ -2,7 +2,7 @@
 utils
 =====
 
-Utility functions used in imsi, largely for parsing json, 
+Utility functions used in imsi, largely for parsing json,
 and updating, searching and modifying nested python dicts.
 
 """
@@ -23,7 +23,7 @@ def load_json(config_file):
 
 def update(d,u, verbose=False):
     """
-    Recursively update a dictionary, d, with an update, u.  
+    Recursively update a dictionary, d, with an update, u.
     If an item appears in only one dictionary, it is included in the result.
 
     Inputs:
@@ -37,7 +37,7 @@ def update(d,u, verbose=False):
     """
     #Based on:
     #https://stackoverflow.com/questions/3232943/update-value-of-a-nested-dictionary-of-varying-depth
-    #Note this is the workhorse of all imsi inheritance behaviour.  
+    #Note this is the workhorse of all imsi inheritance behaviour.
     for k, v in u.items():
         if verbose:
             print(f"Updating {k}={v}")
@@ -66,10 +66,10 @@ def recursive_lookup(key, d):
         elif isinstance(v, collections.abc.MutableMapping):
             for result in recursive_lookup(key, v):
                 yield result
-                
+
 def combine_configs(rootpath):
     """combine all json files found recursively under rootpath into one dictionary.
-       This effectively provides a dictionary-database to use.  
+       This effectively provides a dictionary-database to use.
 
        Inputs:
        -------
@@ -93,9 +93,10 @@ def combine_configs(rootpath):
                 config = update(config, temp_dict)
     return config
 
-def parse_config_inheritance(configs, selected_config, config_hierarchy=None):
+def resolve_inheritance(configs, selected_config, config_hierarchy):
     """
-    Parse a configuration recursively inheriting attributes from all "parents". 
+    Resolve the inheritance tree through recursion and exclusion of duplicates.
+    Ensure ancestors precede descendents.
 
     Inputs:
     -------
@@ -107,11 +108,8 @@ def parse_config_inheritance(configs, selected_config, config_hierarchy=None):
           Typically not user specified, but used in the recursive function call to
           layer configurations in the correct order of inheritance.
     """
-    if config_hierarchy is None:
-        config_hierarchy = []
 
     config = configs[selected_config]
-    config_hierarchy.append(config)
 
     if 'inherits_from' in config and config['inherits_from']:
         parent_configs = config['inherits_from']
@@ -120,21 +118,47 @@ def parse_config_inheritance(configs, selected_config, config_hierarchy=None):
 
         for parent_config in reversed(parent_configs):
             if parent_config in configs.keys():
-                config = parse_config_inheritance(configs=configs, selected_config=parent_config, config_hierarchy=config_hierarchy)
+                config_hierarchy = resolve_inheritance(configs=configs, selected_config=parent_config, config_hierarchy=config_hierarchy)
+
             else:
                 raise NameError(f'{parent_config} not found. Check inheritance in {selected_config}')
-    else:
-        if len(config_hierarchy) > 1:
-            config = {}
-            config_hierarchy.reverse()
-            for child in config_hierarchy:
-                config = update(config, child)
+
+    if config not in config_hierarchy:
+        config_hierarchy.append(config)
+
+    return config_hierarchy
+
+def parse_config_inheritance(configs, selected_config):
+    """
+    Parse a configuration, inheriting attributes from all "parents".
+
+    Inputs:
+    -------
+       configs: dict
+          dictionary of all possible configurations, typically from an imsi_database.
+       selected_config: str
+          The configuration to choose
+       config_hierarchy: list
+          Typically not user specified, but used in the recursive function call to
+          layer configurations in the correct order of inheritance.
+    """
+
+    config = configs[selected_config]
+
+    config_hierarchy = []
+    config_hierarchy = resolve_inheritance(configs, selected_config, config_hierarchy)
+
+    if len(config_hierarchy) > 1:
+        config = {}
+
+        for child in config_hierarchy:
+            config = update(config, child)
 
     return config
 
 def parse_config_inheritance_org(configs, selected_config, config_hierachy=None):
     """
-    Parse a configuration recursively inheriting attributes from all "parents". 
+    Parse a configuration recursively inheriting attributes from all "parents".
 
     Inputs:
     -------
@@ -149,7 +173,7 @@ def parse_config_inheritance_org(configs, selected_config, config_hierachy=None)
     # Curiously, assigning config_hierachy to an empty default
     # leads to persistent values leaking across function calls. -> probably due to lists being mutable.
     if config_hierachy is None:
-        config_hierachy = [] 
+        config_hierachy = []
     config = configs[selected_config]
     config_hierachy.append(config)
     if 'inherits_from' in config and config['inherits_from']:
@@ -169,13 +193,13 @@ def parse_config_inheritance_org(configs, selected_config, config_hierachy=None)
 def parse_var(s):
     """
     Parse a key, value pair, separated by '='
-    That's the reverse of ShellArgs.    
+    That's the reverse of ShellArgs.
     On the command line (argparse) a declaration will typically look like::
-        
+
         foo=hello
-    
+
     or::
-    
+
         foo="hello world"
 
     Courtesy https://stackoverflow.com/questions/27146262/create-variable-key-value-pairs-with-argparse-python
@@ -228,7 +252,7 @@ def replace_variables_in_string(s, inputs):
         else:
             return match.group(0)  # If variable not found, keep it as is
 
-    
+
     # Use regular expression to find and replace variables in the string
     pattern = r'{{(.*?)}}'
     return re.sub(pattern, replace, s)
@@ -294,14 +318,14 @@ def replace_curlies_in_dict(input_dict, replacement_dict):
             elif isinstance(d, list):
                 for item in d:
                     count_keys(item)
-        
+
         count_keys(replacement_dict)
-        
+
         duplicates = [k for k, count in key_counter.items() if count > 1]
         if duplicates:
             raise ValueError(f"Duplicate keys found in replacement_dict for referenced variables: {', '.join(duplicates)}")
 
     referenced_keys = find_referenced_keys(input_dict, pattern)
     check_for_duplicate_keys(replacement_dict, referenced_keys)
-    
+
     return recursive_replace(input_dict, replacement_dict)

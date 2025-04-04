@@ -43,19 +43,44 @@ import glob
 import shutil
 import subprocess
 import time
+from pathlib import Path
+import re
 from xml.etree import ElementTree
+import traceback
+
+
+from rich.console import Console
+from rich.table import Table
+from rich.panel import Panel
 
 from imsi.config_manager.config_manager import Configuration
 from imsi.utils.general import parse_memory_string_to_bytes, _get_memory_unit_factors_to_bytes
 from imsi.utils.nml_tools import update_env_file
-from imsi.time_manager.time_manager import SimulationTime
+from imsi.tools.time_manager.time_manager import SimTimeFactory
 from imsi.sequencer_interface.sequencers import Sequencer
+from imsi.sequencer_interface import maestro_status
+
 
 _exec_requirements = [
     'maestro',
     'expbegin',
     'makelinks',
+    'nodeinfo'
 ]
+
+# required by maestro
+MAESTRO_FOLDERS = [
+    'hub',         # host-specific dirs (static -  ~/.suites/.default_links)
+
+    'modules',     # flow (flow/tsk/cfg) <- imsi config
+    'resources',   # resources (xml) <- imsi config
+
+    'sequencing',  # for running exp (once sequencener executed), status, output, etc.
+    'listings',    # log files of maestro tasks
+    'logs',        # execution logs of maestro (used by xflow UI)
+    ]
+# subset of folders - used when running the experiment (not used for config)
+MAESTRO_FOLDERS_RUNTMP = ['sequencing', 'listings', 'logs']
 
 class MaestroSequencerInterface(Sequencer):
     """
@@ -94,7 +119,7 @@ class MaestroSequencerInterface(Sequencer):
         if not any([os.path.exists(f) for f in _required_structure]) or _empty:
             raise OSError("maestro sequencer folder not setup; can't continue configuration.")
 
-    def setup(self, configuration: Configuration):
+    def setup(self, configuration: Configuration, force=True):
         """Setup the maestro experiment folder."""
         # Note: this setup function currently mimics most of the
         # functionality and function structure of the CanESM system
@@ -104,21 +129,15 @@ class MaestroSequencerInterface(Sequencer):
         sequencing_config = configuration.get_subconfig('sequencing')['parameters']
         maestro_config = sequencing_config.get('sequencer')
 
-        # TODO: exp_flow should be resolved in imsi so that
-        # model_config and base_flow are no longer required to get
-        # the right subset for the requested experiment setup
-        model_config = configuration.get_subconfig('merged_model_experiment')['model_config']
-        base_flow = sequencing_config['sequencing_flow']['base_flow']
-
-        exp_flow = maestro_config['baseflows'][model_config][base_flow]
+        exp_flow = maestro_config['baseflows']
 
         maestro_src = exp_flow['maestro_defaults_src']          # source of templates
         maestro_dst = maestro_config['SEQ_EXP_HOME']            # destination for setup
         modules_provided = exp_flow['flow_definitions'].keys()  # ie folder names
 
-        setup_maestro_from_src(maestro_src, maestro_dst, modules_provided, runid=runid)
+        setup_maestro_from_src(maestro_src, maestro_dst, modules_provided, runid=runid, force=force)
 
-    def config(self, configuration: Configuration):
+    def config(self, configuration: Configuration, **kwargs):
         """Configure maestro experiment."""
         # Note: the original config-maestro script in
         #   CCCma_tools/maestro-suite/default-config-canesm
@@ -136,23 +155,28 @@ class MaestroSequencerInterface(Sequencer):
         maestro_config = sequencing_config.get('sequencer')
         flow_config = sequencing_config.get('sequencing_flow')
 
-        # FIXME/TODO: exp_flow should be resolved so that model_config and
-        # base_flow are no longer required
-        model_config = configuration.get_subconfig('merged_model_experiment')['model_config']
-        base_flow = sequencing_config['sequencing_flow']['base_flow']
-
-        exp_flow = maestro_config['baseflows'][model_config][base_flow]
+        exp_flow = maestro_config['baseflows']
         flow_files = exp_flow['flow_definitions']
 
         # TODO consider removing this imsi dependency just to access
         # the number of model/postproc iterations
         n_model_chunks, n_postproc_chunks = _get_run_chunking(sequencing_config['run_dates'])
+
         target_dependency_loop_ratio = n_model_chunks/n_postproc_chunks  # dynamic adj
+
+        if not float(target_dependency_loop_ratio).is_integer():
+            raise ValueError(f'(number of model chunks) / (number of postproc chunks) must be integer greater than one, not {target_dependency_loop_ratio};'+\
+                              ' check settings under "run_dates".')
+
+        #RD: I'm not sure what conditions will trigger this. If postproc_chunk_size > run length, it will still have 1 chunk
+        if n_postproc_chunks < 1:
+            raise ValueError(f'number of postproc chunks must be integer greater than one, not {n_postproc_chunks};'+\
+                              ' check settings under "run_dates".')
 
         # folder structure
         # root_dir is the path to the maetro experiment, ie SEQ_EXP_HOME
         # defaults is special, but other structure under root_dir is not
-        defaults_dir = maestro_config['baseflows'][model_config][base_flow]['maestro_defaults_src']
+        defaults_dir = maestro_config['baseflows']['maestro_defaults_src']
         exp_root_dir = maestro_config['SEQ_EXP_HOME']
 
         if not os.path.exists(defaults_dir):
@@ -179,8 +203,9 @@ class MaestroSequencerInterface(Sequencer):
         # for now, define separate dict hardcoded here (otherwise would just use exp_flow)
         exp_flow_adj = {'flow_adjust_loop_dependency_ratio': {
             "postproc" : {
-                "from": ["rebuild_loop", "diagnostics_loop", "wrap_up_loop"],
-                "to": ["model_loop", "model_loop", "model_loop"]
+                "rebuild_loop": "/canesm/model/model_loop",
+                 "diagnostics_loop": "/canesm/model/model_loop",
+                 "wrap_up_loop": "/canesm/model/model_loop"
                 }
             }
         }
@@ -196,12 +221,52 @@ class MaestroSequencerInterface(Sequencer):
             'NUMBER_OF_MODEL_LOOPS': n_model_chunks
         }
 
+        update_exp = maestro_config.get('experiment.cfg', {})
+
+        # get all the names of machines that will be used to filter
+        # the list available
+        mset = set([spec['resources'].get('machine', None) for spec in flow_config['jobs'].values()])
+        machines = [name for name in mset if name is not None]
+
+        platform_config = {}
+
+        # error handling: check if information for the machine an other site
+        # machines are available:
+        # (this is a little messy since for the setup machine the resources
+        # are set within parameters, whereas for other machines in the site they
+        # are set under site)
+        error = False
+        for m in machines:
+            if m == configuration.machine.name:
+                try:
+                    mm = configuration.machine.parameters
+                except KeyError:
+                    error = True
+                    break
+            else:
+                try:
+                    mm = configuration.machine.site[m]
+                except KeyError:
+                    error = True
+                    break
+
+            m_res = mm.get('resources', None)
+
+            # error handling: check if configured for machine
+            # and also raise if any site was missing
+            if m_res is None or error is True:
+                raise KeyError(f"resources must be configured for machine '{m}'")
+            else:
+                platform_config[m] = {'resources': m_res}
+
         config_maestro_from_src(defaults_dir, exp_root_dir, runid, flow_files,
                     dependency_loop_ratio=target_dependency_loop_ratio,
                     dependency_loop_adjustments=loop_adjustments,
                     dependency_loop_iter=n_postproc_chunks,
                     resource_def_config=updates,
-                    job_resource_config=flow_config['jobs'])
+                    experiment_def_config=update_exp,
+                    job_resource_config=flow_config['jobs'],
+                    platform_config=platform_config)
 
     def submit(self, configuration: Configuration):
         """Submit a maestro job using `expbegin`.
@@ -239,12 +304,84 @@ class MaestroSequencerInterface(Sequencer):
 
             raise ChildProcessError(f"Command failed: {cmd_string}\n{out}{err}") from e
 
+    def status(self, configuration: Configuration, setup_params):
+        """
+        Check the status of a maestro job from the command line.
+
+        This method retrieves and displays the status of a maestro job by reading 
+        the status files from the sequencer and presenting it in a formatted 
+        table with color-coded statuses.
+
+        Args:
+            configuration (Configuration): The configuration object containing 
+                setup parameters and sequencing parameters.
+        Notes:
+            - The status is displayed in a table format using the `rich` library.
+            - Only directories with names matching the pattern with 14 numeric digits are considered.
+            - Only recognized statuses will be displayed in the table.
+            - This command is not robustly tested for all possible maestro statuses/outputs
+        """
+
+        # recognized statuses
+        color_map = {
+            "begin": "green4",
+            "stop": "bright_red",
+            "end": "dodger_blue1",
+            "catchup": "purple",
+            "submit": "grey70",
+        }
+
+        root_module = maestro_status.get_root_module(Path(setup_params['work_dir']))
+        status_dir = Path(
+            configuration.get_subconfig('sequencing')['parameters']['sequencer']['SEQ_EXP_HOME'],
+            "sequencing",
+            "status",
+        )
+
+        if not status_dir.exists():
+            try:
+                raise FileNotFoundError(
+                    f"Status directory not found at: {status_dir}. Was the run properly submitted?"
+                )
+            except FileNotFoundError:
+                traceback.print_exc(limit=1)
+                exit(1)
+
+        # extract experiment folder names from status directory
+        date_dirs = sorted([d for d in status_dir.iterdir() if d.is_dir() and re.match(r"^\d{14}$", d.name)])[::-1]
+
+        if len(date_dirs) == 0:
+            try:
+                raise FileNotFoundError(f"No experiment directories found in the status directory {status_dir}. Was the run properly submitted?")
+            except FileNotFoundError:
+                traceback.print_exc(limit=1)
+                exit(1)
+
+        console = Console()
+        legend_str = ", ".join([f"[{v}]{k}[/{v}]" for k, v in color_map.items()])
+        table = Table(show_header=True, box=None, padding=(0, 1))
+
+        table.add_column(f"{setup_params['runid']}", justify="left")
+        table.add_column("Status...", justify="left")
+
+        for date in date_dirs:
+            df = maestro_status.check_entry_and_get_dataframe(root_module, date)
+            # ignore empty dataframes
+            if df is None:
+                continue
+            df = maestro_status.filter_df(df)
+            # update table
+            table = maestro_status.update_table(table, date, df, color_map)
+        panel = Panel(table, title=f"{root_module} status [{legend_str}]", border_style="cyan")
+        console.print(panel)
+
+
 def _check_execs_available(names=_exec_requirements):
     # lazy check if executables are available
     for n in names:
         _get_exec_fullpath(n)
 
-def setup_maestro_from_src(src: str, dst: str, modules: list[str], runid: str = ''):
+def setup_maestro_from_src(src: str, dst: str, modules: list[str], runid: str = '', force=False):
     """Setup a maestro experiment from a template source `src` at the
     destination path `dst`.
 
@@ -260,18 +397,20 @@ def setup_maestro_from_src(src: str, dst: str, modules: list[str], runid: str = 
         runid : model run ID specified by user (usually corresponds
             to filename of $SEQ_EXP_HOME)
     """
-    prepare_dst_directory(dst)
-    init_folders(src, dst, modules)
+    prepare_dst_directory(dst, force=force)
+    init_folders(src, dst, modules, force=force)
     config_hub(dst, runid)
 
-def prepare_dst_directory(dst: str):
+def prepare_dst_directory(dst: str, force=False):
     """Create a folder for a maestro experiment
     (the desired path for maestro's `$SEQ_EXP_HOME`).
     """
-    shutil.rmtree(dst, ignore_errors=True)
-    os.makedirs(dst)
+    ex = not force
+    if force:
+        shutil.rmtree(dst, ignore_errors=True)
+    os.makedirs(dst, exist_ok=ex)
 
-def init_folders(src: str, dst: str, modules: list[str]):
+def init_folders(src: str, dst: str, modules: list[str], force=False):
     """Initialize maestro experiment folder structure at a destination
     path `dst` using a template source `src`.
 
@@ -286,7 +425,7 @@ def init_folders(src: str, dst: str, modules: list[str]):
         modules : list of folder (module) names, created under `/modules`.
     """
     # initialize maestro folder structure
-    init_maestro_experiment_folders(dst)
+    init_maestro_experiment_folders(dst, force=force)
 
     copy_default_main_config(src, dst)
 
@@ -299,8 +438,6 @@ def init_folders(src: str, dst: str, modules: list[str]):
 
     create_maestro_modules_from_src(src_modules, dst_modules)
 
-    # symlink defaults folder
-    os.symlink(os.path.join(src, "defaults"), os.path.join(dst, "defaults"))
 
 def config_hub(seq_exp_home, experiment):
     """Create the host-specific directories in the maestro
@@ -322,12 +459,7 @@ def config_hub(seq_exp_home, experiment):
     # having the same functionality implemented here.
 
     makelinks_path = _get_exec_fullpath('makelinks')
-
-    maestro_env = None
-    if 'SEQ_EXP_HOME' not in os.environ:
-        # this is a weak check (could be set but empty/DNE)
-        maestro_env = os.environ.copy()
-        maestro_env['SEQ_EXP_HOME'] = seq_exp_home
+    maestro_env = _set_maestro_env(seq_exp_home)
 
     cmd = [makelinks_path, '-f', f'--experiment={experiment}']
 
@@ -365,8 +497,9 @@ def init_maestro_module_folders(path: str, entry_module: str = 'module', modules
     """
 
     modules_path = os.path.join(path, 'modules')
-    if not os.path.exists(modules_path):
-        os.makedirs(modules_path)
+    if os.path.exists(modules_path):
+        shutil.rmtree(modules_path)
+    os.makedirs(modules_path)
 
     if modules is None:
         modules = [entry_module]
@@ -378,9 +511,13 @@ def init_maestro_module_folders(path: str, entry_module: str = 'module', modules
         os.makedirs(os.path.join(modules_path, m))
 
     # this is a relative symlink
-    os.symlink(os.path.join('modules', entry_module), os.path.join(path, "EntryModule"))
+    entry_src = os.path.join('modules', entry_module)
+    entry_dst = os.path.join(path, "EntryModule")
+    if os.path.exists(entry_dst):
+        os.remove(entry_dst)
+    os.symlink(entry_src, entry_dst)
 
-def init_maestro_experiment_folders(path: str):
+def init_maestro_experiment_folders(path: str, force=False):
     """Initialize the experiment folder structure at `path` as
     required by maestro. Only the folder structure is created;
     no folders are populated.
@@ -388,12 +525,18 @@ def init_maestro_experiment_folders(path: str):
     References:
         [1] https://wiki.cmc.ec.gc.ca/wiki/Maestro_Files_and_Folders
     """
-
-    # required by maestro
-    folders = ['modules', 'resources', 'hub', 'listings', 'logs', 'sequencing']
-
-    for f in folders:
-        os.makedirs(os.path.join(path, f))
+    for f in MAESTRO_FOLDERS:
+        fpath = os.path.join(path, f)
+        exists = os.path.exists(fpath)
+        if f in MAESTRO_FOLDERS_RUNTMP:
+            if force and exists:
+                shutil.rmtree(fpath)
+            os.makedirs(fpath, exist_ok=True)
+        else:
+            # always remake this folder
+            if os.path.exists(fpath):
+                shutil.rmtree(fpath)
+            os.makedirs(fpath)
 
 def get_entrymodule_name(path):
     """Given the `path` to EntryModule, get the real name of the module"""
@@ -406,39 +549,43 @@ def get_entrymodule_name(path):
     name = os.path.basename(os.path.realpath(em))
     return name
 
-def create_maestro_modules_from_src(src: str, dst: str):
+def create_maestro_modules_from_src(src: str, dst: str, copy=True):
     """Create maestro module structure from `src`/modules
     (default/templates) to `dst`/modules.
 
-    Folder structure is copied, files (cfg, tsk) are symlinked.
+    If copy is True, folders and files from `src` is copied to `dst`.
+    If copy is False, folder structure is copied, files (cfg, tsk) are symlinked.
     """
 
     if not os.path.basename(os.path.normpath(dst)) == 'modules':
         raise ValueError("dst path must be a folder named 'modules' for maestro")
 
-    # get list of all files (recursively)
-    src_files = [p for p in glob.glob(os.path.join(src, "**"), recursive=True) if os.path.isfile(p)]
+    if copy:
+        shutil.copytree(src, dst, dirs_exist_ok=True)
+    else:
+        # get list of all files (recursively)
+        src_files = [p for p in glob.glob(os.path.join(src, "**"), recursive=True) if os.path.isfile(p)]
 
-    # only include folders that are subfolders of src and immediate
-    # subfolders, ie. do not include src, src/module1, src/module2, etc.
-    allfolders = glob.glob(os.path.join(src, '*/**/'), recursive=True)
+        # only include folders that are subfolders of src and immediate
+        # subfolders, ie. do not include src, src/module1, src/module2, etc.
+        allfolders = glob.glob(os.path.join(src, '*/**/'), recursive=True)
 
-    # use normpath before dirname to account for potential trailing os.sep
-    # TODO a pathlib.Path solution would be cleaner:
-    # [f.relative_to(src) for f in Path(src).rglob(".") if not f.samefile(src) and not f.parent.samefile(src)]
-    src_rel_folders = [os.path.relpath(f, src) for f in allfolders if os.path.dirname(os.path.normpath(f)) != src]
+        # use normpath before dirname to account for potential trailing os.sep
+        # TODO a pathlib.Path solution would be cleaner:
+        # [f.relative_to(src) for f in Path(src).rglob(".") if not f.samefile(src) and not f.parent.samefile(src)]
+        src_rel_folders = [os.path.relpath(f, src) for f in allfolders if os.path.dirname(os.path.normpath(f)) != src]
 
-    # create local dirs within modules
-    for f in src_rel_folders:
-        dst_folder = os.path.join(dst, f)
-        if os.path.exists(dst_folder):
-            shutil.rmtree(f)
-        os.makedirs(dst_folder)
+        # create local dirs within modules
+        for f in src_rel_folders:
+            dst_folder = os.path.join(dst, f)
+            if os.path.exists(dst_folder):
+                shutil.rmtree(f)
+            os.makedirs(dst_folder)
 
-    # link in version controlled files
-    for f in src_files:
-        s = os.path.relpath(f, src)
-        os.symlink(f, os.path.join(dst, s))
+        # link in version controlled files
+        for f in src_files:
+            s = os.path.relpath(f, src)
+            os.symlink(f, os.path.join(dst, s))
 
 def create_experiment_flow_file(src: str, dst: str):
     """Create a `flow.xml` file at the destination path `dst` by copying
@@ -524,7 +671,7 @@ def set_dependency_loop_index_by_ratio(
             least one dependency `DEPENDS_ON` element.
         from_loop : name of loop that is the `dep_name` (dependency name)
             and is submitted for every `index`.
-        to_loop : name of loop that will be submitted for every
+        to_loop : path name of loop that will be submitted for every
             `local_index`.
         ratio : ratio of loop iteration between `from_loop` and `to_loop`.
         n_iter : total number of iterations of the `to_loop` (`local_index`).
@@ -539,7 +686,7 @@ def set_dependency_loop_index_by_ratio(
     <MODULE name="postproc">
         <SUBMITS sub_name="task_loop" />
         <LOOP name="task_loop">
-            <DEPENDS_ON dep_name="model_loop" index="model_loop=$((LOOP_INDEX))"
+            <DEPENDS_ON dep_name="/path/to/model_loop" index="model_loop=$((LOOP_INDEX))"
             local_index="task_loop=$((LOOP_INDEX))"
             />
         </LOOP>
@@ -551,16 +698,16 @@ def set_dependency_loop_index_by_ratio(
     will run after 2 iterations of `model_loop`):
 
     >>> set_dependency_loop_index_by_ratio('flow.xml',
-    from_loop='task_loop', to_loop='model_loop', ratio=2, n_iter=3)
+    from_loop='task_loop', to_loop='/path/to/model_loop', ratio=2, n_iter=3)
 
     ```xml
     <!-- output flow.xml -->
     <MODULE name="postproc">
         <SUBMITS sub_name="task_loop" />
         <LOOP name="task_loop">
-            <DEPENDS_ON dep_name="model_loop" index="model_loop=2" local_index="task_loop=1" />
-            <DEPENDS_ON dep_name="model_loop" index="model_loop=4" local_index="task_loop=2" />
-            <DEPENDS_ON dep_name="model_loop" index="model_loop=6" local_index="task_loop=3" />
+            <DEPENDS_ON dep_name="/path/to/model_loop" index="model_loop=2" local_index="task_loop=1" />
+            <DEPENDS_ON dep_name="/path/to/model_loop" index="model_loop=4" local_index="task_loop=2" />
+            <DEPENDS_ON dep_name="/path/to/model_loop" index="model_loop=6" local_index="task_loop=3" />
         </LOOP>
     </MODULE>
     ```
@@ -575,6 +722,7 @@ def set_dependency_loop_index_by_ratio(
     # dynamically.
     # https://gitlab.science.gc.ca/CMOI/maestro/-/issues/423
 
+    #RD: this check should probably be done earlier if it is indeed necessary
     if not float(ratio).is_integer():
         raise ValueError(f'ratio must be integer greater than one, not {ratio}')
 
@@ -601,7 +749,7 @@ def set_dependency_loop_index_by_ratio(
         # make sure the dep_name for each DEPENDS_ON node matches to_loop
         filtered_nodes = []
         for node in target_dep_nodes:
-            if os.path.basename(node.get('dep_name')) == to_loop:
+            if os.path.basename(node.get('dep_name')) == os.path.basename(to_loop):
                 filtered_nodes.append(node)
 
         if not filtered_nodes:
@@ -612,7 +760,6 @@ def set_dependency_loop_index_by_ratio(
         for node in filtered_nodes:
 
             # get attribs
-            path_to_dep_target = os.path.basename(node.get('dep_name'))
             index_name = node.get('index').split('=')[0]
             local_index_name = node.get('local_index').split('=')[0]
             tail = node.tail
@@ -628,7 +775,7 @@ def set_dependency_loop_index_by_ratio(
 
                 # create xml element
                 new_dep_node = ElementTree.Element('DEPENDS_ON')
-                new_dep_node.set('dep_name', path_to_dep_target)
+                new_dep_node.set('dep_name', to_loop)
                 new_dep_node.set('index', target_index_def)
                 new_dep_node.set('local_index', target_local_index_def)
                 new_dep_node.tail = tail
@@ -643,7 +790,8 @@ def set_resources_def(resource_file: str, updates: dict = None):
     """Update parameters in resources.def file"""
     update_env_file(resource_file, updates=updates, key_value_only=True)
 
-def config_node_resource_file(filename: str, resources: dict, aliases: dict = None):
+def config_node_resource_file(filename: str, resources: dict, aliases: dict = None,
+                              max_bytes=None):
     """Set attributes in node resource job file.
 
     Parameters:
@@ -685,7 +833,11 @@ def config_node_resource_file(filename: str, resources: dict, aliases: dict = No
     # variable, suggest to implement a check via `nodeinfo` instead.
     accepted_attributes = MaestroSequencerInterface._NODE_RESOURCE_BATCH_ATTRIBUTES
 
-    contents = ElementTree.parse(filename)
+    try:
+        contents = ElementTree.parse(filename)
+    except ElementTree.ParseError as e:
+        raise Exception(f'malformed resource file: {filename}') from e
+
     root = contents.getroot()
     if root.tag != 'NODE_RESOURCES':
         # confirm that this is the correct xml contents
@@ -703,8 +855,6 @@ def config_node_resource_file(filename: str, resources: dict, aliases: dict = No
 
         if k not in accepted_attributes:
             # not permitted in maestro BATCH resource
-            print(f"'{k}' not permitted in <BATCH> for maestro "
-                  f"node resources {filename}; skipping.")
             continue
 
         if not v:
@@ -719,7 +869,8 @@ def config_node_resource_file(filename: str, resources: dict, aliases: dict = No
             _maestro_check_wallclock(v)
         elif k == 'memory':
             proc = int(resources.get('processors', 1))
-            v = _imsi_to_maestro_memory_resource(v, processors=proc, unit='G')
+            mpi = bool(batch_node.get('mpi', False))
+            v = _imsi_to_maestro_memory_resource(v, processors=proc, unit='G', mpi=mpi, max_bytes=max_bytes)
 
         batch_node.set(k, v)
 
@@ -740,10 +891,13 @@ def _get_run_chunking(run_dates_dict):
     # object using the from_kwargs method.
     # this could be more explicit (ie only use args needed to generate
     # chunk sizes), but using built in object for now:
-    sim_timers = SimulationTime.from_kwargs(**run_dates_dict)
-    n_model_chunks = sim_timers.number_of_model_chunks
-    n_postproc_chunks = sim_timers.number_of_postproc_chunks
-    return n_model_chunks, n_postproc_chunks
+    # sim_timers = SimulationTime.from_kwargs(**run_dates_dict)
+    chunks = {}
+    for timer_name in ['model_submission_job', 'postproc_submission_job']:
+        sim_timer = SimTimeFactory(run_dates_dict, timer_name)
+        chunks[f"n_{sim_timer.chunk_prefix}s"] = sim_timer.NumChunks
+
+    return chunks['n_model_chunks'], chunks['n_postproc_chunks']
 
 def _create_basename_lookup(filelist):
     """Given a list of files (`filelist`), create lookup dictionary
@@ -768,6 +922,14 @@ def _create_basename_lookup(filelist):
             basename_lookup[fname] = [f]
     return basename_lookup
 
+def update_experiment_config(path: str, updates: dict = None):
+    # append exerpiment variables to end of experiment.cfg
+    cfg = os.path.join(path, 'experiment.cfg')
+    if not os.path.exists(cfg):
+        with open(cfg, 'a') as f:
+            pass
+    update_env_file(cfg, updates=updates, key_value_only=False)
+
 def generate_maestro_jobname_prefix(s, sep='-') -> str:
     """Generate a jobname prefix start with `s` and ending with `sep`.
     By convention, `s` is usually the "runid" of the job. `sep` is only
@@ -784,7 +946,9 @@ def config_maestro_from_src(
         dependency_loop_iter: int = 1,
         dependency_loop_adjustments: dict = None,
         resource_def_config: dict = None,
-        job_resource_config: dict = None):
+        experiment_def_config : dict = None,
+        job_resource_config: dict = None,
+        platform_config: dict = None):
     """Configure the maestro experiment resources from templates (source).
     Set the main `flow.xml` files and configure the job node resource
     `.xml` files with requested resources.
@@ -805,13 +969,17 @@ def config_maestro_from_src(
         dependency_loop_adjustments : dict
         resource_def_config : where keys are names of a maestro resource
             resource in `resources.def` and values are the desired setting.
+        experiment_def_config : where keys are names of a maestro setting
+            to update in the experiment.cfg file.
         job_resource_config : nested dict of settings for each maestro
             job, which contains a dict of 'resources' for maestro. eg:
             {'job_name_A' : {'resources': {'wallclock': '120'}}}
     """
+    validate_maestro = True
+    max_bytes_fallback = 1.87E11   # bytes (= 187000 MB)
 
     # src / templates
-    resources_src_dir = os.path.join(src, 'defaults', 'resources')
+    resources_src_dir = os.path.join(src, 'resources')
 
     # dst / experiment folder
     modules_dst_dir = os.path.join(seq_exp_home, 'modules')
@@ -823,7 +991,7 @@ def config_maestro_from_src(
 
     #-- set experiment options (ExpOptions)
     update_experiment_options_file(
-        os.path.join(src, 'defaults'), seq_exp_home,
+        src, seq_exp_home,
         short_name=runid, display_name=runid
         )
 
@@ -837,9 +1005,10 @@ def config_maestro_from_src(
         if module in dla:
             # ratio of n loops of different experiment components
             # (see info in set_dependency_loop_index_by_ratio)
+
             if dlr > 1:
                 adjust_flow = os.path.join(modules_dst_dir, module, 'flow.xml')
-                for to_loop,from_loop in zip(dla[module]['to'], dla[module]['from']):
+                for from_loop,to_loop in dla[module].items():
                     set_dependency_loop_index_by_ratio(
                         from_loop=from_loop,
                         to_loop=to_loop,
@@ -847,6 +1016,11 @@ def config_maestro_from_src(
                         ratio=dlr,
                         n_iter=dli
                         )
+
+
+    #-- add common experiment variables
+    if experiment_def_config:
+        update_experiment_config(seq_exp_home, experiment_def_config)
 
     #-- set common task resources (resources.def)
     copy_resources_from_src(resources_src_dir, resources_dst_dir)
@@ -892,10 +1066,88 @@ def config_maestro_from_src(
         resources = spec['resources']
 
         for tf in taskfiles:
+
+            # if the machine is specified in the resources, then
+            # it will be used for configuration of the job via
+            # config_node_resource_file(). This means we can
+            # grab the corresponding max_bytes memory for that machine
+            # here.
+            # if machine is not set in resources, then it could be
+            # defined in the xml resource file itself (or not). this
+            # information is only available once the xml file is read
+            # (which currently happens inside the next function call),
+            # which then makes it clumsy to try to determine the correct
+            # max_byte memory from inside.
+            # FIXME: instead, set the max_mem in this case to a reasonable
+            # guess for now.
+            machine_name = resources.get('machine', None)
+            if machine_name is None or platform_config is None:
+                max_bytes = max_bytes_fallback
+            else:
+                max_mem = platform_config.get(machine_name, {}).get('resources', {}).get('max_mem_per_node', None)
+                if max_mem is None:
+                    max_bytes = max_bytes_fallback
+                else:
+                    max_bytes = parse_memory_string_to_bytes(max_mem, base=10)
+
             config_node_resource_file(
                 tf, resources=resources,
-                aliases=MaestroSequencerInterface._NODE_RESOURCE_BATCH_ATTRIBUTE_ALIASES
+                aliases=MaestroSequencerInterface._NODE_RESOURCE_BATCH_ATTRIBUTE_ALIASES,
+                max_bytes=max_bytes
             )
+
+    if validate_maestro:
+        validate_maestro_exp(seq_exp_home)
+
+def validate_maestro_exp(seq_exp_home: str):
+    """Validate maestro experiment setup using the nodeinfo tool.
+
+    nodeinfo will catch syntax errors, unset global resources, etc.
+    """
+
+    resource_dir = os.path.join(seq_exp_home, 'resources')
+
+    # The maestro_cap behaves such that *any* cfg/tsk/xml files in the
+    # template folder are copied into the current experiment folder,
+    # even if they aren't used in the specified flow.xml. These are
+    # generally benign, but will throw non-zero exit status from nodeinfo.
+    # The stderr from checking these nodes will start with:
+    #     'Unable to get to the specified node'.
+    # This can also be triggered for an arbitrary node that that
+    # doesn't exist (`nodeinfo -n path/made/up`), but this won't
+    # occur in this validation because only the nodes (file structure)
+    # that exists in the exp folder is checked.
+    err_startswith = 'Unable to get to the specified node'
+    nodeinfo_path = _get_exec_fullpath('nodeinfo')
+    maestro_env = _set_maestro_env(seq_exp_home)
+
+    allfiles = glob.glob(os.path.join(resource_dir, "**/*"), recursive=True)
+    exp_nodes = [os.path.splitext(os.path.relpath(f, start=resource_dir))[0] for f in allfiles if not os.path.basename(f).endswith('def') and not os.path.basename(f) == 'container.xml']
+
+    # there isn't clear/nice way to execute multiple shell commands
+    # (avoid shell=True or writing a temporary script), so loop over
+    # instead (might be inefficient; look into tempfile)
+    for node in exp_nodes:
+        cmd = [nodeinfo_path, "-n", node]
+        try:
+            proc = subprocess.run(cmd, cwd=seq_exp_home, env=maestro_env, capture_output=True)
+            proc.check_returncode()
+        except subprocess.CalledProcessError as e:
+            stdout = proc.stdout.decode().strip()
+            stderr = proc.stderr.decode().strip()
+            if not stderr.startswith(err_startswith):
+                raise ChildProcessError(
+                    "Maestro validation error:\nSEQ_EXP_HOME={exp}\nCalled: {cmd}\n{stdout}\n{stderr}".format(
+                    exp=seq_exp_home, cmd=' '.join(proc.args),
+                    stdout=stdout, stderr=stderr
+                    )
+                )
+
+def _set_maestro_env(seq_exp_home: str):
+    # set environment variables required by maestro - SEQ_EXP_HOME
+    maestro_env = os.environ.copy()
+    maestro_env['SEQ_EXP_HOME'] = seq_exp_home
+    return maestro_env
 
 def _maestro_check_wallclock(duration):
     """Check wallclock value format"""
@@ -911,7 +1163,7 @@ def _maestro_format_resource_memory(nbytes, unit='G', precision=0, base=2):
     cm = nbytes / unit_map[unit]
     return '{cm:.{n}f}{unit}'.format(cm=cm, unit=unit, n=precision)
 
-def _imsi_to_maestro_memory_resource(imsi_memory: str, processors=1, unit='G', precision=0):
+def _imsi_to_maestro_memory_resource(imsi_memory: str, processors=1, unit='G', precision=0, mpi=False, max_bytes=None):
     """Convert memory specified in imsi (total memory) to maestro
     requirement (memory per cpu/processor).
 
@@ -925,10 +1177,38 @@ def _imsi_to_maestro_memory_resource(imsi_memory: str, processors=1, unit='G', p
         [1] https://wiki.cmc.ec.gc.ca/wiki/Maestro/sequencer#Batch_System_Resources
         [2] https://portal.science.gc.ca/confluence/display/SCIDOCS/ord_soumet+Usage
     """
-    base = 2     # set (though maestro/ord_soumet uses base 10) -- reconsider?
+    base = 10    # maestro/ord_soumet uses base 10
     nbytes = parse_memory_string_to_bytes(imsi_memory, base=base)
-    cm_bytes = nbytes / processors    # mem per cpu
+
+    # FIXME this is not quite right but gets the behaviour
+    # we want for now
+    if mpi:
+        cm_bytes = nbytes / processors    # mem per cpu
+    else:
+        cm_bytes = nbytes
+
+    if max_bytes is not None:
+        # check if cm_bytes exceeds maximum allowed
+        # when max is exceeded, maestro will throw an abort in the submission
+        # listing that says the memory "maximum possible is 187000MB".
+        # note: may need to refactor this section once behaviour of ord_soumet
+        # is better understood re: mpi
+        if cm_bytes > max_bytes:
+            # ord_soumet is base 10
+            cm_bytes_fmt = _maestro_format_resource_memory(
+                cm_bytes, unit=unit, precision=precision, base=base
+                )
+            max_bytes_fmt = _maestro_format_resource_memory(
+                max_bytes, unit=unit, precision=precision, base=base
+                )
+            raise ValueError(
+                f"memory per cpu ({cm_bytes_fmt}) exceeds maximum allowed ({max_bytes_fmt}); "
+                f"check total memory ({imsi_memory}) and processors requested ({processors}). "
+                f"(mpi = {mpi})"
+                )
+
     fmt = _maestro_format_resource_memory(cm_bytes, unit=unit, precision=precision, base=base)
+
     return fmt
 
 def _get_exec_fullpath(program_name: str) -> str:

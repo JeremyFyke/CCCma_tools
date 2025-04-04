@@ -1434,7 +1434,7 @@ function get_start_stop_times_from_file_by_index() {
     # 2. Index (linenumber to extract)
     #
     # Returns (tuple-like[str]) in the same iso8061 input format:
-    # START_TIME END_TIME
+    # START_TIME END_TIME # NCS - actually this is wrong, currently it is returning RESTART_DATE, START_DATE, STOP_DATE
 
   local file=$1
   local index=$2
@@ -1445,6 +1445,7 @@ function get_start_stop_times_from_file_by_index() {
   # Get the specific start-stop date based on the index
   local THIS_START_STOP_DATE=${START_STOP_DATES[$index]}
   
+  # This is not doing anything. May as well just reutrn THIS_START_STOP_DATE (NCS note to fix)
   IFS=,  read -r START_TIME STOP_TIME <<< "$THIS_START_STOP_DATE"
 
   # Return the start and end times
@@ -1651,4 +1652,25 @@ function is_within_range() {
             [[ $comparison_result -eq 0 || $comparison_result -eq 2 ]]
             ;;
     esac
+}
+
+function with_venv() {
+    local venv_path="$1"   
+    shift
+    ( source "$venv_path/bin/activate" && "$@" )
+}
+
+function is_file_or_valid_link() {
+    local obj
+    local exit_status
+    obj=$1
+    if [[ -L $obj ]]; then
+        obj=$(readlink $obj)
+    fi
+    if [[ -e $obj ]]; then
+        exit_status=0
+    else
+        exit_status=1
+    fi
+    return $exit_status
 }

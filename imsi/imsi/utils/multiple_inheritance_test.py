@@ -1,6 +1,6 @@
 def parse_config_inheritance(configs, selected_config, config_hierarchy=None):
     """
-    Parse a configuration recursively inheriting attributes from all "parents". 
+    Parse a configuration recursively inheriting attributes from all "parents".
 
     Inputs:
     -------
@@ -40,14 +40,14 @@ def parse_config_inheritance(configs, selected_config, config_hierarchy=None):
 def update(config, child):
     """
     Update the config with values from child, overriding existing keys.
-    
+
     Inputs:
     -------
        config: dict
           The configuration to be updated.
        child: dict
           The configuration with updates.
-          
+
     Returns:
     --------
        dict: Updated configuration.

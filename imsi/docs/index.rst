@@ -10,7 +10,9 @@ IMSI documentation
    usage
    developing_configurations
    modules
-
+   ensemble
+   developing_imsi
+   config_breaking_changes
 
 
 Indices and tables

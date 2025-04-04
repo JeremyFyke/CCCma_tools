@@ -31,7 +31,7 @@ import imsi
 
 # Add any Sphinx extension module names here, as strings. They can be
 # extensions coming with Sphinx (named 'sphinx.ext.*') or your custom ones.
-extensions = ['sphinx.ext.autodoc', 'sphinx.ext.viewcode', 'sphinxcontrib.programoutput', 
+extensions = ['sphinx.ext.autodoc', 'sphinx.ext.viewcode', 'sphinxcontrib.programoutput',
               'recommonmark', "sphinx_rtd_theme", "sphinx.ext.autosectionlabel"]
 
 # Add any paths that contain templates here, relative to this directory.
@@ -97,6 +97,9 @@ html_theme = 'sphinx_rtd_theme'
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ['_static']
 
+# add custom styles (under html_static_path)
+def setup(app):
+  app.add_css_file("custom.css" )
 
 # -- Options for HTMLHelp output ---------------------------------------
 
