@@ -35,14 +35,12 @@ config_data_two = {
 config_table_example = {
     "runid": "run-yaml-002",
     "exp": "cmip6-historical",
-    "merged_model_experiment": None,
     "components": {"CanAM": {"namelists": {"canam_settings": {"ppm_rdm_num_pert": 2}}}},
 }
 
 config_table_example_same_key_diff_value = {
     "runid": "run-yaml-005",
     "exp": "cmip6-historical",
-    "merged_model_experiment": None,
     "components": {
         "CanAM": {"namelists": {"canam_settings": {"ppm_rdm_num_pert": 14}}}
     },
@@ -51,7 +49,6 @@ config_table_example_same_key_diff_value = {
 config_table_example_diff_key = {
     "runid": "run-yaml-005",
     "exp": "cmip6-historical",
-    "merged_model_experiment": None,
     "components": {"CanAM": {"namelists": {"banana": {"ppm_rdm_num_pert": 14}}}},
 }
 
@@ -62,7 +59,6 @@ config_table_identical_runids = {
             "run-yaml-002",
         ],
         "exp": "cmip6-historical",
-        "merged_model_experiment": None,
         "components": {
             "CanAM": {"namelists": {"canam_settings": {"ppm_rdm_num_pert": 2}}}
         },
@@ -84,7 +80,6 @@ def test_get_keys():
         "runid",
         "components:CanAM",
         "exp",
-        "merged_model_experiment",
         "components:CanAM:namelists:canam_settings:ppm_rdm_num_pert",
         "components:CanAM:namelists:canam_settings",
         "components:CanAM:namelists",
@@ -165,7 +160,6 @@ def test_add_member_levels_keys(config_data, expected):
                 {
                     "runid": "run-yaml-001",
                     "exp": "cmip6-piControl",
-                    "merged_model_experiment": None,
                     "components": {
                         "CanAM": {
                             "namelists": {"canam_settings": {"ppm_rdm_num_pert": 2}}
@@ -180,7 +174,6 @@ def test_add_member_levels_keys(config_data, expected):
                 {
                     "runid": "run-yaml-002",
                     "exp": "cmip6-historical",
-                    "merged_model_experiment": None,
                     "components": {
                         "CanAM": {
                             "namelists": {"canam_settings": {"ppm_rdm_num_pert": 2}}
@@ -214,7 +207,6 @@ def test_get_table(config_data, expected):
 config_with_explicit_none = {
     "runid": "run-yaml-002",
     "exp": "cmip6-historical",
-    "merged_model_experiment": None,
     "components": {
         "CanAM": {"namelists": {"canam_settings": {"ppm_rdm_num_pert": None}}}
     },

@@ -144,9 +144,9 @@ setup:
     # config_hooks_collection.py
     def setup_write_exp_info(configuration):
         """Write config information to file in /config folder"""
-        path = os.path.join(configuration.setup_params.parameters["work_dir"], "config")
-        source_id = configuration.merged_model_experiment["source_id"]
-        runid = configuration.setup_params.parameters['runid']
+        path = os.path.join(configuration.setup_params.work_dir, "config")
+        source_id = configuration.source_id
+        runid = configuration.setup_params.runid
         with open(os.path.join(path, "custom_output_file.txt"), "w") as f:
             f.write("# custom output\n")
             f.write(f"source_id={source_id}\n")
@@ -166,7 +166,7 @@ The constraints for this hook would then be:
                 {
                     "run": "setup_write_exp_info",
                     "constraints": {
-                        "merged_model_experiment": {
+                        "model": {
                             "source_id": "ModelA1-2"
                         }
                     }
@@ -220,7 +220,7 @@ simply add it to the list under the same hook set:
                 {
                     "run": "setup_write_exp_info",
                     "constraints": {
-                        "merged_model_experiment": {
+                        "model": {
                             "source_id": "ModelA1-2"
                         }
                     }
@@ -228,7 +228,7 @@ simply add it to the list under the same hook set:
                 {
                     "run": "setup_another_hook",
                     "constraints": {
-                        "merged_model_experiment": {
+                        "model": {
                             "source_id": "ModelA1-2"
                         }
                     }

@@ -1,8 +1,26 @@
 {
-  "merged_model_experiment": {
-    "components": {
-    }
+  "model": {
+    "name": "banana",
+    "source_id": "banana",
+    "variant_id": "banana",
+    "short_name": "banana",
+    "description": "banana",
+    "postproc_profile": ""
   },
+  "experiment": {
+    "name": "banana",
+    "experiment_id": "banana",
+    "subexperiment_id": "banana",
+    "activity_id": "banana",
+    "mip_era": "banana",
+    "model_type": "banana",
+    "start_time": 1000,
+    "end_time": 1000,
+    "parent_runid": "1",
+    "parent_branch_time": "1",
+    "supported_models": ["banana"]
+  },
+  "components": {},
   "machine": {
     "name": "hpcr-vis",
     "site": {},

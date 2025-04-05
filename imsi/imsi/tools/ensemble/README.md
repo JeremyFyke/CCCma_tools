@@ -115,7 +115,8 @@ run-02-csv, canam51_p1,  cmip6-amip
 - run-02-yaml-table:
   model: canam51_p1
   exp: cmip6-amip
-  merged_model_experiment: ...
+  experiment: ...
+  components: ...
 ```
 
 ### Broadcasting Configuration Parameters from `member_level`

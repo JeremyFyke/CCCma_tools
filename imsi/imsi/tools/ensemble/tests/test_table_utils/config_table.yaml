@@ -6,7 +6,6 @@
 
 - runid: run-yaml-002
   exp: cmip6-historical
-  merged_model_experiment:
   components:
     CanAM:
       namelists:

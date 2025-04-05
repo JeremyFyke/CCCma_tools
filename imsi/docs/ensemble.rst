@@ -185,14 +185,13 @@ The ensemble tool allows for the modification of any non-setup parameter in the 
      user: ${oc.env:USER}
      ...
    member_level:
-     runid: [run-01, run-02]
-     merged_model_experiment:
-       components:
-         CanAM:
-           namelists:
-             canam_settings: 
-               phys_parm:
-                 ppm_rdm_num_pert: [0, 2]
+    runid: [run-01, run-02]
+    components:
+      CanAM:
+        namelists:
+          canam_settings: 
+            phys_parm:
+              ppm_rdm_num_pert: [0, 2]
 
 .. important:: The parameter that is being modified must contain the entire heriarchy of the resolved json (i.e. ``imsi_configuration_{runid}.json``). The ensemble tool modifies the resolved json file in place and runs ``imsi config`` on the modified file. 
 
@@ -201,7 +200,7 @@ The ensemble tool allows for the modification of any non-setup parameter in the 
 
 .. code-block:: text
     
-   runid,  model,       exp,             merged_model_experiment:components:CanAM:namelists:canam_settings:phys_parm:ppm_rdm_num_pert
+   runid,  model,       exp,             components:CanAM:namelists:canam_settings:phys_parm:ppm_rdm_num_pert
    run-01, canesm51_p1, cmip6-piControl, 0
    run-02, canam51_p1,  cmip6-amip,      2
 
@@ -214,7 +213,7 @@ Or, if you're like us and think that column name is long and ugly, you can speci
      ...
      aliases:
        # the alias key can be any dictionary compatible string
-       ppm_rdm_num_pert: merged_model_experiment:components:CanAM:namelists:canam_settings:phys_parm:ppm_rdm_num_pert
+       ppm_rdm_num_pert: components:CanAM:namelists:canam_settings:phys_parm:ppm_rdm_num_pert
    member_level:
     runid: null
 
@@ -231,27 +230,25 @@ And then in your CSV config table:
 
 .. code-block:: yaml
     
-   - runid: run-01
-     model: canesm51_p1
-     exp: cmip6-piControl
-     merged_model_experiment:
-       components:
-         CanAM:
-           namelists:
-             canam_settings: 
-               phys_parm:
-                 ppm_rdm_num_pert: 0
+    - runid: run-01
+      model: canesm51_p1
+      exp: cmip6-piControl
+      components:
+        CanAM:
+          namelists:
+            canam_settings: 
+              phys_parm:
+                ppm_rdm_num_pert: 0
 
-   - runid: run-02
-     model: canam51_p1
-     exp: cmip6-amip
-     merged_model_experiment:
-       components:
-         CanAM:
-           namelists:
-             canam_settings: 
-               phys_parm:
-                 ppm_rdm_num_pert: 2
+    - runid: run-02
+      model: canam51_p1
+      exp: cmip6-amip
+      components:
+        CanAM:
+          namelists:
+            canam_settings: 
+              phys_parm:
+                ppm_rdm_num_pert: 2
 
 
 Common configuration examples in the entry YAML:
