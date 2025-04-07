@@ -5,12 +5,12 @@ def test_minimal_config():
     """Test minimal configuration of Compiler."""
 
     arbitrary_config = {
-        "name": "post_processing",
-        "compiler": {
-            "name": "post_processing",
-            "asd_executable": "post_processing",
-            "banana_flags": ["flag1", "flag2"],
-            "arghhhh_matey!": ["option1", "option2"],
+        'name': 'post_processing',
+        'compiler': {
+            'name': 'post_processing',
+            'asd_executable': 'post_processing',
+            'banana_flags': ['flag1', 'flag2'],
+            'arghhhh_matey!': ['option1', 'option2'],
         },
     }
 

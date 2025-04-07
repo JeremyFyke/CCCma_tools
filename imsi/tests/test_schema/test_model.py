@@ -8,20 +8,20 @@ from imsi.config_manager.schema.components import Component, ComponentResources
 # Helper fixture for valid ComponentResources
 @pytest.fixture
 def valid_component_resources():
-    return {"mpiprocs": 4, "ompthreads": 8}
+    return {'mpiprocs': 4, 'ompthreads': 8}
 
 
 # Helper fixture for a valid Component
 @pytest.fixture
 def valid_component(valid_component_resources):
     return {
-        "exec": "test_exec",
-        "resources": valid_component_resources,
-        "config_dir": "valid_config",
-        "namelists": {"namelist1": {}},
-        "compilation": {"comp1": {}},
-        "input_files": {"input1": "input_path"},
-        "output_files": {"output1": "output_path"},
+        'exec': 'test_exec',
+        'resources': valid_component_resources,
+        'config_dir': 'valid_config',
+        'namelists': {'namelist1': {}},
+        'compilation': {'comp1': {}},
+        'input_files': {'input1': 'input_path'},
+        'output_files': {'output1': 'output_path'},
     }
 
 
@@ -30,9 +30,9 @@ def valid_component(valid_component_resources):
 def mock_path_exists(monkeypatch):
     def mock_exists(path):
         # Simulate that all paths exist except "bad_dir"
-        return path != Path("src", "imsi-config", "bad_dir")
+        return path != Path('src', 'imsi-config', 'bad_dir')
 
-    monkeypatch.setattr(Path, "exists", mock_exists)
+    monkeypatch.setattr(Path, 'exists', mock_exists)
 
 
 def test_component_resources_validation(valid_component_resources):
@@ -45,14 +45,14 @@ def test_component_resources_validation(valid_component_resources):
 def test_component_validation(valid_component):
     """Test Component validation with valid input"""
     comp = Component(**valid_component)
-    assert comp.exec == "test_exec"
-    assert comp.config_dir == Path("valid_config")
+    assert comp.exec == 'test_exec'
+    assert comp.config_dir == Path('valid_config')
 
 
 def test_component_missing_exec(valid_component):
     """Test Component validation when 'exec' is missing"""
     invalid_component = valid_component.copy()
-    del invalid_component["exec"]
+    del invalid_component['exec']
 
     with pytest.raises(ValidationError):
         Component(**invalid_component)
@@ -62,22 +62,22 @@ def test_component_invalid_config_dir():
     """Test Component fails if config_dir does not exist"""
     with pytest.raises(FileNotFoundError):
         Component(
-            exec="test_exec",
-            resources={"mpiprocs": 4, "ompthreads": 8},
-            config_dir="bad_dir",
+            exec='test_exec',
+            resources={'mpiprocs': 4, 'ompthreads': 8},
+            config_dir='bad_dir',
         )
 
 
 def test_model_validation(valid_component):
     """Test Model validation with at least one component"""
     model = Model(
-        name="test_model",
-        source_id="test_source",
-        variant_id="v1",
-        short_name="tm",
-        description="Test model",
-        postproc_profile="default",
-        components={"atm": valid_component},
+        name='test_model',
+        source_id='test_source',
+        variant_id='v1',
+        short_name='tm',
+        description='Test model',
+        postproc_profile='default',
+        components={'atm': valid_component},
     )
-    assert model.name == "test_model"
-    assert "atm" in model.components
+    assert model.name == 'test_model'
+    assert 'atm' in model.components
