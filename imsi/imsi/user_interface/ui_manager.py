@@ -2,6 +2,7 @@ from imsi.utils.git_tools import is_repo_clean
 from imsi.config_manager import config_manager as cm
 from imsi.shell_interface import shell_interface_manager
 from imsi.utils.dict_tools import parse_vars, update, load_json
+from imsi.user_interface.ui_utils import save_setup_configuration
 from imsi.sequencer_interface.sequencers import create_sequencer
 from imsi.sequencer_interface.sequencers import Sequencer
 from imsi.shell_interface.config_hooks_manager import call_hooks
@@ -46,23 +47,6 @@ def validate_version_reqs(source_config_path: Path = Path("src/imsi-config"), ve
                          f"\n"
                          f"See https://imsi.readthedocs.io/en/main/config_breaking_changes.html for more information")
 
-def save_run_specific_configuration(configuration: cm.Configuration):
-    """
-    Utility function that implements the convention the imsi_configuration_${runid}.json is
-    saved in the $WRK_DIR defined during setup.
-    """
-    # Possibly replaceable with simply a definition for where this file is in the configuration
-    # rather than relying/constructing this configuration by convention
-    wrk_dir = configuration.get_unique_key_value(
-        "work_dir"
-    )  # annoyingly, inconsistent with wrk_dir. TB updated.
-    runid = configuration.get_unique_key_value("runid")
-    config_manager = cm.ConfigManager()
-    config_manager.save_configuration(
-        configuration,
-        filepath=os.path.join(wrk_dir, f"imsi_configuration_{runid}.json"),
-    )
-
 
 def create_imsi_configuration(
     imsi_config_path: str, setup_params: Dict
@@ -79,7 +63,7 @@ def create_imsi_configuration(
 
     configuration = config_manager.create_configuration(**setup_params)
     # Save the configuration for future editing/reference
-    save_run_specific_configuration(configuration)
+    save_setup_configuration(configuration)
 
     # Create a configuration based on user input from setup cli
     return (configuration, db)
@@ -222,11 +206,13 @@ def set_selections(parm_file=None, selections=None, options=None, force=False):
             options_config, configuration, selected_option_names
         )
 
+    # Update the saved configuration file accordingly
+    # NOTE: do this before build_config_dir so that the updated
+    # config file is copied into /config
+    save_setup_configuration(new_configuration)
+
     # With the changed configuration, build a new config dir
     shell_interface_manager.build_config_dir(db, new_configuration, force=force)
-
-    # Update the saved configuration file accordingly
-    save_run_specific_configuration(new_configuration)
 
 
 def apply_options(

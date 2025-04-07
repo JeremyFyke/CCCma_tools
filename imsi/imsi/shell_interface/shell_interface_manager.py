@@ -12,6 +12,7 @@ from imsi.shell_interface.config_hooks_manager import call_hooks
 from imsi.utils.general import write_shell_script
 from imsi.utils.dict_tools import recursive_lookup
 from imsi.utils.git_tools import git_add_commit, repo_has_commits
+from imsi.user_interface.ui_utils import freeze_run_configuration
 
 # Main manager function
 def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, track=True, force=False):
@@ -143,6 +144,10 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, tra
     #
     # (constraints checked from configuration)
     call_hooks(configuration, "config")
+
+    # 10. cp resolved configuration into /config
+    if not first_pass:
+        freeze_run_configuration(configuration)
 
     if track:
         msg = "IMSI: init config" if first_pass else "IMSI: config update"
