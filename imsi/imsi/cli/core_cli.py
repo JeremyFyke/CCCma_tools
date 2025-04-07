@@ -6,6 +6,7 @@ from imsi.user_interface.setup_manager import (
 )
 import imsi.user_interface.ui_manager as uim
 from imsi.utils.general import get_active_venv
+from imsi.utils.git_tools import is_repo_clean, git_add_commit
 from imsi.cli.core_logging import cli_logger_file
 
 import click
@@ -13,6 +14,7 @@ from functools import wraps
 import logging
 from pathlib import Path
 import shutil
+import subprocess
 import os
 import sys
 import warnings
@@ -76,13 +78,15 @@ def log_cli(func=None):
         def wrapper_func(*args, **kwargs):
             # the actual function being wrapped
 
+            track = True
+            check_state_on_folders = ['src', 'config']
+
             # hack - required to make sure that:
             #  - this logging isn't possible for all imsi functions (eg setup)
             #  - logs aren't written to files when imsi cli commands are invoked
             #    from the wrong location
             force_dirs()     # success -> pwd == work dir
             cwd = os.getcwd()
-
 
             if args:
                 if isinstance(args[0], click.core.Context):
@@ -104,6 +108,34 @@ def log_cli(func=None):
             cli_logger.info(' '.join(sys.argv))
             cli_logger.info(imsi_meta)
             cli_logger.info(f'VIRTUAL_ENV {imsi_venv}')
+
+            if track:
+                # log artefacts
+                config_dir = os.path.join(cwd, 'config')
+                stfile = 'cli_snapshot_state.sh'
+                tracker_script = os.path.join(os.path.dirname(__file__), stfile)
+
+                if not os.path.exists(tracker_script):
+                    raise FileNotFoundError(f'ERROR missing snapshot tool: {stfile}')
+                try:
+                    proc = subprocess.run([tracker_script] + check_state_on_folders, capture_output=True)
+                    proc.check_returncode()
+                except subprocess.CalledProcessError as e:
+                    cli_logger.error(f'state snapshot failed')
+                    cli_logger.error(f'HALT {func_name} not run')
+                    raise ChildProcessError("Failed call: {cmd}\n{err}".format(cmd=' '.join(proc.args), err=proc.stdout.decode())) from e
+
+                cli_logger.info('IMSI state:{sha1}'.format(sha1=proc.stdout.decode().strip()))
+
+                # force a clean repo for /config
+                clean_config, _ = is_repo_clean(config_dir)
+                if not clean_config:
+                    # always force the config dir to be clean
+                    msg = f"IMSI pre-run commit cli:{func_name}"
+                    git_add_commit(msg=msg, path=config_dir)
+                    cli_logger.info(msg)
+
+            # invoke the wrapped function
             try:
                 result = func(*args, **kwargs)
             except Exception as e:
