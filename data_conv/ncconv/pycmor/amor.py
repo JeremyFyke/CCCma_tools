@@ -148,6 +148,12 @@ D_MODEL[model]['resolution']['sdepth']=np.array([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0
                                                      1.2, 1.6, 2.2, 3.0, 4.0, 7.0, 12.0, 22.0, 42.0, 62.0]) # layer bottoms
 del model
 
+# CanESM5.3 is the same as CanESM5.2 for now
+model = 'CanESM5-3'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-2'])
+del model
+
+
 ###############################################################################
 # Stuff for error logging
 
