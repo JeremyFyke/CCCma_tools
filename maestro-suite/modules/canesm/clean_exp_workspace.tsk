@@ -3,5 +3,7 @@
 # Clean Suite's experiment space
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-#cd $SEQ_EXP_HOME
-#rm -rf $SEQ_WORKBASE
+cd $SEQ_EXP_HOME
+rm -rf $SEQ_WORKBASE
+SEQ_LISTINGSBASE="${SEQ_WORKBASE%/work/*}/listings/*"
+rm -rf $SEQ_LISTINGSBASE
