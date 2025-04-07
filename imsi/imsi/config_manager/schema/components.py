@@ -24,6 +24,8 @@ class Component(BaseModel):
     @classmethod
     def check_each_path(self, paths: Dict[str, str], values: Dict[str, str]) -> None:
         """Check if each path in the dictionary exists."""
+        if not values.data.get("config_dir"):
+            raise FileNotFoundError(f"Config directory {values.data.get('config_dir')} does not exist.")
         for filename in paths:
             full_path = Path("src", "imsi-config", values.data.get("config_dir"), filename)
             if not full_path.exists():

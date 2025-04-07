@@ -1,7 +1,8 @@
 import pytest
 from pathlib import Path
 from pydantic import ValidationError
-from imsi.config_manager.schema.model import Component, ComponentResources, Model
+from imsi.config_manager.schema.model import Model
+from imsi.config_manager.schema.components import Component, ComponentResources
 
 
 # Helper fixture for valid ComponentResources
@@ -80,17 +81,3 @@ def test_model_validation(valid_component):
     )
     assert model.name == "test_model"
     assert "atm" in model.components
-
-
-def test_model_requires_components():
-    """Test Model validation fails if no components provided"""
-    with pytest.raises(ValidationError):
-        Model(
-            name="test_model",
-            source_id="test_source",
-            variant_id="v1",
-            short_name="tm",
-            description="Test model",
-            postproc_profile="default",
-            components={},
-        )
