@@ -21,6 +21,7 @@ def mock_path_exists(monkeypatch):
 def valid_component_resources():
     return {"mpiprocs": 4, "ompthreads": 8}
 
+
 # Helper fixture for a valid Component
 @pytest.fixture
 def valid_component(valid_component_resources):
@@ -33,6 +34,7 @@ def valid_component(valid_component_resources):
         "input_files": {"input1": "input_path"},
         "output_files": {"output1": "output_path"},
     }
+
 
 # test the merging of model and experiment components
 @pytest.fixture
@@ -79,10 +81,10 @@ def test_merged_components(valid_model, valid_experiment, valid_component):
     model = Model(**valid_model)
     model.components = valid_component
     experiment = Experiment(**valid_experiment)
-    
+
     # Assuming the components are merged into the model
     merged_components = {**model.components, **experiment.components}
-    
+
     assert len(merged_components) == len(model.components) + len(experiment.components)
 
 
@@ -119,7 +121,7 @@ def test_missing_config_dir():
         "input_files": {"input1": "input_path"},
         "output_files": {"output1": "output_path"},
     }
-    
+
     with pytest.raises(FileNotFoundError):
         Component(**invalid_component)
 
@@ -131,7 +133,7 @@ def test_fail_single_component():
         "resources": {"mpiprocs": 4, "ompthreads": 8},
         # Missing config_dir
     }
-    
+
     with pytest.raises(ValidationError):
         Component(**invalid_component)
 

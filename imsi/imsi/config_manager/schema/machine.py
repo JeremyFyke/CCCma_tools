@@ -14,17 +14,17 @@ class MachineFactory:
     #  this keeping the Machine class itself simple.
     @classmethod
     def get_machine_name_from_hostname(cls, db: ConfigDatabase) -> str:
-        machine_configs = db.get_config("machines")
+        machine_configs = db.get_config('machines')
         return cls.find_matching_machine(machine_configs)
 
     @classmethod
     def find_matching_machine(cls, machine_configs: dict) -> str:
         hostname = cls.get_hostname()
         for machine_name, config in machine_configs.items():
-            if re.search(config["nodename_regex"], hostname):
+            if re.search(config['nodename_regex'], hostname):
                 return machine_name
         raise NameError(
-            f"Could not find any IMSI-supported machine matching hostname {hostname}"
+            f'Could not find any IMSI-supported machine matching hostname {hostname}'
         )
 
     @staticmethod
@@ -32,67 +32,85 @@ class MachineFactory:
         try:
             return socket.gethostname()
         except OSError as e:
-            raise ValueError(f"Could not determine the hostname: {e}")
+            raise ValueError(f'Could not determine the hostname: {e}')
 
 
 class BatchCommands(BaseModel):
     """Batch commands"""
-    model_config = ConfigDict(extra="allow")
-    scheduler: str = Field(..., description="Scheduler")
-    mpi_exec: str = Field(..., description="MPI executable")
-    # TODO Make required 
-    # (maestro cap should be updated to use these once the site 
+
+    model_config = ConfigDict(extra='allow')
+    scheduler: str = Field(..., description='Scheduler')
+    mpi_exec: str = Field(..., description='MPI executable')
+    # TODO Make required
+    # (maestro cap should be updated to use these once the site
     # config is added and these are added for each machine)
-    pes_per_node: Optional[int] = Field(None, description="Number of PEs per node")
+    pes_per_node: Optional[int] = Field(None, description='Number of PEs per node')
 
 
 class Machine(BaseModel, validate_assignment=True):
     """Machine configuration"""
-    model_config = ConfigDict(extra="allow")
-    name: str = Field(..., description="Machine name")
+
+    model_config = ConfigDict(extra='allow')
+    name: str = Field(..., description='Machine name')
     site: dict
-    site_attrs: ClassVar[list] = ['resources', 'computational_environment', 'nodename_regex']
+    site_attrs: ClassVar[list] = [
+        'resources',
+        'computational_environment',
+        'nodename_regex',
+    ]
     # FUTURE: if site_attrs shuold be strictly enforced at construction, validation
     # could be done through __post_init__ on the Machine instance and site dict
-    nodename_regex: str = Field(..., description="Regular expression to match the machine name")
-    supported_compilers: list = Field(..., description="List of supported compilers")
-    default_compiler: str = Field(..., description="Default compiler")
-    scratch_dir: str = Field(..., description="Scratch directory")
-    storage_dir: str = Field(..., description="Storage directory")
-    sequencers: list = Field(..., description="List of sequencers")
-    default_sequencing_suffix: str = Field(..., description="Default sequencing suffix")
+    nodename_regex: str = Field(
+        ..., description='Regular expression to match the machine name'
+    )
+    supported_compilers: list = Field(..., description='List of supported compilers')
+    default_compiler: str = Field(..., description='Default compiler')
+    scratch_dir: str = Field(..., description='Scratch directory')
+    storage_dir: str = Field(..., description='Storage directory')
+    sequencers: list = Field(..., description='List of sequencers')
+    default_sequencing_suffix: str = Field(..., description='Default sequencing suffix')
     batch_commands: BatchCommands
-    login_nodes: Optional[Union[List[str], str]] = Field(None, description="List of login nodes or a single login node")
-    modules: Optional[dict] = Field(None, description="Modules to load")
-    environment_variables: Optional[dict] = Field(None, description="Environment variables")
-    environment_commands: Optional[dict] = Field(None, description="Environment commands")
-    resources: Optional[dict] = Field(None, description="Resources")
+    login_nodes: Optional[Union[List[str], str]] = Field(
+        None, description='List of login nodes or a single login node'
+    )
+    modules: Optional[dict] = Field(None, description='Modules to load')
+    environment_variables: Optional[dict] = Field(
+        None, description='Environment variables'
+    )
+    environment_commands: Optional[dict] = Field(
+        None, description='Environment commands'
+    )
+    resources: Optional[dict] = Field(None, description='Resources')
 
-    @model_validator(mode="after")
+    @model_validator(mode='after')
     def check_resources_defined(data):
         """Ensure that resources are defined in the site configuration."""
-        if not data.site.get("resources") and not data.resources:
-            raise ValueError("Resources must be defined in either the site configuration or the machine configuration")
+        if not data.site.get('resources') and not data.resources:
+            raise ValueError(
+                'Resources must be defined in either the site configuration or the machine configuration'
+            )
         return data
 
-    @field_validator("nodename_regex")
+    @field_validator('nodename_regex')
     def validate_nodename_regex(nodename_regex):
         """Validate that nodename_regex is a valid regular expression."""
         if nodename_regex:
             try:
                 re.compile(nodename_regex)
             except re.error as e:
-                raise ValueError(f"Invalid regular expression for nodename_regex: {e}")
+                raise ValueError(f'Invalid regular expression for nodename_regex: {e}')
         return nodename_regex
 
-    @model_validator(mode="after")
+    @model_validator(mode='after')
     def check_compilers(data):
         """Ensure the default compiler is in the supported compilers list."""
         if not data.supported_compilers:
-            raise ValueError("No supported_compilers found in machine configuration")
+            raise ValueError('No supported_compilers found in machine configuration')
 
         if data.default_compiler not in data.supported_compilers:
-            raise ValueError(f"Default compiler {data.default_compiler} not in supported compilers")
+            raise ValueError(
+                f'Default compiler {data.default_compiler} not in supported compilers'
+            )
 
         return data
 
@@ -110,9 +128,9 @@ class Machine(BaseModel, validate_assignment=True):
         site_configs = db.get_config('sites')
         site = {k: v for k, v in site_configs.items() if machine_name in v}
         if not site:
-            raise ValueError("Bad config: machine must belong to a site.")
+            raise ValueError('Bad config: machine must belong to a site.')
         if len(site) > 1:
-            raise ValueError("Bad config: machine can only belong to one site.")
+            raise ValueError('Bad config: machine can only belong to one site.')
 
         site_name, site_machines = site.popitem()
         site_machines = [m for m in site_machines if m != machine_name]
@@ -121,7 +139,7 @@ class Machine(BaseModel, validate_assignment=True):
         sites = {}
         machine_data['site_name'] = site_name
         for ms in site_machines:
-            ms_data = db.get_parsed_config("machines", ms)
+            ms_data = db.get_parsed_config('machines', ms)
             try:
                 # explicit required keys
                 sites[ms] = {k: ms_data[k] for k in cls.site_attrs}

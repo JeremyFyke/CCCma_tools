@@ -4,7 +4,8 @@ from typing import List, Optional, Union
 
 class Model(BaseModel):
     """Model configuration Pydantic model"""
-    model_config = ConfigDict(extra="allow")
+
+    model_config = ConfigDict(extra='allow')
     name: str
     source_id: str
     variant_id: str
