@@ -1,7 +1,5 @@
-from pydantic import BaseModel, ConfigDict, Field
-from typing import Dict, List, Optional, Union
-
-from imsi.config_manager.schema.components import Component
+from pydantic import BaseModel, ConfigDict
+from typing import List, Optional, Union
 
 
 class Model(BaseModel):

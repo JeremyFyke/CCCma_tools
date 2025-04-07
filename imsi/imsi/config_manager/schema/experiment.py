@@ -1,4 +1,4 @@
-from typing import Dict, Optional, List
+from typing import Optional, List
 
 from pydantic import Field, BaseModel, field_validator, ConfigDict
 
