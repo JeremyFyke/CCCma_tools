@@ -124,5 +124,23 @@ def is_repo_clean(path=None):
         raise GitException(e.stderr.decode())
     return (False if proc.stdout else True, proc.stdout.decode().strip())
 
+
+def repo_has_commits(path=None):
+    if path is None:
+        path = os.getcwd()
+
+    # check if it is a git repo by first running:
+    is_repo_clean(path)
+
+    cm = 1
+    try:
+        proc = subprocess.run(shlex.split('git log'), capture_output=True, cwd=path)
+        proc.check_returncode()
+    except subprocess.CalledProcessError as e:
+        # does not have any commits yet
+        cm = 0
+    return cm
+
+
 if __name__ == '__main__':
     SystemExit('Version control module not directly callable')
