@@ -71,21 +71,6 @@ def process_namelist_file(ref_file_path, target_file_path, file_content, shell_c
     file_content = replace_variables(file_content, shell_config)
     nml_tools.nml_update(ref_file_path, target_file_path, file_content)
 
-def add_atmos_forcing_preamble_old(component_config, script_content):
-    #remove once new method below is well-tested!!
-    #ocean only runs require a specification of the atmos forcing files
-    #we add some logic to make sure imsi_get_input_files.sh pulls the correct ones
-    for key, value in component_config['forcing']['atmos_forcing'].items():
-        script_content.append(f"{key}={value}")
-    script_content.append("yearc=`expr ${job_start_year} | awk  '{printf \"%04d\",$1}'`")
-    script_content.append("yearca=`expr ${job_start_year} - ${run_start_year} + 1 | awk  '{printf \"%04d\",$1}'`")
-    script_content.append("fy=`expr ${yearca} + ${iaf_year_offset} | awk  '{printf \"%04d\",$1}'`")
-    script_content.append("yd=`expr ${iaf_loop_year} - ${iaf_year_offset}`")
-    script_content.append("fyl=`expr ${fy} - '(' '(' ${yearca} - 1 ')' / ${yd} ')' \* ${yd}`")
-    script_content.append("forcing_year=`expr ${fyl} | awk  '{printf \"%04d\",$1}'`")
-    script_content.append("forcing_year_plus1=`expr ${fyl} + 1 | awk  '{printf \"%04d\",$1}'`")
-    script_content.append("forcing_year_minus1=`expr ${fyl} - 1 | awk  '{printf \"%04d\",$1}'`")
-
 def add_atmos_forcing_preamble(component_config, script_content):
     #ocean only runs require a specification of the atmos forcing files
     #we add some logic to make sure imsi_get_input_files.sh pulls the correct one
