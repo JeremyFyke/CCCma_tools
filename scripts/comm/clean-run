@@ -13,16 +13,21 @@ default_platform="eccc-u2"
 maestro_link_definitions="${HOME}/.suites/.default_links"
 maestro_canesm_links="${HOME}/.suites/canesm"
 clean_setup_dir=0 # 0 = no, 1 = yes
+clean_temp_dir=0 # 0 = no, 1 = yes
+clean_data_dir=0 # 0 = no, 1 = yes
+use_pattern=0 # 0 = no, 1 = yes
 
 #~~~~~~~~~~~~~~~~~
 # Define functions
 #~~~~~~~~~~~~~~~~~
 function usage(){
-    echo "$(basename $0) [-h] [-s] RUNID"
-    echo "  Delete temporary run files, run data files, and potentially"
-    echo "    the run's local setup directory (which must exist in the PWD"
+    echo "$(basename $0) [-h] [-s] [-t] [-d] [-p] RUNID/PATTERN"
+    echo "  Delete any combination of temporary run files [-t], run data files [-d], and"
+    echo "    the run's local setup directory [-s] (which must exist in the PWD"
     echo "    to be cleaned). Where the temporary run files"
     echo "    include the source repo and maestro files."
+    echo "    Default with no flags deletes temporary run files and"
+    echo "    run data files."
     echo ""
     echo "    Positional Params:"
     echo "        RUNID : the desired run to clean up"
@@ -30,27 +35,43 @@ function usage(){
     echo "    Flags:"
     echo "        -h : display this usage information"
     echo "        -s : clean local setup directory"
+    echo "        -t : clean temp data directory"
+    echo "        -d : clean run data directory"
+    echo "        -p : clean all runs with PATTERN"
+    echo ""
+    echo "          NOTE: Make sure when flag '-p' is set you put quotes around PATTERN"
+    echo "          For example, clean-run -p \"test*\" would be all runs beginning with test"
     echo ""
 }
 
 function parse_args(){
     local _num_args _flag
-    while getopts hs _flag; do
+    while getopts hstdp _flag; do
         case ${_flag} in
             s) clean_setup_dir=1 ;;
+            t) clean_temp_dir=1 ;;
+            d) clean_data_dir=1 ;;
+            p) use_pattern=1 ;;
             h) usage; exit 0 ;;
             *) usage; exit 1 ;;
         esac
     done
     shift $(( OPTIND - 1 ))
 
+    # Check if no options were processed, then activate temp and data
+    if [ "$clean_setup_dir" -eq 0 ] && [ "$clean_temp_dir" -eq 0 ] && [ "$clean_data_dir" -eq 0 ]; then
+        clean_temp_dir=1
+        clean_data_dir=1
+    fi
+    RUNID="$1"
+
     _num_args=$#
     if (( _num_args != 1 )); then
         echo "$(basename $0) expects a single runid at the command line!"
+        echo "if '-p' set, wildcard may have expanded to multiple items. Use quotes around PATTERN to avoid this."
         usage
         exit 1
     fi
-    RUNID=$1
 }
 
 function check_env(){
@@ -134,17 +155,15 @@ function clean_run_setup_directory(){
     local _setup_directory
     local _num_matches
     local _response
-    if (( clean_setup_dir == 1 )); then
-        _setup_directory=$(find . -type d -name "${RUNID}")
-        _num_matches=$(echo $_setup_directory | wc -w)
-        if (( _num_matches == 1 )); then
-            echo "Cleaning $_setup_directory..."
-            rm -rf ${_setup_directory}
-        elif (( _num_matches == 0 )); then
-            echo "Failed to find any local setup directory for $RUNID"
-        else
-            echo "Found more than one local setup directory for $RUNID!!! Unable to determine which to clean."
-        fi
+    _setup_directory=$(find . -type d -name "${RUNID}")
+    _num_matches=$(echo $_setup_directory | wc -w)
+    if (( _num_matches == 1 )); then
+        echo "Cleaning $_setup_directory..."
+        rm -rf ${_setup_directory}
+    elif (( _num_matches == 0 )); then
+        echo "Failed to find any local setup directory for $RUNID"
+    else
+        echo "Found more than one local setup directory for $RUNID!!! Unable to determine which to clean."
     fi
 }
 
@@ -214,12 +233,84 @@ function delete_legacy_data_directory_template(){
     fi
 }
 
+function get_runids_from_pattern(){
+    # Find all directories containing the pattern in their names
+    runid_list=()
+
+    if (( clean_temp_dir == 1 )); then
+        DIRECTORY=${RUN_TEMP_FILES_STORAGE_DIR} # temp data directory
+        echo $DIRECTORY
+        while IFS= read -r dir; do
+            runid_list+=("$(basename "$dir")")
+        done < <(find "$DIRECTORY" -maxdepth 1 -type d -name "$pattern")
+    fi
+    if (( clean_data_dir == 1 )); then
+        DIRECTORY=$RUNPATH_ROOT/users/$(whoami)/canesm_runs/  # data directory
+        echo $DIRECTORY
+        while IFS= read -r dir; do
+            runid_list+=("$(basename "$dir")")
+        done < <(find "$DIRECTORY" -maxdepth 1 -type d -name "$pattern")
+    fi
+    if (( clean_setup_dir == 1 )); then
+        DIRECTORY=. # setup directory
+        while IFS= read -r dir; do
+            runid_list+=("$(basename "$dir")")
+        done < <(find "$DIRECTORY" -maxdepth 1 -type d -name "$pattern")
+    fi
+
+    runid_list=($(printf "%s\n" "${runid_list[@]}" | sort -u))  # removes duplicate entries
+
+}
+
+
 #~~~~~~~~~~~~~~
 # Main Program
 #~~~~~~~~~~~~~~
-parse_args $@
+parse_args "$@"
 check_env
 determine_target_machines
-clean_run_temp_files
-clean_run_data_directories
-clean_run_setup_directory
+if (( use_pattern == 1 )); then
+    pattern="$RUNID"
+    get_runids_from_pattern
+    if [ ${#runid_list[@]} == 0 ]; then
+        echo "This patten does not delete any runs. "
+        usage
+        exit 1
+    fi
+    echo "WARNING: This will be deleting ${#runid_list[@]} runs."
+    echo "The names of the runs you are deleting are as follows:"
+    for item in "${runid_list[@]}"; do
+        echo - $item
+    done
+    read -p "Do you want to proceed with deletion? (y/[n]) " -r 
+    if  [[ $REPLY =~ ^[Yy]$ ]] ; then
+
+        for item in "${runid_list[@]}"; do
+            RUNID=$item
+            echo deleting run "$RUNID"
+            if (( clean_temp_dir == 1 )); then
+                clean_run_temp_files
+            fi
+            if (( clean_data_dir == 1 )); then
+                clean_run_data_directories
+            fi
+            if (( clean_setup_dir == 1 )); then
+                clean_run_setup_directory
+            fi
+        done
+    else
+        echo "Aborting deletion"
+    fi
+else
+
+    RUNID="${RUNID%/}"  # removes trailing "/" if there
+    if (( clean_temp_dir == 1 )); then
+        clean_run_temp_files
+    fi
+    if (( clean_data_dir == 1 )); then
+        clean_run_data_directories
+    fi
+    if (( clean_setup_dir == 1 )); then
+        clean_run_setup_directory
+    fi
+fi
