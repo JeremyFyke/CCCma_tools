@@ -721,7 +721,7 @@ function get_and_config_nemo_namelists(){
     namelists_to_extract="$@"
     ! is_defined ${_namelist_storage_dir} && bail "The first argument must define the namelist storage directory!"
     ! is_defined ${namelists_to_extract}  && bail "After the first argument, you must provide a space delimited list of namelists!"
-    storage_dir=${_namelist_storage_dir}/OCEAN/${nemo_config}/EXPREF
+    storage_dir=${_namelist_storage_dir}/OCEAN/${CanNEMO_CONFIG}/EXPREF
 
     # get namelists
     for nl_file in $namelists_to_extract; do
@@ -821,7 +821,7 @@ function config_coupler_nl_coupler_par(){
     cpl_river_route=${cancpl_river_route}
 
     # determine the ocean dimensions
-    case $nemo_config in
+    case $CanNEMO_CONFIG in
           *ORCA1_*) 
                   { nlon_o=360  ; nlat_o=331  ; nlon_i=360  ; nlat_i=331 ; } ;;
         *_eORCA025_*)
@@ -1368,5 +1368,5 @@ fi
 
 # if desired, setup conversion tables (netcdf conversion)
 if (( with_netcdf_conv == 1 )); then
-    pop_nc_tables config=${WRK_DIR}/config/canesm-shell-params.sh srcdir=$CCRNSRC
+    pop_nc_tables config=${WRK_DIR}/config/canesm-shell-params.sh srcdir=$CCRNSRC/CanESM
 fi
