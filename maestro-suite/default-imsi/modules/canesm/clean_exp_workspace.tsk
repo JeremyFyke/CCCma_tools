@@ -3,5 +3,7 @@
 # Clean Suite's experiment space
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-cd $SEQ_EXP_HOME
-rm -rf $SEQ_WORKBASE
+if (( MAESTRO_CLEAN_TMPDIRS == 1 )); then
+    cd $SEQ_EXP_HOME
+    rm -rf $SEQ_WORKBASE
+fi
