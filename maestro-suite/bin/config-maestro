@@ -272,7 +272,10 @@ def translate_resource_requests(config_settings : dict):
         func_name = specs['translation_function']
         job_names = [re.match(patt,key).group(1) for key in config_settings if re.match(patt,key)]
         for job_name in job_names:
-            resource_request_mods[job_name] = { resource: func_name(f"{job_name}_{resource}", config_settings) }
+            if job_name in resource_request_mods:
+                resource_request_mods[job_name][resource] = func_name(f"{job_name}_{resource}", config_settings)
+            else:
+                resource_request_mods[job_name] = { resource: func_name(f"{job_name}_{resource}", config_settings) }
 
     # populate fields in config_settings, if modifications are actually requested
     for task_name in resource_request_mods:
