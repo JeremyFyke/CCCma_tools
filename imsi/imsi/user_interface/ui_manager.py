@@ -153,7 +153,7 @@ def reload_config_from_source(force=False):
     imsi_config_path = original_configuration.get_unique_key_value("imsi_config_path")
     new_configuration, db = create_imsi_configuration(
         imsi_config_path,
-        original_configuration.setup_params["parameters"],
+        original_configuration.setup_params,
     )
     build_run_config_on_disk(new_configuration, db, force=force)
 
@@ -347,8 +347,8 @@ def compile_model_execs(args):
 def submit_run():
     """Instantiate the configuration object and submit job to queue"""
     configuration = load_run_config()
-    setup_params = configuration.setup_params["parameters"]
-    sequencer = create_sequencer(setup_params.get("sequencer_name"))
+    setup_params = configuration.setup_params
+    sequencer = create_sequencer(setup_params.sequencer_name)
     sequencer.submit(configuration)
 
 
@@ -366,8 +366,8 @@ def save_restarts(args):
 
 def get_sequencer_status():
     configuration = load_run_config()
-    setup_params = configuration.setup_params["parameters"]
-    sequencer = create_sequencer(setup_params.get("sequencer_name"))
+    setup_params = configuration.setup_params
+    sequencer = create_sequencer(setup_params.sequencer_name)
     sequencer.status(configuration, setup_params)
 
 
@@ -375,4 +375,4 @@ def get_sequencer_status():
 def query_time():
     """Instantiate the configuration / SimulationTime instances and enable querying timers"""
     configuration = load_run_config()
-    sequencing_config = configuration.sequencing["parameters"]
+    sequencing_config = configuration.sequencing
