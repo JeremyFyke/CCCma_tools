@@ -37,13 +37,13 @@ for index in $(seq 1 $inner_loop_count); do
 
     # Do model specific preludes 
     total_mpi_tasks=0
-    if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "AMIP" ]; then
+    if [ "${model_type}" = "ESM" ] || [ "${model_type}" = "AMIP" ]; then
       source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_canam_imsi.sh
       source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_cpl_imsi.sh
       total_mpi_tasks=$(( total_mpi_tasks + CanAM_MPIPROCS + CanCPL_MPIPROCS ))
     fi
 
-    if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "OMIP" ]; then
+    if [ "${model_type}" = "ESM" ] || [ "${model_type}" = "OMIP" ]; then
         source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_nemo_imsi.sh
         nemo_end_step=`get_namelist_var nn_itend namelist` # this is required by directory packing below to know the RS to use
         total_mpi_tasks=$(( total_mpi_tasks + CanNEMO_MPIPROCS ))
@@ -81,11 +81,11 @@ for index in $(seq 1 $inner_loop_count); do
 
     # If model completed as expected then do postlude wrap up
     if (( ${model_status} == 0 )) ; then            
-        if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "AMIP" ]; then
+        if [ "${model_type}" = "ESM" ] || [ "${model_type}" = "AMIP" ]; then
           source ${CANESM_SRC_ROOT}/imsi-config/lib/post_canam_imsi.sh
           source ${CANESM_SRC_ROOT}/imsi-config/lib/post_cpl_imsi.sh
         fi
-        if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "OMIP" ]; then
+        if [ "${model_type}" = "ESM" ] || [ "${model_type}" = "OMIP" ]; then
             source ${CANESM_SRC_ROOT}/imsi-config/lib/post_nemo_imsi.sh
         fi
 
