@@ -320,7 +320,6 @@ class ExperimentFactory:
         return Experiment(name=experiment_name, **experiment_data)
 
 
-# @dataclass
 class Configuration(BaseModel):
     """Container class that combines sub-configurations and serves as the goto reference
     defining the configuration of a simulation.
