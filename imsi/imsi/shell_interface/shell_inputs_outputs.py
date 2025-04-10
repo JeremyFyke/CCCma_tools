@@ -1,6 +1,7 @@
 import os
 from typing import List, Dict
 import shutil
+from pathlib import Path
 from imsi.utils.dict_tools import replace_variables
 from imsi.utils import nml_tools
 
@@ -8,7 +9,7 @@ from imsi.utils import nml_tools
 def process_model_config_files(component: str, component_config: dict,
                                imsi_config_path: str, run_config_path: str,
                                file_type: str, shell_config: dict):
-    """Process namelist and cpp files for all component defined in component_config
+    """Process namelist and compilation files for all component defined in component_config
 
       Does replacements of {{}} variables using shell_config inputs
       Updates reference files from "ref_file_path" with "file_content"
@@ -47,7 +48,6 @@ def process_model_config_files(component: str, component_config: dict,
 
         if file_content:
             print(f"Updating {file_type}: {file_name}")
-
             if file_type == 'compilation':
                 process_cpp_file(ref_file_path, target_file_path, file_content)
             elif file_type == 'namelists':
@@ -101,7 +101,7 @@ def generate_input_script_content(component_dict: dict, shell_config: dict) -> L
             component_namelist_dir = os.path.join(shell_config['WRK_DIR'], 'config', component, 'namelists')
             if "namelists" in component_config:
                 for namelist in component_config['namelists'].keys():
-                    component_namelist_path = os.path.join(component_namelist_dir, namelist)
+                    component_namelist_path = Path(component_namelist_dir) / Path(namelist).name
                     script_content.append(f"cp {component_namelist_path} .")
 
             # Obtain executables
