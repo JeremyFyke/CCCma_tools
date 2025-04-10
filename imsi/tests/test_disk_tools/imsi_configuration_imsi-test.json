@@ -1,0 +1,32 @@
+{
+  "merged_model_experiment": {
+    "components": {
+    }
+  },
+  "machine": {
+    "name": "hpcr-vis",
+    "parameters": {
+    }
+  },
+  "compiler": {
+    "name": "intel-u2",
+    "parameters": {
+    }
+  },
+  "postproc": {
+    "parameters": {
+    }
+  },
+  "setup_params": {
+    "parameters": {
+    }
+  },
+  "utilities": {
+    "parameters": {
+    }
+  },
+  "sequencing": {
+    "parameters": {
+    }
+  }
+}
