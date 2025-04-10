@@ -13,7 +13,7 @@ class Model(BaseModel):
     description: str
     postproc_profile: str
     inherits_from: Optional[Union[List[str], str]] = None
-    scientifically_validated: Optional[bool] = None
+    Scientifically_validated: Optional[bool] = None
     repository_tag: Optional[str] = None
     uxxx: Optional[str] = None
     prefix: Optional[str] = None

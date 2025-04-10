@@ -61,5 +61,4 @@ class Component(BaseModel):
 
 class Components(RootModel[Dict[str, Component]]):
     """Dictionary-like container of Components."""
-
     pass

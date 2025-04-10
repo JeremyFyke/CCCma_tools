@@ -470,9 +470,7 @@ class ConfigManager:
     def create_SetupParams(self, setup_params: Dict, machine: Machine) -> SetupParams:
         if "sequencer_name" in setup_params:
             if not setup_params["sequencer_name"]:  # It is empty
-                setup_params["sequencer_name"] = (
-                    machine.get_default_sequencer()
-                )
+                setup_params["sequencer_name"] = machine.get_default_sequencer()
         return SetupParams(**setup_params)
 
     def create_utilities(self) -> Utilities:
