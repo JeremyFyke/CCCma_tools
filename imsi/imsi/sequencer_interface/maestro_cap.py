@@ -332,7 +332,7 @@ class MaestroSequencerInterface(Sequencer):
             "submit": "grey70",
         }
 
-        root_module = maestro_status.get_root_module(Path(setup_params['work_dir']))
+        root_module = maestro_status.get_root_module(Path(setup_params.work_dir))
         status_dir = Path(
             configuration.sequencing.sequencer["SEQ_EXP_HOME"],
             "sequencing",
@@ -362,7 +362,7 @@ class MaestroSequencerInterface(Sequencer):
         legend_str = ", ".join([f"[{v}]{k}[/{v}]" for k, v in color_map.items()])
         table = Table(show_header=True, box=None, padding=(0, 1))
 
-        table.add_column(f"{setup_params['runid']}", justify="left")
+        table.add_column(f"{setup_params.runid}", justify="left")
         table.add_column("Status...", justify="left")
 
         for date in date_dirs:
