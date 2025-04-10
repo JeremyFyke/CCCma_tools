@@ -460,3 +460,21 @@ contains:
 
 While ``"sites"`` is configured as a top-level key in the imsi configuration files,
 ``"site"`` is resolved as a sub-key of a ``"machine"`` for the resolved configuration.
+
+0.5 to 0.6
+^^^^^^^^^^
+
+- The key ``model_config`` has been renamed to ``model_type`` due to an attribute clash with pydantic (https://docs.pydantic.dev/2.10/errors/usage_errors/#model-config-invalid-field-name).
+- ``mip_era`` is required under the new schema. A value has been added to ``cccma-core-ny`` and ``omip1``.
+- The subdirectories of ``config_dir`` have been explicitly added to the configs to reduce coupling with imsi. For example, the file namelist is under the ``EXP00`` subdirectory, and its path has been changed to be more explicit, e.g. ``EXP00/namelist``.
+- ``CanDIAG`` and ``CCCma_tools`` are unused components and have been removed from:
+  
+  - historical  
+  - ssp*  
+  - ssp585FreeCO2  
+
+- ``config_dir`` has been made more explicit by defining it starting one level above, so that the ``models`` path doesn't need to be hardcoded in imsi. This change was motivated by relative paths in the configs. ``config_dir`` used to be defined to the ``EXP00`` level.
+- ``cpp_defs`` has been renamed to ``compilation``. The relative path to these files has been removed as per above.
+- The ``ENV`` component has been deprecated.
+- The ``merged_model_experiment`` construct has been removed from the downstream JSON. Under ``model_options.json`` there are configs that are applied on top of the resolved JSON. These needed to be backed out to be compatible.
+- The ``env`` file suffix has been removed from the ``mdeleteRS_suffics_list_agcm``, ``canesm_dump_histRS_suffix_list_common``, and ``mdeleteRS_suffix_list_common`` lists in the postprocessing configs for ``config_common`` and ``amip_pam``.
