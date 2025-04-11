@@ -298,6 +298,7 @@ function ref_env_compile_utils(){
     _remote_command+="&& source ${_comp_env_file} "
     _remote_command+="&& cd ${_candiag_build_dir} "
     _remote_command+="&& make all_diag_bins COMPILER_TEMPLATE=${_make_template} > ${WRK_DIR}/diag_bin_comp.log 2>&1"
+    echo ${_remote_command}
     ssh $BACKEND "${_remote_command}" >> remote_cmd.log 2>&1
 
     # compile plotting candiag programs
@@ -306,6 +307,7 @@ function ref_env_compile_utils(){
     _remote_command+="&& source ${_comp_env_file} "
     _remote_command+="&& cd ${_candiag_build_dir} "
     _remote_command+="&& make plot_pgms COMPILER_TEMPLATE=${_make_template} > ${WRK_DIR}/plot_bin_comp.log 2>&1"
+    echo ${_remote_command}
     ssh $FRONTEND "${_remote_command}" >> remote_cmd.log 2>&1
 
     # Add compiled locations to locations that will be placed on the user's $PATH
