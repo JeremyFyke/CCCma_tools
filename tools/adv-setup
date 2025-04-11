@@ -379,7 +379,7 @@ function on_exit(){
         fi
     fi
 }
-trap 'on_exit $?' EXIT
+#trap 'on_exit $?' EXIT
 
 #~~~~~~~~~~~~~~
 # Main Program
