@@ -26,21 +26,9 @@ class Experiment(BaseModel):
     inherits_from: Optional[str] = None
     supported_models: List[str]
 
-    @field_validator('supported_models')
-    @classmethod
-    def check_supported_models(cls, supported_models, info):
-        """Ensure the selected model is in the supported_models list."""
-
-        # info.context allows external parameters to be passed to the validator (e.g. model_name)
-        # This is useful for validating the model_name against the supported_models list
-        if info.context:
-            model_name = info.context.get('model_name')
-            experiment_name = info.context.get('experiment_id')
-
-            if model_name not in supported_models:
-                raise ValueError(
-                    f"For the selected experiment '{experiment_name}', the selected model '{model_name}' "
-                    f'is not supported. Valid models for this experiment are: {supported_models}.'
-                )
-
-        return supported_models
+    def validate_model_name(self, model_name: str):
+        if model_name not in self.supported_models:
+            raise ValueError(
+                f"For the selected experiment '{self.name}', the selected model '{model_name}' "
+                f'is not supported. Valid models for this experiment are: {self.supported_models}.'
+            )

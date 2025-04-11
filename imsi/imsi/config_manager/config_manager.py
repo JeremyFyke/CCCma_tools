@@ -34,7 +34,7 @@ from imsi.utils.dict_tools import (
     recursive_lookup,
     replace_curlies_in_dict,
 )
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 
 from imsi.config_manager.databases import ConfigDatabase, JsonConfigDatabase
 from imsi.config_manager.schema.machine import Machine
@@ -71,14 +71,9 @@ class CompilerFactory:
     @staticmethod
     def create_from_database(
         db: ConfigDatabase, machine: Machine, compiler_name: str = None
-    ):    
-        # FIXME temp check '', refactor create_configuration required
+    ):
         compiler_name = compiler_name or machine.default_compiler
-        if compiler_name not in machine.supported_compilers:
-            raise ValueError(
-                f"Compiler '{compiler_name}' not in machine's supported compilers: {machine.supported_compilers}"
-            )
-
+        machine.validate_compiler(compiler_name=compiler_name)
         compiler_config = db.get_parsed_config("compilers", compiler_name)
         return Compiler(name=compiler_name, **compiler_config)
 
@@ -313,11 +308,9 @@ class ExperimentFactory:
         # via imsi set)
 
         experiment_data = db.get_parsed_config("experiments", experiment_name)
-        Experiment.model_validate(
-            {"name": experiment_name, **experiment_data},
-            context={"model_name": model_name}
-        )
-        return Experiment(name=experiment_name, **experiment_data)
+        experiment = Experiment(name=experiment_name, **experiment_data)
+        experiment.validate_model_name(model_name)
+        return experiment
 
 
 class Configuration(BaseModel):

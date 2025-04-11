@@ -124,3 +124,11 @@ def test_batch_commands_optional_fields(valid_batch_commands):
     assert batch_commands.pes_per_node is None  # Should default to None
     assert batch_commands.mpi_exec == 'mpirun'
     assert batch_commands.scheduler == 'slurm'
+
+
+def test_validate_compiler(valid_machine_data):
+    """Ensure validate_compiler raises error if compiler is not in supported_compilers."""
+    valid_machine_data['supported_compilers'] = ['gcc', 'intel']
+    machine = Machine(**valid_machine_data)
+    with pytest.raises(ValueError, match='Compiler not in supported compilers'):
+        machine.validate_compiler('nonexistent_compiler')

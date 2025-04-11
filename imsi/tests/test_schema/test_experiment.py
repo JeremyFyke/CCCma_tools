@@ -48,13 +48,7 @@ def test_check_supported_models(valid_experiment_data):
     """Ensure check_supported_models validator works."""
     model_name = 'ModelC'
     with pytest.raises(ValueError):
-        Experiment.model_validate(
-            {**valid_experiment_data},
-            context={
-                'model_name': model_name,
-                'experiment_id': valid_experiment_data['experiment_id'],
-            },
-        )
+        Experiment(**valid_experiment_data).validate_model_name(model_name=model_name)
 
 
 def test_optional_fields(valid_experiment_data):

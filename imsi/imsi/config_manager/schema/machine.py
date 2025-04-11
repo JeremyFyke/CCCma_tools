@@ -114,6 +114,13 @@ class Machine(BaseModel, validate_assignment=True):
 
         return data
 
+    def validate_compiler(self, compiler_name: str):
+        """Ensure the selected compiler is in the supported_compilers list."""
+        if compiler_name not in self.supported_compilers:
+            raise ValueError(
+                f"Compiler '{compiler_name}' is not supported by machine '{self.name}'."
+            )
+
     def get_default_sequencer(self) -> str:
         """Retrieve the default compiler from the machine configuration"""
         return self.sequencers[0]
