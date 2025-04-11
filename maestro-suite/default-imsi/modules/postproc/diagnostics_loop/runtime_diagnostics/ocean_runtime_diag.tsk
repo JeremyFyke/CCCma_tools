@@ -3,9 +3,6 @@
 if (( with_rtd_nemo == 1 )); then
     year=$(pad_integer $job_stop_year 4)
     mon=$(pad_integer $job_stop_month 2)
-    #start_rtdiag_array=(${start_rtdiag//:/ })
-    #year_rtdiag_start=${start_rtdiag_array[0]:-1}
-    #month_rtdiag_start=${start_rtdiag_array[1]:-1}
     nemo_rtd_mons=$( echo $months_gs | tr ',' ' ' | xargs printf "%02d ")
 
     #~~~~~~~~~~~~~~~~~~~~~

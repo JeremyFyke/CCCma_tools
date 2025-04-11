@@ -1,0 +1,6 @@
+- runid: run-01-yaml-table
+  model: canesm51_p1
+
+- runid: run-02-yaml-table
+  model: canam51_p1
+  exp: cmip6-amip

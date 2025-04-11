@@ -4,7 +4,7 @@ if (( with_rbld_nemo == 1 )); then
     #~~~~~~~~~~~~~~~~~~~~~~
     # Set static variables
     #~~~~~~~~~~~~~~~~~~~~~~
-    months_gcm=${months_run} # defines how big the model chunk size was
+    months_gcm=${MODEL_INTERNAL_CHUNK_SIZE_MONTHS} # defines how big the model chunk size was
 
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # Check if we need to rebuild the initial restart files
@@ -15,7 +15,7 @@ if (( with_rbld_nemo == 1 )); then
         echo "Rebuilding ocean tiles from the initial restart"
         (
             canesm_nemo_rbld_save_hist=${canesm_nemo_rbld1st_save_hist};    \
-            mon=$(( run_start_month - months_gcm + 12 ));                   \
+            mon=$(( run_start_month - MODEL_INTERNAL_CHUNK_SIZE_MONTHS + 12 ));    \
             year=$(( run_start_year - 1 ));                                 \
             mon=$(pad_integer $mon 2);                                      \
             year=$(pad_integer $year 4);                                    \
@@ -29,7 +29,7 @@ if (( with_rbld_nemo == 1 )); then
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # Note:
     #   - we need to run the repacking for each model chunk
-    num_model_chunks_per_post_proc=$(( POSTPROC_CHUNK_SIZE / months_gcm ))
+    num_model_chunks_per_post_proc=$(( POSTPROC_CHUNK_SIZE_MONTHS / months_gcm ))
     int_year=${job_start_year}
     for n in $(seq ${num_model_chunks_per_post_proc}); do
         int_mon=$(( (n-1) * months_gcm + job_start_month ))

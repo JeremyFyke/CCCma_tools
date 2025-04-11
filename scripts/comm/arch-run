@@ -31,6 +31,13 @@ import getpass
 import datetime
 import tarfile
 
+def call_hpcarchive(hpcarch_cmd):
+    prc         = sp.Popen(hpcarch_cmd,stdout=sp.PIPE,stderr=sp.PIPE)
+    tmp_otp,err = prc.communicate()
+    tmp_otp = tmp_otp.decode('ascii')
+
+    return prc, tmp_otp, err
+
 def get_writeable_projects():
     """
         Get list of writeable hpcarchive projects for the current user.
@@ -40,8 +47,8 @@ def get_writeable_projects():
             projects : list of str
                 List of writeable projects.
     """
-    proc        = sp.Popen(['hpcarchive','-w'],stdout=sp.PIPE,stderr=sp.PIPE)
-    output,err  = proc.communicate()
+    hpcarch_cmd = ['hpcarchive','-w']
+    proc, output, err = call_hpcarchive(hpcarch_cmd)
     projects    = [ proj.strip() for proj in output.split('-')[1:] ] 
     return projects
 
@@ -69,9 +76,9 @@ def process_args(raw_args):
     args = { 'runid' : raw_args.RUNID, 'extract' : raw_args.extract }
 
     # Check that the user has access to hpcarchive
-    cmd         = ['which','hpcarchive']
-    proc        = sp.Popen(cmd,stdout=sp.PIPE,stderr=sp.PIPE)
-    output,err  = proc.communicate()
+    hpcarch_cmd = ['which','hpcarchive']
+    proc, output, err = call_hpcarchive(hpcarch_cmd)
+
     if not proc.returncode == 0:
         print("hpcarchive not accessible! Aborting ...",file=sys.stderr)
         sys.exit(1)
@@ -80,6 +87,8 @@ def process_args(raw_args):
     # set arguments
     #==============
     args['delete'] = raw_args.delete
+
+    args['store_data'] = raw_args.store_data
 
     # archive project
     args['archproj'] = raw_args.archproj
@@ -138,9 +147,9 @@ def check_archive_args(args):
 
     # check if the given archive name already exists
     hpcarch_cmd = "hpcarchive -Lj -p {0} -c {1}".format(args['archproj'],args['archname']).split()
-    prc         = sp.Popen(hpcarch_cmd,stdout=sp.PIPE,stderr=sp.PIPE)
-    tmp_otp,err = prc.communicate()
-    if not prc.returncode == 0:
+    proc, tmp_otp, err = call_hpcarchive(hpcarch_cmd)
+
+    if not proc.returncode == 0:
         print("An error occurred while inspecting archive names!",file=sys.stderr)
         print("hpcarchive error:",file=sys.stderr)
         print(err,file=sys.stderr)
@@ -190,9 +199,9 @@ def check_extract_args(args):
 
     # check if archive exists, and if multiple do, pick most recent
     hpcarch_cmd = "hpcarchive -Lxj -p {0} -c ^{1}$".format(args['archproj'],args['archname']).split()
-    prc         = sp.Popen(hpcarch_cmd,stdout=sp.PIPE,stderr=sp.PIPE)
-    tmp_otp,err = prc.communicate()
-    if not prc.returncode == 0:
+    proc, tmp_otp, err = call_hpcarchive(hpcarch_cmd)
+
+    if not proc.returncode == 0:
         print("A problem occured when searching for archives in hpcarchive")
         print("hpcarchive output:")
         print(err)
@@ -299,7 +308,14 @@ def pad_archive_files(files, minimum_mb=600.0, pad_fname='PAD_FILE'):
         print("No padding required. Minimum size met.")
     return files
 
-def archive_rundirs(runid, setup_dir, archname, archproj, delete=False, pad_fname='PAD_FILE'):
+
+def save_data_files(runid):
+    runpath_root = os.environ["RUNPATH_ROOT"]
+    user = os.getlogin()
+    data_dir = f"{runpath_root}/users/{user}/canesm_runs/{runid}/"
+    return data_dir
+
+def archive_rundirs(runid, setup_dir, archname, archproj, delete=False, store_data=False, pad_fname='PAD_FILE'):
     """ 
         Archive the given setup directory, and its associated source/code directory, deleting
         the archived directories once completed, if desired.
@@ -323,7 +339,6 @@ def archive_rundirs(runid, setup_dir, archname, archproj, delete=False, pad_fnam
     """
     # get location of code/source directory
     ccrnsrc_dir = get_ccrnsrc(setup_dir)
-    run_src_dir = os.path.dirname(ccrnsrc_dir)
 
     # tar up setup and source/code directories
     setup_tarf  = "{0}-setup.tar".format(runid)
@@ -331,20 +346,40 @@ def archive_rundirs(runid, setup_dir, archname, archproj, delete=False, pad_fnam
     with closing(tarfile.open(setup_tarf,"w")) as tar:
         tar.add(setup_dir, arcname=os.path.basename(setup_dir))
     with closing(tarfile.open(source_tarf,"w")) as tar:
-        tar.add(run_src_dir, arcname=os.path.basename(run_src_dir))
-    
+        tar.add(ccrnsrc_dir, arcname=os.path.basename(ccrnsrc_dir))
+
     # check size of tar files and pad archive files if necessary
+    if store_data:
+        print("store data as well")
+        data_dir = save_data_files(runid)
+        data_tarf = "{0}-data.tar".format(runid)
+        with closing(tarfile.open(data_tarf,"w")) as tar:
+            tar.add(data_dir, arcname=os.path.basename(data_dir))
+        files = [ data_tarf ]
+        files = pad_archive_files(files,pad_fname=pad_fname) 
+        data_archname = f"{archname}_data"
+        hpcarch_cmd = ["hpcarchive","-a"] + files + ["-p",archproj,"-c",data_archname]
+        proc, tmp_otp, err = call_hpcarchive(hpcarch_cmd)
+
+        for f in files: os.remove(f)
+        if not proc.returncode == 0:
+            print("A problem occured when trying to archive the data directories")
+            print("hpcarhive error:")
+            print(err)
+            sys.exit(1)
+        else:
+            print("Successfully archived data directories for {0} in archive {1}".format(runid,data_archname))
+
     files = [ setup_tarf, source_tarf ]
     files = pad_archive_files(files,pad_fname=pad_fname) 
 
     # archive on hpcarchive
     hpcarch_cmd = ["hpcarchive","-a"] + files + ["-p",archproj,"-c",archname]
-    prc         = sp.Popen(hpcarch_cmd,stdout=sp.PIPE,stderr=sp.PIPE)
-    tmp_otp,err = prc.communicate()
-    
+    proc, tmp_otp, err = call_hpcarchive(hpcarch_cmd)
+
     # clean temporary files and then check return status
     for f in files: os.remove(f)
-    if not prc.returncode == 0:
+    if not proc.returncode == 0:
         print("A problem occured when trying to archive the run directories")
         print("hpcarhive error:")
         print(err)
@@ -355,9 +390,12 @@ def archive_rundirs(runid, setup_dir, archname, archproj, delete=False, pad_fnam
     # removed run directories if desired
     if delete:
         shutil.rmtree(setup_dir)
-        shutil.rmtree(run_src_dir)
+        shutil.rmtree(ccrnsrc_dir)
+        if store_data:
+            data_dir = save_data_files(runid)
+            shutil.rmtree(data_dir)
 
-def extract_rundirs(runid, setup_dir, archname, archproj, pad_fname='PAD_FILE'):
+def extract_rundirs(runid, setup_dir, archname, archproj, store_data=False, pad_fname='PAD_FILE'):
     """
        Extract the given run directory archive, and restoring the setup directory to the 
        desired location, sending the source/code directory to its original location, and
@@ -385,10 +423,9 @@ def extract_rundirs(runid, setup_dir, archname, archproj, pad_fname='PAD_FILE'):
 
     # extract contents of archname into scratch space
     hpcarch_cmd = "hpcarchive -r . -c {0} -p {1}".format(archname,archproj).split()
-    prc         = sp.Popen(hpcarch_cmd,stdout=sp.PIPE,stderr=sp.PIPE)
-    tmp_otp,err = prc.communicate()
-    
-    if not prc.returncode == 0:
+    proc, tmp_otp, err = call_hpcarchive(hpcarch_cmd)
+
+    if not proc.returncode == 0:
         print("A problem occured when trying to extract {0} from {1}".format(archname,archproj),file=sys.stderr)
         print(err,file=sys.stderr)
         sys.exit(1)
@@ -406,7 +443,15 @@ def extract_rundirs(runid, setup_dir, archname, archproj, pad_fname='PAD_FILE'):
     # get name of extracted directory and extract the CCRNSRC location
     extrct_setup_dir = [ d for d in os.listdir('.') if d not in filelist ][0]
     ccrnsrc_dir = get_ccrnsrc(extrct_setup_dir)
-    run_src_dir = os.path.dirname(ccrnsrc_dir)
+    old_runid = ccrnsrc_dir.split('/')[-1]
+    if old_runid != runid:
+        print("Warning: You have changed the runid for this run! It will NOT function as a run")
+        print(f"The old runid was {old_runid}. The new runid is {runid}")
+        user_input = input("Would you like to change the runid back to the orignal one? (y/n) ").strip().lower()
+        if user_input == "y":
+            runid = old_runid
+            setup_dir = os.path.join(os.path.dirname(setup_dir), runid)            
+    run_src_dir = f"{os.path.dirname(ccrnsrc_dir)}/{runid}"
 
     # move the extracted setup directory to the desired location
     try:
@@ -439,7 +484,43 @@ def extract_rundirs(runid, setup_dir, archname, archproj, pad_fname='PAD_FILE'):
     os.chdir(cwd)
     shutil.rmtree(tmpdir)
 
-    print("Archive extracted : Check that WRK_DIR in the environment setup file is as expected! ")
+    print("Setup archive extracted : Check that WRK_DIR in the environment setup file is as expected! ")
+
+    if store_data:
+        print("Extracting data...")
+        data_archname = f"{archname}_data"
+        hpcarch_cmd = "hpcarchive -r . -c {0} -p {1}".format(data_archname,archproj).split()
+        proc, tmp_otp, err = call_hpcarchive(hpcarch_cmd)
+        if not proc.returncode == 0:
+            print("A problem occured when trying to extract {0} from {1}".format(data_archname,archproj),file=sys.stderr)
+            print(err,file=sys.stderr)
+            sys.exit(1)
+        else:
+            print("{0} extracted".format(data_archname))
+        filelist = os.listdir('.')
+        try:
+            data_tarf = glob.glob("*-data.tar")[0]
+        except:
+            print("Failed to find data archived", file=sys.stderr)
+            print("This archived run does not include the data...", file=sys.stderr)
+            print(traceback.format_exc(),file=sys.stderr)
+            sys.exit(1)
+        with closing(tarfile.open(data_tarf,"r")) as f:
+            f.extractall()
+        data_dir = save_data_files(runid)
+        os.makedirs(data_dir)
+        extrct_data_dirs = [ d for d in os.listdir('.') if d not in filelist ]
+
+        try:
+            for extrct_data_dir in extrct_data_dirs:
+                shutil.move(extrct_data_dir, data_dir)
+            print("Data directory extracted to {0}".format(data_dir))
+        except OSError:
+            print("Failed to move the extracted setup directory to your specified location",file=sys.stderr)
+            print("This is likely because the directory already exists...",file=sys.stderr)
+            print(traceback.format_exc(),file=sys.stderr)
+            sys.exit(1)
+        os.remove(data_tarf)
 
 if __name__ == '__main__':
 
@@ -449,14 +530,16 @@ if __name__ == '__main__':
     # Define command line argument parser
     #====================================
     description = ("Either archive to tape, or extract from tape, tar'd setup and source directories"+
-                   " for the given RUNID using hpcarchive.")
+                   " and optionally run data for the given RUNID using hpcarchive.")
     parser = argparse.ArgumentParser(description=description)
     
     # REQUIRED
     parser.add_argument("RUNID", action="store", 
-                help=("The runid defining what dirs are to be extracted or archived. If '--stpdir' isn't used"+
+                help=("The runid defining what dirs are to be extracted or archived. If '--stpdir' isn't used   "+
                       "then {0} will look for, or create, a directory matching given runid in the ".format(scrpt_name)+
-                      "current working directory."))
+                      "current working directory. WARNING: If you are extracting data, and the runid you provide does not match the " 
+                      "original runid, you will get a prompt to change it back to the orignal if you prefer. If you do not " 
+                      "switch back to the orignal runid, this will NOT function as a run."))
 
     # OPTIONAL
     parser.add_argument("--stpdir", metavar="SETUP_DIRECTORY", action="store", default=None,
@@ -468,6 +551,9 @@ if __name__ == '__main__':
     parser.add_argument("-e","--extract",action="store_true",default=False,
                 help=("Instead of trying to archive the run directories for the given runid, extract "+
                       "the setup directory, and restore the source/code directory to its original location."))
+    parser.add_argument("-s", "--store_data", action="store_true", default=False,
+                help=("When archiving and extracting, allows you to store/extract data alongside src and setup. " +
+                      "If run with --delete will also delete data directiory"))
     parser.add_argument("--archproj", metavar="ARCHIVE_PROJECT", action="store", default='crd_cccma',
                 help=("The hpcarchive project to archive to, or containing the desired archive. Defaults to 'crd_cccma' if not given."))
     parser.add_argument("--archname", metavar="ARCHIVE_NAME", action="store", default=None,
@@ -497,4 +583,3 @@ if __name__ == '__main__':
         extract_rundirs(pad_fname=pad_fname, **args)
     else:
         archive_rundirs(pad_fname=pad_fname, **args)
-

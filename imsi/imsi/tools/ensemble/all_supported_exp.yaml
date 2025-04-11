@@ -1,0 +1,49 @@
+prefix: imsi-int
+
+ensemble_level:
+  user: ${oc.env:USER}
+  share_repo: true
+
+member_level:
+  runid: [
+    "${oc.select:prefix}-1pctco2",
+    "${oc.select:prefix}-abrupt-4xco2",
+    "${oc.select:prefix}-amip",
+    "${oc.select:prefix}-historical",
+    "${oc.select:prefix}-omip",
+    "${oc.select:prefix}-picontrol",
+    "${oc.select:prefix}-ssp119",
+    "${oc.select:prefix}-ssp126",
+    "${oc.select:prefix}-ssp245",
+    "${oc.select:prefix}-ssp370",
+    "${oc.select:prefix}-ssp585",
+    "${oc.select:prefix}-core-ny",
+    "${oc.select:prefix}-pifco2",
+    "${oc.select:prefix}-histfco2",
+    "${oc.select:prefix}-ssp585fco2"
+  ]
+  repo: git@gitlab.science.gc.ca:CanESM/CanESM5.git
+  ver: imsi-integration
+  exp: [
+    "cmip6-1pctCO2", "cmip6-abrupt-4xCO2", "cmip6-amip", "cmip6-historical", "cmip6-omip1", "cmip6-piControl", 
+    "cmip6-ssp119", "cmip6-ssp126", "cmip6-ssp245", "cmip6-ssp370", "cmip6-ssp585", "cccma-core-ny",
+    "cmip6-piFreeCO2", "cmip6-histFreeCO2", "cmip6-ssp585FreeCO2"
+  ]
+  model: [
+    "canesm51_p1", "canesm51_p1", "canam51_p1", "canesm51_p1", "cannemo51_p1", "canesm51_p1",
+    "canesm51_p1", "canesm51_p1", "canesm51_p1", "canesm51_p1", "canesm51_p1", "cannemo51_p1",
+    "canesm51_p1", "canesm51_p1", "canesm51_p1"
+  ]
+  sequencing:
+    parameters:
+      run_dates:
+        run_segment_start_time: [
+          "1850", "1850", "2003", "1850", "1700", "6000",
+          "2015", "2015", "2015", "2015", "2015", "1700",
+          "6000", "1850", "2015"
+        ]
+        run_segment_stop_time: [
+          "1851", "1851", "2004", "1851", "1701", "6001",
+          "2016", "2016", "2016", "2016", "2016", "1701",
+          "6001", "1851", "2016"
+        ]

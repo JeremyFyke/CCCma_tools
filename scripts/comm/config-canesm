@@ -112,42 +112,11 @@ function get_canesm_config_params(){
     done
 }
 
-function set_model_variant_settings() {
-    # Set downstream namelist settings for specific model versions/variants
-    case $model_version in
-        5.1)
-            case $model_variant in
-                p1)
-                    : # no additional changes on p1
-                ;;
-                p2)
-                    # Set adjustable canam_settings parameters
-                    ap_uicefac=5688.50406908683
-                    ap_facaut=0.235539137374664
-                    ap_facacc=5.3874285434851
-                    ap_scale_scmbf=0.0493452198378049
-                    ap_weight=0.816532120966597
-                    ap_drngat=0.174833656809892
-                    ap_alf=3970187.0502
-                    ap_taus1=2332.2139267756
-                    ap_ct=0.00115458389456105
-                ;;
-                *)
-                    bail "Invalid model version/variant combo! --> ${model_version}-${model_variant} <-- "
-                ;;
-            esac
-            ;;
-        *)
-            bail "Invalid model version! --> ${model_version} <-- "
-        ;;
-  esac
-}
-
 function determine_modl_dat_to_extract(){
     local modl_dat_to_extract
     case $runmode in
-                    *MAM*) modl_dat_to_extract="modl.dat_MAM" ;;
-                        *) modl_dat_to_extract="modl.dat" ;;
+        *MAM*) modl_dat_to_extract="modl.dat_MAM" ;;
+            *) modl_dat_to_extract="modl.dat" ;;
     esac
 
     # send value back to calling script
@@ -174,6 +143,11 @@ function config_agcm_modl_dat(){
     else
         relax=.false.
     fi
+    if [[ "${agcm32bit}" == "on" ]]; then
+        use_canam_32bit=.true.
+    else
+        use_canam_32bit=.false.
+    fi
 
     mod_nl modl.dat ilev            \
                     levs            \
@@ -185,6 +159,7 @@ function config_agcm_modl_dat(){
                     delt            \
                     ksteps          \
                     agcm_river_routing \
+                    cpl_gtio_l      \
                     biogeochem         \
                     cf_sites           \
                     dynrhs             \
@@ -216,11 +191,14 @@ function config_agcm_canam_settings(){
                              ap_alf \
                              ap_taus1 \
                              ap_ct \
-			     ap_gwd_fcrit \
-			     ap_gwd_gphil \
-                             radforce \
-                             _char_radforce_scenario \
-                             radforce_trop_idx >> ${mod_nl_log_file} 2>&1
+                             ap_deep_conv_scale_cvmc \
+                             ap_deep_conv_lambw \
+                             ap_deep_conv_wmin \
+                             ap_aero_cuscale \
+                             ap_vrtdf_almc_min_land \
+                             ap_vrtdf_almc_min_ocean \
+                             ap_gwd_fcrit \
+                             ap_gwd_gphil >> ${mod_nl_log_file} 2>&1
 
     mod_nl canam_settings    ntld            \
                              ntlk            \
@@ -231,8 +209,7 @@ function config_agcm_canam_settings(){
                              ioztyp          \
                              ioxtyp >> ${mod_nl_log_file} 2>&1
 
-    mod_nl canam_settings nnodex          \
-                          lonsld          \
+    mod_nl canam_settings lonsld          \
                           nlatd           \
                           lond            \
                           lonp            \
@@ -272,12 +249,18 @@ function config_agcm_canam_settings(){
                           ghg_f11_scn_offset  \
                           ghg_f12_scn_offset  \
                           ghg_f113_scn_offset \
-                          ghg_f114_scn_offset >> ${mod_nl_log_file} 2>&1
+                          ghg_f114_scn_offset \
+                          radforce \
+                          _char_radforce_scenario \
+                          radforce_trop_idx >> ${mod_nl_log_file} 2>&1
 
 # Set the runtime model options for changed settings in the verified runmodes
     gas_chem=$gaschem
     mod_nl canam_settings with_solvar     \
                           gas_chem        \
+                          lightning       \
+                          ctem_fire       \
+                          cffeps_plume    \
                           mam             \
                           co2_mult        \
                           co2_1ppy        \
@@ -286,11 +269,51 @@ function config_agcm_canam_settings(){
                           pp_solar_const  \
                           xtrapla1        \
                           xtrapla2        \
+                          aodpth_masked   \
+                          switch_cosp_diag \
+                          switch_pbl_diag \
+                          agcm_classic    \
                           relax_lake      \
-                          cslm_mod        \
-                          with_2022_emissions \
                           specified_co2   \
                           specified_anncycle_co2_lowlev >> ${mod_nl_log_file} 2>&1
+
+# v5.2 release cycle developmental settings. 
+# Note that some of the settings will be removed at the end of the v5.2 release development cycles.
+    mod_nl canam_settings cslm_mod        \
+                          reduced_lake_levels \
+                          with_2022_emissions \
+                          switch_new_lltrans \
+                          use_tke \
+                          _char_scheme_deep_conv \
+                          _char_scheme_shallow_conv \
+                          _char_scheme_rad \
+                          _char_aeromxdata_resoln \
+                          rad_flux_nstrm >> ${mod_nl_log_file} 2>&1
+}
+
+function config_agcm_classic_settings(){
+
+    # Set the runtime options for changed settings in the CLASSIC runmodes.
+
+    mod_nl classic_settings dofire         \
+                            _char_fracSnowParam  \
+                            EcTResistancePart \
+                            turbationON    \
+                            perlayerfireON \
+                            ZSNMIN         \
+                            turbationON    \
+                            transientPOPD  \
+                            fixedYearPOPD  \
+                            PFTCompetition \
+                            inibioclim     \
+                            start_bare     \
+                            Ncycle_on      \
+                            fertilizeron   \
+                            transientFER   \
+                            fixedYearFER   \
+                            depositionon   \
+                            transientDEP   \
+                            fixedYearDEP  >> ${mod_nl_log_file} 2>&1
 }
 
 function get_and_config_agcm_namelists(){
@@ -341,6 +364,9 @@ function get_and_config_agcm_namelists(){
     fi
     if [[ "$namelists_to_extract" == *canam_settings* ]]; then
         config_agcm_canam_settings
+    fi
+    if [[ "$namelists_to_extract" == *classic_settings* ]]; then
+        config_agcm_classic_settings
     fi
 }
 
@@ -501,7 +527,7 @@ function config_nemo_namelist(){
     cn_exp=${RUNID}
     nn_ice=${nemo_nn_ice:=2}
     ln_closea=${nemo_ln_closea:=.true.}
-    nn_fsbc=${nemo_nn_fsbc:=3}
+    nn_fsbc=${nemo_nn_fsbc:=1}
     nn_istate=${nemo_nn_istate:=0}
     ln_meshmask=${nemo_ln_meshmask:=.true.}
     ln_tra_trd=${nemo_ln_tra_trd:=.false.}
@@ -520,14 +546,14 @@ function config_nemo_namelist(){
     # If a DADA run with CanESM outputs as forcing
     if [[ $dada_run == 1 ]] ; then
       # CanESM T and RH is at 2-m, not default 10 m.
-      # Ideally, this would be changed in config-canesm...
+      # Ideally, this would be changed in config-canesm, but place here to avoid a new variable in canesm.cfg?
       if [[ $runmode != *"CanTODS"* ]] || [[ $ctds_dnscl != 0 ]] ; then
         rn_zqt=2.
         mod_nl namelist_cfg rn_zqt >> ${mod_nl_log_file} 2>&1
       fi
     fi
     
-    # Interannual forcing consideration
+    # Forcing consideration
     if [[ $config == "ESM" ]]; then
         nn_cats_cpl=$nemo_nn_cats_cpl;   sn_snd_temp=$nemo_sn_snd_temp;     sn_snd_alb=$nemo_sn_snd_alb
         sn_snd_thick=$nemo_sn_snd_thick; sn_snd_crt=$nemo_sn_snd_crt;       sn_snd_co2=$nemo_sn_snd_co2
@@ -551,6 +577,22 @@ function config_nemo_namelist(){
         sn_prec=$nemo_sn_prec; sn_snow=$nemo_sn_snow 
         sn_slp=$nemo_sn_slp  ; sn_apr=$nemo_sn_apr
         mod_nl namelist_cfg  sn_wndi sn_wndj sn_qsr sn_qlw sn_tair sn_humi sn_prec sn_snow sn_slp sn_apr >> ${mod_nl_log_file} 2>&1
+    elif [[ $config == "AMIP" ]]; then  # Stand alone surface model (SAS) for AMIP run
+        nn_cats_cpl=$nemo_nn_cats_cpl;   sn_snd_temp=$nemo_sn_snd_temp;     sn_snd_alb=$nemo_sn_snd_alb
+        sn_snd_thick=$nemo_sn_snd_thick; sn_snd_crt=$nemo_sn_snd_crt;       sn_snd_co2=$nemo_sn_snd_co2
+        sn_snd_crtw=$nemo_sn_snd_crtw;   sn_snd_ifrac=$nemo_sn_snd_ifrac;   sn_snd_wlev=$nemo_sn_snd_wlev
+        sn_snd_cond=$nemo_sn_snd_cond;   sn_snd_thick1=$nemo_sn_snd_thick1; sn_snd_mpnd=$nemo_sn_snd_mpnd
+        sn_snd_sstfrz=$nemo_sn_snd_sstfrz; sn_snd_ttilyr=$nemo_sn_snd_ttilyr; sn_rcv_w10m=$nemo_sn_rcv_w10m
+        sn_rcv_taumod=$nemo_sn_rcv_taumod; sn_rcv_tau=$nemo_sn_rcv_tau;     sn_rcv_dqnsdt=$nemo_sn_rcv_dqnsdt
+        sn_rcv_qsr=$nemo_sn_rcv_qsr;     sn_rcv_qns=$nemo_sn_rcv_qns;       sn_rcv_emp=$nemo_sn_rcv_emp
+        sn_rcv_rnf=$nemo_sn_rcv_rnf;     sn_rcv_cal=$nemo_sn_rcv_cal;       sn_rcv_co2=$nemo_sn_rcv_co2
+        sn_rcv_mslp=$nemo_sn_rcv_mslp 
+        mod_nl namelist_cfg  \
+            nn_cats_cpl sn_snd_temp sn_snd_alb  sn_snd_thick sn_snd_crt sn_snd_co2 \
+            sn_snd_crtw sn_snd_ifrac sn_snd_wlev sn_snd_cond sn_snd_thick1 sn_snd_mpnd \
+            sn_snd_sstfrz sn_snd_ttilyr sn_rcv_w10m sn_rcv_taumod sn_rcv_tau sn_rcv_dqnsdt \
+            sn_rcv_qsr sn_rcv_qns sn_rcv_emp sn_rcv_rnf sn_rcv_cal sn_rcv_co2 sn_rcv_mslp \
+            >> ${mod_nl_log_file} 2>&1
     fi
 
     if [[ $nemo_ln_rnf == "on" ]]; then
@@ -689,7 +731,7 @@ function get_and_config_nemo_namelists(){
     namelists_to_extract="$@"
     ! is_defined ${_namelist_storage_dir} && bail "The first argument must define the namelist storage directory!"
     ! is_defined ${namelists_to_extract}  && bail "After the first argument, you must provide a space delimited list of namelists!"
-    storage_dir=${_namelist_storage_dir}/OCEAN/${nemo_config}/EXPREF
+    storage_dir=${_namelist_storage_dir}/OCEAN/${CanNEMO_CONFIG}/EXPREF
 
     # get namelists
     for nl_file in $namelists_to_extract; do
@@ -764,6 +806,7 @@ function config_coupler_nl_coupler_par(){
     local use_runoff_spreading
     local balance_hc_watermass
     local use_routehandle_files
+    local cpl_river_route
 
     # match variable in coupler namelist
     env_runid=${RUNID}
@@ -785,9 +828,10 @@ function config_coupler_nl_coupler_par(){
     atm_forcing_from_file=${cancpl_atm_forcing_from_file}
     use_nemo=${cancpl_use_nemo}
     use_routehandle_files=${cancpl_use_routehandle_files}
+    cpl_river_route=${cancpl_river_route}
 
     # determine the ocean dimensions
-    case $nemo_config in
+    case $CanNEMO_CONFIG in
           *ORCA1_*) 
                   { nlon_o=360  ; nlat_o=331  ; nlon_i=360  ; nlat_i=331 ; } ;;
         *_eORCA025_*)
@@ -818,6 +862,7 @@ function config_coupler_nl_coupler_par(){
                            _char_tracer                  \
                            nlon_i                        \
                            nlat_i                        \
+                           cpl_river_route               \
                            nlon_o                        \
                            nlat_o >> ${mod_nl_log_file} 2>&1
 }
@@ -1188,6 +1233,27 @@ function create_data_dirs(){
     fi
 }
 
+function check_runmode_status(){
+    # Check to see if the status is validated, and output warnings/
+    #   prompt for confirmation if not
+    local _runmode=$1
+    local _status=$2
+    local _validated_status="validated"
+    local _user_response
+    if [[ ${_status} != ${_validated_status} ]]; then
+        >&2 echo "Warning! You have selected an unverified runmode --> ${_runmode} <--"
+        >&2 echo "  runmodes should be validated prior to being used for scientific application!"
+        while true; do
+            read -r -p "Do you wish to continue? [yY/nN] " _user_response
+            case ${_user_response} in
+                [yY]) break ;;
+                [nN]) >&2 echo ".. halting.. "; exit 1 ;;
+            esac
+        done
+    fi
+    return 0
+}
+
 function parse_arguments(){
     local var val arg opt
 
@@ -1242,6 +1308,9 @@ source ${shell_params_file}
 # get many useful shell functions
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 
+# check the current runmode's status
+check_runmode_status $runmode $runmode_status
+
 #~~~~~~~~~~~~~~~~~~~~~~~
 # Setup config directory
 #~~~~~~~~~~~~~~~~~~~~~~~
@@ -1270,7 +1339,6 @@ set_simulation_time_vars run_start_time=$run_start_time run_stop_time=$run_stop_
 ln -sfn ${CANESM_SRC_ROOT}/CONFIG/${CONFIG}/cppdefs cppdefs
 
 # get and configure namelists
-[[ "$CONFIG" == "ESM" ]] && set_model_variant_settings # apply model variant settings for coupled runs (i.e. p1/p2)
 namelist_storage_dir=${CANESM_SRC_ROOT}/CONFIG/COMMON/namelists
 
 mkdir -p namelists
@@ -1283,6 +1351,7 @@ case $CONFIG in
         ;;
     "AMIP")
         get_and_config_agcm_namelists $namelist_storage_dir $agcm_namelists
+        get_and_config_nemo_namelists $namelist_storage_dir $nemo_namelists
         get_and_config_coupler_namelists $namelist_storage_dir $coupler_namelists
         ;;
     "OMIP")
@@ -1301,7 +1370,7 @@ popd >> /dev/null
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # set up the data directories
 source config/${compute_system}.compute_system.cfg
-create_data_dirs 
+create_data_dirs
 
 if [[ $SEQUENCER == "MAESTRO" ]]; then
     config-maestro ${SEQ_EXP_HOME} ${WRK_DIR}/config
@@ -1309,5 +1378,5 @@ fi
 
 # if desired, setup conversion tables (netcdf conversion)
 if (( with_netcdf_conv == 1 )); then
-    pop_nc_tables config=${WRK_DIR}/config/canesm-shell-params.sh srcdir=$CCRNSRC
+    pop_nc_tables config=${WRK_DIR}/config/canesm-shell-params.sh srcdir=$CCRNSRC/CanESM
 fi
