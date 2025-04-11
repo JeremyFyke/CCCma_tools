@@ -64,8 +64,8 @@ def summarize_driver_logs(runid,work_dir=os.getcwd(),dlog_prefix='pycmor-driver-
         tabstats = parse_tabstats(tabstats_txt)
 
         # add stats to conversion summary
-        for key,cnt in tabstats.iteritems():
-            if conv_stats.has_key(key):
+        for key,cnt in tabstats.items():
+            if key in conv_stats:
                 conv_stats[key] += cnt
             else:
                 conv_stats[key] = cnt
@@ -88,7 +88,7 @@ def summarize_driver_logs(runid,work_dir=os.getcwd(),dlog_prefix='pycmor-driver-
             
     # error stats
     print("\n\tExceptions/Errors:")
-    for key,cnt in conv_stats.iteritems():
+    for key,cnt in conv_stats.items():
         print('\t\t{:<47} : {}'.format(key,cnt))
     print('\n')
 
@@ -416,7 +416,7 @@ if __name__ == '__main__':
             updates = False
             if delta_dict['all']:
                 updates = True
-                for tbl,var_list in delta_dict['all'].iteritems():
+                for tbl,var_list in delta_dict['all'].items():
                     print("Hash updates in {} for {}\n".format(tbl,runid))
 
                     # if only one table considered, print out updated variables
@@ -429,7 +429,7 @@ if __name__ == '__main__':
             if delta_dict['frozen']:
                 updates = True
                 frozen_updates = True
-                for tbl,var_list in delta_dict['frozen'].iteritems():
+                for tbl,var_list in delta_dict['frozen'].items():
                     print("**************************************")
                     print("WARNING: Frozen hash updates in {} for {}".format(tbl,runid))
                     print("**************************************\n")
