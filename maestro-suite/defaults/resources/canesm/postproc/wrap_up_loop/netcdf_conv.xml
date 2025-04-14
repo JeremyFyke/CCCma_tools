@@ -5,7 +5,7 @@
    -->
     <BATCH
         machine="${FRONTEND}"
-        memory="50G"
+        memory="60G"
         queue="${FRONTEND_DEFAULT_Q}"
         cpu="2"
         wallclock="120"
