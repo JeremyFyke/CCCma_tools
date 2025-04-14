@@ -159,7 +159,6 @@ function config_agcm_modl_dat(){
                     delt            \
                     ksteps          \
                     agcm_river_routing \
-                    cpl_gtio_l      \
                     biogeochem         \
                     cf_sites           \
                     dynrhs             \
@@ -273,6 +272,7 @@ function config_agcm_canam_settings(){
                           switch_cosp_diag \
                           switch_pbl_diag \
                           agcm_classic    \
+                          cpl_gtio_l      \
                           relax_lake      \
                           specified_co2   \
                           specified_anncycle_co2_lowlev >> ${mod_nl_log_file} 2>&1

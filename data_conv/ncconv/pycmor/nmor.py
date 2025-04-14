@@ -20,9 +20,6 @@ import json
 import cftime
 import sys
 
-STR_TYPES = (str,)
-if sys.version_info.major == 2: STR_TYPES += (unicode,)
-
 def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
                  positive='down', user_f='cccma_user_input.json', cmor_logfile=None,
                  cmortables_dir='cmip6-cmor-tables/Tables', project=None,deflate=1):
@@ -67,7 +64,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     }
     # if log file defined and has a unicode string name set into cmor
     if cmor_logfile:
-        if isinstance(cmor_logfile, STR_TYPES):
+        if isinstance(cmor_logfile, str):
             d.update({'logfile' : cmor_logfile})
         else:
             print("cmor log filename must be a unicoded string...")

@@ -121,7 +121,7 @@ EOF
 echo "You should now:"
 echo "  cd $WRK_DIR"
 echo "  source path_export.sh"
-echo "  source activate py2_cmor_v1"
+echo "  source activate py3_cmor_v1"
 echo "and then edit callcp.sh as needed and execute."
 echo "For for further info, see the full documentation:"
 echo "  https://goc-dx.science.gc.ca/~scrd104/documentation/pycmor/"
