@@ -33,14 +33,22 @@ function bail(){
 	exit 1
 }
 
-function is_git_repo(){
+function is_git_repo()(
+    set -e
     local path=$1
-    if [[ "$path" == *".git" ]] || [[ -e $path/.git ]]; then
-        return 1
+    if [[ "$path" == *".git" ]]; then
+        # git url
+        rc=0
+    elif [[ -d $path ]]; then
+        cd $path
+        test=$( git rev-parse >& /dev/null; echo $? )
+        (( test == 0 )) && rc=0 || rc=1
     else
-        return 0
+        rc=1
     fi
-}
+    # 0 = yes, 1 = no
+    return $rc
+)
 
 # fuction to set a temporary git email for commit messages
 function set_git_email(){
@@ -122,15 +130,15 @@ eval ${ncconv_env_setup_command} || bail "The command '${ncconv_env_setup_comman
 EXPTAB_DIR=$(dirname $ncconv_exptab)
 EXPTAB_FILENAME=$(basename $ncconv_exptab)
 
-# test if git repo
-isgit=0
-if  ! is_git_repo $ncconv_exptab_repo; then
-    isgit=1
 fi
+
+
+# test if git repo
+is_git=$( is_git_repo $ncconv_exptab_repo; echo $(( $? ? 0 : 1 )) )
 
 # set up experiment table dir if it doesn't exist yet
 if [[ ! -d $EXPTAB_DIR ]]; then
-    if [ $isgit -eq 1 ]; then
+    if [ $is_git -eq 1 ]; then
         if [[ -z $ncconv_exptab_cmmt ]]; then
             # no requested branch/SHA1
             git clone $ncconv_exptab_repo $EXPTAB_DIR
@@ -258,14 +266,14 @@ fi
 
 # if entry was added or updated, commit change
 if [[ -n $ADDED_OR_UPDATED ]] ; then
-    if [[ $isgit -eq 1 ]]; then
+    if [[ $is_git -eq 1 ]]; then
         # if on master create new branch, commit to current one
         CURRENT_BRANCH=$(get_branch_name $EXPTAB_DIR)
         [[ $CURRENT_BRANCH == "master" ]] && git checkout -b $runid
         # add/commit
         set_git_email
         git add $EXPTAB_FILENAME
-        git commit -m "$ADDED_OR_UPDATED experiment entry for $runid in $EXPTAB_FILENAME"
+        git commit -m " $ADDED_OR_UPDATED experiment entry for $runid in $EXPTAB_FILENAME" -q
     else
         # write log file
         echo "$(date) - $USER - $ADDED_OR_UPDATED experiment entry for $runid in $EXPTAB_FILENAME" >> $EXPTAB_DIR/pop_nc_tables.log
