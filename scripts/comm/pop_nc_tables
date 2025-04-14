@@ -19,6 +19,12 @@ set -e
 #       - the filename is a "template" that is then copied to $ncconv_exptab,
 #       which can then be renamed in the process.
 #       - log file created
+#
+# Note: if ncconv_extab_repo is a git repo and is being cloned or copied into a local
+# git repo (i.e. the parent folder to ncconv_exptab is a git repo), then
+# ncconv_extab_repo's .git folder will be removed and any commits will then be
+# part of the local repo's history.
+#
 
 echo "$(basename $0): running"
 
@@ -130,14 +136,31 @@ eval ${ncconv_env_setup_command} || bail "The command '${ncconv_env_setup_comman
 EXPTAB_DIR=$(dirname $ncconv_exptab)
 EXPTAB_FILENAME=$(basename $ncconv_exptab)
 
+first_pass=0
+if [[ -d $EXPTAB_DIR ]]; then
+    if [[ -e $ncconv_exptab ]]; then
+        # the experiment table ${ncconv_exptab} already exists. information
+        # for the current run ID will be updated. but to overwrite the
+        # contents the user needs to be delete it first and then re-run
+        # this tool (this won't be automatically handled).
+        echo "$(basename $0): Configuring cmorization tables (to overwrite experiment table, delete it first)"
+    else
+        rm -rf $EXPTAB_DIR/*
+        first_pass=1
+    fi
+else
+    mkdir -p $EXPTAB_DIR
+    first_pass=1
 fi
 
 
 # test if git repo
+#   - use ternary to invert the return status
 is_git=$( is_git_repo $ncconv_exptab_repo; echo $(( $? ? 0 : 1 )) )
+in_git=$( is_git_repo $EXPTAB_DIR; echo $(( $? ? 0 : 1 )) )
 
 # set up experiment table dir if it doesn't exist yet
-if [[ ! -d $EXPTAB_DIR ]]; then
+if [ $first_pass -eq 1 ]; then
     if [ $is_git -eq 1 ]; then
         if [[ -z $ncconv_exptab_cmmt ]]; then
             # no requested branch/SHA1
@@ -151,7 +174,6 @@ if [[ ! -d $EXPTAB_DIR ]]; then
             cp -r $ncconv_exptab_repo/* $EXPTAB_DIR
         elif [[ -f $ncconv_exptab_repo ]]; then
             # copy the template file to to dst (and possibly rename)
-            mkdir -p $EXPTAB_DIR
             cp $ncconv_exptab_repo $ncconv_exptab
         else
             bail "$ncconv_exptab_repo is not a valid path"
@@ -160,6 +182,13 @@ if [[ ! -d $EXPTAB_DIR ]]; then
 fi
 cd $EXPTAB_DIR
 
+# to avoid a repo inside a repo: if the dir that the repo was instantiated
+# into is also a git repo, then default to using this repo instead
+# (simply remove the .git folder).
+# the git commands that follow will be part of that parent repo's hist.
+if [[ $in_git -eq 1 && -e $EXPTAB_DIR/.git ]]; then
+    rm -rf $EXPTAB_DIR/.git
+fi
 
 #-----------------------------
 # build experiment table entry
@@ -266,14 +295,14 @@ fi
 
 # if entry was added or updated, commit change
 if [[ -n $ADDED_OR_UPDATED ]] ; then
-    if [[ $is_git -eq 1 ]]; then
+    if [[ $is_git -eq 1 || $in_git -eq 1 ]]; then
         # if on master create new branch, commit to current one
         CURRENT_BRANCH=$(get_branch_name $EXPTAB_DIR)
         [[ $CURRENT_BRANCH == "master" ]] && git checkout -b $runid
         # add/commit
         set_git_email
         git add $EXPTAB_FILENAME
-        git commit -m " $ADDED_OR_UPDATED experiment entry for $runid in $EXPTAB_FILENAME" -q
+        git commit -m "$(basename $0): $ADDED_OR_UPDATED experiment entry for $runid in $EXPTAB_FILENAME" -q
     else
         # write log file
         echo "$(date) - $USER - $ADDED_OR_UPDATED experiment entry for $runid in $EXPTAB_FILENAME" >> $EXPTAB_DIR/pop_nc_tables.log
