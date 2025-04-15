@@ -143,7 +143,7 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, tra
     # 9. call config_hooks:config
     #
     # (constraints checked from configuration)
-    call_hooks(configuration, "config")
+    call_hooks(configuration, "config", force=force)
 
     # 10. cp resolved configuration into /config
     if not first_pass:

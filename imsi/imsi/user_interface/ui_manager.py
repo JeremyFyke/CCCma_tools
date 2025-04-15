@@ -85,7 +85,7 @@ def build_run_config_on_disk(
 
     # Do other config hooks (only if constraints are met as defined in current
     # config, which will be checked via call_hooks)
-    call_hooks(configuration, "post-config")
+    call_hooks(configuration, "post-config", force=force)
 
     if track:
         run_config_path = configuration.get_unique_key_value('run_config_path')
