@@ -2,9 +2,6 @@
 
 if [[ $dada_run == 1 ]] ; then
 
-  # Get some common utilities, including `bail`, `acc_cp` and `mod_nl`
-  . ${CANESM_SRC_ROOT}/CanNEMO/lib/maestro/bin/CanNEMO_shell_functions.sh
-
   # Run the task.
   . ${CANESM_SRC_ROOT}/CanNEMO/lib/dada_run_prep.sh
 
