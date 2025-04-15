@@ -123,4 +123,4 @@ def config_postproc_netcdf_conversion(configuration: Configuration, force=False)
             )
         proc.check_returncode()
     except subprocess.CalledProcessError as e:
-        raise ChildProcessError("Failed call: {cmd}".format(cmd=' '.join(proc.args)))
+        raise ChildProcessError("Failed call: {cmd}\n{err}".format(cmd=' '.join(proc.args), err=proc.stderr))
