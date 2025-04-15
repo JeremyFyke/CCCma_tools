@@ -18,7 +18,7 @@ from imsi.config_manager.config_manager import Configuration
 from imsi.shell_interface.shell_config_parameters import generate_shell_parameters
 from imsi.utils.general import write_shell_script
 
-def config_postproc_netcdf_conversion(configuration: Configuration):
+def config_postproc_netcdf_conversion(configuration: Configuration, force=False):
     """Configuration for netcdf conversion (ncconv) metadata via pop_nc_tables.
 
     While netcdf conversion occurs as a post-processing step, configuring
@@ -96,6 +96,8 @@ def config_postproc_netcdf_conversion(configuration: Configuration):
         k = aliases[k] if k in aliases else k
         ncconv_shell[k] = v
 
+    force_arg = "true" if force else "false"
+
     #--------------------
     # write shell file
     #--------------------
@@ -116,7 +118,9 @@ def config_postproc_netcdf_conversion(configuration: Configuration):
         # pop_nc_tables args:
         #    config  -  config file that containin configuration params (shell)
         #    srcdir  -  source repo location (source code)
-        proc = subprocess.run([pop_nc_tables_exec, f'config={shfile_path}', f'srcdir={SRC_PATH}'])
+        proc = subprocess.run(
+            [pop_nc_tables_exec, f'config={shfile_path}', f'srcdir={SRC_PATH}', f'force={force_arg}']
+            )
         proc.check_returncode()
     except subprocess.CalledProcessError as e:
         raise ChildProcessError("Failed call: {cmd}".format(cmd=' '.join(proc.args)))
