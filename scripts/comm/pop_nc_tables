@@ -6,6 +6,12 @@ set -e
 #   - the CMOR controlled vocabulary files (if necessary)
 #   - the CCCma variable tables (if necessary)
 #
+# usage:
+#    pop_nc_tables config=config_file srcdir=/path/to/src [force=true|false]
+#
+#  force : if not supplied, force=false. this will bypass the interactive prompt
+#      (accepts changes) by forcing the response to "Y"
+#
 # ncconv_exptab_repo can be one of the following:
 #   - a git url
 #       - ncconv_exptab_commit (branch name or SHA1) is optional
@@ -87,6 +93,7 @@ for arg in "$@"; do
             case $var in
                 config) config_file="$val" ;; # file containin configuration params
                 srcdir) source_repo_location="$val" 	   ;; # location of source code
+                 force) force="$val";;      # skip interactive prompt (true|1 or false|0, unset=false)
                      *) bail "Invalid command line arg --> $arg <--" ;;
             esac
             ;;
@@ -95,6 +102,7 @@ for arg in "$@"; do
 done
 [[ -z $config_file ]]           && bail "You must provide a config file! ex: config=/path/to/canesm.cfg"
 [[ -z $source_repo_location ]]  && bail "You must provide a location that contains the run's source repos! ex: srcdir=/path/to/source/repos"
+[[ $force == true || force -eq 1 ]] && force=1 || force=0
 
 #===================
 # Setup environment
@@ -266,7 +274,11 @@ if [[ $runids =~ $RUNID_PAT ]]; then
 
         # don't proceed until valid input is provided
         while true; do
-            read -r -p "??? [Y/N] " RESPONSE
+            if (( force == 1 )); then
+                RESPONSE="Y"
+            else
+                read -r -p "??? [Y/N] " RESPONSE
+            fi
             case $RESPONSE in
                 [yY])
                     # replace OLD_ENTRY with NEW_ENTRY
