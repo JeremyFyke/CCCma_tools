@@ -1,2 +1,0 @@
-#!/bin/bash
-source $CANESM_SRC_ROOT/CCCma_tools/maestro-suite/scripts/clean_maestro_loop_files.sh
