@@ -293,7 +293,7 @@ function ref_env_compile_utils(){
     # compile plotting candiag programs
     #   - Must be done on the front ends to link properly
     _remote_command="source ${_env_setup_file} "
-    _remote_command+="source ${_comp_env_file} "
+    _remote_command+="&& source ${_comp_env_file} "
     _remote_command+="&& cd ${_candiag_build_dir} "
     _remote_command+="&& make plot_pgms COMPILER_TEMPLATE=${_make_template} > ${WRK_DIR}/plot_bin_comp.log 2>&1"
     ssh $FRONTEND "${_remote_command}" >> remote_cmd.log 2>&1

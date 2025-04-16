@@ -16,7 +16,6 @@ use_cftime = True
 
 if use_cdtime:
     import cdtime   
-    #print cdtime.__file__
     method_cdtime = 2
 if use_cftime:
     import cftime
@@ -197,9 +196,7 @@ def get_dpmy(y0, y1, calendar):
     nm = len(dpm)
     dpm.shape = (1,nm)
     dpmy = y*dpm
-    #print dpmy.shape, leap_years
     ind = [m for m,y in enumerate(years) if is_leap_year(y, calendar)]
-    #print years, ind
     for m in ind: dpmy[m][1] += 1 # change Feb from 28 to 29 days
     months = np.arange(nm) + 1  # month numbers (1 = Jan, 2 = Feb, ...)
     a = np.ones(dpmy.shape)
@@ -281,8 +278,6 @@ def date2time(d, d_ref, calendar, t_units='days'):
 
             cdtime.DefaultCalendar = d_cdtime[ calendar ] # this must be set for cdtime to produce the correct results for the given calendar
             
-            #print ' '*100 + '--->', cdtime.DefaultCalendar, d_cdtime
-            
             tc_tar = cdtime.comptime( *tuple([ d_tar[s] for s in date_order ]) )
             tr_tar = tc_tar.torel(t_units)
 
@@ -290,9 +285,6 @@ def date2time(d, d_ref, calendar, t_units='days'):
             tr_ref = tc_ref.torel(t_units)
             
             t_day = tr_tar.value - tr_ref.value
-            
-            #print tc_tar, tc_ref
-            #print tr_tar, tr_ref
     
         elif method_cdtime == 2:
 
@@ -332,19 +324,10 @@ def date2time(d, d_ref, calendar, t_units='days'):
             assert len(ind) == 1
             m = ind[0]
             # te[m] = elapsed time (in days) at the start of the month for this date
-            #print m, years[m], months[m],  date_print(d, return_str=True)
             t_day = te[m] + d['day'] - 1 + d['hour']/hpd + d['minute']/mpd + d['second']/spd
             lt += [t_day]
             
         t_day = lt[0] - lt[1] # time (in days) elapsed since the reference date
-        
-        
-    # if not True:
-    #     print
-    #     print '    calendar:', calendar
-    #     print '    ref date:', date_print(d_ref, return_str=True)
-    #     print ' target date:', date_print(d_tar, return_str=True)
-    #     print 'elapsed time:', t_day
 
     if      t_units in ['days', 'd']: 
         return t_day
@@ -420,17 +403,8 @@ def time2date(t, d_ref, calendar, t_units='days'):
         t_day = float(t_day)
         #y1 = int( np.ceil( t_day/max_dpy ) )
         y1 = int( np.sign(t_day)*np.ceil( abs(t_day)/max_dpy ) )
-        
-        #print t_day, max_dpy
-        #print y0, y1
 
         dpmy, years, months = get_dpmy(d_ref['year'], d_ref['year'] + y1, calendar)
-        
-        # if not True:
-        #     print dpmy
-        #     print years
-        #     print months
-
         
         dpmy   = dpmy.flatten()
         years  = years.flatten()
@@ -450,9 +424,6 @@ def time2date(t, d_ref, calendar, t_units='days'):
         d = d_ref
         t_day_ref = te[m] + d['day'] - 1 + d['hour']/hpd + d['minute']/mpd + d['second']/spd
 
-        #print te
-        #print t_day + t_day_ref
-
         m = np.where( te <= t_day + t_day_ref )[0][-1]
         d_tar['day'], frac_day = np.divmod(t_day + t_day_ref - te[m] + 1, 1)
         
@@ -468,14 +439,6 @@ def time2date(t, d_ref, calendar, t_units='days'):
             d_tar['hour'], ts   = np.divmod( ts, sph )
             d_tar['minute'], ts = np.divmod( ts, spm )
             d_tar['second']     = ts
-
-
-    # if not True:
-    #     print
-    #     print '    calendar:', calendar
-    #     print 'elapsed time:', t_day
-    #     print '    ref date:', date_print(d_ref, return_str=True)
-    #     print ' target date:', date_print(d_tar, return_str=True)
         
     date_check(d_tar)
    
