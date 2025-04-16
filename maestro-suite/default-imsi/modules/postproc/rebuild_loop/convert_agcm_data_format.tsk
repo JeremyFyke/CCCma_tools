@@ -10,8 +10,3 @@ delt=$(get_namelist_var Step_dt ${namelist_file}); export delt
 if (( with_fst2cccma == 1 )); then
     source ${CANESM_SRC_ROOT}/CanAM/scripts/rpnfstd_2_cccma.sh
 fi
-
-#assign some vars to the old names for bw compatibility
-export job_start_date=${job_start_YYYY}-${job_start_MM}-${job_start_DD}
-export POSTPROC_CHUNK_SIZE=$POSTPROC_CHUNK_SIZE_MONTHS
-export months=$MODEL_CHUNK_SIZE_MONTHS
