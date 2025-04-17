@@ -66,7 +66,7 @@ def log_cli(func=None):
             #  - logs aren't written to files when imsi cli commands are invoked
             #    from the wrong location
             force_dirs()     # success -> pwd == work dir
-            cwd = os.getcwd()
+            cwd = Path.cwd()
 
             if args:
                 if isinstance(args[0], click.core.Context):
@@ -91,11 +91,11 @@ def log_cli(func=None):
 
             if track:
                 # log artefacts
-                config_dir = os.path.join(cwd, 'config')
+                config_dir = cwd / 'config'
                 stfile = 'cli_snapshot_state.sh'
-                tracker_script = os.path.join(os.path.dirname(__file__), stfile)
+                tracker_script = Path(__file__).parent / stfile
 
-                if not os.path.exists(tracker_script):
+                if not tracker_script.exists():
                     raise FileNotFoundError(f'ERROR missing snapshot tool: {stfile}')
                 try:
                     proc = subprocess.run([tracker_script] + check_state_on_folders, capture_output=True)
