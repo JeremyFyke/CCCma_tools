@@ -7,15 +7,13 @@ from imsi.user_interface.setup_manager import (
 import imsi.user_interface.ui_manager as uim
 from imsi.utils.general import get_active_venv
 from imsi.utils.git_tools import is_repo_clean, git_add_commit
-from imsi.cli.core_logging import cli_logger_file
+from imsi.cli.core_logging import setup_logger_file, cli_logger_file
 
 import click
 from functools import wraps
-import logging
-from pathlib import Path
-import shutil
-import subprocess
 import os
+from pathlib import Path
+import subprocess
 import sys
 import warnings
 
@@ -45,29 +43,11 @@ def force_dirs(
         )
 
 
-def construct_setup_command(**kwargs):
-    return " ".join([f"--{k}={v}" for k, v in kwargs.items() if v is not None])
-
-
 def log_setup_file(setup_path: Path, args: dict):
-    # Get the root logger and clear any existing handlers
-    logger = logging.getLogger()
-    if logger.hasHandlers():
-        logger.handlers.clear()
-
-    # Reinitialize logging configuration
-    logging.basicConfig(
-        filename=str(setup_path / ".imsi-setup.log"),
-        filemode="a",
-        datefmt="%Y-%m-%d %H:%M",
-        style="{",
-        format="{asctime} - {levelname} - {message}",
-        level=logging.DEBUG,
-    )
-
-    logging.info(f"🚀 IMSI setup for {args['runid']} 🚀")
-    setup_args = construct_setup_command(**args)
-    logging.info(f"Setup command used: \n\t{shutil.which('imsi')} setup {setup_args}")
+    logger = setup_logger_file(setup_path)
+    logger.info(f"🚀 IMSI setup for {args['runid']} 🚀")
+    input_args = ' '.join(sys.argv)
+    logger.info(f"Setup command used:\n{input_args}")
 
 
 def log_cli(func=None):
