@@ -52,8 +52,12 @@ for index in $(seq 1 $inner_loop_count); do
     total_mpi_tasks=0
     if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "AMIP" ]; then
       source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_canam_imsi.sh
+      total_mpi_tasks=$(( total_mpi_tasks + CanAM_MPIPROCS ))
+    fi
+
+    if [ "${model_config}" = "ESM" ] || ([ "${model_config}" = "AMIP" ] && (( USE_SAS == 1 ))); then
       source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_cpl_imsi.sh
-      total_mpi_tasks=$(( total_mpi_tasks + CanAM_MPIPROCS + CanCPL_MPIPROCS ))
+      total_mpi_tasks=$(( total_mpi_tasks + CanCPL_MPIPROCS ))
     fi
 
     if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "OMIP" ] || (( USE_SAS == 1 )); then
@@ -100,8 +104,12 @@ for index in $(seq 1 $inner_loop_count); do
     if (( ${model_status} == 0 )) ; then            
         if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "AMIP" ]; then
           source ${CANESM_SRC_ROOT}/imsi-config/lib/post_canam_imsi.sh
+        fi
+
+        if [ "${model_config}" = "ESM" ] || ([ "${model_config}" = "AMIP" ] && (( USE_SAS == 1 ))); then
           source ${CANESM_SRC_ROOT}/imsi-config/lib/post_cpl_imsi.sh
         fi
+        
         if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "OMIP" ] || (( USE_SAS == 1 )); then
             source ${CANESM_SRC_ROOT}/imsi-config/lib/post_nemo_imsi.sh
         fi
