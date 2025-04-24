@@ -32,8 +32,6 @@ set -e
 # part of the local repo's history.
 #
 
-echo "$(basename $0): running"
-
 #=========================
 # Define useful functions
 #=========================
