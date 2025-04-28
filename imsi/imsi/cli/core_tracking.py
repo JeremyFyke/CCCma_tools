@@ -34,6 +34,8 @@ def _get_logger(logger_name: str=None, path: Path=None, filename: str=None,
     # begins with a period (`.`) (conversely, ensures it is not included
     # if `hidden=False`).
 
+    path = Path(path)
+
     if not path.exists():
         raise FileNotFoundError(f"ERROR: can't write log file to path {path}")
     if not filename.endswith('.log'):
