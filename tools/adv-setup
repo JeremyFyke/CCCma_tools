@@ -332,7 +332,9 @@ function on_exit(){
 
         # clean up if the user wants
         if (( remove_setup_dirs == 1 )); then
-            [[ -d $temp_canesm_clone_location ]] && rm -rf $temp_canesm_clone_location
+            if [[ $fetch_method != "link" ]] && [[ -d $temp_canesm_clone_location ]]; then
+              rm -rf $temp_canesm_clone_location
+            fi
             if [[ -d $WRK_DIR ]] && [[ $(basename $WRK_DIR) == $canesm_runid ]]; then
                  rm -rf $WRK_DIR
             fi
