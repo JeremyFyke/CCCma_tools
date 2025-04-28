@@ -21,6 +21,12 @@ _logger_config = {
         'filename': '.imsi-cli.log',
         'hidden': True,
         'level': logging.INFO
+    },
+    'runtime': {
+        'logger_name': 'imsi-runtime',
+        'filename': '.imsi-cli.log',
+        'hidden': True,
+        'level': logging.INFO
     }
 }
 

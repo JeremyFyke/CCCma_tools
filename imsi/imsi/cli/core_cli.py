@@ -98,6 +98,23 @@ def log_cli(func=None, logger_name='cli'):
     return decorator_func
 
 
+@click.command(help="Log the imsi state.",
+               epilog="Note: this is nominally an imsi utility function.")
+@click.option('-m', '--msg', default=None, required=False,
+              help='Message to include in the log.')
+@click.option('-p', '--path', type=click.Path(exists=True), default='.',
+              required=True,
+              help='Path to run folder.')
+def log_state(msg, path):
+    path = Path(path).resolve()
+    logger = ct.get_imsi_logger('runtime', path)
+    ct.imsi_log_prelude('log-state', logger)
+    ct.imsi_state_snapshot(path, logger=logger)
+    if msg is not None:
+        logger.info(f'MESSAGE: {msg}')
+    ct.imsi_log_postlude('log-state', logger)
+
+
 @click.command()
 @click.option(
     "--runid",

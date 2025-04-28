@@ -18,6 +18,7 @@ from imsi.cli.core_cli import (
     reload,
     set,
     list,
+    log_state,
     save_restarts,
     status
 )
@@ -51,9 +52,8 @@ def cli(ctx, force, log):
     ctx.obj["FORCE"] = force
     ctx.obj["LOG"] = log
 
-
 # add top-level commands
-for command in [setup, config, build, submit, reload, set, list, save_restarts, status]:
+for command in [setup, config, build, submit, reload, set, list, log_state, save_restarts, status]:
     cli.add_command(command)
 
 # add nested groups
