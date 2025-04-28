@@ -31,14 +31,9 @@ def save_setup_configuration(configuration: 'Configuration'):
     By convention the basename of the file is imsi_configuration_{runid}.json
     """
     wrk_dir = configuration.get_unique_key_value("work_dir")
-    run_config_path = configuration.get_unique_key_value("run_config_path")
-    if not os.path.exists(run_config_path):
-        os.makedirs(run_config_path, exist_ok=True)
     runid = configuration.get_unique_key_value("runid")
     config_manager = ConfigManager()
 
     basename = f"imsi_configuration_{runid}.json"
     filepath = os.path.join(wrk_dir, basename)
     config_manager.save_configuration(configuration, filepath=filepath)
-
-    freeze_run_configuration(configuration)

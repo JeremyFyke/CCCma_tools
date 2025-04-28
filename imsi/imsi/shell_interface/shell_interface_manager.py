@@ -30,11 +30,6 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, tra
     run_config_path = configuration.get_unique_key_value('run_config_path')
     work_dir = configuration.get_unique_key_value('work_dir')
 
-    first_pass = False
-    if track:
-        hc = repo_has_commits(run_config_path)
-        first_pass = False if hc else True
-
     # 1. Create config directory structure
     si.shell_interface_utilities.create_config_dirs(run_config_path,
                                                     component_dict.keys(),
@@ -146,12 +141,11 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, tra
     call_hooks(configuration, "config", force=force)
 
     # 10. cp resolved configuration into /config
-    if not first_pass:
-        freeze_run_configuration(configuration)
+    freeze_run_configuration(configuration)
 
     if track:
-        msg = "IMSI: init config" if first_pass else "IMSI: config update"
         # note: pass the path explicitly incase any of the hooks cwd
+        msg = "IMSI: config"
         git_add_commit(path=run_config_path, msg=msg)
 
 
