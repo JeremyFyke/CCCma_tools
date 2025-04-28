@@ -58,13 +58,18 @@ def ensure_git_config(id_as_fallback=True):
     if not git_email.stdout.decode().strip():
         subprocess.run(shlex.split(f'git config user.email {CONTACT_EMAIL_FALLBACK}'))
 
+def git_add_all(path=None):
+    if path is None:
+        path = os.getcwd()
+    subprocess.run(shlex.split('git add -A'), cwd=path)
+
 def git_add_commit(path=None, msg='commit'):
     if path is None:
         path = os.getcwd()
     ensure_git_config()
     clean, _ = is_repo_clean(path)
     if not clean:
-        subprocess.run(shlex.split('git add -A'), cwd=path)
+        git_add_all(path=path)
         subprocess.run(shlex.split(f'git commit -q -m "{msg}"'), cwd=path)
 
 def init_repo(path=None, branch=None):
