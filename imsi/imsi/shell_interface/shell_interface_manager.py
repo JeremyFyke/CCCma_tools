@@ -16,14 +16,11 @@ from imsi.utils.dict_tools import recursive_lookup
 from imsi.utils.git_tools import ensure_git_config, git_add_all, get_head_hash
 from imsi.user_interface.ui_utils import freeze_run_configuration
 
-# Main manager function
 def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, track=True, force=False):
     '''Composition function to manange the build the config directory with appropriately parsed content'''
-    # The arugements should be reevaluated.
 
     # Unpacking for ease of reuse below.
-    # Obviously having to know what these are represent some coupling. Whether it is reducable is always a good question.
-    # Try to use getter/setter implement upstream in the classes
+    # FUTURE reconsider function args and potential coupling
     config_dict = configuration.to_dict()
     component_dict = configuration.get_subconfig('merged_model_experiment')['components']
     sequencing_config = configuration.get_subconfig('sequencing')
@@ -51,12 +48,12 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, tra
         # configuration itself is used in the interfaces. i.e. the Configuration is the SSOT
     shell_config = si.shell_config_parameters.set_shell_config(db.get_config('shell_config'), config_dict)
 
-        # this writes the shell_parameters files
     write_shell_script(os.path.join(run_config_path,'shell_parameters'),
                        si.shell_config_parameters.generate_shell_parameters(shell_config))
 
     #3. Write computational env / compilation files
-        # (to be refactored using common writing functions and to more explicitly specify paths etc)
+    # TODO refactor using common writing functions and to more explicitly
+    # specify paths etc
     machine_comp_env = {configuration.machine.name: configuration.machine.parameters['computational_environment']}
     for k,v in configuration.machine.site.items():
         machine_comp_env[k] = v['computational_environment']
@@ -82,12 +79,9 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, tra
     write_shell_script(os.path.join(run_config_path,'compilation_template'),
                        si.shell_comp_environment.generate_compilation_template(configuration))
 
-    # 4. This does the processing of namelists and cpp files, taking in reference
-    #     versions and modifying them according to changes listed in component_config
-
-        # args passed to be re-evaluated. For example, could extract paths out of config_dict lower down (but more coupling)
-
-        # process namelists/cpp files per component
+    # 4. Process namelists and cpp/compilation files
+    # - take in reference versions ('templates') and modifying them according
+    # to changes listed in component_config
     for component, component_config in component_dict.items():
         si.shell_inputs_outputs.process_model_config_files(component, component_config,
                                                            imsi_config_path, run_config_path,
@@ -105,8 +99,9 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, tra
     si.shell_inputs_outputs.extract_utility_files(files_to_extract, imsi_config_path, work_dir)
 
     # 5. Write shell scripts for use in pre/post ludes
-        # Could split this by component and join with above for loop
-    # Input files (prelude)
+    # FUTURE Could split this by component and join with above for loop
+
+    # input files (prelude)
     write_shell_script(os.path.join(run_config_path,'imsi_get_input_files.sh'),
                        si.shell_inputs_outputs.generate_input_script_content(component_dict, shell_config))
     # directory packing in postlude
@@ -142,9 +137,7 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, tra
                        si.shell_timing_vars.generate_timers_config(run_dates,
                                                                    'postproc_submission_job'))
 
-    #
     # 9. call config_hooks:config
-    #
     # (constraints checked from configuration)
     call_hooks(configuration, "config", force=force)
 
