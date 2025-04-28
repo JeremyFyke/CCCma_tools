@@ -1,11 +1,9 @@
-import imsi
 from imsi.user_interface.setup_manager import (
     setup_run,
     ValidatedSetupOptions,
     InvalidSetupConfig,
 )
 import imsi.user_interface.ui_manager as uim
-from imsi.utils.general import get_active_venv
 from imsi.utils.git_tools import is_repo_clean, git_add_commit
 import imsi.cli.core_tracking as ct
 
@@ -43,7 +41,7 @@ def force_dirs(
         )
 
 
-def log_cli(func=None):
+def log_cli(func=None, logger_name='cli'):
     # decorator for logging imsi cli click commands
     def decorator_func(func):
         # the actual decorator
@@ -52,14 +50,13 @@ def log_cli(func=None):
             # the actual function being wrapped
 
             track = True
-            check_state_on_folders = ['src', 'config']
 
             # hack - required to make sure that:
             #  - this logging isn't possible for all imsi functions (eg setup)
             #  - logs aren't written to files when imsi cli commands are invoked
             #    from the wrong location
             force_dirs()     # success -> pwd == work dir
-            cwd = Path.cwd()
+            path = Path.cwd()
 
             if args:
                 if isinstance(args[0], click.core.Context):
@@ -71,16 +68,9 @@ def log_cli(func=None):
                 # FIXME TODO fallback
                 func_name = func.__name__
 
-            # imsi metadata
-            imsi_meta = f"imsi {imsi.__version__} {imsi.__path__[0]}"
-            imsi_venv = get_active_venv()
-
             # init log
-            cli_logger = ct.cli_logger_file(cwd)
-            cli_logger.info(f'INVOKING {func_name}')
-            cli_logger.info(' '.join(sys.argv))
-            cli_logger.info(imsi_meta)
-            cli_logger.info(f'VIRTUAL_ENV {imsi_venv}')
+            imsi_logger = ct.get_imsi_logger(logger_name, path)
+            ct.imsi_log_prelude(func_name, imsi_logger)
 
             if track:
                 # log artefacts
@@ -101,20 +91,21 @@ def log_cli(func=None):
                 cli_logger.info('IMSI state:{sha1}'.format(sha1=proc.stdout.decode().strip()))
 
                 # force a clean repo for /config
-                clean_config, _ = is_repo_clean(config_dir)
-                if not clean_config:
-                    # always force the config dir to be clean
-                    msg = f"IMSI pre-run commit cli:{func_name}"
-                    git_add_commit(msg=msg, path=config_dir)
-                    cli_logger.info(msg)
+                if logger_name == 'cli':
+                    clean_config, _ = is_repo_clean(config_dir)
+                    if not clean_config:
+                        # always force the config dir to be clean
+                        msg = f"IMSI pre-run commit cli:{func_name}"
+                        git_add_commit(msg=msg, path=config_dir)
+                        imsi_logger.info(msg)
 
             # invoke the wrapped function
             try:
                 result = func(*args, **kwargs)
             except Exception as e:
-                cli_logger.error(f'ERROR {func_name} {type(e).__name__}')
+                imsi_logger.error(f'ERROR {func_name} {type(e).__name__}')
                 raise e
-            cli_logger.info(f'COMPLETED {func_name}')
+            ct.imsi_log_postlude(func_name, imsi_logger)
             return result
         return wrapper_func
     if func:

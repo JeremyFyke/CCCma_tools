@@ -1,6 +1,10 @@
 import logging
 from pathlib import Path
+import subprocess
+import sys
 
+import imsi
+from imsi.utils.general import get_active_venv
 
 
 IMSI_STATEFUL_FOLDERS = ['src', 'config']
@@ -72,6 +76,22 @@ def log_setup_file(setup_path: Path, runid):
     input_args = ' '.join(sys.argv)
     logger.info(f"Setup command used:\n{input_args}")
 
-def cli_logger_file(path):
-    """Return the imsi cli logger"""
-    return _get_logger('imsi-cli', path, '.imsi-cli.log', hidden=True, level=logging.INFO)
+
+def imsi_log_prelude(func_name, logger):
+    """Log header information (imsi metadata) to the `logger` related to
+    running `func_name`. Logging is set to logging.INFO.
+    """
+    imsi_meta = f"imsi {imsi.__version__} {imsi.__path__[0]}"
+    imsi_venv = get_active_venv()
+    logger.info(f'INVOKING {func_name}')
+    logger.info(' '.join(sys.argv))
+    logger.info(imsi_meta)
+    logger.info(f'VIRTUAL_ENV {imsi_venv}')
+
+
+def imsi_log_postlude(func_name, logger):
+    """Log footer information related to running `func_name`.
+    Logging level is set to logging.INFO.
+    """
+    logger.info(f'COMPLETED {func_name}')
+
