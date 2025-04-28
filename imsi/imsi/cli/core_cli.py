@@ -7,7 +7,7 @@ from imsi.user_interface.setup_manager import (
 import imsi.user_interface.ui_manager as uim
 from imsi.utils.general import get_active_venv
 from imsi.utils.git_tools import is_repo_clean, git_add_commit
-from imsi.cli.core_logging import setup_logger_file, cli_logger_file
+from imsi.cli.core_tracking import setup_logger_file, cli_logger_file
 
 import click
 from functools import wraps
