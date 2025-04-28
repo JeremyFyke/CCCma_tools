@@ -5,13 +5,15 @@ In general this means creating a "config" directory with various files that the
 model and downstream utilities ingest, such as namelists, and shell_parameters files.
 '''
 import os
+import shlex
+import subprocess
 
 from imsi import shell_interface as si
 from imsi.config_manager import config_manager as cm
 from imsi.shell_interface.config_hooks_manager import call_hooks
 from imsi.utils.general import write_shell_script
 from imsi.utils.dict_tools import recursive_lookup
-from imsi.utils.git_tools import git_add_commit, repo_has_commits
+from imsi.utils.git_tools import ensure_git_config, git_add_all, get_head_hash
 from imsi.user_interface.ui_utils import freeze_run_configuration
 
 # Main manager function
@@ -35,6 +37,12 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, tra
                                                     component_dict.keys(),
                                                     track=track,
                                                     force=force)
+
+    if track:
+        # a temporary commit, before contents are added to /config
+        git_add_all(path=run_config_path)
+        subprocess.run(shlex.split('git commit -q -m "tmp" --allow-empty'), cwd=run_config_path)
+        base_sha = get_head_hash(run_config_path)
 
     # 2. shell_parameters files
         # Almost certainly should be done in config_manager, not here.
@@ -143,10 +151,16 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, tra
     # 10. cp resolved configuration into /config
     freeze_run_configuration(configuration)
 
+    # finally:
     if track:
+        # create the final commit by resetting to the original hash
+        # and amending *that* commit. this ensures that there is only
+        # a single commit by the end of this function.
         # note: pass the path explicitly incase any of the hooks cwd
-        msg = "IMSI: config"
-        git_add_commit(path=run_config_path, msg=msg)
+        subprocess.run(shlex.split(f'git reset --soft {base_sha}'), cwd=run_config_path)
+        git_add_all(path=run_config_path)
+        ensure_git_config()
+        subprocess.run(shlex.split('git commit -q --amend -m "IMSI: config"'), cwd=run_config_path)
 
 
 if __name__ == '__main__':
