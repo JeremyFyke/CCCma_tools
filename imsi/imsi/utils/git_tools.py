@@ -72,6 +72,13 @@ def git_add_commit(path=None, msg='commit'):
         git_add_all(path=path)
         subprocess.run(shlex.split(f'git commit -q -m "{msg}"'), cwd=path)
 
+def get_head_hash(path=None):
+    if path is None:
+        path = os.getcwd()
+    proc = subprocess.run(shlex.split('git rev-parse HEAD'), cwd=path, capture_output=True)
+    sha = proc.stdout.decode().strip()
+    return sha
+
 def init_repo(path=None, branch=None):
     # It is safe to run git init in a repo that is already initialized
     # so there is no check for this
@@ -93,6 +100,10 @@ def init_repo(path=None, branch=None):
         if (proc_branch.returncode != 0):
             # error = branch doesn't exist yet
             subprocess.run(shlex.split(f'git checkout -b {branch} -q'), cwd=path)
+
+def clear_repo(path):
+    subprocess.run(shlex.split('git rm -rfq .'), cwd=path)
+    subprocess.run(shlex.split('git clean -dfxq'), cwd=path)
 
 def recursive_clone(repo_address, local_name, ver, path=None):
     """
