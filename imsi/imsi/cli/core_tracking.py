@@ -2,7 +2,27 @@ import logging
 from pathlib import Path
 
 
-def _get_logger(logger_name: str, path: Path, filename: str, hidden=True, level=logging.INFO):
+
+IMSI_STATEFUL_FOLDERS = ['src', 'config']
+
+_logger_config = {
+    'setup': {
+        'logger_name': 'imsi-setup',
+        'filename': '.imsi-setup.log',
+        'hidden': True,
+        'level': logging.DEBUG
+    },
+    'cli': {
+        'logger_name': 'imsi-cli',
+        'filename': '.imsi-cli.log',
+        'hidden': True,
+        'level': logging.INFO
+    }
+}
+
+
+def _get_logger(logger_name: str=None, path: Path=None, filename: str=None,
+                hidden=True, level=logging.INFO):
     # Return a logging.Logger with the name `logger_name` set at logging
     # level `level`. The log file will be written to the full path
     # constructed from `path / filename`. The `filename` must end with
@@ -41,6 +61,12 @@ def _get_logger(logger_name: str, path: Path, filename: str, hidden=True, level=
 def setup_logger_file(path: Path):
     """Return the imsi setup logger"""
     return _get_logger('imsi-setup', path, '.imsi-setup.log', hidden=True, level=logging.DEBUG)
+def get_imsi_logger(name, path):
+    """Return an imsi logger of name `name` written to the log file `path`."""
+    logger_settings = _logger_config[name]
+    logger_settings['path'] = path
+    return _get_logger(**logger_settings)
+
 
 
 def cli_logger_file(path):
