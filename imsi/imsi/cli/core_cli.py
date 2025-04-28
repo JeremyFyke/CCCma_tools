@@ -7,7 +7,7 @@ from imsi.user_interface.setup_manager import (
 import imsi.user_interface.ui_manager as uim
 from imsi.utils.general import get_active_venv
 from imsi.utils.git_tools import is_repo_clean, git_add_commit
-from imsi.cli.core_tracking import setup_logger_file, cli_logger_file
+import imsi.cli.core_tracking as ct
 
 import click
 from functools import wraps
@@ -43,13 +43,6 @@ def force_dirs(
         )
 
 
-def log_setup_file(setup_path: Path, args: dict):
-    logger = setup_logger_file(setup_path)
-    logger.info(f"🚀 IMSI setup for {args['runid']} 🚀")
-    input_args = ' '.join(sys.argv)
-    logger.info(f"Setup command used:\n{input_args}")
-
-
 def log_cli(func=None):
     # decorator for logging imsi cli click commands
     def decorator_func(func):
@@ -83,7 +76,7 @@ def log_cli(func=None):
             imsi_venv = get_active_venv()
 
             # init log
-            cli_logger = cli_logger_file(cwd)
+            cli_logger = ct.cli_logger_file(cwd)
             cli_logger.info(f'INVOKING {func_name}')
             cli_logger.info(' '.join(sys.argv))
             cli_logger.info(imsi_meta)
@@ -168,7 +161,7 @@ def setup(ctx, **kwargs):
     setup_run(setup_args, force=ctx.obj["FORCE"])
 
     if ctx.obj["LOG"]:
-        log_setup_file(Path(kwargs["runid"]).resolve(), kwargs)
+        ct.log_setup_file(Path(kwargs["runid"]).resolve(), kwargs['runid'])
 
 
 @click.command(help="Configure a simulation with updated settings.")

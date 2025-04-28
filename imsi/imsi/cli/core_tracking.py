@@ -58,9 +58,6 @@ def _get_logger(logger_name: str=None, path: Path=None, filename: str=None,
     return logger
 
 
-def setup_logger_file(path: Path):
-    """Return the imsi setup logger"""
-    return _get_logger('imsi-setup', path, '.imsi-setup.log', hidden=True, level=logging.DEBUG)
 def get_imsi_logger(name, path):
     """Return an imsi logger of name `name` written to the log file `path`."""
     logger_settings = _logger_config[name]
@@ -68,6 +65,12 @@ def get_imsi_logger(name, path):
     return _get_logger(**logger_settings)
 
 
+def log_setup_file(setup_path: Path, runid):
+    """Log the setup command to the setup log file."""
+    logger = get_imsi_logger('setup', setup_path)
+    logger.info(f"🚀 IMSI setup for {runid} 🚀")
+    input_args = ' '.join(sys.argv)
+    logger.info(f"Setup command used:\n{input_args}")
 
 def cli_logger_file(path):
     """Return the imsi cli logger"""
