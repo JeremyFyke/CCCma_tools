@@ -97,3 +97,46 @@ def imsi_log_postlude(func_name, logger):
     """
     logger.info(f'COMPLETED {func_name}')
 
+
+def imsi_state_snapshot(path, folders=None, logger=None):
+    """Take a snapshot of the imsi state and return the state hash.
+
+    This runs the snapshot tool (cli_snapshot_state.sh) for the `folders`
+    specified under the `path`.
+
+    Parameters:
+        path : path to an imsi run folder
+        folders : folder names (relative to `path`) on which to take the state
+            snapshot. These folders must be git repos. Default list is
+            ['config', 'src'].
+        logger : instance of a Logger.
+
+    Returns:
+        the hash of the imsi state folder
+    """
+
+    if folders is None:
+        folders = IMSI_STATEFUL_FOLDERS
+    elif isinstance(folders, str):
+        folders = [folders]
+
+    tracker_script = Path(__file__).parent / 'cli_snapshot_state.sh'
+    folder_args = [l for s in [['-p', p] for p in folders] for l in s]
+    io_args = ['-i', path, '-o', path]
+
+    if not tracker_script.exists():
+        raise FileNotFoundError(f'ERROR missing snapshot tool: {tracker_script}')
+    try:
+        proc = subprocess.run([str(tracker_script)] + folder_args + io_args, capture_output=True)
+        proc.check_returncode()
+    except subprocess.CalledProcessError as e:
+        if logger:
+            logger.error(f'state snapshot failed')
+            logger.error(f'HALTING')
+        raise ChildProcessError("Failed call: {cmd}\n{err}".format(cmd=' '.join(proc.args), err=proc.stdout.decode())) from e
+
+    state_sha = proc.stdout.decode().strip()
+    if logger:
+        logger.info(f'IMSI state:{state_sha}')
+
+    return state_sha

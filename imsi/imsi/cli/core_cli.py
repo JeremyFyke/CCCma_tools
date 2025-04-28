@@ -73,22 +73,8 @@ def log_cli(func=None, logger_name='cli'):
             ct.imsi_log_prelude(func_name, imsi_logger)
 
             if track:
-                # log artefacts
-                config_dir = cwd / 'config'
-                stfile = 'cli_snapshot_state.sh'
-                tracker_script = Path(__file__).parent / stfile
-
-                if not tracker_script.exists():
-                    raise FileNotFoundError(f'ERROR missing snapshot tool: {stfile}')
-                try:
-                    proc = subprocess.run([tracker_script] + check_state_on_folders, capture_output=True)
-                    proc.check_returncode()
-                except subprocess.CalledProcessError as e:
-                    cli_logger.error(f'state snapshot failed')
-                    cli_logger.error(f'HALT {func_name} not run')
-                    raise ChildProcessError("Failed call: {cmd}\n{err}".format(cmd=' '.join(proc.args), err=proc.stdout.decode())) from e
-
-                cli_logger.info('IMSI state:{sha1}'.format(sha1=proc.stdout.decode().strip()))
+                config_dir = path / 'config'
+                ct.imsi_state_snapshot(path, logger=imsi_logger)
 
                 # force a clean repo for /config
                 if logger_name == 'cli':

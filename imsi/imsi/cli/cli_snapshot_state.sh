@@ -11,6 +11,77 @@
 # NOTE: this is an imsi integrated tool, and assumes certain processes and
 # states of execution upstream.
 #
+set -e
+
+bail() {
+    echo "$(basename $0) ERROR: $*"
+    exit 1
+}
+
+usage () {
+   echo "Usage: $0 -p <rel_path> [-i <run_dir>] [-o <out_dir>]"
+}
+
+help () {
+    usage
+    echo ""
+    echo "Arguments:"
+    echo "     -p <rel_path>"
+    echo "          Relative paths to <run_dir>. Must be git repo."
+    echo "          Multiple paths can be supplied by repeating -p."
+    echo ""
+    echo "Options:"
+    echo "     -i <run_dir>"
+    echo "          Input directory, usually run directory (default pwd)."
+    echo "     -o <out_dir>"
+    echo "          Parent path to where the log artefacts are written"
+    echo "          (as <out_dir>/.imsi/states) (default pwd)."
+    echo "     -h"
+    echo "          Display usage information."
+    echo ""
+}
+
+# defaults / init
+rel_paths=()
+run_dir=$(pwd)
+out_dir=$(pwd)
+
+# note: since this is an integrated imsi tool, pwd is usually the
+# work dir (runid) folder from where the imsi command is issued.
+# this should be left as-is for most applications.
+# other internal imsi tools may call this tool, which then would require
+# setting -i and -o explicitly.
+
+OPTSTRING=":p:i:o:h"
+
+while getopts ${OPTSTRING} opt; do
+    case $opt in
+        p)
+            rel_paths+=("$OPTARG")
+            ;;
+        i)
+            run_dir=${OPTARG}
+            ;;
+        o)
+            out_dir=${OPTARG}
+            ;;
+        h)
+            help
+            exit 0
+            ;;
+        :)
+            echo "Option -$OPTARG requires an argument." >&2
+            usage
+            exit 1
+            ;;
+        \?)
+            echo "Invalid option: -$OPTARG" >&2
+            usage
+            exit 1
+            ;;
+    esac
+done
+shift $((OPTIND-1))
 
 snapshot_git_state() {
     local path
@@ -47,37 +118,27 @@ is_git_repo() {
 }
 
 #======================
-# cli
-#======================
-
-rel_paths=("$@")
-
-[[ -z $rel_paths ]] && echo "$0: missing argument for rel_paths" 1>&2 && exit 1
-
-#======================
 # prep
 #======================
 
-full_paths=( "${rel_paths[@]/#/$PWD/}" )
+[[ -d $run_dir ]] || bail No directory $run_dir
+[[ -d $out_dir ]] || bail No directory $out_dir
+
+full_paths=( "${rel_paths[@]/#/$run_dir/}" )
 
 # validate
-for p in ${full_paths[@]}; do
+for p in "${full_paths[@]}"; do
     if [[ ! -d "${p}" ]]; then
-        echo $p is not a valid directory
-        exit 1
+        bail $p is not a valid directory
     fi
-    rc=$(is_git_repo $p)
+    rc=$(is_git_repo "${p}")
     if [ $rc == 0 ]; then
-        echo $p is not a git repo
-        exit 1
+        bail $p is not a git repo
     fi
 done
 
 # create output folders
-# note: since this is an integrated imsi tool, pwd should already be the
-# work dir (runid) folder from where the imsi command is issued.
-PWD=$(pwd)
-log_dir=$PWD/.imsi/states
+log_dir=$out_dir/.imsi/states
 tmp_dir=$log_dir/tmp_state
 
 mkdir -p $tmp_dir
@@ -97,7 +158,7 @@ for p in ${full_paths[@]}; do
     b=$(basename "$p")
     p_id=$( echo $p | md5sum | cut -c1-7 )
     b_id="${b}_${p_id}"
-    snapshot_git_state $p $b_id $PWD
+    snapshot_git_state $p $b_id $run_dir
 done
 
 # hash the folder of the entire state
