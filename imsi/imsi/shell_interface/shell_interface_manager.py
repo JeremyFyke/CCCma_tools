@@ -13,7 +13,7 @@ from imsi.config_manager import config_manager as cm
 from imsi.shell_interface.config_hooks_manager import call_hooks
 from imsi.utils.general import write_shell_script
 from imsi.utils.dict_tools import recursive_lookup
-from imsi.utils.git_tools import ensure_git_config, git_add_all, get_head_hash
+from imsi.utils.git_tools import ensure_git_config, git_add_all, get_head_hash, repo_has_commits
 from imsi.user_interface.ui_utils import freeze_run_configuration
 
 def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, track=True, force=False):
@@ -37,6 +37,7 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, tra
 
     if track:
         # a temporary commit, before contents are added to /config
+        has_commits = repo_has_commits(path=run_config_path)
         git_add_all(path=run_config_path)
         subprocess.run(shlex.split('git commit -q -m "tmp" --allow-empty'), cwd=run_config_path)
         base_sha = get_head_hash(run_config_path)
@@ -150,11 +151,17 @@ def build_config_dir(db: cm.ConfigDatabase, configuration: cm.Configuration, tra
         # and amending *that* commit. this ensures that there is only
         # a single commit by the end of this function.
         # note: pass the path explicitly incase any of the hooks cwd
-        subprocess.run(shlex.split(f'git reset --soft {base_sha}'), cwd=run_config_path)
+        subprocess.run(shlex.split(f'git reset -q --soft {base_sha}'), cwd=run_config_path)
         git_add_all(path=run_config_path)
         ensure_git_config()
-        subprocess.run(shlex.split('git commit -q --amend -m "IMSI: config"'), cwd=run_config_path)
+        subprocess.run(shlex.split('git commit -q --amend -m "IMSI: config" --allow-empty'), cwd=run_config_path)
 
+        # check if the most recent commit was empty. if so, we want
+        # to revert to prev commit (and only if there is more than one
+        # commit)
+        proc = subprocess.run(shlex.split('git diff-tree --quiet HEAD'), cwd=run_config_path, capture_output=True)
+        if proc.returncode == 0 and has_commits:
+            subprocess.run(shlex.split('git reset -q --hard HEAD~1'), cwd=run_config_path)
 
 if __name__ == '__main__':
     # For testing purposes
