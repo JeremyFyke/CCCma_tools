@@ -3,6 +3,8 @@
 # This is the imsi specific version, and is using many input and features from imsi
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 
+with_venv "$IMSI_VENV" imsi log-state -m "$(basename "${BASH_SOURCE[0]}") : start=${job_start_date} stop=${job_stop_date}" -p ${WRK_DIR}
+
 #assumes an integer ratio below--this should be enforced by imsi
 inner_loop_count=$(( number_of_model_internal_chunks / number_of_model_chunks ))
 
@@ -10,16 +12,16 @@ for index in $(seq 1 $inner_loop_count); do
     with_venv "$IMSI_VENV" imsi chunk-manager create-time-env-file from-index --start-time=$job_start_date --stop-time=$job_stop_date \
                       --chunk-size=$model_internal_chunk_size --loop-index=$index --prefix="inner_loop" --output-file="inner_loop_time_params"
     source inner_loop_time_params
-    
+
     echo "Processing inner loop: $inner_loop_start_date to $inner_loop_stop_date"
-    
+
     # set time params needed for accessing files. Consider replacing with consistent
     # timers (e.g. inner_loop_start). Interface like this maybe should be defined in
     # shell parameters.
-    year=${inner_loop_start_YYYY} 
+    year=${inner_loop_start_YYYY}
 
     # Sourcing this file will populate variables relying on "inner loop" timers, set directly above
-    # Notably $model and $model_rs 
+    # Notably $model and $model_rs
     source ${WRK_DIR}/config/shell_parameters
 
       # remove execution specific files (for internal chunking)
@@ -35,7 +37,7 @@ for index in $(seq 1 $inner_loop_count); do
     # that makes very hard assumptions that were not advertised!
     source ${WRK_DIR}/config/imsi_get_input_files.sh
 
-    # Do model specific preludes 
+    # Do model specific preludes
     total_mpi_tasks=0
     if [ "${model_type}" = "ESM" ] || [ "${model_type}" = "AMIP" ]; then
       source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_canam_imsi.sh
@@ -65,7 +67,7 @@ for index in $(seq 1 $inner_loop_count); do
 
     #  ------------------------------- Concatenate the stdout/stderr file by component
     # NCS: I'm not putting this saving of rank/ocean.output files in here.
-    # Why? If the model crashed, users can/should inspect the tmpdir not RUNPATH. 
+    # Why? If the model crashed, users can/should inspect the tmpdir not RUNPATH.
     # If it did not crash, this is almost certainly never looked at.
     # If something is really needed for posterity, it can/should be put in restarts (as is ocean.output)
     # Also, concatentated files are just brutal to parse. I think this mostly

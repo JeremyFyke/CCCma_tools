@@ -4,12 +4,13 @@ from imsi.user_interface.setup_manager import (
     InvalidSetupConfig,
 )
 import imsi.user_interface.ui_manager as uim
+from imsi.utils.git_tools import is_repo_clean, git_add_commit
+import imsi.cli.core_tracking as ct
 
 import click
-import logging
-from pathlib import Path
-import shutil
+from functools import wraps
 import os
+from pathlib import Path
 import warnings
 
 
@@ -38,29 +39,80 @@ def force_dirs(
         )
 
 
-def construct_setup_command(**kwargs):
-    return " ".join([f"--{k}={v}" for k, v in kwargs.items() if v is not None])
+def log_cli(func=None, logger_name='cli'):
+    # decorator for logging imsi cli click commands
+    def decorator_func(func):
+        # the actual decorator
+        @wraps(func)
+        def wrapper_func(*args, **kwargs):
+            # the actual function being wrapped
+
+            track = True
+
+            # hack - required to make sure that:
+            #  - this logging isn't possible for all imsi functions (eg setup)
+            #  - logs aren't written to files when imsi cli commands are invoked
+            #    from the wrong location
+            force_dirs()     # success -> pwd == work dir
+            path = Path.cwd()
+
+            if args:
+                if isinstance(args[0], click.core.Context):
+                    # get the cli func name from the context rather than
+                    # func.__name__ (because of how click invokes func names)
+                    ctx = args[0]
+                    func_name = ctx.info_name
+            else:
+                # FIXME TODO fallback
+                func_name = func.__name__
+
+            # init log
+            imsi_logger = ct.get_imsi_logger(logger_name, path)
+            ct.imsi_log_prelude(func_name, imsi_logger)
+
+            if track:
+                config_dir = path / 'config'
+                ct.imsi_state_snapshot(path, logger=imsi_logger)
+
+                # force a clean repo for /config
+                if logger_name == 'cli':
+                    clean_config, _ = is_repo_clean(config_dir)
+                    if not clean_config:
+                        # always force the config dir to be clean
+                        msg = f"IMSI pre-run commit cli:{func_name}"
+                        git_add_commit(msg=msg, path=config_dir)
+                        imsi_logger.info(msg)
+
+            # invoke the wrapped function
+            try:
+                result = func(*args, **kwargs)
+            except Exception as e:
+                imsi_logger.error(f'ERROR {func_name} {type(e).__name__}')
+                raise e
+            ct.imsi_log_postlude(func_name, imsi_logger)
+            return result
+        return wrapper_func
+    if func:
+        # hack to handle decorator without kwargs (style)
+        return decorator_func(func)
+    return decorator_func
 
 
-def log_setup_file(setup_path: Path, args: dict):
-    # Get the root logger and clear any existing handlers
-    logger = logging.getLogger()
-    if logger.hasHandlers():
-        logger.handlers.clear()
-
-    # Reinitialize logging configuration
-    logging.basicConfig(
-        filename=str(setup_path / ".imsi-setup.log"),
-        filemode="a",
-        datefmt="%Y-%m-%d %H:%M",
-        style="{",
-        format="{asctime} - {levelname} - {message}",
-        level=logging.DEBUG,
-    )
-
-    logging.info(f"🚀 IMSI setup for {args['runid']} 🚀")
-    setup_args = construct_setup_command(**args)
-    logging.info(f"Setup command used: \n\t{shutil.which('imsi')} setup {setup_args}")
+@click.command(help="Log the imsi state.",
+               epilog="Note: this is nominally an imsi utility function.")
+@click.option('-m', '--msg', default=None, required=False,
+              help='Message to include in the log.')
+@click.option('-p', '--path', type=click.Path(exists=True), default='.',
+              required=True,
+              help='Path to run folder.')
+def log_state(msg, path):
+    path = Path(path).resolve()
+    logger = ct.get_imsi_logger('runtime', path)
+    ct.imsi_log_prelude('log-state', logger)
+    ct.imsi_state_snapshot(path, logger=logger)
+    if msg is not None:
+        logger.info(f'MESSAGE: {msg}')
+    ct.imsi_log_postlude('log-state', logger)
 
 
 @click.command()
@@ -101,11 +153,12 @@ def setup(ctx, **kwargs):
     setup_run(setup_args, force=ctx.obj["FORCE"])
 
     if ctx.obj["LOG"]:
-        log_setup_file(Path(kwargs["runid"]).resolve(), kwargs)
+        ct.log_setup_file(Path(kwargs["runid"]).resolve(), kwargs['runid'])
 
 
 @click.command(help="Configure a simulation with updated settings.")
 @click.pass_context
+@log_cli
 def config(ctx):
     force_dirs(Path("src"))
     uim.validate_version_reqs()
@@ -117,6 +170,7 @@ def config(ctx):
     help="Reload the imsi configuration from the on-disk repo jsons and update the simulation configuration"
 )
 @click.pass_context
+@log_cli
 def reload(ctx):
     force_dirs(Path("src"))
     uim.validate_version_reqs()
@@ -141,6 +195,7 @@ def reload(ctx):
     help="A series of KEY=VALUE option pairs.",
 )
 @click.pass_context
+@log_cli
 def set(ctx, file, selections, options):
     force_dirs(Path("src"))
     uim.validate_version_reqs()
@@ -185,6 +240,7 @@ def list(ctx, repo, experiments, models, platforms, compilers, options):
     add_help_option=False  # Disable automatic help flag
 )
 @click.argument("args", nargs=-1, type=click.UNPROCESSED)
+@log_cli
 def build(args):
     force_dirs(Path("src"))
     uim.validate_version_reqs()
@@ -193,6 +249,7 @@ def build(args):
 
 
 @click.command(help="Submit a simulation to run")
+@log_cli
 def submit():
     force_dirs(Path("src"))
     uim.validate_version_reqs()
@@ -205,6 +262,7 @@ def submit():
     add_help_option=False  # Disable automatic help flag
 )
 @click.argument("args", nargs=-1, type=click.UNPROCESSED)
+@log_cli
 def save_restarts(args):
     force_dirs(Path("src"))
     uim.validate_version_reqs()

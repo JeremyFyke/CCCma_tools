@@ -19,7 +19,7 @@ def get_active_venv():
         else:
             return None
 
-def write_shell_script(file_path: str, script_content: List[str], mode='a', make_executable=False):
+def write_shell_script(file_path: str, script_content: List[str], mode='w', make_executable=False):
     """Write shell script content to a file."""
     with open(file_path, mode) as f:
         f.write('\n'.join(script_content))
@@ -46,6 +46,28 @@ def delete_or_abort(path):
     else:
         print("Invalid input! Choices are 'a' or 'r'")
         delete_or_abort(path)
+
+
+def yes_or_no(question, compact=True):
+    """Prompts a user if they want to proceed (y) or not (n) given the prompt
+    (the question).
+    """
+    _options = {'n': 'no', 'y': 'yes'}
+    if compact:
+        option_string = '[{}]'.format('/'.join(_options))
+    else:
+        option_string = ' '.join([f'{v} ({k})' for k,v in _options.items()])
+    choice = input(f'{question}: {option_string} ')
+    if choice == "n":
+        print( "Exiting")
+        exit()
+    elif choice == "y":
+        pass
+    else:
+        option_keys = ', '.join([f"'{k}'" for k in _options.keys()])
+        print(f"Invalid input! Choices are: {option_keys}")
+        yes_or_no(question)
+
 
 def _get_memory_unit_factors_to_bytes(base=2):
     # conversion factors for memory unit to bytes

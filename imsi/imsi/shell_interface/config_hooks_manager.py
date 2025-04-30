@@ -21,7 +21,7 @@ def get_hook_config(step):
     except KeyError:
         return {}
 
-def call_hooks(configuration: Configuration, step='config'):
+def call_hooks(configuration: Configuration, step='config', **kwargs):
     """Call all the hooks under the `step` based on current state of `Configuration`.
 
     The values in `Configuration` will be matched against the constraints
@@ -84,4 +84,4 @@ def call_hooks(configuration: Configuration, step='config'):
             # if all constraints are met, then run the hook.
             # *the function is called dynamically*
             hook_fx = getattr(config_hooks_collection, hook['run'])
-            hook_fx(configuration)
+            hook_fx(configuration, **kwargs)

@@ -49,7 +49,7 @@ setup(
     keywords="imsi",
     name="imsi",
     packages=find_packages(include=["imsi", "imsi.*"]),
-    package_data={ "imsi" : ["shell_interface/config_hooks_collection_config.json"] },
+    package_data={ "imsi" : ["shell_interface/config_hooks_collection_config.json", "cli/*.sh"] },
     test_suite="tests",
     extras_require={"tests": test_requires},
     url="",

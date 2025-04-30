@@ -5,22 +5,24 @@ In general this means creating a "config" directory with various files that the
 model and downstream utilities ingest, such as namelists, and shell_parameters files.
 '''
 import os
-import stat
+import shlex
+import subprocess
 
 from imsi import shell_interface as si
 from imsi.config_manager import config_manager as cm
+from imsi.shell_interface.config_hooks_manager import call_hooks
 from imsi.utils.general import write_shell_script
 from imsi.utils.dict_tools import recursive_lookup
-
+from imsi.utils.git_tools import ensure_git_config, git_add_all, get_head_hash
+from imsi.user_interface.ui_utils import freeze_run_configuration
 
 def build_config_dir(
-    db: cm.ConfigDatabase, configuration: cm.Configuration, force=False
+    db: cm.ConfigDatabase, configuration: cm.Configuration, track=True, force=False
 ):
     """Main composition function to manange the build the config directory with appropriately parsed content"""
 
     # Unpacking for ease of reuse below.
-    # Obviously having to know what these are represent some coupling. Whether it is reducable is always a good question.
-    # Try to use getter/setter implement upstream in the classes
+    # FUTURE reconsider function args and potential coupling
     config_dict = configuration.model_dump()
     component_dict = configuration.components.model_dump()
     sequencing_config = configuration.sequencing.model_dump()
@@ -34,6 +36,12 @@ def build_config_dir(
         run_config_path, component_dict.keys(), force=force
     )
 
+    if track:
+        # a temporary commit, before contents are added to /config
+        git_add_all(path=run_config_path)
+        subprocess.run(shlex.split('git commit -q -m "tmp" --allow-empty'), cwd=run_config_path)
+        base_sha = get_head_hash(run_config_path)
+
     # 2. shell_parameters files
     # Almost certainly should be done in config_manager, not here.
     # The fact that the db is used here and not elsewhere indicates this.
@@ -43,26 +51,14 @@ def build_config_dir(
         db.get_config("shell_config"), config_dict
     )
 
-    # this writes the shell_parameters files
     write_shell_script(
         os.path.join(run_config_path, "shell_parameters"),
         si.shell_config_parameters.generate_shell_parameters(shell_config),
     )
 
-    # example of how this could be the end point for imsi and shell utlities could take over
-    # That would be a failure, but is nonetheless possible. In this case, imsi could only be used
-    # to ingest data from jsons and do the basic inheritance, but not really much else.
-    # If nothing else, what this provides is super consistent variable naming in the system
-    # but also of course, the json organization. So even this would be an improvement on
-    # what we have, but would be a bit underwhelming given the potential for embracing
-    # python based utilities that can leverage the power of the data structures more effectively.
-    write_shell_script(
-        os.path.join(run_config_path, "comprehensive_shell_parameter_example"),
-        si.shell_config_parameters.generate_flattened_config(config_dict),
-    )
-
     # 3. Write computational env / compilation files
-    # (to be refactored using common writing functions and to more explicitly specify paths etc)
+    # TODO refactor using common writing functions and to more explicitly
+    # specify paths etc
     machine_comp_env = {
         configuration.machine.name: configuration.machine.computational_environment
     }
@@ -93,12 +89,9 @@ def build_config_dir(
         si.shell_comp_environment.generate_compilation_template(configuration),
     )
 
-    # 4. This does the processing of namelists and cpp files, taking in reference
-    #     versions and modifying them according to changes listed in component_config
-
-    # args passed to be re-evaluated. For example, could extract paths out of config_dict lower down (but more coupling)
-
-    # process namelists/cpp files per component
+    # 4. Process namelists and cpp/compilation files
+    # - take in reference versions ('templates') and modifying them according
+    # to changes listed in component_config
     for component, component_config in component_dict.items():
         si.shell_inputs_outputs.process_model_config_files(
             component,
@@ -131,8 +124,8 @@ def build_config_dir(
     )
 
     # 5. Write shell scripts for use in pre/post ludes
-    # Could split this by component and join with above for loop
-    # Input files (prelude)
+    # FUTURE Could split this by component and join with above for loop
+    # input files (prelude)
     write_shell_script(
         os.path.join(run_config_path, "imsi_get_input_files.sh"),
         si.shell_inputs_outputs.generate_input_script_content(
@@ -159,28 +152,40 @@ def build_config_dir(
 
     # 7. Generate a file with the model run command
     output_path = os.path.join(run_config_path, "imsi-model-run.sh")
-    # V Don't love V
-    run_commands = list(recursive_lookup("model_run_commands", sequencing_config))[0]
-    write_shell_script(output_path, run_commands)
-    st = os.stat(output_path)
-    os.chmod(output_path, st.st_mode | stat.S_IEXEC)
+    run_commands = list(recursive_lookup('model_run_commands', sequencing_config))[0]
+    write_shell_script(output_path, run_commands, make_executable=True)
 
     # 8. Write timing files
     si.shell_timing_vars.validate_timers_config(run_dates)
+    write_shell_script(
+        os.path.join(run_config_path, 'model_submission_job_start-stop_dates'),
+        si.shell_timing_vars.generate_timers_config(run_dates,'model_submission_job')
+        )
 
     write_shell_script(
-        os.path.join(run_config_path, "model_submission_job_start-stop_dates"),
-        si.shell_timing_vars.generate_timers_config(run_dates, "model_submission_job"),
-    )
+        os.path.join(run_config_path, 'model_inner_loop_start-stop_dates'),
+        si.shell_timing_vars.generate_timers_config(run_dates,'model_inner_loop')
+        )
 
     write_shell_script(
-        os.path.join(run_config_path, "model_inner_loop_start-stop_dates"),
-        si.shell_timing_vars.generate_timers_config(run_dates, "model_inner_loop"),
-    )
+        os.path.join(run_config_path, 'postproc_submission_job_start-stop_dates'),
+        si.shell_timing_vars.generate_timers_config(run_dates,'postproc_submission_job')
+        )
 
-    write_shell_script(
-        os.path.join(run_config_path, "postproc_submission_job_start-stop_dates"),
-        si.shell_timing_vars.generate_timers_config(
-            run_dates, "postproc_submission_job"
-        ),
-    )
+    # 9. call config_hooks:config
+    # (constraints checked from configuration)
+    call_hooks(configuration, "config", force=force)
+
+    # 10. cp resolved configuration into /config
+    freeze_run_configuration(configuration)
+
+    # finally:
+    if track:
+        # create the final commit by resetting to the original hash
+        # and amending *that* commit. this ensures that there is only
+        # a single commit by the end of this function.
+        # note: pass the path explicitly incase any of the hooks cwd
+        subprocess.run(shlex.split(f'git reset --soft {base_sha}'), cwd=run_config_path)
+        git_add_all(path=run_config_path)
+        ensure_git_config()
+        subprocess.run(shlex.split('git commit -q --amend -m "IMSI: config"'), cwd=run_config_path)
