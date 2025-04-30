@@ -506,11 +506,13 @@ function config_nemo_namelist_canoe(){
     mod_nl namelist_top_cfg nn_patmint nn_co2int >> ${mod_nl_log_file} 2>&1
 }
 
-function config_nemo_namelist_cfc(){
-    local offset_cfc_year
-    offset_cfc_year=${nemo_offset_cfc_year:=0}
-	mod_nl namelist_cfc_cfg offset_cfc_year >> ${mod_nl_log_file} 2>&1
-}
+# KR - I think obsolete with new setup, but keeping for now (as comment) just in case
+# KR - Apr 30, 2025
+# function config_nemo_namelist_cfc(){
+#    local offset_cfc_year
+#    offset_cfc_year=${nemo_offset_cfc_year:=0}
+#	mod_nl namelist_cfc_cfg offset_cfc_year >> ${mod_nl_log_file} 2>&1
+#}
 
 function config_nemo_namelist_top(){
     ## WARNING : ln_rsttr=always true when it is not the first_run_date (done in "update_nemo_counters")
@@ -526,7 +528,17 @@ function config_nemo_namelist_top(){
         # starting from restart
         ln_rsttr=.true.
     fi
-    mod_nl namelist_top_cfg ln_rsttr _char_cn_trcrst_in _char_cn_trcrst_out >> ${mod_nl_log_file} 2>&1
+    if [[ "$nemo_cfc" == "on" ]]; then 
+        ln_cfc11=.true.
+        ln_cfc12=.true.
+        ln_sf6=.true.
+    else
+        ln_cfc11=.false.
+        ln_cfc12=.false.
+        ln_sf6=.false.
+    fi
+
+    mod_nl namelist_top_cfg ln_rsttr ln_cfc11 ln_cfc12 ln_sf6 _char_cn_trcrst_in _char_cn_trcrst_out >> ${mod_nl_log_file} 2>&1
 }
 
 function config_nemo_namelist_ice(){
