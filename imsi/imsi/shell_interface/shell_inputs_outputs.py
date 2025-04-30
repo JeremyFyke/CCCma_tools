@@ -47,7 +47,7 @@ def process_model_config_files(component: str, component_config: dict,
         target_file_path = os.path.join(config_path, dirname, os.path.basename(file_name))
 
         if file_content:
-            print(f"Updating {file_type}: {file_name}")
+            print(f"Updating {file_type}: {os.path.basename(file_name)}")
             if file_type == 'compilation':
                 process_cpp_file(ref_file_path, target_file_path, file_content)
             elif file_type == 'namelists':
