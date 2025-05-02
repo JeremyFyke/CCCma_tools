@@ -1,5 +1,0 @@
-{
-    "imsi_user_config" : {
-        "description" : "Specifies user defaults that will take precedence. The structure must match other config files to work."
-    }
-}
