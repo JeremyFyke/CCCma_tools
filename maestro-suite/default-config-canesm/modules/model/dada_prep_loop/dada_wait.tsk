@@ -3,16 +3,10 @@
 # to prevent the pre-processing from getting too far ahead of the model
 # and saving a lot of files on disk, simply wait until the model run directory
 # of the previous loop is created
-echo "Loop 1: proceding" > /home/joi000/runs/development/tst.out
 
-if (( dada_prep_loop == 1 )) ; then
-  # Do not wait if loop is 1
-  echo "Loop 1: proceding" > /home/joi000/runs/development/tst.out
-else
+if (( dada_prep_loop > 1 )) ; then
+  # Do not wait if loop 1, otherwise wait until previous model loop completed
   while [[ ! -d ../../../model_loop/model_run+$((dada_prep_loop-1)) ]] ; do
-    echo "Loop $dada_prep_loop: waiting" > /home/joi000/runs/development/tst.out
-    echo $(ls ../../../model_loop/) >> /home/joi000/runs/development/tst.out
     sleep 1m
   done
-  echo "Loop $dada_prep_loop: proceding" > /home/joi000/runs/development/tst.out
 fi
