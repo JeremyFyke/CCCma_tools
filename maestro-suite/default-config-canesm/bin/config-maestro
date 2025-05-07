@@ -475,12 +475,14 @@ def trim_nodes(pattern : str, flow_file : Path):
     module_definition = flow.getroot()
 
     # define the map between tag types and their "name" attribute
-    node_tag2name_map = { "FAMILY"      : "name",
+    node_tag2name_map = { "LOOP"        : "name",
+                          "FAMILY"      : "name",
                           "TASK"        : "name",
                           "SUBMITS"     : "sub_name",
                           "DEPENDS_ON"  : "dep_name" }
 
-    nodes_to_remove = { "FAMILY"        : [],
+    nodes_to_remove = { "LOOP"          : [],
+                        "FAMILY"        : [],
                         "TASK"          : [],
                         "SUBMITS"       : [],
                         "DEPENDS_ON"    : []}
@@ -496,7 +498,7 @@ def trim_nodes(pattern : str, flow_file : Path):
 
     # remove nodes in desired order if any were found
     ordered_nodes_to_remove = nodes_to_remove["DEPENDS_ON"] + nodes_to_remove["SUBMITS"]\
-                                    + nodes_to_remove["TASK"] + nodes_to_remove["FAMILY"]
+                                    + nodes_to_remove["TASK"] + nodes_to_remove["FAMILY"] + nodes_to_remove["LOOP"]
     if ordered_nodes_to_remove:
         for node in ordered_nodes_to_remove:
             # find the parent node for the desired node
