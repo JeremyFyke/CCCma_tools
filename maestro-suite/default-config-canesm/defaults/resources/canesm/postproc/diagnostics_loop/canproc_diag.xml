@@ -4,6 +4,7 @@
        - https://portal.science.gc.ca/confluence/display/HPCSDOCS/ord_soumet+Usage
    -->
     <BATCH
+        catchup="9"
         machine="${FRONTEND}"
         memory="40G"
         queue="${FRONTEND_DEFAULT_Q}"

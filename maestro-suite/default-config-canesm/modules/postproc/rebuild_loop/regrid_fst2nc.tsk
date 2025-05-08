@@ -1,0 +1,4 @@
+#!/bin/bash
+#  Re-grid (for global YY grids) native GEM model output and convert to netCDF
+source ${CANESM_SRC_ROOT}/CanAM/scripts/regrid_fst2nc.sh
+
