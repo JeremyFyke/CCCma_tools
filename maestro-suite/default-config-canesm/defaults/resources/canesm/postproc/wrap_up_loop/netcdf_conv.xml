@@ -3,15 +3,13 @@
        - https://wiki.cmc.ec.gc.ca/wiki/Maestro/sequencer#Batch_System_Resources
        - https://portal.science.gc.ca/confluence/display/HPCSDOCS/ord_soumet+Usage
    -->
-
-    <BATCH  
+    <BATCH
         machine="${FRONTEND}"
-        memory="2G"
+        memory="80G"
         queue="${FRONTEND_DEFAULT_Q}"
-        mpi="1"
+        cpu="2"
         wallclock="120"
-        cpu="80"
         soumet_args="-shell bash"
-        />
+    />
 
 </NODE_RESOURCES>
