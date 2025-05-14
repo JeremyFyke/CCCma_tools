@@ -718,7 +718,8 @@ function get_nemo_xml_files(){
     ! is_defined ${_namelist_storage_dir} && bail "The first argument must define the namelist storage directory!"
     storage_dir=${_namelist_storage_dir}/OCEAN/${CanNEMO_CONFIG}/EXPREF
 
-    for f in $storage_dir/*field* $storage_dir/*file*; do
+    # for f in $storage_dir/*field* $storage_dir/*file*; do
+    for f in $storage_dir/*.xml*; do
         cp "$f" "./$(basename "$f")"
     done
 }
