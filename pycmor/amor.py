@@ -23,6 +23,7 @@ import inspect
 import traceback
 import functools
 import copy
+import gc
 try: 
     import cmor  
     # This is the python interface to the CMOR software, described at
@@ -55,8 +56,6 @@ if CCC_METHOD == 'cccma_py':
         'cccma_py module should be imported from {}'.format(LIB_DIR)
 elif CCC_METHOD == 'ccc':
     import ccc
-    expected_location = os.path.join(os.environ['NCCONV_DIR'], 'pycmor')
-    assert os.path.dirname(ccc.__file__) == expected_location, 'ccc module should be imported from ' + expected_location
 else: 
     raise Exception('Unknown ccc reader: ' + CCC_METHOD)
 
@@ -121,6 +120,7 @@ D_MODEL = {
         'model_start'   : {'year' : 1, 'month' : 1, 'day' : 1},
     }
 }
+
 # CanOE variant uses identical agcm params
 D_MODEL['CanESM5-CanOE'] = D_MODEL['CanESM5']
 
@@ -142,6 +142,16 @@ D_MODEL[model]['resolution']['alevel'] = '''
 #   https://gitlab.science.gc.ca/CanESM/CanESM5/blob/develop_canesm/CONFIG/ESM/model_run_basefile_defaults.cfg
 #   commit: 50eab178e68443717369d7a35315a1006aea79fb
 
+# CanESM5.2 uses CLASSIC. Adjust soil depths
+model = 'CanESM5-2'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-1'])
+D_MODEL[model]['resolution']['sdepth_bnds']=np.array([[0.,0.1],[0.1,0.2],[0.2,0.3],[0.3,0.4],[0.4,0.5],
+       [0.5,0.6],[0.6,0.7],[0.7,0.8],[0.8,0.9],[0.9,1.0],[1.0,1.2],[1.2,1.6],[1.6,2.2],[2.2,3.0],[3.0,4.0],
+       [4.0,7.0],[7.0,12.0],[12.0,22.0],[22.0,42.0],[42.0,62.0]]) # top & bottom of each soil layer
+D_MODEL[model]['resolution']['sdepth']=np.array([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0,
+                                                     1.2, 1.6, 2.2, 3.0, 4.0, 7.0, 12.0, 22.0, 42.0, 62.0]) # layer bottoms
+del model
+
 model = 'CanESM5-GEM'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5'])
 D_MODEL[model]['resolution'].update({
@@ -152,6 +162,24 @@ D_MODEL[model]['resolution'].update({
 })
 
 del model
+
+# CanESM5.3 is the same as CanESM5.2 for now
+model = 'CanESM5-3'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-2'])
+D_MODEL[model]['resolution']['alevel'] = '''
+                h01="-0108"; h02="-0144"; h03="-0190"; h04="-0250"; h05="-0327";
+                h06="-0426"; h07="-0550"; h08="-0708"; h09="-0904"; h10="99115";
+                h11="99145"; h12="99182"; h13="99228"; h14="99283"; h15="   35";
+                h16="   43"; h17="99525"; h18="99637"; h19="99769"; h20="99923";
+                h21="  110"; h22="  131"; h23="  154"; h24="  181"; h25="  211";
+                h26="  245"; h27="  283"; h28="  325"; h29="  370"; h30="  420";
+                h31="  474"; h32="  531"; h33="  592"; h34="  648"; h35="  698";
+                h36="  742"; h37="  780"; h38="  813"; h39="  841"; h40="  865";
+                h41="  885"; h42="  902"; h43="  916"; h44="  930"; h45="  944";
+                h46="  958"; h47="  972"; h48="  986"; h49="  995"; h50="     ";
+            '''
+del model
+
 ###############################################################################
 # Stuff for error logging
 
@@ -288,7 +316,7 @@ def get_hor_grid(model):
         lat_min = -90 + lat_spacing/2
         lat_max = 90 - lat_spacing/2
         n = 1 + (lat_max - lat_min)/lat_spacing
-        lat = np.linspace(lat_min, lat_max, n)
+        lat = np.linspace(lat_min, lat_max, int(n))
         lat_bnds = get_bounds(lat, -90, 90)
 
         # longitude grid
@@ -296,7 +324,7 @@ def get_hor_grid(model):
         lon_min = 0.
         lon_max = 360 - lon_spacing
         n = 1 + (lon_max - lon_min)/lon_spacing
-        lon = np.linspace(lon_min, lon_max, n)
+        lon = np.linspace(lon_min, lon_max, int(n))
         lon_bnds = get_bounds(lon)
 
     elif horizontal_res == 'T63':
@@ -962,7 +990,7 @@ def load_ccc(
     model = d_user_f['source_id'] # e.g. 'CanESM5'
 
     if not production:
-        # A non-official run can have a source_id like CanESM5-${runid}.
+        # A non-official run can have a source_id like CanESM*-${runid}.
         # Examples:
         #   model = 'CanESM5'
         #   model = 'CanESM5-v5.0-pi-glo-spread-01'
@@ -1080,6 +1108,7 @@ def load_ccc(
         msg('\n * Using ccc.read() to open ccc file * \n')
         lr = ccc.read(filepath)
         lv = ccc.variables(lr)
+        del lr
         lv = [ccc.cccvar(v) for v in lv]
 
     else:
@@ -1300,7 +1329,7 @@ def load_ccc(
         # Dimensions are always these in ccc files
         ccc_dims = ['latitude', 'longitude', 'level', 'time']
 
-        ad = np.zeros((nlat, nlon, nlev, ntim))*np.nan
+        ad = np.full((nlat, nlon, nlev, ntim), np.nan, dtype=np.float32)
 
         # Loop over times & levels to fill the array
         for m in range(nlev):
@@ -1409,22 +1438,28 @@ def load_ccc(
                 lt = sorted(lt) 
                 # lt is now sorted by the float values of the levels (g2)
                 ind = [t[2] for t in lt] 
+
                 # The last entry of the tuple is the index of the level in the
                 # data array, so 'ind' now indexes levels in the data array.
                 assert ind == chksme(ind), 'indices cannot be repeated'
                 assert len(ind) == nlev, 'levels are missing from index list'
                 ad = dv['field'] # ad = data array for the current variable
-                b = np.zeros(ad.shape)
-                b.fill(np.nan)
-                g = np.zeros(nlev)
-                g.fill(np.nan)
-                # Loop over ind to put the levels in the correct order
-                for k,m in enumerate(ind):
-                    b[:,:,k,:] = ad[:,:,m,:]
-                    g[k] = lt[k][0]
+                if ind != sorted(ind):
+                    b = np.empty_like(ad)
+                    b[:] = np.nan
+                    g = np.zeros(nlev, dtype=np.float32)
+                    g.fill(np.nan)
+                    # Loop over ind to put the levels in the correct order
+                    for k,m in enumerate(ind):
+                        b[:,:,k,:] = ad[:,:,m,:]
+                        g[k] = lt[k][0]
+                else:
+                    b = ad
+                    g = np.array([lt[k][0] for k in range(nlev)])
                 del ad
+
                 # Ensure all the nan values were overwritten with data
-                assert not any( np.isnan( b.flatten() ) )    
+                assert not np.any(np.isnan(b))
                 assert not any( np.isnan( g ) )
                 # Ensure levels are ordered from highest altitude to lowest
                 # altitude. Since the levels are given as 1000*eta, which
@@ -1950,6 +1985,7 @@ def load_ccc(
     ###########################################################################
     # end of loop over variables in the ccc file
     ###########################################################################
+    del lv
     
     # Dict d_var now holds all variables found in the file. 
     # Each key of dict d_var is a variable.
@@ -1962,7 +1998,9 @@ def load_ccc(
 
     if show_d_var_info:
         show_all_field_info(d_var)
-    
+
+    # collect garbage and return
+    gc.collect()
     return d_var, d_table
 
 ###############################################################################
@@ -2940,7 +2978,7 @@ def agcm_to_cmor(
                     #   assert len(shp) == 4
 
                 # Ensure all nan values were overwritten with data
-                assert not any(np.isnan( b.flatten() ))
+                assert not np.any(np.isnan(b))
                 ad = b
                 # Change units of requested levels back to their original ones
                 gr *= g_conv
@@ -3108,8 +3146,10 @@ def agcm_to_cmor(
     # Create netcdf variable
     varid = cmor.variable(cmorvar, dv['units'], axis_ids, **d)
 
-    # Cast data array as single precision
-    ad = np.array(ad, 'float32')
+    # Cast data array as single precision if needed
+    if ad.dtype != np.float32:
+        ad = ad.astype('float32', copy=False)
+
     # CMOR seems to convert to single precision when it writes the netcdf file.
     # If conversion to single isn't done here then the nc metadata will say:
     #   altered by CMOR: Converted type from \'d\' to \'f\'." ;

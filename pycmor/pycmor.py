@@ -44,6 +44,8 @@ parser.add_argument("-n", "--new_version", type=str, default='',
                         help="Alternate version string to use for retracted variables")
 parser.add_argument("--exptable", type=str, default='cmip6_experiments/cmip6_experiment.txt',
                         help="path to experiment table (Defaults to cmip6_experiments/cmip6_experiment.txt)")
+parser.add_argument('--usertable', type=str, default="cccma_user_table.json", help="Name of the user table file.")
+parser.add_argument('--deflatelevel', type=int, default=1, help="deflatelevel for CMORized netCDF files.")
 parser.add_argument("--prod", action='store_true', default=False, 
                         help=("make pycmor run conversion if 'production' mode. As of 2019-03-04, this only controls the presence "+
                               " a disclaimer in the resulting meta data."))
@@ -86,11 +88,26 @@ print("Beginning conversions on {}".format(" ".join(ctable_list)))
 for tab in ctable_list:
     print("Processing CMOR table: {}".format(tab))
     try: 
-        tu.convert_table(runid=args.runid, cmor_table=tab, project=args.project, chunk=args.chunk, cmorvars=cvars_list, model_hash=model_hash, 
-                            nemo_mesh_mask_file= args.nemo_mesh_file, use_cmorvar_logfile=args.use_cmorvar_logs, 
-                            check_deltas=args.check_deltas, test_compliance=args.test_compliance, production=args.prod,
-                            outpath=args.outpath, default_version=args.default_version, new_version=args.new_version,
-                            no_exclusions=args.no_exclusions,exptable=args.exptable)
+        tu.convert_table(
+            runid=args.runid,
+            cmor_table=tab,
+            project=args.project,
+            chunk=args.chunk,
+            cmorvars=cvars_list,
+            model_hash=model_hash,
+            nemo_mesh_mask_file=args.nemo_mesh_file,
+            use_cmorvar_logfile=args.use_cmorvar_logs,
+            check_deltas=args.check_deltas,
+            test_compliance=args.test_compliance,
+            production=args.prod,
+            outpath=args.outpath,
+            default_version=args.default_version,
+            new_version=args.new_version,
+            no_exclusions=args.no_exclusions,
+            exptable=args.exptable,
+            usertable=args.usertable,
+            deflate=args.deflatelevel
+        )
         print("Completed CMOR table: {}".format(tab))
     except Exception as exc:
         print("Exception occured when converting variable table {} \n Error output:".format(tab)) 

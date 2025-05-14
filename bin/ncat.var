@@ -1,4 +1,4 @@
-#!/bin/ksh -e
+#!/bin/bash
 #
 # Usage: ncat.var runid ctablist varslist ncout
 #
@@ -90,9 +90,15 @@ for ctab in $ctablist; do
         stop_year=${stop_time%m*}
         stop_month=${stop_time#*m}
       fi
+      # pad month integers with leading zeros if only one digit is present
+      [[ ${#start_month} == 1 ]] && start_month=$(printf "%02d" $start_month)
+      [[ ${#stop_month} == 1 ]]  && stop_month=$(printf "%02d" $stop_month)
 
       #check continuity of all qualified files 
-      typeset -Z2 mo1 mo2 dd1 dd2
+      dd2=$(printf "%02d" $dd2)
+      dd1=$(printf "%02d" $dd1)
+      mo2=$(printf "%02d" $mo2)
+      mo1=$(printf "%02d" $mo1)
 
       mo1=$start_month
       if [[ $mo1 -eq 01 ]]; then
@@ -235,7 +241,9 @@ for ctab in $ctablist; do
       fi
           
       ###      #split files (if necessary)
-      ###      typeset -Z4 yr1 yr2 yr3
+      ###      yr3=$(printf "%04d" $yr3)
+      ###      yr2=$(printf "%04d" $yr2)
+      ###      yr1=$(printf "%04d" $yr1)
       ###      yr1=$yrbeg
       ###      while [[ $yr1 -le $yrend ]]; do
       ###        fnamlist=""

@@ -40,47 +40,6 @@ def chksme(x):
     '''
     return [x[m] for m in filter(lambda m: x[m] not in x[:m], range(len(x)))]
 
-# def check_read_args(filepath: str, records: Union[str, int]) -> None:
-#     if not isinstance(filepath, str):
-#         raise ValueError(f'invalid filepath: {filepath}')
-
-#     if records not in ['all', -1] and not isinstance(records, int):
-#         raise ValueError(f'invalid no. of records to read: {records}')
-
-
-# def continue_reading_record(f, records: Union[str, int], n: int) -> bool:
-#     '''
-#     This function simply checks if the read script should continue or stop
-#     '''
-#     end_of_file_reached = f.tell() >= Path(f.name).stat().st_size
-#     read_record_given_records_all = records in ['all', -1] and not end_of_file_reached
-#     read_record_given_records_int = isinstance(records, int) and not read_record_given_records_all and not any([n <= records, end_of_file_reached])
-
-#     return read_record_given_records_int or read_record_given_records_all
-
-
-# def continue_reading(records: Union[str, int], n: int, end_of_file_reached: bool) -> bool:
-#     '''
-#     This function simply checks if the read script should continue or stop
-#     '''
-#     if records in ['all', -1]:
-#         return not end_of_file_reached
-#     else:
-#         return ( n <= records ) and ( not end_of_file_reached )
-
-# def decode_and_strip(a):
-#     '''
-#     Decode the byte string and strip any leading/trailing whitespaces.
-#     '''
-#     if not isinstance(a, (int,float)): 
-#         a = str(a.decode('UTF-8')).strip()
-#     return a
-
-# def conversion_message(message: str, verbose: bool=False) -> None:
-#     if verbose:
-#         print(message)
-
-
 def unpack_ccc_compression(ad: np.ndarray, ibuf: dict, params: dict) -> np.ndarray:
     '''
     This function performs the data expansion from previously compressed ccc data format.
@@ -94,7 +53,7 @@ def unpack_ccc_compression(ad: np.ndarray, ibuf: dict, params: dict) -> np.ndarr
     xMin, xMax = params['xMin'], params['xMax']
     NBITS = 64 / ibuf['PACK']
     XSCAL = (xMax-xMin)/(2.**(NBITS-1))
-    return ad*XSCAL + xMin
+    return (ad*XSCAL + xMin).astype(np.float32)
 
 
 def read(filepath, records='all'):
@@ -231,7 +190,8 @@ def variables(records, arrays=True):
             assert len(v['level,time']) == nrec
             shp = (nlat, nlon, nlev, ntim)
             v['dims'] = ['latitude', 'longitude', 'level', 'time']
-            ad = np.zeros(shp)
+            #ad = np.zeros(shp, dtype=np.float32)
+            ad = np.full(shp, np.nan, dtype=np.float32)
             ad.fill(np.nan)
             v['ibuf'] = {}
             for k, rec in enumerate(v['records']):

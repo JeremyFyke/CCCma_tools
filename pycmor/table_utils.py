@@ -161,11 +161,28 @@ def mkclean_dir(dirpth):
     # make new dir
     os.makedirs(dirpth)
 
-def convert_table(runid, cmor_table, project, chunk, model_hash="Unknown", cmorvars=None, nemo_mesh_mask_file=None,
-                    use_cmorvar_logfile=False, check_deltas=False, test_compliance=False, production=False, outpath='output', 
-                    no_exclusions=False, default_version='version', new_version='updated_version',
-                    retracted_basefile='cmip6_experiments/retracted_vars.json',retracted_addfiles=None,
-                    exptable='cmip6_experiments/cmip6_experiment.txt'):
+def convert_table(
+        runid,
+        cmor_table,
+        project,
+        chunk,
+        model_hash="Unknown",
+        cmorvars=None,
+        nemo_mesh_mask_file=None,
+        use_cmorvar_logfile=False,
+        check_deltas=False,
+        test_compliance=False,
+        production=False,
+        outpath='output', 
+        no_exclusions=False,
+        default_version='version',
+        new_version='updated_version',
+        retracted_basefile='cmip6_experiments/retracted_vars.json',
+        retracted_addfiles=None,
+        exptable='cmip6_experiments/cmip6_experiment.txt',
+        usertable="cccma_user_table.json",
+        deflate=1
+    ):
     """
     Loads the desired CCCCma variable table and loops over the variables, converting 
     them into "CMORized" netcdf files.
@@ -233,6 +250,8 @@ def convert_table(runid, cmor_table, project, chunk, model_hash="Unknown", cmorv
         exptable : str **optional**
             text file containing experiment information. Defaults to
             ``'cmip6_experiments/cmip6_experiment.txt'``.
+        deflate : int **optional**
+            desired deflate level for netCDF file
     """
 
     #=================
@@ -307,7 +326,7 @@ def convert_table(runid, cmor_table, project, chunk, model_hash="Unknown", cmorv
     cccma_table_defaults = os.path.join(project_dir, 'cccma_table_defaults_{project}.json'.format(project=project))
 
     # User table, supplying netcdf global metadata.
-    user_f_template = os.path.join(project_dir, 'cccma_user_input_{}.json'.format(project))
+    user_f_template = os.path.join(project_dir, usertable)
 
     # Location of CV info (used to populate netcdf global metadata).
     CV_dir = project_dir
@@ -688,7 +707,12 @@ def convert_table(runid, cmor_table, project, chunk, model_hash="Unknown", cmorv
             nemo_grid = xr.open_dataset(nemo_mesh_mask_file)
             # Here we don't strip out the last z level because it is necessary to calculate the correct cell bound
             # for the depth cordinate
-            nemo_grid = nmor.strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False)
+            nemo_grid = nmor.strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False,
+                                      xidx = [], 
+                                      yidx = [])
+            #nemo_grid = nmor.strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False,
+             #                         xidx = [0,nemo_grid.dims['x']-1], 
+              #                        yidx = [nemo_grid.dims['y']-1])
 
             try:
                 # Read the dataset
@@ -707,6 +731,7 @@ def convert_table(runid, cmor_table, project, chunk, model_hash="Unknown", cmorv
                                                      cmor_logfile=cmor_logfile,
                                                      cmortables_dir=cmortables_dir,
                                                      project=project,
+                                                     deflate=deflate
                                                     )
 
                 cmor_final_filename = cmor.get_final_filename()
@@ -758,10 +783,16 @@ def convert_table(runid, cmor_table, project, chunk, model_hash="Unknown", cmorv
                         kwargs=d)
                 amor_conversion_process.start()
                 amor_conversion_process.join()
+                if amor_conversion_process.exitcode != 0:
+                    # multiprocess doesn't reliably throw exceptions for all
+                    #   failures (specific example is OOM killers from the system)
+                    raise Exception(f"agcm_to_cmor failed for {var} - exit code {amor_conversion_process.exitcode}")
                 successful_conv     = d_return['success']
                 cmor_final_filename = d_return['cmor_final_filename']
             except Exception as exc:
                 amor_exception_handler(exc, d_return)
+            finally:
+                amor_conversion_process.terminate()
 
             if 'exc_type' in d_return: # indicates an exception occurred
                 #if type(exc) == cmor.CMORError:
@@ -1166,8 +1197,8 @@ def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_templat
     os.chdir(pycmordir)
     pycmor_hsh = subprocess.check_output(['git','rev-parse','HEAD']).strip()
     os.chdir(cwd)
-    user_tab['CCCma_pycmor_hash'] = pycmor_hsh.decode('UTF-8')
-    print("Setting meta-data CCCma_pycmor_hash to {CCCma_pycmor_hash}".format(**user_tab))
+    user_tab['CCCma_pycmor_hash'] = pycmor_hsh
+    print("Setting meta-data CCCma_pycmor_hash to {}".format(pycmor_hsh))
 
     # store out-path and version info
     if isinstance(outpath, str):
