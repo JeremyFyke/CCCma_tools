@@ -833,12 +833,12 @@ function get_and_config_nemo_namelists(){
             continue
         fi
 
-        if [[ $nl_file == "namelist_top" ]] && [[ $nemo_cfc == "on" ]]; then
-            # we actually want to extract namelist_top_cfc and store it as namelist_top
-            nl_file_path="${storage_dir}/namelist_top_cfc"
-        else
-            nl_file_path="${storage_dir}/${nl_file}"
-        fi
+        #if [[ $nl_file == "namelist_top" ]] && [[ $nemo_cfc == "on" ]]; then
+        #    # we actually want to extract namelist_top_cfc and store it as namelist_top
+        #    nl_file_path="${storage_dir}/namelist_top_cfc"
+        #else
+        nl_file_path="${storage_dir}/${nl_file}"
+        #fi
 
         if ! is_file ${nl_file_path}_ref; then #use _ref as reference because _cdf might not exist on purpose
             bail "Failed to extract ${nl_file_path}_ref for the OCEAN! File doesn't exist"
