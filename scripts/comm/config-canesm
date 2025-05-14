@@ -710,6 +710,19 @@ function config_nemo_namelist(){
     mod_nl namelist_cfg ln_rstart nn_date0 ln_tsd_init _char_cn_ocerst_out _char_cn_ocerst_in  >> ${mod_nl_log_file} 2>&1
 }
 
+function get_nemo_xml_files(){
+    local storage_dir
+    local _namelist_storage_dir    # leading underscore to differentiate from variable in main program
+    local xml_file_path
+    _namelist_storage_dir=${1}
+    ! is_defined ${_namelist_storage_dir} && bail "The first argument must define the namelist storage directory!"
+    storage_dir=${_namelist_storage_dir}/OCEAN/${CanNEMO_CONFIG}/EXPREF
+
+    for f in $storage_dir/*field* $storage_dir/*file*; do
+        cp "$f" "./$(basename "$f")"
+    done
+}
+
 function get_and_config_nemo_namelists(){
     local namelists_to_extract
     local nl_file
@@ -772,6 +785,10 @@ function get_and_config_nemo_namelists(){
     if [[ "$namelists_to_extract" == *namelist_canoe* ]]; then
         config_nemo_namelist_canoe
     fi
+
+    # add the file and field values to config folder
+    get_nemo_xml_files $_namelist_storage_dir
+
 }
 
 function config_coupler_nl_coupler_par(){
