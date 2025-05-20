@@ -913,7 +913,6 @@ function config_coupler_nl_coupler_par(){
     yyg_correction_type=${cancpl_yyg_correction_type}
     write_history=${cancpl_write_history}
     cpl_river_route=${cancpl_river_route}
-    cpl_use_initial_conditions=${cancpl_use_initial_conditions}
 
     # determine the ocean dimensions
     case $CanNEMO_CONFIG in
