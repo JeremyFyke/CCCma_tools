@@ -9,6 +9,8 @@ if (( MAESTRO_CLEAN_TMPDIRS == 1 )) && (( loop_index > MAESTRO_CLEANUP_LAG )); t
     # find files
     chunk_to_delete=$(( loop_index - MAESTRO_CLEANUP_LAG ))
     dirs_to_delete=$( find ${SEQ_WORKBASE}${SEQ_CONTAINER} -type d -name "*+${chunk_to_delete}" )
+    SEQ_LISTINGSBASE="${SEQ_WORKBASE%/work/*}/listings/"
+    listings_dirs_to_delete=$( find ${SEQ_LISTINGSBASE} -type f -name "*+${chunk_to_delete}.*" )
 
     # navigate out and delete
     cd $SEQ_EXP_HOME
