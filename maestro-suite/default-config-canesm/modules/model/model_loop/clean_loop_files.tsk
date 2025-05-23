@@ -1,2 +1,3 @@
 #!/bin/bash
+exit 1
 source $CANESM_SRC_ROOT/CCCma_tools/maestro-suite/default-config-canesm/scripts/clean_maestro_loop_files.sh
