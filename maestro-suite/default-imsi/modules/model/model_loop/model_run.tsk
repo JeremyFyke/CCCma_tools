@@ -4,6 +4,8 @@
 set -e
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 
+with_venv "$IMSI_VENV" imsi log-state -m "$(basename "${BASH_SOURCE[0]}") : start=${job_start_date} stop=${job_stop_date}" -p ${WRK_DIR}
+
 #~~~~~~~~~~~~~~~~~~
 # setup directories
 #~~~~~~~~~~~~~~~~~~
