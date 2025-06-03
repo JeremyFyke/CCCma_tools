@@ -18,6 +18,9 @@ if (( with_rtd == 1 )); then
     # Run the rtds!
     #~~~~~~~~~~~~~~~
     source ${CANESM_SRC_ROOT}/CanDIAG/diag4/rtdiag74.sh
+    if [[ "${agcm_classic}" == ".true." ]]; then
+        source ${CANESM_SRC_ROOT}/CanDIAG/diag4/classic-rtd.sh
+    fi
 else
     echo "Skipping AGCM rtds as with_rtd != 1"
 fi
