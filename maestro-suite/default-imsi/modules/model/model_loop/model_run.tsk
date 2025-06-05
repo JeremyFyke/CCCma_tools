@@ -126,8 +126,4 @@ for index in $(seq 1 $inner_loop_count); do
         source ${WRK_DIR}/config/imsi_save_output_files.sh
     fi
 done #END OF INTERNAL LOOP
- 
-#hack for testing
-rank_dir=/space/hall5/sitestore/eccc/crd/ccrn/users/rrd001/rank_files_backup/${runid}/${job_start_year}
-mkdir -p $rank_dir
-cp rank.0.oe $rank_dir
+
