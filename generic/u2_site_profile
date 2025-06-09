@@ -2,7 +2,7 @@
 # u2 specific environment consideration
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # TODO: move this stuff into the CONFIG/PLATFORM directory
-export CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd102/canesm_runs/v5.1.5-0.0.6/CanESM/CanDIAG
+export CANDIAG_REF_PATH=/home/ords/crd/ccrn/scrd102/canesm_runs/v5.1.5-0.0.8/CanESM/CanDIAG
 export CCCMA_CONDA_PATH=/home/ords/crd/ccrn/scrd102/cccma_conda/4.12.0/bin
 export PYCMOR_DEPS="/home/scrd102/canesm_libs/pycmor_deps"
 export RUN_TEMP_FILES_STORAGE_DIR="/home/ords/crd/ccrn/$(whoami)/canesm_runs"
@@ -11,10 +11,10 @@ export CANESM_UDUNITS_INSTALL_DIR=/home/scrd102/cccma_libs/udunits-1.12.11      
 export CCC_TMPFSDIR=${PBSTMPFSDIR}
 
 # setup ORDENV environment
-export ORDENV_SITE_PROFILE=20230929
+export ORDENV_SITE_PROFILE=20241031
 export ORDENV_COMM_PROFILE=eccc/20240318
 export ORDENV_GROUP_PROFILE=eccc/cmc/1.16.0
-. /fs/ssm/main/env/ordenv-boot-20231110.sh > /dev/null 2>&1
+. /fs/ssm/main/env/ordenv-boot-20240709.sh > /dev/null 2>&1
 
 # update environment to speed up short shell commands (from RPN-SI)
 export EC_ATOMIC_PROFILE_VERSION=1.24.0
@@ -28,7 +28,7 @@ export EC_ATOMIC_PROFILE_VERSION=1.24.0
 . ssmuse-sh -x main/opt/intelcomp/inteloneapi-2022.1.2/intelcomp+mpi+mkl > /dev/null 2>&1
 . ssmuse-sh -x /fs/ssm/main/opt/hdf5-netcdf4/serial/static/inteloneapi-2022.1.2/01
 . ssmuse-sh -x hpci/opt/hpcarchive-latest
-. ssmuse-sh -d eccc/cmo/isst/maestro/1.8.4
+. ssmuse-sh -d /fs/ssm/eccc/cmo/isst/maestro/20240402
 
 # nco / cdo and who knows what else.
 . ssmuse-sh -x eccc/cmd/cmds/ext/20220331
