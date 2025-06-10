@@ -710,7 +710,7 @@ function config_nemo_namelist(){
     mod_nl namelist_cfg ln_rstart nn_date0 ln_tsd_init _char_cn_ocerst_out _char_cn_ocerst_in  >> ${mod_nl_log_file} 2>&1
 }
 
-function get_nemo_xml_files(){
+function get_and_config_nemo_xml_files(){
     local storage_dir
     local _namelist_storage_dir    # leading underscore to differentiate from variable in main program
     local xml_file_path
@@ -798,7 +798,7 @@ function get_and_config_nemo_namelists(){
     fi
 
     # add the file and field values to config folder
-    get_nemo_xml_files $_namelist_storage_dir
+    get_and_config_nemo_xml_files $_namelist_storage_dir
 
 }
 
