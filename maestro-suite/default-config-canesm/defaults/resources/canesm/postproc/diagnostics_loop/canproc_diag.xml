@@ -6,7 +6,7 @@
     <BATCH
         catchup="9"
         machine="${FRONTEND}"
-        memory="40G"
+        memory="30G"
         queue="${FRONTEND_DEFAULT_Q}"
         cpu="10"
         wallclock="120"

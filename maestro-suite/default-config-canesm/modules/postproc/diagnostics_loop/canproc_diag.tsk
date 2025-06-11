@@ -1,6 +1,7 @@
 #!/bin/bash
-#   netcdf_conv.tsk
+#   canproc_diag.tsk
 
+export HDF5_USE_FILE_LOCKING=FALSE
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Set chunk string and run conversion code
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
