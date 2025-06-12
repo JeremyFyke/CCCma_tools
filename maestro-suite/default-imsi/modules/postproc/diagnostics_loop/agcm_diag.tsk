@@ -1,7 +1,6 @@
 #!/bin/bash
 #   agcm_diag.tsk
 if (( with_diag == 1 )); then
-    canam_diag_datatype=${datatype}
     #get some time step information from model namelist
     namelist_file=${WRK_DIR}/config/CanAM/namelists/model_settings.nml
     isgg=$(get_namelist_var isgg ${namelist_file}); export isgg
