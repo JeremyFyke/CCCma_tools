@@ -819,6 +819,7 @@ function config_coupler_nl_coupler_par(){
     use_nemo=${cancpl_use_nemo}
     use_routehandle_files=${cancpl_use_routehandle_files}
     cpl_river_route=${cancpl_river_route}
+    cpl_verbosity=${cpl_verbosity}
 
     # determine the ocean dimensions
     case $CanNEMO_CONFIG in
@@ -853,6 +854,7 @@ function config_coupler_nl_coupler_par(){
                            nlon_i                        \
                            nlat_i                        \
                            cpl_river_route               \
+                           cpl_verbosity                 \
                            nlon_o                        \
                            nlat_o >> ${mod_nl_log_file} 2>&1
 }
