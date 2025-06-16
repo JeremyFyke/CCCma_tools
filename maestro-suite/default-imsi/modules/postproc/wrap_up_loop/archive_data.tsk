@@ -4,5 +4,5 @@
 #~~~~~~~~~~~~~~~~~~~~
 # Archive file groups
 #~~~~~~~~~~~~~~~~~~~~
-export RUNPATH=${RUNPATH}/${job_stop_year} # If we want to keep year level trees
+export RUNPATH=${RUNPATH}/${job_stop_YYYY} # If we want to keep year level trees
 source archive_run_files.sh
