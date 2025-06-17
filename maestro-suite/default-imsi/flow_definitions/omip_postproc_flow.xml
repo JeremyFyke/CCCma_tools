@@ -2,6 +2,7 @@
     <SUBMITS sub_name="rebuild_loop"/>
     <SUBMITS sub_name="diagnostics_loop"/>
     <SUBMITS sub_name="wrap_up_loop"/>
+    <SUBMITS sub_name="netcdf_concat"/>
     <LOOP name="rebuild_loop">
         <DEPENDS_ON dep_name="/canesm/model/model_loop"
                     index="model_loop=$((LOOP_INDEX))"
@@ -74,4 +75,9 @@
         </TASK>
     </LOOP>
 
+    <TASK name="netcdf_concat">
+        <DEPENDS_ON dep_name="/canesm/model"/>
+        <DEPENDS_ON dep_name="/canesm/postproc/wrap_up_loop"/>
+    </TASK>
+    
 </MODULE>
