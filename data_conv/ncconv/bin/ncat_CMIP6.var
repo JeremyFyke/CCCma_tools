@@ -198,11 +198,12 @@ for ctab in $ctablist; do
           fi
         fi
         # date3 is next file should have
+        # we need to pad date3 with leading zeros to match date1
         if [[ ${mdh2} == *01010000 || $start_month -ne 01 ]]; then
-          date3=$((year2+0))${mdh1} 
+          date3=$(printf '%04d' $((year2+0)))${mdh1} 
           #todo: this shifts stop_year to next year
         else 
-          date3=$((year2+1))${mdh1}
+          date3=$(printf '%04d' $((year2+1)))${mdh1}
         fi
       done
 
@@ -356,10 +357,11 @@ for ctab in $ctablist; do
               fi
             fi
 
+            # we need to pad date3 with leading zeros to match date1
             if [[ ${mdh2} == *01010000 || $start_month -ne 01 ]]; then
-              date3=$((year2+0))${mdh1} 
+              date3=$(printf '%04d' $((year2+0)))${mdh1}
             else 
-            date3=$((year2+1))${mdh1}
+              date3=$(printf '%04d' $((year2+1)))${mdh1}
             fi
           done
  
