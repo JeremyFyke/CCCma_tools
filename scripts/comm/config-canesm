@@ -266,6 +266,11 @@ function config_agcm_canam_settings(){
                           pla             \
                           pam             \
                           pp_solar_const  \
+                          pp_moon_layer_CO2_fac \
+                          pp_moon_layer_N2O_fac \
+                          pp_moon_layer_CH4_fac \
+                          pp_moon_layer_O3_fac \
+                          pp_moon_layer_Q_fac \
                           xtrapla1        \
                           xtrapla2        \
                           aodpth_masked   \
