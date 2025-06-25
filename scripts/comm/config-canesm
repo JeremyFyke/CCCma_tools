@@ -914,6 +914,10 @@ function get_and_config_coupler_namelists(){
         else
             cp $nl_file_path $nl_file
         fi
+
+        if [[ "$nl_file" == "nl_coupler_par_amip" ]]; then
+            mv $nl_file nl_coupler_par
+        fi
     done
 
     # config namelists
