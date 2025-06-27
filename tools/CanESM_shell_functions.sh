@@ -484,10 +484,10 @@ function update_nemo_counters(){
 function update_coupler_counters(){
     set -e
     # values that get updated in namelist
-    local env_run_start_year
-    local env_run_start_month
-    local env_run_stop_year
-    local env_run_stop_month
+    local sim_start_year
+    local sim_start_month
+    local sim_stop_year
+    local sim_stop_month
 
     # Note: these _also_ get updated in the namelist, but we should
     #   evaluate the need for them - they are redundant combinations of 
@@ -539,11 +539,11 @@ function update_coupler_counters(){
     incremented_start_date_array=( ${incremented_start_date//-/ } )
     incremented_start_year=${incremented_start_date_array[0]}
     incremented_start_month=${incremented_start_date_array[1]}
-    env_model="mc_${runid}_${env_run_start_year}_m${env_run_start_month}_"
+    env_model="mc_${runid}_${sim_start_year}_m${sim_start_month}_"
     env_start="mc_${runid}_${incremented_start_year}_m${incremented_start_month}_"
 
     # make changes
-    mod_nl $namelist_file env_run_start_year env_run_start_month env_run_stop_year env_run_stop_month _char_env_model _char_env_start
+    mod_nl $namelist_file sim_start_year sim_start_month sim_stop_year sim_stop_month _char_env_model _char_env_start
 }
 
 function update_agcm_counters(){
