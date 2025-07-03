@@ -87,21 +87,21 @@
     "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2,PMIP:2), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:1,CMIP:2,OMIP:2,PMIP:2), historical (VIACSAB:1,AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2,PMIP:2,VIACSAB:2,VIACSAB:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2,PMIP:2,VIACSAB:2)"
   },
   "cfc11": {
-    "CCCma TS var name": "cfc11",
-    "CCCma diag file": "1m_btrc_t",
+    "CCCma TS var name": "CFC11",
+    "CCCma diag file": "1m_cfc_t",
     "CCCma optional deck": "meanm2y",
     "CCCma units": "mol m-3",
-    "CCCma hist file": "1m_btrc_t",
+    "CCCma hist file": "1m_cfc_t",
     "Include only for": "historical, esm-hist, omip1",
     "priority": 2.0,
     "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2)",
     "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), 1pctCO2 (CMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
   },
   "cfc12": {
-    "CCCma TS var name": "cfc12",
-    "CCCma diag file": "1m_btrc_t",
+    "CCCma TS var name": "CFC12",
+    "CCCma diag file": "1m_cfc_t",
     "CCCma optional deck": "meanm2y",
-    "CCCma hist file": "1m_btrc_t",
+    "CCCma hist file": "1m_cfc_t",
     "Include only for": "historical, esm-hist, omip1",
     "MIPs (requesting)": "  AerChemMIP(1,1), CMIP(1,1,1,1), GeoMIP(1,1,1), LUMIP(1), OMIP(1,1,1,1)",
     "experiments": "  abrupt-4xCO2 (CMIP:1,GeoMIP:1,OMIP:1), 1pctCO2 (CMIP:1,OMIP:1), historical (AerChemMIP:1,CMIP:1,GeoMIP:1,LUMIP:1,OMIP:1), piControl (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1)"
@@ -1074,11 +1074,11 @@
     "experiments": "  abrupt-4xCO2 (FAFMIP:1,CMIP:3,GeoMIP:3,OMIP:3), 1pctCO2 (FAFMIP:1,CMIP:3,OMIP:3), historical (AerChemMIP:3,CMIP:3,GeoMIP:3,LUMIP:3,OMIP:3), piControl (FAFMIP:1,AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3)"
   },
   "sf6": {
-    "CCCma TS var name": "sf6",
-    "CCCma diag file": "1m_btrc_t",
+    "CCCma TS var name": "SF6",
+    "CCCma diag file": "1m_cfc_t",
     "CCCma optional deck": "meanm2y",
     "CCCma units": "mol m-3",
-    "CCCma hist file": "1m_btrc_t",
+    "CCCma hist file": "1m_cfc_t",
     "priority": 2.0,
     "MIPs (requesting)": "  AerChemMIP(2,2), CMIP(2,2,2,2), GeoMIP(2,2,2), LUMIP(2), OMIP(2,2,2,2)",
     "experiments": "  abrupt-4xCO2 (CMIP:2,GeoMIP:2,OMIP:2), 1pctCO2 (CMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,LUMIP:2,OMIP:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2)"
