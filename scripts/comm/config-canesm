@@ -269,7 +269,6 @@ function config_agcm_canam_settings(){
     # Note that some of the settings will be removed at the end of the v5.2 release development cycles.
     mod_nl canam_settings cslm_mod        \
                           reduced_lake_levels \
-                          with_2022_emissions \
                           use_tke \
                           _char_scheme_deep_conv \
                           _char_scheme_shallow_conv \
