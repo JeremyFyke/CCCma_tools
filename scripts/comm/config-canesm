@@ -925,7 +925,7 @@ function config_coupler_nl_coupler_par(){
     yyg_correction_type=${cancpl_yyg_correction_type}
     write_history=${cancpl_write_history}
     cpl_river_route=${cancpl_river_route}
-    cpl_use_initial_conditions=${cancpl_use_initial_conditions}
+    cpl_verbosity=${cpl_verbosity}
 
     # determine the ocean dimensions
     case $nemo_config in
@@ -960,6 +960,7 @@ function config_coupler_nl_coupler_par(){
                            write_history                 \
                            cpl_use_initial_conditions    \
                            cpl_river_route               \
+                           cpl_verbosity                 \
                            nlon_o                        \
                            nlat_o >> ${mod_nl_log_file} 2>&1
 }
