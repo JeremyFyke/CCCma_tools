@@ -46,10 +46,8 @@
         <SUBMITS sub_name="clean_loop_files"/>
         <FAMILY name="runtime_diagnostics">
             <SUBMITS sub_name="agcm_runtime_diag"/>
-            <SUBMITS sub_name="agcm_runtime_diag_nc"/>
             <SUBMITS sub_name="ocean_runtime_diag"/>
             <TASK name="agcm_runtime_diag"/>
-            <TASK name="agcm_runtime_diag_nc"/>
             <TASK name="ocean_runtime_diag"/>
         </FAMILY>
         <TASK name="agcm_diag">
