@@ -176,13 +176,13 @@ for ctab in $ctablist; do
 
         #check the continuity 
         if [[ -n $date3 ]]; then
-          if [[ $date3 -gt $date1 ]]; then
+          if [[ $((10#$date3)) -gt $((10#$date1)) ]]; then
             echo ">>> ERROR: chunk ${date1}-${date3} is overlapped at: "
             echo "$dir_project/$ctab/$var/gn/$vers "
             ls -l ${fnamtype}*.nc
             rm -f $dir_project/.concatenating_${runid}_${ctab}_${var}
             exit
-          elif [[ $date3 -lt $date1 ]]; then
+          if [[ $((10#$date3)) -lt $((10#$date1)) ]]; then
             year3=$(echo $date3|cut -c1-4)
             #while [[ $year3 -lt $year1 ]]; do
             #  echo "Patching ... $runid $year3 $ctab $var"
