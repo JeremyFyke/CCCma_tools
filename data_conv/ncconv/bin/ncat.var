@@ -384,7 +384,7 @@ for ctab in $ctablist; do
           fi
         fi
 
-        yr1=$((yr2+1))
+        yr1=$(printf "%04d" $((10#$yr2 + 1 )))
       done
     ##fi
     #remove the flag
