@@ -181,7 +181,7 @@ for ctab in $ctablist; do
             ls -l ${fnamtype}*.nc
             rm -f $dircmip6/.concatenating_${runid}_${ctab}_${var}
             exit
-          if [[ $((10#$date3)) -lt $((10#$date1)) ]]; then
+          elif [[ $((10#$date3)) -lt $((10#$date1)) ]]; then
             year3=$(echo $date3|cut -c1-4)
             #while [[ $year3 -lt $year1 ]]; do
             #  echo "Patching ... $runid $year3 $ctab $var"
@@ -210,7 +210,7 @@ for ctab in $ctablist; do
 
       yrbeg=$(ls -1 ${fnamtype}*.nc|head -1|cut -d_ -f7|cut -d\- -f1|cut -c1-4)
       if [[ $yrbeg -le $start_year ]]; then
-        ### in case of a run extended, a new range of start_time:stpo_time has been specified in the cmip6_experiment.txt
+        ### in case of a run extended, a new range of start_time:stop_time has been specified in the cmip6_experiment.txt
         ### user asked to concatenate the new chunk of data only
         yrbeg=$start_year
       fi
