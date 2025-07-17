@@ -174,7 +174,7 @@ D_MODEL[model]['resolution'].update({
 })
 del model
 
-model = 'CanESM6'
+model = 'CanESM6-0-MR'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-GEM'])
 del model
 ###############################################################################
