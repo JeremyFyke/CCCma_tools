@@ -1,0 +1,632 @@
+{
+  "abs550aer": {
+    "CCCma TS var name": "ABST",
+    "CCCma diag file": "gp",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "ABST",
+    "CCCma check": "Knut/Jason"
+  },
+  "airmass": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "TBA"
+  },
+  "bldep": {
+    "CCCma TS var name": "PBLH",
+    "CCCma diag file": "gp",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "PBLH",
+    "CCCma check": "Jason"
+  },
+  "ccn": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "Ruth"
+  },
+  "clw": {
+    "CCCma TS var name": "CLW",
+    "CCCma diag file": "gp",
+    "CCCma check": "Ruth/Cyndi"
+  },
+  "cli": {
+    "CCCma TS var name": "CIC",
+    "CCCma diag file": "gp",
+    "CCCma check": "Ruth/Cyndi"
+  },
+  "cdnc": {
+    "CCCma TS var name": "ZCDN",
+    "CCCma diag file": "gp",
+    "CCCma hist file": "gp",
+    "CCCma hist var names": "ZCDN",
+    "CCCma check": "Ruth/Cyndi"
+  },
+  "ch4": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "?"
+  },
+  "cheaqpso4": {
+    "CCCma TS var name": "SLO3 SLHP SDO3 SDHP SSO3 SSHP",
+    "CCCma diag file": "gp",
+    "CCCma optional deck": "addsixmltby3",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "SLO3 SLHP SDO3 SDHP SSO3 SSHP",
+    "CCCma check": "Knut/Jason",
+    "CCCma comment": "3*(slo3+slhp+sdo3+sdhp+sso3+sshp) to convert M(S) to M(SO4)"
+  },
+  "chegpso4": {
+    "CCCma TS var name": "DOX4",
+    "CCCma diag file": "gp",
+    "CCCma optional deck": "mltby3",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "DOX4",
+    "CCCma check": "Knut/Jason",
+    "CCCma comment": "3*dox4 to convert M(S) to M(SO4)"
+  },
+  "chepasoa": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "chepsoa": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "cltc": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "cod": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "drybc": {
+    "CCCma TS var name": "VBCD",
+    "CCCma diag file": "gp",
+    "CCCma hist var names": "VBCD",
+    "CCCma check": "Ruth/Cyndi"
+  },
+  "drydust": {
+    "CCCma TS var name": "VMDD",
+    "CCCma diag file": "gp",
+    "units": "kg m-2 s-1",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "VMDD",
+    "CCCma check": "Ruth/Cyndi"
+  },
+  "drynh3": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "drynh4": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "drynoy": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "dryo3": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "dryoa": {
+    "CCCma TS var name":"VOAD",
+    "CCCma diag file": "gp",
+    "CCCma check": "Ruth/Cyndi"
+  },
+  "dryso2": {
+    "CCCma TS var name": "DD4",
+    "CCCma diag file": "gp",
+    "CCCma optional deck": "mltby2",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "DD4",
+    "CCCma check": "Knut/Jason",
+    "CCCma comment": "2*DD4 to covert M(S) to M(SO2)"
+  },
+  "dryso4": {
+    "CCCma TS var name": "VASD",
+    "CCCma diag file": "gp",
+    "CCCma optional deck": "mltby0.73",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "VASD",
+    "CCCma check": "Knut/Jason/Ruth",
+    "CCCma comment": "0.73*VASD to convert M(AS) to M(SO4)"
+  },
+  "dryss": {
+    "CCCma TS var name": "VSSD",
+    "CCCma diag file": "gp",
+    "CCCma check": "Ruth/Cyndi"
+  },
+  "emiaco": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "emianox": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "emiaoa": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "emibc": {
+    "CCCma TS var name": "VBCE",
+    "CCCma diag file": "gp",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "VBCE",
+    "CCCma check": "Knut/Jason/Ruth",
+  },
+  "emibvoc": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "emico": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "emidms": {
+    "CCCma TS var name": "EDSL EDSO",
+    "CCCma diag file": "gp",
+    "CCCma optional deck": "addtwomltby1.94",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "EDSL EDSO",
+    "CCCma check": "Knut/Jason",
+    "CCCma comment": "1.94*(EDSL+EDSO) to convert M(S) to M(DMS)"
+  },
+  "emidust": { 
+    "CCCma TS var name": "VMDE",
+    "CCCma diag file": "gp",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "VMDE",
+    "CCCma check": "Knut/Jason/Ruth"
+  },
+  "emiisop": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "emilnox": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "eminh3": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "eminox": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "emioa": {
+    "CCCma TS var name": "VOAE",
+    "CCCma diag file": "gp",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "VOAE",
+    "CCCma check": "Knut/Jason/Ruth"
+  },
+  "emiso2": {
+    "CCCma TS var name": "EAIS EFFS EABS ESTS ESHS ESAS EFIS ESVC ESVE NOXD DOXD",
+    "CCCma diag file": "gp",
+    "CCCma optional deck": "addelevenmltby2",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "EAIS EFFS EABS ESTS ESHS ESAS EFIS ESVC ESVE NOXD DOXD",
+    "CCCma check": "Knut/Jason",
+    "CCCma comment": "2*(EAIS+EFFS+EABS+ESTS+ESHS+ESAS+EFIS+ESVC+ESVE+NOXD+DOXD) to convert M(S) to M(SO2)"
+  },
+  "emiso4": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Knut/Ruth"
+  },
+  "emiss": { 
+    "CCCma TS var name": "VSSE",
+    "CCCma diag file": "gp",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "VSSE",
+    "CCCma check": "Knut/Jason/Ruth"
+  },
+  "h2o": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "hno3": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "isop": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "jno2": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "lossch4": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "lossco": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "lossn2o": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "lwp": {
+    "CCCma TS var name": "CLWT",
+    "CCCma diag file": "gp",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "CLWT",
+    "CCCma check": "Jason"
+  },
+  "mmraerh2o": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "mmrbc": {
+    "CCCma TS var name": "acbc",
+    "CCCma diag file": "gp",
+    "CCCma units": "kg kg-1",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "acbc",
+    "CCCma check": "Knut/Ruth"
+  },
+  "cofire25d": {
+    "CCCma TS var name": "XCO",
+    "CCCma diag file": "gp",
+    "CCCma units": "mole mole-1",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "XCO",
+    "CCCma check": "Cyndi/Ruth"
+  },  
+  "mmrdust": {
+    "CCCma TS var name": "ACMD",
+    "CCCma diag file": "gp",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "ACMD",
+    "CCCma check": "Ruth"
+  },
+  "mmrnh4": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "mmrno3": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "mmroa": {
+    "CCCma TS var name": "ACOA",   
+    "CCCma diag file": "gp",
+    "CCCma units": "kg kg-1",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "ACOA",
+    "CCCma check": "Knut/Jason/Ruth",
+  },
+  "mmrpm1": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Ruth"
+  },
+  "mmrpm10": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Ruth"
+  },
+  "mmrpm2p5": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Ruth"
+  },
+  "mmrso4": {
+    "CCCma TS var name": "ACAS",  
+    "CCCma diag file": "gp",
+    "CCCma hist file": "gs",
+    "CCCma optional deck": "mltby0.73",
+    "CCCma hist var names": "ACAS",
+    "CCCma check": "Knut/Jason/Ruth",
+    "CCCma comment": "0.73*ACAS to convert M(AS) to M(SO4)"
+  },
+  "mmrsoa": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "mmrss": {
+    "CCCma TS var name": "ACSS",
+    "CCCma diag file": "gp",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "ACSS",
+    "CCCma check": "Knut/Jason/Ruth"
+  },
+  "n2o": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "o3loss": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "o3prod": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "o3ste": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A"
+  },
+  "od440aer": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "od550aer": {
+    "CCCma TS var name": "ODST",
+    "CCCma diag file": "gp",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "ODST",
+    "CCCma check": "Knut/Jason"
+  },
+  "od550aerh2o": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "od550bb": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "od550bc": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "od550csaer": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Ruth"
+  },
+  "od550dust": {
+    "CCCma TS var name": "ODS3",
+    "CCCma diag file": "gp",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "ODS3",
+    "CCCma check": "Knut/Jason"
+  },
+  "od550lt1aer": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "od550no3": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "od550oa": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "od550so4": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "od550soa": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "od550ss": {
+    "CCCma TS var name": "ODS2",
+    "CCCma diag file": "gp",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "ODS2",
+    "CCCma check": "Knut/Jason"
+  },
+  "od870aer": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "oh": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "photo1d": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "pod0": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "ptp": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "?"
+  },
+  "reffclwtop": {
+    "CCCma TS var name": "RELL CLDL",
+    "CCCma diag file": "gp",
+    "CCCma optional deck": "mask_mltby1em6",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "RELL CLDL",
+    "CCCma hist var frequency": "ISRAD",
+    "CCCma check": "Done, Jason",
+    "CCCma comment": "define xtrals, cldmic2"
+  },
+  "rlutaf": {
+    "CCCma TS var name": "TALG",
+    "CCCma diag file": "gp",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "LAU1",
+    "CCCma hist var frequency": "ISRAD",
+    "CCCma check": "Jason"
+  },
+  "rlutcsaf": {
+    "CCCma TS var name": "TCLG",
+    "CCCma diag file": "gp",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "LCU1",
+    "CCCma hist var frequency": "ISRAD",
+    "CCCma check": "Jason"
+  },
+  "rsutaf": {
+    "CCCma TS var name": "TASG",
+    "CCCma diag file": "gp",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "SAU1",
+    "CCCma hist var frequency": "ISRAD",
+    "CCCma check": "Jason"
+  },
+  "rsutcsaf": {
+    "CCCma TS var name": "TCSG",
+    "CCCma diag file": "gp",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "SCU1",
+    "CCCma hist var frequency": "ISRAD",
+    "CCCma check": "Jason"
+  },
+  "so2": {
+    "CCCma TS var name": "SO2_MC",
+    "CCCma diag file": "gp",
+    "CCCma optional deck": "mltby0.9",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "SO2_MC",
+    "CCCma check": "Knut/Jason",
+    "CCCma comment": "0.9*SO2"
+  },
+  "tatp": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "?"
+  },
+  "tntrl": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma hist file": "td",
+    "CCCma hist var names": "TTPL",
+    "CCCma hist var frequency": "ISRAD",
+    "CCCma check": "Jason",
+  },
+  "tntrs": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma hist file": "td",
+    "CCCma hist var names": "TTPS",
+    "CCCma hist var frequency": "ISRAD",
+    "CCCma check": "Jason",
+  },
+  "toz": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "?"
+  },
+  "tropoz": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "?"
+  },
+  "ttop": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "wetbc": {
+    "CCCma TS var name": "VBCW",
+    "CCCma diag file": "gp",
+    "CCCma hist var names": "VBCW",
+    "CCCma check": "Ruth/Cyndi"
+  },
+  "wetdust": {
+    "CCCma TS var name": "VMDW",
+    "CCCma diag file": "gp",
+    "CCCma hist var names": "VMDD",
+    "CCCma check": "Ruth/Cyndi"
+  },
+  "wetnh3": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "wetnh4": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "wetnoy": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Jason"
+  },
+  "wetoa": {
+    "CCCma TS var name": "VOAW",
+    "CCCma diag file": "gp",
+    "CCCma diag file": null,
+    "CCCma check": "Ruth/Cyndi"
+  },
+  "wetso2": {
+    "CCCma TS var name": "WDL4 WDD4 WDS4",
+    "CCCma diag file": "gp",
+    "CCCma optional deck": "addthreemltby2",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "WDL4 WDD4 WDS4",
+    "CCCma check": "Knut/Jason/Ruth",
+    "CCCma comment": "2*(WDL4+WDD4+WDS4) to convert M(S) to M(SO2)"
+  },
+  "wetso4": {
+    "CCCma TS var name": "VASW",
+    "CCCma diag file": "gp",
+    "CCCma optional deck": "mltby0.73",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "VASW",
+    "CCCma check": "Knut/Jason/Ruth",
+    "CCCma comment": "0.73*VASW to convert M(AS) to M(SO4)"
+  },
+  "wetss": {
+    "CCCma TS var name": "VSSW",
+    "CCCma diag file": "gp",
+    "CCCma check": "Ruth/Cyndi"
+  },
+  "ztp": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A"
+  }
+}
