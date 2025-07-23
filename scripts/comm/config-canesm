@@ -1376,6 +1376,9 @@ case $CONFIG in
     "AMIP")
         get_and_config_agcm_namelists $namelist_storage_dir $agcm_namelists
         get_and_config_nemo_namelists $namelist_storage_dir $nemo_namelists
+        #Kludgy way to pick up amip specific coupler namelist. The file will be renamed in get_and_config_coupler_namelists.
+        #To do: assess the need to generalize this and find a way to do so
+        coupler_namelists="${coupler_namelists//nl_coupler_par/nl_coupler_par_amip}" 
         get_and_config_coupler_namelists $namelist_storage_dir $coupler_namelists
         ;;
     "OMIP")
