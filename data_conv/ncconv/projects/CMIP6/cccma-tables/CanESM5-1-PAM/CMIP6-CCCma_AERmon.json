@@ -23,22 +23,12 @@
     "CCCma diag file": null,
     "CCCma check": "Ruth"
   },
-  "clw": {
-    "CCCma TS var name": "CLW",
-    "CCCma diag file": "gp",
-    "CCCma check": "Ruth/Cyndi"
-  },
-  "cli": {
-    "CCCma TS var name": "CIC",
-    "CCCma diag file": "gp",
-    "CCCma check": "Ruth/Cyndi"
-  },
   "cdnc": {
     "CCCma TS var name": "ZCDN",
     "CCCma diag file": "gp",
     "CCCma hist file": "gp",
     "CCCma hist var names": "ZCDN",
-    "CCCma check": "Ruth/Cyndi"
+    "CCCma check": "Ruth"
   },
   "ch4": {
     "CCCma TS var name": null,
@@ -73,10 +63,20 @@
     "CCCma diag file": null,
     "CCCma check": "N/A, Jason"
   },
+  "cli": {
+    "CCCma TS var name": "CIC",
+    "CCCma diag file": "gp",
+    "CCCma check": "Ruth/Cyndi"
+  },
   "cltc": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
     "CCCma check": "N/A, Jason"
+  },
+  "clw": {
+    "CCCma TS var name": "CLW",
+    "CCCma diag file": "gp",
+    "CCCma check": "Ruth/Cyndi"
   },
   "cod": {
     "CCCma TS var name": null,
@@ -92,7 +92,6 @@
   "drydust": {
     "CCCma TS var name": "VMDD",
     "CCCma diag file": "gp",
-    "units": "kg m-2 s-1",
     "CCCma hist file": "gs",
     "CCCma hist var names": "VMDD",
     "CCCma check": "Ruth/Cyndi"
@@ -165,7 +164,7 @@
     "CCCma diag file": "gp",
     "CCCma hist file": "gs",
     "CCCma hist var names": "VBCE",
-    "CCCma check": "Knut/Jason/Ruth",
+    "CCCma check": "Knut/Jason/Ruth"
   },
   "emibvoc": {
     "CCCma TS var name": null,
@@ -226,7 +225,7 @@
     "CCCma optional deck": "addelevenmltby2",
     "CCCma hist file": "gs",
     "CCCma hist var names": "EAIS EFFS EABS ESTS ESHS ESAS EFIS ESVC ESVE NOXD DOXD",
-    "CCCma check": "Knut/Jason",
+    "CCCma check": "Knut/Ruth",
     "CCCma comment": "2*(EAIS+EFFS+EABS+ESTS+ESHS+ESAS+EFIS+ESVC+ESVE+NOXD+DOXD) to convert M(S) to M(SO2)"
   },
   "emiso4": {
@@ -291,25 +290,16 @@
   "mmrbc": {
     "CCCma TS var name": "acbc",
     "CCCma diag file": "gp",
-    "CCCma units": "kg kg-1",
     "CCCma hist file": "gs",
     "CCCma hist var names": "acbc",
-    "CCCma check": "Knut/Ruth"
-  },
-  "cofire25d": {
-    "CCCma TS var name": "XCO",
-    "CCCma diag file": "gp",
-    "CCCma units": "mole mole-1",
-    "CCCma hist file": "gs",
-    "CCCma hist var names": "XCO",
-    "CCCma check": "Cyndi/Ruth"
+    "CCCma check": "Knut/Jason/Ruth"
   },  
   "mmrdust": {
     "CCCma TS var name": "ACMD",
     "CCCma diag file": "gp",
     "CCCma hist file": "gs",
     "CCCma hist var names": "ACMD",
-    "CCCma check": "Ruth"
+    "CCCma check": "Knut/Jason/Ruth"
   },
   "mmrnh4": {
     "CCCma TS var name": null,
@@ -324,10 +314,9 @@
   "mmroa": {
     "CCCma TS var name": "ACOA",   
     "CCCma diag file": "gp",
-    "CCCma units": "kg kg-1",
     "CCCma hist file": "gs",
     "CCCma hist var names": "ACOA",
-    "CCCma check": "Knut/Jason/Ruth",
+    "CCCma check": "Knut/Jason/Ruth"
   },
   "mmrpm1": {
     "CCCma TS var name": null,
@@ -572,13 +561,13 @@
     "CCCma TS var name": "VBCW",
     "CCCma diag file": "gp",
     "CCCma hist var names": "VBCW",
-    "CCCma check": "Ruth/Cyndi"
+    "CCCma check": "Knut/Ruth"
   },
   "wetdust": {
     "CCCma TS var name": "VMDW",
     "CCCma diag file": "gp",
     "CCCma hist var names": "VMDD",
-    "CCCma check": "Ruth/Cyndi"
+    "CCCma check": "Knut/Ruth"
   },
   "wetnh3": {
     "CCCma TS var name": null,
@@ -598,8 +587,9 @@
   "wetoa": {
     "CCCma TS var name": "VOAW",
     "CCCma diag file": "gp",
-    "CCCma diag file": null,
-    "CCCma check": "Ruth/Cyndi"
+    "CCCma hist file": "gs",
+    "CCCma hist var_names": "VOAW",
+    "CCCma check": "Knut/Ruth"
   },
   "wetso2": {
     "CCCma TS var name": "WDL4 WDD4 WDS4",
@@ -622,7 +612,9 @@
   "wetss": {
     "CCCma TS var name": "VSSW",
     "CCCma diag file": "gp",
-    "CCCma check": "Ruth/Cyndi"
+    "CCCma hist file": "gs",
+    "CCCma hist var_names": "VSSW",
+    "CCCma check": "Knut/Ruth"
   },
   "ztp": {
     "CCCma TS var name": null,

@@ -142,6 +142,8 @@ D_MODEL[model]['resolution']['alevel'] = '''
 #   https://gitlab.science.gc.ca/CanESM/CanESM5/blob/develop_canesm/CONFIG/ESM/model_run_basefile_defaults.cfg
 #   commit: 50eab178e68443717369d7a35315a1006aea79fb
 
+D_MODEL['CanESM5-1-PAM'] = D_MODEL['CanESM5-1']
+
 # CanESM5.2 uses CLASSIC. Adjust soil depths
 model = 'CanESM5-2'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-1'])
@@ -151,6 +153,7 @@ D_MODEL[model]['resolution']['sdepth_bnds']=np.array([[0.,0.1],[0.1,0.2],[0.2,0.
 D_MODEL[model]['resolution']['sdepth']=np.array([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0,
                                                      1.2, 1.6, 2.2, 3.0, 4.0, 7.0, 12.0, 22.0, 42.0, 62.0]) # layer bottoms
 del model
+D_MODEL['CanESM5-2-PAM'] = D_MODEL['CanESM5-2']
 
 model = 'CanESM5-GEM'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5'])
@@ -179,6 +182,8 @@ D_MODEL[model]['resolution']['alevel'] = '''
                 h46="  958"; h47="  972"; h48="  986"; h49="  995"; h50="     ";
             '''
 del model
+D_MODEL['CanESM5-3-PAM'] = D_MODEL['CanESM5-3']
+
 
 ###############################################################################
 # Stuff for error logging
