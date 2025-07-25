@@ -63,20 +63,10 @@
     "CCCma diag file": null,
     "CCCma check": "N/A, Jason"
   },
-  "cli": {
-    "CCCma TS var name": "CIC",
-    "CCCma diag file": "gp",
-    "CCCma check": "Ruth/Cyndi"
-  },
   "cltc": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
     "CCCma check": "N/A, Jason"
-  },
-  "clw": {
-    "CCCma TS var name": "CLW",
-    "CCCma diag file": "gp",
-    "CCCma check": "Ruth/Cyndi"
   },
   "cod": {
     "CCCma TS var name": null,
