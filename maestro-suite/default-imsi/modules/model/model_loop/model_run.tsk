@@ -3,6 +3,8 @@
 # This is the imsi specific version, and is using many input and features from imsi
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 
+with_venv "$IMSI_VENV" imsi log-state -m "$(basename "${BASH_SOURCE[0]}") : start=${job_start_date} stop=${job_stop_date}" -p ${WRK_DIR}
+
 #assumes an integer ratio below--this should be enforced by imsi
 inner_loop_count=$(( number_of_model_internal_chunks / number_of_model_chunks ))
 
