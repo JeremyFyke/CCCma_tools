@@ -150,10 +150,10 @@
     "CCCma check": "N/A, Jason"
   },
   "emibc": {
-    "CCCma TS var name": "VBCE",
+    "CCCma TS var name": "EABB",
     "CCCma diag file": "gp",
     "CCCma hist file": "gs",
-    "CCCma hist var names": "VBCE",
+    "CCCma hist var names": "EABB",
     "CCCma check": "Knut/Jason/Ruth"
   },
   "emibvoc": {
@@ -203,20 +203,22 @@
     "CCCma check": "N/A, Jason"
   },
   "emioa": {
-    "CCCma TS var name": "VOAE",
+    "CCCma TS var name": "EABO",
     "CCCma diag file": "gp",
+    "CCCma optional deck": "mltby1.4",
     "CCCma hist file": "gs",
-    "CCCma hist var names": "VOAE",
-    "CCCma check": "Knut/Jason/Ruth"
+    "CCCma hist var_names": "EABO",
+    "CCCma check": "Knut/Jason/Ruth",
+    "CCCma comment": "1.4*EABO to convert M(OC) to M(OA)"
   },
   "emiso2": {
-    "CCCma TS var name": "EAIS EFFS EABS ESTS ESHS ESAS EFIS ESVC ESVE NOXD DOXD",
+    "CCCma TS var name": "EAB4 ESVC ESVE NOXD DOXD",
     "CCCma diag file": "gp",
-    "CCCma optional deck": "addelevenmltby2",
+    "CCCma optional deck": "addfivemltby2",
     "CCCma hist file": "gs",
-    "CCCma hist var names": "EAIS EFFS EABS ESTS ESHS ESAS EFIS ESVC ESVE NOXD DOXD",
+    "CCCma hist var names": "EAB4 ESVC ESVE NOXD DOXD",
     "CCCma check": "Knut/Ruth",
-    "CCCma comment": "2*(EAIS+EFFS+EABS+ESTS+ESHS+ESAS+EFIS+ESVC+ESVE+NOXD+DOXD) to convert M(S) to M(SO2)"
+    "CCCma comment": "2*(EAB4+ESVC+ESVE+NOXD+DOXD) to convert M(S) to M(SO2)"
   },
   "emiso4": {
     "CCCma TS var name": null,
@@ -522,7 +524,7 @@
     "CCCma hist file": "td",
     "CCCma hist var names": "TTPL",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
+    "CCCma check": "Jason"
   },
   "tntrs": {
     "CCCma TS var name": null,
@@ -530,7 +532,7 @@
     "CCCma hist file": "td",
     "CCCma hist var names": "TTPS",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
+    "CCCma check": "Jason"
   },
   "toz": {
     "CCCma TS var name": null,
