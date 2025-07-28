@@ -1355,8 +1355,6 @@ def load_ccc(
 
         match ibuf['KIND']:
             case "GRID":
-                # Remove the redundant longitude that is stored in ccc files
-                dv['field'] = dv['field'][:,:-1,:,:]
                 nlon = dv['field'].shape[1]
                 if lon.shape != (nlon, ):
                     raise ValueError(f'Longitude grid has wrong shape. Received {lon.shape}, expected {(nlon,)}.')

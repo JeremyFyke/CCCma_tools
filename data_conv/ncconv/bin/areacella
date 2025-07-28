@@ -17,7 +17,7 @@ access  inp  ${pfx}_${inp}
 nlat=$(ggstat inp |grep GRID|head -1|awk '{print $7}')
 
 if [[ $nlat -eq 180 ]]; then
-  echo "C*MKWGHT    180    1  360    1  1800 1 0    2" | ccc mkwght wght
+  echo "C*MKWGHT    180    1  360    1  1800 0 0    2" | ccc mkwght wght
 else
   echo "C*MKWGHT     64    1  128    1   640 1  0    " | ccc mkwght wght
 fi
