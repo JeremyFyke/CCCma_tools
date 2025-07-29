@@ -36,13 +36,9 @@
     "CCCma check": "?"
   },
   "cheaqpso4": {
-    "CCCma TS var name": "SLO3 SLHP SDO3 SDHP SSO3 SSHP",
-    "CCCma diag file": "gp",
-    "CCCma optional deck": "addsixmltby3",
-    "CCCma hist file": "gs",
-    "CCCma hist var names": "SLO3 SLHP SDO3 SDHP SSO3 SSHP",
-    "CCCma check": "Knut/Jason",
-    "CCCma comment": "3*(slo3+slhp+sdo3+sdhp+sso3+sshp) to convert M(S) to M(SO4)"
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "Knut/Jason/Ruth"
   },
   "chegpso4": {
     "CCCma TS var name": "DOX4",
@@ -584,13 +580,9 @@
     "CCCma check": "Knut/Ruth"
   },
   "wetso2": {
-    "CCCma TS var name": "WDL4 WDD4 WDS4",
-    "CCCma diag file": "gp",
-    "CCCma optional deck": "addthreemltby2",
-    "CCCma hist file": "gs",
-    "CCCma hist var names": "WDL4 WDD4 WDS4",
+    "CCCma TS var name": null, 
+    "CCCma diag file": null,
     "CCCma check": "Knut/Jason/Ruth",
-    "CCCma comment": "2*(WDL4+WDD4+WDS4) to convert M(S) to M(SO2)"
   },
   "wetso4": {
     "CCCma TS var name": "VASW",

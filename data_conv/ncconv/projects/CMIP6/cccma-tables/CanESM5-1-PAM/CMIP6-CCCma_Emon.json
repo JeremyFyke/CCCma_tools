@@ -1015,17 +1015,6 @@
     "MIPs (requesting)": "  LUMIP(1)",
     "experiments": "  historical (LUMIP:1)"
   },
-  "loadbc": {
-    "CCCma TS var name": "vi07 vi10 vi13 vi16",
-    "CCCma diag file": "gp",
-    "CCCma optional deck": "addfour",
-    "CCCma hist file": "gs",
-    "CCCma hist var names": "vi07 vi10 vi13 vi16",
-    "CCCma check": "Jason/Knut/Ruth",
-    "CCCma comment": "ext mix BC (vi07) + BC component of int mix aer (vi10+vi13+vi16)",
-    "MIPs (requesting)": "  CFMIP(1,1,1,1,1)",
-    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
-  },
   "loaddust": {
     "CCCma TS var name": "vi05 vi06",
     "CCCma diag file": "gp",
@@ -1036,17 +1025,6 @@
     "CCCma comment": "two size sections of externally mixed dust",
     "MIPs (requesting)": "  PMIP(1,1,1,1,1), VIACSAB(1,1,1,1,1)",
     "experiments": "  abrupt-4xCO2 (PMIP:1), amip (PMIP:1,VIACSAB:1), 1pctCO2 (PMIP:1,VIACSAB:1), historical (PMIP:1,VIACSAB:1,VIACSAB:1), piControl (PMIP:1,VIACSAB:1)"
-  },
-  "loadoa": {
-    "CCCma TS var name": "vi08 vi09 vi12 vi15",
-    "CCCma diag file": "gp",
-    "CCCma optional deck": "addfour",
-    "CCCma hist file": "gs",
-    "CCCma hist var names": "vi08 vi09 vi12 vi15",
-    "CCCma check": "Jason/Knut/Ruth",
-    "CCCma comment": "ext mix OA (vi08) + OA component of int mix aer (vi09+vi12+vi15)",
-    "MIPs (requesting)": "  CFMIP(1,1,1,1,1)",
-    "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   },
   "loadso4": {
     "CCCma TS var name": "vi11 vi14 vi17",
