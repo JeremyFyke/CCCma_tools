@@ -178,6 +178,39 @@ D_MODEL[model]['resolution']['alevel'] = '''
                 h41="  885"; h42="  902"; h43="  916"; h44="  930"; h45="  944";
                 h46="  958"; h47="  972"; h48="  986"; h49="  995"; h50="     ";
             '''
+
+# CMAM5 - Canadian Middle-Atmosphere Model based on CanAM5 (T63L80),
+#         with or without gas-phase chemistry
+#         Based on CanESM5.3 but uses v1 physics with CLASSIC
+model = 'CMAM5'
+D_MODEL['CMAM5'] = copy.deepcopy(D_MODEL['CanESM5-3'])
+D_MODEL['CMAM5']['resolution'].update({
+    'delt'          : 300.,  # timestep for high-top model, units: seconds
+    'alevel' = '''
+             h01="-4778"; h02="-3109"; h03="-3152"; h04="-3213"; h05="-3298";
+             h06="-3417"; h07="-3584"; h08="-3817"; h09="-2114"; h10="-2160";
+             h11="-2224"; h12="-2313"; h13="-2439"; h14="-2614"; h15="-2858";
+             h16="-1119"; h17="-1165"; h18="-1227"; h19="-1310"; h20="-1421";
+             h21="-1567"; h22="-1757"; h23="-0100"; h24="-0132"; h25="-0173";
+             h26="-0224"; h27="-0288"; h28="-0368"; h29="-0467"; h30="-0588";
+             h31="-0736"; h32="-0915"; h33="99113"; h34="99139"; h35="99169";
+             h36="99205"; h37="99247"; h38="99295"; h39="99350"; h40="99413";
+             h41="99482"; h42="99559"; h43="99644"; h44="99737"; h45="99839";
+             h46="99951"; h47="  107"; h48="  121"; h49="  136"; h50="  152";
+             h51="  171"; h52="  190"; h53="  212"; h54="  236"; h55="  262";
+             h56="  290"; h57="  321"; h58="  355"; h59="  390"; h60="  429";
+             h61="  469"; h62="  513"; h63="  558"; h64="  605"; h65="  652";
+             h66="  698"; h67="  742"; h68="  780"; h69="  813"; h70="  841";
+             h71="  865"; h72="  885"; h73="  902"; h74="  916"; h75="  930";
+             h76="  944"; h77="  958"; h78="  972"; h79="  986"; h80="  995";
+            ''',
+    'plid'          : 0.0575, # units: Pa
+    'p_min'         : 0.07, # units: Pa
+})
+D_MODEL['CMAM5']['resolution']['alevhalf'] = D_MODEL['CMAM5']['resolution']['alevel']
+D_MODEL['CMAM5']['resolution']['sdepth_bnds'] = D_MODEL['CanESM5-2']['resolution']['sdepth_bnds']
+D_MODEL['CMAM5']['resolution']['sdepth'] = D_MODEL['CanESM5-2']['resolution']['sdepth']
+
 del model
 
 ###############################################################################

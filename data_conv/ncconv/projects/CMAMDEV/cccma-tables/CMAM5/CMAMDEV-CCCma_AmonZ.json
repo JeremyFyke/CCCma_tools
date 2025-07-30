@@ -1,0 +1,365 @@
+{
+  "brono2": {
+    "CCCma TS var name": "BRONO2",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "bry": {
+    "CCCma TS var name": "BRY_-_BR_BRO_HOBR_BRCL_BRONO2_HBR",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "ccl4": {
+    "CCCma TS var name": "CCL4",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "cf2cl2": {
+    "CCCma TS var name": "CF2CL2",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "cfcl3": {
+    "CCCma TS var name": "CFCL3",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "ch2br2": {
+    "CCCma TS var name": "CH2BR2",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "ch2o": {
+    "CCCma TS var name": "CH2O",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "ch3br": {
+    "CCCma TS var name": "CH3BR",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "ch3ccl3": {
+    "CCCma TS var name": "CH3CCL3",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "ch3cl": {
+    "CCCma TS var name": "CH3CL",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "ch3ooh": {
+    "CCCma TS var name": "CH3OOH",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "ch4": {
+    "CCCma TS var name": "CH4",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "chbr3": {
+    "CCCma TS var name": "CHBR3",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "chclf2": {
+    "CCCma TS var name": "CHF2CL",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "cl2o2": {
+    "CCCma TS var name": "CL2O2",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "clo": {
+    "CCCma TS var name": "CLO",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "clono2": {
+    "CCCma TS var name": "CLONO2",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "cly": {
+    "CCCma TS var name": "CLY_-_CL_CLO_OCLO_2XCL2O2_2XCL2_HOCL_HCL_CLONO2_BRCL",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "co": {
+    "CCCma TS var name": "CO",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "diabdrag": {
+    "CCCma TS var name": "null",
+    "CCCma diag file": "null",
+    "CCCma optional deck": "null",
+    "CCCma units": "null",
+    "CCCma check": "Done."
+  },
+  "e90": {
+    "CCCma TS var name": "CONSTANT_EMISSION_-_90-DAY_LIFETIME",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "epfy": {
+    "CCCma TS var name": "MERIDIONAL_COMPONENT_EP_FLUX_OVER_DENSITY",
+    "CCCma diag file": "xp",
+    "CCCma optional deck": "plevsel_cmip39",
+    "CCCma units": "m3 s-2",
+    "CCCma check": "Done."
+  },
+  "epfz": {
+    "CCCma TS var name": "VERTICAL_COMPONENT_EP_FLUX_OVER_DENSITY",
+    "CCCma diag file": "xp",
+    "CCCma optional deck": "plevsel_cmip39",
+    "CCCma units": "m3 s-2",
+    "CCCma check": "Done."
+  },
+  "h2o": {
+    "CCCma TS var name": "H2O",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "h2o2": {
+    "CCCma TS var name": "H2O2",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "h2opsc": {
+    "CCCma TS var name": "H2O_S",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "hbr": {
+    "CCCma TS var name": "HBR",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "hcl": {
+    "CCCma TS var name": "HCL",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "hno3": {
+    "CCCma TS var name": "HNO3",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "hno3psc": {
+    "CCCma TS var name": "HNO3_S",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "hno4": {
+    "CCCma TS var name": "HNO4",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "ho2": {
+    "CCCma TS var name": "HO2",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "meanage": {
+    "CCCma TS var name": "SF6_STRATOSPHERIC_AGE_OF_AIR_-_YEARS",
+    "CCCma diag file": "xp",
+    "CCCma units": "yr",
+    "CCCma check": "Done."
+  },
+  "n2o": {
+    "CCCma TS var name": "N2O",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "n2o5": {
+    "CCCma TS var name": "N2O5",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "no": {
+    "CCCma TS var name": "NO",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "no2": {
+    "CCCma TS var name": "NO2",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "nogwfluxe": {
+    "CCCma TS var name": "FTNW_PTZR",
+    "CCCma diag file": "xp",
+    "CCCma optional deck": "plevsel_cmip39",
+    "CCCma units": "Pa",
+    "CCCma check": "Done."
+  },
+  "nogwfluxw": {
+    "CCCma TS var name": "FTNE_PTZR",
+    "CCCma diag file": "xp",
+    "CCCma optional deck": "plevsel_cmip39",
+    "CCCma units": "Pa",
+    "CCCma check": "Done."
+  },
+  "nox": {
+    "CCCma TS var name": "NOX_-_NO_NO2",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "noy": {
+    "CCCma TS var name": "NOY_-_NO_NO2_NO3_2XN2O5_HNO3_HNO4_CLONO2_BRONO2",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "o3": {
+    "CCCma TS var name": "O3",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "o3strat": {
+    "CCCma TS var name": "STRATOSPHERIC_OZONE",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "ogwemflux": {
+    "CCCma TS var name": "FTOX_PTZR",
+    "CCCma diag file": "xp",
+    "CCCma optional deck": "plevsel_cmip39",
+    "CCCma units": "Pa",
+    "CCCma check": "Done."
+  },
+  "oh": {
+    "CCCma TS var name": "OH",
+    "CCCma diag file": "xp",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "sadice": {
+    "CCCma TS var name": "ICE_PSC_SURFACE_AREA_DENSITY_-_M2_OVER_M3",
+    "CCCma diag file": "xp",
+    "CCCma optional deck": "plevsel_cmip39",
+    "CCCma units": "m-1",
+    "CCCma check": "Done."
+  },
+  "sadsulf": {
+    "CCCma TS var name": "STS-SULPHATE_SURFACE_AREA_DENSITY_-_M2_OVER_M3",
+    "CCCma diag file": "xp",
+    "CCCma optional deck": "plevsel_cmip39",
+    "CCCma units": "m-1",
+    "CCCma check": "Done."
+  },
+  "ta": {
+    "CCCma TS var name": "TR",
+    "CCCma diag file": "xp",
+    "CCCma units": "K",
+    "CCCma check": "Done."
+  },
+  "ua": {
+    "CCCma TS var name": "UR",
+    "CCCma diag file": "xp",
+    "CCCma units": "m s-1",
+    "CCCma check": "Done."
+  },
+  "utendepfd": {
+    "CCCma TS var name": "EP_FLUX_DIVERGENCE",
+    "CCCma diag file": "xp",
+    "CCCma optional deck": "plevsel_cmip39",
+    "CCCma units": "m s-2",
+    "CCCma check": "Done."
+  },
+  "utendgw": {
+    "CCCma TS var name": "null",
+    "CCCma diag file": "null",
+    "CCCma optional deck": "null",
+    "CCCma units": "null",
+    "CCCma check": "Done."
+  },
+  "utendnogw": {
+    "CCCma TS var name": "TDNX_PTZR",
+    "CCCma diag file": "xp",
+    "CCCma optional deck": "plevsel_cmip39",
+    "CCCma units": "m s-2",
+    "CCCma check": "Done."
+  },
+  "utendogw": {
+    "CCCma TS var name": "TDOX_PTZR",
+    "CCCma diag file": "xp",
+    "CCCma optional deck": "plevsel_cmip39",
+    "CCCma units": "m s-2",
+    "CCCma check": "Done."
+  },
+  "va": {
+    "CCCma TS var name": "VR",
+    "CCCma diag file": "xp",
+    "CCCma units": "m s-1",
+    "CCCma check": "Done."
+  },
+  "vt100": {
+    "CCCma TS var name": "MERIDIONAL_HEAT_FLUX",
+    "CCCma diag file": "xp",
+    "CCCma units": "K m s-1",
+    "CCCma check": "Done."
+  },
+  "vtem": {
+    "CCCma TS var name": "RESIDUAL_MERIDIONAL_VELOCITY",
+    "CCCma diag file": "xp",
+    "CCCma optional deck": "plevsel_cmip39",
+    "CCCma units": "m s-1",
+    "CCCma check": "Done."
+  },
+  "wtem": {
+    "CCCma TS var name": "RESIDUAL_VERTICAL_VELOCITY",
+    "CCCma diag file": "xp",
+    "CCCma optional deck": "plevsel_cmip39",
+    "CCCma units": "m s-1",
+    "CCCma check": "Done."
+  },
+  "zg": {
+    "CCCma TS var name": "GZR",
+    "CCCma diag file": "xp",
+    "CCCma optional deck": "divbyg",
+    "CCCma units": "m2 s-2",
+    "CCCma check": "Done."
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "ch2o": {
+    "CCCma TS var name": "CH2O_ON_MODEL_LEVELS",
+    "CCCma diag file": "hf",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "ch3ooh": {
+    "CCCma TS var name": "CH3OOH_ON_MODEL_LEVELS",
+    "CCCma diag file": "hf",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "ch4": {
+    "CCCma TS var name": "CH4_ON_MODEL_LEVELS",
+    "CCCma diag file": "hf",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "co": {
+    "CCCma TS var name": "CO_ON_MODEL_LEVELS",
+    "CCCma diag file": "hf",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "e90": {
+    "CCCma TS var name": "CONSTANT_EMISSION_-_90-DAY_LIFETIME",
+    "CCCma diag file": "hf",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "h2o": {
+    "CCCma TS var name": "H2O_ON_MODEL_LEVELS",
+    "CCCma diag file": "hf",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "h2o2": {
+    "CCCma TS var name": "H2O2_ON_MODEL_LEVELS",
+    "CCCma diag file": "hf",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "hno3": {
+    "CCCma TS var name": "HNO3_ON_MODEL_LEVELS",
+    "CCCma diag file": "hf",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "meanage": {
+    "CCCma TS var name": "SF6_STRATOSPHERIC_AGE_OF_AIR_-_YEARS",
+    "CCCma diag file": "hf",
+    "CCCma units": "yr",
+    "CCCma check": "Done."
+  },
+  "n2o": {
+    "CCCma TS var name": "N2O_ON_MODEL_LEVELS",
+    "CCCma diag file": "hf",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "nox": {
+    "CCCma TS var name": "NOX_ON_MODEL_LEVELS",
+    "CCCma diag file": "hf",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "o3": {
+    "CCCma TS var name": "O3_ON_MODEL_LEVELS",
+    "CCCma diag file": "hf",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "o3strat": {
+    "CCCma TS var name": "STRATOSPHERIC_OZONE",
+    "CCCma diag file": "hf",
+    "CCCma units": "mol mol-1",
+    "CCCma check": "Done."
+  },
+  "ps": {
+    "CCCma TS var name": "INSTANTANEOUS_PS_-_HPA",
+    "CCCma diag file": "hf",
+    "CCCma optional deck": "mltby100",
+    "CCCma units": "hPa",
+    "CCCma check": "Done."
+  },
+  "ta": {
+    "CCCma TS var name": "T_ON_MODEL_LEVELS",
+    "CCCma diag file": "hf",
+    "CCCma units": "K",
+    "CCCma check": "Done."
+  },
+  "ua": {
+    "CCCma TS var name": "U_ON_MODEL_LEVELS",
+    "CCCma diag file": "hf",
+    "CCCma units": "m s-1",
+    "CCCma check": "Done."
+  },
+  "va": {
+    "CCCma TS var name": "V_ON_MODEL_LEVELS",
+    "CCCma diag file": "hf",
+    "CCCma units": "m s-1",
+    "CCCma check": "Done."
+  },
+  "vorpot": {
+    "CCCma TS var name": "ERTELS_PV_ON_MODEL_LEVELS",
+    "CCCma diag file": "hf",
+    "CCCma units": "K m2 kg-1 s-1",
+    "CCCma check": "Done."
+  },
+  "wa": {
+    "CCCma TS var name": "WE_ON_MODEL_LEVELS_-_M_OVER_SEC",
+    "CCCma diag file": "hf",
+    "CCCma units": "m s-1",
+    "CCCma check": "Done."
+  },
+  "zg": {
+    "CCCma TS var name": "GEOPOTENTIAL_ON_MODEL_LEVELS_-_M2_OVER_SEC2",
+    "CCCma diag file": "hf",
+    "CCCma optional deck": "divbyg",
+    "CCCma units": "m2 s-2",
+    "CCCma check": "Done."
+  }
+}
