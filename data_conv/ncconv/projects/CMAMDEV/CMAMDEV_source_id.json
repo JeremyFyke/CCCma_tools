@@ -18,7 +18,7 @@
                     "native_nominal_resolution":"670 km"
                 },
                 "atmosChem":{
-                    "description":"stratospheric mechanism plus CH4-NOx tropospheric",
+                    "description":"Stratospheric mechanism plus CH4-NOx tropospheric",
                     "native_nominal_resolution":"670 km"
                 }
             },
@@ -43,7 +43,7 @@
                     "native_nominal_resolution":"500 km"
                 },
                 "atmosChem":{
-                    "description":"stratospheric mechanism plus CH4-NOx tropospheric",
+                    "description":"Stratospheric mechanism plus CH4-NOx tropospheric",
                     "native_nominal_resolution":"500 km"
                 }
             },

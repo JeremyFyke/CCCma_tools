@@ -1,9 +1,9 @@
 {
 
-           "_control_vocabulary_file": "CMAMDEV_CV.json",
-           "_AXIS_ENTRY_FILE":         "CMAMDEV_coordinate.json",
-           "_FORMULA_VAR_FILE":        "CMAMDEV_formula_terms.json",
-           "_cmip6_option":            "CMIP6",
+           "_controlled_vocabulary_file": "CMAMDEV_CV.json",
+           "_AXIS_ENTRY_FILE":       "CMAMDEV_coordinate.json",
+           "_FORMULA_VAR_FILE":      "CMAMDEV_formula_terms.json",
+           "_cmip6_option":          "CMIP6",
 
            "tracking_prefix":        "",
            "activity_id":            "CMAMDEV",
@@ -59,7 +59,7 @@
            "branch_time_in_parent":  0.0,
 
            "#run_variant":           "Description of run variant (Recommended).",
-           "run_variant":            "",
+           "run_variant":            "Middle-atmosphere extension of CanESM5",
 
            "#source_id":              "Model Source",
            "source_id":               "CanESM5",
