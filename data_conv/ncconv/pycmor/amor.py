@@ -183,6 +183,8 @@ D_MODEL[model]['resolution']['alevel'] = '''
 #         with or without gas-phase chemistry
 #         Based on CanESM5.3 but uses v1 physics with CLASSIC
 model = 'CMAM5'
+model = d_user_f['CMAM5']
+
 D_MODEL['CMAM5'] = copy.deepcopy(D_MODEL['CanESM5-3'])
 D_MODEL['CMAM5']['resolution'].update({
     'delt'          : 300.,  # timestep for high-top model, units: seconds
