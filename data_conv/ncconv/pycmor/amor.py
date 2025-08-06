@@ -185,7 +185,7 @@ D_MODEL[model]['resolution']['alevel'] = '''
 model = 'CMAM5'
 model = d_user_f['CMAM5']
 
-D_MODEL['CMAM5'] = copy.deepcopy(D_MODEL['CanESM5-3'])
+D_MODEL['CMAM5'] = copy.deepcopy(D_MODEL['CanESM5-2'])
 D_MODEL['CMAM5']['resolution'].update({
     'delt'          : 300.,  # timestep for high-top model, units: seconds
     'alevel' = '''
@@ -207,7 +207,7 @@ D_MODEL['CMAM5']['resolution'].update({
              h76="  944"; h77="  958"; h78="  972"; h79="  986"; h80="  995";
             ''',
     'plid'          : 0.0575, # units: Pa
-    'p_min'         : 0.07, # units: Pa
+    'p_min'         : 0.07,   # units: Pa
 })
 D_MODEL['CMAM5']['resolution']['alevhalf'] = D_MODEL['CMAM5']['resolution']['alevel']
 D_MODEL['CMAM5']['resolution']['sdepth_bnds'] = D_MODEL['CanESM5-2']['resolution']['sdepth_bnds']
