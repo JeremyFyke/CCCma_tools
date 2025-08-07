@@ -182,13 +182,16 @@ D_MODEL[model]['resolution']['alevel'] = '''
 # CMAM5 - Canadian Middle-Atmosphere Model based on CanAM5 (T63L80),
 #         with or without gas-phase chemistry
 #         Based on CanESM5.3 but uses v1 physics with CLASSIC
-model = 'CMAM5'
-model = d_user_f['CMAM5']
+D_MODEL.update({
+    'CMAM5'   : {
+        # Model resolution
+        'resolution'    : {
+            'delt'          : 300.0,
+            'nlon'          : 128,
+            'nlat'          : 64,
+            'spectral res'  : 'T63',
+            'alevel'        : '''
 
-D_MODEL['CMAM5'] = copy.deepcopy(D_MODEL['CanESM5-2'])
-D_MODEL['CMAM5']['resolution'].update({
-    'delt'          : 300.,  # timestep for high-top model, units: seconds
-    'alevel' = '''
              h01="-4778"; h02="-3109"; h03="-3152"; h04="-3213"; h05="-3298";
              h06="-3417"; h07="-3584"; h08="-3817"; h09="-2114"; h10="-2160";
              h11="-2224"; h12="-2313"; h13="-2439"; h14="-2614"; h15="-2858";
@@ -206,8 +209,20 @@ D_MODEL['CMAM5']['resolution'].update({
              h71="  865"; h72="  885"; h73="  902"; h74="  916"; h75="  930";
              h76="  944"; h77="  958"; h78="  972"; h79="  986"; h80="  995";
             ''',
-    'plid'          : 0.0575, # units: Pa
-    'p_min'         : 0.07,   # units: Pa
+
+            'alevel units'  : '1',
+            'alevhalf units': '1',
+            'coord'         : 'ET15',
+            'lay'           : 2,
+            'plid'          : 0.0575,
+            'pref'          : 1.0132000e5,
+            'p_min'         : 0.07,   # units: Pa
+            'd_levs_req2out' : {
+                'alevel'        : 'alternate_hybrid_sigma'
+            ,   'alevhalf'      : 'alternate_hybrid_sigma_half'
+            },
+        'model_start'   : {'year' : 1, 'month' : 1, 'day' : 1},
+    }
 })
 D_MODEL['CMAM5']['resolution']['alevhalf'] = D_MODEL['CMAM5']['resolution']['alevel']
 D_MODEL['CMAM5']['resolution']['sdepth_bnds'] = D_MODEL['CanESM5-2']['resolution']['sdepth_bnds']
