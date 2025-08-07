@@ -130,6 +130,20 @@
             "none": "none"
         },
         "experiment_id": {
+	    "piControl": {
+                "activity_id": "CMAMDEV",
+                "experiment": "dynMAM development",
+                "experiment_id": "piControl",
+                "parent_activity_id": [
+                    "no parent"
+                ],
+                "parent_experiment_id": [
+                    "no parent"
+                ],
+                "sub_experiment_id": [
+                    "none"
+                ]
+            },
             "refD1": {
                 "activity_id": "CMAMDEV",
                 "experiment": "CCMI2022 Hindcast",
