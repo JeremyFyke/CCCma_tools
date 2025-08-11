@@ -406,11 +406,11 @@ function config_nemo_namelist_canoe(){
     mod_nl namelist_top_cfg nn_patmint nn_co2int >> ${mod_nl_log_file} 2>&1
 }
 
-function config_nemo_namelist_cfc(){
-    local offset_cfc_year
-    offset_cfc_year=${nemo_offset_cfc_year:=0}
-    mod_nl namelist_cfc_cfg offset_cfc_year >> ${mod_nl_log_file} 2>&1
-}
+#function config_nemo_namelist_cfc(){
+#    local offset_cfc_year
+#    offset_cfc_year=${nemo_offset_cfc_year:=0}
+#    mod_nl namelist_cfc_cfg offset_cfc_year >> ${mod_nl_log_file} 2>&1
+#}
 
 function config_nemo_namelist_top(){
     local ln_rsttr
@@ -426,7 +426,17 @@ function config_nemo_namelist_top(){
         # starting from restart
         ln_rsttr=.true.
     fi
-    mod_nl namelist_top_cfg ln_rsttr _char_cn_trcrst_in _char_cn_trcrst_out >> ${mod_nl_log_file} 2>&1
+    if [[ "$nemo_cfc" == "on" ]]; then 
+        ln_cfc11=.true.
+        ln_cfc12=.true.
+        ln_sf6=.true.
+    else
+        ln_cfc11=.false.
+        ln_cfc12=.false.
+        ln_sf6=.false.
+    fi
+
+    mod_nl namelist_top_cfg ln_rsttr ln_cfc11 ln_cfc12 ln_sf6 _char_cn_trcrst_in _char_cn_trcrst_out >> ${mod_nl_log_file} 2>&1
 }
 
 function config_nemo_namelist_ice(){
@@ -755,12 +765,12 @@ function get_and_config_nemo_namelists(){
             continue
         fi
 
-        if [[ $nl_file == "namelist_top" ]] && [[ $nemo_cfc == "on" ]]; then
-            # we actually want to extract namelist_top_cfc and store it as namelist_top
-            nl_file_path="${storage_dir}/namelist_top_cfc"
-        else
-            nl_file_path="${storage_dir}/${nl_file}"
-        fi
+       # if [[ $nl_file == "namelist_top" ]] && [[ $nemo_cfc == "on" ]]; then
+       #     # we actually want to extract namelist_top_cfc and store it as namelist_top
+       #     nl_file_path="${storage_dir}/namelist_top_cfc"
+       # else
+        nl_file_path="${storage_dir}/${nl_file}"
+       # fi
 
         if ! is_file ${nl_file_path}_ref; then #use _ref as reference because _cdf might not exist on purpose
             bail "Failed to extract ${nl_file_path}_ref for the OCEAN! File doesn't exist"
@@ -784,9 +794,9 @@ function get_and_config_nemo_namelists(){
     if [[ "$namelists_to_extract" == *namelist_top* ]]; then
         config_nemo_namelist_top
     fi
-    if [[ "$namelists_to_extract" == *namelist_cfc* ]]; then
-        config_nemo_namelist_cfc
-    fi
+  #  if [[ "$namelists_to_extract" == *namelist_cfc* ]]; then
+  #      config_nemo_namelist_cfc
+  #  fi
     if [[ "$namelists_to_extract" == *namelist_pisces* ]]; then
         config_nemo_namelist_pisces
     fi
