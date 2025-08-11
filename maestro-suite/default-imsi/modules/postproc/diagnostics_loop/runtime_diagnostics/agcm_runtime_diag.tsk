@@ -4,10 +4,24 @@ if (( with_rtd == 1 )); then
     year=$(pad_integer $job_stop_year 4)
     mon=$(pad_integer $job_stop_month 2)
 
+    if is_defined $canam_diag_datatype; then
+        # TODO: move this check into the rtd diag script
+        #   once we have a proper gem switch/config
+        datatype=${canam_diag_datatype}
+    else
+        datatype="specsig"
+    fi
     #~~~~~~~~~~~~~~~
     # Run the rtds!
     #~~~~~~~~~~~~~~~
-    source rtdiag74.sh
+    source ${CANESM_SRC_ROOT}/CanDIAG/diag4/rtdiag74.sh
+
+    # get agcm_classic from namelist
+    namelist_file=${WRK_DIR}/config/CanAM/namelists/canam_settings
+    agcm_classic=$(get_namelist_var agcm_classic ${namelist_file})
+    if [[ "${agcm_classic}" == ".true." ]]; then
+        source ${CANESM_SRC_ROOT}/CanDIAG/diag4/classic-rtd.sh
+    fi
 else
     echo "Skipping AGCM rtds as with_rtd != 1"
 fi
