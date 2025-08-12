@@ -511,14 +511,6 @@ function config_nemo_namelist_canoe(){
     mod_nl namelist_top_cfg nn_patmint nn_co2int >> ${mod_nl_log_file} 2>&1
 }
 
-# KR - I think obsolete with new setup, but keeping for now (as comment) just in case
-# KR - Apr 30, 2025
-# function config_nemo_namelist_cfc(){
-#    local offset_cfc_year
-#    offset_cfc_year=${nemo_offset_cfc_year:=0}
-#	mod_nl namelist_cfc_cfg offset_cfc_year >> ${mod_nl_log_file} 2>&1
-#}
-
 function config_nemo_namelist_top(){
     ## WARNING : ln_rsttr=always true when it is not the first_run_date (done in "update_nemo_counters")
     local ln_rsttr
@@ -838,12 +830,7 @@ function get_and_config_nemo_namelists(){
             continue
         fi
 
-        #if [[ $nl_file == "namelist_top" ]] && [[ $nemo_cfc == "on" ]]; then
-        #    # we actually want to extract namelist_top_cfc and store it as namelist_top
-        #    nl_file_path="${storage_dir}/namelist_top_cfc"
-        #else
         nl_file_path="${storage_dir}/${nl_file}"
-        #fi
 
         if ! is_file ${nl_file_path}_ref; then #use _ref as reference because _cdf might not exist on purpose
             bail "Failed to extract ${nl_file_path}_ref for the OCEAN! File doesn't exist"
@@ -866,9 +853,6 @@ function get_and_config_nemo_namelists(){
     fi
     if [[ "$namelists_to_extract" == *namelist_top* ]]; then
         config_nemo_namelist_top
-    fi
-    if [[ "$namelists_to_extract" == *namelist_cfc* ]]; then
-        config_nemo_namelist_cfc
     fi
     if [[ "$namelists_to_extract" == *namelist_pisces* ]]; then
         config_nemo_namelist_pisces
