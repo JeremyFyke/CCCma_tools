@@ -177,6 +177,11 @@ del model
 model = 'CanESM6'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-GEM'])
 del model
+
+model = 'CanESM6-PAM'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6'])
+del model
+
 ###############################################################################
 # Stuff for error logging
 
