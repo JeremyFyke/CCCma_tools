@@ -9,7 +9,7 @@
         queue="${FRONTEND_DEFAULT_Q}"
         cpu="12"
         mpi="1"
-        wallclock="60"
+        wallclock="120"
         soumet_args="-shell bash"
 	/>
 
