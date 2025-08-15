@@ -11,6 +11,32 @@ ref_env_creation=0
 #~~~~~~~~~~~~~~~~~~
 # Define functions
 #~~~~~~~~~~~~~~~~~~
+function check_runid() {
+  # Assign the first positional parameter ($1) to a local variable for better readability.
+  local runid="$1"
+
+# Confirm that the given runid conforms to known restrictions
+    #-- Allowed length
+    runid_length=${#canesm_runid}
+    if (( runid_length > 30 )); then
+        echo "Your runid ---> $canesm_runid <--- is too long ("$runid_length")!"
+        echo "Runids must be 30 or less characters to avoid conflicting with filename restrictions"
+        exit 1
+    fi
+
+    #-- Allowed characters
+    if [[ ! "$canesm_runid" =~ ^[a-z0-9-]+$ ]]; then
+        if [[ "$canesm_runid" =~ ^[a-z0-9.-]+$ ]] && [[ "$canesm_config" == "REFENV" ]]; then
+            # we allow "." characters for reference environment names
+            :
+        else
+            echo "Your runid ---> $canesm_runid <--- contains unsupported characters!"
+            echo 'You must use a runid containing only lowercase alphanumeric characters "a-z0-9", or hyphens "-"'
+            exit 1
+        fi
+    fi
+}
+
 function process_setup_params(){
     local runid_length
 
@@ -31,32 +57,13 @@ function process_setup_params(){
         production=0
     fi
 
-    # Confirm that the given runid conforms to known restrictions
-    #-- Allowed length
-    runid_length=${#canesm_runid}
-    if (( runid_length > 30 )); then
-        echo "Your runid ---> $canesm_runid <--- is too long ("$runid_length")!"
-        echo "Runids must be 30 or less characters to avoid conflicting with filename restrictions"
-        exit 1
-    fi
-
-    #-- Allowed characters
-    if [[ ! "$canesm_runid" =~ ^[a-z0-9-]+$ ]]; then
-        if [[ "$canesm_runid" =~ ^[a-z0-9.-]+$ ]] && [[ "$canesm_config" == "REFENV" ]]; then
-            # we allow "." characters for reference environment names
-            :
-        else
-            echo "Your runid ---> $canesm_runid <--- contains unsupported characters!"
-            echo 'You must use a runid containing only lowercase alphanumeric characters "a-z0-9", or hyphens "-"'
-            exit 1
-        fi
-    fi
-
     #-- Config consideration
     case $canesm_config in
-        ESM|OMIP|AMIP) : ;; # allowed
+        ESM|OMIP|AMIP) 
+            # For seting up runs, make sure the runid is compliant
+            check_runid $canesm_runid ;; 
         REFENV)
-            # we're creating a reference environment, which uses the ESM config
+            # we're creating a reference environment, which uses the ESM config and can have any name
             ref_env_creation=1
             canesm_config=ESM ;;
         *)
