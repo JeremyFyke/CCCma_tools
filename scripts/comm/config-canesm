@@ -927,8 +927,7 @@ function config_coupler_nl_coupler_par(){
     esac
 
     # make the modifications
-    mod_nl nl_coupler_par  landfrac_bug                  \
-                           cpl_rs_abort_if_missing_field \
+    mod_nl nl_coupler_par  cpl_rs_abort_if_missing_field \
                            zero_runoff_sent_to_ocean     \
                            use_routehandle_files         \
                            bulk_in_cpl                   \
