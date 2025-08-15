@@ -5,6 +5,32 @@ set -e
 #   - the experiments table
 #   - the CMOR controlled vocabulary files (if necessary)
 #   - the CCCma variable tables (if necessary)
+#
+# usage:
+#    pop_nc_tables config=config_file srcdir=/path/to/src [force=true|false]
+#
+#  force : if not supplied, force=false. this will bypass the interactive prompt
+#      (accepts changes) by forcing the response to "Y"
+#
+# ncconv_exptab_repo can be one of the following:
+#   - a git url
+#       - ncconv_exptab_commit (branch name or SHA1) is optional
+#       - the repo is cloned at the dirname of $ncconv_exptab, and the basename
+#       of $ncconv_exptab must match exactly a file in the repo
+#       - changes are commited to the repo
+#   - a path to a local file that is part of a local git repo
+#       - same behaviour as git url
+#   - a path to a local file
+#       - ncconv_exptab_commit is not  (not used)
+#       - the filename is a "template" that is then copied to $ncconv_exptab,
+#       which can then be renamed in the process.
+#       - log file created
+#
+# Note: if ncconv_extab_repo is a git repo and is being cloned or copied into a local
+# git repo (i.e. the parent folder to ncconv_exptab is a git repo), then
+# ncconv_extab_repo's .git folder will be removed and any commits will then be
+# part of the local repo's history.
+#
 
 #=========================
 # Define useful functions
@@ -17,10 +43,27 @@ function bail(){
 	exit 1
 }
 
+function is_git_repo()(
+    set -e
+    local path=$1
+    if [[ "$path" == *".git" ]]; then
+        # git url
+        rc=0
+    elif [[ -d $path ]]; then
+        cd $path
+        test=$( git rev-parse >& /dev/null; echo $? )
+        (( test == 0 )) && rc=0 || rc=1
+    else
+        rc=1
+    fi
+    # 0 = yes, 1 = no
+    return $rc
+)
+
 # fuction to set a temporary git email for commit messages
 function set_git_email(){
     # try to get a git email
-    GIT_EMAIL=$(git config user.email || : ) 
+    GIT_EMAIL=$(git config user.email || : )
 
     # if nothing was returned set it to a default for this local repo
     if [[ -z $GIT_EMAIL ]]; then
@@ -48,6 +91,7 @@ for arg in "$@"; do
             case $var in
                 config) config_file="$val" ;; # file containin configuration params
                 srcdir) source_repo_location="$val" 	   ;; # location of source code
+                 force) force="$val";;      # skip interactive prompt (true|1 or false|0, unset=false)
                      *) bail "Invalid command line arg --> $arg <--" ;;
             esac
             ;;
@@ -56,12 +100,13 @@ for arg in "$@"; do
 done
 [[ -z $config_file ]]           && bail "You must provide a config file! ex: config=/path/to/canesm.cfg"
 [[ -z $source_repo_location ]]  && bail "You must provide a location that contains the run's source repos! ex: srcdir=/path/to/source/repos"
+[[ $force == true || force -eq 1 ]] && force=1 || force=0
 
 #===================
 # Setup environment
 #===================
 # define location of pycmor and its supporting tools
-NCCONV_DIR=${source_repo_location}/CanESM/CCCma_tools/data_conv/ncconv
+NCCONV_DIR=${source_repo_location}/CCCma_tools/data_conv/ncconv
 
 # load config file
 source $config_file
@@ -76,6 +121,7 @@ eval ${ncconv_env_setup_command} || bail "The command '${ncconv_env_setup_comman
 [[ -n $override_activity_id ]]      && activity_id=$override_activity_id
 [[ -n $override_experiment_id ]]    && experiment_id=$override_experiment_id
 [[ -n $override_subexperiment_id ]] && subexperiment_id=$override_subexperiment_id
+[[ -n $ncconv_override_license ]]   && flgs="$flgs -l $ncconv_override_license"
 
 # check that all necessary fields are set
 [[ -z $variant_label ]]         && bail "MODEL VARIANT LABEL (rip number) MUST BE SET!"
@@ -96,12 +142,59 @@ eval ${ncconv_env_setup_command} || bail "The command '${ncconv_env_setup_comman
 EXPTAB_DIR=$(dirname $ncconv_exptab)
 EXPTAB_FILENAME=$(basename $ncconv_exptab)
 
-# clone experiment table repo, if necessary
-if [[ ! -d $EXPTAB_DIR ]]; then
-    git clone --branch $ncconv_exptab_cmmt $ncconv_exptab_repo $EXPTAB_DIR 
+first_pass=0
+if [[ -d $EXPTAB_DIR ]]; then
+    if [[ -e $ncconv_exptab ]]; then
+        # the experiment table ${ncconv_exptab} already exists. information
+        # for the current run ID will be updated. but to overwrite the
+        # contents the user needs to be delete it first and then re-run
+        # this tool (this won't be automatically handled).
+        echo "$(basename $0): Configuring cmorization tables (to overwrite experiment table, delete it first)"
+    else
+        rm -rf $EXPTAB_DIR/*
+        first_pass=1
+    fi
+else
+    mkdir -p $EXPTAB_DIR
+    first_pass=1
+fi
+
+
+# test if git repo
+#   - use ternary to invert the return status
+is_git=$( is_git_repo $ncconv_exptab_repo; echo $(( $? ? 0 : 1 )) )
+in_git=$( is_git_repo $EXPTAB_DIR; echo $(( $? ? 0 : 1 )) )
+
+# set up experiment table dir if it doesn't exist yet
+if [ $first_pass -eq 1 ]; then
+    if [ $is_git -eq 1 ]; then
+        if [[ -z $ncconv_exptab_cmmt ]]; then
+            # no requested branch/SHA1
+            git clone $ncconv_exptab_repo $EXPTAB_DIR
+        else
+            git clone --branch $ncconv_exptab_cmmt $ncconv_exptab_repo $EXPTAB_DIR
+        fi
+    else
+        if [[ -d $ncconv_exptab_repo ]]; then
+            # copy all CONTENTS of src dir to dst
+            cp -r $ncconv_exptab_repo/* $EXPTAB_DIR
+        elif [[ -f $ncconv_exptab_repo ]]; then
+            # copy the template file to to dst (and possibly rename)
+            cp $ncconv_exptab_repo $ncconv_exptab
+        else
+            bail "$ncconv_exptab_repo is not a valid path"
+        fi
+    fi
 fi
 cd $EXPTAB_DIR
 
+# to avoid a repo inside a repo: if the dir that the repo was instantiated
+# into is also a git repo, then default to using this repo instead
+# (simply remove the .git folder).
+# the git commands that follow will be part of that parent repo's hist.
+if [[ $in_git -eq 1 && -e $EXPTAB_DIR/.git ]]; then
+    rm -rf $EXPTAB_DIR/.git
+fi
 
 #-----------------------------
 # build experiment table entry
@@ -135,15 +228,15 @@ if [[ $runids =~ $RUNID_PAT ]]; then
     #   Note: the first entry will be empty because the table starts with a '|'
     IFS='|' read -ra HEADINGS <<< "$(head -n 1 $EXPTAB_FILENAME)"
     IFS='|' read -ra OLD_VALUES <<< "$OLD_ENTRY"
-    IFS='|' read -ra NEW_VALUES <<< "$NEW_ENTRY" 
+    IFS='|' read -ra NEW_VALUES <<< "$NEW_ENTRY"
 
     # check if old entry is equivalent to new entry
     ENTRY_EQUIVALENT="yes"
     for ((i=1;i<${#HEADINGS[@]};++i)); do
         # trim trialing and leading whitespace
-        OLD_VALUE=$(echo ${OLD_VALUES[i]} | sed 's/ *$//;s/^ *//') 
-        NEW_VALUE=$(echo ${NEW_VALUES[i]} | sed 's/ *$//;s/^ *//') 
-        if [[ $NEW_VALUE != $OLD_VALUE ]]; then 
+        OLD_VALUE=$(echo ${OLD_VALUES[i]} | sed 's/ *$//;s/^ *//')
+        NEW_VALUE=$(echo ${NEW_VALUES[i]} | sed 's/ *$//;s/^ *//')
+        if [[ $NEW_VALUE != $OLD_VALUE ]]; then
             ENTRY_EQUIVALENT="no"
         fi
     done
@@ -179,9 +272,13 @@ if [[ $runids =~ $RUNID_PAT ]]; then
 
         # don't proceed until valid input is provided
         while true; do
-            read -r -p "??? [Y/N] " RESPONSE
+            if (( force == 1 )); then
+                RESPONSE="Y"
+            else
+                read -r -p "??? [Y/N] " RESPONSE
+            fi
             case $RESPONSE in
-                [yY]) 
+                [yY])
                     # replace OLD_ENTRY with NEW_ENTRY
                     sed -i "s#${OLD_ENTRY}#${NEW_ENTRY}#" $EXPTAB_FILENAME
                     ADDED_OR_UPDATED="updated"
@@ -190,8 +287,8 @@ if [[ $runids =~ $RUNID_PAT ]]; then
                 [nN])
                     # keep OLD_ENTRY
                     echo "Maintaining old entry - update the metadata $config_file !"
-                    echo "Halting..."
-                    exit 1
+                    echo "Skipping..."
+                    exit 0
                     break
                     ;;
                 *)
@@ -206,16 +303,20 @@ else
     ADDED_OR_UPDATED="added"
 fi
 
-# if entry was added or updated, commit change 
+# if entry was added or updated, commit change
 if [[ -n $ADDED_OR_UPDATED ]] ; then
-    # if on master create new branch, commit to current one
-    CURRENT_BRANCH=$(get_branch_name $EXPTAB_DIR)
-    [[ $CURRENT_BRANCH == "master" ]] && git checkout -b $runid 
-    
-    # add/commit
-    set_git_email
-    git add $EXPTAB_FILENAME
-    git commit -m "$ADDED_OR_UPDATED experiment entry for $runid in $EXPTAB_FILENAME" 
+    if [[ $is_git -eq 1 || $in_git -eq 1 ]]; then
+        # if on master create new branch, commit to current one
+        CURRENT_BRANCH=$(get_branch_name $EXPTAB_DIR)
+        [[ $CURRENT_BRANCH == "master" ]] && git checkout -b $runid
+        # add/commit
+        set_git_email
+        git add $EXPTAB_FILENAME
+        git commit -m "$(basename $0): $ADDED_OR_UPDATED experiment entry for $runid in $EXPTAB_FILENAME" -q
+    else
+        # write log file
+        echo "$(date) - $USER - $ADDED_OR_UPDATED experiment entry for $runid in $EXPTAB_FILENAME" >> $EXPTAB_DIR/pop_nc_tables.log
+    fi
 fi
 
 #===================================================
@@ -224,7 +325,10 @@ fi
 #===================================================
 if (( PRODUCTION != 1 )); then
     # add extra variables/source_ids/activity_ids/experiment_ids etc..
-    flgs="-a ${source_repo_location}/CanESM/CONFIG/COMMON/ncconv_cccma_json_files"
+    flgs="-a ${source_repo_location}/CONFIG/COMMON/ncconv_cccma_json_files"
+
+    # check if we want to override the license
+    [[ -z "$ncconv_override_license" ]] || flgs=$flgs" -l $ncconv_override_license"
 fi
 ${NCCONV_DIR}/tools/config_conversion_tables $flgs ncconv_dir=$NCCONV_DIR dest_dir=${WRK_DIR}/config/netcdf_conv\
                                                    conv_project=$ncconv_conv_project runid=$runid source_id=$source_id\

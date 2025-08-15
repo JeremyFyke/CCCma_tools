@@ -1,5 +1,8 @@
 #!/bin/bash
 #   agcm_runtime_diag.tsk
+[[ -z $EXEC_STORAGE_DIR ]] && { >&2 echo "EXEC_STORAGE_DIR must be defined"; exit 1; }
+export EXEC_STORAGE_DIR # needed so it can be accessed by downstream execs
+
 if (( with_rtd == 1 )); then
     year=$(pad_integer $job_stop_year 4)
     mon=$(pad_integer $job_stop_month 2)
