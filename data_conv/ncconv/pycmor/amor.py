@@ -186,8 +186,16 @@ model = 'CanESM6-0-b2-MR-53'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-GEM'])
 del model
 
-model = 'CanESM6-PAM'
+model = 'CanESM6-0-b2-PAM'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-b2-MR'])
+del model
+
+model = 'CanESM6-0-b2-PAM-51c'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-b2-MR-51c'])
+del model
+
+model = 'CanESM6-0-b2-PAM-53'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-b2-MR-53'])
 del model
 
 ###############################################################################
