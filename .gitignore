@@ -2,3 +2,5 @@
 .#*
 \#*#
 *.swp
+.imsi-cli.log
+imsi/
