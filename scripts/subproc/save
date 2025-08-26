@@ -248,6 +248,7 @@ fi
 chmod a-w,ug+r $file
 if [ -x "$file" ] ; then
   chmod ug+x $file
+  chmod -R u+w $file
 fi
 
 # Make the entry into the database
