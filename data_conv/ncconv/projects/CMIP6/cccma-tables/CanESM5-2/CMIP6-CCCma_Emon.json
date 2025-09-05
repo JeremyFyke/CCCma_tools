@@ -458,8 +458,11 @@
     "experiments": "  abrupt-4xCO2 (PMIP:2), 1pctCO2 (PMIP:2), historical (C4MIP:2,LUMIP:2,PMIP:2), piControl (C4MIP:2,PMIP:2)"
   },
   "ec550aer": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
+    "CCCma TS var name": "ECAE",
+    "CCCma diag file": "gp",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "ECAE",
+    "CCCma hist var frequency": "ISRAD",
     "CCCma check": "Jason/Ruth",
     "MIPs (requesting)": "  GeoMIP(1,1,1), VIACSAB(1,1,1)",
     "experiments": "  abrupt-4xCO2 (GeoMIP:1), piControl (GeoMIP:1,VIACSAB:1), historical (GeoMIP:1,VIACSAB:1), amip (VIACSAB:1)"
