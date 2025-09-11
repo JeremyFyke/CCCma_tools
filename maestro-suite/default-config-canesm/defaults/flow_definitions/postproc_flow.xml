@@ -93,6 +93,9 @@
             <DEPENDS_ON dep_name="/canesm/postproc/wrap_up_loop/clean_run_files"
                         index="wrap_up_loop=$((LOOP_INDEX))"
                         local_index="wrap_up_loop=$((LOOP_INDEX))"/>
+            <DEPENDS_ON dep_name="/canesm/postproc/wrap_up_loop/netcdf_concat"
+                        index="wrap_up_loop=$((LOOP_INDEX))"
+                        local_index="wrap_up_loop=$((LOOP_INDEX))"/>
         </TASK>
     </LOOP>
 
