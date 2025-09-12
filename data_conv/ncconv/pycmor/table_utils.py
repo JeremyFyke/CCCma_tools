@@ -326,7 +326,6 @@ def convert_table(
     cccma_table_defaults = os.path.join(project_dir, 'cccma_table_defaults_{project}.json'.format(project=project))
 
     # User table, supplying netcdf global metadata.
-    usertable = f'cccma_user_input_{project}.json'
     user_f_template = os.path.join(project_dir, usertable)
 
     # Location of CV info (used to populate netcdf global metadata).
