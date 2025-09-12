@@ -25,6 +25,9 @@
             <DEPENDS_ON dep_name="/canesm/postproc/rebuild_loop/convert_agcm_data_format"
                         index="rebuild_loop=$((LOOP_INDEX))"
                         local_index="rebuild_loop=$((LOOP_INDEX))"/>
+            <DEPENDS_ON dep_name="/canesm/postproc/rebuild_loop/regrid_fst2nc"
+                        index="rebuild_loop=$((LOOP_INDEX))"
+                        local_index="rebuild_loop=$((LOOP_INDEX))"/>
             <DEPENDS_ON dep_name="/canesm/postproc/rebuild_loop/rebuild_ocean_tiles"
                         index="rebuild_loop=$((LOOP_INDEX))"
                         local_index="rebuild_loop=$((LOOP_INDEX))"/>
@@ -45,8 +48,10 @@
         <SUBMITS sub_name="clean_loop_files"/>
         <FAMILY name="runtime_diagnostics">
             <SUBMITS sub_name="agcm_runtime_diag"/>
+            <SUBMITS sub_name="canproc_runtime_diag"/>
             <SUBMITS sub_name="ocean_runtime_diag"/>
             <TASK name="agcm_runtime_diag"/>
+            <TASK name="canproc_runtime_diag"/>
             <TASK name="ocean_runtime_diag"/>
         </FAMILY>
         <TASK name="agcm_diag">
@@ -63,6 +68,9 @@
                         index="diagnostics_loop=$((LOOP_INDEX))"
                         local_index="diagnostics_loop=$((LOOP_INDEX))"/>
             <DEPENDS_ON dep_name="/canesm/postproc/diagnostics_loop/split_agcm_files"
+                        index="diagnostics_loop=$((LOOP_INDEX))"
+                        local_index="diagnostics_loop=$((LOOP_INDEX))"/>
+            <DEPENDS_ON dep_name="/canesm/postproc/diagnostics_loop/canproc_diag"
                         index="diagnostics_loop=$((LOOP_INDEX))"
                         local_index="diagnostics_loop=$((LOOP_INDEX))"/>
             <DEPENDS_ON dep_name="/canesm/postproc/diagnostics_loop/split_ocean_files"
