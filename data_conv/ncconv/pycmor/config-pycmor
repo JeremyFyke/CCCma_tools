@@ -72,8 +72,7 @@ case $(hostname) in                 # determine hall number
 esac
 cd $SCRIPT_DIR
 NCCONV_HASH=$(git rev-parse HEAD)           # hash of ncconv
-# NCCONV_DIR=$(git rev-parse --show-toplevel) # absolute path of ncconv repo
-NCCONV_DIR=$(git rev-parse --show-toplevel)/data_conv/ncconv # absolute path of ncconv repo for ncconv included in CCCma_tools
+NCCONV_DIR=$(git rev-parse --show-toplevel) # absolute path of ncconv repo
 cd $CWD
 
 #=========================

@@ -1,3 +1,0 @@
-| Run ID    | Activity ID | Source ID  | Experiment ID   | sub Experiment ID | Variant Label | Variant Info | Parent Run ID   | Branch Time in Parent | Branch Time in Child | NC start:stop year | user    | hall   | Vars to exclude | Comment |
-| <runid>  | CMAMDEV     | CMAM5    | none           | none              | r1i1p1f1      |              | amip            | 0001:01:01            | 0001:01:01           | 0001:0001          | <user>  | hall6  |                 |         |
-
