@@ -381,7 +381,6 @@ function config_nemo_namelist_pisces(){
 # O Riche Dec 19th 2022
 # CMOC placeholder
 function config_nemo_namelist_cmoc(){
-    echo Just a placeholder for CMOC for now
     # local ln_c14int
     local nn_co2int
     local nn_patmint
@@ -395,7 +394,6 @@ function config_nemo_namelist_cmoc(){
 # O Riche Dec 19th 2022
 # CanOE placeholder
 function config_nemo_namelist_canoe(){
-    echo Just a placeholder for CanOE for now
     # local ln_c14int
     local nn_co2int
     local nn_patmint
@@ -404,12 +402,6 @@ function config_nemo_namelist_canoe(){
     nn_patmint=${nemo_nn_patmint:=0}
     # mod_nl namelist_pisces_cfg ln_c14int >> ${mod_nl_log_file} 2>&1
     mod_nl namelist_top_cfg nn_patmint nn_co2int >> ${mod_nl_log_file} 2>&1
-}
-
-function config_nemo_namelist_cfc(){
-    local offset_cfc_year
-    offset_cfc_year=${nemo_offset_cfc_year:=0}
-    mod_nl namelist_cfc_cfg offset_cfc_year >> ${mod_nl_log_file} 2>&1
 }
 
 function config_nemo_namelist_top(){
@@ -426,7 +418,17 @@ function config_nemo_namelist_top(){
         # starting from restart
         ln_rsttr=.true.
     fi
-    mod_nl namelist_top_cfg ln_rsttr _char_cn_trcrst_in _char_cn_trcrst_out >> ${mod_nl_log_file} 2>&1
+    if [[ "$nemo_cfc" == "on" ]]; then 
+        ln_cfc11=.true.
+        ln_cfc12=.true.
+        ln_sf6=.true.
+    else
+        ln_cfc11=.false.
+        ln_cfc12=.false.
+        ln_sf6=.false.
+    fi
+
+    mod_nl namelist_top_cfg ln_rsttr ln_cfc11 ln_cfc12 ln_sf6 _char_cn_trcrst_in _char_cn_trcrst_out >> ${mod_nl_log_file} 2>&1
 }
 
 function config_nemo_namelist_ice(){
@@ -723,7 +725,7 @@ function get_and_config_nemo_xml_files(){
         # Update NEMO priority level of output variables in each file: output_level 
         # Not all have the output_level, but this is a secure way to have the same
         # output_level everywhere (should be in "context_nemo.mxl")
-        sed -i "s/output_level=\"\([0-9]\+\)\"/output_level=\"${output_level}\"/" $f
+        sed -i "s/output_level=\"\([0-9]\+\)\"/output_level=\"${output_level}\"/" "./$(basename "$f")"
     done
     # Set the XIOS server with its own executable when nemo_use_xios_server=1
     [[  $nemo_use_xios_server -eq 1 ]] && sed -i '/using_server\b/c\           <variable id="using_server"              type="bool">true</variable>' iodef.xml
@@ -755,12 +757,7 @@ function get_and_config_nemo_namelists(){
             continue
         fi
 
-        if [[ $nl_file == "namelist_top" ]] && [[ $nemo_cfc == "on" ]]; then
-            # we actually want to extract namelist_top_cfc and store it as namelist_top
-            nl_file_path="${storage_dir}/namelist_top_cfc"
-        else
-            nl_file_path="${storage_dir}/${nl_file}"
-        fi
+        nl_file_path="${storage_dir}/${nl_file}"
 
         if ! is_file ${nl_file_path}_ref; then #use _ref as reference because _cdf might not exist on purpose
             bail "Failed to extract ${nl_file_path}_ref for the OCEAN! File doesn't exist"
@@ -783,9 +780,6 @@ function get_and_config_nemo_namelists(){
     fi
     if [[ "$namelists_to_extract" == *namelist_top* ]]; then
         config_nemo_namelist_top
-    fi
-    if [[ "$namelists_to_extract" == *namelist_cfc* ]]; then
-        config_nemo_namelist_cfc
     fi
     if [[ "$namelists_to_extract" == *namelist_pisces* ]]; then
         config_nemo_namelist_pisces
