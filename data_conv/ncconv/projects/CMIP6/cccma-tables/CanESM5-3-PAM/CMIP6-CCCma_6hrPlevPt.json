@@ -1,0 +1,253 @@
+{
+  "cldicemxrat27": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  HighResMIP(3,3,3)",
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
+  },
+  "cldwatmxrat27": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  HighResMIP(3,3,3)",
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
+  },
+  "dtauc": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  HighResMIP(3,3,3)",
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
+  },
+  "dtaus": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  HighResMIP(3,3,3)",
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
+  },
+  "grplmxrat27": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  HighResMIP(3,3,3)",
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
+  },
+  "hus27": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  HighResMIP(3,3,3)",
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
+  },
+  "hus7h": {
+    "CCCma TS var name": "SHUM",
+    "CCCma diag file": "6h",
+    "CCCma check": "GEN from CORDEX 6hr fields on model levels",
+    "MIPs (requesting)": "  CORDEX(1), HighResMIP(1,1,1)",
+    "experiments": "  piControl (CORDEX:1,HighResMIP:1), historical (HighResMIP:1), amip (HighResMIP:1)"
+  },
+  "huss": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  HighResMIP(3,3,3)",
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
+  },
+  "lwsffluxaero": {
+    "CCCma TS var name": "",
+    "CCCma diag file": ""
+  },
+  "lwtoafluxaerocs": {
+    "CCCma TS var name": "",
+    "CCCma diag file": ""
+  },
+  "mrsol": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  HighResMIP(3,3,3)",
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
+  },
+  "mrsos": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  HighResMIP(3,3,3)",
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
+  },
+  "psl": {
+    "CCCma TS var name": "PMSL",
+    "CCCma diag file": "6h",
+    "CCCma optional deck": "mltby100",
+    "CCCma comment": "PMSL*100",
+    "MIPs (requesting)": "  CMIP(1,1,1), CORDEX(1), DAMIP(2,2), HighResMIP(1,1,1,3,3,3), VolMIP(1)",
+    "experiments": "  piControl (CMIP:1,CORDEX:1,HighResMIP:1,VolMIP:1,DAMIP:2,HighResMIP:3), historical (CMIP:1,HighResMIP:1,DAMIP:2,HighResMIP:3), amip (CMIP:1,HighResMIP:1,HighResMIP:3)"
+  },
+  "rainmxrat27": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  HighResMIP(3,3,3)",
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
+  },
+  "rv850": {
+    "CCCma TS var name": "VORT",
+    "CCCma diag file": "6h",
+    "CCCma check": "relative vs absolute vorticity?",
+    "MIPs (requesting)": "  AerChemMIP(1), CMIP(1,1,1), HighResMIP(1,1,1), VolMIP(1)",
+    "experiments": "  piControl (CMIP:1,HighResMIP:1,VolMIP:1), historical (CMIP:1,HighResMIP:1), amip (AerChemMIP:1,CMIP:1,HighResMIP:1)"
+  },
+  "sfcWind": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  HighResMIP(3,3,3)",
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
+  },
+  "snowmxrat27": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  HighResMIP(3,3,3)",
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
+  },
+  "snw": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  HighResMIP(3,3,3)",
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
+  },
+  "swsffluxaero": {
+    "CCCma TS var name": "",
+    "CCCma diag file": ""
+  },
+  "swtoafluxaerocs": {
+    "CCCma TS var name": "",
+    "CCCma diag file": ""
+  },
+  "ta": {
+    "CCCma TS var name": "TEMP",
+    "CCCma diag file": null,
+    "CCCma NetCDF comment": "same with ta7h",
+    "MIPs (requesting)": "  CMIP(1,1,1), DAMIP(2,2), HighResMIP(1,1,1), VolMIP(1)",
+    "experiments": "  piControl (CMIP:1,HighResMIP:1,VolMIP:1,DAMIP:2), historical (CMIP:1,HighResMIP:1,DAMIP:2), amip (CMIP:1,HighResMIP:1)"
+  },
+  "ta27": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  HighResMIP(3,3,3)",
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
+  },
+  "ta7h": {
+    "CCCma TS var name": "TEMP",
+    "CCCma diag file": "6h",
+    "CCCma check": "GEN from CORDEX 6hr fields on model levels",
+    "MIPs (requesting)": "  CORDEX(1), HighResMIP(1,1,1)",
+    "experiments": "  piControl (CORDEX:1,HighResMIP:1), historical (HighResMIP:1), amip (HighResMIP:1)"
+  },
+  "tas": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  HighResMIP(3,3,3)",
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
+  },
+  "ts": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "priority": 3.0,
+    "MIPs (requesting)": "  HighResMIP(3,3,3)",
+    "experiments": "  piControl (HighResMIP:3), historical (HighResMIP:3), amip (HighResMIP:3)"
+  },
+  "tsl": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "TG",
+    "CCCma check": "TG(1), but what about masking out non-soil areas?",
+    "MIPs (requesting)": "  HighResMIP(3,3,3), VIACSAB(1,1)",
+    "experiments": "  piControl (HighResMIP:3), historical (VIACSAB:1,VIACSAB:1,HighResMIP:3), amip (HighResMIP:3)"
+  },
+  "ua": {
+    "CCCma TS var name": "U",
+    "CCCma diag file": null,
+    "CCCma NetCDF comment": "same with ua7h",
+    "MIPs (requesting)": "  CMIP(1,1,1), DAMIP(2,2), HighResMIP(1,1,1), VolMIP(1)",
+    "experiments": "  piControl (CMIP:1,HighResMIP:1,VolMIP:1,DAMIP:2), historical (CMIP:1,HighResMIP:1,DAMIP:2), amip (CMIP:1,HighResMIP:1)"
+  },
+  "ua7h": {
+    "CCCma TS var name": "U",
+    "CCCma diag file": "6h",
+    "CCCma check": "GEN from CORDEX 6hr fields on model levels",
+    "MIPs (requesting)": "  CORDEX(1), HighResMIP(1,1,1)",
+    "experiments": "  piControl (CORDEX:1,HighResMIP:1), historical (HighResMIP:1), amip (HighResMIP:1)"
+  },
+  "uas": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "need to be saved 6-hourly in gs with new name",
+    "MIPs (requesting)": "  HighResMIP(1,1,1)",
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1), amip (HighResMIP:1)"
+  },
+  "va": {
+    "CCCma TS var name": "V",
+    "CCCma diag file": null,
+    "CCCma NetCDF comment": "same with va7h",
+    "MIPs (requesting)": "  CMIP(1,1,1), DAMIP(2,2), HighResMIP(1,1,1), VolMIP(1)",
+    "experiments": "  piControl (CMIP:1,HighResMIP:1,VolMIP:1,DAMIP:2), historical (CMIP:1,HighResMIP:1,DAMIP:2), amip (CMIP:1,HighResMIP:1)"
+  },
+  "va7h": {
+    "CCCma TS var name": "V",
+    "CCCma diag file": "6h",
+    "CCCma check": "GEN from CORDEX 6hr fields on model levels",
+    "MIPs (requesting)": "  CORDEX(1), HighResMIP(1,1,1)",
+    "experiments": "  piControl (CORDEX:1,HighResMIP:1), historical (HighResMIP:1), amip (HighResMIP:1)"
+  },
+  "vas": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "need to be saved 6-hourly in gs with new name",
+    "MIPs (requesting)": "  HighResMIP(1,1,1)",
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1), amip (HighResMIP:1)"
+  },
+  "vortmean": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "Have to integrate over 700-850 mb!",
+    "MIPs (requesting)": "  HighResMIP(1,1,1)",
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1), amip (HighResMIP:1)"
+  },
+  "wbptemp7h": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": " what is plev7h? Also need to derive wet-bulb potential temperature.",
+    "MIPs (requesting)": "  HighResMIP(1,1,1)",
+    "experiments": "  piControl (HighResMIP:1), historical (HighResMIP:1), amip (HighResMIP:1)"
+  },
+  "zg27": {
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "what is plev27? If this is geopotential height, then ???",
+    "MIPs (requesting)": "  HighResMIP(3,3,3), VIACSAB(1)",
+    "experiments": "  piControl (HighResMIP:3), historical (VIACSAB:1,HighResMIP:3), amip (HighResMIP:3)"
+  },
+  "zg500": {
+    "CCCma TS var name": "PHI",
+    "CCCma diag file": "6h",
+    "CCCma optional deck": "divbyg",
+    "MIPs (requesting)": "  AerChemMIP(1), CMIP(1,1,1), HighResMIP(1,1,1), VolMIP(1)",
+    "experiments": "  piControl (CMIP:1,HighResMIP:1,VolMIP:1), historical (CMIP:1,HighResMIP:1), amip (AerChemMIP:1,CMIP:1,HighResMIP:1)"
+  },
+  "zg7h": {
+    "CCCma TS var name": "PHI",
+    "CCCma diag file": "6h",
+    "CCCma optional deck": "divbyg",
+    "CCCma check": "GEN from CORDEX 6hr fields on model levels",
+    "MIPs (requesting)": "  CORDEX(1), HighResMIP(1,1,1)",
+    "experiments": "  piControl (CORDEX:1,HighResMIP:1), historical (HighResMIP:1), amip (HighResMIP:1)"
+  }
+}
