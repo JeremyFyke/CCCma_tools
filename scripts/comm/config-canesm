@@ -193,7 +193,7 @@ function config_agcm_canam_settings(){
                              ap_deep_conv_scale_cvmc \
                              ap_deep_conv_lambw \
                              ap_deep_conv_wmin \
-                             ap_aero_cuscale \
+                             ap_dust_cuscale \
                              ap_vrtdf_almc_min_land \
                              ap_vrtdf_almc_min_ocean \
                              ap_gwd_fcrit \
