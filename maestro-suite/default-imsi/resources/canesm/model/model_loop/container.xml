@@ -1,0 +1,4 @@
+<NODE_RESOURCES>
+    <LOOP start="1" set="1" end="${NUMBER_OF_MODEL_LOOPS}" step="1"/>
+</NODE_RESOURCES>
+

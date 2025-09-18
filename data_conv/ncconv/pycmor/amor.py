@@ -174,9 +174,30 @@ D_MODEL[model]['resolution'].update({
 })
 del model
 
-model = 'CanESM6'
+model = 'CanESM6-0-rc1-MR'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-GEM'])
 del model
+
+model = 'CanESM6-0-rc1-MR-51c'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-GEM'])
+del model
+
+model = 'CanESM6-0-rc1-MR-53'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-GEM'])
+del model
+
+model = 'CanESM6-0-rc1-PAM'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
+del model
+
+model = 'CanESM6-0-rc1-PAM-51c'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR-51c'])
+del model
+
+model = 'CanESM6-0-rc1-PAM-53'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR-53'])
+del model
+
 ###############################################################################
 # Stuff for error logging
 

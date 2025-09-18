@@ -509,12 +509,6 @@ function config_nemo_namelist_canoe(){
     mod_nl namelist_top_cfg nn_patmint nn_co2int >> ${mod_nl_log_file} 2>&1
 }
 
-function config_nemo_namelist_cfc(){
-    local offset_cfc_year
-    offset_cfc_year=${nemo_offset_cfc_year:=0}
-	mod_nl namelist_cfc_cfg offset_cfc_year >> ${mod_nl_log_file} 2>&1
-}
-
 function config_nemo_namelist_top(){
     ## WARNING : ln_rsttr=always true when it is not the first_run_date (done in "update_nemo_counters")
     local ln_rsttr
@@ -529,7 +523,17 @@ function config_nemo_namelist_top(){
         # starting from restart
         ln_rsttr=.true.
     fi
-    mod_nl namelist_top_cfg ln_rsttr _char_cn_trcrst_in _char_cn_trcrst_out >> ${mod_nl_log_file} 2>&1
+    if [[ "$nemo_cfc" == "on" ]]; then 
+        ln_cfc11=.true.
+        ln_cfc12=.true.
+        ln_sf6=.true.
+    else
+        ln_cfc11=.false.
+        ln_cfc12=.false.
+        ln_sf6=.false.
+    fi
+
+    mod_nl namelist_top_cfg ln_rsttr ln_cfc11 ln_cfc12 ln_sf6 _char_cn_trcrst_in _char_cn_trcrst_out >> ${mod_nl_log_file} 2>&1
 }
 
 function config_nemo_namelist_ice(){
@@ -770,10 +774,10 @@ function config_nemo_namelist(){
 
     if [[ $nemo_ln_use_calving == "on" ]]; then
       ln_use_calving=".true."
-      ln_icebergs="true."
+      ln_icebergs=".true."
     else
       ln_use_calving=".false."
-      ln_icebergs="false."
+      ln_icebergs=".false."
     fi
     mod_nl namelist_cfg ln_icebergs ln_use_calving >> ${mod_nl_log_file} 2>&1
 
@@ -814,7 +818,7 @@ function get_and_config_nemo_namelists(){
     namelists_to_extract="$@"
     ! is_defined ${_namelist_storage_dir} && bail "The first argument must define the namelist storage directory!"
     ! is_defined ${namelists_to_extract}  && bail "After the first argument, you must provide a space delimited list of namelists!"
-    storage_dir=${_namelist_storage_dir}/OCEAN/${nemo_config}/EXPREF
+    storage_dir=${_namelist_storage_dir}/OCEAN/${CanNEMO_CONFIG}/EXPREF
 
     # get namelists
     for nl_file in $namelists_to_extract; do
@@ -824,12 +828,7 @@ function get_and_config_nemo_namelists(){
             continue
         fi
 
-        if [[ $nl_file == "namelist_top" ]] && [[ $nemo_cfc == "on" ]]; then
-            # we actually want to extract namelist_top_cfc and store it as namelist_top
-            nl_file_path="${storage_dir}/namelist_top_cfc"
-        else
-            nl_file_path="${storage_dir}/${nl_file}"
-        fi
+        nl_file_path="${storage_dir}/${nl_file}"
 
         if ! is_file ${nl_file_path}_ref; then #use _ref as reference because _cdf might not exist on purpose
             bail "Failed to extract ${nl_file_path}_ref for the OCEAN! File doesn't exist"
@@ -852,9 +851,6 @@ function get_and_config_nemo_namelists(){
     fi
     if [[ "$namelists_to_extract" == *namelist_top* ]]; then
         config_nemo_namelist_top
-    fi
-    if [[ "$namelists_to_extract" == *namelist_cfc* ]]; then
-        config_nemo_namelist_cfc
     fi
     if [[ "$namelists_to_extract" == *namelist_pisces* ]]; then
         config_nemo_namelist_pisces
@@ -919,7 +915,7 @@ function config_coupler_nl_coupler_par(){
     cpl_verbosity=${cpl_verbosity}
 
     # determine the ocean dimensions
-    case $nemo_config in
+    case $CanNEMO_CONFIG in
           *ORCA1_*) 
                   { nlon_o=360  ; nlat_o=331   ; nlon_i=360  ; nlat_i=331 ; } ;;
         *_eORCA025_*)
@@ -927,8 +923,7 @@ function config_coupler_nl_coupler_par(){
     esac
 
     # make the modifications
-    mod_nl nl_coupler_par  landfrac_bug                  \
-                           cpl_rs_abort_if_missing_field \
+    mod_nl nl_coupler_par  cpl_rs_abort_if_missing_field \
                            zero_runoff_sent_to_ocean     \
                            use_routehandle_files         \
                            use_runoff_spreading          \
@@ -1363,7 +1358,7 @@ fi
 
 # if desired, setup conversion tables for cmorization
 if (( with_netcdf_conv == 1 )); then
-    pop_nc_tables config=${WRK_DIR}/config/canesm-shell-params.sh srcdir=$CCRNSRC
+    pop_nc_tables config=${WRK_DIR}/config/canesm-shell-params.sh srcdir=$CANESM_SRC_ROOT
 fi
 
 echo "Config directory created!"
