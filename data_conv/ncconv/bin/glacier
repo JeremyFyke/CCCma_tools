@@ -24,7 +24,7 @@ if [[ $(ggstat desc|grep MASK) ]]; then
 else
   # for CanESM5; glacier is dpth(-4) over flnd
   echo "C*SELECT.  STEP         0         0    1         1    1 NAME DPTH FLND" | ccc select desc dpth flnd
-  echo "C*FMASK           -1 NEXT   LT       0.0" | ccc fmask dpth fmsk
+  echo "C*FMASK           -1 NEXT   LT      -3.5" | ccc fmask dpth fmsk
 
   mlt flnd fmsk glac 
   echo "C*XLIN          100.        0." | ccc xlin glac ${pfx}_${out}

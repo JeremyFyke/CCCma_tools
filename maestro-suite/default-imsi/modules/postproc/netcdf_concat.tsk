@@ -1,0 +1,5 @@
+#!/bin/bash
+#   netcdf_concat.tsk
+if (( with_netcdf_conv == 1 )); then
+    source $CANESM_SRC_ROOT/CanDIAG/diag4/nc_concat.sh
+fi

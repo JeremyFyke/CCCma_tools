@@ -156,9 +156,9 @@ model = 'CanESM5-GEM'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-2'])
 D_MODEL[model]['resolution']['alevel'] = '''
                 h01="-0125"; h02="-0165"; h03="-0218"; h04="-0286"; h05="-0373";
-                h06="-0484"; h07="-0624"; h08="-0800"; h09="-0997"; h10="   13";
+                h06="-0484"; h07="-0624"; h08="-0800"; h09="   10"; h10="   13";
                 h11="   16"; h12="   20"; h13="   25"; h14="   31"; h15="   39";
-                h16="   47"; h17="   58"; h18="   70"; h19="   84"; h20="  101";
+                h16="   48"; h17="   58"; h18="   70"; h19="   84"; h20="  101";
                 h21="  120"; h22="  142"; h23="  167"; h24="  195"; h25="  227";
                 h26="  263"; h27="  303"; h28="  347"; h29="  394"; h30="  446";
                 h31="  502"; h32="  561"; h33="  619"; h34="  673"; h35="  720";
@@ -174,9 +174,30 @@ D_MODEL[model]['resolution'].update({
 })
 del model
 
-model = 'CanESM6'
+model = 'CanESM6-0-rc1-MR'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-GEM'])
 del model
+
+model = 'CanESM6-0-rc1-MR-51c'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-GEM'])
+del model
+
+model = 'CanESM6-0-rc1-MR-53'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-GEM'])
+del model
+
+model = 'CanESM6-0-rc1-PAM'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
+del model
+
+model = 'CanESM6-0-rc1-PAM-51c'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR-51c'])
+del model
+
+model = 'CanESM6-0-rc1-PAM-53'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR-53'])
+del model
+
 ###############################################################################
 # Stuff for error logging
 
@@ -1347,8 +1368,6 @@ def load_ccc(
 
         match ibuf['KIND']:
             case "GRID":
-                # Remove the redundant longitude that is stored in ccc files
-                dv['field'] = dv['field'][:,:-1,:,:]
                 nlon = dv['field'].shape[1]
                 if lon.shape != (nlon, ):
                     raise ValueError(f'Longitude grid has wrong shape. Received {lon.shape}, expected {(nlon,)}.')

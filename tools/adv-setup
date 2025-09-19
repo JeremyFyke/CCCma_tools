@@ -9,26 +9,19 @@ set -e
 DEFAULT_SITE_PROFILE=u2_site_profile
 ref_env_creation=0
 
-#~~~~~~~~~~~~~~~~~~~
-# Define Functions
-#~~~~~~~~~~~~~~~~~~~
-function process_setup_params(){
-    [[ -z $canesm_runid               ]] && { echo "canesm-setup: canesm_runid is required from parent script!"; return 1;}
-    [[ -z $canesm_config              ]] && { echo "canesm-setup: canesm_config is required from parent script!"; return 1;}
-    [[ -z $temp_canesm_clone_location ]] && { echo "canesm-setup: temp_canesm_clone_location is required from parent script!"; return 1;}
-    [[ -z $fetch_method               ]] && { echo "canesm-setup: fetch_method is required from parent script!"; return 1;}
-    [[ -z $delete_existing_dirs       ]] && delete_existing_dirs=0
+#~~~~~~~~~~~~~~~~~~
+# Define functions
+#~~~~~~~~~~~~~~~~~~
+function check_runid() {
+  # Assign the first positional parameter ($1) to a local variable for better readability.
+  local runid="$1"
 
-    if (( delete_existing_dirs == 1 )); then
-        echo "-f(orce) setup recognized.. will delete existing setup (experiment/source) dirs if they exist.."
-    fi
-
-    # Confirm that the given runid conforms to known restrictions
+# Confirm that the given runid conforms to known restrictions
     #-- Allowed length
     runid_length=${#canesm_runid}
-    if (( runid_length > 20 )); then
-        echo "Your runid ---> $canesm_runid <--- is too long!"
-        echo "Runids must be 20 or less characters to avoid conflicting with filename restrictions"
+    if (( runid_length > 30 )); then
+        echo "Your runid ---> $canesm_runid <--- is too long! ($runid_length characters)"
+        echo "Runids must be 30 or less characters to avoid conflicting with filename restrictions"
         exit 1
     fi
 
@@ -43,12 +36,35 @@ function process_setup_params(){
             exit 1
         fi
     fi
+}
+
+function process_setup_params(){
+    local runid_length
+
+    # check required variables
+    [[ -z $canesm_config              ]] && { echo "canesm-setup: canesm_config is required from parent script!"; return 1;}
+    [[ -z $canesm_runid               ]] && { echo "canesm-setup: canesm_runid is required from parent script!"; return 1;}
+    [[ -z $temp_canesm_clone_location ]] && { echo "canesm-setup: temp_canesm_clone_location is required from parent script!"; return 1;}
+    [[ -z $fetch_method               ]] && fetch_method="clone"   # apply default in-case older 'setup-canesm' was used for this version
+    [[ -z $delete_existing_dirs       ]] && delete_existing_dirs=0
+
+    if (( delete_existing_dirs == 1 )); then
+        echo "-f(orce) setup recognized.. will delete existing setup (experiment/source) dirs if they exist.."
+    fi
+
+    # Apply assumed production value if not given
+    if [[ -z $production ]]; then
+        echo "No 'production' value inherited from setup script - assuming 'production' switch is off (0)"
+        production=0
+    fi
 
 	#-- Config consideration
     case $canesm_config in
-        ESM|OMIP|AMIP) : ;; # allowed
+        ESM|OMIP|AMIP) 
+            # For seting up runs, make sure the runid is compliant
+            check_runid $canesm_runid ;; 
         REFENV)
-            # we're creating a reference environment, which uses the ESM config
+            # we're creating a reference environment, which uses the ESM config and can have any name
             ref_env_creation=1
             canesm_config=ESM ;;
         *)
@@ -332,7 +348,9 @@ function on_exit(){
 
         # clean up if the user wants
         if (( remove_setup_dirs == 1 )); then
-            [[ -d $temp_canesm_clone_location ]] && rm -rf $temp_canesm_clone_location
+            if [[ $fetch_method != "link" ]] && [[ -d $temp_canesm_clone_location ]]; then
+              rm -rf $temp_canesm_clone_location
+            fi
             if [[ -d $WRK_DIR ]] && [[ $(basename $WRK_DIR) == $canesm_runid ]]; then
                  rm -rf $WRK_DIR
             fi
