@@ -266,6 +266,7 @@ function config_agcm_canam_settings(){
                           pla             \
                           pam             \
                           pp_solar_const  \
+			  pp_rdm_num_pert \
                           xtrapla1        \
                           xtrapla2        \
                           aodpth_masked   \
