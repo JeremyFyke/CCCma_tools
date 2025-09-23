@@ -1,5 +1,8 @@
 #!/bin/bash
 #   netcdf_concat.tsk
-if (( with_netcdf_conv == 1 )); then
+loop_number=${SEQ_LOOP_EXT:1}
+# runs every X years, where X = netcdf_concat_interval or the last loop
+# In the future this can be done as a separate loop that runs every X years, done this way to work with current imsi design
+if (( with_netcdf_conv == 1 && (loop_number % $netcdf_concat_interval == 0 || loop_number == number_of_postproc_chunks ))); then
     source nc_concat.sh
 fi
