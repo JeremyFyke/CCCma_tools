@@ -271,6 +271,7 @@ function config_agcm_canam_settings(){
                           pp_moon_layer_CH4_fac \
                           pp_moon_layer_O3_fac \
                           pp_moon_layer_Q_fac \
+			              pp_rdm_num_pert \
                           xtrapla1        \
                           xtrapla2        \
                           aodpth_masked   \
