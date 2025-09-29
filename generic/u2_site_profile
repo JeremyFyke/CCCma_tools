@@ -38,3 +38,11 @@ export http_proxy=http://webproxy.science.gc.ca:8888/
 export HTTP_PROXY=${http_proxy}
 export https_proxy=${http_proxy}
 export HTTPS_PROXY=${http_proxy}
+
+# imsi
+IMSI_VENV_PATH_LATEST=/home/scrd102/cccma_libs/imsi/latest
+load_imsi_latest() {
+    echo "source $IMSI_VENV_PATH_LATEST/bin/activate"
+    source $IMSI_VENV_PATH_LATEST/bin/activate
+}
+
