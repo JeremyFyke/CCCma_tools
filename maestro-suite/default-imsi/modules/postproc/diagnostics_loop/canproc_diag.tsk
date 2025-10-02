@@ -6,5 +6,5 @@ export HDF5_USE_FILE_LOCKING=FALSE
 # Set chunk string and run conversion code
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 if (( with_netcdf_conv == 1 )); then
-    source ${CANESM_SRC_ROOT}/canesm-processor/scripts/canproc_diag_pipelines.sh
+    source ${CANESM_SRC_ROOT}/CanDIAG/canproc/scripts/canproc_diag_pipelines.sh
 fi
