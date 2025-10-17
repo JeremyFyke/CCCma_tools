@@ -92,71 +92,90 @@ def summarize_driver_logs(runid,work_dir=os.getcwd(),dlog_prefix='pycmor-driver-
         print('\t\t{:<47} : {}'.format(key,cnt))
     print('\n')
 
+
 def parse_tabstats(txt):
     """
-        Parse the text and return a dictionary of the fields with their associated counts.
-        Assumes that the format matches the following format:
+    Parse tabulated statistics text into a dictionary mapping descriptions to counts.
 
-        "counter-description1: count
-         coutner-description2: count
-         multi-line description of
-         counter3: count
-         ...
-        "
-        Note lines that lines with a colon and no count will be skipped. i.e. in
-        "Errors:
-            optional deck pblms: 2
-        "
-        'Errors:' will be skipped as it is assumed it is a heading in the stats text.
+    Expected input format (example):
+        counter-description1: 12
+        counter-description2: 4
+        multi-line description of
+        counter3: 9
 
-        Inputs:
-            txt     (str) : text containing the desired stats.
+    Notes:
+        - Lines ending with a colon and no count (e.g. "Errors:") are treated as headings and skipped.
+        - Multi-line counter descriptions are joined together until a numeric count is found.
+        - If a line’s count portion is malformed (no integer present), that line is skipped.
+        - Handles both positive and negative counts.
 
-        Outputs:
-            stats:  (dict) : dictionary containing the resulting stat information
+    Args:
+        txt (str): Raw text containing the stats.
+
+    Returns:
+        dict[str, int]: Mapping of counter description → integer count.
     """
     stats = {}
 
-    # strip out tabs, trailing/leading whitespace, and split on lines
-    lines = txt.replace("\t","").strip().split("\n")
+    # Normalize whitespace and split into lines
+    lines = txt.replace("\t", "").strip().splitlines()
 
-    # process the lines, removing empty lines and headings, and combining
-    #   multiline counter descriptions
     processed_lines = []
-    join = False
-    for l in lines:
-        # skip empty lines
-        if not l: continue
+    join_pending = False
 
-        # line has a counter
-        if re.match('.*:\s*[0-9]+$',l):
-            # combine with text from previous line in lines
-            if join:
-                processed_lines[-1] += l
-                join = False
-            # add new entry in processed_lines
+    for line in lines:
+        line = line.strip()
+        if not line:
+            continue  # skip blanks
+
+        # Matches "something: <integer>" at end of line
+        has_counter = re.match(r".*:\s*-?\d+$", line)
+
+        if has_counter:
+            # If joining multiline description, append this line to previous one
+            if join_pending and processed_lines:
+                processed_lines[-1] += " " + line
+                join_pending = False
             else:
-                processed_lines.append(l)
-        # heading line or multiline cntr description
+                processed_lines.append(line)
         else:
-            # heading line
-            if re.match('.*:\s*$',l):       
+            # Skip headings like "Errors:"
+            if re.match(r".*:\s*$", line):
                 continue
-            # part of multiline description
-            else:
-                if join:
-                    processed_lines[-1] += l
-                else:
-                    processed_lines.append(l)
-                join = True
 
-    # create dictionary and return
-    for l in processed_lines:
-        split_l = l.split(':')
-        key     = split_l[0].strip()
-        cnt     = int(split_l[1].strip())
-        stats[key] = cnt
+            # Otherwise, this is part of a multi-line description
+            if join_pending and processed_lines:
+                processed_lines[-1] += " " + line
+            else:
+                processed_lines.append(line)
+            join_pending = True
+
+    # Parse processed lines into key-value pairs
+    for line in processed_lines:
+        parts = line.split(":", 1)
+        if len(parts) != 2:
+            print(f"Skipping malformed line (no colon): {line!r}")
+            continue
+
+        key = parts[0].strip()
+        value_part = parts[1].strip()
+
+        # Extract first integer from the right-hand side
+        match = re.search(r"-?\d+", value_part)
+        if not match:
+            print(f"Skipping malformed line (no integer): {line!r}")
+            continue
+
+        try:
+            count = int(match.group(0))
+        except ValueError:
+            print(f"Skipping malformed count: {line!r}")
+            continue
+
+        stats[key] = count
+
     return stats
+
 
 def summarize_pycmor_logs(table, runid, work_dir=os.getcwd(), pycmor_log_dir='pycmor_logs', 
                             cmor_log_dir='cmor_logs', dlog_prefix='pycmor-driver-log'):

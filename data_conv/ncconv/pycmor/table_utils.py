@@ -9,7 +9,6 @@
 
         - a code review is required for this module.. its getting a bit hairy
 """
-import sys
 import sqlite3  
 import resource
 import copy
@@ -25,7 +24,7 @@ import subprocess
 import getpass
 import datetime
 import cftime
-import itertools
+import canproc_amor
 import xarray as xr
 import cmor
 import compliance_checks as cc
@@ -33,6 +32,8 @@ import answer_checks as ac
 import pandas as pd
 import pycmor_to_deprecate
 import multiprocessing
+from pathlib import Path
+
 
 STR_TYPES = (str,)
 if sys.version_info.major == 2: STR_TYPES += (unicode,)
@@ -164,6 +165,15 @@ def mkclean_dir(dirpth):
     # make new dir
     os.makedirs(dirpth)
 
+
+def handle_access_failure(file: str, var: str, priority: float, log_file, notfound_vars: list) -> None:
+    """Log and track files that bail with access."""
+    msg = f"failed to access input file {file} for var {var} (Priority {priority:.0f})\n"
+    log_file.write(msg)
+    print(msg)
+    notfound_vars.append(var)
+
+
 def convert_table(
         runid,
         cmor_table,
@@ -183,7 +193,9 @@ def convert_table(
         retracted_basefile='cmip6_experiments/retracted_vars.json',
         retracted_addfiles=None,
         exptable='cmip6_experiments/cmip6_experiment.txt',
-        usertable="cccma_user_table.json"    
+        usertable="cccma_user_table.json",
+        deflate=1,
+        diagnostics="CanDIAG"
     ):
     """
     Loads the desired CCCCma variable table and loops over the variables, converting 
@@ -253,7 +265,6 @@ def convert_table(
             text file containing experiment information. Defaults to
             ``'cmip6_experiments/cmip6_experiment.txt'``.
     """
-
     #=================
     # General Preamble
     #=================
@@ -286,7 +297,7 @@ def convert_table(
     expdict = parse_exptable(exptable)
     if production: 
         # given runid must have an entry in the experiment table
-        if not runid in expdict:
+        if runid not in expdict:
             err_text  = "{} not found in the given experiment table!".format(runid)
             err_text += " Production conversions require runids with entries to properly set metadata."
             err_text += " Halting conversion..."
@@ -318,7 +329,11 @@ def convert_table(
 
     # Location of CCCma tables.
     # These tables map requested variables (in the project's CMOR tables) to CCCma model output variables.
-    vtabdir = os.path.join(project_dir, 'cccma-tables')
+    vtabdir_selection = {
+        "CanDIAG": Path(project_dir, 'cccma-tables'),
+        "CanPROC": Path(project_dir, 'cccma-tables-new-amor')
+    }
+    vtabdir = str(vtabdir_selection[diagnostics])
 
     # Default values of CCCma table parameters.
     # (if this name changes then update it in create_cccma_tables.py as well)
@@ -444,7 +459,7 @@ def convert_table(
         try:
             with open(ac.hash_file,'r') as f:
                 stored_var_hashes = json.load(f)
-        except IOError as exc:
+        except IOError:
             stored_var_hashes = {}
             err_str =  "check_deltas flag set to true, yet the stored hashfile ({}) doesn't exist.\n".format(ac.hash_file)
             raise Exception(err_str)
@@ -493,7 +508,7 @@ def convert_table(
                         print(exclusion_str)
                         pycmor_logfile.write("{}\n".format(exclusion_str))
                         del tab_dat[evar]
-        except KeyError as exc:
+        except KeyError:
             wrn_str = "\nWarning: {} not found in experiment table, or is missing 'Vars to exclude'.\n".format(runid)
             pycmor_logfile.write(wrn_str)
     else:
@@ -522,7 +537,6 @@ def convert_table(
         print('****************************************************************')
         print(' ')
         print("Working on CMOR variable: {}".format(var))
-
         # check for variable specific inclusion/exclusion settings
         if not no_exclusions:
             # define identifiers that we include/exclude by
@@ -532,7 +546,7 @@ def convert_table(
                 include_for = [ entry.strip() for entry in row['Include only for'].split(',') ]
 
                 # If none of this run's "incl_excl_by" values are contained in this column, skip it.
-                if all([ not expdict[runid][idntfr] in include_for for idntfr in incl_excl_by]):
+                if all([ expdict[runid][idntfr] not in include_for for idntfr in incl_excl_by]):
                     logtxt  = "'Include only' clause found for {} in {} variable table,\n ".format(var,cmor_table)
                     logtxt += "and the experiment/activity/Run ID for {} isn't included in the given list.. skipping conversion\n\n".format(runid)
                     pycmor_logfile.write(logtxt)
@@ -547,7 +561,7 @@ def convert_table(
                     logtxt += "and experiment/activity/Run ID for {} found in given list.. skipping conversion \n\n".format(runid)
                     pycmor_logfile.write(logtxt)
                     continue
-        
+
         # start tracking conversion statistics
         attpt_conv +=1
         conv_files.append({'var' : var, 'file' : None})
@@ -559,9 +573,10 @@ def convert_table(
         #--- Check for presence of diagfile
         #       - skip conversion attempt if not present
         diagfile=row['CCCma diag file']
+
         if diagfile:
             diagfile = diagfile.strip().lower()
-        else:
+        elif diagnostics == "CanDIAG":
             # check if there is a value for 'CCCma check'
             #   - check for None type, empty string, or '?'
             if not row['CCCma check'] or not row['CCCma check'].strip() or row['CCCma check'].strip() == '?':
@@ -596,7 +611,7 @@ def convert_table(
         #-- verify consistency with actual CMOR tables
         try:
             cc.verify_CMORtab({var : row}, cmor_table, project, cmortab_dir=cmortables_dir)
-        except cc.CMORtableError as e:
+        except cc.CMORtableError:
             log_txt = "{}/CCCma CMOR table mismatch encountered for {} (Priority {})\n".format(project,var,row['priority'])
             cmor_tbl_mismatch_vars, cmor_tbl_mismatch = log_err(log_txt, cmor_tbl_mismatch, var, cmor_tbl_mismatch_vars,
                                                                     pycmor_logfile, traceback.format_exc())
@@ -605,7 +620,7 @@ def convert_table(
         #-- determine 'conversion_realm'
         try:
             conv_realm = deduce_conversion_realm(row)
-        except Exception as exc:
+        except Exception:
             logtxt  = "Unable to determine conversion realm for {} (Priority {:.0f})\n".format(var,row['priority'])
             logtxt += "See below for details:\n"
             logtxt += "{}\n".format(traceback.format_exc())
@@ -641,7 +656,6 @@ def convert_table(
         optdeck     = row['CCCma optional deck'].strip() if row['CCCma optional deck'] else None # The CCCma deck
         out         ='derived'           # Standard output suffix
 
-
         if optdeck:
             # overwrite the output suffix if desired (typically ONLY done for surface air pressure)
             if 'optdeck output suffix' in row:
@@ -658,7 +672,8 @@ def convert_table(
                 continue
             else:
                 pycmor_logfile.write(optdeck_logtxt)
-        else:
+        # else:
+        elif diagnostics == "CanDIAG":
             # check if an optional deck SHOULD have been applied
             if not len(tsvars) == 1 or not len(diagfiles) == 1:
                 # There should not be multiple input variables or diag files without an optional deck
@@ -682,7 +697,7 @@ def convert_table(
                 notfound += 1
                 notfound_vars.append(var)
                 continue
-
+        
         #===============
         # Run conversion
         #===============
@@ -698,7 +713,7 @@ def convert_table(
                                         production=production, project=project, CV_dir=CV_dir, user_f_template=user_f_template)
         pycmor_logfile.write(setusertab_err)
 
-        # -- Convert ocean Realms
+        # -- Convert imsi  Realms
         if conv_realm == 'ocean':
 
             # open the nemo_mesh_mask file (accessed about and potentially used by optional decks)
@@ -728,11 +743,11 @@ def convert_table(
 
                 cmor_final_filename = cmor.get_final_filename()
 
-            # Handle exceptions
+            # Handle ejxceptions
             except Exception as exc:
                 errtxt = "{}\n{}\n".format(exc,traceback.format_exc())
                 if type(exc) == cmor.CMORError:
-                    logtxt = "CMOR exception on {} (Priority {:.0f})\n".format(var,row['priority'])
+                    logtxt = "CMOR exception on {} (Prioriaty {:.0f})\n".format(var,row['priority'])
                     cmorfail_vars,cmorfail = log_err(logtxt,cmorfail,var,cmorfail_vars,pycmor_logfile,errtxt)
                 else:
                     logtxt = "pycmor exception on {} (Priority {:.0f})\n".format(var,row['priority'])
@@ -745,8 +760,92 @@ def convert_table(
                 vardata.close()
                 nemo_grid.close()
 
+        elif conv_realm == 'atmos' and diagnostics == 'CanPROC':
+            canproc_to_cmor_table = {
+                "Amon": "mon",
+                "day": "day",
+            }
+            # get table information
+            # amor_queue = multiprocessing.Manager()
+            # d_return = amor_queue.dict()
+
+            try:
+                # Load user input JSON once per variable
+                with open(user_f, "r") as f:
+                    user_input = json.load(f)
+
+                cmor_setup_config = {
+                    "inpath": str(cmortables_dir),
+                    "netcdf_file_action": cmor.CMOR_REPLACE_4,
+                }
+
+                cmor.setup(**cmor_setup_config)
+                cmor.dataset_json(str(user_f))
+                user_input = canproc_amor.load_user_input(user_f)
+                unique_filename = f"{var}_{canproc_to_cmor_table[cmor_table]}.nc"
+                result = access_file(
+                    unique_filename, pycmor_logfile, out_path="input"
+                )  # check that file exists
+                file_dir = Path.cwd() / "input" / unique_filename
+
+                if result == 1:
+                    handle_access_failure(
+                        file_dir,
+                        var,
+                        row["priority"],
+                        pycmor_logfile,
+                        notfound_vars,
+                    )
+                    notfound += 1
+                    continue
+
+
+                # Run conversion directly (no multiprocessing for now)
+                canproc_amor_agcm_to_cmor_kwargs = {
+                    "cmortable": Path(cmortables_dir) / f"{project}_{cmor_table}.json",
+                    "cmorvar": str(var),
+                    "cccts_file": Path(file_dir),
+                    "cccvar": str(tsvars[0]),
+                    "user_input": user_input,
+                    "deflate": deflate,
+                }
+                canproc_amor.agcm_to_cmor(**canproc_amor_agcm_to_cmor_kwargs)
+                # amor_conversion_process = multiprocessing.Process(
+                #     target=canproc_amor.agcm_to_cmor,
+                #     kwargs=canproc_amor_agcm_to_cmor_kwargs,
+                # )
+                # amor_conversion_process.start()
+                # amor_conversion_process.join()
+
+                # if amor_conversion_process.exitcode != 0:
+                #     # multiprocess doesn't reliably throw exceptions for all
+                #     #   failures (specific example is OOM killers from the system)
+                #     raise Exception(f"agcm_to_cmor failed for {var} - exit code {amor_conversion_process.exitcode}")
+
+                successful_conv = True  #d_return.get("success", False)
+
+                # Capture final filename from CMOR
+                cmor_final_filename = cmor.get_final_filename()
+
+            except Exception as exc:
+                errtxt = "{}\n{}\n".format(exc, traceback.format_exc())
+                if isinstance(exc, cmor.CMORError):
+                    logtxt = "CMOR exception on {} (Priority {:.0f})\n".format(var, row["priority"])
+                    cmorfail_vars, cmorfail = log_err(
+                        logtxt, cmorfail, var, cmorfail_vars, pycmor_logfile, errtxt
+                    )
+                else:
+                    logtxt = "pycmor exception on {} (Priority {:.0f})\n".format(var, row["priority"])
+                    pycmorfail_vars, pycmorfail = log_err(
+                        logtxt, pycmorfail, var, pycmorfail_vars, pycmor_logfile, errtxt
+                    )
+                successful_conv = False
+                cmor_final_filename = ""
+                print(logtxt)
+                print(errtxt)
+
         #-- AGCM realms
-        elif conv_realm == 'atmos':
+        elif conv_realm == 'atmos' and diagnostics == "CanDIAG":
             # call agcm_to_cmor with args from the variable table
             d = {
                'cmortable'     : str(cmor_table),
@@ -793,7 +892,7 @@ def convert_table(
                 print(errtxt)
 
         # cleanup input files
-        if os.path.exists(file4cmor):
+        if diagnostics == "CanDIAG" and os.path.exists(file4cmor):
             os.system('mv ' + file4cmor + ' ' + cmor_files_dir)
 
         # log successful conversions
@@ -1082,7 +1181,7 @@ def summarize_CMOR_output(logdir):
     summary += '\tNo. logs with CMOR errors:      {}\n'.format(len(vars_wth_err))
     return summary
 
-def access_file(fn, logfile=None):
+def access_file(fn, logfile=None, out_path=Path.cwd()):
     """ Tries to access file fn, and writes errors to logfile, returning 1 if 
         the ``access`` call failed, and 0 on success.
 
@@ -1094,14 +1193,16 @@ def access_file(fn, logfile=None):
                 log file to write error output to. Defaults to ``None``.
     """
     print("trying to access {}".format(fn))
-    subprocess.call(['access', fn, fn])
+    subprocess.call(['access', fn, fn], cwd=out_path)
 
-    if not os.path.exists(fn):
+    if not Path(out_path, fn).exists():
     # verify the output file was created
-        if logfile: logfile.write("Failed to access: {}\n\n".format(fn))
+        if logfile:
+            logfile.write("Failed to access: {}\n\n".format(fn))
         return 1
     else:
         return 0
+
 
 def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_template='cccma_user_input.json', CV_dir=None,
                         expdict=None, outpath='output', version='version', production=False, project=None):
@@ -1160,7 +1261,6 @@ def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_templat
 
     # create dir for user json files
     if not os.path.isdir(usertab_dir): os.makedirs(usertab_dir)
-
 
     # get template data
     with open(user_f_template, 'r') as f:
@@ -1281,7 +1381,7 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
         expdict = parse_exptable(exptable)
     try:
         runid_dat = expdict[runid]
-    except KeyError as exc:
+    except KeyError:
         err_log += "Runid {} not found in experiment table!\n".format(runid)
         err_log += "\t Not setting experiment info\n\n"
         return updated_user_tab, err_log
@@ -1315,7 +1415,7 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
             updated_user_tab['parent_experiment_id'] = parent_expID
             updated_user_tab['parent_activity_id']   = parent_actvID
             updated_user_tab['parent_variant_label'] = parent_varlbl
-        except KeyError as exc:
+        except KeyError:
             if production:
                 exp_text  = "Could not find the parent runid ---> {} <--- ".format(parent_runid)
                 exp_text += "in {} ".format(exptable)
@@ -1349,7 +1449,7 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
         source_id_dct    = json.load(f)
 
     #   -- confirm that the given source id is logged in the CV
-    if not source_id in source_id_dct['source_id']:
+    if source_id not in source_id_dct['source_id']:
         if production:
             err_text = "The given Source ID {} is not present in {}!".format(source_id,source_id_f)
             err_text += "\nHalting conversion...\n"
@@ -1490,8 +1590,8 @@ def get_model_hash(runid, source_location=None, run_user=None, events_database=N
             cells = re.findall('(?<=<TD>).*(?=</TD>)',rows[-1])
             try:
                 _model_hash = cells[runlog_sha_cell_ind]
-                print("\tSet model hash to {}".format(_model_hash))
-            except IndexError as exc:
+                # print("\tSet model hash to {}".format(_model_hash))
+            except IndexError:
                 print("\tFailed to pull model hash from its run log table!")
         else:
             print("\tThe runlog file {} does not exist!".format(runid_log))
@@ -1646,7 +1746,7 @@ def conv_str2date(date):
     if len(splt_date) == 3:
         splt_date.append("00")
     for val,var in zip(splt_date,['year','month','day','hour']):
-        assert not "." in val,"Expecting an integer for {}".format(var)
+        assert "." not in val,"Expecting an integer for {}".format(var)
 
     # extract values and assert expectations
     yr = int(splt_date[0])
@@ -2068,7 +2168,7 @@ def run_optional_deck(optdeck, tsvars_L, diagfiles, pfx, conv_realm,
         logtxt += "Optional Deck Output:\n{}\n".format(e.output)
         success = False
         outfile = None
-    except OSError as e:
+    except OSError:
         logtxt  = "Failed to run {}\n".format(optdeck)
         logtxt += "Be sure to confirm that the deck is executable, in the ncconv bin directory\n"
         logtxt += "Error output:\n{}\n".format(traceback.format_exc())

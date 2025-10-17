@@ -6,10 +6,8 @@
 
     Use python pycmor.py -h for more help.
 """
-import json
 import argparse
 import traceback
-import sys
 import resource
 import table_utils as tu
 import answer_checks as ac
@@ -44,7 +42,10 @@ parser.add_argument("-n", "--new_version", type=str, default='',
                         help="Alternate version string to use for retracted variables")
 parser.add_argument("--exptable", type=str, default='cmip6_experiments/cmip6_experiment.txt',
                         help="path to experiment table (Defaults to cmip6_experiments/cmip6_experiment.txt)")
-parser.add_argument('--usertable', type=str, default="cccma_user_table.json", help="Name of the user table file.")
+parser.add_argument("-d", "--diagnostics", type=str, default='CanDIAG',
+                        help="Diagnostics pipeline that produced the time series input files used by pycmor")
+parser.add_argument('--usertable', type=str, default="cccma_user_input.json", help="Name of the user table file.")
+parser.add_argument('--deflatelevel', type=int, default=1, help="deflatelevel for CMORized netCDF files.")
 parser.add_argument("--prod", action='store_true', default=False, 
                         help=("make pycmor run conversion if 'production' mode. As of 2019-03-04, this only controls the presence "+
                               " a disclaimer in the resulting meta data."))
@@ -104,10 +105,12 @@ for tab in ctable_list:
             new_version=args.new_version,
             no_exclusions=args.no_exclusions,
             exptable=args.exptable,
-            usertable=args.usertable
+            usertable=args.usertable,
+            deflate=args.deflatelevel,
+            diagnostics=args.diagnostics
         )
         print("Completed CMOR table: {}".format(tab))
-    except Exception as exc:
+    except Exception:
         print("Exception occured when converting variable table {} \n Error output:".format(tab)) 
         print(traceback.format_exc())
         print("skipping {}".format(tab))
