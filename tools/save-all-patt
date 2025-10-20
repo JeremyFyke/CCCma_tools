@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-# This script will look recursively under directory, dir, move all files matching the wildcard patten 'patt'
+# This script will look recursively under directory, "dir", move all files matching the wildcard "pattern" 
 #  to end in `.ver`, where ver=001 is the default. 
 # It will then set `RUNPATH_ROOT=$dir`, and `fdb update`, effectively adding all file matching `patt` to the 
 # database
 
+# Example: save-all-patt $PWD/canproc_diag18621_186212.001 "*.nc"
 import os
 import sys
 import subprocess
@@ -13,7 +14,7 @@ from pathlib import Path
 
 def main():
     parser = argparse.ArgumentParser(
-        description='Recursively rename files matching a pattern and run fdb update'
+        description='Recursively rename files matching a pattern and run fdb update. Ex: save-all-patt /path/to/mydir "*.nc"'
     )
     parser.add_argument(
         'dir',
