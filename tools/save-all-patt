@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+# This script will look recursively under directory, dir, move all files matching the wildcard patten 'patt'
+#  to end in `.ver`, where ver=001 is the default. 
+# It will then set `RUNPATH_ROOT=$dir`, and `fdb update`, effectively adding all file matching `patt` to the 
+# database
+
+import os
+import sys
+import subprocess
+import argparse
+import fnmatch
+from pathlib import Path
+
+def main():
+    parser = argparse.ArgumentParser(
+        description='Recursively rename files matching a pattern and run fdb update'
+    )
+    parser.add_argument(
+        'dir',
+        help='Directory to search recursively'
+    )
+    parser.add_argument(
+        'pattern',
+        help='Wildcard pattern for files to match (e.g., "*.nc")'
+    )
+    parser.add_argument(
+        '--ver',
+        default='001',
+        help='Version suffix to append (default: 001)'
+    )
+    
+    args = parser.parse_args()
+    
+    dir_path = Path(args.dir).resolve()  # Resolve to follow initial symlink
+    
+    # Validate directory exists
+    if not dir_path.exists():
+        print(f"Error: Directory '{args.dir}' does not exist", file=sys.stderr)
+        sys.exit(1)
+    
+    if not dir_path.is_dir():
+        print(f"Error: '{args.dir}' is not a directory", file=sys.stderr)
+        sys.exit(1)
+    
+    # Find matching files using os.walk (follows symlinks)
+    matched_files = []
+    for root, dirs, files in os.walk(dir_path, followlinks=True):
+        for filename in files:
+            if fnmatch.fnmatch(filename, args.pattern):
+                matched_files.append(Path(root) / filename)
+    
+    if not matched_files:
+        print(f"No files matching pattern '{args.pattern}' found in '{args.dir}'")
+    else:
+        print(f"Found {len(matched_files)} file(s) matching pattern '{args.pattern}'")
+        for file_path in matched_files:
+            new_name = Path(f"{file_path}.{args.ver}")
+            try:
+                file_path.rename(new_name)
+                print(f"Renamed: {file_path} -> {new_name}")
+            except Exception as e:
+                print(f"Error renaming {file_path}: {e}", file=sys.stderr)
+    
+    # Set environment variable and run fdb update
+    env = os.environ.copy()
+    env['RUNPATH_ROOT'] = str(dir_path)
+    
+    print(f"\nSetting RUNPATH_ROOT={env['RUNPATH_ROOT']}")
+    print("Running: fdb update")
+    
+    try:
+        result = subprocess.run(['fdb', 'update'], env=env, check=True)
+        print("fdb update completed successfully")
+    except subprocess.CalledProcessError as e:
+        print(f"Error: fdb update failed with exit code {e.returncode}", file=sys.stderr)
+        sys.exit(1)
+    except FileNotFoundError:
+        print("Error: 'fdb' command not found", file=sys.stderr)
+        sys.exit(1)
+
+if __name__ == '__main__':
+    main()
