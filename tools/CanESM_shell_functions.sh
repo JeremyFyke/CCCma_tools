@@ -410,6 +410,8 @@ function update_gem_counters(){
     local var val arg
     local num_days
     local num_hours
+    local _isbeg _isbeg_hr
+    local _ outfreq
     for arg in "$@"; do
         case $arg in
             *=*)
@@ -449,7 +451,14 @@ function update_gem_counters(){
     mod_nl $namelist_file _char_Fcst_end_S _char_Fcst_spinphy_S _char_Step_runstrt_S phys_init_mode
 
     # replace in the output settings file
+    _isbeg=$( get_namelist_var isbeg $namelist_file )
+    _isbeg_hr=$(( _isbeg / 3600 ))
+    _outfreq=$( get_namelist_var Out3_close_interval_S $namelist_file )
+    _outfreq=$( echo $_outfreq | tr '[:lower:]' '[:upper:]' )
+    _outfreq=${_outfreq%H}
     sed -i 's/laststep/'"${num_hours}"'/g' $output_settings_file
+    sed -i 's/isbeg_hr/'"${_isbeg_hr}"'/g' $output_settings_file
+    sed -i 's/outfreq/'"${_outfreq}"'/g' $output_settings_file
 }
 
 function update_nemo_counters(){
