@@ -178,6 +178,8 @@ def convert_table(
         chunk,
         model_hash="Unknown",
         cmorvars=None,
+        frequency=None,
+        region=None,
         nemo_mesh_mask_file=None,
         use_cmorvar_logfile=False,
         check_deltas=False,
@@ -220,6 +222,12 @@ def convert_table(
             source code hash for the runid in question. Defaults to "Unknown"
         cmorvars : list **optional**
             list of cmor variable names to process. Defaults to ``None``.
+        frequency : str **optional**
+            Frequency of CMOR variables.
+            Needs to be supplied if CMOR tables don't specify frequency (CMIP7).
+        region : str **optional**
+            Region of CMOR variables.
+            Needs to be supplied if CMOR tables don't specify region (CMIP7).
         nemo_mesh_mask_file : str **optional**
             The name of a saved nemo mesh mask file to use. Defaults to
             ``sc_{runid}_{chunk}_mesh_mask.nc``.
@@ -709,7 +717,9 @@ def convert_table(
             var_version = set_var_version( var, cmor_table, expdict[runid], retracted_df, default_version, new_version )
         user_f, setusertab_err = create_user_table(runid, row, conv_realm, model_hash=model_hash,
                                         expdict=expdict, outpath=outpath, version=var_version,
-                                        production=production, project=project, CV_dir=CV_dir, user_f_template=user_f_template)
+                                        production=production, project=project, CV_dir=CV_dir,
+                                        user_f_template=user_f_template,
+                                        frequency=frequency, region=region)
         pycmor_logfile.write(setusertab_err)
 
         # -- Convert imsi  Realms
@@ -765,10 +775,23 @@ def convert_table(
                 nemo_grid.close()
 
         elif conv_realm == 'atmos' and diagnostics == 'CanPROC':
-            canproc_to_cmor_table = {
-                "Amon": "mon",
-                "day": "day",
-            }
+
+            # Set input filename
+            if project in ['CMIP7']:
+                assert var.count('_') == 1, f'CMOR variable name format for project={project} \
+                    has incorrect format: {var}'
+                root_name = var.split('_')[0]
+                unique_filename = f"{root_name}_{frequency}.nc"
+            elif project in ['CMIP6']:
+                canproc_to_cmor_table = {
+                    "Amon": "mon",
+                    "day": "day",
+                }
+                unique_filename = f"{var}_{canproc_to_cmor_table[cmor_table]}.nc"
+                del canproc_to_cmor_table
+            else:
+                raise Exception(f'Need to specify how {project} CMOR table names map to {diagnostics} output')
+
             # get table information
             # amor_queue = multiprocessing.Manager()
             # d_return = amor_queue.dict()
@@ -786,7 +809,7 @@ def convert_table(
                 cmor.setup(**cmor_setup_config)
                 cmor.dataset_json(str(user_f))
                 user_input = canproc_amor.load_user_input(user_f)
-                unique_filename = f"{var}_{canproc_to_cmor_table[cmor_table]}.nc"
+
                 result = access_file(
                     unique_filename, pycmor_logfile, out_path="input"
                 )  # check that file exists
@@ -806,6 +829,7 @@ def convert_table(
 
                 # Run conversion directly (no multiprocessing for now)
                 canproc_amor_agcm_to_cmor_kwargs = {
+                    "project": project,
                     "cmortable": Path(cmortables_dir) / f"{project}_{cmor_table}.json",
                     "cmorvar": str(var),
                     "cccts_file": Path(file_dir),
@@ -912,6 +936,8 @@ def convert_table(
             pycmor_logfile.write(logtxt)
             cmor_out_fl = cmor_final_filename
             conv_files[-1]['file'] = cmor_out_fl
+
+            print('Wrote CMORized output file: ' + cmor_final_filename)
 
             if test_compliance:
                 # test compliance on outputted file
@@ -1215,7 +1241,8 @@ def access_file(fn, logfile=None, out_path=Path.cwd()):
 
 
 def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_template='cccma_user_input.json', CV_dir=None,
-                        expdict=None, outpath='output', version='version', production=False, project=None):
+                        expdict=None, outpath='output', version='version', production=False, project=None,
+                        frequency=None, region=None):
     """
         Using the variable table, experiment table, and the source id CV, create custom
         user table for this variable, using the template provided.
@@ -1308,6 +1335,14 @@ def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_templat
     #     if type(v) != str:
     #         print(k, v, type(v))
     # stop
+
+    # If a project requires frequency and realm (because these are not specified by the CMOR tables),
+    # add them here to the user table so that they show up in the output netcdf file's global attributes.
+    if project in ['CMIP7']:
+        user_tab.update({
+            'frequency': frequency,
+            'region': region,
+        })
 
     # write new file
     with open(user_f_output, 'w') as f:
