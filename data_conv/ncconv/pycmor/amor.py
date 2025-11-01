@@ -1262,49 +1262,29 @@ def load_ccc(
                 assert b.shape == (nlat, nlon), 'Wrong shape for lat,lon array'
                 ad[:,:,m,k] = b
 
-        # Ensure all the nan values were overwritten with data from the file
-        assert not any(np.isnan( ad.flatten() ))
-        dv = {
-            'field'         : ad,
-            'ibuf'          : ibuf,
-            'level'         : np.array(v.levels),
-            'time'          : np.array(ccc_times),
-        }
-        if CCC_METHOD == 'cccma_py':
-            dv['latitude'] = cccma_py.get_lats(nlat)
-        elif CCC_METHOD == 'ccc':
-            print('\n\n  * WARNING: using fake lat grid for ccc.py reader, ONLY FOR TESTING * \n\n')
-            dv['latitude'] = np.linspace(-90, 90, nlat)
+        if np.isnan(ad).any():
+            raise ValueError('Some NaN values remain in data array')       
+        
+        dv = {'field': ad, 'ibuf': ibuf, 'level': np.array(v.levels), 'time': np.array(ccc_times), 'latitude': lat, 'longitude': lon}
+        del lat, lat_bnds
 
-        if   ibuf['KIND'] in ['GRID', 'ZONL']:
-            # Ensure latitude grid is an array.
-            # cccma_py.get_lats() will only return an array of latitudes if
-            # a valid nlat is passed to it.
-            assert isinstance(dv['latitude'], np.ndarray), \
-                'Latitude grid must be an array'
-            
-            if nlon > 1:
-                # Set longitude grid.
-                # Assume longitudes run from 0 to 360 deg on an evenly spaced grid
-                # with nlon points. 
-                dv['longitude'] = np.linspace(0, 360., nlon)
-                # Remove the redundant longitude that is stored in ccc files
+        match ibuf['KIND']:
+            case "GRID":
+                # Remove the redundant longitude that is stored in ccc files.
+                # (The redundant longitude might have originally been included in ccc files to simplify plotting?)
+                # CMOR will not write redundant longitudes to a file (tested in CMOR 3.13.0). Error example:
+                #   ! Error: axis longitude has bounds values spanning
+                #   ! more 360 degrees -1.395349, 358.604651
+                # This is also forbidden by CMIP7 guidance in https://zenodo.org/records/15697025:
+                #   Do not pad a grid with any halo cells at the edges. Do not include, for example,
+                #   duplicate longitude values at the east or west sides of a latitude-longitude grid.
                 dv['field'] = dv['field'][:,:-1,:,:]
-                dv['longitude'] = dv['longitude'][:-1]
-                nlon = len(dv['longitude'])
-            else:
-                dv['longitude'] = np.array([0.])
-
-        elif ibuf['KIND'] in ['SITE', 'POINT']:
-            # No lat or lon grids in this case.
-            dv['longitude'] = None
-            # Note, dv['latitude'] was already set to None above.
-            
-        else:
-            raise Exception(\
-                'Unknown case for horizontal dimensions: IBUF[\'KIND\'] = ' \
-                + ibuf['KIND'])
-
+                nlon = dv['field'].shape[1]
+                if lon.shape != (nlon, ):
+                    raise ValueError(f'Longitude grid has wrong shape. Received {lon.shape}, expected {(nlon,)}.')
+            case _ if ibuf['KIND'] not in ["ZONL", "SITE", "POINT"]:
+                raise ValueError(f"Unknown case for horizontal dimensions: IBUF['KIND'] = {ibuf['KIND']}")
+ 
         #######################################################################
         # Vertical levels
             
