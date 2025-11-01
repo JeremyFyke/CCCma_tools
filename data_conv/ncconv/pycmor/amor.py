@@ -1368,6 +1368,15 @@ def load_ccc(
 
         match ibuf['KIND']:
             case "GRID":
+                # Remove the redundant longitude that is stored in ccc files.
+                # (The redundant longitude might have originally been included in ccc files to simplify plotting?)
+                # CMOR will not write redundant longitudes to a file (tested in CMOR 3.13.0). Error example:
+                #   ! Error: axis longitude has bounds values spanning
+                #   ! more 360 degrees -1.395349, 358.604651
+                # This is also forbidden by CMIP7 guidance in https://zenodo.org/records/15697025:
+                #   Do not pad a grid with any halo cells at the edges. Do not include, for example,
+                #   duplicate longitude values at the east or west sides of a latitude-longitude grid.
+                dv['field'] = dv['field'][:,:-1,:,:]
                 nlon = dv['field'].shape[1]
                 if lon.shape != (nlon, ):
                     raise ValueError(f'Longitude grid has wrong shape. Received {lon.shape}, expected {(nlon,)}.')
