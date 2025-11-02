@@ -43,35 +43,27 @@ _default_runlog_dir = '/home/scrd104/public_html/canesm-run-logs'
 user_req_vars_in_tables = []    # list of user requested vars that were found in requested CMOR tables
 var_hashes = {}                 # dictionary to store the new variable hashes, if produced
 
-def get_vartab(vtabdir, cmor_table, project, filename_template='{project}-CCCma_{table}'):
+def get_vartab(vtabdir, table_filename):
     """
-    Load the CCCma table json file.
+    Load the variables table json file.
+    Simple general function to load JSON files. Can be used to load CMOR tables or CCCma tables.
 
         Parameters
         ----------
             vtabdir : str
                 absolute path of directory containing the variable json tables
-            cmor_table : str
-                cmor table identifier, e.g. "Amon"
-            project : str
-                project identifier, e.g. "CMIP6"
-            filename_template : str
-                specifies the naming convention of the json files
-                different names help distinguish CCCma variable tables from official project tables
+            table_filename : str
+                filename for the variable tables
 
         Returns
         -------
             table : dict
                 dictionary containing the desired variable table data
     """
-    # get table
-    d = {'project' : project, 'table' : cmor_table}
-    table_fl = filename_template.format(**d) + '.json'
-
-    table_pth   = os.path.join(vtabdir,table_fl)
-    with open(table_pth) as jsf:
+    table_path = os.path.join(vtabdir, table_filename)
+    with open(table_path) as jsf:
         table = json.load(jsf)
-        print('Loaded json table: {}'.format(table_pth))
+        print('Loaded json table: {}'.format(table_path))
     
     if '_metadata_' in table:
         # _metadata_ recorded which version of spreadsheet the CCCma table json file was derived from.
@@ -401,8 +393,14 @@ def convert_table(
     print(tables_str)
 
     # Load CCCma tables into dict tab_dat
-    tab_dat = get_vartab(source_vtabdir, cmor_table, project, filename_template='{project}-CCCma_{table}')
-    
+    cccma_table_filename = f'{project}-CCCma_{cmor_table}'
+    if frequency:
+        cccma_table_filename += f'_{frequency}'
+    if region:
+        cccma_table_filename += f'_{region}'
+    cccma_table_filename += '.json'
+    tab_dat = get_vartab(source_vtabdir, cccma_table_filename)
+
     # Set default CCCma table parameter values
     set_cccma_table_defaults(tab_dat, cccma_table_defaults)
     
@@ -878,6 +876,7 @@ def convert_table(
                'cmortable'     : str(cmor_table),
                'project'       : project,
                'cmorvar'       : str(var),
+               'frequency'     : frequency,
                'source_vtabdir': source_vtabdir,
                'cccts'         : str(file4cmor),
                'cccvar'        : str(tsvars[0]),
@@ -936,7 +935,7 @@ def convert_table(
             cmor_out_fl = cmor_final_filename
             conv_files[-1]['file'] = cmor_out_fl
 
-            print('Wrote CMORized output file: ' + cmor_final_filename)
+            print(f'Wrote CMORized output file: {os.path.normpath(cmor_final_filename)}\n')
 
             if test_compliance:
                 # test compliance on outputted file
