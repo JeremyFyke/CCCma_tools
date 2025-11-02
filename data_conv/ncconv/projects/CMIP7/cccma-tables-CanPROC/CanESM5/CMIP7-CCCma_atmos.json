@@ -1,0 +1,11 @@
+{
+  "hurs_tavg-h2m-hxy-u": {
+    "CCCma TS var name": "hurs"
+  },
+  "pr_tavg-u-hxy-u": {
+    "CCCma TS var name": "pr"
+  },
+  "tas_tavg-h2m-hxy-u": {
+    "CCCma TS var name": "tas"
+  }
+}

@@ -335,11 +335,7 @@ def convert_table(
 
     # Location of CCCma tables.
     # These tables map requested variables (in the project's CMOR tables) to CCCma model output variables.
-    vtabdir_selection = {
-        "CanDIAG": Path(project_dir, 'cccma-tables'),
-        "CanPROC": Path(project_dir, 'cccma-tables-new-amor')
-    }
-    vtabdir = str(vtabdir_selection[diagnostics])
+    vtabdir = str(Path(project_dir, f'cccma-tables-{diagnostics}'))
 
     # Default values of CCCma table parameters.
     # (if this name changes then update it in create_cccma_tables.py as well)
