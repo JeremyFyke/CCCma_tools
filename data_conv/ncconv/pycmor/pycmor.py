@@ -53,7 +53,8 @@ parser.add_argument("-m", "--nemo_mesh_file", type=str,
 #      for the project you're converting them for.
 parser.add_argument("-p", "--project",  type=str,
                         help="Project name (used to identify json tables containing conversion info for the project and model version)")
-parser.add_argument('--usertable', type=str, default="cccma_user_input.json", help="Name of the user table file.")
+parser.add_argument('--usertable', type=str,
+                        help="Name of the user table file.")
 parser.add_argument("--exptable", type=str, default='cmip6_experiments/cmip6_experiment.txt',
                         help="path to experiment table, which identifies the model run using metadata defined by the project \
                             (e.g. source_id, experiment_id); defaults to cmip6_experiments/cmip6_experiment.txt")

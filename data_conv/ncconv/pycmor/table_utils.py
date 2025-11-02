@@ -193,7 +193,7 @@ def convert_table(
         retracted_basefile='cmip6_experiments/retracted_vars.json',
         retracted_addfiles=None,
         exptable='cmip6_experiments/cmip6_experiment.txt',
-        usertable="cccma_user_table.json",
+        usertable=None,
         deflate=1,
         diagnostics="CanDIAG"
     ):
@@ -337,9 +337,12 @@ def convert_table(
 
     # Default values of CCCma table parameters.
     # (if this name changes then update it in create_cccma_tables.py as well)
-    cccma_table_defaults = os.path.join(project_dir, 'cccma_table_defaults_{project}.json'.format(project=project))
+    cccma_table_defaults = os.path.join(project_dir, f'cccma_table_defaults_{project}.json')
 
-    # User table, supplying netcdf global metadata.
+    # Template user table, supplying default values of netcdf metadata global attributes.
+    if not usertable:
+        # If path to template user table not passed as input, specify it here
+        usertable = f'cccma_user_input_{project}.json'
     user_f_template = os.path.join(project_dir, usertable)
 
     # Location of CV info (used to populate netcdf global metadata).
