@@ -480,8 +480,9 @@ def get_cmortable(cmortable, project, path):
     # Message saying what table was loaded
     l = ['file: ' + os.path.abspath(filepath)]
     if 'Header' in cmortable:
-        dreq_version = cmortable['Header']['data_specs_version']
-        l += ['data request version: ' + dreq_version]
+        if 'data_specs_version' in cmortable['Header']:
+            dreq_version = cmortable['Header']['data_specs_version']
+            l += ['data request version: ' + dreq_version]
     msg('Loaded info from CMOR table: ' + filename \
         + ''.join(['\n  ' + s for s in l]))
     return cmortable
@@ -810,6 +811,7 @@ def load_ccc(
         cmortable       = None,
         cmorvar         = None,
         cccts           = None,
+        frequency       = None,
         chunk           = None,
         optdeck         = None,
         user_f          = 'cccma_user_input.json',
@@ -874,14 +876,21 @@ def load_ccc(
     with open(user_f, 'r') as f:
         d_user_f = json.load(f)
 
-    # Get variable info from json tables
+    # Get variable info from CMOR tables
     d_table[cmortable] = get_cmortable(cmortable, project, cmortables_dir)
 
-    dimensions      = d_table[cmortable]['variable_entry'][cmorvar]['dimensions']
-    frequency       = d_table[cmortable]['variable_entry'][cmorvar]['frequency']
-    cmorvar_units   = d_table[cmortable]['variable_entry'][cmorvar]['units']
+    cmorvar_units = d_table[cmortable]['variable_entry'][cmorvar]['units']
+    dimensions = d_table[cmortable]['variable_entry'][cmorvar]['dimensions']
+    if isinstance(dimensions, list):
+        # CMIP7 CMOR tables introduced dimensions as a list of strings.
+        # Code downstream of here assumes it's a space-delimited string (as for CMIP6).
+        dimensions = ' '.join(dimensions)
+    if not frequency:
+        # If frequency was not passed as input then assume it's specified in the CMOR table.
+        # (For CMIP7, frequency is not specified in CMOR tables.)
+        frequency = d_table[cmortable]['variable_entry'][cmorvar]['frequency']
 
-    # Get coordinates info from json tables
+    # Get coordinates info from CMOR tables
     d_table['coordinate'] = \
         get_cmortable('coordinate', project, cmortables_dir)
         
@@ -1941,6 +1950,7 @@ def agcm_to_cmor(
         cmortables_dir  = None,
         source_vtabdir  = None,
         cmorvar         = None,
+        frequency       = None,
         cccts           = None,
         cccvar          = None,
         cccdiagfile     = None,
@@ -2030,6 +2040,7 @@ def agcm_to_cmor(
     d = {
         'cmortable'     : cmortable,
         'cmorvar'       : cmorvar,
+        'frequency'     : frequency,
         'cccts'         : cccts,
         'chunk'         : chunk,
         'optdeck'       : optdeck,
@@ -3124,7 +3135,7 @@ def agcm_to_cmor(
     outfile=cmor.close(varid, file_name=True)
     cmor.close()
     
-    msg('\nOutput file: ' + outfile + '\n')
+    msg('\nOutput file: ' + os.path.normpath(outfile) + '\n')
 
     if show_elapsed_time:
         time_stop = time.time()

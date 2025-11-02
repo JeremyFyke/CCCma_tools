@@ -1,0 +1,20 @@
+{
+  "pr_tavg-u-hxy-u": {
+    "CCCma TS var name": "PCP",
+    "CCCma diag file": "gp",
+    "CCCma units": "kg m-2 s-1",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "PCP",
+    "CCCma hist var frequency": "ISRAD",
+    "CCCma check": "Done."
+  },
+  "tas_tavg-h2m-hxy-u": {
+    "CCCma TS var name": "ST",
+    "CCCma diag file": "gp",
+    "CCCma optional deck": "degctok",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "ST",
+    "CCCma hist var frequency": "ISRAD",
+    "CCCma check": "Model in deg C vs diag in deg K"
+  }
+}
