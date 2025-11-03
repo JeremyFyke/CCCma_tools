@@ -389,9 +389,9 @@ def convert_table(
     # Load CCCma tables into dict tab_dat
     cccma_table_filename = f'{project}-CCCma_{cmor_table}'
     if frequency:
-        cccma_table_filename += f'_{frequency}'
+        cccma_table_filename += f'-{frequency}'
     if region:
-        cccma_table_filename += f'_{region}'
+        cccma_table_filename += f'-{region}'
     cccma_table_filename += '.json'
     tab_dat = get_vartab(source_vtabdir, cccma_table_filename)
 
