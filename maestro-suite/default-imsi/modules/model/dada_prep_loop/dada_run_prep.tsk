@@ -1,0 +1,8 @@
+#!/bin/bash
+
+if [[ $dada_run == 1 ]] ; then
+
+  # Run the task.
+  . ${CANESM_SRC_ROOT}/CanNEMO/lib/dada_run_prep.sh
+
+fi
