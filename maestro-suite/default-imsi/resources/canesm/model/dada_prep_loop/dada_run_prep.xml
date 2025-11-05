@@ -6,7 +6,7 @@
     <BATCH
         machine="ppp5"
         memory="6G"
-        queue="${FRONTEND_DEFAULT_Q}"
+        queue="development"
         wallclock="180"
         soumet_args="-shell bash"
     />
