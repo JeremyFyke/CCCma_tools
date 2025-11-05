@@ -16,7 +16,7 @@
         <SUBMITS sub_name="clean_loop_files"/>
         <TASK name="model_run">
             <!--Model highly unlikely to get ahead of prep stage as it will likely take longer than 5-10 minutes to run a chunk...
-                If, however, it does get ahead, then one can simply run in serial by uncommenting below.-->
+                If, however, it does get ahead, then one can simply run in serial.-->
             <DEPENDS_ON dep_name="/canesm/model/dada_prep_loop"
                     index="model_loop=$((LOOP_INDEX))"
                     local_index="model_loop=$((LOOP_INDEX))"/>
