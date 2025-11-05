@@ -4,7 +4,7 @@
        - https://portal.science.gc.ca/confluence/display/HPCSDOCS/ord_soumet+Usage
    -->
     <BATCH
-        machine="${FRONTEND}"
+        machine="ppp5"
         memory="6G"
         queue="${FRONTEND_DEFAULT_Q}"
         wallclock="180"
