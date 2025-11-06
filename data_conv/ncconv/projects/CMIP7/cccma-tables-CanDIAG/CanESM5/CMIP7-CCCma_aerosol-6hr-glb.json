@@ -1,0 +1,42 @@
+{
+  "bs550aer_tpt-al-hxy-u": {
+    "CMIP7 Compound Name": "aerosol.bs550aer.tpt-al-hxy-u.6hr.GLB",
+    "CMIP6 Compound Name": "6hrLev.bs550aer",
+    "long_name": "Aerosol Backscatter Coefficient",
+    "frequency": "6hr",
+    "region": "glb",
+    "standard_name": "volume_scattering_function_of_radiative_flux_in_air_due_to_ambient_aerosol_particles",
+    "units": "m-1 sr-1",
+    "dimensions": "longitude latitude alevel time1 lambda550nm",
+    "cell_measures": "area: areacella",
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma optional deck": "",
+    "CCCma units": "",
+    "CCCma hist file": "",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma check": "",
+    "CCCma comment": ""
+  },
+  "ec550aer_tpt-u-hxy-u": {
+    "CMIP7 Compound Name": "aerosol.ec550aer.tpt-u-hxy-u.6hr.GLB",
+    "CMIP6 Compound Name": "6hrLev.ec550aer",
+    "long_name": "Aerosol Extinction Coefficient",
+    "frequency": "6hr",
+    "region": "glb",
+    "standard_name": "volume_extinction_coefficient_in_air_due_to_ambient_aerosol_particles",
+    "units": "m-1",
+    "dimensions": "longitude latitude time1 lambda550nm",
+    "cell_measures": "area: areacella",
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma optional deck": "",
+    "CCCma units": "",
+    "CCCma hist file": "",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma check": "",
+    "CCCma comment": ""
+  }
+}
