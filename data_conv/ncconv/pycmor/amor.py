@@ -179,7 +179,7 @@ D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-GEM'])
 del model
 
 model = 'CanESM6-0-rc1-MR-C'
-D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR-C'])
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
 del model
 
 model = 'CanESM6-0-rc1-PAM'
