@@ -1,0 +1,22 @@
+{
+  "areacellg_ti-u-hxy-u": {
+    "CMIP7 Compound Name": "land.areacellg.ti-u-hxy-u.fx.ATA",
+    "CMIP6 Compound Name": "IfxAnt.areacellg",
+    "long_name": "Grid-Cell Area for Ice Sheet Variables",
+    "frequency": "fx",
+    "region": "ata",
+    "standard_name": "cell_area",
+    "units": "m2",
+    "dimensions": "longitude latitude",
+    "cell_measures": "",
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma optional deck": "",
+    "CCCma units": "",
+    "CCCma hist file": "",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma check": "",
+    "CCCma comment": ""
+  }
+}
