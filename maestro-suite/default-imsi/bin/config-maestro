@@ -322,18 +322,14 @@ def set_experiment_flow(module_directory: Path, defaults_directory: Path, config
         # remove ESM ocean, and OMIP nodes
         trim_nodes(".*ocean.*", module_flow_files['postproc'])
         trim_nodes(".*omip.*", module_flow_files['postproc'])
-        trim_nodes(".*dada.*", module_flow_files['model'])
     elif config_settings['model_config'] == "OMIP":
         # remove ESM agcm, and AMIP nodes
         trim_nodes(".*agcm.*", module_flow_files['postproc'])
         trim_nodes(".*amip.*", module_flow_files['postproc'])
-        if 1 < 2: #"DADA" not in (config_settings['experiment']:
-            trim_nodes(".*dada.*", module_flow_files['model'])
     elif config_settings['model_config'] == "ESM":
         # remove AMIP and OMIP nodes
         trim_nodes(".*amip.*", module_flow_files['postproc'])
         trim_nodes(".*omip.*", module_flow_files['postproc'])
-        trim_nodes(".*dada.*", module_flow_files['model'])
     if config_settings['number_of_model_chunks'] != config_settings['number_of_postproc_chunks']:
         desired_dependency_relationship = int(config_settings['number_of_model_chunks'])/int(config_settings['number_of_postproc_chunks'])
         update_loop_dependencies(loop_name = 'rebuild_loop', dependency_target = "model_loop",
