@@ -4,9 +4,9 @@
        - https://portal.science.gc.ca/confluence/display/HPCSDOCS/ord_soumet+Usage
    -->
     <BATCH
-        machine="ppp5"
+        machine="${FRONTEND}"
         memory="6G"
-        queue="development"
+        queue="${FRONTEND_DEFAULT_Q}"
         wallclock="180"
         soumet_args="-shell bash"
     />
