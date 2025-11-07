@@ -327,7 +327,7 @@ def set_experiment_flow(module_directory: Path, defaults_directory: Path, config
         # remove ESM agcm, and AMIP nodes
         trim_nodes(".*agcm.*", module_flow_files['postproc'])
         trim_nodes(".*amip.*", module_flow_files['postproc'])
-        if "DADA" not in (config_settings['experiment']:
+        if 1 < 2: #"DADA" not in (config_settings['experiment']:
             trim_nodes(".*dada.*", module_flow_files['model'])
     elif config_settings['model_config'] == "ESM":
         # remove AMIP and OMIP nodes
