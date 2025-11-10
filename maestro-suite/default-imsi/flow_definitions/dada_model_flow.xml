@@ -12,7 +12,7 @@
                     local_index="dada_prep_loop=$((LOOP_INDEX))"/>
         </TASK>
         <TASK name="clean_loop_files">
-            <DEPENDS_ON dep_name="/canesm/model/model_loop/dada_prep_loop"
+            <DEPENDS_ON dep_name="/canesm/model/dada_prep_loop/dada_run_prep"
                         index="dada_prep_loop=$((LOOP_INDEX))"
                         local_index="dada_prep_loop=$((LOOP_INDEX))"/>
         </TASK>
