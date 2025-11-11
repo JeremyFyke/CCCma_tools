@@ -1447,7 +1447,7 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
     expvariant = runid_dat['Variant Label']
     for var_inf in variant_indices:
         # regex looks for variant index id and matches the index number after it
-        reg_pat = "(?<={})\d+".format(var_inf[1])
+        reg_pat = "(?<={})\\d+".format(var_inf[1])
         ind     = re.search(reg_pat,expvariant).group(0)
         updated_user_tab[var_inf[0]] = ind
 
@@ -1511,7 +1511,7 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
     source_comp_info = source_id_dct['source_id'][source_id]['model_component'][realm]
 
     # -- extract grid info (this regex searches for text between parentheses)
-    grid = re.search('(?<=\().*(?=\))',source_comp_info['description']).group(0)
+    grid = re.search('(?<=\\().*(?=\\))',source_comp_info['description']).group(0)
 
     # -- set grid and nominal resolution
     updated_user_tab['grid']                = grid

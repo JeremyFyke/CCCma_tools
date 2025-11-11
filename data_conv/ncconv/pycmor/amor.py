@@ -2818,7 +2818,8 @@ def agcm_to_cmor(
                         # 'CCCma TS var name' column of the output_variables spreadsheet.
                         tab_name = re.sub("{}_".format(project),"",cmortable)
 
-                        tab_name = re.sub("\.json","",tab_name)
+                        # tab_name = re.sub("\.json","",tab_name)
+                        tab_name = os.path.splitext(tab_name)[0]
                         suffix   = "{}_for_AGCM_ML_{}".format(cccvar_ps.lower(),tab_name)
                         ccc_pfx  = cccts.rpartition( '_' + cccdiagfile )[0] # e.g. cccdiagfile = 'gs', 'ds', etc
                         cccts_ps = "{}_{}".format(ccc_pfx,suffix)
