@@ -13,9 +13,15 @@ checkDB() {
   echo $exists
 }
 
-# get copy of the domain.cfg file
-is_defined $nemo_coordinates || bail "The variable nemo_coordinates must be defined in the configuration file."
-access domain_cfg.nc $nemo_coordinates
+# get copy of the domain.cfg file (from imsi_get_input_files)
+\cp ${WRK_DIR}/config/imsi_get_input_files.sh imsi_get_domain.sh
+sed -i '/domain_cfg/!d' imsi_get_domain.sh
+source imsi_get_domain.sh
+
+# again copy imsi_get_input_files and only keep the DADA export statements
+\cp ${WRK_DIR}/config/imsi_get_input_files.sh imsi_get_dada.sh
+sed -i '/dada/!d; /=/!d' imsi_get_dada.sh
+source imsi_get_dada.sh
 
 # Inner loop
 inner_loop_count=$(( number_of_model_internal_chunks / number_of_model_chunks ))
@@ -39,7 +45,6 @@ for index in $(seq 1 $inner_loop_count); do
   cp ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.json remap_canesm.json
 
   # overwrite default JSON file values
-  #TODO: this needs to be done the IMSI way and these variables will have to be modified nicely...
   sed -i "/\"parent_path\":/c\ \"parent_path\": \"${dada_parent_path}\"," remap_canesm.json
   sed -i "/\"parent_name\":/c\ \"parent_name\": \"${dada_parent_name}\"," remap_canesm.json
   sed -i "/\"parent_ensemble\":/c\ \"parent_ensemble\": \"${dada_parent_ensemble}\"," remap_canesm.json
@@ -48,7 +53,7 @@ for index in $(seq 1 $inner_loop_count); do
   sed -i "/\"ic_ind\":/c\ \"ic_ind\": $(( $dada_ic_month - 1 ))," remap_canesm.json
   sed -i "/\"run_start_year\":/c\ \"run_start_year\": ${run_start_year}," remap_canesm.json
   sed -i "/\"run_start_month\":/c\ \"run_start_month\": ${run_start_month}," remap_canesm.json
-  sed -i "/\"nemo_freq_months\":/c\ \"nemo_freq_months\": ${months}," remap_canesm.json
+  sed -i "/\"nemo_freq_months\":/c\ \"nemo_freq_months\": $(echo ${model_chunk_size} |tr -d [A-Z][a-z])," remap_canesm.json
   if [[ ! -z "${dada_year_offset}" ]] && [[ ! -z "${dada_loop_year}" ]] ; then
     sed -i "/\"iaf_year_offset\":/c\ \"iaf_year_offset\": \"${dada_year_offset}\"," remap_canesm.json
     sed -i "/\"iaf_loop_year\":/c\ \"iaf_loop_year\": \"${dada_loop_year}\"," remap_canesm.json
@@ -89,6 +94,7 @@ for index in $(seq 1 $inner_loop_count); do
         for rs in restart*.nc ; do
           save $rs $rs
         done
+      fi
     fi
   fi
     
@@ -207,5 +213,5 @@ done  # End Internal Loop
 
 # save all forcing files to run database
 for dada_file in *_dada_*.nc ; do
-  save $dada_file $dada_file || echo "Save failed for $dada_file"
+  save $dada_file $dada_file
 done
