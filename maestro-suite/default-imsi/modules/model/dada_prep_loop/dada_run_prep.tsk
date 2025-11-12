@@ -20,7 +20,7 @@ source imsi_get_domain.sh
 
 # again copy imsi_get_input_files and only keep the DADA export statements
 \cp ${WRK_DIR}/config/imsi_get_input_files.sh imsi_get_dada.sh
-sed -i '/dada/!d; /=/!d' imsi_get_dada.sh
+sed -i '/dada\|DADA/!d; /=/!d' imsi_get_dada.sh
 source imsi_get_dada.sh
 
 # Inner loop
@@ -60,13 +60,9 @@ for index in $(seq 1 $inner_loop_count); do
   fi
   sed -i "/\"mor\":/c\ \"mor\": \"${dada_forcing_freq}\"," remap_canesm.json
 
-  # activate correct Python environment
-  #TODO: this needs to be done the IMSI way!!!!
-  eval ${dada_env_setup_command}
-
   # determine loop parameters/iteration info
   #TODO: this needs to be done the IMSI way
-  python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -t -1 
+  with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -t -1 
   # Source the file with this info
   . nemo_counter_info.cfg
 
@@ -74,13 +70,13 @@ for index in $(seq 1 $inner_loop_count); do
   # TODO: is there a better way to loop through the years instead of re-looping for each file type???
 
   # initial conditions
-  if [[ $NEMO_CHUNK_START_DATE == $run_start_date ]] ; then
+  if [[ $inner_loop_start_date == $run_start_date ]] ; then
     if [[ $nemo_from_rest == "on" ]] ; then
       # Start from rest
-      python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -o dada_ic_VAR.nc -y ${dada_ic_year} -t 0 > ic_status
+      with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -o dada_ic_VAR.nc -y ${dada_ic_year} -t 0 > ic_status
     else
       # hot start; interpolate restart files from parent run
-      python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y ${dada_ic_year} -P ${dada_parent_path%%nc_output*} -p ${dada_parent_name/CanESM5-NEMO4-/} -t 0 -H 1 -V 1 > ic_status
+      with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y ${dada_ic_year} -P ${dada_parent_path%%nc_output*} -p ${dada_parent_name/CanESM5-NEMO4-/} -t 0 -H 1 -V 1 > ic_status
     fi
     if [[ -z "$(ls ./dada_ic_*.nc)" && -z "$(ls ./restart*.nc)" ]] ; then
       echo "ERROR: No IC files generated!"
@@ -102,7 +98,7 @@ for index in $(seq 1 $inner_loop_count); do
   if [[ $ctds_dnscl != 0 ]] && [[ $runmode == *"CanTODS"* ]] ; then
     DneB=false  # check if any files are in the databse ( "any in DB"="ne in DD"="DneB" :) )
     # loop through relevant forcing years
-    for year in {$(($NEMO_CHUNK_START_YEAR - 1)), $(($NEMO_CHUNK_START_YEAR +1))}; do
+    for year in {$(($inner_loop_start_year - 1)), $(($inner_loop_stop_year +1))}; do
       # 0-pad year
       y4=$(( printf "%04d" "$year" ))
       # check if file available in database already; if not, proceed to remap the boundary
@@ -112,7 +108,7 @@ for index in $(seq 1 $inner_loop_count); do
         echo "${y4} in database." >> bc_status
       else
         # file not in database; proceed
-        python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y $y4 -o obc_BDY_dada_yYYYY.nc -t 1 >> bc_status
+        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y $y4 -o obc_BDY_dada_yYYYY.nc -t 1 >> bc_status
       fi
     done
     # check if files in database or generatated
@@ -129,7 +125,7 @@ for index in $(seq 1 $inner_loop_count); do
   if [[ $ctds_dnscl != 0 ]] || [[ $runmode != *"CanTODS"* ]]; then
     DneB=false  # check if any files are in the databse
     # loop through relevant forcing years
-    for year in {$(($NEMO_CHUNK_START_YEAR - 1)), $(($NEMO_CHUNK_START_YEAR +1))}; do
+    for year in {$(($inner_loop_start_year - 1)), $(($inner_loop_stop_year +1))}; do
       # 0-pad year
       y4=$(( printf "%04d" "$year" ))
       # check if file available in database already; if not, proceed to remap atmospheric forcing
@@ -139,7 +135,7 @@ for index in $(seq 1 $inner_loop_count); do
         echo "${y4} in database." >> frc_status
       else
         # file not in database; proceed
-        python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y $y4 -o VAR_dada_yYYYY -t 2 >> frc_status
+        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y $y4 -o VAR_dada_yYYYY -t 2 >> frc_status
       fi
     done
     # check if files in database or generatated
@@ -153,7 +149,7 @@ for index in $(seq 1 $inner_loop_count); do
   if [[ $nemo_nn_sssr != 0 ]] ; then
     DneB=false  # check if any files are in the databse
     # loop through relevant forcing years
-    for year in {$(($NEMO_CHUNK_START_YEAR - 1)), $(($NEMO_CHUNK_START_YEAR +1))}; do
+    for year in {$(($inner_loop_start_year - 1)), $(($inner_loop_stop_year +1))}; do
       # 0-pad year
       y4=$(( printf "%04d" "$year" ))
       # check if file available in database already; if not, proceed to remap surface salinity
@@ -163,7 +159,7 @@ for index in $(seq 1 $inner_loop_count); do
         echo "${y4} in database." >> sos_status
       else
         # file not in database; proceed
-        python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y $y4 -o sss_dada_yYYYY -t 4 >> sos_status
+        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y $y4 -o sss_dada_yYYYY -t 4 >> sos_status
       fi
     done
     # check if files in database or generatated
@@ -177,7 +173,7 @@ for index in $(seq 1 $inner_loop_count); do
   # TODO: rivers will need to be remapped properly
   if [[ $nemo_ln_rnf == "on" ]] && [[ $runmode != *"CanTODS"* ]]; then
     DneB=false  # check if any files are in the databse
-    for year in {$(($NEMO_CHUNK_START_YEAR - 1)), $(($NEMO_CHUNK_START_YEAR +1))}; do
+    for year in {$(($inner_loop_start_year - 1)), $(($inner_loop_stop_year +1))}; do
       # 0-pad year
       y4=$(( printf "%04d" "$year" ))
       # check if file available in database already; if not, proceed to remap surface salinity
@@ -189,14 +185,14 @@ for index in $(seq 1 $inner_loop_count); do
         # file not in database; proceed
         if [[ -z "${nemo_river_remap}" ]] ; then
           # don't remap/rescale rivers; simply copy
-          python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -o rvr_dada -y $y4 -t 3 >> rvr_status
+          with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -o rvr_dada -y $y4 -t 3 >> rvr_status
         else
           # remap/rescale rivers; need to get files for that
-          remapFile=nemo_river_remap_$(printf %04d $NEMO_CHUNK_START_YEAR)01-$(printf %04d $NEMO_CHUNK_END_YEAR)12.nc
+          remapFile=nemo_river_remap_$(printf %04d $inner_loop_start_year)01-$(printf %04d $inner_loop_stop_year)12.nc
           access $remapFile $nemo_river_remap
           access dpg.nc $dada_parent_grid || ln -s $dada_parent_grid dpg.nc # get parent grid for remapping
           # rescale
-          python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -o rvr_dada -y $y4 -t 3 -v $remapFile -g dpg.nc >> rvr_status
+          with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -o rvr_dada -y $y4 -t 3 -v $remapFile -g dpg.nc >> rvr_status
           # remove temporary files
           release -f $remapFile
           release -f dpg.nc
@@ -212,6 +208,11 @@ for index in $(seq 1 $inner_loop_count); do
 done  # End Internal Loop
 
 # save all forcing files to run database
-for dada_file in *_dada_*.nc ; do
-  save $dada_file $dada_file
-done
+if [[ -f *_dada_*.nc ]] ; then
+  for dada_file in *_dada_*.nc ; do
+    save $dada_file $dada_file
+  done
+else
+  echo "No files produced?!"
+  exit 99
+fi
