@@ -10,8 +10,8 @@
         memory="6G"
         queue="${FRONTEND_DEFAULT_Q}"
         mpi="1"
-        wallclock="60"
-        cpu="12"
+        wallclock="150"
+        cpu="24"
         soumet_args="-shell bash"
         />
 
