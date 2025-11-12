@@ -773,21 +773,12 @@ def convert_table(
 
         elif conv_realm == 'atmos' and diagnostics == 'CanPROC':
 
+            cccvar = str(row['CCCma TS var name'])
+            diagfile = str(row['CCCma diag file'])
+            # (diagfile was set above, but reset here because some values are case senstive, e.g. for frequency "monC")
+
             # Set input filename
-            if project in ['CMIP7']:
-                assert var.count('_') == 1, f'CMOR variable name format for project={project} \
-                    has incorrect format: {var}'
-                root_name = var.split('_')[0]
-                unique_filename = f"{root_name}_{frequency}.nc"
-            elif project in ['CMIP6']:
-                canproc_to_cmor_table = {
-                    "Amon": "mon",
-                    "day": "day",
-                }
-                unique_filename = f"{var}_{canproc_to_cmor_table[cmor_table]}.nc"
-                del canproc_to_cmor_table
-            else:
-                raise Exception(f'Need to specify how {project} CMOR table names map to {diagnostics} output')
+            unique_filename = f"{cccvar}_{diagfile}.nc"
 
             # get table information
             # amor_queue = multiprocessing.Manager()
@@ -830,7 +821,7 @@ def convert_table(
                     "cmortable": Path(cmortables_dir) / f"{project}_{cmor_table}.json",
                     "cmorvar": str(var),
                     "cccts_file": Path(file_dir),
-                    "cccvar": str(tsvars[0]),
+                    "cccvar": cccvar,
                     "user_input": user_input,
                     "deflate": deflate,
                 }
