@@ -1,8 +1,302 @@
 {
+  "ccb": {
+    "CCCma TS var name": "ccb",
+    "CCCma diag file": "mon"
+  },
+  "cct": {
+    "CCCma TS var name": "cct",
+    "CCCma diag file": "mon"
+  },
+  "cfc113global": {
+    "CCCma TS var name": "cfc113global",
+    "CCCma diag file": "mon"
+  },
+  "cfc11global": {
+    "CCCma TS var name": "cfc11global",
+    "CCCma diag file": "mon"
+  },
+  "cfc12global": {
+    "CCCma TS var name": "cfc12global",
+    "CCCma diag file": "mon"
+  },
+  "ch4": {
+    "CCCma TS var name": "ch4",
+    "CCCma diag file": "mon"
+  },
+  "ch4Clim": {
+    "CCCma TS var name": "ch4Clim",
+    "CCCma diag file": "monC"
+  },
+  "ch4global": {
+    "CCCma TS var name": "ch4global",
+    "CCCma diag file": "mon"
+  },
+  "ch4globalClim": {
+    "CCCma TS var name": "ch4globalClim",
+    "CCCma diag file": "monC"
+  },
+  "ci": {
+    "CCCma TS var name": "ci",
+    "CCCma diag file": "mon"
+  },
+  "cl": {
+    "CCCma TS var name": "cl",
+    "CCCma diag file": "mon"
+  },
+  "cli": {
+    "CCCma TS var name": "cli",
+    "CCCma diag file": "mon"
+  },
+  "clivi": {
+    "CCCma TS var name": "clivi",
+    "CCCma diag file": "mon"
+  },
+  "clt": {
+    "CCCma TS var name": "clt",
+    "CCCma diag file": "mon"
+  },
+  "clw": {
+    "CCCma TS var name": "clw",
+    "CCCma diag file": "mon"
+  },
+  "clwvi": {
+    "CCCma TS var name": "clwvi",
+    "CCCma diag file": "mon"
+  },
+  "co2": {
+    "CCCma TS var name": "co2",
+    "CCCma diag file": "mon"
+  },
+  "co2Clim": {
+    "CCCma TS var name": "co2Clim",
+    "CCCma diag file": "monC"
+  },
+  "co2mass": {
+    "CCCma TS var name": "co2mass",
+    "CCCma diag file": "mon"
+  },
+  "co2massClim": {
+    "CCCma TS var name": "co2massClim",
+    "CCCma diag file": "monC"
+  },
+  "evspsbl": {
+    "CCCma TS var name": "evspsbl",
+    "CCCma diag file": "mon"
+  },
+  "fco2antt": {
+    "CCCma TS var name": "fco2antt",
+    "CCCma diag file": "mon"
+  },
+  "fco2fos": {
+    "CCCma TS var name": "fco2fos",
+    "CCCma diag file": "mon"
+  },
+  "fco2nat": {
+    "CCCma TS var name": "fco2nat",
+    "CCCma diag file": "mon"
+  },
+  "hcfc22global": {
+    "CCCma TS var name": "hcfc22global",
+    "CCCma diag file": "mon"
+  },
+  "hfls": {
+    "CCCma TS var name": "hfls",
+    "CCCma diag file": "mon"
+  },
+  "hfss": {
+    "CCCma TS var name": "hfss",
+    "CCCma diag file": "mon"
+  },
+  "hur": {
+    "CCCma TS var name": "hur",
+    "CCCma diag file": "mon"
+  },
+  "hurs": {
+    "CCCma TS var name": "hurs",
+    "CCCma diag file": "mon"
+  },
+  "hus": {
+    "CCCma TS var name": "hus",
+    "CCCma diag file": "mon"
+  },
+  "huss": {
+    "CCCma TS var name": "huss",
+    "CCCma diag file": "mon"
+  },
+  "mc": {
+    "CCCma TS var name": "mc",
+    "CCCma diag file": "mon"
+  },
+  "n2o": {
+    "CCCma TS var name": "n2o",
+    "CCCma diag file": "mon"
+  },
+  "n2oClim": {
+    "CCCma TS var name": "n2oClim",
+    "CCCma diag file": "monC"
+  },
+  "n2oglobal": {
+    "CCCma TS var name": "n2oglobal",
+    "CCCma diag file": "mon"
+  },
+  "n2oglobalClim": {
+    "CCCma TS var name": "n2oglobalClim",
+    "CCCma diag file": "monC"
+  },
+  "o3": {
+    "CCCma TS var name": "o3",
+    "CCCma diag file": "mon"
+  },
+  "o3Clim": {
+    "CCCma TS var name": "o3Clim",
+    "CCCma diag file": "monC"
+  },
+  "pfull": {
+    "CCCma TS var name": "pfull",
+    "CCCma diag file": "monC"
+  },
+  "phalf": {
+    "CCCma TS var name": "phalf",
+    "CCCma diag file": "monC"
+  },
   "pr": {
-    "CCCma TS var name": "pr"
+    "CCCma TS var name": "pr",
+    "CCCma diag file": "mon"
+  },
+  "prc": {
+    "CCCma TS var name": "prc",
+    "CCCma diag file": "mon"
+  },
+  "prsn": {
+    "CCCma TS var name": "prsn",
+    "CCCma diag file": "mon"
+  },
+  "prw": {
+    "CCCma TS var name": "prw",
+    "CCCma diag file": "mon"
+  },
+  "ps": {
+    "CCCma TS var name": "ps",
+    "CCCma diag file": "mon"
+  },
+  "psl": {
+    "CCCma TS var name": "psl",
+    "CCCma diag file": "mon"
+  },
+  "rlds": {
+    "CCCma TS var name": "rlds",
+    "CCCma diag file": "mon"
+  },
+  "rldscs": {
+    "CCCma TS var name": "rldscs",
+    "CCCma diag file": "mon"
+  },
+  "rlus": {
+    "CCCma TS var name": "rlus",
+    "CCCma diag file": "mon"
+  },
+  "rlut": {
+    "CCCma TS var name": "rlut",
+    "CCCma diag file": "mon"
+  },
+  "rlutcs": {
+    "CCCma TS var name": "rlutcs",
+    "CCCma diag file": "mon"
+  },
+  "rsds": {
+    "CCCma TS var name": "rsds",
+    "CCCma diag file": "mon"
+  },
+  "rsdscs": {
+    "CCCma TS var name": "rsdscs",
+    "CCCma diag file": "mon"
+  },
+  "rsdt": {
+    "CCCma TS var name": "rsdt",
+    "CCCma diag file": "mon"
+  },
+  "rsus": {
+    "CCCma TS var name": "rsus",
+    "CCCma diag file": "mon"
+  },
+  "rsuscs": {
+    "CCCma TS var name": "rsuscs",
+    "CCCma diag file": "mon"
+  },
+  "rsut": {
+    "CCCma TS var name": "rsut",
+    "CCCma diag file": "mon"
+  },
+  "rsutcs": {
+    "CCCma TS var name": "rsutcs",
+    "CCCma diag file": "mon"
+  },
+  "rtmt": {
+    "CCCma TS var name": "rtmt",
+    "CCCma diag file": "mon"
+  },
+  "sbl": {
+    "CCCma TS var name": "sbl",
+    "CCCma diag file": "mon"
+  },
+  "sci": {
+    "CCCma TS var name": "sci",
+    "CCCma diag file": "mon"
+  },
+  "sfcWind": {
+    "CCCma TS var name": "sfcWind",
+    "CCCma diag file": "mon"
+  },
+  "ta": {
+    "CCCma TS var name": "ta",
+    "CCCma diag file": "mon"
   },
   "tas": {
-    "CCCma TS var name": "tas"
+    "CCCma TS var name": "tas",
+    "CCCma diag file": "mon"
+  },
+  "tasmax": {
+    "CCCma TS var name": "tasmax",
+    "CCCma diag file": "mon"
+  },
+  "tasmin": {
+    "CCCma TS var name": "tasmin",
+    "CCCma diag file": "mon"
+  },
+  "tauu": {
+    "CCCma TS var name": "tauu",
+    "CCCma diag file": "mon"
+  },
+  "tauv": {
+    "CCCma TS var name": "tauv",
+    "CCCma diag file": "mon"
+  },
+  "ts": {
+    "CCCma TS var name": "ts",
+    "CCCma diag file": "mon"
+  },
+  "ua": {
+    "CCCma TS var name": "ua",
+    "CCCma diag file": "mon"
+  },
+  "uas": {
+    "CCCma TS var name": "uas",
+    "CCCma diag file": "mon"
+  },
+  "va": {
+    "CCCma TS var name": "va",
+    "CCCma diag file": "mon"
+  },
+  "vas": {
+    "CCCma TS var name": "vas",
+    "CCCma diag file": "mon"
+  },
+  "wap": {
+    "CCCma TS var name": "wap",
+    "CCCma diag file": "mon"
+  },
+  "zg": {
+    "CCCma TS var name": "zg",
+    "CCCma diag file": "mon"
   }
 }

@@ -758,10 +758,14 @@ def convert_table(
                 nemo_grid.close()
 
         elif conv_realm == 'atmos' and diagnostics == 'CanPROC':
-            canproc_to_cmor_table = {
-                "Amon": "mon",
-                "day": "day",
-            }
+
+            cccvar = str(row['CCCma TS var name'])
+            diagfile = str(row['CCCma diag file'])
+            # (diagfile was set above, but reset here because some values are case senstive, e.g. for frequency "monC")
+
+            # Set input filename
+            unique_filename = f"{cccvar}_{diagfile}.nc"
+
             # get table information
             # amor_queue = multiprocessing.Manager()
             # d_return = amor_queue.dict()
@@ -802,7 +806,7 @@ def convert_table(
                     "cmortable": Path(cmortables_dir) / f"{project}_{cmor_table}.json",
                     "cmorvar": str(var),
                     "cccts_file": Path(file_dir),
-                    "cccvar": str(tsvars[0]),
+                    "cccvar": cccvar,
                     "user_input": user_input,
                     "deflate": deflate,
                 }
