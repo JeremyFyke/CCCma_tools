@@ -89,6 +89,8 @@ def set_cccma_table_defaults(tab_dat, cccma_table_defaults):
         cmorvar_defaults = json.load(f)
     for cmorvar in tab_dat:
         for param in cmorvar_defaults:
+            if param == '_comment':
+                continue
             if param not in tab_dat[cmorvar]:
                 # If the parameter is not found in tab_dat[cmorvar], set it to the default value.
                 tab_dat[cmorvar][param] = cmorvar_defaults[param]
