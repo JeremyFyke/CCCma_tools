@@ -46,7 +46,7 @@ for index in $(seq 1 $inner_loop_count); do
 
   # overwrite default JSON file values
   sed -i "/\"parent_path\":/c\ \"parent_path\": \"${dada_parent_path}\"," remap_canesm.json
-  sed -i "/\"parent_name\":/c\ \"parent_name\": \"${dada_parent_name}\"," remap_canesm.json
+  sed -i "/\"parent_name\":/c\ \"parent_name\": \"${dada_parent_run}\"," remap_canesm.json
   sed -i "/\"parent_ensemble\":/c\ \"parent_ensemble\": \"${dada_parent_ensemble}\"," remap_canesm.json
   sed -i "/\"parent_experiment\":/c\ \"parent_experiment\": \"${dada_parent_experiment}\"," remap_canesm.json
   sed -i "/\"meshfile\":/c\ \"meshfile\": \"domain_cfg.nc\"," remap_canesm.json
@@ -60,30 +60,24 @@ for index in $(seq 1 $inner_loop_count); do
   fi
   sed -i "/\"mor\":/c\ \"mor\": \"${dada_forcing_freq}\"," remap_canesm.json
 
-  # determine loop parameters/iteration info
-  #TODO: this needs to be done the IMSI way
-  with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -t -1 
-  # Source the file with this info
-  . nemo_counter_info.cfg
-
   # TODO: environment variable names may/will have changed and may not be accessible
   # TODO: is there a better way to loop through the years instead of re-looping for each file type???
 
   # initial conditions
   if [[ $inner_loop_start_date == $run_start_date ]] ; then
-    if [[ $nemo_from_rest == "on" ]] ; then
+    if [[ $ocean_from_initialization == "on" ]] ; then
       # Start from rest
       with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -o dada_ic_VAR.nc -y ${dada_ic_year} -t 0 > ic_status
     else
       # hot start; interpolate restart files from parent run
-      with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y ${dada_ic_year} -P ${dada_parent_path%%nc_output*} -p ${dada_parent_name/CanESM5-NEMO4-/} -t 0 -H 1 -V 1 > ic_status
+      with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y ${dada_ic_year} -t 0 -H 1 -V 1 > ic_status
     fi
     if [[ -z "$(ls ./dada_ic_*.nc)" && -z "$(ls ./restart*.nc)" ]] ; then
       echo "ERROR: No IC files generated!"
       exit 29
     else
       # save initial condition files to the local run database
-      if [[ $nemo_from_rest == "on" ]] ; then
+      if [[ $ocean_from_initialization == "on" ]] ; then
         save dada_ic_temperature.nc dada_ic_temperature.nc
         save dada_ic_salinity.nc dada_ic_salinity.nc
       else
