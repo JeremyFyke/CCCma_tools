@@ -126,12 +126,12 @@ for cmortable_tmp in cmortables_list:
     cmortable = cmortable_splt[0]
     frequency = cmortable_splt[1]
     region = cmortable_splt[2]
-    if '_' in reg:
-        reg = reg.replace('_','-')
+    if '_' in region:
+        region = region.replace('_','-')
 
     print("Processing CMOR table: {}".format(cmortable)) 
-    print("         at frequency: {}".format(freq)) 
-    print("           for region: {}".format(reg)) 
+    print("         at frequency: {}".format(frequency)) 
+    print("           for region: {}".format(region)) 
 
     try: 
         tu.convert_table(
