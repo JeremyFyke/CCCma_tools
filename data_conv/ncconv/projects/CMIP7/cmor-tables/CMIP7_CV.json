@@ -10,6 +10,9 @@
             "filename_template": "<variable_id><branding_suffix><frequency><region><grid_label><source_id><experiment_id><variant_label>"
             
         },
+        "activity_id": {
+            "CMIP": "CMIP DECK: 1pctCO2, abrupt4xCO2, amip, esm-hist, esm-piControl, historical, piClim-Control, piClim-anthro, piClim-4xCO2, and piControl experiments"
+        },
         "archive_id": {
             "WCRP": "a collection of datasets from the AMIP and CMIP project phases, along with project supporting datasets from the input4MIPs (forcing datasets used to drive CMIP simulations) and obs4MIPs (observational datasets used to evaluate CMIP simulations, and numerous other supporting activities"
         },
@@ -450,6 +453,9 @@
             "reanalysis": "gridded product generated from a model reanalysis based on in-situ instruments and possibly satellite measurements",
             "satellite_blended": "gridded product based on both in-situ instruments and satellite measurements",
             "satellite_retrieval": "gridded product based on satellite measurements"
+        },
+        "sub_experiment_id": {
+            "none":"none"
         },
         "temporal_label": {
             "tavg": "mean",
