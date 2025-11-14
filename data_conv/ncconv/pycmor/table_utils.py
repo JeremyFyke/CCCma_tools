@@ -186,7 +186,8 @@ def convert_table(
         exptable='cmip6_experiments/cmip6_experiment.txt',
         usertable=None,
         deflate=1,
-        diagnostics="CanDIAG"
+        diagnostics="CanDIAG",
+        parallelize=False
     ):
     """
     Loads the desired CCCCma variable table and loops over the variables, converting 
@@ -265,16 +266,20 @@ def convert_table(
     #=================
     # General Preamble
     #=================
-    
+
     #-- define log dirs and files
-    pycmor_logfile  = 'pycmor-driver-log_{}_{}.log'.format(runid,cmor_table)
+    if project == 'CMIP6':
+        log_suffix = cmor_table
+    elif project == 'CMIP7':
+        log_suffix = f"{cmor_table}_{frequency}_{region}"
+    pycmor_logfile  = 'pycmor-driver-log_{}_{}.log'.format(runid,log_suffix)
     pycmor_logfile  = open(pycmor_logfile,"w")
     pycmorlog_dir   = 'pycmor_logs'                                     # directory containing pycmor logs
     cmorlog_dir     = 'cmor_logs'                                       # directory containing cmor logs
     complog_dir     = 'compliance_logs'                                 # directory containing compliance logs
-    pycmorlogtab_dir    = os.path.join(pycmorlog_dir,runid,cmor_table)  # runid/table specific pycmor logs
-    cmorlogtab_dir      = os.path.join(cmorlog_dir,runid,cmor_table)    # runid/table specific cmor logs
-    complogtab_dir      = os.path.join(complog_dir,runid,cmor_table)    # runid/table specific compliacne logs
+    pycmorlogtab_dir    = os.path.join(pycmorlog_dir,runid,log_suffix)  # runid/table specific pycmor logs
+    cmorlogtab_dir      = os.path.join(cmorlog_dir,runid,log_suffix)    # runid/table specific cmor logs
+    complogtab_dir      = os.path.join(complog_dir,runid,log_suffix)    # runid/table specific compliacne logs
     default_source_id   = 'CanESM5'                                     # default source id -> could maybe be a function arg
     if not nemo_mesh_mask_file:                                         # if the user didn't provide a nemo mesh mask file
         mask_pfx = 'sc_{runid}_{chunk}'.format(runid=runid,chunk=chunk)
@@ -532,7 +537,6 @@ def convert_table(
     print("Attempting to convert {} variables from CMOR table {}".format(num_vars_to_convert, cmor_table))
 
     for var, row in convert_rows:
-
         #==================
         # Variable Preamble
         #==================
@@ -758,7 +762,7 @@ def convert_table(
             except Exception as exc:
                 errtxt = "{}\n{}\n".format(exc,traceback.format_exc())
                 if type(exc) == cmor.CMORError:
-                    logtxt = "CMOR exception on {} (Prioriaty {:.0f})\n".format(var,row['priority'])
+                    logtxt = "CMOR exception on {} (Priority {:.0f})\n".format(var,row['priority'])
                     cmorfail_vars,cmorfail = log_err(logtxt,cmorfail,var,cmorfail_vars,pycmor_logfile,errtxt)
                 else:
                     logtxt = "pycmor exception on {} (Priority {:.0f})\n".format(var,row['priority'])
@@ -772,7 +776,6 @@ def convert_table(
                 nemo_grid.close()
 
         elif conv_realm == 'atmos' and diagnostics == 'CanPROC':
-
             # Set input filename
             if project in ['CMIP7']:
                 assert var.count('_') == 1, f'CMOR variable name format for project={project} \
@@ -877,6 +880,7 @@ def convert_table(
                'project'       : project,
                'cmorvar'       : str(var),
                'frequency'     : frequency,
+               'region'        : region,
                'source_vtabdir': source_vtabdir,
                'cccts'         : str(file4cmor),
                'cccvar'        : str(tsvars[0]),
@@ -890,27 +894,35 @@ def convert_table(
                'production'    : production,
                'cmortables_dir' : cmortables_dir,
             }
+            if parallelize:
+                amor_queue = multiprocessing.Manager()
+                d_return = amor_queue.dict()
+                
+                try:
+                    amor_conversion_process = multiprocessing.Process(
+                            target=amor.agcm_to_cmor,
+                            kwargs=d)
+                    amor_conversion_process.start()
+                    amor_conversion_process.join()
+                    if amor_conversion_process.exitcode != 0:
+                        # multiprocess doesn't reliably throw exceptions for all
+                        #   failures (specific example is OOM killers from the system)
+                        raise Exception(f"agcm_to_cmor failed for {var} - exit code {amor_conversion_process.exitcode}")
+                    successful_conv     = d_return['success']
+                    cmor_final_filename = d_return['cmor_final_filename']
+                except Exception as exc:
+                    amor_exception_handler(exc, d_return)
+                finally:
+                    amor_conversion_process.terminate()
+            else:
+                d_return = { 'success': False, 'cmor_final_filename': "" }
+                d['d_return'] = d_return
 
-            amor_queue = multiprocessing.Manager()
-            d_return = amor_queue.dict()
-            d['d_return'] = d_return
-            try:
-                amor_conversion_process = multiprocessing.Process(
-                        target=amor.agcm_to_cmor,
-                        kwargs=d)
-                amor_conversion_process.start()
-                amor_conversion_process.join()
-                if amor_conversion_process.exitcode != 0:
-                    # multiprocess doesn't reliably throw exceptions for all
-                    #   failures (specific example is OOM killers from the system)
-                    raise Exception(f"agcm_to_cmor failed for {var} - exit code {amor_conversion_process.exitcode}")
+                amor.agcm_to_cmor(**d)
                 successful_conv     = d_return['success']
                 cmor_final_filename = d_return['cmor_final_filename']
-            except Exception as exc:
-                amor_exception_handler(exc, d_return)
-            finally:
-                amor_conversion_process.terminate()
 
+            #import pdb; pdb.set_trace()
             if 'exc_type' in d_return: # indicates an exception occurred
                 #if type(exc) == cmor.CMORError:
                 errtxt = d_return['errtxt']
@@ -979,7 +991,7 @@ def convert_table(
     #===============================
     for ts_file in glob.glob("sc_*"):
         print("Cleaning {}".format(ts_file))
-        os.remove(ts_file)
+        # os.remove(ts_file)  #temporarily skipping this until I can figure out why it is removing stuff too early
 
     #===================================
     # Output stats and create final logs
@@ -1870,7 +1882,8 @@ def deduce_conversion_realm(var_dat):
 
     arealms = ['atmos', 'land', 'atmos land', 'landIce',
                 'land landIce', 'landIce land', 'aerosol',
-                'atmos atmosChem', 'atmosChem']
+                'atmos atmosChem', 'atmosChem', 'atmos aerosol land',
+                'atmosChem aerosol']
 
     #=====================
     # get target grid text
