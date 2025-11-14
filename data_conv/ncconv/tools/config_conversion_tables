@@ -135,8 +135,10 @@ function add_to_tables(){
     vartab_source_id=${source_id%-${runid}}
 
     # add new variables
-    if [[ -e $extra_var_file ]]; then
-        alter_cmor_tabs add2vartabs $extra_var_file $vartab_source_id -c $conv_variable_table_dir -C $conv_cmor_table_dir
+    if [[ "$add_cccma_vars" == "1" ]]; then
+        if [[ -e $extra_var_file ]]; then
+            alter_cmor_tabs add2vartabs $extra_var_file $vartab_source_id -c $conv_variable_table_dir -C $conv_cmor_table_dir
+        fi
     fi
 
     # add new activity ids
