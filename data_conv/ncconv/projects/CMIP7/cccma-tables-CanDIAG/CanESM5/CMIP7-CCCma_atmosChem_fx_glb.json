@@ -8,7 +8,16 @@
     "standard_name": "reference_mole_fraction_of_methane_in_air",
     "units": "mol mol-1",
     "dimensions": "longitude latitude alevel",
-    "cell_measures": "area: areacella"
+    "cell_measures": "area: areacella",
+    "CCCma TS var name": "",
+    "CCCma diag file": "",
+    "CCCma optional deck": "",
+    "CCCma units": "",
+    "CCCma hist file": "",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma check": "",
+    "CCCma comment": ""
   },
   "o3ref_tclm-al-hxy-u": {
     "CMIP7 Compound Name": "atmosChem.o3ref.tclm-al-hxy-u.fx.GLB",
@@ -19,7 +28,16 @@
     "standard_name": "reference_mole_fraction_of_ozone_in_air",
     "units": "mol mol-1",
     "dimensions": "longitude latitude alevel time2",
-    "cell_measures": "area: areacella"
+    "cell_measures": "area: areacella",
+    "CCCma TS var name": "",
+    "CCCma diag file": "",
+    "CCCma optional deck": "",
+    "CCCma units": "",
+    "CCCma hist file": "",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma check": "",
+    "CCCma comment": ""
   },
   "o3ref_ti-al-hxy-u": {
     "CMIP7 Compound Name": "atmosChem.o3ref.ti-al-hxy-u.fx.GLB",
@@ -30,6 +48,15 @@
     "standard_name": "reference_mole_fraction_of_ozone_in_air",
     "units": "mol mol-1",
     "dimensions": "longitude latitude alevel",
-    "cell_measures": "area: areacella"
+    "cell_measures": "area: areacella",
+    "CCCma TS var name": "",
+    "CCCma diag file": "",
+    "CCCma optional deck": "",
+    "CCCma units": "",
+    "CCCma hist file": "",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma check": "",
+    "CCCma comment": ""
   }
 }

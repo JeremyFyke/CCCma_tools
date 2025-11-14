@@ -89,6 +89,8 @@ def set_cccma_table_defaults(tab_dat, cccma_table_defaults):
         cmorvar_defaults = json.load(f)
     for cmorvar in tab_dat:
         for param in cmorvar_defaults:
+            if param == '_comment':
+                continue
             if param not in tab_dat[cmorvar]:
                 # If the parameter is not found in tab_dat[cmorvar], set it to the default value.
                 tab_dat[cmorvar][param] = cmorvar_defaults[param]
@@ -400,9 +402,9 @@ def convert_table(
     # Load CCCma tables into dict tab_dat
     cccma_table_filename = f'{project}-CCCma_{cmor_table}'
     if frequency:
-        cccma_table_filename += f'-{frequency}'
+        cccma_table_filename += f'_{frequency}'
     if region:
-        cccma_table_filename += f'-{region}'
+        cccma_table_filename += f'_{region}'
     cccma_table_filename += '.json'
     tab_dat = get_vartab(source_vtabdir, cccma_table_filename)
 
@@ -776,21 +778,13 @@ def convert_table(
                 nemo_grid.close()
 
         elif conv_realm == 'atmos' and diagnostics == 'CanPROC':
+
+            cccvar = str(row['CCCma TS var name'])
+            diagfile = str(row['CCCma diag file'])
+            # (diagfile was set above, but reset here because some values are case senstive, e.g. for frequency "monC")
+
             # Set input filename
-            if project in ['CMIP7']:
-                assert var.count('_') == 1, f'CMOR variable name format for project={project} \
-                    has incorrect format: {var}'
-                root_name = var.split('_')[0]
-                unique_filename = f"{root_name}_{frequency}.nc"
-            elif project in ['CMIP6']:
-                canproc_to_cmor_table = {
-                    "Amon": "mon",
-                    "day": "day",
-                }
-                unique_filename = f"{var}_{canproc_to_cmor_table[cmor_table]}.nc"
-                del canproc_to_cmor_table
-            else:
-                raise Exception(f'Need to specify how {project} CMOR table names map to {diagnostics} output')
+            unique_filename = f"{cccvar}_{diagfile}.nc"
 
             # get table information
             # amor_queue = multiprocessing.Manager()
@@ -833,7 +827,7 @@ def convert_table(
                     "cmortable": Path(cmortables_dir) / f"{project}_{cmor_table}.json",
                     "cmorvar": str(var),
                     "cccts_file": Path(file_dir),
-                    "cccvar": str(tsvars[0]),
+                    "cccvar": cccvar,
                     "user_input": user_input,
                     "deflate": deflate,
                 }
@@ -1459,7 +1453,7 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
     expvariant = runid_dat['Variant Label']
     for var_inf in variant_indices:
         # regex looks for variant index id and matches the index number after it
-        reg_pat = "(?<={})\d+".format(var_inf[1])
+        reg_pat = "(?<={})\\d+".format(var_inf[1])
         ind     = re.search(reg_pat,expvariant).group(0)
         updated_user_tab[var_inf[0]] = ind
 
@@ -1523,7 +1517,7 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
     source_comp_info = source_id_dct['source_id'][source_id]['model_component'][realm]
 
     # -- extract grid info (this regex searches for text between parentheses)
-    grid = re.search('(?<=\().*(?=\))',source_comp_info['description']).group(0)
+    grid = re.search('(?<=\\().*(?=\\))',source_comp_info['description']).group(0)
 
     # -- set grid and nominal resolution
     updated_user_tab['grid']                = grid

@@ -375,6 +375,39 @@ def get_hor_grid(model):
 
     return lat, lat_bnds, lon, lon_bnds
 
+def has_redundant_longitude(model):
+    '''
+    Based on the model horizontal grid, return True if the input data file is expected to have
+    a redundant longitude, False if it isn't.
+
+    For CanDIAG, the choice is indicated by an environment variable "datatype":
+        'datatype="specsig"'    --> spectral model (Gaussian grid)
+        'datatype="gridsig"'    --> GEM (1x1 global uniform grid)
+    (based on comments here: https://gitlab.science.gc.ca/CanESM/CanESM5/-/issues/615#note_1272724 )
+
+    Based on this, the returned flag is implemented here as a function of the string identifying the model's
+    horizontal resolution. If in future this changes (e.g. if a diagnostics parameter specifying the choice
+    were available) then the returned flag could key off that info if it's included in the D_MODEL dict.
+
+    Parameters
+    ----------
+    model : str
+        Name that uniquely identifies the model.
+
+    Returns
+    -------
+    True/False if input data does/doesn't have a redundant longitude.
+    '''
+    horizontal_res = D_MODEL[model]['resolution']['horizontal res'] # str that uniquely specifies the horizontal grid
+
+    choices = {
+        'T63': True,
+        'GEM_1x1_global': False,
+    }
+    if horizontal_res not in choices:
+        raise ValueError(f'Need to specify if a redundant longitude is included in {horizontal_res} input files')
+    return choices[horizontal_res]
+
 def get_bounds(a, bmin=None, bmax=None):
     '''
     For 1D array of grid values (e.g. latitude), return an array of
@@ -1377,20 +1410,19 @@ def load_ccc(
 
         match ibuf['KIND']:
             case "GRID":
-                # Remove the redundant longitude that is stored in ccc files.
-                # (The redundant longitude might have originally been included in ccc files to simplify plotting?)
-                # CMOR will not write redundant longitudes to a file (tested in CMOR 3.13.0). Error example:
-                #   ! Error: axis longitude has bounds values spanning
-                #   ! more 360 degrees -1.395349, 358.604651
-                # This is also forbidden by CMIP7 guidance in https://zenodo.org/records/15697025:
-                #   Do not pad a grid with any halo cells at the edges. Do not include, for example,
-                #   duplicate longitude values at the east or west sides of a latitude-longitude grid.
-                #dv['field'] = dv['field'][:,:,:,:]  #temporary hack for testing
+                if has_redundant_longitude(model):
+                    # Remove the redundant longitude that is stored in ccc files.
+                    # (The redundant longitude might have originally been included in ccc files to simplify plotting?)
+                    # CMOR will not write redundant longitudes to a file (tested in CMOR 3.13.0). Error example:
+                    #   ! Error: axis longitude has bounds values spanning
+                    #   ! more 360 degrees -1.395349, 358.604651
+                    # This is also forbidden by CMIP7 guidance in https://zenodo.org/records/15697025:
+                    #   "Do not pad a grid with any halo cells at the edges. Do not include, for example,
+                    #    duplicate longitude values at the east or west sides of a latitude-longitude grid."
+                    dv['field'] = dv['field'][:,:-1,:,:]
                 nlon = dv['field'].shape[1]
                 if lon.shape != (nlon, ):
-                    dv['field'] = dv['field'][:,:-1,:,:]
-                    nlon = dv['field'].shape[1]
-                    #raise ValueError(f'Longitude grid has wrong shape. Received {lon.shape}, expected {(nlon,)}.')
+                    raise ValueError(f'Longitude grid has wrong shape. Received {lon.shape}, expected {(nlon,)}.')
             case _ if ibuf['KIND'] not in ["ZONL", "SITE", "POINT"]:
                 raise ValueError(f"Unknown case for horizontal dimensions: IBUF['KIND'] = {ibuf['KIND']}")
  
@@ -2823,12 +2855,15 @@ def agcm_to_cmor(
                         if project == 'CMIP6':
                             cmor_ps_varname = 'ps'  #surface pressure name in cmip6
                             tab_name = re.sub("{}_".format(project),"",cmortable)
-                            tab_name = re.sub("\.json","",tab_name)
+                            # tab_name = re.sub("\.json","",tab_name)
+                            tab_name = os.path.splitext(tab_name)[0]  #need to validate this with cmip6
 
                         elif project == 'CMIP7':
                             cmor_ps_varname = 'ps_tavg-u-hxy-u'  #surface pressure name in cmip7
                             tab_name = f"{project}-CCCma_atmos-{frequency}-{region}.json"  #might need to revisit this!
 
+                        # tab_name = re.sub("\.json","",tab_name)
+                        tab_name = os.path.splitext(tab_name)[0]
                         suffix   = "{}_for_AGCM_ML_{}".format(cccvar_ps.lower(),tab_name)
                         ccc_pfx  = cccts.rpartition( '_' + cccdiagfile )[0] # e.g. cccdiagfile = 'gs', 'ds', etc
                         cccts_ps = "{}_{}".format(ccc_pfx,suffix)
