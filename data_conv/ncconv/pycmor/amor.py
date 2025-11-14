@@ -2820,14 +2820,14 @@ def agcm_to_cmor(
                         # cccvar_ps is the variable name for surface pressure in the
                         # 'CCCma TS var name' column of the output_variables spreadsheet.
 
-                        if project == CMIP6:
+                        if project == 'CMIP6':
                             cmor_ps_varname = 'ps'  #surface pressure name in cmip6
                             tab_name = re.sub("{}_".format(project),"",cmortable)
                             tab_name = re.sub("\.json","",tab_name)
 
-                        elif project == CMIP7:
+                        elif project == 'CMIP7':
                             cmor_ps_varname = 'ps_tavg-u-hxy-u'  #surface pressure name in cmip7
-                            tab_name = f"{project}-CCCma_{cmortable}-{frequency}-{region}.json"  #might need to revisit this!
+                            tab_name = f"{project}-CCCma_atmos-{frequency}-{region}.json"  #might need to revisit this!
 
                         suffix   = "{}_for_AGCM_ML_{}".format(cccvar_ps.lower(),tab_name)
                         ccc_pfx  = cccts.rpartition( '_' + cccdiagfile )[0] # e.g. cccdiagfile = 'gs', 'ds', etc
