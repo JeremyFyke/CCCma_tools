@@ -122,12 +122,10 @@ model_hash = tu.get_model_hash(args.runid, run_user=args.user, production=args.p
 print("Beginning conversions on {}".format(" ".join(cmortables_list)))
 for cmortable_tmp in cmortables_list:
     #trying a hack here
-    cmortable_splt = cmortable_tmp.split('-')
+    cmortable_splt = cmortable_tmp.split('_')
     cmortable = cmortable_splt[0]
     frequency = cmortable_splt[1]
     region = cmortable_splt[2]
-    if '_' in region:
-        region = region.replace('_','-')
 
     print("Processing CMOR table: {}".format(cmortable)) 
     print("         at frequency: {}".format(frequency)) 
