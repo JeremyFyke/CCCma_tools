@@ -1324,7 +1324,9 @@ def load_ccc(
                     dv['field'] = dv['field'][:,:-1,:,:]
                 nlon = dv['field'].shape[1]
                 if lon.shape != (nlon, ):
-                    raise ValueError(f'Longitude grid has wrong shape. Received {lon.shape}, expected {(nlon,)}.')
+                    dv['field'] = dv['field'][:,:-1,:,:]
+                    nlon = dv['field'].shape[1]
+                    #raise ValueError(f'Longitude grid has wrong shape. Received {lon.shape}, expected {(nlon,)}.')
             case _ if ibuf['KIND'] not in ["ZONL", "SITE", "POINT"]:
                 raise ValueError(f"Unknown case for horizontal dimensions: IBUF['KIND'] = {ibuf['KIND']}")
  
@@ -1985,6 +1987,7 @@ def agcm_to_cmor(
         source_vtabdir  = None,
         cmorvar         = None,
         frequency       = None,
+        region          = None,
         cccts           = None,
         cccvar          = None,
         cccdiagfile     = None,
@@ -2757,30 +2760,44 @@ def agcm_to_cmor(
                     ps = None
                     if load_ccc_ps:
                         # Load surface pressure data from ccc file 
-                        cccvar_ps = 'PS' 
+                        cccvar_ps = 'PS'
                         # cccvar_ps is the variable name for surface pressure in the
                         # 'CCCma TS var name' column of the output_variables spreadsheet.
-                        tab_name = re.sub("{}_".format(project),"",cmortable)
 
-                        # tab_name = re.sub("\.json","",tab_name)
-                        tab_name = os.path.splitext(tab_name)[0]
+                        if project == CMIP6:
+                            cmor_ps_varname = 'ps'  #surface pressure name in cmip6
+                            tab_name = re.sub("{}_".format(project),"",cmortable)
+                            tab_name = re.sub("\.json","",tab_name)
+
+                        elif project == CMIP7:
+                            cmor_ps_varname = 'ps_tavg-u-hxy-u'  #surface pressure name in cmip7
+                            tab_name = f"{project}-CCCma_{cmortable}-{frequency}-{region}.json"  #might need to revisit this!
+
                         suffix   = "{}_for_AGCM_ML_{}".format(cccvar_ps.lower(),tab_name)
                         ccc_pfx  = cccts.rpartition( '_' + cccdiagfile )[0] # e.g. cccdiagfile = 'gs', 'ds', etc
                         cccts_ps = "{}_{}".format(ccc_pfx,suffix)
                         if not os.path.exists(cccts_ps):
                             print("generating surface pressure file for model level conversion for {} in {}".format(cmorvar,tab_name))
-                            generate_surface_pressure_for_model_levs(ccc_pfx, suffix, tab_name, source_vtabdir, project, cccvar_ps.lower())
+                            generate_surface_pressure_for_model_levs(ccc_pfx, suffix, tab_name, source_vtabdir, project, cmor_ps_varname)
                         else:
                             print("using already generated {} for model level conversion for {} in {}".format(cccts_ps, cmorvar, tab_name))
-                        cmorvar_ps = 'ps'
-                        dimensions_ps = d_table[cmortable]['variable_entry'][cmorvar_ps]['dimensions']
+                        
+                        if project == 'CMIP6':
+                            cmorvar_ps = 'ps'
+                            cmortable_ps = cmortable
+                            dimensions_ps = d_table['atmos']['variable_entry'][cmorvar_ps]['dimensions']
 
-                        l = [s for s in dimensions_ps.split() if 'time' in s] # find the name of the time dimension (e.g. 'time', 'time1')
-                        assert len(l) == 1, 'surface pressure should have only one time dimension'
-                        time_ps = l[0]
+                            l = [s for s in dimensions_ps.split() if 'time' in s] # find the name of the time dimension (e.g. 'time', 'time1')
+                            assert len(l) == 1, 'surface pressure should have only one time dimension'
+                            time_ps = l[0]
+                        
+                        elif project ==  'CMIP7':
+                            cmorvar_ps = 'ps_tavg-u-hxy-u'  #cmip7 hack
+                            cmortable_ps = 'atmos'
+                            time_ps = "time"
                         
                         d = {
-                            'cmortable'     : cmortable,
+                            'cmortable'     : cmortable_ps,
                             'cmortables_dir': cmortables_dir,
                             'cmorvar'       : cmorvar_ps,
                             'cccts'         : cccts_ps,
@@ -2788,7 +2805,8 @@ def agcm_to_cmor(
                             'user_f'        : user_f,
                             'production'    : production,
                             'one_field_per_input_file' : one_field_per_input_file,
-                            'project'       : project
+                            'project'       : project,
+                            'frequency'     : frequency
                             }
                         d_var_ps, d_table_ps = load_ccc(**d)
                         dv_ps = d_var_ps[cccvar_ps]
@@ -3055,7 +3073,7 @@ def agcm_to_cmor(
             ,   'coord_vals'        : g
             ,   'cell_bounds'       : b
             }
-
+            
             d_cmor_axis[dn] = cmor.axis(**d)
             axis_ids += [ d_cmor_axis[dn] ]
          
@@ -3193,12 +3211,13 @@ def generate_surface_pressure_for_model_levs(ccc_pfx, out_suff, cmortable, sourc
     #------------------------
     # get pressure level data
     #------------------------
+
     try:
-        surf_pres_row = tu.get_vartab(source_vtabdir, cmortable, project)[surf_pres_varname]
+        surf_pres_row = tu.get_vartab(source_vtabdir, cmortable)[surf_pres_varname]
     except KeyError:
-        err_string =  "Trying generate intermediate surface pressure file for model level conversions "
+        err_string =  "Trying to generate intermediate surface pressure file for model level conversions "
         err_string += "in {} but {} can not be found in {}!".format(
-                        cmortable, surface_pres_varname,os.path.join(source_vtabdir,cmortable))
+                        cmortable, surf_pres_varname, os.path.join(source_vtabdir,cmortable))
         raise Exception(err_string)
 
     #---------------------------------------
