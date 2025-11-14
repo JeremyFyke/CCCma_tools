@@ -60,10 +60,6 @@ parser.add_argument("--exptable", type=str, default='cmip6_experiments/cmip6_exp
                             (e.g. source_id, experiment_id); defaults to cmip6_experiments/cmip6_experiment.txt")
 parser.add_argument("-t", "--cmortables",  type=str,
                         help="A whitespace separated list of the CMOR table(s) to process (e.g. Omon)")
-parser.add_argument("-f", "--frequency",  type=str,
-                        help="temporal frequency of the CMOR variables (if CMOR table does not specify it) ")
-parser.add_argument("-g", "--region",  type=str,
-                        help="region of the CMOR variables (if CMOR table does not specify it)")
 parser.add_argument("-c", "--cmorvars", type=str,
                         help=("A whitespace separated list of the CMOR variables to process (e.g. 'tos thetao'). "+
                               "If used with '-t', each var is searched for in each table, and a warning is "+
@@ -124,8 +120,19 @@ model_hash = tu.get_model_hash(args.runid, run_user=args.user, production=args.p
 
 # For each cmor table, parse the associated CCCma variable table and call the conversion scripts.
 print("Beginning conversions on {}".format(" ".join(cmortables_list)))
-for cmortable in cmortables_list:
-    print("Processing CMOR table: {}".format(cmortable))
+for cmortable_tmp in cmortables_list:
+    #trying a hack here
+    cmortable_splt = cmortable_tmp.split('-')
+    cmortable = cmortable_splt[0]
+    frequency = cmortable_splt[1]
+    region = cmortable_splt[2]
+    if '_' in reg:
+        reg = reg.replace('_','-')
+
+    print("Processing CMOR table: {}".format(cmortable)) 
+    print("         at frequency: {}".format(freq)) 
+    print("           for region: {}".format(reg)) 
+
     try: 
         tu.convert_table(
             runid=args.runid,
@@ -133,8 +140,8 @@ for cmortable in cmortables_list:
             project=args.project,
             chunk=args.chunk,
             cmorvars=cmorvars_list,
-            frequency=args.frequency,
-            region=args.region,
+            frequency=frequency,
+            region=region, 
             model_hash=model_hash,
             nemo_mesh_mask_file=args.nemo_mesh_file,
             use_cmorvar_logfile=args.use_cmorvar_logs, 
