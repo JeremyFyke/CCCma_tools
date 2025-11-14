@@ -255,6 +255,7 @@ function config_agcm_canam_settings(){
                           pla             \
                           pam             \
                           pp_solar_const  \
+			  pp_rdm_num_pert \
                           pp_moon_layer_CO2_fac \
                           pp_moon_layer_N2O_fac \
                           pp_moon_layer_CH4_fac \
@@ -286,7 +287,7 @@ function config_agcm_canam_settings(){
     #   NOTE:
     #       - given this predates the new config system (imsi), we are
     #           trying out rpy.nml_set. We could potentially switch to mod_nl
-    #           but neither tools are great.
+    #           but neither tool is great.
     #       - we only set params if they exist - defaults should be applied in the stored versions
     #           of the file
     [[ -z $tr_monot ]]      || rpy.nml_set -f canam_settings tracer_config/tr_monot=\'"${tr_monot}"\'
@@ -345,6 +346,12 @@ function config_agcm_gem_settings(){
     local _sortie_int
     local _gem_out3_nbitg
     local _phy_fst_restart_l
+
+    # In high-top mode, overwrite gem_settings.nml with 80-level version
+    if [[ $mam == ".true." ]] ; then
+      echo "Selecting 80-level dynamical MAM gem settings!"
+      _nl_file="L80_gem_settings.nml"
+    fi
 
     ! is_defined $isbeg && bail "isbeg must be defined!"
     ! is_defined $isgg  && bail "isgg must be defined!"
