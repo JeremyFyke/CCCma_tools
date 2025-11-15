@@ -52,7 +52,8 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     # Create convenience variables from spreadsheet information
     ccchistory = str(rowvar['CCCma optional deck'])
     ccccomment = str(rowvar['CCCma NetCDF comment'])
-    cmor_dims = rowvar['dimensions'].split(' ')
+    #cmor_dims = rowvar['dimensions'].split(' ') # is this needed for cmip6? in cmip7 it is already a list
+    cmor_dims = rowvar['dimensions']
     units = str(rowvar['units'])
 
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
