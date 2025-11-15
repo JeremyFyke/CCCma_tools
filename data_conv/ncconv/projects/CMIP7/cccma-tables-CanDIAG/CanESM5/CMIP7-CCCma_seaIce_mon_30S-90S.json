@@ -16,7 +16,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "siconc_tavg-u-hxy-u": {
@@ -36,7 +35,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "sithick_tavg-u-hxy-si": {
@@ -56,7 +54,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "sitimefrac_tavg-u-hxy-sea": {
@@ -76,7 +73,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "siu_tavg-u-hxy-si": {
@@ -96,7 +92,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "siv_tavg-u-hxy-si": {
@@ -116,7 +111,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "snd_tavg-u-hxy-sn": {
@@ -136,7 +130,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "ts_tavg-u-hxy-si": {
@@ -156,7 +149,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   }
 }

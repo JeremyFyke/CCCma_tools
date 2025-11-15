@@ -16,7 +16,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "hur_tpt-500hPa-hxy-air": {
@@ -36,7 +35,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "hur_tpt-850hPa-hxy-air": {
@@ -56,7 +54,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "hurs_tavg-h2m-hxy-u": {
@@ -76,7 +73,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Currently saved at ISRAD. Would require new variable and new logic in PHYSICI.",
     "CCCma comment": ""
   },
   "hus_tpt-al-hxy-u": {
@@ -96,7 +92,6 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "ES",
     "CCCma hist var frequency": "ISSP",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "hus_tpt-p7h-hxy-air": {
@@ -116,7 +111,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "GEN from CORDEX 6hr fields on model levels",
     "CCCma comment": ""
   },
   "huss_tavg-h2m-hxy-u": {
@@ -136,7 +130,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "intuaw_tpt-u-hxy-u": {
@@ -156,7 +149,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "intvaw_tpt-u-hxy-u": {
@@ -176,7 +168,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "pr_tavg-u-hxy-u": {
@@ -196,7 +187,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "PCP",
     "CCCma hist var frequency": "3h",
-    "CCCma check": "Currently saved at ISRAD. Would require new variable and new logic in PHYSICI.",
     "CCCma comment": ""
   },
   "pr_tmax-u-hxy-u": {
@@ -216,7 +206,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Would require new variable and new logic in PHYSICI",
     "CCCma comment": ""
   },
   "pr_tpt-u-hxy-u": {
@@ -236,7 +225,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "prra_tavg-u-hxy-u": {
@@ -256,7 +244,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "prsn_tavg-u-hxy-u": {
@@ -276,7 +263,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "prw_tpt-u-hxy-u": {
@@ -296,7 +282,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "ps_tavg-u-hxy-u": {
@@ -316,7 +301,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "ps_tpt-u-hxy-u": {
@@ -336,7 +320,6 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "LNSP",
     "CCCma hist var frequency": "ISSP",
-    "CCCma check": "Done.",
     "CCCma comment": "PS*100"
   },
   "psl_tavg-u-hxy-u": {
@@ -356,7 +339,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "LNSP PHIS TEMP",
     "CCCma hist var frequency": "6h",
-    "CCCma check": "Done.",
     "CCCma comment": "PMSL*100"
   },
   "psl_tpt-u-hxy-u": {
@@ -376,7 +358,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "PMSL*100"
   },
   "rlds_tavg-u-hxy-u": {
@@ -396,7 +377,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "rsds_tavg-u-hxy-u": {
@@ -416,7 +396,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "rv850_tavg-850hPa-hxy-air": {
@@ -436,7 +415,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Same as \"6hrPlevPt\"? Also, relative vs absolute?",
     "CCCma comment": ""
   },
   "rv850_tpt-850hPa-hxy-air": {
@@ -456,7 +434,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "relative vs absolute vorticity?",
     "CCCma comment": ""
   },
   "sfcWind_tavg-h10m-hxy-u": {
@@ -476,7 +453,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Currently saved every day. Would require new variable and new logic in PHYSICI.",
     "CCCma comment": ""
   },
   "ta_tpt-al-hxy-u": {
@@ -496,7 +472,6 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "TEMP",
     "CCCma hist var frequency": "ISSP",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "ta_tpt-p3-hxy-air": {
@@ -516,7 +491,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "ta_tpt-p5u-hxy-u": {
@@ -536,7 +510,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "ta_tpt-p7h-hxy-air": {
@@ -556,7 +529,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "GEN from CORDEX 6hr fields on model levels",
     "CCCma comment": ""
   },
   "tas_tavg-h2m-hxy-u": {
@@ -576,7 +548,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "3h",
-    "CCCma check": "Currently saved at ISRAD. Would require new variable and new logic in PHYSICI.",
     "CCCma comment": ""
   },
   "ts_tavg-u-hxy-u": {
@@ -596,7 +567,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "ts_tpt-u-hxy-u": {
@@ -616,7 +586,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "ua_tpt-200hPa-hxy-u": {
@@ -636,7 +605,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "ua_tpt-al-hxy-u": {
@@ -656,7 +624,6 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "VORT,DIV",
     "CCCma hist var frequency": "ISSP",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "ua_tpt-p3-hxy-air": {
@@ -676,7 +643,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "ua_tpt-p5u-hxy-air": {
@@ -696,7 +662,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "ua_tpt-p7h-hxy-air": {
@@ -716,7 +681,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "GEN from CORDEX 6hr fields on model levels",
     "CCCma comment": ""
   },
   "uas_tavg-h10m-hxy-u": {
@@ -736,7 +700,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "3h",
-    "CCCma check": "Currently saved at ISRAD. Would require new variable and new logic in PHYSICI.",
     "CCCma comment": ""
   },
   "uas_tpt-h10m-hxy-u": {
@@ -756,7 +719,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "need to be saved 6-hourly in gs with new name",
     "CCCma comment": ""
   },
   "va_tpt-200hPa-hxy-u": {
@@ -776,7 +738,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "va_tpt-al-hxy-u": {
@@ -796,7 +757,6 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "VORT,DIV",
     "CCCma hist var frequency": "ISSP",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "va_tpt-p3-hxy-air": {
@@ -816,7 +776,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "va_tpt-p5u-hxy-air": {
@@ -836,7 +795,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "va_tpt-p7h-hxy-air": {
@@ -856,7 +814,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "GEN from CORDEX 6hr fields on model levels",
     "CCCma comment": ""
   },
   "vas_tavg-h10m-hxy-u": {
@@ -876,7 +833,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "3h",
-    "CCCma check": "Currently saved at ISRAD. Would require new variable and new logic in PHYSICI.",
     "CCCma comment": ""
   },
   "vas_tpt-h10m-hxy-u": {
@@ -896,7 +852,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "need to be saved 6-hourly in gs with new name",
     "CCCma comment": ""
   },
   "zg_tavg-1000hPa-hxy-air": {
@@ -916,7 +871,6 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "PHIS",
     "CCCma hist var frequency": "6h",
-    "CCCma check": "Diag file.",
     "CCCma comment": ""
   },
   "zg_tpt-500hPa-hxy-air": {
@@ -936,7 +890,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "zg_tpt-700hPa-hxy-u": {
@@ -956,7 +909,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "zg_tpt-925hPa-hxy-u": {
@@ -976,7 +928,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "zg_tpt-al-hxy-u": {
@@ -996,7 +947,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "zg_tpt-p3-hxy-air": {
@@ -1016,7 +966,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "zg_tpt-p7h-hxy-air": {
@@ -1036,7 +985,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "GEN from CORDEX 6hr fields on model levels",
     "CCCma comment": ""
   }
 }

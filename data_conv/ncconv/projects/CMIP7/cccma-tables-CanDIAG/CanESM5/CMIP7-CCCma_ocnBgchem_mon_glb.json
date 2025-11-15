@@ -16,7 +16,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "arag_tavg-ol-hxy-sea": {
@@ -36,7 +35,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "calc_tavg-d0m-hxy-sea": {
@@ -56,7 +54,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "calc_tavg-ol-hxy-sea": {
@@ -76,7 +73,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "chl_tavg-d0m-hxy-sea": {
@@ -96,7 +92,6 @@
     "CCCma hist file": "1m_ptrc_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "L1*1e-6"
   },
   "chl_tavg-ol-hxy-sea": {
@@ -116,7 +111,6 @@
     "CCCma hist file": "1m_ptrc_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "*1.e-6"
   },
   "chlcalc_tavg-ol-hxy-sea": {
@@ -136,7 +130,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "chldiat_tavg-ol-hxy-sea": {
@@ -156,7 +149,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "chldiaz_tavg-ol-hxy-sea": {
@@ -176,7 +168,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "chlmisc_tavg-ol-hxy-sea": {
@@ -196,7 +187,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "chlpico_tavg-ol-hxy-sea": {
@@ -216,7 +206,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "detoc_tavg-ol-hxy-sea": {
@@ -236,7 +225,6 @@
     "CCCma hist file": "1m_ptrc_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "*0.006625"
   },
   "dfe_tavg-d0m-hxy-sea": {
@@ -256,7 +244,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "dfe_tavg-ol-hxy-sea": {
@@ -276,7 +263,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "dissi13c_tavg-d0m-hxy-sea": {
@@ -296,7 +282,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "dissi13c_tavg-ol-hxy-sea": {
@@ -316,7 +301,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "dissi14c_tavg-ol-hxy-sea": {
@@ -336,7 +320,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "dissi14cabio_tavg-d0m-hxy-sea": {
@@ -356,7 +339,6 @@
     "CCCma hist file": "1m_ptrc_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "L1*1e-3"
   },
   "dissi14cabio_tavg-ol-hxy-sea": {
@@ -376,7 +358,6 @@
     "CCCma hist file": "1m_diad_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "*0.001"
   },
   "dissic_tavg-ol-hxy-sea": {
@@ -396,7 +377,6 @@
     "CCCma hist file": "1m_ptrc_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "*1e-3"
   },
   "dissoc_tavg-ol-hxy-sea": {
@@ -416,7 +396,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "dmso_tavg-d0m-hxy-sea": {
@@ -436,7 +415,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "dmso_tavg-ol-hxy-sea": {
@@ -456,7 +434,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "dpco2_tavg-u-hxy-sea": {
@@ -476,7 +453,6 @@
     "CCCma hist file": "1m_diad_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": " *0.101325"
   },
   "dpo2_tavg-u-hxy-sea": {
@@ -496,7 +472,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": "  "
   },
   "epn_tavg-d100m-hxy-sea": {
@@ -516,7 +491,6 @@
     "CCCma hist file": "1m_diad_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "*16./106.=0.150943"
   },
   "epp_tavg-d100m-hxy-sea": {
@@ -536,7 +510,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "epsi_tavg-d100m-hxy-sea": {
@@ -556,7 +529,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": "  "
   },
   "exparagob_tavg-u-hxy-sea": {
@@ -576,7 +548,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "expc_tavg-d1000m-hxy-sea": {
@@ -596,7 +567,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "expc_tavg-d100m-hxy-sea": {
@@ -616,7 +586,6 @@
     "CCCma hist file": "1m_diad_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "none"
   },
   "expc_tavg-ol-hxy-sea": {
@@ -636,7 +605,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "expcalc_tavg-d1000m-hxy-sea": {
@@ -656,7 +624,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "expcalc_tavg-d100m-hxy-sea": {
@@ -676,7 +643,6 @@
     "CCCma hist file": "1m_diad_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "none"
   },
   "expcalc_tavg-ol-hxy-sea": {
@@ -696,7 +662,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "expcalcob_tavg-u-hxy-sea": {
@@ -716,7 +681,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "expcob_tavg-u-hxy-sea": {
@@ -736,7 +700,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "expfeob_tavg-u-hxy-sea": {
@@ -756,7 +719,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "expnob_tavg-u-hxy-sea": {
@@ -776,7 +738,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "exppob_tavg-u-hxy-sea": {
@@ -796,7 +757,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "expsiob_tavg-u-hxy-sea": {
@@ -816,7 +776,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "fg13co2_tavg-u-hxy-sea": {
@@ -836,7 +795,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "fg14co2abio_tavg-u-hxy-sea": {
@@ -856,7 +814,6 @@
     "CCCma hist file": "1m_diad_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "*0.012"
   },
   "fgco2_tavg-u-hxy-sea": {
@@ -876,7 +833,6 @@
     "CCCma hist file": "1m_diad_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "*0.012"
   },
   "fgdms_tavg-u-hxy-sea": {
@@ -896,7 +852,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": "  "
   },
   "frfe_tavg-u-hxy-sea": {
@@ -916,7 +871,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": "  "
   },
   "fric_tavg-u-hxy-sea": {
@@ -936,7 +890,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "frn_tavg-u-hxy-sea": {
@@ -956,7 +909,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": "  "
   },
   "froc_tavg-u-hxy-sea": {
@@ -976,7 +928,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "fsfe_tavg-u-hxy-sea": {
@@ -996,7 +947,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": "  "
   },
   "fsn_tavg-u-hxy-sea": {
@@ -1016,7 +966,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": "  "
   },
   "graz_tavg-ol-hxy-sea": {
@@ -1036,7 +985,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "icfriver_tavg-u-hxy-sea": {
@@ -1056,7 +1004,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "intpp_tavg-u-hxy-sea": {
@@ -1076,7 +1023,6 @@
     "CCCma hist file": "1m_diad_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "integrate layers 1-10"
   },
   "intppcalc_tavg-u-hxy-sea": {
@@ -1096,7 +1042,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "intppdiat_tavg-u-hxy-sea": {
@@ -1116,7 +1061,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "intppdiaz_tavg-u-hxy-sea": {
@@ -1136,7 +1080,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "intppmisc_tavg-u-hxy-sea": {
@@ -1156,7 +1099,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "intppnano_tavg-u-hxy-sea": {
@@ -1176,7 +1118,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "intppnitrate_tavg-u-hxy-sea": {
@@ -1196,7 +1137,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": "currently saved in N units"
   },
   "intpppico_tavg-u-hxy-sea": {
@@ -1216,7 +1156,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "limfecalc_tavg-u-hxy-sea": {
@@ -1236,7 +1175,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "limfediat_tavg-u-hxy-sea": {
@@ -1256,7 +1194,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "limfediaz_tavg-u-hxy-sea": {
@@ -1276,7 +1213,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "limfemisc_tavg-u-hxy-sea": {
@@ -1296,7 +1232,6 @@
     "CCCma hist file": "1m_diad_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "limfepico_tavg-u-hxy-sea": {
@@ -1316,7 +1251,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "limirrcalc_tavg-u-hxy-sea": {
@@ -1336,7 +1270,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "limirrdiat_tavg-u-hxy-sea": {
@@ -1356,7 +1289,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "limirrdiaz_tavg-u-hxy-sea": {
@@ -1376,7 +1308,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "limirrmisc_tavg-u-hxy-sea": {
@@ -1396,7 +1327,6 @@
     "CCCma hist file": "1m_diad_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "L1"
   },
   "limirrpico_tavg-u-hxy-sea": {
@@ -1416,7 +1346,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "limncalc_tavg-u-hxy-sea": {
@@ -1436,7 +1365,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "limndiat_tavg-u-hxy-sea": {
@@ -1456,7 +1384,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "limndiaz_tavg-u-hxy-sea": {
@@ -1476,7 +1403,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "limnmisc_tavg-u-hxy-sea": {
@@ -1496,7 +1422,6 @@
     "CCCma hist file": "1m_diad_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "L1"
   },
   "limnpico_tavg-u-hxy-sea": {
@@ -1516,7 +1441,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "nh4_tavg-ol-hxy-sea": {
@@ -1536,7 +1460,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "no3_tavg-d0m-hxy-sea": {
@@ -1556,7 +1479,6 @@
     "CCCma hist file": "1m_ptrc_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "L1*1e-3"
   },
   "no3_tavg-ol-hxy-sea": {
@@ -1576,7 +1498,6 @@
     "CCCma hist file": "1m_ptrc_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "*1e-3"
   },
   "o2_tavg-d0m-hxy-sea": {
@@ -1596,7 +1517,6 @@
     "CCCma hist file": "1m_ptrc_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "L1*1e-3"
   },
   "o2_tavg-ol-hxy-sea": {
@@ -1616,7 +1536,6 @@
     "CCCma hist file": "1m_ptrc_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "*1e-3"
   },
   "o2sat_tavg-ol-hxy-sea": {
@@ -1636,7 +1555,6 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "calculated offline"
   },
   "ocfriver_tavg-u-hxy-sea": {
@@ -1656,7 +1574,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "ph_tavg-ol-hxy-sea": {
@@ -1676,7 +1593,6 @@
     "CCCma hist file": "1m_diad_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "calculated offline for subsurface layers"
   },
   "phyc_tavg-d0m-hxy-sea": {
@@ -1696,7 +1612,6 @@
     "CCCma hist file": "1m_ptrc_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "L1*0.006625"
   },
   "phyc_tavg-ol-hxy-sea": {
@@ -1716,7 +1631,6 @@
     "CCCma hist file": "1m_ptrc_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "*0.006625"
   },
   "phycalc_tavg-ol-hxy-sea": {
@@ -1736,7 +1650,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "phydiat_tavg-ol-hxy-sea": {
@@ -1756,7 +1669,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "phydiaz_tavg-ol-hxy-sea": {
@@ -1776,7 +1688,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "phymisc_tavg-ol-hxy-sea": {
@@ -1796,7 +1707,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "phypico_tavg-ol-hxy-sea": {
@@ -1816,7 +1726,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "po4_tavg-ol-hxy-sea": {
@@ -1836,7 +1745,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "pp_tavg-d0m-hxy-sea": {
@@ -1856,7 +1764,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": "variable description ambiguous or redundant; does not appear in Orr et al"
   },
   "pp_tavg-ol-hxy-sea": {
@@ -1876,7 +1783,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": "variable description ambiguous or redundant; does not appear in Orr et al"
   },
   "si_tavg-d0m-hxy-sea": {
@@ -1896,7 +1802,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "si_tavg-ol-hxy-sea": {
@@ -1916,7 +1821,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "sialgc_tavg-u-hxy-si": {
@@ -1936,7 +1840,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "sichl_tavg-u-hxy-si": {
@@ -1956,7 +1859,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "sigpp_tavg-u-hxy-si": {
@@ -1976,7 +1878,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "sino3_tavg-u-hxy-si": {
@@ -1996,7 +1897,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "sisi_tavg-u-hxy-si": {
@@ -2016,7 +1916,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "spco2_tavg-u-hxy-sea": {
@@ -2036,7 +1935,6 @@
     "CCCma hist file": "1m_diad_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "*0.101325"
   },
   "talk_tavg-ol-hxy-sea": {
@@ -2056,7 +1954,6 @@
     "CCCma hist file": "1m_ptrc_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "*1e-3"
   },
   "zmeso_tavg-ol-hxy-sea": {
@@ -2076,7 +1973,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "zmicro_tavg-ol-hxy-sea": {
@@ -2096,7 +1992,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "zmisc_tavg-ol-hxy-sea": {
@@ -2116,7 +2011,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, JRC",
     "CCCma comment": ""
   },
   "zooc_tavg-ol-hxy-sea": {
@@ -2136,7 +2030,6 @@
     "CCCma hist file": "1m_ptrc_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "*0.006625"
   }
 }

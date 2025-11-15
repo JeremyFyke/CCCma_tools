@@ -16,7 +16,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "lwsnl_tavg-u-hxy-lnd": {
@@ -36,7 +35,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "pflw_tavg-u-hxy-lnd": {
@@ -56,7 +54,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "sbl_tavg-u-hxy-u": {
@@ -76,7 +73,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "snc_tavg-u-hxy-lnd": {
@@ -96,7 +92,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "FNLA",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": "FNT(1)*FARE(1)*100, binning 4  ISGG saves  to one daily average save."
   },
   "snd_tavg-u-hxy-lnd": {
@@ -116,7 +111,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Should add, Jason",
     "CCCma comment": ""
   },
   "snm_tavg-u-hxy-lnd": {
@@ -136,7 +130,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "snw_tavg-u-hxy-lnd": {
@@ -156,7 +149,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "SNOT",
     "CCCma hist var frequency": "ISGG",
-    "CCCma check": "Note that they ask for \"missing\" flag, so would have to be done post-processed! Our saved SNOT for land does not include canopy (Paul B confirmed), so this should be OK.",
     "CCCma comment": "SNOT(1), binning 4 ISGG saves to one daily save."
   },
   "tpf_tavg-u-hxy-lnd": {
@@ -176,7 +168,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "tsn_tavg-u-hxy-lnd": {
@@ -196,7 +187,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   }
 }

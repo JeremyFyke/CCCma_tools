@@ -16,7 +16,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "evspsblveg_tavg-u-hxy-u": {
@@ -36,7 +35,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "hfdsl_tavg-u-hxy-lnd": {
@@ -56,7 +54,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "mrro_tavg-u-hxy-lnd": {
@@ -76,7 +73,6 @@
     "CCCma hist file": "3hr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "accumulated, land tile only"
   },
   "mrros_tavg-u-hxy-lnd": {
@@ -96,7 +92,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "mrsol_tavg-d100cm-hxy-lnd": {
@@ -116,7 +111,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "mrsol_tpt-d10cm-hxy-lnd": {
@@ -136,7 +130,6 @@
     "CCCma hist file": "3hr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "Sampled, sum of first layer of WGL+WGF."
   },
   "srfrad_tavg-u-hxy-u": {
@@ -156,7 +149,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "tran_tavg-u-hxy-u": {
@@ -176,7 +168,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "tslsi_tpt-u-hxy-lsi": {
@@ -196,7 +187,6 @@
     "CCCma hist file": "3hr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": " We have provided tile fractions and skin temps every coupling cycle. Do we include unresoved lakes (tile #2)?",
     "CCCma comment": "(FARE(1)*GTT(1)+(FARE(2)*GTT(2)+FARE(6)*GTT(6))/(FARE(1)+FARE(2)+FARE(6))"
   }
 }
