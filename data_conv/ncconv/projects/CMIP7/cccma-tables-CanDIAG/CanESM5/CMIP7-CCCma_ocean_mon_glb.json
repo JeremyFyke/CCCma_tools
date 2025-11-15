@@ -16,7 +16,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "agessc_tavg-ol-hxy-sea": {
@@ -36,7 +35,6 @@
     "CCCma hist file": "1m_ptrc_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": "1. Added by NS (set key_top and key_my_trc)."
   },
   "bigthetao_tavg-ol-hm-sea": {
@@ -56,7 +54,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, DY",
     "CCCma comment": " "
   },
   "bigthetao_tavg-ol-hxy-sea": {
@@ -76,7 +73,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, DY",
     "CCCma comment": ""
   },
   "chcint_tavg-op4-hxy-sea": {
@@ -96,7 +92,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "evspsbl_tavg-u-hxy-ifs": {
@@ -116,7 +111,6 @@
     "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY (key_coupled + conservative method), DY. 2. Post-processing: change sign."
   },
   "ficeberg_tavg-ol-hxy-sea": {
@@ -136,7 +130,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, DY",
     "CCCma comment": ""
   },
   "ficeberg_tavg-u-hxy-sea": {
@@ -156,7 +149,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, DY",
     "CCCma comment": ""
   },
   "flandice_tavg-u-hxy-sea": {
@@ -176,7 +168,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A",
     "CCCma comment": ""
   },
   "friver_tavg-u-hxy-sea": {
@@ -196,7 +187,6 @@
     "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY."
   },
   "hfacrossline_tavg-u-ht-sea": {
@@ -216,7 +206,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "hfbasin_tavg-u-hyb-sea": {
@@ -236,7 +225,6 @@
     "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS (sohtipc, Indo-Pacific advective + bolus heat transport, looks generally OK except around 10S and near the equator. Thus Indo-Pacific heat transport is computed as the difference between the Global and Atlantic, setting to zero south of 30S and north of 67N.) ",
     "CCCma comment": "1. Based on on-the-fly diagnostics code which is revised by DY to eliminate zonal mean fields in order to reduce file sizes (set ln_diaznl  = .false., ln_diaptr  = .true., ln_subbas  = .true., ln_ptrcomp = .true. & nn_fwri = 24). sohtatl (Atlantic-Arctic advective + bolus); sophtadv (World Ocean advective + bolus); sophtldf (World Ocean, diffusive). 2. Post-processing: (1) for Atlantic-Arctic basin: sohtatl; for Indian-Pacific basin: sophtadv - sohtatl and then set to zero south of 30S and north of 67N; for World Ocean: sophtadv + sophtldf; (2) unit conversion (*1e+15)."
   },
   "hfbasinpadv_tavg-u-hyb-sea": {
@@ -256,7 +244,6 @@
     "CCCma hist file": "N/A ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, DY",
     "CCCma comment": " "
   },
   "hfbasinpmadv_tavg-u-hyb-sea": {
@@ -276,7 +263,6 @@
     "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": "1. Based on on-the-fly diagnostics code which is revised by DY to eliminate zonal mean fields in order to reduce file sizes (set ln_diaznl  = .false., ln_diaptr  = .true., ln_subbas  = .true., ln_ptrcomp = .true. & nn_fwri = 24). 2. Post-processing: (1) unit conversion (*1e+15)."
   },
   "hfbasinpmdiff_tavg-u-hyb-sea": {
@@ -296,7 +282,6 @@
     "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": "1. Based on on-the-fly diagnostics code which is revised by DY to eliminate zonal mean fields in order to reduce file sizes (set ln_diaznl  = .false., ln_diaptr  = .true., ln_subbas  = .true., ln_ptrcomp = .true. & nn_fwri = 24). 2. Post-processing:  (1) unit conversion (*1e+15)."
   },
   "hfbasinpsmadv_tavg-u-hyb-sea": {
@@ -316,7 +301,6 @@
     "CCCma hist file": "N/A ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, DY",
     "CCCma comment": " "
   },
   "hfds_tavg-u-hxy-sea": {
@@ -336,7 +320,6 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": "1. hfrainds, hfevapds and hfrunoffds are computed separately (see nemo_book, p77 or trasbc.F90), but set to zeros as requied by the OMIP guide paper, DY. "
   },
   "hfevapds_tavg-u-hxy-ifs": {
@@ -356,7 +339,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, DY.",
     "CCCma comment": "key_diaar5; key_coupled; 'conservative'; (frcv(jpr_tevp)%z3(:,:,1) - frcv(jpr_ievp)%z3(:,:,1) * zicefr(:,:) ) * rcp * tsn(:,:,1,jp_tem). Would need coupled model.  "
   },
   "hfgeou_tavg-u-hxy-sea": {
@@ -376,7 +358,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "zeros, do not provide, DY",
     "CCCma comment": "Currently zero in orca1. "
   },
   "hfibthermds_tavg-ol-hxy-sea": {
@@ -396,7 +377,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, DY",
     "CCCma comment": ""
   },
   "hfibthermds_tavg-u-hxy-sea": {
@@ -416,7 +396,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, DY",
     "CCCma comment": ""
   },
   "hfrainds_tavg-u-hxy-ifs": {
@@ -436,7 +415,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, DY",
     "CCCma comment": "key_diaar5; key_coupled; 'conservative'; (frcv(jpr_rain)%z3(:,:,1) * rcp * tsn(:,:,1,jp_tem)). Would need coupled model (the document requires both liquid and frozen precipitation here, but the code has the frozen portion in hfsnthermds currently).  "
   },
   "hfrunoffds_tavg-ol-hxy-sea": {
@@ -456,7 +434,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, DY",
     "CCCma comment": "key_diaar5; key_coupled; (frcv(jpr_rnf)%z3(:,:,1) * rcp * tsn(:,:,1,jp_tem)). Would need coupled model.  "
   },
   "hfrunoffds_tavg-u-hxy-sea": {
@@ -476,7 +453,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, DY",
     "CCCma comment": ""
   },
   "hfsnthermds_tavg-ol-hxy-sea": {
@@ -496,7 +472,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, DY",
     "CCCma comment": ""
   },
   "hfsnthermds_tavg-u-hxy-sea": {
@@ -516,7 +491,6 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY (set key_diaar5 & key_coupled; p_frld(:,:) * sprecip(:,:) * lfus). "
   },
   "hfx_tavg-ol-hxy-sea": {
@@ -536,7 +510,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, DY",
     "CCCma comment": " Currently 2-D in nemo code. "
   },
   "hfx_tavg-u-hxy-sea": {
@@ -556,7 +529,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "hfy_tavg-ol-hxy-sea": {
@@ -576,7 +548,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, DY",
     "CCCma comment": " Currently 2-D in nemo code. "
   },
   "hfy_tavg-u-hxy-sea": {
@@ -596,7 +567,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "htovgyre_tavg-u-hyb-sea": {
@@ -616,7 +586,6 @@
     "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": "1. Based on on-the-fly diagnostics which is revised by DY to eliminate zonal mean fields in order to reduce file sizes (set ln_diaptr  = .true., ln_diaznl  = .false., ln_subbas  = .true., ln_ptrcomp = .true. & nn_fwri = 24. 2. Post-processing: (1) sophtadv - sophtove; (2) unit conversion (*1e+15). "
   },
   "htovovrt_tavg-u-hyb-sea": {
@@ -636,7 +605,6 @@
     "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": " 1. Based on on-the-fly diagnostics code which is revised by DY to eliminate zonal mean fields in order to reduce file sizes (set ln_diaznl  = .false., ln_diaptr  = .true., ln_subbas  = .true., ln_ptrcomp = .true. & nn_fwri = 24). 2. Post-processing: (1) unit conversion (*1e+15)."
   },
   "masscello_tavg-ol-hxy-sea": {
@@ -656,7 +624,6 @@
     "CCCma hist file": " N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "See Ofx, DY",
     "CCCma comment": " "
   },
   "masso_tavg-u-hm-sea": {
@@ -676,7 +643,6 @@
     "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": "1. Consistency with the codument checked by DY, i.e., for a Boussinesq model, M = sum (rhozero * dV) (see cmip6 doc p33). Note that nemo has masstot computed based on in-situ density (key_diaar5). 2. Post-processing: (1) rhozero * volo; (2) rhozero should be archived in the same file. "
   },
   "mfo_tavg-u-ht-sea": {
@@ -696,7 +662,6 @@
     "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "AS, DY",
     "CCCma comment": "1. Added by DY in offline computation routines (a mask file with 15 sections is provided by OS). 2. Post-processing: add definitions of oline."
   },
   "mlotst_tavg-u-hxy-sea": {
@@ -716,7 +681,6 @@
     "CCCma hist file": "1m_grid_t_ar6 ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": "1. Added by DY (set key_diaar5). "
   },
   "mlotst_tmax-u-hxy-sea": {
@@ -736,7 +700,6 @@
     "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": "1. Added by DY."
   },
   "mlotst_tmin-u-hxy-sea": {
@@ -756,7 +719,6 @@
     "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": "1. Added by DY."
   },
   "mlotstsq_tavg-u-hxy-sea": {
@@ -776,7 +738,6 @@
     "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": " 1. Added by DY based on the document (key_diaar5)"
   },
   "mpw_tavg-u-hxy-sea": {
@@ -796,7 +757,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "mpwswell_tavg-u-hxy-sea": {
@@ -816,7 +776,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "mpwwindsea_tavg-u-hxy-sea": {
@@ -836,7 +795,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "msftbarot_tavg-u-hxy-sea": {
@@ -856,7 +814,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": "1. Added in offline computation by DY. 2. Post-processing: (1) add a constant of 200 1.e+9 kg/s (~ 200 Sv) uniformly to all ocean points. This will be equivalent to imposing of 200 Sv as the boundary condition for this field along the coast of Antarctica. CSS the add2e11 optional deck was removed as it is only necessary for diagnostic purposes; we want to publish it without the 200 Sv addition."
   },
   "msftm_tavg-ol-hyb-sea": {
@@ -876,7 +833,6 @@
     "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": "1. Code is revised by DY to add an option to integrate from bottom to surface based on the document, and to eliminate zonal mean fields in order to reduce the file sizes (set ln_diaptr = .true., ln_diaznl = .false., ln_subbas = .true., ln_ptrcomp = .true., nn_fwri = 24). Also time mean from 1d to 1m is already done in the offilne computation script written by DY. 2. Post-processing: (1) unit conversion (1035 * 1e+6 for LIM; 1026 * 1e+6 for CICE)."
   },
   "msftm_tavg-rho-hyb-sea": {
@@ -896,7 +852,6 @@
     "CCCma hist file": " ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, DY",
     "CCCma comment": "Requested that the time average of the streamfunction be accumulated using each model time step (Griffies et al, Apr. 2016). "
   },
   "msftmmpa_tavg-ol-hyb-sea": {
@@ -916,7 +871,6 @@
     "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": "1. Code is revised by DY to add an option to integrate from bottom to surface, and to eliminate zonal mean fields (set ln_diaptr = .true., ln_diaznl = .false., ln_subbas = .true., ln_ptrcomp = .true., nn_fwri = 24). 2. Post-processing: (1) unit conversion (1035 * 1e+6 for LIM; 1026 * 1e+6 for CICE). "
   },
   "msftmmpa_tavg-rho-hyb-sea": {
@@ -936,7 +890,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, DY",
     "CCCma comment": ""
   },
   "msftmsmpa_tavg-ol-hyb-sea": {
@@ -956,7 +909,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, DY",
     "CCCma comment": ""
   },
   "msfty_tavg-ol-ht-sea": {
@@ -976,7 +928,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, DY",
     "CCCma comment": ""
   },
   "msfty_tavg-rho-ht-sea": {
@@ -996,7 +947,6 @@
     "CCCma hist file": " ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, DY",
     "CCCma comment": " "
   },
   "msftypa_tavg-ol-ht-sea": {
@@ -1016,7 +966,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, DY",
     "CCCma comment": ""
   },
   "msftypa_tavg-rho-ht-sea": {
@@ -1036,7 +985,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, DY",
     "CCCma comment": ""
   },
   "obvfsq_tavg-ol-hxy-sea": {
@@ -1056,7 +1004,6 @@
     "CCCma hist file": "1m_grid_w_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": "1. Added by DY (set key_diaar5); Also note that the negative values appeared have to do with the formulation, see paper by Jack and McDougall (1995) for detail, DY. "
   },
   "osaltpsmadvect_tavg-ol-hxy-sea": {
@@ -1076,7 +1023,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "pbo_tavg-u-hxy-sea": {
@@ -1096,7 +1042,6 @@
     "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY. Requires adjustment (see OMIP doc, p3253); the reference for the adjustment is in p70 (229) of Griffies and Greatbatch (2012). Or make a note in meta data. 2. Post-processing: (1) unit conversion ( * 1e+4 )."
   },
   "pfscint_tavg-op4-hxy-sea": {
@@ -1116,7 +1061,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "phcint_tavg-op4-hxy-sea": {
@@ -1136,7 +1080,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "pso_tavg-u-hxy-sea": {
@@ -1156,7 +1099,6 @@
     "CCCma hist file": "  ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "zeros, do not provide, DY",
     "CCCma comment": "zeros"
   },
   "rsds_tavg-u-hxy-ifs": {
@@ -1176,7 +1118,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "rsus_tavg-u-hxy-ifs": {
@@ -1196,7 +1137,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "scint_tavg-op4-hxy-sea": {
@@ -1216,7 +1156,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "sduo_tavg-u-hxy-sea": {
@@ -1236,7 +1175,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "sdvo_tavg-u-hxy-sea": {
@@ -1256,7 +1194,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "sf6_tavg-ol-hxy-sea": {
@@ -1276,7 +1213,6 @@
     "CCCma hist file": "1m_ptrc_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": " "
   },
   "sfacrossline_tavg-u-ht-sea": {
@@ -1296,7 +1232,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "sfdsi_tavg-u-hxy-sea": {
@@ -1316,7 +1251,6 @@
     "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY (need double check to submit vsfsit + fsal_real_cea or only fsal_real_cea.)",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY (set key_diaar5)."
   },
   "sfriver_tavg-u-hxy-sea": {
@@ -1336,7 +1270,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "zeroz, do not provide, DY",
     "CCCma comment": "zeros"
   },
   "sfx_tavg-ol-hxy-sea": {
@@ -1356,7 +1289,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "sfx_tavg-u-hxy-sea": {
@@ -1376,7 +1308,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "sfy_tavg-ol-hxy-sea": {
@@ -1396,7 +1327,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "sfy_tavg-u-hxy-sea": {
@@ -1416,7 +1346,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "siflfwbot_tavg-u-hxy-sea": {
@@ -1436,7 +1365,6 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY (set key_diaar5). Note that LIM2 is a levatating sea ice model, so the water flux into sea water due to sea ice thermodynamics is zero and only water flux from snow over sea ice (isnwmlt_cea) is available and reported here."
   },
   "sltbasin_tavg-u-hyb-sea": {
@@ -1456,7 +1384,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "sltovgyre_tavg-u-hyb-sea": {
@@ -1476,7 +1403,6 @@
     "CCCma hist file": " N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, DY",
     "CCCma comment": " "
   },
   "sltovovrt_tavg-u-hyb-sea": {
@@ -1496,7 +1422,6 @@
     "CCCma hist file": " N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, DY",
     "CCCma comment": " "
   },
   "so_tavg-ol-hm-sea": {
@@ -1516,7 +1441,6 @@
     "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY. "
   },
   "so_tavg-ol-hxy-sea": {
@@ -1536,7 +1460,6 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY."
   },
   "sob_tavg-u-hxy-sea": {
@@ -1556,7 +1479,6 @@
     "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": "1. Added by DY (set key_diaar5)."
   },
   "sos_tavg-u-hm-sea": {
@@ -1576,7 +1498,6 @@
     "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": "1. Added by DY (set key_diaar5)."
   },
   "sos_tavg-u-hxy-sea": {
@@ -1596,7 +1517,6 @@
     "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY. "
   },
   "sossq_tavg-u-hxy-sea": {
@@ -1616,7 +1536,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Provide???, DY",
     "CCCma comment": ""
   },
   "sw17O_tavg-ol-hxy-sea": {
@@ -1636,7 +1555,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "sw18O_tavg-ol-hxy-sea": {
@@ -1656,7 +1574,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "sw2H_tavg-ol-hxy-sea": {
@@ -1676,7 +1593,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "swh_tavg-u-hxy-sea": {
@@ -1696,7 +1612,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "swhmax_tmax-u-hxy-sea": {
@@ -1716,7 +1631,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "swhswell_tavg-u-hxy-sea": {
@@ -1736,7 +1650,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "swhwindsea_tavg-u-hxy-sea": {
@@ -1756,7 +1669,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "t17d_tavg-u-hxy-sea": {
@@ -1776,7 +1688,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "t20d_tavg-u-hxy-sea": {
@@ -1796,7 +1707,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "tauuo_tavg-u-hxy-sea": {
@@ -1816,7 +1726,6 @@
     "CCCma hist file": " 1m_grid_u",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": ""
   },
   "tauvo_tavg-u-hxy-sea": {
@@ -1836,7 +1745,6 @@
     "CCCma hist file": "1m_grid_v",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": ""
   },
   "thetao_tavg-d2000m-hxy-sea": {
@@ -1856,7 +1764,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "thetao_tavg-d300m-hxy-sea": {
@@ -1876,7 +1783,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "thetao_tavg-d700m-hxy-sea": {
@@ -1896,7 +1802,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "thetao_tavg-ol-hm-sea": {
@@ -1916,7 +1821,6 @@
     "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY. "
   },
   "thetao_tavg-ol-hxy-sea": {
@@ -1936,7 +1840,6 @@
     "CCCma hist file": "1m_grid_t ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY. "
   },
   "thetaot_tavg-u-hxy-sea": {
@@ -1956,7 +1859,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "thkcello_tavg-ol-hxy-sea": {
@@ -1976,7 +1878,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "See Ofx, DY.",
     "CCCma comment": ""
   },
   "thkcelluo_tavg-ol-hxy-sea": {
@@ -1996,7 +1897,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "thkcellvo_tavg-ol-hxy-sea": {
@@ -2016,7 +1916,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "tob_tavg-u-hxy-sea": {
@@ -2036,7 +1935,6 @@
     "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": "1. Added by DY (set key_diaar5)."
   },
   "tos_tavg-u-hm-sea": {
@@ -2056,7 +1954,6 @@
     "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": "1. Added by DY (set key_diaar5). "
   },
   "tos_tavg-u-hxy-sea": {
@@ -2076,7 +1973,6 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY. "
   },
   "tossq_tavg-u-hxy-sea": {
@@ -2096,7 +1992,6 @@
     "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": " 1. Consistency between the document and nemo code checked by DY. "
   },
   "umo_tavg-ol-hxy-sea": {
@@ -2116,7 +2011,6 @@
     "CCCma hist file": "1m_grid_u_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": "1. Added the parameterized portion by DY (set key_traldf_eiv, key_diaeiv and lk_diaar5). 2. Post-processing: (1) sum of u_masstr and ueiv_masstr"
   },
   "uo_tavg-ol-hxy-sea": {
@@ -2136,7 +2030,6 @@
     "CCCma hist file": "1m_grid_u",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY (un: resolved). "
   },
   "vmo_tavg-ol-hxy-sea": {
@@ -2156,7 +2049,6 @@
     "CCCma hist file": "1m_grid_v_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": "1. Added the parameterized portion by DY(set key_traldf_eiv, key_diaeiv and lk_diaar5). 2. Post-processing: (1) sum of v_masstr and veiv_masstr"
   },
   "vo_tavg-ol-hxy-sea": {
@@ -2176,7 +2068,6 @@
     "CCCma hist file": "1m_grid_v",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY (vn: resolved). "
   },
   "volcello_tavg-ol-hxy-sea": {
@@ -2196,7 +2087,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "See Ofx, DY",
     "CCCma comment": ""
   },
   "volo_tavg-u-hm-sea": {
@@ -2216,7 +2106,6 @@
     "CCCma hist file": "1m_scalar_ar6 ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": " 1. Consistency between the document and nemo code checked by DY (set key_diaar5)."
   },
   "vsf_tavg-u-hxy-sea": {
@@ -2236,7 +2125,6 @@
     "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": "1. Added by DY. emp_x_sss except FAFMIP experiments. 2. Post-processing: (1) unit conversion (*0.001)."
   },
   "vsfcorr_tavg-u-hxy-sea": {
@@ -2256,7 +2144,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "zeros except for the FAFMIP experiments, DY",
     "CCCma comment": "zeros except FAFMIP."
   },
   "vsfevap_tavg-u-hxy-sea": {
@@ -2276,7 +2163,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, DY",
     "CCCma comment": ""
   },
   "vsfpr_tavg-u-hxy-sea": {
@@ -2296,7 +2182,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, DY",
     "CCCma comment": ""
   },
   "vsfriver_tavg-u-hxy-sea": {
@@ -2316,7 +2201,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, DY",
     "CCCma comment": ""
   },
   "vsfsit_tavg-u-hxy-sea": {
@@ -2336,7 +2220,6 @@
     "CCCma hist file": "1m_ grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY (set key_diaar5)."
   },
   "wdir_tavg-u-hxy-sea": {
@@ -2356,7 +2239,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "wdirswell_tavg-u-hxy-sea": {
@@ -2376,7 +2258,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "wdirwindsea_tavg-u-hxy-sea": {
@@ -2396,7 +2277,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "wfcorr_tavg-u-hxy-sea": {
@@ -2416,7 +2296,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "zeros except for faf-all & faf-water, DY",
     "CCCma comment": "zeros except for faf-all & faf-water"
   },
   "wfo_tavg-u-hxy-sea": {
@@ -2436,7 +2315,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": "1. sowaflup except for FAFMIP experiments. 2. Post-processing: (1) sum of sowaflup & wfcorr if FAFMIP experiments; (2) sign change."
   },
   "wmo_tavg-ol-hxy-sea": {
@@ -2456,7 +2334,6 @@
     "CCCma hist file": "1m_grid_w_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": " 1. Added the parameterized portion by DY (set key_traldf_eiv, key_diaeiv and lk_diaar5). 2. Post-processing: (1) sum of w_masstr and weiv_masstr."
   },
   "wo_tavg-ol-hxy-sea": {
@@ -2476,7 +2353,6 @@
     "CCCma hist file": "1m_grid_w",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": ""
   },
   "wpdir_tavg-u-hxy-sea": {
@@ -2496,7 +2372,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "wpdirswell_tavg-u-hxy-sea": {
@@ -2516,7 +2391,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "wpdirwindsea_tavg-u-hxy-sea": {
@@ -2536,7 +2410,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "wpp_tavg-u-hxy-sea": {
@@ -2556,7 +2429,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "wppswell_tavg-u-hxy-sea": {
@@ -2576,7 +2448,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "wppwindsea_tavg-u-hxy-sea": {
@@ -2596,7 +2467,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "zos_tavg-u-hxy-sea": {
@@ -2616,7 +2486,6 @@
     "CCCma hist file": " 1m_grid_t (sossheig) 1m_scalar (sshtot) ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": " 1. Consistency between the document and nemo code checked by DY (The CMIP6 requires zero global mean). 2. Post-processing: (1) sossheig - sshtot. "
   },
   "zossq_tavg-u-hxy-sea": {
@@ -2636,7 +2505,6 @@
     "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": "1. Added by DY based on the document as (sshn(:,:) - (zvolssh / area_tot)) ** 2. "
   },
   "zostoga_tavg-u-hm-sea": {
@@ -2656,7 +2524,6 @@
     "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": " 1. Consistency between the document and nemo code checked by DY. 2. Post-processing: relative to rc3.1-pictrl multi-year mean value over 5201-6151."
   }
 }

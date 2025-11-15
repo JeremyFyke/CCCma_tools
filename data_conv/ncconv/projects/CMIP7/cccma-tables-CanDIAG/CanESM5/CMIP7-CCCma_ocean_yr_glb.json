@@ -16,7 +16,6 @@
     "CCCma hist file": " N/A for orca1 ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A for ORCA1, DY",
     "CCCma comment": " "
   },
   "difmxylo_tavg-ol-hxy-sea": {
@@ -36,7 +35,6 @@
     "CCCma hist file": " ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, DY",
     "CCCma comment": " "
   },
   "diftrblo_tavg-ol-hxy-sea": {
@@ -56,7 +54,6 @@
     "CCCma hist file": "1m_grid_w ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": "1. key_traldf_eiv and key_traldf_c2d. 2. Post-processing: (1) 1m->1y; (2) 2D->3D."
   },
   "diftrelo_tavg-ol-hxy-sea": {
@@ -76,7 +73,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "See Oclim, DY",
     "CCCma comment": " see ln_traldf_iso? "
   },
   "difvho_tavg-ol-hxy-sea": {
@@ -96,7 +92,6 @@
     "CCCma hist file": "1m_grid_w_ar6 ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": "1. Post-processing: 1m -> 1y "
   },
   "difvso_tavg-ol-hxy-sea": {
@@ -116,7 +111,6 @@
     "CCCma hist file": "1m_grid_w_ar6 ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": "1. Post-processing: 1m -> 1y "
   },
   "dispkexyfo_tavg-u-hxy-sea": {
@@ -136,7 +130,6 @@
     "CCCma hist file": " ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, DY",
     "CCCma comment": " "
   },
   "ocontempdiff_tavg-ol-hxy-sea": {
@@ -156,7 +149,6 @@
     "CCCma hist file": " N/A ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, DY",
     "CCCma comment": " "
   },
   "ocontempmint_tavg-u-hxy-sea": {
@@ -176,7 +168,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, DY",
     "CCCma comment": ""
   },
   "ocontemppadvect_tavg-ol-hxy-sea": {
@@ -196,7 +187,6 @@
     "CCCma hist file": " N/A ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, DY",
     "CCCma comment": " "
   },
   "ocontemppmdiff_tavg-ol-hxy-sea": {
@@ -216,7 +206,6 @@
     "CCCma hist file": " N/A ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, DY",
     "CCCma comment": " "
   },
   "ocontemppsmadvect_tavg-ol-hxy-sea": {
@@ -236,7 +225,6 @@
     "CCCma hist file": " N/A ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, DY",
     "CCCma comment": " "
   },
   "ocontemprmadvect_tavg-ol-hxy-sea": {
@@ -256,7 +244,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, DY",
     "CCCma comment": ""
   },
   "ocontemptend_tavg-ol-hxy-sea": {
@@ -276,7 +263,6 @@
     "CCCma hist file": " N/A ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, DY",
     "CCCma comment": " "
   },
   "opottempdiff_tavg-ol-hxy-sea": {
@@ -296,7 +282,6 @@
     "CCCma hist file": "1y_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) unit conversion ( * (rhozero * cpocean * e3t ) ); (2) archive rhozero & cpocean in the same file."
   },
   "opottempmint_tavg-u-hxy-sea": {
@@ -316,7 +301,6 @@
     "CCCma hist file": "1m_grid_t_ar6 ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": "1. Added by DY. 2. Post-processing: 1m -> 1y"
   },
   "opottemppadvect_tavg-ol-hxy-sea": {
@@ -336,7 +320,6 @@
     "CCCma hist file": "1y_grid_t_ar6 ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (unit conversion ( * (rhozero * cpocean * e3t ) ); (2) archive rhozero & cpocean in the same file."
   },
   "opottemppmdiff_tavg-ol-hxy-sea": {
@@ -356,7 +339,6 @@
     "CCCma hist file": "1y_grid_t_ar6 ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) ttrd_ldf + ttrd_zdf - ttrd_zdfp; (2) unit conversion ( * (rhozero * cpocean * e3t ) ); (3) archive rhozero & cpocean in the same file."
   },
   "opottemppsmadvect_tavg-ol-hxy-sea": {
@@ -376,7 +358,6 @@
     "CCCma hist file": "N/A ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, DY",
     "CCCma comment": ""
   },
   "opottemprmadvect_tavg-ol-hxy-sea": {
@@ -396,7 +377,6 @@
     "CCCma hist file": "1y_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": "1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) ttrd_xad + ttrd_yad + ttrd_zad; (2) unit conversion ( * (rhozero * cpocean * e3t ) ); (3) archive rhozero & cpocean in the same file."
   },
   "opottemptend_tavg-ol-hxy-sea": {
@@ -416,7 +396,6 @@
     "CCCma hist file": "1y_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": "1. Added by DY in offline computation routines for CanESM5; Implemented by DY in xnemo for nemo-only. 2. Post-processing: archive rhozero & cpocean in the same file."
   },
   "osaltdiff_tavg-ol-hxy-sea": {
@@ -436,7 +415,6 @@
     "CCCma hist file": "1y_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) unit conversion ( 1.e-3 * rhozero * e3t ); (2) archive rhozero in the same file."
   },
   "osaltpadvect_tavg-ol-hxy-sea": {
@@ -456,7 +434,6 @@
     "CCCma hist file": "1y_grid_t_ar6 ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) unit conversion ( 1.e-3 * rhozero * e3t ); (2) archive rhozero in the same file."
   },
   "osaltpmdiff_tavg-ol-hxy-sea": {
@@ -476,7 +453,6 @@
     "CCCma hist file": "1y_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) strd_ldf + strd_zdf - strd_zdfp; (2) unit conversion ( * 1.e-3 * rhozero * e3t ); (3) archive rhozero in the same file."
   },
   "osaltpsmadvect_tavg-ol-hxy-sea": {
@@ -496,7 +472,6 @@
     "CCCma hist file": "N/A ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, DY",
     "CCCma comment": " "
   },
   "osaltrmadvect_tavg-ol-hxy-sea": {
@@ -516,7 +491,6 @@
     "CCCma hist file": "1y_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": "1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) strd_xad + strd_yad + strd_zad; (2) unit conversion ( * 1.e-3 * rhozero * e3t ); (3) archive rhozero in the same file."
   },
   "osalttend_tavg-ol-hxy-sea": {
@@ -536,7 +510,6 @@
     "CCCma hist file": "1y_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY; OS",
     "CCCma comment": "1. Added by DY in offline computation routines for CanESM5; Implemented by DY in xnemo for nemo-only. 2. Post-processing; (1) archive rhozero in the same file."
   },
   "rsdoabsorb_tavg-ol-hxy-sea": {
@@ -556,7 +529,6 @@
     "CCCma hist file": "1y_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": "1. Added by DY."
   },
   "somint_tavg-u-hxy-sea": {
@@ -576,7 +548,6 @@
     "CCCma hist file": "1m_grid_t_ar6 ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": "1. Added by DY. 2. Post-processing: 1m-> 1y"
   },
   "tnkebto_tavg-u-hxy-sea": {
@@ -596,7 +567,6 @@
     "CCCma hist file": " ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, DY",
     "CCCma comment": " "
   },
   "tnpeo_tavg-u-hxy-sea": {
@@ -616,7 +586,6 @@
     "CCCma hist file": " ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Do not provide, DY",
     "CCCma comment": " "
   },
   "volcello_tavg-ol-hxy-sea": {
@@ -636,7 +605,6 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "See Ofx, DY.",
     "CCCma comment": ""
   },
   "zfullo_tavg-ol-hxy-sea": {
@@ -656,7 +624,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Vivek has no idea what this variable means.",
     "CCCma comment": ""
   }
 }
