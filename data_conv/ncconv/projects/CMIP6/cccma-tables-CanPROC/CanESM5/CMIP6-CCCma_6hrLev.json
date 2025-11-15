@@ -1,0 +1,34 @@
+{
+  "bs550aer": {
+    "CCCma TS var name": "bs550aer",
+    "CCCma diag file": "6hrPt"
+  },
+  "ec550aer": {
+    "CCCma TS var name": "ec550aer",
+    "CCCma diag file": "6hrPt"
+  },
+  "hus": {
+    "CCCma TS var name": "hus",
+    "CCCma diag file": "6hrPt"
+  },
+  "pfull": {
+    "CCCma TS var name": "pfull",
+    "CCCma diag file": "6hrPt"
+  },
+  "ps": {
+    "CCCma TS var name": "ps",
+    "CCCma diag file": "6hrPt"
+  },
+  "ta": {
+    "CCCma TS var name": "ta",
+    "CCCma diag file": "6hrPt"
+  },
+  "ua": {
+    "CCCma TS var name": "ua",
+    "CCCma diag file": "6hrPt"
+  },
+  "va": {
+    "CCCma TS var name": "va",
+    "CCCma diag file": "6hrPt"
+  }
+}

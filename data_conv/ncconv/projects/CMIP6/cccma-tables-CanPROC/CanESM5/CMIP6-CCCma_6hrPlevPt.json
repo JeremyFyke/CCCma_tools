@@ -1,0 +1,150 @@
+{
+  "cldicemxrat27": {
+    "CCCma TS var name": "cldicemxrat27",
+    "CCCma diag file": "6hrPt"
+  },
+  "cldwatmxrat27": {
+    "CCCma TS var name": "cldwatmxrat27",
+    "CCCma diag file": "6hrPt"
+  },
+  "dtauc": {
+    "CCCma TS var name": "dtauc",
+    "CCCma diag file": "6hrPt"
+  },
+  "dtaus": {
+    "CCCma TS var name": "dtaus",
+    "CCCma diag file": "6hrPt"
+  },
+  "grplmxrat27": {
+    "CCCma TS var name": "grplmxrat27",
+    "CCCma diag file": "6hrPt"
+  },
+  "hus27": {
+    "CCCma TS var name": "hus27",
+    "CCCma diag file": "6hrPt"
+  },
+  "hus7h": {
+    "CCCma TS var name": "hus7h",
+    "CCCma diag file": "6hrPt"
+  },
+  "huss": {
+    "CCCma TS var name": "huss",
+    "CCCma diag file": "6hrPt"
+  },
+  "lwsffluxaero": {
+    "CCCma TS var name": "lwsffluxaero",
+    "CCCma diag file": "6hrPt"
+  },
+  "lwtoafluxaerocs": {
+    "CCCma TS var name": "lwtoafluxaerocs",
+    "CCCma diag file": "6hrPt"
+  },
+  "mrsol": {
+    "CCCma TS var name": "mrsol",
+    "CCCma diag file": "6hrPt"
+  },
+  "mrsos": {
+    "CCCma TS var name": "mrsos",
+    "CCCma diag file": "6hrPt"
+  },
+  "psl": {
+    "CCCma TS var name": "psl",
+    "CCCma diag file": "6hrPt"
+  },
+  "rainmxrat27": {
+    "CCCma TS var name": "rainmxrat27",
+    "CCCma diag file": "6hrPt"
+  },
+  "rv850": {
+    "CCCma TS var name": "rv850",
+    "CCCma diag file": "6hrPt"
+  },
+  "sfcWind": {
+    "CCCma TS var name": "sfcWind",
+    "CCCma diag file": "6hrPt"
+  },
+  "snowmxrat27": {
+    "CCCma TS var name": "snowmxrat27",
+    "CCCma diag file": "6hrPt"
+  },
+  "snw": {
+    "CCCma TS var name": "snw",
+    "CCCma diag file": "6hrPt"
+  },
+  "swsffluxaero": {
+    "CCCma TS var name": "swsffluxaero",
+    "CCCma diag file": "6hrPt"
+  },
+  "swtoafluxaerocs": {
+    "CCCma TS var name": "swtoafluxaerocs",
+    "CCCma diag file": "6hrPt"
+  },
+  "ta": {
+    "CCCma TS var name": "ta",
+    "CCCma diag file": "6hrPt"
+  },
+  "ta27": {
+    "CCCma TS var name": "ta27",
+    "CCCma diag file": "6hrPt"
+  },
+  "ta7h": {
+    "CCCma TS var name": "ta7h",
+    "CCCma diag file": "6hrPt"
+  },
+  "tas": {
+    "CCCma TS var name": "tas",
+    "CCCma diag file": "6hrPt"
+  },
+  "ts": {
+    "CCCma TS var name": "ts",
+    "CCCma diag file": "6hrPt"
+  },
+  "tsl": {
+    "CCCma TS var name": "tsl",
+    "CCCma diag file": "6hrPt"
+  },
+  "ua": {
+    "CCCma TS var name": "ua",
+    "CCCma diag file": "6hrPt"
+  },
+  "ua7h": {
+    "CCCma TS var name": "ua7h",
+    "CCCma diag file": "6hrPt"
+  },
+  "uas": {
+    "CCCma TS var name": "uas",
+    "CCCma diag file": "6hrPt"
+  },
+  "va": {
+    "CCCma TS var name": "va",
+    "CCCma diag file": "6hrPt"
+  },
+  "va7h": {
+    "CCCma TS var name": "va7h",
+    "CCCma diag file": "6hrPt"
+  },
+  "vas": {
+    "CCCma TS var name": "vas",
+    "CCCma diag file": "6hrPt"
+  },
+  "vortmean": {
+    "CCCma TS var name": "vortmean",
+    "CCCma diag file": "6hrPt"
+  },
+  "wbptemp7h": {
+    "CCCma TS var name": "wbptemp7h",
+    "CCCma diag file": "6hrPt"
+  },
+  "zg27": {
+    "CCCma TS var name": "zg27",
+    "CCCma diag file": "6hrPt"
+  },
+  "zg500": {
+    "CCCma TS var name": "zg500",
+    "CCCma diag file": "6hrPt"
+  },
+  "zg7h": {
+    "CCCma TS var name": "zg7h",
+    "CCCma diag file": "6hrPt"
+  }
+}

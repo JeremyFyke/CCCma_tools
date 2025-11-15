@@ -1,0 +1,1326 @@
+{
+  "c13Land": {
+    "CCCma TS var name": "c13Land",
+    "CCCma diag file": "mon"
+  },
+  "c13Litter": {
+    "CCCma TS var name": "c13Litter",
+    "CCCma diag file": "mon"
+  },
+  "c13Soil": {
+    "CCCma TS var name": "c13Soil",
+    "CCCma diag file": "mon"
+  },
+  "c13Veg": {
+    "CCCma TS var name": "c13Veg",
+    "CCCma diag file": "mon"
+  },
+  "c14Land": {
+    "CCCma TS var name": "c14Land",
+    "CCCma diag file": "mon"
+  },
+  "c14Litter": {
+    "CCCma TS var name": "c14Litter",
+    "CCCma diag file": "mon"
+  },
+  "c14Soil": {
+    "CCCma TS var name": "c14Soil",
+    "CCCma diag file": "mon"
+  },
+  "c14Veg": {
+    "CCCma TS var name": "c14Veg",
+    "CCCma diag file": "mon"
+  },
+  "cLand": {
+    "CCCma TS var name": "cLand",
+    "CCCma diag file": "mon"
+  },
+  "cLitterCwd": {
+    "CCCma TS var name": "cLitterCwd",
+    "CCCma diag file": "mon"
+  },
+  "cLitterGrass": {
+    "CCCma TS var name": "cLitterGrass",
+    "CCCma diag file": "mon"
+  },
+  "cLitterShrub": {
+    "CCCma TS var name": "cLitterShrub",
+    "CCCma diag file": "mon"
+  },
+  "cLitterSubSurf": {
+    "CCCma TS var name": "cLitterSubSurf",
+    "CCCma diag file": "mon"
+  },
+  "cLitterSurf": {
+    "CCCma TS var name": "cLitterSurf",
+    "CCCma diag file": "mon"
+  },
+  "cLitterTree": {
+    "CCCma TS var name": "cLitterTree",
+    "CCCma diag file": "mon"
+  },
+  "cMisc": {
+    "CCCma TS var name": "cMisc",
+    "CCCma diag file": "mon"
+  },
+  "cOther": {
+    "CCCma TS var name": "cOther",
+    "CCCma diag file": "mon"
+  },
+  "cSoil": {
+    "CCCma TS var name": "cSoil",
+    "CCCma diag file": "mon"
+  },
+  "cSoilAbove1m": {
+    "CCCma TS var name": "cSoilAbove1m",
+    "CCCma diag file": "mon"
+  },
+  "cSoilGrass": {
+    "CCCma TS var name": "cSoilGrass",
+    "CCCma diag file": "mon"
+  },
+  "cSoilLevels": {
+    "CCCma TS var name": "cSoilLevels",
+    "CCCma diag file": "mon"
+  },
+  "cSoilPools": {
+    "CCCma TS var name": "cSoilPools",
+    "CCCma diag file": "mon"
+  },
+  "cSoilShrub": {
+    "CCCma TS var name": "cSoilShrub",
+    "CCCma diag file": "mon"
+  },
+  "cSoilTree": {
+    "CCCma TS var name": "cSoilTree",
+    "CCCma diag file": "mon"
+  },
+  "cStem": {
+    "CCCma TS var name": "cStem",
+    "CCCma diag file": "mon"
+  },
+  "cTotFireLut": {
+    "CCCma TS var name": "cTotFireLut",
+    "CCCma diag file": "mon"
+  },
+  "cVegGrass": {
+    "CCCma TS var name": "cVegGrass",
+    "CCCma diag file": "mon"
+  },
+  "cVegShrub": {
+    "CCCma TS var name": "cVegShrub",
+    "CCCma diag file": "mon"
+  },
+  "cVegTree": {
+    "CCCma TS var name": "cVegTree",
+    "CCCma diag file": "mon"
+  },
+  "cWood": {
+    "CCCma TS var name": "cWood",
+    "CCCma diag file": "mon"
+  },
+  "cfadDbze94": {
+    "CCCma TS var name": "cfadDbze94",
+    "CCCma diag file": "mon"
+  },
+  "cfadLidarsr532": {
+    "CCCma TS var name": "cfadLidarsr532",
+    "CCCma diag file": "mon"
+  },
+  "clcalipsoice": {
+    "CCCma TS var name": "clcalipsoice",
+    "CCCma diag file": "mon"
+  },
+  "clcalipsoliq": {
+    "CCCma TS var name": "clcalipsoliq",
+    "CCCma diag file": "mon"
+  },
+  "cldicemxrat27": {
+    "CCCma TS var name": "cldicemxrat27",
+    "CCCma diag file": "mon"
+  },
+  "cldnci": {
+    "CCCma TS var name": "cldnci",
+    "CCCma diag file": "mon"
+  },
+  "cldncl": {
+    "CCCma TS var name": "cldncl",
+    "CCCma diag file": "mon"
+  },
+  "cldnvi": {
+    "CCCma TS var name": "cldnvi",
+    "CCCma diag file": "mon"
+  },
+  "cldwatmxrat27": {
+    "CCCma TS var name": "cldwatmxrat27",
+    "CCCma diag file": "mon"
+  },
+  "climodis": {
+    "CCCma TS var name": "climodis",
+    "CCCma diag file": "mon"
+  },
+  "clmisr": {
+    "CCCma TS var name": "clmisr",
+    "CCCma diag file": "mon"
+  },
+  "cltmodis": {
+    "CCCma TS var name": "cltmodis",
+    "CCCma diag file": "mon"
+  },
+  "clwmodis": {
+    "CCCma TS var name": "clwmodis",
+    "CCCma diag file": "mon"
+  },
+  "clwvic": {
+    "CCCma TS var name": "clwvic",
+    "CCCma diag file": "mon"
+  },
+  "co23D": {
+    "CCCma TS var name": "co23D",
+    "CCCma diag file": "mon"
+  },
+  "co2s": {
+    "CCCma TS var name": "co2s",
+    "CCCma diag file": "mon"
+  },
+  "columnmassflux": {
+    "CCCma TS var name": "columnmassflux",
+    "CCCma diag file": "mon"
+  },
+  "conccmcn": {
+    "CCCma TS var name": "conccmcn",
+    "CCCma diag file": "mon"
+  },
+  "conccn": {
+    "CCCma TS var name": "conccn",
+    "CCCma diag file": "mon"
+  },
+  "concdust": {
+    "CCCma TS var name": "concdust",
+    "CCCma diag file": "mon"
+  },
+  "concnmcn": {
+    "CCCma TS var name": "concnmcn",
+    "CCCma diag file": "mon"
+  },
+  "cropFracC3": {
+    "CCCma TS var name": "cropFracC3",
+    "CCCma diag file": "mon"
+  },
+  "cropFracC4": {
+    "CCCma TS var name": "cropFracC4",
+    "CCCma diag file": "mon"
+  },
+  "depdust": {
+    "CCCma TS var name": "depdust",
+    "CCCma diag file": "mon"
+  },
+  "diabdrag": {
+    "CCCma TS var name": "diabdrag",
+    "CCCma diag file": "mon"
+  },
+  "dissi14c": {
+    "CCCma TS var name": "dissi14c",
+    "CCCma diag file": "mon"
+  },
+  "ec550aer": {
+    "CCCma TS var name": "ec550aer",
+    "CCCma diag file": "mon"
+  },
+  "evspsblpot": {
+    "CCCma TS var name": "evspsblpot",
+    "CCCma diag file": "mon"
+  },
+  "exparag": {
+    "CCCma TS var name": "exparag",
+    "CCCma diag file": "mon"
+  },
+  "expcalc": {
+    "CCCma TS var name": "expcalc",
+    "CCCma diag file": "mon"
+  },
+  "expfe": {
+    "CCCma TS var name": "expfe",
+    "CCCma diag file": "mon"
+  },
+  "expn": {
+    "CCCma TS var name": "expn",
+    "CCCma diag file": "mon"
+  },
+  "expp": {
+    "CCCma TS var name": "expp",
+    "CCCma diag file": "mon"
+  },
+  "expsi": {
+    "CCCma TS var name": "expsi",
+    "CCCma diag file": "mon"
+  },
+  "fAnthDisturb": {
+    "CCCma TS var name": "fAnthDisturb",
+    "CCCma diag file": "mon"
+  },
+  "fBNF": {
+    "CCCma TS var name": "fBNF",
+    "CCCma diag file": "mon"
+  },
+  "fCLandToOcean": {
+    "CCCma TS var name": "fCLandToOcean",
+    "CCCma diag file": "mon"
+  },
+  "fDeforestToAtmos": {
+    "CCCma TS var name": "fDeforestToAtmos",
+    "CCCma diag file": "mon"
+  },
+  "fDeforestToProduct": {
+    "CCCma TS var name": "fDeforestToProduct",
+    "CCCma diag file": "mon"
+  },
+  "fFireAll": {
+    "CCCma TS var name": "fFireAll",
+    "CCCma diag file": "mon"
+  },
+  "fFireNat": {
+    "CCCma TS var name": "fFireNat",
+    "CCCma diag file": "mon"
+  },
+  "fHarvestToAtmos": {
+    "CCCma TS var name": "fHarvestToAtmos",
+    "CCCma diag file": "mon"
+  },
+  "fHarvestToProduct": {
+    "CCCma TS var name": "fHarvestToProduct",
+    "CCCma diag file": "mon"
+  },
+  "fLitterFire": {
+    "CCCma TS var name": "fLitterFire",
+    "CCCma diag file": "mon"
+  },
+  "fLuc": {
+    "CCCma TS var name": "fLuc",
+    "CCCma diag file": "mon"
+  },
+  "fLulccAtmLut": {
+    "CCCma TS var name": "fLulccAtmLut",
+    "CCCma diag file": "mon"
+  },
+  "fLulccProductLut": {
+    "CCCma TS var name": "fLulccProductLut",
+    "CCCma diag file": "mon"
+  },
+  "fLulccResidueLut": {
+    "CCCma TS var name": "fLulccResidueLut",
+    "CCCma diag file": "mon"
+  },
+  "fN2O": {
+    "CCCma TS var name": "fN2O",
+    "CCCma diag file": "mon"
+  },
+  "fNAnthDisturb": {
+    "CCCma TS var name": "fNAnthDisturb",
+    "CCCma diag file": "mon"
+  },
+  "fNLandToOcean": {
+    "CCCma TS var name": "fNLandToOcean",
+    "CCCma diag file": "mon"
+  },
+  "fNLitterSoil": {
+    "CCCma TS var name": "fNLitterSoil",
+    "CCCma diag file": "mon"
+  },
+  "fNOx": {
+    "CCCma TS var name": "fNOx",
+    "CCCma diag file": "mon"
+  },
+  "fNProduct": {
+    "CCCma TS var name": "fNProduct",
+    "CCCma diag file": "mon"
+  },
+  "fNVegLitter": {
+    "CCCma TS var name": "fNVegLitter",
+    "CCCma diag file": "mon"
+  },
+  "fNVegSoil": {
+    "CCCma TS var name": "fNVegSoil",
+    "CCCma diag file": "mon"
+  },
+  "fNdep": {
+    "CCCma TS var name": "fNdep",
+    "CCCma diag file": "mon"
+  },
+  "fNfert": {
+    "CCCma TS var name": "fNfert",
+    "CCCma diag file": "mon"
+  },
+  "fNgas": {
+    "CCCma TS var name": "fNgas",
+    "CCCma diag file": "mon"
+  },
+  "fNgasFire": {
+    "CCCma TS var name": "fNgasFire",
+    "CCCma diag file": "mon"
+  },
+  "fNgasNonFire": {
+    "CCCma TS var name": "fNgasNonFire",
+    "CCCma diag file": "mon"
+  },
+  "fNleach": {
+    "CCCma TS var name": "fNleach",
+    "CCCma diag file": "mon"
+  },
+  "fNloss": {
+    "CCCma TS var name": "fNloss",
+    "CCCma diag file": "mon"
+  },
+  "fNnetmin": {
+    "CCCma TS var name": "fNnetmin",
+    "CCCma diag file": "mon"
+  },
+  "fNup": {
+    "CCCma TS var name": "fNup",
+    "CCCma diag file": "mon"
+  },
+  "fProductDecomp": {
+    "CCCma TS var name": "fProductDecomp",
+    "CCCma diag file": "mon"
+  },
+  "fProductDecompLut": {
+    "CCCma TS var name": "fProductDecompLut",
+    "CCCma diag file": "mon"
+  },
+  "fVegFire": {
+    "CCCma TS var name": "fVegFire",
+    "CCCma diag file": "mon"
+  },
+  "fVegLitterMortality": {
+    "CCCma TS var name": "fVegLitterMortality",
+    "CCCma diag file": "mon"
+  },
+  "fVegLitterSenescence": {
+    "CCCma TS var name": "fVegLitterSenescence",
+    "CCCma diag file": "mon"
+  },
+  "fVegSoilMortality": {
+    "CCCma TS var name": "fVegSoilMortality",
+    "CCCma diag file": "mon"
+  },
+  "fVegSoilSenescence": {
+    "CCCma TS var name": "fVegSoilSenescence",
+    "CCCma diag file": "mon"
+  },
+  "fahLut": {
+    "CCCma TS var name": "fahLut",
+    "CCCma diag file": "mon"
+  },
+  "fg14co2": {
+    "CCCma TS var name": "fg14co2",
+    "CCCma diag file": "mon"
+  },
+  "flandice": {
+    "CCCma TS var name": "flandice",
+    "CCCma diag file": "mon"
+  },
+  "flashrate": {
+    "CCCma TS var name": "flashrate",
+    "CCCma diag file": "mon"
+  },
+  "fracLut": {
+    "CCCma TS var name": "fracLut",
+    "CCCma diag file": "mon"
+  },
+  "gppGrass": {
+    "CCCma TS var name": "gppGrass",
+    "CCCma diag file": "mon"
+  },
+  "gppLut": {
+    "CCCma TS var name": "gppLut",
+    "CCCma diag file": "mon"
+  },
+  "gppShrub": {
+    "CCCma TS var name": "gppShrub",
+    "CCCma diag file": "mon"
+  },
+  "gppTree": {
+    "CCCma TS var name": "gppTree",
+    "CCCma diag file": "mon"
+  },
+  "gppc13": {
+    "CCCma TS var name": "gppc13",
+    "CCCma diag file": "mon"
+  },
+  "gppc14": {
+    "CCCma TS var name": "gppc14",
+    "CCCma diag file": "mon"
+  },
+  "grassFracC3": {
+    "CCCma TS var name": "grassFracC3",
+    "CCCma diag file": "mon"
+  },
+  "grassFracC4": {
+    "CCCma TS var name": "grassFracC4",
+    "CCCma diag file": "mon"
+  },
+  "grplmxrat27": {
+    "CCCma TS var name": "grplmxrat27",
+    "CCCma diag file": "mon"
+  },
+  "hflsLut": {
+    "CCCma TS var name": "hflsLut",
+    "CCCma diag file": "mon"
+  },
+  "hfssLut": {
+    "CCCma TS var name": "hfssLut",
+    "CCCma diag file": "mon"
+  },
+  "hursminCrop": {
+    "CCCma TS var name": "hursminCrop",
+    "CCCma diag file": "mon"
+  },
+  "hus": {
+    "CCCma TS var name": "hus",
+    "CCCma diag file": "mon"
+  },
+  "hus27": {
+    "CCCma TS var name": "hus27",
+    "CCCma diag file": "mon"
+  },
+  "hussLut": {
+    "CCCma TS var name": "hussLut",
+    "CCCma diag file": "mon"
+  },
+  "intuadse": {
+    "CCCma TS var name": "intuadse",
+    "CCCma diag file": "mon"
+  },
+  "intuaw": {
+    "CCCma TS var name": "intuaw",
+    "CCCma diag file": "mon"
+  },
+  "intvadse": {
+    "CCCma TS var name": "intvadse",
+    "CCCma diag file": "mon"
+  },
+  "intvaw": {
+    "CCCma TS var name": "intvaw",
+    "CCCma diag file": "mon"
+  },
+  "irrLut": {
+    "CCCma TS var name": "irrLut",
+    "CCCma diag file": "mon"
+  },
+  "jpdftaureicemodis": {
+    "CCCma TS var name": "jpdftaureicemodis",
+    "CCCma diag file": "mon"
+  },
+  "jpdftaureliqmodis": {
+    "CCCma TS var name": "jpdftaureliqmodis",
+    "CCCma diag file": "mon"
+  },
+  "laiLut": {
+    "CCCma TS var name": "laiLut",
+    "CCCma diag file": "mon"
+  },
+  "loaddust": {
+    "CCCma TS var name": "loaddust",
+    "CCCma diag file": "mon"
+  },
+  "loadso4": {
+    "CCCma TS var name": "loadso4",
+    "CCCma diag file": "mon"
+  },
+  "loadss": {
+    "CCCma TS var name": "loadss",
+    "CCCma diag file": "mon"
+  },
+  "lwsrfasdust": {
+    "CCCma TS var name": "lwsrfasdust",
+    "CCCma diag file": "mon"
+  },
+  "lwsrfcsdust": {
+    "CCCma TS var name": "lwsrfcsdust",
+    "CCCma diag file": "mon"
+  },
+  "lwtoaasdust": {
+    "CCCma TS var name": "lwtoaasdust",
+    "CCCma diag file": "mon"
+  },
+  "lwtoacsaer": {
+    "CCCma TS var name": "lwtoacsaer",
+    "CCCma diag file": "mon"
+  },
+  "lwtoacsdust": {
+    "CCCma TS var name": "lwtoacsdust",
+    "CCCma diag file": "mon"
+  },
+  "md": {
+    "CCCma TS var name": "md",
+    "CCCma diag file": "mon"
+  },
+  "mmrno3": {
+    "CCCma TS var name": "mmrno3",
+    "CCCma diag file": "mon"
+  },
+  "mrlso": {
+    "CCCma TS var name": "mrlso",
+    "CCCma diag file": "mon"
+  },
+  "mrroLut": {
+    "CCCma TS var name": "mrroLut",
+    "CCCma diag file": "mon"
+  },
+  "mrsfl": {
+    "CCCma TS var name": "mrsfl",
+    "CCCma diag file": "mon"
+  },
+  "mrsll": {
+    "CCCma TS var name": "mrsll",
+    "CCCma diag file": "mon"
+  },
+  "mrsoLut": {
+    "CCCma TS var name": "mrsoLut",
+    "CCCma diag file": "mon"
+  },
+  "mrsol": {
+    "CCCma TS var name": "mrsol",
+    "CCCma diag file": "mon"
+  },
+  "mrsosLut": {
+    "CCCma TS var name": "mrsosLut",
+    "CCCma diag file": "mon"
+  },
+  "mrtws": {
+    "CCCma TS var name": "mrtws",
+    "CCCma diag file": "mon"
+  },
+  "nLand": {
+    "CCCma TS var name": "nLand",
+    "CCCma diag file": "mon"
+  },
+  "nLeaf": {
+    "CCCma TS var name": "nLeaf",
+    "CCCma diag file": "mon"
+  },
+  "nLitter": {
+    "CCCma TS var name": "nLitter",
+    "CCCma diag file": "mon"
+  },
+  "nLitterCwd": {
+    "CCCma TS var name": "nLitterCwd",
+    "CCCma diag file": "mon"
+  },
+  "nLitterSubSurf": {
+    "CCCma TS var name": "nLitterSubSurf",
+    "CCCma diag file": "mon"
+  },
+  "nLitterSurf": {
+    "CCCma TS var name": "nLitterSurf",
+    "CCCma diag file": "mon"
+  },
+  "nMineral": {
+    "CCCma TS var name": "nMineral",
+    "CCCma diag file": "mon"
+  },
+  "nMineralNH4": {
+    "CCCma TS var name": "nMineralNH4",
+    "CCCma diag file": "mon"
+  },
+  "nMineralNO3": {
+    "CCCma TS var name": "nMineralNO3",
+    "CCCma diag file": "mon"
+  },
+  "nOther": {
+    "CCCma TS var name": "nOther",
+    "CCCma diag file": "mon"
+  },
+  "nProduct": {
+    "CCCma TS var name": "nProduct",
+    "CCCma diag file": "mon"
+  },
+  "nRoot": {
+    "CCCma TS var name": "nRoot",
+    "CCCma diag file": "mon"
+  },
+  "nSoil": {
+    "CCCma TS var name": "nSoil",
+    "CCCma diag file": "mon"
+  },
+  "nStem": {
+    "CCCma TS var name": "nStem",
+    "CCCma diag file": "mon"
+  },
+  "nVeg": {
+    "CCCma TS var name": "nVeg",
+    "CCCma diag file": "mon"
+  },
+  "necbLut": {
+    "CCCma TS var name": "necbLut",
+    "CCCma diag file": "mon"
+  },
+  "nep": {
+    "CCCma TS var name": "nep",
+    "CCCma diag file": "mon"
+  },
+  "netAtmosLandC13Flux": {
+    "CCCma TS var name": "netAtmosLandC13Flux",
+    "CCCma diag file": "mon"
+  },
+  "netAtmosLandC14Flux": {
+    "CCCma TS var name": "netAtmosLandC14Flux",
+    "CCCma diag file": "mon"
+  },
+  "netAtmosLandCO2Flux": {
+    "CCCma TS var name": "netAtmosLandCO2Flux",
+    "CCCma diag file": "mon"
+  },
+  "nppGrass": {
+    "CCCma TS var name": "nppGrass",
+    "CCCma diag file": "mon"
+  },
+  "nppLut": {
+    "CCCma TS var name": "nppLut",
+    "CCCma diag file": "mon"
+  },
+  "nppOther": {
+    "CCCma TS var name": "nppOther",
+    "CCCma diag file": "mon"
+  },
+  "nppShrub": {
+    "CCCma TS var name": "nppShrub",
+    "CCCma diag file": "mon"
+  },
+  "nppStem": {
+    "CCCma TS var name": "nppStem",
+    "CCCma diag file": "mon"
+  },
+  "nppTree": {
+    "CCCma TS var name": "nppTree",
+    "CCCma diag file": "mon"
+  },
+  "nwdFracLut": {
+    "CCCma TS var name": "nwdFracLut",
+    "CCCma diag file": "mon"
+  },
+  "ocontempdiff": {
+    "CCCma TS var name": "ocontempdiff",
+    "CCCma diag file": "mon"
+  },
+  "ocontempmint": {
+    "CCCma TS var name": "ocontempmint",
+    "CCCma diag file": "mon"
+  },
+  "ocontemppadvect": {
+    "CCCma TS var name": "ocontemppadvect",
+    "CCCma diag file": "mon"
+  },
+  "ocontemppmdiff": {
+    "CCCma TS var name": "ocontemppmdiff",
+    "CCCma diag file": "mon"
+  },
+  "ocontemppsmadvect": {
+    "CCCma TS var name": "ocontemppsmadvect",
+    "CCCma diag file": "mon"
+  },
+  "ocontemprmadvect": {
+    "CCCma TS var name": "ocontemprmadvect",
+    "CCCma diag file": "mon"
+  },
+  "ocontemptend": {
+    "CCCma TS var name": "ocontemptend",
+    "CCCma diag file": "mon"
+  },
+  "od443dust": {
+    "CCCma TS var name": "od443dust",
+    "CCCma diag file": "mon"
+  },
+  "od550aerso": {
+    "CCCma TS var name": "od550aerso",
+    "CCCma diag file": "mon"
+  },
+  "od550so4so": {
+    "CCCma TS var name": "od550so4so",
+    "CCCma diag file": "mon"
+  },
+  "od865dust": {
+    "CCCma TS var name": "od865dust",
+    "CCCma diag file": "mon"
+  },
+  "opottempdiff": {
+    "CCCma TS var name": "opottempdiff",
+    "CCCma diag file": "mon"
+  },
+  "opottempmint": {
+    "CCCma TS var name": "opottempmint",
+    "CCCma diag file": "mon"
+  },
+  "opottemppadvect": {
+    "CCCma TS var name": "opottemppadvect",
+    "CCCma diag file": "mon"
+  },
+  "opottemppmdiff": {
+    "CCCma TS var name": "opottemppmdiff",
+    "CCCma diag file": "mon"
+  },
+  "opottemppsmadvect": {
+    "CCCma TS var name": "opottemppsmadvect",
+    "CCCma diag file": "mon"
+  },
+  "opottemprmadvect": {
+    "CCCma TS var name": "opottemprmadvect",
+    "CCCma diag file": "mon"
+  },
+  "opottemptend": {
+    "CCCma TS var name": "opottemptend",
+    "CCCma diag file": "mon"
+  },
+  "orog": {
+    "CCCma TS var name": "orog",
+    "CCCma diag file": "mon"
+  },
+  "osaltdiff": {
+    "CCCma TS var name": "osaltdiff",
+    "CCCma diag file": "mon"
+  },
+  "osaltpadvect": {
+    "CCCma TS var name": "osaltpadvect",
+    "CCCma diag file": "mon"
+  },
+  "osaltpmdiff": {
+    "CCCma TS var name": "osaltpmdiff",
+    "CCCma diag file": "mon"
+  },
+  "osaltpsmadvect": {
+    "CCCma TS var name": "osaltpsmadvect",
+    "CCCma diag file": "mon"
+  },
+  "osaltrmadvect": {
+    "CCCma TS var name": "osaltrmadvect",
+    "CCCma diag file": "mon"
+  },
+  "osalttend": {
+    "CCCma TS var name": "osalttend",
+    "CCCma diag file": "mon"
+  },
+  "pabigthetao": {
+    "CCCma TS var name": "pabigthetao",
+    "CCCma diag file": "mon"
+  },
+  "parasolRefl": {
+    "CCCma TS var name": "parasolRefl",
+    "CCCma diag file": "mon"
+  },
+  "pastureFracC3": {
+    "CCCma TS var name": "pastureFracC3",
+    "CCCma diag file": "mon"
+  },
+  "pastureFracC4": {
+    "CCCma TS var name": "pastureFracC4",
+    "CCCma diag file": "mon"
+  },
+  "pathetao": {
+    "CCCma TS var name": "pathetao",
+    "CCCma diag file": "mon"
+  },
+  "ppcalc": {
+    "CCCma TS var name": "ppcalc",
+    "CCCma diag file": "mon"
+  },
+  "ppdiat": {
+    "CCCma TS var name": "ppdiat",
+    "CCCma diag file": "mon"
+  },
+  "ppdiaz": {
+    "CCCma TS var name": "ppdiaz",
+    "CCCma diag file": "mon"
+  },
+  "ppmisc": {
+    "CCCma TS var name": "ppmisc",
+    "CCCma diag file": "mon"
+  },
+  "pppico": {
+    "CCCma TS var name": "pppico",
+    "CCCma diag file": "mon"
+  },
+  "pr17O": {
+    "CCCma TS var name": "pr17O",
+    "CCCma diag file": "mon"
+  },
+  "pr18O": {
+    "CCCma TS var name": "pr18O",
+    "CCCma diag file": "mon"
+  },
+  "pr2h": {
+    "CCCma TS var name": "pr2h",
+    "CCCma diag file": "mon"
+  },
+  "prCrop": {
+    "CCCma TS var name": "prCrop",
+    "CCCma diag file": "mon"
+  },
+  "prbigthetao": {
+    "CCCma TS var name": "prbigthetao",
+    "CCCma diag file": "mon"
+  },
+  "prhmax": {
+    "CCCma TS var name": "prhmax",
+    "CCCma diag file": "mon"
+  },
+  "prsn17O": {
+    "CCCma TS var name": "prsn17O",
+    "CCCma diag file": "mon"
+  },
+  "prsn18O": {
+    "CCCma TS var name": "prsn18O",
+    "CCCma diag file": "mon"
+  },
+  "prsn2h": {
+    "CCCma TS var name": "prsn2h",
+    "CCCma diag file": "mon"
+  },
+  "prthetao": {
+    "CCCma TS var name": "prthetao",
+    "CCCma diag file": "mon"
+  },
+  "prw17O": {
+    "CCCma TS var name": "prw17O",
+    "CCCma diag file": "mon"
+  },
+  "prw18O": {
+    "CCCma TS var name": "prw18O",
+    "CCCma diag file": "mon"
+  },
+  "prw2H": {
+    "CCCma TS var name": "prw2H",
+    "CCCma diag file": "mon"
+  },
+  "ps": {
+    "CCCma TS var name": "ps",
+    "CCCma diag file": "mon"
+  },
+  "raGrass": {
+    "CCCma TS var name": "raGrass",
+    "CCCma diag file": "mon"
+  },
+  "raLeaf": {
+    "CCCma TS var name": "raLeaf",
+    "CCCma diag file": "mon"
+  },
+  "raLut": {
+    "CCCma TS var name": "raLut",
+    "CCCma diag file": "mon"
+  },
+  "raOther": {
+    "CCCma TS var name": "raOther",
+    "CCCma diag file": "mon"
+  },
+  "raRoot": {
+    "CCCma TS var name": "raRoot",
+    "CCCma diag file": "mon"
+  },
+  "raShrub": {
+    "CCCma TS var name": "raShrub",
+    "CCCma diag file": "mon"
+  },
+  "raStem": {
+    "CCCma TS var name": "raStem",
+    "CCCma diag file": "mon"
+  },
+  "raTree": {
+    "CCCma TS var name": "raTree",
+    "CCCma diag file": "mon"
+  },
+  "rac13": {
+    "CCCma TS var name": "rac13",
+    "CCCma diag file": "mon"
+  },
+  "rac14": {
+    "CCCma TS var name": "rac14",
+    "CCCma diag file": "mon"
+  },
+  "rainmxrat27": {
+    "CCCma TS var name": "rainmxrat27",
+    "CCCma diag file": "mon"
+  },
+  "reffclic": {
+    "CCCma TS var name": "reffclic",
+    "CCCma diag file": "mon"
+  },
+  "reffclis": {
+    "CCCma TS var name": "reffclis",
+    "CCCma diag file": "mon"
+  },
+  "reffclwc": {
+    "CCCma TS var name": "reffclwc",
+    "CCCma diag file": "mon"
+  },
+  "reffclws": {
+    "CCCma TS var name": "reffclws",
+    "CCCma diag file": "mon"
+  },
+  "rhGrass": {
+    "CCCma TS var name": "rhGrass",
+    "CCCma diag file": "mon"
+  },
+  "rhLitter": {
+    "CCCma TS var name": "rhLitter",
+    "CCCma diag file": "mon"
+  },
+  "rhLut": {
+    "CCCma TS var name": "rhLut",
+    "CCCma diag file": "mon"
+  },
+  "rhShrub": {
+    "CCCma TS var name": "rhShrub",
+    "CCCma diag file": "mon"
+  },
+  "rhSoil": {
+    "CCCma TS var name": "rhSoil",
+    "CCCma diag file": "mon"
+  },
+  "rhTree": {
+    "CCCma TS var name": "rhTree",
+    "CCCma diag file": "mon"
+  },
+  "rhc13": {
+    "CCCma TS var name": "rhc13",
+    "CCCma diag file": "mon"
+  },
+  "rhc14": {
+    "CCCma TS var name": "rhc14",
+    "CCCma diag file": "mon"
+  },
+  "rls": {
+    "CCCma TS var name": "rls",
+    "CCCma diag file": "mon"
+  },
+  "rlusLut": {
+    "CCCma TS var name": "rlusLut",
+    "CCCma diag file": "mon"
+  },
+  "rsdoabsorb": {
+    "CCCma TS var name": "rsdoabsorb",
+    "CCCma diag file": "mon"
+  },
+  "rsdscsdiff": {
+    "CCCma TS var name": "rsdscsdiff",
+    "CCCma diag file": "mon"
+  },
+  "rsdsdiff": {
+    "CCCma TS var name": "rsdsdiff",
+    "CCCma diag file": "mon"
+  },
+  "rss": {
+    "CCCma TS var name": "rss",
+    "CCCma diag file": "mon"
+  },
+  "rsusLut": {
+    "CCCma TS var name": "rsusLut",
+    "CCCma diag file": "mon"
+  },
+  "sconcdust": {
+    "CCCma TS var name": "sconcdust",
+    "CCCma diag file": "mon"
+  },
+  "sconcso4": {
+    "CCCma TS var name": "sconcso4",
+    "CCCma diag file": "mon"
+  },
+  "sconcss": {
+    "CCCma TS var name": "sconcss",
+    "CCCma diag file": "mon"
+  },
+  "sedustCI": {
+    "CCCma TS var name": "sedustCI",
+    "CCCma diag file": "mon"
+  },
+  "sfcWindmax": {
+    "CCCma TS var name": "sfcWindmax",
+    "CCCma diag file": "mon"
+  },
+  "snowmxrat27": {
+    "CCCma TS var name": "snowmxrat27",
+    "CCCma diag file": "mon"
+  },
+  "somint": {
+    "CCCma TS var name": "somint",
+    "CCCma diag file": "mon"
+  },
+  "sw17O": {
+    "CCCma TS var name": "sw17O",
+    "CCCma diag file": "mon"
+  },
+  "sw18O": {
+    "CCCma TS var name": "sw18O",
+    "CCCma diag file": "mon"
+  },
+  "sw2H": {
+    "CCCma TS var name": "sw2H",
+    "CCCma diag file": "mon"
+  },
+  "sweLut": {
+    "CCCma TS var name": "sweLut",
+    "CCCma diag file": "mon"
+  },
+  "swsrfasdust": {
+    "CCCma TS var name": "swsrfasdust",
+    "CCCma diag file": "mon"
+  },
+  "swsrfcsdust": {
+    "CCCma TS var name": "swsrfcsdust",
+    "CCCma diag file": "mon"
+  },
+  "swtoaasdust": {
+    "CCCma TS var name": "swtoaasdust",
+    "CCCma diag file": "mon"
+  },
+  "swtoacsdust": {
+    "CCCma TS var name": "swtoacsdust",
+    "CCCma diag file": "mon"
+  },
+  "t2": {
+    "CCCma TS var name": "t2",
+    "CCCma diag file": "mon"
+  },
+  "t20d": {
+    "CCCma TS var name": "t20d",
+    "CCCma diag file": "mon"
+  },
+  "tSoilPools": {
+    "CCCma TS var name": "tSoilPools",
+    "CCCma diag file": "mon"
+  },
+  "ta27": {
+    "CCCma TS var name": "ta27",
+    "CCCma diag file": "mon"
+  },
+  "tasLut": {
+    "CCCma TS var name": "tasLut",
+    "CCCma diag file": "mon"
+  },
+  "tasmaxCrop": {
+    "CCCma TS var name": "tasmaxCrop",
+    "CCCma diag file": "mon"
+  },
+  "tasminCrop": {
+    "CCCma TS var name": "tasminCrop",
+    "CCCma diag file": "mon"
+  },
+  "tdps": {
+    "CCCma TS var name": "tdps",
+    "CCCma diag file": "mon"
+  },
+  "thetaot": {
+    "CCCma TS var name": "thetaot",
+    "CCCma diag file": "mon"
+  },
+  "thetaot2000": {
+    "CCCma TS var name": "thetaot2000",
+    "CCCma diag file": "mon"
+  },
+  "thetaot300": {
+    "CCCma TS var name": "thetaot300",
+    "CCCma diag file": "mon"
+  },
+  "thetaot700": {
+    "CCCma TS var name": "thetaot700",
+    "CCCma diag file": "mon"
+  },
+  "tnhuspbl": {
+    "CCCma TS var name": "tnhuspbl",
+    "CCCma diag file": "mon"
+  },
+  "tnhusscp": {
+    "CCCma TS var name": "tnhusscp",
+    "CCCma diag file": "mon"
+  },
+  "tntd": {
+    "CCCma TS var name": "tntd",
+    "CCCma diag file": "mon"
+  },
+  "tntmp27": {
+    "CCCma TS var name": "tntmp27",
+    "CCCma diag file": "mon"
+  },
+  "tntpbl": {
+    "CCCma TS var name": "tntpbl",
+    "CCCma diag file": "mon"
+  },
+  "tntrl27": {
+    "CCCma TS var name": "tntrl27",
+    "CCCma diag file": "mon"
+  },
+  "tntrlcs": {
+    "CCCma TS var name": "tntrlcs",
+    "CCCma diag file": "mon"
+  },
+  "tntrs27": {
+    "CCCma TS var name": "tntrs27",
+    "CCCma diag file": "mon"
+  },
+  "tntrscs": {
+    "CCCma TS var name": "tntrscs",
+    "CCCma diag file": "mon"
+  },
+  "tntscp": {
+    "CCCma TS var name": "tntscp",
+    "CCCma diag file": "mon"
+  },
+  "treeFracBdlDcd": {
+    "CCCma TS var name": "treeFracBdlDcd",
+    "CCCma diag file": "mon"
+  },
+  "treeFracBdlEvg": {
+    "CCCma TS var name": "treeFracBdlEvg",
+    "CCCma diag file": "mon"
+  },
+  "treeFracNdlDcd": {
+    "CCCma TS var name": "treeFracNdlDcd",
+    "CCCma diag file": "mon"
+  },
+  "treeFracNdlEvg": {
+    "CCCma TS var name": "treeFracNdlEvg",
+    "CCCma diag file": "mon"
+  },
+  "tslsiLut": {
+    "CCCma TS var name": "tslsiLut",
+    "CCCma diag file": "mon"
+  },
+  "twap": {
+    "CCCma TS var name": "twap",
+    "CCCma diag file": "mon"
+  },
+  "u2": {
+    "CCCma TS var name": "u2",
+    "CCCma diag file": "mon"
+  },
+  "ua": {
+    "CCCma TS var name": "ua",
+    "CCCma diag file": "mon"
+  },
+  "ua27": {
+    "CCCma TS var name": "ua27",
+    "CCCma diag file": "mon"
+  },
+  "uqint": {
+    "CCCma TS var name": "uqint",
+    "CCCma diag file": "mon"
+  },
+  "ut": {
+    "CCCma TS var name": "ut",
+    "CCCma diag file": "mon"
+  },
+  "utendnogw": {
+    "CCCma TS var name": "utendnogw",
+    "CCCma diag file": "mon"
+  },
+  "utendogw": {
+    "CCCma TS var name": "utendogw",
+    "CCCma diag file": "mon"
+  },
+  "uv": {
+    "CCCma TS var name": "uv",
+    "CCCma diag file": "mon"
+  },
+  "uwap": {
+    "CCCma TS var name": "uwap",
+    "CCCma diag file": "mon"
+  },
+  "v2": {
+    "CCCma TS var name": "v2",
+    "CCCma diag file": "mon"
+  },
+  "va": {
+    "CCCma TS var name": "va",
+    "CCCma diag file": "mon"
+  },
+  "va27": {
+    "CCCma TS var name": "va27",
+    "CCCma diag file": "mon"
+  },
+  "vegFrac": {
+    "CCCma TS var name": "vegFrac",
+    "CCCma diag file": "mon"
+  },
+  "vegHeight": {
+    "CCCma TS var name": "vegHeight",
+    "CCCma diag file": "mon"
+  },
+  "vegHeightCrop": {
+    "CCCma TS var name": "vegHeightCrop",
+    "CCCma diag file": "mon"
+  },
+  "vegHeightGrass": {
+    "CCCma TS var name": "vegHeightGrass",
+    "CCCma diag file": "mon"
+  },
+  "vegHeightPasture": {
+    "CCCma TS var name": "vegHeightPasture",
+    "CCCma diag file": "mon"
+  },
+  "vegHeightShrub": {
+    "CCCma TS var name": "vegHeightShrub",
+    "CCCma diag file": "mon"
+  },
+  "vegHeightTree": {
+    "CCCma TS var name": "vegHeightTree",
+    "CCCma diag file": "mon"
+  },
+  "vqint": {
+    "CCCma TS var name": "vqint",
+    "CCCma diag file": "mon"
+  },
+  "vt": {
+    "CCCma TS var name": "vt",
+    "CCCma diag file": "mon"
+  },
+  "vtendnogw": {
+    "CCCma TS var name": "vtendnogw",
+    "CCCma diag file": "mon"
+  },
+  "vtendogw": {
+    "CCCma TS var name": "vtendogw",
+    "CCCma diag file": "mon"
+  },
+  "vwap": {
+    "CCCma TS var name": "vwap",
+    "CCCma diag file": "mon"
+  },
+  "wap": {
+    "CCCma TS var name": "wap",
+    "CCCma diag file": "mon"
+  },
+  "wap2": {
+    "CCCma TS var name": "wap2",
+    "CCCma diag file": "mon"
+  },
+  "wetlandCH4": {
+    "CCCma TS var name": "wetlandCH4",
+    "CCCma diag file": "mon"
+  },
+  "wetlandCH4cons": {
+    "CCCma TS var name": "wetlandCH4cons",
+    "CCCma diag file": "mon"
+  },
+  "wetlandCH4prod": {
+    "CCCma TS var name": "wetlandCH4prod",
+    "CCCma diag file": "mon"
+  },
+  "wetlandFrac": {
+    "CCCma TS var name": "wetlandFrac",
+    "CCCma diag file": "mon"
+  },
+  "wtd": {
+    "CCCma TS var name": "wtd",
+    "CCCma diag file": "mon"
+  },
+  "xgwdparam": {
+    "CCCma TS var name": "xgwdparam",
+    "CCCma diag file": "mon"
+  },
+  "ygwdparam": {
+    "CCCma TS var name": "ygwdparam",
+    "CCCma diag file": "mon"
+  },
+  "zg27": {
+    "CCCma TS var name": "zg27",
+    "CCCma diag file": "mon"
+  }
+}
