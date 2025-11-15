@@ -1,0 +1,70 @@
+{
+  "bry": {
+    "CCCma TS var name": "bry",
+    "CCCma diag file": "mon"
+  },
+  "ch4": {
+    "CCCma TS var name": "ch4",
+    "CCCma diag file": "mon"
+  },
+  "cly": {
+    "CCCma TS var name": "cly",
+    "CCCma diag file": "mon"
+  },
+  "h2o": {
+    "CCCma TS var name": "h2o",
+    "CCCma diag file": "mon"
+  },
+  "hcl": {
+    "CCCma TS var name": "hcl",
+    "CCCma diag file": "mon"
+  },
+  "hno3": {
+    "CCCma TS var name": "hno3",
+    "CCCma diag file": "mon"
+  },
+  "ho2": {
+    "CCCma TS var name": "ho2",
+    "CCCma diag file": "mon"
+  },
+  "meanage": {
+    "CCCma TS var name": "meanage",
+    "CCCma diag file": "mon"
+  },
+  "n2o": {
+    "CCCma TS var name": "n2o",
+    "CCCma diag file": "mon"
+  },
+  "noy": {
+    "CCCma TS var name": "noy",
+    "CCCma diag file": "mon"
+  },
+  "o3": {
+    "CCCma TS var name": "o3",
+    "CCCma diag file": "mon"
+  },
+  "oh": {
+    "CCCma TS var name": "oh",
+    "CCCma diag file": "mon"
+  },
+  "ta": {
+    "CCCma TS var name": "ta",
+    "CCCma diag file": "mon"
+  },
+  "ua": {
+    "CCCma TS var name": "ua",
+    "CCCma diag file": "mon"
+  },
+  "va": {
+    "CCCma TS var name": "va",
+    "CCCma diag file": "mon"
+  },
+  "vt100": {
+    "CCCma TS var name": "vt100",
+    "CCCma diag file": "mon"
+  },
+  "zg": {
+    "CCCma TS var name": "zg",
+    "CCCma diag file": "mon"
+  }
+}

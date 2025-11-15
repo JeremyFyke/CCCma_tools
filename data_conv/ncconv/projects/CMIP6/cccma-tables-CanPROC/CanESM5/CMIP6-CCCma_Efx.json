@@ -1,0 +1,66 @@
+{
+  "clayfrac": {
+    "CCCma TS var name": "clayfrac",
+    "CCCma diag file": "fx"
+  },
+  "fldcapacity": {
+    "CCCma TS var name": "fldcapacity",
+    "CCCma diag file": "fx"
+  },
+  "ksat": {
+    "CCCma TS var name": "ksat",
+    "CCCma diag file": "fx"
+  },
+  "ps": {
+    "CCCma TS var name": "ps",
+    "CCCma diag file": "fx"
+  },
+  "rld": {
+    "CCCma TS var name": "rld",
+    "CCCma diag file": "fx"
+  },
+  "rlu": {
+    "CCCma TS var name": "rlu",
+    "CCCma diag file": "fx"
+  },
+  "rootdsl": {
+    "CCCma TS var name": "rootdsl",
+    "CCCma diag file": "fx"
+  },
+  "rsd": {
+    "CCCma TS var name": "rsd",
+    "CCCma diag file": "fx"
+  },
+  "rsu": {
+    "CCCma TS var name": "rsu",
+    "CCCma diag file": "fx"
+  },
+  "sandfrac": {
+    "CCCma TS var name": "sandfrac",
+    "CCCma diag file": "fx"
+  },
+  "sftflf": {
+    "CCCma TS var name": "sftflf",
+    "CCCma diag file": "fx"
+  },
+  "sftgrf": {
+    "CCCma TS var name": "sftgrf",
+    "CCCma diag file": "fx"
+  },
+  "siltfrac": {
+    "CCCma TS var name": "siltfrac",
+    "CCCma diag file": "fx"
+  },
+  "slthick": {
+    "CCCma TS var name": "slthick",
+    "CCCma diag file": "fx"
+  },
+  "vegHeight": {
+    "CCCma TS var name": "vegHeight",
+    "CCCma diag file": "fx"
+  },
+  "wilt": {
+    "CCCma TS var name": "wilt",
+    "CCCma diag file": "fx"
+  }
+}
