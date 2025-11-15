@@ -16,7 +16,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "icem_tavg-u-hxy-is": {
@@ -36,7 +35,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "libmassbf_tavg-u-hxy-fis": {
@@ -56,7 +54,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "libmassbf_tavg-u-hxy-gis": {
@@ -76,7 +73,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "licalvf_tavg-u-hxy-is": {
@@ -96,7 +92,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "lifmassbf_tavg-u-hxy-is": {
@@ -116,7 +111,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "litempbot_tavg-u-hxy-fis": {
@@ -136,7 +130,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "litempbot_tavg-u-hxy-gis": {
@@ -156,7 +149,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "litemptop_tavg-u-hxy-is": {
@@ -176,7 +168,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "mrroLi_tavg-u-hxy-is": {
@@ -196,7 +187,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "sbl_tavg-u-hxy-is": {
@@ -216,7 +206,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "snc_tavg-u-hxy-is": {
@@ -236,7 +225,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "snicem_tavg-u-hxy-is": {
@@ -256,7 +244,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "snm_tavg-u-hxy-is": {
@@ -276,7 +263,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "snrefr_tavg-u-hxy-is": {
@@ -296,7 +282,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "tsn_tavg-u-hxy-is": {
@@ -316,7 +301,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   }
 }

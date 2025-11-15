@@ -16,7 +16,6 @@
     "CCCma hist file": "_tm",
     "CCCma hist var names": "BRFR",
     "CCCma hist var frequency": "daily",
-    "CCCma check": "Done. Vivek put in _tm file.",
     "CCCma comment": ""
   },
   "cLitterLut_tpt-u-hxy-multi": {
@@ -36,7 +35,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Vivek says - not providing",
     "CCCma comment": ""
   },
   "cProductLut_tpt-u-hxy-multi": {
@@ -56,7 +54,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Vivek says - not providing",
     "CCCma comment": ""
   },
   "cSoilLut_tpt-u-hxy-multi": {
@@ -76,7 +73,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Vivek says - not providing",
     "CCCma comment": ""
   },
   "cVegLut_tpt-u-hxy-multi": {
@@ -96,7 +92,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Vivek says - not providing",
     "CCCma comment": ""
   },
   "cropFrac_tavg-u-hxy-u": {
@@ -116,7 +111,6 @@
     "CCCma hist file": "_tm",
     "CCCma hist var names": "CRPF",
     "CCCma hist var frequency": "daily",
-    "CCCma check": "Done. Vivek put in _tm file.",
     "CCCma comment": ""
   },
   "fracInLut_tsum-u-hxy-lnd": {
@@ -136,7 +130,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Vivek says - not providing",
     "CCCma comment": ""
   },
   "fracLut_tpt-u-hxy-u": {
@@ -156,7 +149,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Vivek says - not providing",
     "CCCma comment": ""
   },
   "fracOutLut_tsum-u-hxy-lnd": {
@@ -176,7 +168,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Vivek says - not providing",
     "CCCma comment": ""
   },
   "grassFrac_tavg-u-hxy-u": {
@@ -196,7 +187,6 @@
     "CCCma hist file": "_tm",
     "CCCma hist var names": "GRSF",
     "CCCma hist var frequency": "daily",
-    "CCCma check": "Done. Vivek put in _tm file.",
     "CCCma comment": ""
   },
   "residualFrac_tavg-u-hxy-u": {
@@ -216,7 +206,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "shrubFrac_tavg-u-hxy-u": {
@@ -236,7 +225,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Vivek says - not providing",
     "CCCma comment": ""
   },
   "treeFrac_tavg-u-hxy-u": {
@@ -256,7 +244,6 @@
     "CCCma hist file": "_tm",
     "CCCma hist var names": "TREE",
     "CCCma hist var frequency": "daily",
-    "CCCma check": "Done. Vivek put in _tm file.",
     "CCCma comment": ""
   },
   "vegFrac_tavg-u-hxy-u": {
@@ -276,7 +263,6 @@
     "CCCma hist file": "_tm",
     "CCCma hist var names": "VEGF",
     "CCCma hist var frequency": "daily",
-    "CCCma check": "Done. Vivek put in _tm file.",
     "CCCma comment": ""
   }
 }

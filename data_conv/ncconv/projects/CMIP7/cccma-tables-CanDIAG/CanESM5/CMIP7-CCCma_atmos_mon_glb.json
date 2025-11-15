@@ -16,7 +16,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "ICCA ICCF",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "Need to turn on use_cosp and adjust namelist."
   },
   "aod550volso4_tavg-u-hxy-u": {
@@ -36,7 +35,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "bldep_tavg-u-hxy-u": {
@@ -56,7 +54,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "PBLH",
     "CCCma hist var frequency": "",
-    "CCCma check": "Jason",
     "CCCma comment": ""
   },
   "ccb_tavg-u-hxy-ccl": {
@@ -76,7 +73,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "BCD",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": "%df xtraconv, maskout TCDCB<=0"
   },
   "cct_tavg-u-hxy-ccl": {
@@ -96,7 +92,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "TCD",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": "%df xtraconv, maskout TCDCB<=0"
   },
   "cfadDbze94_tavg-h40-hxy-air": {
@@ -116,7 +111,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "cfadLidarsr532_tavg-h40-hxy-air": {
@@ -136,7 +130,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "ci_tavg-u-hxy-u": {
@@ -156,7 +149,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "CDCB",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": "%df xtraconv"
   },
   "cl_tavg-al-hxy-u": {
@@ -176,7 +168,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "CLD",
     "CCCma hist var frequency": "ISGG",
-    "CCCma check": "Done.",
     "CCCma comment": "SCLD*100"
   },
   "clc_tavg-al-hxy-u": {
@@ -196,7 +187,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A",
     "CCCma comment": ""
   },
   "clcalipso_tavg-220hPa-hxy-air": {
@@ -216,7 +206,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "CLHC CLHM ",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "Need to turn on use_cosp and adjust namelist."
   },
   "clcalipso_tavg-560hPa-hxy-air": {
@@ -236,7 +225,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "CLMC CLMM ",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "Need to turn on use_cosp and adjust namelist."
   },
   "clcalipso_tavg-840hPa-hxy-air": {
@@ -256,7 +244,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "CLLC CLLM ",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "Need to turn on use_cosp and adjust namelist."
   },
   "clcalipso_tavg-h40-hxy-air": {
@@ -276,7 +263,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "CLCP CLCM",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "Need to turn on use_cosp and adjust namelist."
   },
   "clcalipsoice_tavg-h40-hxy-air": {
@@ -296,7 +282,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "CIPP CIPM",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": ""
   },
   "clcalipsoliq_tavg-h40-hxy-air": {
@@ -316,7 +301,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "CLPP CLPM",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": ""
   },
   "cldnci_tavg-u-hxy-cl": {
@@ -336,7 +320,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, Jason",
     "CCCma comment": ""
   },
   "cldncl_tavg-u-hxy-cl": {
@@ -356,7 +339,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "CTLN CLDL",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "Needs xtrals cpp defined for output"
   },
   "cldnvi_tavg-u-hxy-u": {
@@ -376,7 +358,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "CLLN CLDL",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "Needs xtrals cpp defined for output"
   },
   "cli_tavg-al-hxy-u": {
@@ -396,7 +377,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "CIC",
     "CCCma hist var frequency": "ISGG",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "clic_tavg-al-hxy-u": {
@@ -416,7 +396,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A",
     "CCCma comment": ""
   },
   "climodis_tavg-u-hxy-u": {
@@ -436,7 +415,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "MDIC SUNL",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": ""
   },
   "clis_tavg-al-hxy-u": {
@@ -456,7 +434,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "CIC",
     "CCCma hist var frequency": "ISGG",
-    "CCCma check": "Jason",
     "CCCma comment": ""
   },
   "clisccp_tavg-p7c-hxy-air": {
@@ -476,7 +453,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "ICTP SUNL",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "Need to turn on use_cosp and adjust namelist."
   },
   "clivi_tavg-u-hxy-u": {
@@ -496,7 +472,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "CICT",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "clivimodis_tavg-u-hxy-u": {
@@ -516,7 +491,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "clmisr_tavg-h16-hxy-air": {
@@ -536,7 +510,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "MSTZ SUNL",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": ""
   },
   "clmodis_tavg-p7c-hxy-air": {
@@ -556,7 +529,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "clmodisiceReff_tavg-u-hxy-u": {
@@ -576,7 +548,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "clmodisice_tavg-p7c-hxy-air": {
@@ -596,7 +567,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "clmodisliquidReff_tavg-u-hxy-u": {
@@ -616,7 +586,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "clmodisliquid_tavg-p7c-hxy-air": {
@@ -636,7 +605,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "cls_tavg-al-hxy-u": {
@@ -656,7 +624,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "CLD",
     "CCCma hist var frequency": "ISGG",
-    "CCCma check": "Jason",
     "CCCma comment": ""
   },
   "clt_tavg-u-hxy-u": {
@@ -676,7 +643,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "CLDT",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "cltc_tavg-u-hxy-u": {
@@ -696,7 +662,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, Jason",
     "CCCma comment": ""
   },
   "cltcalipso_tavg-u-hxy-u": {
@@ -716,7 +681,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "CLTC CLTM ",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "Need to turn on use_cosp and adjust namelist."
   },
   "cltisccp_tavg-u-hxy-u": {
@@ -736,7 +700,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "ICCF SUNL",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "Need to turn on use_cosp and adjust namelist."
   },
   "cltmodis_tavg-u-hxy-u": {
@@ -756,7 +719,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "MDTC SUNL",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": ""
   },
   "clw_tavg-al-hxy-u": {
@@ -776,7 +738,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "CLW",
     "CCCma hist var frequency": "ISGG",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "clwc_tavg-al-hxy-u": {
@@ -796,7 +757,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A",
     "CCCma comment": ""
   },
   "clwmodis_tavg-u-hxy-u": {
@@ -816,7 +776,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "MDWC SUNL",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": ""
   },
   "clws_tavg-al-hxy-u": {
@@ -836,7 +795,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "CLW",
     "CCCma hist var frequency": "ISGG",
-    "CCCma check": "Jason",
     "CCCma comment": ""
   },
   "clwvi_tavg-u-hxy-u": {
@@ -856,7 +814,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "CLWT CICT",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "clwvimodis_tavg-u-hxy-u": {
@@ -876,7 +833,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "co23D_tavg-al-hxy-u": {
@@ -896,7 +852,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Not providing, Vivek",
     "CCCma comment": ""
   },
   "co2_tavg-al-hxy-u": {
@@ -916,7 +871,6 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "CO2",
     "CCCma hist var frequency": "spectral at ISTR",
-    "CCCma check": "Jason",
     "CCCma comment": "CO2*28.970/44.011*1E6, may need revision in xstats5.dk, mass concentration, MMR*RHO, needed conversion to right units, ML, Charles,Knut"
   },
   "co2_tavg-h2m-hxy-u": {
@@ -936,7 +890,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "co2_tavg-p19-hxy-air": {
@@ -956,7 +909,6 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "CO2",
     "CCCma hist var frequency": "spectral at ISTR",
-    "CCCma check": "See notes at end. Deck xstats5 seems to produce MMR on pressure levels, then must be scaled as in notes. Also, we should NOT be committing to ppmv, rather to ppv (ie no multiplication by 1.E6).",
     "CCCma comment": "CO2*28.970/44.011*1E6, may need revision in xstats5.dk, mass concentration, MMR*RHO, needed conversion to right units, ML, Charles,Knut"
   },
   "co2_tclm-p19-hxy-air": {
@@ -976,7 +928,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Calculate diagnostically.",
     "CCCma comment": "always report the above quantity, even for PI control runs"
   },
   "co2_tclm-u-hm-u": {
@@ -996,7 +947,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "calculate diagnostically.",
     "CCCma comment": "always report the above quantity, even for PI control runs"
   },
   "co2mass_tavg-u-hm-u": {
@@ -1016,7 +966,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Calculate diagnostically.",
     "CCCma comment": "VI16*510099699E06, should be ~610E12kg for 288ppm"
   },
   "dmc_tavg-alh-hxy-u": {
@@ -1036,7 +985,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "DMC",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   xtraconv"
   },
   "edt_tavg-al-hxy-u": {
@@ -1056,7 +1004,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "RKH",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": ""
   },
   "epfy_tavg-p39-hy-air": {
@@ -1076,7 +1023,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "OK, Michael",
     "CCCma comment": ""
   },
   "epfz_tavg-p39-hy-air": {
@@ -1096,7 +1042,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "OK, Michael",
     "CCCma comment": ""
   },
   "evspsbl_tavg-u-hxy-u": {
@@ -1116,7 +1061,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "QFS",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "evu_tavg-al-hxy-u": {
@@ -1136,7 +1080,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "RKM",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": ""
   },
   "fco2antt_tavg-u-hxy-u": {
@@ -1156,7 +1099,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Vivek says N/A. We can't do this flux properly because of CTEM's structure and because this flux includes land use change emissions.",
     "CCCma comment": "Vivek says don't do this. See note in column C."
   },
   "fco2fos_tavg-u-hxy-u": {
@@ -1176,7 +1118,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "ECO2",
     "CCCma hist var frequency": "ISBEG",
-    "CCCma check": "Now in AGCM instead of coupler, but no diagnostic deck?",
     "CCCma comment": "ECO2*12.011/44.011 check formula. Yes this seems right. Vivek."
   },
   "fco2nat_tavg-u-hxy-u": {
@@ -1196,7 +1137,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "XS16-ECO2. XS16 is tainted by land use change emissions so doing this won't give natural fluxes over land. Decide later to do this or not.Vivek",
     "CCCma comment": "(XS16-ECO2)*12.011/44.011, Vivek A.,check formula. Yes this seems correct. Vivek."
   },
   "hfls_tavg-u-hxy-u": {
@@ -1216,7 +1156,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "HFL",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "hfss_tavg-u-hxy-u": {
@@ -1236,7 +1175,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "HFS",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "hur_tavg-al-hxy-u": {
@@ -1256,7 +1194,6 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Jason",
     "CCCma comment": "need rhs_cmip6.dk, gssave=on"
   },
   "hur_tavg-p19-hxy-air": {
@@ -1276,7 +1213,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "hurs_tavg-h2m-hxy-u": {
@@ -1296,7 +1232,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "SRH",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": "SRH*100"
   },
   "hus_tavg-al-hxy-u": {
@@ -1316,7 +1251,6 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "Q",
     "CCCma hist var frequency": "ISSP",
-    "CCCma check": "Jason",
     "CCCma comment": "need rhs_cmip6.dk, gssave=on"
   },
   "hus_tavg-p19-hxy-u": {
@@ -1336,7 +1270,6 @@
     "CCCma hist file": "ss (but this is hybrid variable!)",
     "CCCma hist var names": "ES",
     "CCCma hist var frequency": "spectral at ISSP",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "huss_tavg-h2m-hxy-u": {
@@ -1356,7 +1289,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "SQ",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "intuadse_tavg-u-hxy-u": {
@@ -1376,7 +1308,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "intuaw_tavg-u-hxy-u": {
@@ -1396,7 +1327,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "intvadse_tavg-u-hxy-u": {
@@ -1416,7 +1346,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "intvaw_tavg-u-hxy-u": {
@@ -1436,7 +1365,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "jpdftaureicemodis_tavg-u-hxy-u": {
@@ -1456,7 +1384,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "MDTI SUNL",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": ""
   },
   "jpdftaureliqmodis_tavg-u-hxy-u": {
@@ -1476,7 +1403,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "MDTL SUNL",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": ""
   },
   "loadso4_tavg-u-hxy-u": {
@@ -1496,7 +1422,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "VI13",
     "CCCma hist var frequency": "",
-    "CCCma check": "Jason",
     "CCCma comment": ""
   },
   "mc_tavg-alh-hxy-u": {
@@ -1516,7 +1441,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "DMC",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done. But change other columns?",
     "CCCma comment": "TDMCU+TDMCD %df xtraconv,"
   },
   "mcd_tavg-alh-hxy-u": {
@@ -1536,7 +1460,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "DMCD",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   xtraconv"
   },
   "mcu_tavg-alh-hxy-u": {
@@ -1556,7 +1479,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "DMCU",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp xtraconv"
   },
   "parasolRefl_tavg-u-hxy-sea": {
@@ -1576,7 +1498,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "PL01 PL02 PL03 PL04 PL05 ML01 ML02 ML03 ML04 ML05",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "Need to turn on use_cosp and adjust namelist."
   },
   "pctisccp_tavg-u-hxy-cl": {
@@ -1596,7 +1517,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "ICCP ICCF",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "Need to turn on use_cosp and adjust namelist."
   },
   "pfull_tavg-al-hxy-u": {
@@ -1616,7 +1536,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "See Amon, same variable on different time?",
     "CCCma comment": ""
   },
   "pfull_tclm-al-hxy-u": {
@@ -1636,7 +1555,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "To be provided diagnostically as before.",
     "CCCma comment": ""
   },
   "phalf_tavg-alh-hxy-u": {
@@ -1656,7 +1574,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "See Amon, same variable on different time?",
     "CCCma comment": ""
   },
   "phalf_tclm-alh-hxy-u": {
@@ -1676,7 +1593,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "To be provided diagnostically as before.",
     "CCCma comment": ""
   },
   "pr17O_tavg-u-hxy-u": {
@@ -1696,7 +1612,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "pr18O_tavg-u-hxy-u": {
@@ -1716,7 +1631,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "pr2h_tavg-u-hxy-u": {
@@ -1736,7 +1650,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "pr_tavg-u-hxy-u": {
@@ -1756,7 +1669,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "PCP",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "pr_tmax-u-hxy-u": {
@@ -1776,7 +1688,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "prc_tavg-u-hxy-u": {
@@ -1796,7 +1707,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "PCPC",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": "this inlcudes shallow conv. precip."
   },
   "prra_tavg-u-hxy-u": {
@@ -1816,7 +1726,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "prsn18O_tavg-u-hxy-u": {
@@ -1836,7 +1745,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "prsn2h_tavg-u-hxy-u": {
@@ -1856,7 +1764,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "prsn_tavg-u-hxy-u": {
@@ -1876,7 +1783,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "PCPN",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "prw_tavg-u-hxy-u": {
@@ -1896,7 +1802,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "PWAT",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "ps_tavg-u-hxy-u": {
@@ -1916,7 +1821,6 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "LNSP",
     "CCCma hist var frequency": "Spectral at ISSP",
-    "CCCma check": "Done.",
     "CCCma comment": "PS*100"
   },
   "psl_tavg-u-hxy-u": {
@@ -1936,7 +1840,6 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "PHIS LNSP TEMP",
     "CCCma hist var frequency": "Spectral at ISSP",
-    "CCCma check": "Done.",
     "CCCma comment": "PMSL*100"
   },
   "ptp_tavg-u-hxy-u": {
@@ -1956,7 +1859,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "?",
     "CCCma comment": ""
   },
   "reffcclwtop_tavg-u-hxy-ccl": {
@@ -1976,7 +1878,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "reffclic_tavg-al-hxy-ccl": {
@@ -1996,7 +1897,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, Jason",
     "CCCma comment": ""
   },
   "reffclis_tavg-al-hxy-scl": {
@@ -2016,7 +1916,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "RICE CICE",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp -> xtrals, cldmic2.dk for diagnostics"
   },
   "reffclwc_tavg-al-hxy-ccl": {
@@ -2036,7 +1935,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, Jason",
     "CCCma comment": ""
   },
   "reffclws_tavg-al-hxy-scl": {
@@ -2056,7 +1954,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "RLIQ CLIQ",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp -> xtrals, cldmic2.dk for diagnostics"
   },
   "reffsclwtop_tavg-u-hxy-scl": {
@@ -2076,7 +1973,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "rld4co2_tavg-alh-hxy-u": {
@@ -2096,7 +1992,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "LAD1",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   radforce,radprof_radforce_cmip6.dk"
   },
   "rld_tavg-alh-hxy-u": {
@@ -2116,7 +2011,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "FLAD",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   rad_flux_profs, radprof_radforce_cmip6.dk"
   },
   "rldcs4co2_tavg-alh-hxy-u": {
@@ -2136,7 +2030,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "LCD1",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   radforce,radprof_radforce_cmip6.dk"
   },
   "rldcs_tavg-alh-hxy-u": {
@@ -2156,7 +2049,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "FLCD",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   rad_flux_profs, radprof_radforce_cmip6.dk"
   },
   "rlds_tavg-u-hxy-u": {
@@ -2176,7 +2068,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "FDL",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "rldscs_tavg-u-hxy-u": {
@@ -2196,7 +2087,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "FDLC",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": "FDLC=FLGC+FDL-FLG in gsstats2.dk but FDLC from gs in gsstats3.dk"
   },
   "rls_tavg-u-hxy-u": {
@@ -2216,7 +2106,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "FLG",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": ""
   },
   "rlu4co2_tavg-alh-hxy-u": {
@@ -2236,7 +2125,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "LAU1",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   radforce,radprof_radforce_cmip6.dk"
   },
   "rlu_tavg-alh-hxy-u": {
@@ -2256,7 +2144,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "FLAU",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   rad_flux_profs, radprof_radforce_cmip6.dk"
   },
   "rlucs4co2_tavg-alh-hxy-u": {
@@ -2276,7 +2163,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "LCU1",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   radforce,radprof_radforce_cmip6.dk"
   },
   "rlucs_tavg-alh-hxy-u": {
@@ -2296,7 +2182,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "FLCU",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   rad_flux_profs, radprof_radforce_cmip6.dk"
   },
   "rlus_tavg-u-hxy-u": {
@@ -2316,7 +2201,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "FDL FLG",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": "FDL-FLG"
   },
   "rluscs_tavg-u-hxy-u": {
@@ -2336,7 +2220,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "rlut4co2_tavg-u-hxy-u": {
@@ -2356,7 +2239,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "LAU1",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   radforce,radprof_radforce_cmip6.dk"
   },
   "rlut_tavg-u-hxy-u": {
@@ -2376,7 +2258,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "OLR",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "rlutcs4co2_tavg-u-hxy-u": {
@@ -2396,7 +2277,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "LCU1",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   radforce,radprof_radforce_cmip6.dk"
   },
   "rlutcs_tavg-u-hxy-u": {
@@ -2416,7 +2296,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "OLRC",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "rsd4co2_tavg-alh-hxy-u": {
@@ -2436,7 +2315,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "SAD1",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   radforce,radprof_radforce_cmip6.dk"
   },
   "rsd_tavg-alh-hxy-u": {
@@ -2456,7 +2334,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "FSAD",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   rad_flux_profs, radprof_radforce_cmip6.dk"
   },
   "rsdcs4co2_tavg-alh-hxy-u": {
@@ -2476,7 +2353,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "SCD1",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   radforce,radprof_radforce_cmip6.dk"
   },
   "rsdcs_tavg-alh-hxy-u": {
@@ -2496,7 +2372,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "FSCD",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   rad_flux_profs, radprof_radforce_cmip6.dk"
   },
   "rsds_tavg-u-hxy-u": {
@@ -2516,7 +2391,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "FSS",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "rsdscs_tavg-u-hxy-u": {
@@ -2536,7 +2410,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "FSSC",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "rsdt_tavg-u-hxy-u": {
@@ -2556,7 +2429,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "FSO",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "rss_tavg-u-hxy-u": {
@@ -2576,7 +2448,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "FSG",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done, Jason",
     "CCCma comment": ""
   },
   "rsu4co2_tavg-alh-hxy-u": {
@@ -2596,7 +2467,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "SAU1",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   radforce,radprof_radforce_cmip6.dk"
   },
   "rsu_tavg-alh-hxy-u": {
@@ -2616,7 +2486,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "FSAU",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   rad_flux_profs, radprof_radforce_cmip6.dk"
   },
   "rsucs4co2_tavg-alh-hxy-u": {
@@ -2636,7 +2505,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "SCU1",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   radforce,radprof_radforce_cmip6.dk"
   },
   "rsucs_tavg-alh-hxy-u": {
@@ -2656,7 +2524,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "FSCU",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   rad_flux_profs, radprof_radforce_cmip6.dk"
   },
   "rsus_tavg-u-hxy-u": {
@@ -2676,7 +2543,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "FSS FSG",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": "FSS-FSG"
   },
   "rsuscs_tavg-u-hxy-u": {
@@ -2696,7 +2562,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "FSSC FSGC",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": "FSSC-FSGC"
   },
   "rsut4co2_tavg-u-hxy-u": {
@@ -2716,7 +2581,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "SAU1",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   radforce,radprof_radforce_cmip6.dk"
   },
   "rsut_tavg-u-hxy-u": {
@@ -2736,7 +2600,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "FSR",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "rsutcs4co2_tavg-u-hxy-u": {
@@ -2756,7 +2619,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "SCU1",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   radforce,radprof_radforce_cmip6.dk"
   },
   "rsutcs_tavg-u-hxy-u": {
@@ -2776,7 +2638,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "FSRC",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "rtmt_tavg-u-hxy-u": {
@@ -2796,7 +2657,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "FSO FSLO FSR OLR",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "sci_tavg-u-hxy-u": {
@@ -2816,7 +2676,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "CSCB",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": "%df xtraconv"
   },
   "scldncl_tavg-u-hxy-scl": {
@@ -2836,7 +2695,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "sfcWind_tavg-h10m-hxy-u": {
@@ -2856,7 +2714,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "SWA",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "sfcWind_tmaxavg-h10m-hxy-u": {
@@ -2876,7 +2733,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "smc_tavg-alh-hxy-u": {
@@ -2896,7 +2752,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "SMC",
     "CCCma hist var frequency": "daily",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   xtraconv"
   },
   "ta_tavg-al-hxy-u": {
@@ -2916,7 +2771,6 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "TEMP",
     "CCCma hist var frequency": "Spectral at ISSP",
-    "CCCma check": "Jason",
     "CCCma comment": "radprof_radforce_cmip6.dk"
   },
   "ta_tavg-p19-hxy-air": {
@@ -2936,7 +2790,6 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "TEMP",
     "CCCma hist var frequency": "Spectral at ISSP",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "ta_tavg-p39-hy-air": {
@@ -2956,7 +2809,6 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "TEMP",
     "CCCma hist var frequency": "Spectral at ISSP",
-    "CCCma check": "OK, Michael",
     "CCCma comment": ""
   },
   "tas_tavg-h2m-hxy-u": {
@@ -2976,7 +2828,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "ST",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Model in deg C vs diag in deg K",
     "CCCma comment": "ST+273.16"
   },
   "tas_tmaxavg-h2m-hxy-u": {
@@ -2996,7 +2847,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "STMX",
     "CCCma hist var frequency": "ISDAY",
-    "CCCma check": "Model in deg C vs diag in deg K",
     "CCCma comment": "STMX+273.16"
   },
   "tas_tminavg-h2m-hxy-u": {
@@ -3016,7 +2866,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "STMN",
     "CCCma hist var frequency": "ISDAY",
-    "CCCma check": "Model in deg C vs diag in deg K",
     "CCCma comment": "STMN+273.16"
   },
   "tauu_tavg-u-hxy-u": {
@@ -3036,7 +2885,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "UFS",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Needs to be post-processed by multiplying by -1 to reflect a downward stress which is being requested.",
     "CCCma comment": ""
   },
   "tauunoegw_tavg-p19-hxy-air": {
@@ -3056,7 +2904,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "tauunowgw_tavg-p19-hxy-air": {
@@ -3076,7 +2923,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "tauuogw_tavg-p19-hxy-air": {
@@ -3096,7 +2942,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "tauv_tavg-u-hxy-u": {
@@ -3116,7 +2961,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "VFS",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Needs to be post-processed by multiplying by -1 to reflect a downward stress which is being requested.",
     "CCCma comment": ""
   },
   "tauvnogw_tavg-p19-hxy-air": {
@@ -3136,7 +2980,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "tauvogw_tavg-p19-hxy-air": {
@@ -3156,7 +2999,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "tdps_tavg-h2m-hxy-u": {
@@ -3176,7 +3018,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "tnhus_tavg-al-hxy-u": {
@@ -3196,7 +3037,6 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Jason",
     "CCCma comment": "rhs_cmip6.dk"
   },
   "tnhusa_tavg-al-hxy-u": {
@@ -3216,7 +3056,6 @@
     "CCCma hist file": "td",
     "CCCma hist var names": "ESTD",
     "CCCma hist var frequency": "",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   dynrhs, rhs_cmip6.dk"
   },
   "tnhusc_tavg-al-hxy-u": {
@@ -3236,7 +3075,6 @@
     "CCCma hist file": "td",
     "CCCma hist var names": "QTPM QTPC",
     "CCCma hist var frequency": "",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   qprhsc, rhs_cmip6.dk, add together"
   },
   "tnhusd_tavg-al-hxy-u": {
@@ -3256,7 +3094,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A",
     "CCCma comment": ""
   },
   "tnhusmp_tavg-al-hxy-u": {
@@ -3276,7 +3113,6 @@
     "CCCma hist file": "td",
     "CCCma hist var names": "QTP",
     "CCCma hist var frequency": "",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   qprhs, rhs_cmip6.dk"
   },
   "tnhuspbl_tavg-al-hxy-u": {
@@ -3296,7 +3132,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, Jason",
     "CCCma comment": ""
   },
   "tnhusscp_tavg-al-hxy-u": {
@@ -3316,7 +3151,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, Jason",
     "CCCma comment": ""
   },
   "tnhusscpbl_tavg-al-hxy-u": {
@@ -3336,7 +3170,6 @@
     "CCCma hist file": "td",
     "CCCma hist var names": "QTPP QTPV",
     "CCCma hist var frequency": "",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   qprhsc, rhs_cmip6.dk"
   },
   "tnt_tavg-al-hxy-u": {
@@ -3356,7 +3189,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Jason",
     "CCCma comment": "rhs_cmip6.dk"
   },
   "tnta_tavg-al-hxy-u": {
@@ -3376,7 +3208,6 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "TTD",
     "CCCma hist var frequency": "",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   dynrhs, rhs_cmip6.dk"
   },
   "tntc_tavg-al-hxy-u": {
@@ -3396,7 +3227,6 @@
     "CCCma hist file": "td",
     "CCCma hist var names": "TTPM TTPC",
     "CCCma hist var frequency": "",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   tprhsc, rhs_cmip6.dk, add together"
   },
   "tntc_tavg-p39-hy-air": {
@@ -3416,7 +3246,6 @@
     "CCCma hist file": "td",
     "CCCma hist var names": "TTPM TTPC",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   tprhsc, rhs_cmip6.dk, add together"
   },
   "tntd_tavg-al-hxy-u": {
@@ -3436,7 +3265,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, Jason",
     "CCCma comment": ""
   },
   "tntmp_tavg-al-hxy-u": {
@@ -3456,7 +3284,6 @@
     "CCCma hist file": "td",
     "CCCma hist var names": "TTP",
     "CCCma hist var frequency": "",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   tprhs, rhs_cmip6.dk"
   },
   "tntmp_tavg-p39-hy-air": {
@@ -3476,7 +3303,6 @@
     "CCCma hist file": "td",
     "CCCma hist var names": "TTP",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   tprhsc, rhs_cmip6.dk, add together"
   },
   "tntnogw_tavg-p39-hy-air": {
@@ -3496,7 +3322,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, Michael",
     "CCCma comment": ""
   },
   "tntogw_tavg-p39-hy-air": {
@@ -3516,7 +3341,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Not providing, Michael",
     "CCCma comment": ""
   },
   "tntpbl_tavg-al-hxy-u": {
@@ -3536,7 +3360,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, Jason",
     "CCCma comment": ""
   },
   "tntr_tavg-al-hxy-u": {
@@ -3556,7 +3379,6 @@
     "CCCma hist file": "td",
     "CCCma hist var names": "TTPS TTPL",
     "CCCma hist var frequency": "",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   tprhsc, rhs_cmip6.dk"
   },
   "tntrl_tavg-al-hxy-u": {
@@ -3576,7 +3398,6 @@
     "CCCma hist file": "td",
     "CCCma hist var names": "TTPL",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp -> tprhsc"
   },
   "tntrl_tavg-p39-hy-air": {
@@ -3596,7 +3417,6 @@
     "CCCma hist file": "td",
     "CCCma hist var names": "TTPL",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": ""
   },
   "tntrlcs_tavg-al-hxy-u": {
@@ -3616,7 +3436,6 @@
     "CCCma hist file": "td",
     "CCCma hist var names": "TTLC",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp -> tprhsc or radforce, rhs_cmip6"
   },
   "tntrlcs_tavg-p39-hy-air": {
@@ -3636,7 +3455,6 @@
     "CCCma hist file": "td",
     "CCCma hist var names": "TTLC",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   tprhsc, rhs_cmip6.dk, add together"
   },
   "tntrs_tavg-al-hxy-u": {
@@ -3656,7 +3474,6 @@
     "CCCma hist file": "td",
     "CCCma hist var names": "TTPL",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp -> tprhsc"
   },
   "tntrs_tavg-p39-hy-air": {
@@ -3676,7 +3493,6 @@
     "CCCma hist file": "td",
     "CCCma hist var names": "TTPS",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": ""
   },
   "tntrscs_tavg-al-hxy-u": {
@@ -3696,7 +3512,6 @@
     "CCCma hist file": "td",
     "CCCma hist var names": "TTSC",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp -> tprhsc or radforce, rhs_cmip6"
   },
   "tntrscs_tavg-p39-hy-air": {
@@ -3716,7 +3531,6 @@
     "CCCma hist file": "td",
     "CCCma hist var names": "TTSC",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   tprhsc, rhs_cmip6.dk, add together"
   },
   "tntscp_tavg-al-hxy-u": {
@@ -3736,7 +3550,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, Jason",
     "CCCma comment": ""
   },
   "tntscp_tavg-p39-hy-air": {
@@ -3756,7 +3569,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A",
     "CCCma comment": ""
   },
   "tntscpbl_tavg-al-hxy-u": {
@@ -3776,7 +3588,6 @@
     "CCCma hist file": "td",
     "CCCma hist var names": "TTPP TTPV",
     "CCCma hist var frequency": "",
-    "CCCma check": "Jason",
     "CCCma comment": "cpp   tprhsc, rhs_cmip6.dk"
   },
   "ts_tavg-u-hxy-u": {
@@ -3796,7 +3607,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "GT (aggregated over all tiles)",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": " Model in deg C vs diag in deg K",
     "CCCma comment": "GT+273.16"
   },
   "ua_tavg-al-hxy-u": {
@@ -3816,7 +3626,6 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "P,C",
     "CCCma hist var frequency": "Spectral at ISSP",
-    "CCCma check": "Jason",
     "CCCma comment": ""
   },
   "ua_tavg-p19-hxy-air": {
@@ -3836,7 +3645,6 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "P,C",
     "CCCma hist var frequency": "Spectral at ISSP",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "ua_tavg-p39-hy-air": {
@@ -3856,7 +3664,6 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "P,C",
     "CCCma hist var frequency": "Spectral at ISSP",
-    "CCCma check": "OK, Michael",
     "CCCma comment": ""
   },
   "uas_tavg-h10m-hxy-u": {
@@ -3876,7 +3683,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "SU",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "utendepfd_tavg-p39-hy-air": {
@@ -3896,7 +3702,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "OK, Michael",
     "CCCma comment": ""
   },
   "utendnogw_tavg-p19-hxy-air": {
@@ -3916,7 +3721,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, MS",
     "CCCma comment": ""
   },
   "utendnogw_tavg-p39-hy-air": {
@@ -3936,7 +3740,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, Michael",
     "CCCma comment": ""
   },
   "utendogw_tavg-p19-hxy-air": {
@@ -3956,7 +3759,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "OK, Michael",
     "CCCma comment": ""
   },
   "utendogw_tavg-p39-hy-air": {
@@ -3976,7 +3778,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "va_tavg-al-hxy-u": {
@@ -3996,7 +3797,6 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "P,C",
     "CCCma hist var frequency": "Spectral at ISSP",
-    "CCCma check": "Jason",
     "CCCma comment": ""
   },
   "va_tavg-p19-hxy-air": {
@@ -4016,7 +3816,6 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "P,C",
     "CCCma hist var frequency": "Spectral at ISSP",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "va_tavg-p39-hy-air": {
@@ -4036,7 +3835,6 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "P,C",
     "CCCma hist var frequency": "Spectral at ISSP",
-    "CCCma check": "OK, Michael",
     "CCCma comment": ""
   },
   "vas_tavg-h10m-hxy-u": {
@@ -4056,7 +3854,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "SV",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "vtem_tavg-p39-hy-air": {
@@ -4076,7 +3873,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "OK, Michael",
     "CCCma comment": ""
   },
   "vtendnogw_tavg-p19-hxy-air": {
@@ -4096,7 +3892,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, Michael",
     "CCCma comment": ""
   },
   "vtendogw_tavg-p19-hxy-air": {
@@ -4116,7 +3911,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Michael, OK",
     "CCCma comment": ""
   },
   "wap_tavg-p19-hxy-air": {
@@ -4136,7 +3930,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "OMET",
     "CCCma hist var frequency": "ISGG",
-    "CCCma check": "Done.",
     "CCCma comment": ""
   },
   "wsg_tmax-h100m-hxy-u": {
@@ -4156,7 +3949,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "wsg_tmax-h10m-hxy-u": {
@@ -4176,7 +3968,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "wtem_tavg-p39-hy-air": {
@@ -4196,7 +3987,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "OK, Michael",
     "CCCma comment": ""
   },
   "zg_tavg-al-hxy-u": {
@@ -4216,7 +4006,6 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "PHIS",
     "CCCma hist var frequency": "ISSP",
-    "CCCma check": "Jason",
     "CCCma comment": ""
   },
   "zg_tavg-p19-hxy-air": {
@@ -4236,7 +4025,6 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "PHIS LNSP TEMP",
     "CCCma hist var frequency": "ISSP",
-    "CCCma check": "Diag file",
     "CCCma comment": ""
   },
   "zg_tavg-p39-hy-air": {
@@ -4256,7 +4044,6 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "PHIS",
     "CCCma hist var frequency": "ISSP",
-    "CCCma check": "OK, Michael",
     "CCCma comment": "PHI/9.80616"
   },
   "ztp_tavg-u-hxy-u": {
@@ -4276,7 +4063,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "?",
     "CCCma comment": ""
   }
 }

@@ -16,7 +16,6 @@
     "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY ",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY (only for the tracer cell, see the guide paper p3253; set key_diaar5; e1t * e2t * tmask_i, area for (:,jmt), (1,:) and (imt,:) is already set to zeros); computing online is to account for the potential mask changes. 2. Post-processing: (1) should store in each data files. "
   },
   "basin_ti-u-hxy-u": {
@@ -36,7 +35,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "on T,U,V grids? DY",
     "CCCma comment": "1. The file on T grid is downloaded from PCMDI website (CNRM-CM5) with MB's help, /rc40/data/ORCA/ORCA1/pcmdi_ar5_fx/basin_fx_CNRM-CM5-2_1pctCO2_r0i0p0.nc, DY. 2. Post-processing: \"For some grid staggering, the tracer mask differs from the velocity mask, in which case a mask for the velocity cells should be provided to the CMIP6 archive as a distinct output variable, with  the  same  standard  name  of  region.  The  two variables are distinguished in netCDF by their coordinates, one  being  on  the  tracer  grid  and  the  other  on  the  velocity grid.\". In our NEMO case, we will have U and V grids in addition to the T grid, DY. Please comment!"
   },
   "deptho_ti-u-hxy-sea": {
@@ -56,7 +54,6 @@
     "CCCma hist file": " ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY (on tracer grid). 2. Post-processing: (1) vertical sums of (e3t*tmask) from surface to bottom."
   },
   "dxto_ti-u-hxy-u": {
@@ -76,7 +73,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "dxuo_ti-u-hxy-u": {
@@ -96,7 +92,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "dxvo_ti-u-hxy-u": {
@@ -116,7 +111,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "dyto_ti-u-hxy-u": {
@@ -136,7 +130,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "dyuo_ti-u-hxy-u": {
@@ -156,7 +149,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "dyvo_ti-u-hxy-u": {
@@ -176,7 +168,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "hfgeou_ti-u-hxy-sea": {
@@ -196,7 +187,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "zeros, do not provide, DY",
     "CCCma comment": "zeros"
   },
   "masscello_ti-ol-hxy-sea": {
@@ -216,7 +206,6 @@
     "CCCma hist file": "1y_grid_t ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": "1. The post-processing procedure is based on the document checked by DY (only on tracer grid, see the guide paper p3243; set key_diaar5). 2. Post-processing: (1) thkcello * rhozero."
   },
   "sftof_ti-u-hxy-u": {
@@ -236,7 +225,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "on T,U,V grids? DY",
     "CCCma comment": ""
   },
   "thkcello_ti-ol-hxy-sea": {
@@ -256,7 +244,6 @@
     "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY (set key_diaar5, fse3t). "
   },
   "volcello_ti-ol-hxy-sea": {
@@ -276,7 +263,6 @@
     "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "DY",
     "CCCma comment": "Post-processing: (1) thkcello * areacello."
   }
 }

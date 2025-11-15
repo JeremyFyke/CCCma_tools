@@ -16,7 +16,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "dgw_tavg-u-hxy-lnd": {
@@ -36,7 +35,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "drivw_tavg-u-hxy-lnd": {
@@ -56,7 +54,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "dslw_tavg-u-hxy-lnd": {
@@ -76,7 +73,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "dsn_tavg-u-hxy-lnd": {
@@ -96,7 +92,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "dsw_tavg-u-hxy-lnd": {
@@ -116,7 +111,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "esn_tavg-u-hxy-sn": {
@@ -136,7 +130,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "evspsblpot_tavg-u-hxy-lnd": {
@@ -156,7 +149,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "evspsblsoi_tavg-u-hxy-u": {
@@ -176,7 +168,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "evspsblveg_tavg-u-hxy-u": {
@@ -196,7 +187,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "gppVgt_tavg-u-hxy-multi": {
@@ -216,7 +206,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "irrDem_tavg-u-hxy-u": {
@@ -236,7 +225,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "irrGw_tavg-u-hxy-u": {
@@ -256,7 +244,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "irrLut_tavg-u-hxy-u": {
@@ -276,7 +263,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "irrSurf_tavg-u-hxy-u": {
@@ -296,7 +282,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "laiVgt_tavg-u-hxy-multi": {
@@ -316,7 +301,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "lai_tavg-u-hxy-lnd": {
@@ -336,7 +320,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Vivek says, yup we have this.",
     "CCCma comment": ""
   },
   "mrro_tavg-u-hxy-lnd": {
@@ -356,7 +339,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "ROF",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Done.",
     "CCCma comment": "land tile only"
   },
   "mrrob_tavg-u-hxy-lnd": {
@@ -376,7 +358,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "mrros_tavg-u-hxy-lnd": {
@@ -396,7 +377,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "mrsfl_tavg-sl-hxy-lnd": {
@@ -416,7 +396,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "WGL. IBUF(4) ={1,2,3}",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "mrsll_tavg-sl-hxy-lnd": {
@@ -436,7 +415,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "WGF. IBUF(4) ={1,2,3}",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "mrso_tavg-u-hxy-lnd": {
@@ -456,7 +434,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "WGL WGF",
     "CCCma hist var frequency": "ISGG",
-    "CCCma check": "Add to optional deck!",
     "CCCma comment": "Sum over layers of WGL+WGF, binning 4 ISGG saves to one daily save."
   },
   "mrsol_tavg-d10cm-hxy-lnd": {
@@ -476,7 +453,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "WGL WGF",
     "CCCma hist var frequency": "ISGG",
-    "CCCma check": "Done. Seems this is already done? If not, add to optional deck!",
     "CCCma comment": ""
   },
   "mrsol_tavg-sl-hxy-lnd": {
@@ -496,7 +472,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "WGF WGL. IBUF(4) ={1,2,3}",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "mrsow_tavg-u-hxy-lnd": {
@@ -516,7 +491,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "mrtws_tavg-u-hxy-lnd": {
@@ -536,7 +510,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "nppVgt_tavg-u-hxy-multi": {
@@ -556,7 +529,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "qgwr_tavg-u-hxy-lnd": {
@@ -576,7 +548,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "raVgt_tavg-u-hxy-multi": {
@@ -596,7 +567,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "rhVgt_tavg-u-hxy-multi": {
@@ -616,7 +586,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "rivi_tavg-u-hxy-lnd": {
@@ -636,7 +605,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "rivo_tavg-u-hxy-lnd": {
@@ -656,7 +624,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "rzwc_tavg-u-hxy-lnd": {
@@ -676,7 +643,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "sw_tavg-u-hxy-lnd": {
@@ -696,7 +662,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "tsl_tavg-sl-hxy-lnd": {
@@ -716,7 +681,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "TG",
     "CCCma hist var frequency": "",
-    "CCCma check": "Vivek says - it's TG. To be treated same as tsl in Lmon.",
     "CCCma comment": ""
   },
   "tslsi_tavg-u-hxy-u": {
@@ -736,7 +700,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "GTT FARE",
     "CCCma hist var frequency": "ISGG",
-    "CCCma check": "Diag to be done, based on saved tiled fractions and termperatures.",
     "CCCma comment": "(GTT(1)*FARE(1)+GTT(6)*FARE(6))/(FARE(1)+FARE(6)) ???(YJ---averaged over tile 1,2 and 6; binning over 8 3hrly saves to one daily save)"
   },
   "wtd_tavg-u-hxy-lnd": {
@@ -756,7 +719,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   }
 }

@@ -16,7 +16,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "c2h5oh_tavg-al-hxy-u": {
@@ -36,7 +35,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "c4h10_tavg-al-hxy-u": {
@@ -56,7 +54,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "cfc113_tavg-u-hm-u": {
@@ -76,7 +73,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "cfc11 has combined cfcs.",
     "CCCma comment": ""
   },
   "cfc11_tavg-u-hm-u": {
@@ -96,7 +92,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "F11",
     "CCCma hist var frequency": "ISDAY",
-    "CCCma check": "Done but units are PPV and must be converted.",
     "CCCma comment": "input files, CF11, Charles,Vivek, Larry"
   },
   "cfc12_tavg-u-hm-u": {
@@ -116,7 +111,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "cfc11 has combined cfcs.",
     "CCCma comment": "input files, CF12, Charles,Vivek. Larry"
   },
   "ch3oh_tavg-al-hxy-u": {
@@ -136,7 +130,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "ch4_tavg-al-hxy-u": {
@@ -156,7 +149,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "?",
     "CCCma comment": ""
   },
   "ch4_tavg-p19-hxy-air": {
@@ -176,7 +168,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Don't need to provide. Globally invariant.",
     "CCCma comment": "IBUF(7)=10, only one value in record"
   },
   "ch4_tavg-p39-hy-air": {
@@ -196,7 +187,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "See Amon",
     "CCCma comment": ""
   },
   "ch4_tavg-u-hm-u": {
@@ -216,7 +206,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "CH4",
     "CCCma hist var frequency": "ISDAY",
-    "CCCma check": "Done but units are PPV and must be converted.",
     "CCCma comment": ""
   },
   "ch4_tclm-p19-hxy-air": {
@@ -236,7 +225,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Don't need to provide. Globally invariant.",
     "CCCma comment": ""
   },
   "ch4_tclm-u-hm-u": {
@@ -256,7 +244,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Don't need to provide?",
     "CCCma comment": ""
   },
   "ch4losssoil_tavg-u-hxy-u": {
@@ -276,7 +263,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "chegph2oo1d_tavg-al-hxy-u": {
@@ -296,7 +282,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "chepnh4_tavg-al-hxy-u": {
@@ -316,7 +301,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "chepno3_tavg-al-hxy-u": {
@@ -336,7 +320,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "dms_tavg-al-hxy-u": {
@@ -356,7 +339,6 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "DMS",
     "CCCma hist var frequency": "",
-    "CCCma check": "Knut/Jason",
     "CCCma comment": "0.9*DMS"
   },
   "do3chm_tavg-al-hxy-u": {
@@ -376,7 +358,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "dryh2_tavg-u-hxy-u": {
@@ -396,7 +377,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "dryhno3_tavg-u-hxy-u": {
@@ -416,7 +396,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "drynh3_tavg-u-hxy-u": {
@@ -436,7 +415,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, Jason",
     "CCCma comment": ""
   },
   "drynh4_tavg-u-hxy-u": {
@@ -456,7 +434,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, Jason",
     "CCCma comment": ""
   },
   "drynoy_tavg-u-hxy-u": {
@@ -476,7 +453,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, Jason",
     "CCCma comment": ""
   },
   "e90inst_tpt-al-hxy-u": {
@@ -496,7 +472,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "emiach4_tavg-u-hxy-u": {
@@ -516,7 +491,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "emiavnox_tavg-al-hxy-u": {
@@ -536,7 +510,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "emic2h4_tavg-u-hxy-u": {
@@ -556,7 +529,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "emic2h5oh_tavg-u-hxy-u": {
@@ -576,7 +548,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "emic2h6_tavg-u-hxy-u": {
@@ -596,7 +567,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "emic3h6_tavg-u-hxy-u": {
@@ -616,7 +586,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "emic3h8_tavg-u-hxy-u": {
@@ -636,7 +605,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "emic4h10_tavg-u-hxy-u": {
@@ -656,7 +624,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "emich3oh_tavg-u-hxy-u": {
@@ -676,7 +643,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "emich4_tavg-u-hxy-u": {
@@ -696,7 +662,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "emih2_tavg-u-hxy-u": {
@@ -716,7 +681,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "emilkch4_tavg-u-hxy-u": {
@@ -736,7 +700,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "flashrate_tavg-u-hxy-u": {
@@ -756,7 +719,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "h2_tavg-al-hxy-u": {
@@ -776,7 +738,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "h2loss_tavg-al-hxy-u": {
@@ -796,7 +757,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "h2prod_tavg-al-hxy-u": {
@@ -816,7 +776,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "hcfc22_tavg-u-hm-u": {
@@ -836,7 +795,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A",
     "CCCma comment": ""
   },
   "meanage_tavg-al-hxy-u": {
@@ -856,7 +814,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "meanage_tavg-p39-hy-air": {
@@ -876,7 +833,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A",
     "CCCma comment": ""
   },
   "n2o_tavg-al-hxy-u": {
@@ -896,7 +852,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, Jason",
     "CCCma comment": ""
   },
   "n2o_tavg-p19-hxy-air": {
@@ -916,7 +871,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Don't need to provide. Globally invariant.",
     "CCCma comment": "IBUF(7)=10, only one value in record"
   },
   "n2o_tavg-p39-hy-air": {
@@ -936,7 +890,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "See Amon",
     "CCCma comment": ""
   },
   "n2o_tavg-u-hm-u": {
@@ -956,7 +909,6 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "N2O",
     "CCCma hist var frequency": "ISDAY",
-    "CCCma check": "Done but units are PPV and must be converted.",
     "CCCma comment": ""
   },
   "n2o_tclm-p19-hxy-air": {
@@ -976,7 +928,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Don't need to provide? Globally invariant.",
     "CCCma comment": ""
   },
   "n2o_tclm-u-hm-u": {
@@ -996,7 +947,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Don't need to provide? ",
     "CCCma comment": ""
   },
   "o3_tavg-al-hxy-u": {
@@ -1016,7 +966,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "?, See Amon",
     "CCCma comment": ""
   },
   "o3_tavg-p19-hxy-air": {
@@ -1036,7 +985,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Produce from original ozone forcing files which are on pressure levels (the \"right\" pressure levels?). This is radiative ozone on pressure levels. OZPAK is not saved in the model or done in the diagnostics and even so, is on LEVOZ  levels, not model levels. The physics has a work array on model levels, call OZPHS.",
     "CCCma comment": ""
   },
   "o3_tavg-p39-hy-air": {
@@ -1056,7 +1004,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "See Amon",
     "CCCma comment": ""
   },
   "o3_tclm-p19-hxy-air": {
@@ -1076,7 +1023,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "Derive from 37. They are the same for PI.",
     "CCCma comment": ""
   },
   "o3_tpt-al-hxy-u": {
@@ -1096,7 +1042,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "o3ste_tavg-al-hxy-u": {
@@ -1116,7 +1061,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "?, just a unit change?",
     "CCCma comment": ""
   },
   "rlutch4ref_tavg-u-hxy-u": {
@@ -1136,7 +1080,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "rlutcsch4ref_tavg-u-hxy-u": {
@@ -1156,7 +1099,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "rlutcso3ref_tavg-u-hxy-u": {
@@ -1176,7 +1118,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "rluto3ref_tavg-u-hxy-u": {
@@ -1196,7 +1137,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "rsutch4ref_tavg-u-hxy-u": {
@@ -1216,7 +1156,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "rsutcsch4ref_tavg-u-hxy-u": {
@@ -1236,7 +1175,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "rsutcso3ref_tavg-u-hxy-u": {
@@ -1256,7 +1194,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "rsuto3ref_tavg-u-hxy-u": {
@@ -1276,7 +1213,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "stratch4loss_tavg-al-hxy-u": {
@@ -1296,7 +1232,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "tropch4loss_tavg-al-hxy-u": {
@@ -1316,7 +1251,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "tropch4lossoh_tavg-al-hxy-u": {
@@ -1336,7 +1270,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "tropdo3chm_tavg-al-hxy-u": {
@@ -1356,7 +1289,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "tropo3ste_tavg-al-hxy-u": {
@@ -1376,7 +1308,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "wethno3_tavg-al-hxy-u": {
@@ -1396,7 +1327,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "wetnh3_tavg-u-hxy-u": {
@@ -1416,7 +1346,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, Jason",
     "CCCma comment": ""
   },
   "wetnh4_tavg-u-hxy-u": {
@@ -1436,7 +1365,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, Jason",
     "CCCma comment": ""
   },
   "wetno3_tavg-al-hxy-u": {
@@ -1456,7 +1384,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "",
     "CCCma comment": ""
   },
   "wetnoy_tavg-u-hxy-u": {
@@ -1476,7 +1403,6 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma check": "N/A, Jason",
     "CCCma comment": ""
   }
 }
