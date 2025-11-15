@@ -1,0 +1,93 @@
+{
+  "drynh3_tavg-u-hxy-u": {
+    "CCCma TS var name": "drynh3",
+    "CCCma diag file": "day",
+    "CMIP7 Compound Name": "atmosChem.drynh3.tavg-u-hxy-u.day.GLB",
+    "CMIP6 Compound Name": "AERday.drynh3",
+    "long_name": "Daily Dry Deposition Rate of NH3",
+    "frequency": "day",
+    "region": "glb",
+    "standard_name": "minus_tendency_of_atmosphere_mass_content_of_ammonia_due_to_dry_deposition",
+    "units": "kg m-2 s-1",
+    "dimensions": "longitude latitude time",
+    "cell_measures": "area: areacella"
+  },
+  "drynh4_tavg-u-hxy-u": {
+    "CCCma TS var name": "drynh4",
+    "CCCma diag file": "day",
+    "CMIP7 Compound Name": "atmosChem.drynh4.tavg-u-hxy-u.day.GLB",
+    "CMIP6 Compound Name": "AERday.drynh4",
+    "long_name": "Daily Dry Deposition Rate of NH4",
+    "frequency": "day",
+    "region": "glb",
+    "standard_name": "minus_tendency_of_atmosphere_mass_content_of_ammonium_dry_aerosol_particles_due_to_dry_deposition",
+    "units": "kg m-2 s-1",
+    "dimensions": "longitude latitude time",
+    "cell_measures": "area: areacella"
+  },
+  "drynoy_tavg-u-hxy-u": {
+    "CCCma TS var name": "drynoy",
+    "CCCma diag file": "day",
+    "CMIP7 Compound Name": "atmosChem.drynoy.tavg-u-hxy-u.day.GLB",
+    "CMIP6 Compound Name": "AERday.drynoy",
+    "long_name": "Daily Dry Deposition Rate of NOy",
+    "frequency": "day",
+    "region": "glb",
+    "standard_name": "minus_tendency_of_atmosphere_mass_content_of_noy_expressed_as_nitrogen_due_to_dry_deposition",
+    "units": "kg m-2 s-1",
+    "dimensions": "longitude latitude time",
+    "cell_measures": "area: areacella"
+  },
+  "flashrate_tavg-u-hxy-u": {
+    "CCCma TS var name": "flashrate",
+    "CCCma diag file": "day",
+    "CMIP7 Compound Name": "atmosChem.flashrate.tavg-u-hxy-u.day.GLB",
+    "CMIP6 Compound Name": "Eday.flashrate",
+    "long_name": "Lightning Flash Rate",
+    "frequency": "day",
+    "region": "glb",
+    "standard_name": "frequency_of_lightning_flashes_per_unit_area",
+    "units": "km-2 s-1",
+    "dimensions": "longitude latitude time",
+    "cell_measures": "area: areacella"
+  },
+  "wetnh3_tavg-u-hxy-u": {
+    "CCCma TS var name": "wetnh3",
+    "CCCma diag file": "day",
+    "CMIP7 Compound Name": "atmosChem.wetnh3.tavg-u-hxy-u.day.GLB",
+    "CMIP6 Compound Name": "AERday.wetnh3",
+    "long_name": "Daily Wet Deposition Rate of NH3",
+    "frequency": "day",
+    "region": "glb",
+    "standard_name": "minus_tendency_of_atmosphere_mass_content_of_ammonia_due_to_wet_deposition",
+    "units": "kg m-2 s-1",
+    "dimensions": "longitude latitude time",
+    "cell_measures": "area: areacella"
+  },
+  "wetnh4_tavg-u-hxy-u": {
+    "CCCma TS var name": "wetnh4",
+    "CCCma diag file": "day",
+    "CMIP7 Compound Name": "atmosChem.wetnh4.tavg-u-hxy-u.day.GLB",
+    "CMIP6 Compound Name": "AERday.wetnh4",
+    "long_name": "Daily Wet Deposition Rate of NH4",
+    "frequency": "day",
+    "region": "glb",
+    "standard_name": "minus_tendency_of_atmosphere_mass_content_of_ammonium_dry_aerosol_particles_due_to_wet_deposition",
+    "units": "kg m-2 s-1",
+    "dimensions": "longitude latitude time",
+    "cell_measures": "area: areacella"
+  },
+  "wetnoy_tavg-u-hxy-u": {
+    "CCCma TS var name": "wetnoy",
+    "CCCma diag file": "day",
+    "CMIP7 Compound Name": "atmosChem.wetnoy.tavg-u-hxy-u.day.GLB",
+    "CMIP6 Compound Name": "AERday.wetnoy",
+    "long_name": "Daily Wet Deposition Rate of NOy",
+    "frequency": "day",
+    "region": "glb",
+    "standard_name": "minus_tendency_of_atmosphere_mass_content_of_noy_expressed_as_nitrogen_due_to_wet_deposition",
+    "units": "kg m-2 s-1",
+    "dimensions": "longitude latitude time",
+    "cell_measures": "area: areacella"
+  }
+}
