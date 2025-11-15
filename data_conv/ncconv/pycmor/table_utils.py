@@ -916,7 +916,6 @@ def convert_table(
                 successful_conv     = d_return['success']
                 cmor_final_filename = d_return['cmor_final_filename']
 
-            #import pdb; pdb.set_trace()
             if 'exc_type' in d_return: # indicates an exception occurred
                 #if type(exc) == cmor.CMORError:
                 errtxt = d_return['errtxt']
