@@ -20,6 +20,8 @@ if [[ $nlat -eq 180 ]]; then
   echo "C*MKWGHT    180    1  360    1  1800 0 0    2" | ccc mkwght wght
 elif [[ $nlat -eq 360 ]]; then
   echo "C*MKWGHT    360    1  720    1  3600 0 0    2" | ccc mkwght wght
+elif [[ $nlat -eq 720 ]]; then
+  echo "C*MKWGHT    720    1  1440   1  7200 0 0    2" | ccc mkwght wght
 else
   echo "C*MKWGHT     64    1  128    1   640 1  0    " | ccc mkwght wght
 fi

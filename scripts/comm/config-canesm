@@ -886,6 +886,8 @@ function config_coupler_nl_coupler_par(){
     local env_runid
     local nlon_o
     local nlat_o
+    local nlon_a
+    local nlat_a
     local bulk_in_cpl
     local cpl_rs_abort_if_missing_field
     local specified_bc_file
@@ -941,6 +943,16 @@ function config_coupler_nl_coupler_par(){
                   { nlon_o=1440 ; nlat_o=1206 ; nlon_i=1440 ; nlat_i=1206 ; } ;;
     esac
 
+    # determine the AGCM dimensions
+    case $CanAM_CONFIG in
+          *YY100*)
+                  { nlon_a=303  ; nlat_a=115   ; } ;;
+          *YY050*)
+                  { nlon_a=593  ; nlat_a=217   ; } ;;
+          *YY025*)
+                  { nlon_a=1173 ; nlat_a=421   ; } ;;
+    esac
+
     # make the modifications
     mod_nl nl_coupler_par  cpl_rs_abort_if_missing_field \
                            zero_runoff_sent_to_ocean     \
@@ -967,6 +979,8 @@ function config_coupler_nl_coupler_par(){
                            cpl_use_initial_conditions    \
                            cpl_river_route               \
                            cpl_verbosity                 \
+                           nlon_a                        \
+                           nlat_a                        \
                            nlon_o                        \
                            nlat_o >> ${mod_nl_log_file} 2>&1
 }

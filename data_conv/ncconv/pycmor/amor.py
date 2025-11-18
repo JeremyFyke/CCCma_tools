@@ -195,6 +195,16 @@ D_MODEL[model]['resolution'].update({
     'horizontal res'  : 'GEM_YYG050',
 })
 del model
+model = 'CanESM6-0-HR025'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
+D_MODEL[model]['resolution'].update({
+    'delt'          : 600.,  # AGCM timestep, units: seconds
+    'nlon'          : 1440,   # no. of longitudes
+    'nlat'          : 720,    # no. of latitudes
+    'horizontal res'  : 'GEM_YYG025',
+})
+del model
+
 
 ###############################################################################
 # Stuff for error logging
@@ -346,6 +356,23 @@ def get_hor_grid(model):
     elif horizontal_res == 'GEM_YYG050':
         # latitude grid
         lat_spacing = 0.5
+        lat_min = -90 + lat_spacing/2
+        lat_max = 90 - lat_spacing/2
+        n = 1 + (lat_max - lat_min)/lat_spacing
+        lat = np.linspace(lat_min, lat_max, int(n))
+        lat_bnds = get_bounds(lat, -90, 90)
+
+        # longitude grid
+        lon_spacing = 0.5
+        lon_min = 0.
+        lon_max = 360 - lon_spacing
+        n = 1 + (lon_max - lon_min)/lon_spacing
+        lon = np.linspace(lon_min, lon_max, int(n))
+        lon_bnds = get_bounds(lon)
+
+    elif horizontal_res == 'GEM_YYG025':
+        # latitude grid
+        lat_spacing = 0.25
         lat_min = -90 + lat_spacing/2
         lat_max = 90 - lat_spacing/2
         n = 1 + (lat_max - lat_min)/lat_spacing
