@@ -2860,7 +2860,7 @@ def agcm_to_cmor(
 
                         elif project == 'CMIP7':
                             cmor_ps_varname = 'ps_tavg-u-hxy-u'  #surface pressure name in cmip7
-                            tab_name = f"{project}-CCCma_atmos-{frequency}-{region}.json"  #might need to revisit this!
+                            tab_name = f"{project}-CCCma_atmos_{frequency}_{region}.json"  #might need to revisit this!
 
                         # tab_name = re.sub("\.json","",tab_name)
                         tab_name = os.path.splitext(tab_name)[0]

@@ -42,13 +42,15 @@ parser.add_argument("-m", "--nemo_mesh_file", type=str,
 #   3. Specify the variables to be converted. They are specified using the project's naming for them,
 #      (rather than by CCCma internal names; mapping from project-specific variable names to CCCma names is
 #      done internally in ncconv by its "CCCma tables").
-#      --> Example 1: In CMIP6, specifying a CMOR table name (e.g. Amon) plus a variable name (e.g. tas)
+#      --> Example 1: In CMIP6, specifying a CCCma table name (e.g. Amon) plus a variable name (e.g. tas)
 #          uniquely identifies a single variable to CMORize. Passing just the table name to pycmor tells it
-#          to convert all the variables in the table.
-#      --> Example 2: In CMIP7, CMOR tables don't specify a variables frequency or region. So to uniquely
-#          identify a variable to CMORize, all of variable name, table name, frequency and region have to
-#          be passed to pycmor. Passing just table + frequency + region (i.e., omitting variable names)
-#          is the equivalent to passing just table name for CMIP6.
+#          to convert all the variables in the table. Note that CCCma table names are synonomous with 
+#          CMOR table names in CMIP6.
+#      --> Example 2: In CMIP7, CCCma table name is no longer synonomous with CMOR table name, but now 
+#          also contains the frequency and region, in the following pattern: {cmortable}_{frequency}_{region}.
+#          The name is split into cmortable, frequency, and region vars before passing to convert_table. 
+#          Depending on how flexible we need to be, it may be more advisable to change to having convert_table
+#          read the frequency and region from the CCCma tabls. 
 #      The punchline is: specify all the input arguments needed to identify the variables you want converted,
 #      for the project you're converting them for.
 parser.add_argument("-p", "--project",  type=str,
@@ -58,8 +60,11 @@ parser.add_argument('--usertable', type=str,
 parser.add_argument("--exptable", type=str, default='cmip6_experiments/cmip6_experiment.txt',
                         help="path to experiment table, which identifies the model run using metadata defined by the project \
                             (e.g. source_id, experiment_id); defaults to cmip6_experiments/cmip6_experiment.txt")
-parser.add_argument("-t", "--cmortables",  type=str,
-                        help="A whitespace separated list of the CMOR table(s) to process (e.g. Omon)")
+parser.add_argument("-t", "--cccmatables",  type=str,
+                        help="A whitespace separated list of the CCCma table(s) to process (e.g. Omon). \
+                              Note that specification of CCCma tables has replaced CMOR tables in pycmor. \
+                              In CMIP6, the two are the same, while in CMIP7, the CCCma table names add \
+                              the frequency and region: {cccmatable} = {cmortable}_{frequency}_{region}")
 parser.add_argument("-c", "--cmorvars", type=str,
                         help=("A whitespace separated list of the CMOR variables to process (e.g. 'tos thetao'). "+
                               "If used with '-t', each var is searched for in each table, and a warning is "+
@@ -121,11 +126,16 @@ model_hash = tu.get_model_hash(args.runid, run_user=args.user, production=args.p
 # For each cmor table, parse the associated CCCma variable table and call the conversion scripts.
 print("Beginning conversions on {}".format(" ".join(cmortables_list)))
 for cmortable_tmp in cmortables_list:
-    #trying a hack here
-    cmortable_splt = cmortable_tmp.split('_')
-    cmortable = cmortable_splt[0]
-    frequency = cmortable_splt[1]
-    region = cmortable_splt[2]
+
+    if project == 'CMIP7':
+        cmortable_splt = cmortable_tmp.split('_')
+        cmortable = cmortable_splt[0]
+        frequency = cmortable_splt[1]
+        region = cmortable_splt[2]
+    else:
+        cmortable = cmortable_tmp
+        frequency = None
+        region = None
 
     print("Processing CMOR table: {}".format(cmortable)) 
     print("         at frequency: {}".format(frequency)) 
