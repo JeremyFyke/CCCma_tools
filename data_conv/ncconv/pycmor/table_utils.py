@@ -1839,7 +1839,8 @@ def deduce_conversion_realm(var_dat):
     arealms = ['atmos', 'land', 'atmos land', 'landIce',
                 'land landIce', 'landIce land', 'aerosol',
                 'atmos atmosChem', 'atmosChem', 'atmos aerosol land',
-                'atmosChem aerosol']
+                'atmosChem aerosol', 'atmos aerosol', 'aerosol atmos atmosChem',
+                'aerosol atmosChem', 'atmos atmosChem aerosol' ]
 
     #=====================
     # get target grid text
