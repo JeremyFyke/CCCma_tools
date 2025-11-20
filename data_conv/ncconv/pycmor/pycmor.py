@@ -116,7 +116,7 @@ if args.prod:
     tu.check_repo()
 
 # Split the space-separated cmor table and variable input strings into lists
-cmortables_list = args.cmortables.split(' ')
+cccmatables_list = args.cccmatables.split(' ')
 cmorvars_list = args.cmorvars.split(' ') if args.cmorvars else None
 
 # Set model hash for this conversion
@@ -124,16 +124,16 @@ print("Setting model hash")
 model_hash = tu.get_model_hash(args.runid, run_user=args.user, production=args.prod)
 
 # For each cmor table, parse the associated CCCma variable table and call the conversion scripts.
-print("Beginning conversions on {}".format(" ".join(cmortables_list)))
-for cmortable_tmp in cmortables_list:
+print("Beginning conversions on {}".format(" ".join(cccmatables_list)))
+for cccmatable in cccmatables_list:
 
-    if project == 'CMIP7':
-        cmortable_splt = cmortable_tmp.split('_')
-        cmortable = cmortable_splt[0]
-        frequency = cmortable_splt[1]
-        region = cmortable_splt[2]
+    if args.project == 'CMIP7':
+        cccmatable_splt = cccmatable.split('_')
+        cmortable = cccmatable_splt[0]
+        frequency = cccmatable_splt[1]
+        region = cccmatable_splt[2]
     else:
-        cmortable = cmortable_tmp
+        cmortable = cccmatable
         frequency = None
         region = None
 
@@ -183,7 +183,7 @@ if cmorvars_list:
     for var in cmorvars_list:
         if var not in tu.user_req_vars_in_tables:
             print("\nWarning.. user requested var '{}' not found in any of the requested tables \
-                  ({})".format(var," ".join(cmortables_list)))
+                  ({})".format(var," ".join(cccmatables_list)))
 
 # dump calculated variable hash to json file
 if args.check_deltas:

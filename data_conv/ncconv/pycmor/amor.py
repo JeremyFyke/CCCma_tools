@@ -2852,18 +2852,15 @@ def agcm_to_cmor(
                         # cccvar_ps is the variable name for surface pressure in the
                         # 'CCCma TS var name' column of the output_variables spreadsheet.
 
-                        if project == 'CMIP6':
+                        if project == 'CMIP6' or project == 'SNAPSI':
                             cmor_ps_varname = 'ps'  #surface pressure name in cmip6
                             tab_name = re.sub("{}_".format(project),"",cmortable)
-                            # tab_name = re.sub("\.json","",tab_name)
                             tab_name = os.path.splitext(tab_name)[0]  #need to validate this with cmip6
 
                         elif project == 'CMIP7':
                             cmor_ps_varname = 'ps_tavg-u-hxy-u'  #surface pressure name in cmip7
                             tab_name = f"{project}-CCCma_atmos_{frequency}_{region}.json"  #might need to revisit this!
 
-                        # tab_name = re.sub("\.json","",tab_name)
-                        tab_name = os.path.splitext(tab_name)[0]
                         suffix   = "{}_for_AGCM_ML_{}".format(cccvar_ps.lower(),tab_name)
                         ccc_pfx  = cccts.rpartition( '_' + cccdiagfile )[0] # e.g. cccdiagfile = 'gs', 'ds', etc
                         cccts_ps = "{}_{}".format(ccc_pfx,suffix)
@@ -2873,7 +2870,7 @@ def agcm_to_cmor(
                         else:
                             print("using already generated {} for model level conversion for {} in {}".format(cccts_ps, cmorvar, tab_name))
                         
-                        if project == 'CMIP6':
+                        if project == 'CMIP6' or project == 'SNAPSI':
                             cmorvar_ps = 'ps'
                             cmortable_ps = cmortable
                             dimensions_ps = d_table['atmos']['variable_entry'][cmorvar_ps]['dimensions']
