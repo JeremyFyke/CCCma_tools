@@ -984,7 +984,7 @@ def convert_table(
     #===============================
     for ts_file in glob.glob("sc_*"):
         print("Cleaning {}".format(ts_file))
-        # os.remove(ts_file)  #temporarily skipping this until I can figure out why it is removing stuff too early
+        os.remove(ts_file)  
 
     #===================================
     # Output stats and create final logs

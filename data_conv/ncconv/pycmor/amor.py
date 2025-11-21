@@ -2856,34 +2856,38 @@ def agcm_to_cmor(
                             cmor_ps_varname = 'ps'  #surface pressure name in cmip6
                             tab_name = re.sub("{}_".format(project),"",cmortable)
                             tab_name = os.path.splitext(tab_name)[0]  #need to validate this with cmip6
+                            tab_file = f"{project}-CCCma_{tab_name}.json"
 
                         elif project == 'CMIP7':
-                            cmor_ps_varname = 'ps_tavg-u-hxy-u'  #surface pressure name in cmip7
-                            tab_name = f"{project}-CCCma_atmos_{frequency}_{region}.json"  #might need to revisit this!
+                            tab_name = f'atmos_{frequency}_{region}'
+                            tab_file = f"{project}-CCCma_{tab_name}.json"  #might need to revisit this!
+                            cmor_ps_prefix= 'ps_'  #surface pressure names in cmip7 depend on frequency and region, so we search the cmortable
+                            cmor_ps_varname = fetch_ps_varname_from_cmortable(tab_file, source_vtabdir, cmor_ps_prefix)
 
                         suffix   = "{}_for_AGCM_ML_{}".format(cccvar_ps.lower(),tab_name)
                         ccc_pfx  = cccts.rpartition( '_' + cccdiagfile )[0] # e.g. cccdiagfile = 'gs', 'ds', etc
                         cccts_ps = "{}_{}".format(ccc_pfx,suffix)
                         if not os.path.exists(cccts_ps):
                             print("generating surface pressure file for model level conversion for {} in {}".format(cmorvar,tab_name))
-                            generate_surface_pressure_for_model_levs(ccc_pfx, suffix, tab_name, source_vtabdir, project, cmor_ps_varname)
+                            generate_surface_pressure_for_model_levs(ccc_pfx, suffix, tab_file, source_vtabdir, project, cmor_ps_varname)
                         else:
                             print("using already generated {} for model level conversion for {} in {}".format(cccts_ps, cmorvar, tab_name))
                         
+                        cmorvar_ps = cmor_ps_varname
                         if project == 'CMIP6' or project == 'SNAPSI':
-                            cmorvar_ps = 'ps'
                             cmortable_ps = cmortable
-                            dimensions_ps = d_table['atmos']['variable_entry'][cmorvar_ps]['dimensions']
-
-                            l = [s for s in dimensions_ps.split() if 'time' in s] # find the name of the time dimension (e.g. 'time', 'time1')
-                            assert len(l) == 1, 'surface pressure should have only one time dimension'
-                            time_ps = l[0]
-                        
                         elif project ==  'CMIP7':
-                            cmorvar_ps = 'ps_tavg-u-hxy-u'  #cmip7 hack
                             cmortable_ps = 'atmos'
-                            time_ps = "time"
-                        
+
+                        dimensions_ps = d_table[cmortable_ps]['variable_entry'][cmorvar_ps]['dimensions']
+
+                        if not isinstance(dimensions_ps, list):  
+                            dimensions_ps = dimensions_ps.split()
+
+                        l = [s for s in dimensions_ps if 'time' in s] # find the name of the time dimension (e.g. 'time', 'time1')
+                        assert len(l) == 1, 'surface pressure should have only one time dimension'
+                        time_ps = l[0]
+
                         d = {
                             'cmortable'     : cmortable_ps,
                             'cmortables_dir': cmortables_dir,
@@ -3294,6 +3298,22 @@ def agcm_to_cmor(
     })
     return True
 
+def fetch_ps_varname_from_cmortable(cmortable, source_vtabdir, surf_pres_prefix):
+    """
+        Search 'cmortable' for the surface pressure variable name and return 
+    """
+    #TODO: some of the shorter period variables (sub-daily) have multiple 
+    #"ps_" variables. Have to think on which are needed and how to distinguish them!
+    surf_pres_table = tu.get_vartab(source_vtabdir, cmortable)
+
+    pattern_to_match = r"^{}".format(surf_pres_prefix)
+    for key in surf_pres_table.keys():
+        ps_match = re.match(pattern_to_match, key)
+        if ps_match:
+            surf_pres_varname = key
+
+    return surf_pres_varname
+
 def generate_surface_pressure_for_model_levs(ccc_pfx, out_suff, cmortable, source_vtabdir, project, surf_pres_varname='ps'):
     """
         Generate the surface pressure file necessary for conversions on AGCM model levels
@@ -3301,7 +3321,6 @@ def generate_surface_pressure_for_model_levs(ccc_pfx, out_suff, cmortable, sourc
     #------------------------
     # get pressure level data
     #------------------------
-
     try:
         surf_pres_row = tu.get_vartab(source_vtabdir, cmortable)[surf_pres_varname]
     except KeyError:
