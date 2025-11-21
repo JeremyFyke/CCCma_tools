@@ -2,11 +2,13 @@
 #   agcm_diag.tsk
 if (( with_diag == 1 )); then
     #get some time step information from model namelist
-    namelist_file=${WRK_DIR}/config/CanAM/namelists/model_settings.nml
+    namelist_file=${WRK_DIR}/config/CanAM/namelists/canam_settings
     isgg=$(get_namelist_var isgg ${namelist_file}); export isgg
     isbeg=$(get_namelist_var isbeg ${namelist_file}); export isbeg
     israd=$(get_namelist_var israd ${namelist_file}); export israd
     issp=$(get_namelist_var issp ${namelist_file}); export issp
+
+    namelist_file=${WRK_DIR}/config/CanAM/namelists/gem_settings.nml
     delt=$(get_namelist_var Step_dt ${namelist_file}); export delt
     source ${CANESM_SRC_ROOT}/CanDIAG/diag4/canam_diag.sh
 else
