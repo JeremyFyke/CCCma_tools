@@ -1,7 +1,8 @@
 #!/bin/bash
 set -e
 function usage(){
-    echo "$(basename $0): [ -a EXTRA_JSON_FILES_TO_ADD ] [ -l LICENSE_PATT ] ncconv_dir=NCCONV_DIR dest_dir=DEST_DIR"
+    echo "$(basename $0): [ -a EXTRA_JSON_FILES_TO_ADD ] [ -l LICENSE_PATT ] [ -p DIAG_PIPELINE ]"
+    echo "                  ncconv_dir=NCCONV_DIR dest_dir=DEST_DIR"
     echo "                  runid=RUNID conv_project=CONV_PROJECT source_id=SOURCE_ID exp_id=EXPERIMENT_ID"
     echo "                  activity_id=ACTIVITY_ID [subexp_id=SUBEXPERIMENT_ID]"
     echo ""
@@ -15,6 +16,7 @@ function usage(){
     echo "      -l LICENSE_PATT:            (optional) override the user license requirements with the specified REGEX pattern."
     echo "                                          This pattern will be compared against the user specified license at"
     echo "                                          conversion time, by CMOR."
+    echo "      -p DIAG_PIPELINE:           (optional) Specify the diagnostics pipeline pycmor will interface with: CanDIAG|CanPROC"
     echo ""
     echo "  Arguments:"
     echo "      ncconv_dir:     directory containing the netcdf conversion repo"
@@ -37,10 +39,11 @@ function parse_args(){
     override_license_reqs=0     # by default the license reqs specified by the conversion project should be respected
 
     # Parse flags
-    while getopts a:l:h flag; do
+    while getopts a:l:p:h flag; do
         case $flag in
             a) path2extra_json_files="$OPTARG"; add_extra_json_files=1 ;;
             l) license_patt="$OPTARG"; override_license_reqs=1 ;;
+            p) diag_pipeline="$OPTARG"; add_diag_pipeline=1 ;;
             h) usage; exit 0 ;;
         esac
     done
@@ -114,7 +117,11 @@ function add_to_tables(){
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     file_prefix="cccma_" # currently we assume this static prefix.. but this could be mod'd in the future
     conv_cmor_table_dir=${dest_dir}/projects/${conv_project}/cmor-tables
-    conv_variable_table_dir=${dest_dir}/projects/${conv_project}/cccma-tables
+    if [[ "$add_diag_pipeline" == "1" ]]; then
+        conv_variable_table_dir=${dest_dir}/projects/${conv_project}/cccma-tables-${diag_pipeline}
+    else
+        conv_variable_table_dir=${dest_dir}/projects/${conv_project}/cccma-tables
+    fi 
     conv_main_cv_file=$conv_cmor_table_dir/${conv_project}_CV.json
 
     if [[ ! -d "${path2extra_json_files}" ]]; then
