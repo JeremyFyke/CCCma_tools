@@ -4,23 +4,37 @@
 set -e
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 
-# function for checking if file already exists in the database
-checkDB() {
-  exists=1
-  release tmp.nc  # release any existing file
-  # attempt to access file in database
-  access tmp.nc $1 || exists=0
-  echo $exists
+# functions to get appropriate years for the file name
+fileYear () {
+  # the year in the filename corresponding to the model time
+  echo $1 | awk  '{printf "%04d",$1}'
 }
+forcingYear() {
+  # the year associated with the forcing file
+  # source imsi_get_dada.sh
+  if [[ -z $iaf_loop_year ]] || [[ -z $iaf_year_offset ]] ; then 
+    # if no offsets, then just use year
+    echo $( fileYear $1)
+  else
+    # identify appropriate forcing year given loop and offsets
+  yearca=$(( $1 - run_start_year + 1 ))
+  yd=$(( iaf_loop_year - iaf_year_offset ))
+  fyl=$(( iaf_year_offset + 1 + (yd+yearca-1)%yd ))
+  echo ${fyl} | awk  '{printf "%04d",$1}'
+  fi
+}
+
+# make RUNPATH directory if not already available
+mkdir -p $RUNPATH
 
 # get copy of the domain.cfg file (from imsi_get_input_files)
 \cp ${WRK_DIR}/config/imsi_get_input_files.sh imsi_get_domain.sh
 sed -i '/domain_cfg/!d' imsi_get_domain.sh
 source imsi_get_domain.sh
 
-# again copy imsi_get_input_files and only keep the DADA export statements
+# again copy imsi_get_input_files and only keep the DADA + iaf_offset export statements
 \cp ${WRK_DIR}/config/imsi_get_input_files.sh imsi_get_dada.sh
-sed -i '/dada\|DADA/!d; /=/!d' imsi_get_dada.sh
+sed -i '/dada\|DADA\|iaf_/!d; /=/!d' imsi_get_dada.sh
 source imsi_get_dada.sh
 
 # Inner loop
@@ -31,6 +45,10 @@ for index in $(seq 1 $inner_loop_count); do
   source inner_loop_time_params
   
   echo "Processing inner loop: $inner_loop_start_date to $inner_loop_stop_date"
+  
+  # years spanned by this loop (+/-1)
+  year1=$(( inner_loop_start_year - 1 ))
+  year2=$(( inner_loop_stop_year + 1 ))
   
   # set time params needed for accessing files. Consider replacing with consistent
   # timers (e.g. inner_loop_start). Interface like this maybe should be defined in
@@ -67,22 +85,39 @@ for index in $(seq 1 $inner_loop_count); do
   if [[ $inner_loop_start_date == $run_start_date ]] ; then
     if [[ $ocean_from_initialization == "on" ]] ; then
       # Start from rest
+      # attempt to access filess in database in case they already exist
+      access dada_ic_temperature.nc dada_ic_temperature.nc na
+      access dada_ic_salinity.nc dada_ic_salinity.nc na
+      if [[ -L dada_ic_temperature.nc && -L dada_ic_salinity.nc ]] && [[ -e dada_ic_temperature.nc && -e dada_ic_salinity.nc ]] ; then
+        # do not generate new files since they are both available
+        inDB=1
+        echo "IC Already in DB" > ic_status
+        release dada_ic_temperature.nc  # release links
+        release dada_ic_salinity.nc
+      else
+        # generate new files since at least one is not available
+        inDB=0
+        release dada_ic_temperature.nc  # release links in case one of the files exist
+        release dada_ic_salinity.nc
       with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -o dada_ic_VAR.nc -y ${dada_ic_year} -t 0 > ic_status
+      fi
     else
       # hot start; interpolate restart files from parent run
+      inDB=0
       with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y ${dada_ic_year} -t 0 -H 1 -V 1 > ic_status
     fi
-    if [[ -z "$(ls ./dada_ic_*.nc)" && -z "$(ls ./restart*.nc)" ]] ; then
+    if [ $inDB==0 ] && [[ -z "$(ls ./dada_ic_*.nc)" && -z "$(ls ./restart*.nc)" ]] ; then
       echo "ERROR: No IC files generated!"
       exit 29
-    else
+    elif [ $inDB==0 ] ; then
       # save initial condition files to the local run database
       if [[ $ocean_from_initialization == "on" ]] ; then
-        save dada_ic_temperature.nc dada_ic_temperature.nc
-        save dada_ic_salinity.nc dada_ic_salinity.nc
+        for ic_file in $(ls dada_ic_*.nc) ; do
+          save $ic_file $ic_file >> ic_status
+        done
       else
-        for rs in restart*.nc ; do
-          save $rs $rs
+        for rs_file in $(ls restart*.nc) ; do
+          save $rs_file $rs_file >> ic_status
         done
       fi
     fi
@@ -90,23 +125,26 @@ for index in $(seq 1 $inner_loop_count); do
     
   # boundary conditions
   if [[ $ctds_dnscl != 0 ]] && [[ $runmode == *"CanTODS"* ]] ; then
-    DneB=false  # check if any files are in the databse ( "any in DB"="ne in DD"="DneB" :) )
+    DneB=0  # check if any files are in the databse ( "any in DB"="ne in DD"="DneB" :) )
     # loop through relevant forcing years
-    for year in {$(($inner_loop_start_year - 1)), $(($inner_loop_stop_year +1))}; do
-      # 0-pad year
-      y4=$(( printf "%04d" "$year" ))
-      # check if file available in database already; if not, proceed to remap the boundary
-      if [[ $(checkDB obc_southP_dada_y${y4}.nc)=="1" ]]; then
-        # file exists in DB; do not generate
-        DneB=true
-        echo "${y4} in database." >> bc_status
+    for year in $( seq $year1 $year2 ); do
+      # attempt to access files in database in case they already exist
+      access obc_southP_dada_y$( fileYear ${year} ).nc obc_southP_dada_y$( forcingYear ${year} ).nc na
+      access obc_southA_dada_y$( fileYear ${year} ).nc obc_southA_dada_y$( forcingYear ${year} ).nc na
+      if [[ -L obc_southP_dada_y${y4}.nc && -L obc_southA_dada_y${y4}.nc ]] && [[ -e obc_southP_dada_y${y4}.nc && -e obc_southA_dada_y${y4}.nc ]] ; then
+        # do not generate new files since they are both available
+        DneB=1
+        echo "$( fileYear ${year} ) BCs Already in DB" >> bc_status
       else
+        # generate new files since at least one is not available
+        release obc_southP_dada_y${y4}.nc  # release links in case one of the files exist
+        release obc_southA_dada_y${y4}.nc
         # file not in database; proceed
-        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y $y4 -o obc_BDY_dada_yYYYY.nc -t 1 >> bc_status
+        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y $( fileYear ${year} ) -o obc_BDY_dada_yYYYY.nc -t 1 >> bc_status
       fi
     done
     # check if files in database or generatated
-    if [[ ! $DneB ]] && [ -z "$(ls ./obc_*_dada_y*.nc)" ] ; then
+    if [[ DneB==0 ]] && [ -z "$(ls ./obc_*_dada_y*.nc)" ] ; then
       echo "ERROR: No OBC files!"
       exit 10
     fi
@@ -117,96 +155,102 @@ for index in $(seq 1 $inner_loop_count); do
   # if not downscaling (i.e., forced CanTODS run, or using OMIP forcing),
   # then forcing is obtained in nemo_prelude and weighting is used
   if [[ $ctds_dnscl != 0 ]] || [[ $runmode != *"CanTODS"* ]]; then
-    DneB=false  # check if any files are in the databse
+    DneB=0  # check if any files are in the databse
     # loop through relevant forcing years
-    for year in {$(($inner_loop_start_year - 1)), $(($inner_loop_stop_year +1))}; do
-      # 0-pad year
-      y4=$(( printf "%04d" "$year" ))
+    for year in $(seq $year1 $year2); do
+      # attempt to access temperature file in database in case it already exists
+      access tair_dada_y$( fileYear ${year} ).nc tair_dada_y$( forcingYear ${year} ).nc na
       # check if file available in database already; if not, proceed to remap atmospheric forcing
-      if [[ $(checkDB tair_dada_y${y4}.nc)=="1" ]] ; then
+      if [[ -L tair_dada_y$( fileYear ${year} ).nc ]] && [[ -e tair_dada_y$( fileYear ${year} ).nc ]] ; then
         # file exists in DB; do not generate
-        DneB=true
-        echo "${y4} in database." >> frc_status
+        DneB=1
+        echo "$( fileYear ${year} ) in database." >> frc_status
       else
         # file not in database; proceed
-        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y $y4 -o VAR_dada_yYYYY -t 2 >> frc_status
+        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y $( fileYear ${year} ) -o VAR_dada_yYYYY -t 2 >> frc_status
       fi
     done
     # check if files in database or generatated
-    if [[ ! $DneB ]] && [ -z "$(ls ./tair_dada_y*)" ] ; then
+    if [[ $DneB==0 ]] && [ -z "$(ls ./tair_dada_y*)" ] ; then
       echo "ERROR: no atmospheric forcing files!"
       exit 92
     fi
   fi
 
   # sea-surface salinity
-  if [[ $nemo_nn_sssr != 0 ]] ; then
-    DneB=false  # check if any files are in the databse
+  if [[ $nn_sssr != 0 ]] ; then
+    DneB=0  # check if any files are in the databse
     # loop through relevant forcing years
-    for year in {$(($inner_loop_start_year - 1)), $(($inner_loop_stop_year +1))}; do
-      # 0-pad year
-      y4=$(( printf "%04d" "$year" ))
+    for year in $(seq $year1 $year2); do
+      # attempt to access file in database in case it already exists
+      access sss_dada_y$( fileYear ${year} ).nc sss_dada_y$( forcingYear ${year} ).nc na
       # check if file available in database already; if not, proceed to remap surface salinity
-      if [[ $(checkDB sss_dada_y${y4}.nc)=="1" ]] ; then
+      if [[ -L sss_dada_y$( fileYear ${year} ).nc ]] && [[ -e sss_dada_y$( fileYear ${year} ).nc ]] ; then
         # file exists in DB; do not generate
-        DneB=true
-        echo "${y4} in database." >> sos_status
+        DneB=1
+        echo "$( fileYear ${year} ) in database." >> sos_status
       else
         # file not in database; proceed
-        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y $y4 -o sss_dada_yYYYY -t 4 >> sos_status
+        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y $( fileYear ${year} ) -o sss_dada_yYYYY.nc -t 4 >> sos_status
       fi
     done
     # check if files in database or generatated
-    if [[ ! $DneB ]] && [ -z "$(ls ./sss_dada_y*)" ] ; then
-      echo "ERROR: SSS files!"
+    if [[ $DneB==0 ]] && [ -z "$(ls ./sss_dada_y*)" ] ; then
+      echo "ERROR: no SSS files!"
       exit 2007
     fi
   fi
 
-  # river forcing
-  # TODO: rivers will need to be remapped properly
-  if [[ $nemo_ln_rnf == "on" ]] && [[ $runmode != *"CanTODS"* ]]; then
-    DneB=false  # check if any files are in the databse
-    for year in {$(($inner_loop_start_year - 1)), $(($inner_loop_stop_year +1))}; do
-      # 0-pad year
-      y4=$(( printf "%04d" "$year" ))
-      # check if file available in database already; if not, proceed to remap surface salinity
-      if [[ $(checkDB sss_dada_y${y4}.nc)=="1" ]] ; then
-        # file exists in DB; do not generate
-        DneB=true
-        echo "${y4} in database." >> rvr_status
-      else
-        # file not in database; proceed
-        if [[ -z "${nemo_river_remap}" ]] ; then
-          # don't remap/rescale rivers; simply copy
-          with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -o rvr_dada -y $y4 -t 3 >> rvr_status
-        else
-          # remap/rescale rivers; need to get files for that
-          remapFile=nemo_river_remap_$(printf %04d $inner_loop_start_year)01-$(printf %04d $inner_loop_stop_year)12.nc
-          access $remapFile $nemo_river_remap
-          access dpg.nc $dada_parent_grid || ln -s $dada_parent_grid dpg.nc # get parent grid for remapping
-          # rescale
-          with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -o rvr_dada -y $y4 -t 3 -v $remapFile -g dpg.nc >> rvr_status
-          # remove temporary files
-          release -f $remapFile
-          release -f dpg.nc
-        fi
+  # save annual forcing files to the database
+  for year in $(seq $year1 $year2); do
+    # loop through each year and save with the appropriate iaf_offset & iaf_loop value in file name
+    for dada_file in $(ls *dada*_y$( fileYear $year ).nc) ; do
+      if [[ ! -L $dada_file ]] ; then
+        save $dada_file ${dada_file/y$( fileYear ${year} )/y$( forcingYear ${year} )}
       fi
     done
+  done
+
+  # river forcing
+  # TODO: rivers will need to be remapped properly
+  if [[ ${ln_rnf} != ".false." ]] ; then
+    # attempt to access file in database in case it already exists
+    access rvr_dada.nc rvr_dada.nc na
+    if [[ -L rvr_dada.nc ]] && [[ -e rvr_dada.nc ]] ; then
+        # file exists in DB; do not generate
+      inDB=1
+        echo "$( fileYear ${year} ) in database." >> rvr_status
+      release rvr_dada.nc
+    else
+    inDB=0
+      # file not in database; proceed
+      if [[ -z "${nemo_river_remap}" ]] ; then
+        # don't remap/rescale rivers; simply copy river file
+        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -o rvr_dada -y $( fileYear ${year} ) -t 3 >> rvr_status
+      else
+        # remap/rescale rivers; need to get files for that
+        y1=$(echo ${inner_loop_start_year} | awk  '{printf "%04d",$1}')
+        y2=$(echo ${inner_loop_stop_year} | awk  '{printf "%04d",$1}') r
+        remapFile=nemo_river_remap_${y1}01-${y2}12.nc
+        access $remapFile $nemo_river_remap
+        access dpg.nc $dada_parent_grid || ln -s $dada_parent_grid dpg.nc # get parent grid for remapping
+        # rescale
+        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -o rvr_dada -y $( fileYear ${year} ) -t 3 -v $remapFile -g dpg.nc >> rvr_status
+        # remove temporary files
+        release -f $remapFile
+        release -f dpg.nc
+      fi
+    fi
     # check if files in database or generatated
-    if [[ ! $DneB ]] && [ -z "$(ls ./rvr_dada).nc" ] ; then
+    if [[ $inDB==0 ]] && [ -z "$(ls ./rvr_dada.nc)" ] ; then
       echo "ERROR: No river files!"
       exit 28
+    elif [[ $inDB==0 ]]; then
+      # save files
+      for rvr in $(ls rvr_dada.*nc) ; do
+        save $rvr $rvr
+      done
     fi
   fi
-done  # End Internal Loop
 
-# save all forcing files to run database
-if [[ -f *_dada_*.nc ]] ; then
-  for dada_file in *_dada_*.nc ; do
-    save $dada_file $dada_file
-  done
-else
-  echo "No files produced?!"
-  exit 99
-fi
+done  # End Internal Loop
