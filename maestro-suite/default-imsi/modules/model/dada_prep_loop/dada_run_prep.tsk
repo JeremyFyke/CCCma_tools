@@ -17,10 +17,10 @@ forcingYear() {
     echo $( fileYear $1)
   else
     # identify appropriate forcing year given loop and offsets
-  yearca=$(( $1 - run_start_year + 1 ))
-  yd=$(( iaf_loop_year - iaf_year_offset ))
-  fyl=$(( iaf_year_offset + 1 + (yd+yearca-1)%yd ))
-  echo ${fyl} | awk  '{printf "%04d",$1}'
+    yearca=$(( $1 - run_start_year + 1 ))
+    yd=$(( iaf_loop_year - iaf_year_offset ))
+    fyl=$(( iaf_year_offset + 1 + (yd+yearca-1)%yd ))
+    echo ${fyl} | awk  '{printf "%04d",$1}'
   fi
 }
 
@@ -99,17 +99,17 @@ for index in $(seq 1 $inner_loop_count); do
         inDB=0
         release dada_ic_temperature.nc  # release links in case one of the files exist
         release dada_ic_salinity.nc
-      with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -o dada_ic_VAR.nc -y ${dada_ic_year} -t 0 > ic_status
+        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -o dada_ic_VAR.nc -y ${dada_ic_year} -t 0 > ic_status
       fi
     else
       # hot start; interpolate restart files from parent run
       inDB=0
       with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y ${dada_ic_year} -t 0 -H 1 -V 1 > ic_status
     fi
-    if [ $inDB==0 ] && [[ -z "$(ls ./dada_ic_*.nc)" && -z "$(ls ./restart*.nc)" ]] ; then
+    if [[ $inDB == 0 ]] && [[ -z "$(ls ./dada_ic_*.nc)" && -z "$(ls ./restart*.nc)" ]] ; then
       echo "ERROR: No IC files generated!"
       exit 29
-    elif [ $inDB==0 ] ; then
+    elif [[ $inDB == 0 ]] ; then
       # save initial condition files to the local run database
       if [[ $ocean_from_initialization == "on" ]] ; then
         for ic_file in $(ls dada_ic_*.nc) ; do
@@ -144,11 +144,10 @@ for index in $(seq 1 $inner_loop_count); do
       fi
     done
     # check if files in database or generatated
-    if [[ DneB==0 ]] && [ -z "$(ls ./obc_*_dada_y*.nc)" ] ; then
+    if [[ $DneB == 0 ]] && [ -z "$(ls ./obc_*_dada_y*.nc)" ] ; then
       echo "ERROR: No OBC files!"
       exit 10
     fi
-    rm -f remap_obc.json
   fi
 
   # atmospheric forcing if downscaling
@@ -171,7 +170,7 @@ for index in $(seq 1 $inner_loop_count); do
       fi
     done
     # check if files in database or generatated
-    if [[ $DneB==0 ]] && [ -z "$(ls ./tair_dada_y*)" ] ; then
+    if [[ $DneB == 0 ]] && [ -z "$(ls ./tair_dada_y*)" ] ; then
       echo "ERROR: no atmospheric forcing files!"
       exit 92
     fi
@@ -195,7 +194,7 @@ for index in $(seq 1 $inner_loop_count); do
       fi
     done
     # check if files in database or generatated
-    if [[ $DneB==0 ]] && [ -z "$(ls ./sss_dada_y*)" ] ; then
+    if [[ $DneB == 0 ]] && [ -z "$(ls ./sss_dada_y*)" ] ; then
       echo "ERROR: no SSS files!"
       exit 2007
     fi
@@ -217,12 +216,12 @@ for index in $(seq 1 $inner_loop_count); do
     # attempt to access file in database in case it already exists
     access rvr_dada.nc rvr_dada.nc na
     if [[ -L rvr_dada.nc ]] && [[ -e rvr_dada.nc ]] ; then
-        # file exists in DB; do not generate
+      # file exists in DB; do not generate
       inDB=1
-        echo "$( fileYear ${year} ) in database." >> rvr_status
+      echo "$( fileYear ${year} ) in database." >> rvr_status
       release rvr_dada.nc
     else
-    inDB=0
+      inDB=0
       # file not in database; proceed
       if [[ -z "${nemo_river_remap}" ]] ; then
         # don't remap/rescale rivers; simply copy river file
@@ -242,10 +241,10 @@ for index in $(seq 1 $inner_loop_count); do
       fi
     fi
     # check if files in database or generatated
-    if [[ $inDB==0 ]] && [ -z "$(ls ./rvr_dada.nc)" ] ; then
+    if [[ $inDB == 0 ]] && [ -z "$(ls ./rvr_dada.nc)" ] ; then
       echo "ERROR: No river files!"
       exit 28
-    elif [[ $inDB==0 ]]; then
+    elif [[ $inDB == 0 ]]; then
       # save files
       for rvr in $(ls rvr_dada.*nc) ; do
         save $rvr $rvr
