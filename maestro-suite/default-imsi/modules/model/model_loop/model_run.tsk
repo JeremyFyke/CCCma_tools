@@ -62,7 +62,7 @@ for index in $(seq 1 $inner_loop_count); do
       total_mpi_tasks=$(( total_mpi_tasks + CanCPL_MPIPROCS ))
     fi
 
-    if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "OMIP"* ] || (( USE_SAS == 1 )); then
+    if [ "${model_config}" = "ESM" ] || [[ "${model_config}" == "OMIP"* ]] || (( USE_SAS == 1 )); then
         source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_nemo_imsi.sh
         nemo_end_step=$(get_namelist_var nn_itend namelist_cfg) # this is required by directory packing below to know the RS to use
         total_mpi_tasks=$(( total_mpi_tasks + CanNEMO_MPIPROCS ))
