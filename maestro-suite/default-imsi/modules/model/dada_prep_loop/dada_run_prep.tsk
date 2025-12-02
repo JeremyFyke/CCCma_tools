@@ -100,7 +100,7 @@ for index in $(seq 1 $inner_loop_count); do
         inDB=0
         release dada_ic_temperature.nc  # release links in case one of the files exist
         release dada_ic_salinity.nc
-        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -o dada_ic_VAR.nc -y ${dada_ic_year} -t 0 -g dada_ic_template.nc > ic_status
+        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -o dada_ic_VAR.nc -y ${dada_ic_year} -t 0 -m dada_ic_template.nc > ic_status
       fi
     else
       # hot start; interpolate restart files from parent run
