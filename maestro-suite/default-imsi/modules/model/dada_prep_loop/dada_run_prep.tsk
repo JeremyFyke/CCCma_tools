@@ -29,7 +29,7 @@ mkdir -p $RUNPATH
 
 # get copy of the domain.cfg file (from imsi_get_input_files)
 \cp ${WRK_DIR}/config/imsi_get_input_files.sh imsi_get_domain.sh
-sed -i '/domain_cfg/!d' imsi_get_domain.sh
+sed -i '/domain_cfg/\|dada_bdy/\|dada_ic_template/!d' imsi_get_domain.sh
 source imsi_get_domain.sh
 
 # again copy imsi_get_input_files and only keep the DADA + iaf_offset export statements
@@ -96,10 +96,11 @@ for index in $(seq 1 $inner_loop_count); do
         release dada_ic_salinity.nc
       else
         # generate new files since at least one is not available
+        # remap to a template rather than the domain because eORCA grids have an extra row in the y-direction
         inDB=0
         release dada_ic_temperature.nc  # release links in case one of the files exist
         release dada_ic_salinity.nc
-        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -o dada_ic_VAR.nc -y ${dada_ic_year} -t 0 > ic_status
+        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -o dada_ic_VAR.nc -y ${dada_ic_year} -t 0 -g dada_ic_template.nc > ic_status
       fi
     else
       # hot start; interpolate restart files from parent run
@@ -124,27 +125,38 @@ for index in $(seq 1 $inner_loop_count); do
   fi
     
   # boundary conditions
-  if [[ $ctds_dnscl != 0 ]] && [[ $runmode == *"CanTODS"* ]] ; then
+  if [[ $CanNEMO_CONFIG == *"CanTODS"* ]] ; then
     DneB=0  # check if any files are in the databse ( "any in DB"="ne in DD"="DneB" :) )
     # loop through relevant forcing years
     for year in $( seq $year1 $year2 ); do
       # attempt to access files in database in case they already exist
-      access obc_southP_dada_y$( fileYear ${year} ).nc obc_southP_dada_y$( forcingYear ${year} ).nc na
-      access obc_southA_dada_y$( fileYear ${year} ).nc obc_southA_dada_y$( forcingYear ${year} ).nc na
-      if [[ -L obc_southP_dada_y${y4}.nc && -L obc_southA_dada_y${y4}.nc ]] && [[ -e obc_southP_dada_y${y4}.nc && -e obc_southA_dada_y${y4}.nc ]] ; then
+      access obc_pac.nc dada_obc_southP_y$( forcingYear ${year} ).nc na
+      access obc_atl.nc dada_obc_southA_y$( forcingYear ${year} ).nc na
+      if [[ -L obc_pac.nc && -L obc_atl.nc ]] && [[ -e obc_pac.nc && -e obc_atl.nc ]] ; then
         # do not generate new files since they are both available
         DneB=1
         echo "$( fileYear ${year} ) BCs Already in DB" >> bc_status
       else
         # generate new files since at least one is not available
-        release obc_southP_dada_y${y4}.nc  # release links in case one of the files exist
-        release obc_southA_dada_y${y4}.nc
         # file not in database; proceed
-        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y $( fileYear ${year} ) -o obc_BDY_dada_yYYYY.nc -t 1 >> bc_status
+        if [[ ! -L obc_pac.nc ]] && [[ ! -e obc_pac.nc ]] ; then
+          # get the Pacfific boundary file for remapping
+          access bdy_pac.nc dada_bdy_pac.nc
+          with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y $( fileYear ${year} ) -o dada_obc_pac_yYYYY.nc -t 1 -b bdy_pac.nc >> bc_status
+          release bdy_pac.nc
+        fi
+        if [[ ! -L obc_atl.nc ]] && [[ ! -e obc_atl.nc ]] ; then
+          # get the atlantic boundary file for remapping
+          access bdy_atl.nc dada_bdy_atl.nc
+          with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y $( fileYear ${year} ) -o dada_obc_atl_yYYYY.nc -t 1 -b bdy_atl.nc >> bc_status
+          release bdy_atl.nc
+        fi
       fi
+      release obc_pac.nc  # release any potential links
+      release obc_atl.nc
     done
     # check if files in database or generatated
-    if [[ $DneB == 0 ]] && [ -z "$(ls ./obc_*_dada_y*.nc)" ] ; then
+    if [[ $DneB == 0 ]] && [ -z "$(ls ./dada_obc_*_y*.nc)" ] ; then
       echo "ERROR: No OBC files!"
       exit 10
     fi
@@ -153,7 +165,7 @@ for index in $(seq 1 $inner_loop_count); do
   # atmospheric forcing if downscaling
   # if not downscaling (i.e., forced CanTODS run, or using OMIP forcing),
   # then forcing is obtained in nemo_prelude and weighting is used
-  if [[ $ctds_dnscl != 0 ]] || [[ $runmode != *"CanTODS"* ]]; then
+  if [[ $ctds_dnscl != 0 ]] || [[ $CanNEMO_CONFIG != *"CanTODS"* ]]; then
     DneB=0  # check if any files are in the databse
     # loop through relevant forcing years
     for year in $(seq $year1 $year2); do
