@@ -112,7 +112,7 @@ for index in $(seq 1 $inner_loop_count); do
           source ${CANESM_SRC_ROOT}/imsi-config/lib/post_cpl_imsi.sh
         fi
         
-        if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "OMIP"* ] || (( USE_SAS == 1 )); then
+        if [ "${model_config}" = "ESM" ] || [[ "${model_config}" == "OMIP"* ]] || (( USE_SAS == 1 )); then
             source ${CANESM_SRC_ROOT}/imsi-config/lib/post_nemo_imsi.sh
         fi
 
