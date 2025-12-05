@@ -109,6 +109,7 @@ done
 NCCONV_DIR=${source_repo_location}/CCCma_tools/data_conv/ncconv
 
 # load config file
+echo "config file = $config_file"
 source $config_file
 
 eval ${ncconv_env_setup_command} || bail "The command '${ncconv_env_setup_command}' failed! Is your environment setup correctly?"
@@ -199,7 +200,9 @@ fi
 #-----------------------------
 # build experiment table entry
 #-----------------------------
-NEW_ENTRY=$(${NCCONV_DIR}/tools/create_experiment_entry runid=$runid run_start=$run_start_time run_stop=$run_stop_time\
+NEW_ENTRY=$(${NCCONV_DIR}/tools/create_experiment_entry runid=$runid run_start_year=$run_start_year run_start_month=$run_start_month \
+                                            run_start_day=$run_start_day run_start_hour=$run_start_hour run_stop_year=$run_stop_year \
+                                            run_stop_month=$run_stop_month run_stop_day=$run_stop_day run_stop_hour=$run_stop_hour \
                                             variant_label=$variant_label parent_runid=$parent_runid parent_branch_time=$parent_branch_time\
                                             source_id=$source_id experiment_id=$experiment_id activity_id=$activity_id\
                                             subexperiment_id=${subexperiment_id} compute_system=$compute_system)
