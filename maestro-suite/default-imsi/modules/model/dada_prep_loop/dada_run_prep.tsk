@@ -166,7 +166,7 @@ for index in $(seq 1 $inner_loop_count); do
   # atmospheric forcing if downscaling
   # if not downscaling (i.e., forced CanTODS run, or using OMIP forcing),
   # then forcing is obtained in nemo_prelude and weighting is used
-  if [[ $ctds_dnscl != 0 ]] || [[ $CanNEMO_CONFIG != *"CanTODS"* ]]; then
+  if [[ $experiment != *"OMIP"* ]] || [[ $CanNEMO_CONFIG != *"CanTODS"* ]]; then
     DneB=0  # check if any files are in the databse
     # loop through relevant forcing years
     for year in $(seq $year1 $year2); do
@@ -190,7 +190,7 @@ for index in $(seq 1 $inner_loop_count); do
   fi
 
   # sea-surface salinity
-  if [[ $nn_sssr != 0 ]] ; then
+  if [[ $nn_sssr != 0 ]]  && [[ $experiment != *"OMIP" ]] ; then
     DneB=0  # check if any files are in the databse
     # loop through relevant forcing years
     for year in $(seq $year1 $year2); do
@@ -225,7 +225,7 @@ for index in $(seq 1 $inner_loop_count); do
 
   # river forcing
   # TODO: rivers will need to be remapped properly
-  if [[ ${ln_rnf} != ".false." ]] ; then
+  if [[ ${ln_rnf} != ".false." ]]  && [[ $experiment != *"OMIP"* ]] ; then
     # attempt to access file in database in case it already exists
     access rvr_dada.nc rvr_dada.nc na
     if [[ -L rvr_dada.nc ]] && [[ -e rvr_dada.nc ]] ; then
