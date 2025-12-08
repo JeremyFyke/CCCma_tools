@@ -2,8 +2,10 @@
 #   ocean_diag.tsk
 
 # safe guard, diag need the rebuild ocean tiles to work
-if (( $with_rbld_nemo != 1 )) || ((  $with_merge_1y_nemo != 1 )); then
-    bail "The split_ocean_files needs the files to be re-tiles and merge. Put with_rbld_nemo = 1 and with_merge_1y_nemo = 1 in the configuration file"
+if (( with_nemo_diag == 1 ));  then
+    if (( $with_rbld_nemo != 1 )) || ((  $with_merge_1y_nemo != 1 )); then
+        bail "The split_ocean_files needs the files to be re-tiles and merge. Put with_rbld_nemo = 1 and with_merge_1y_nemo = 1 in the configuration file"
+    fi
 fi
 
 year=$(pad_integer ${job_stop_year} 4)
