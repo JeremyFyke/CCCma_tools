@@ -37,6 +37,10 @@ source imsi_get_domain.sh
 sed -i '/dada\|DADA\|iaf_/!d; /=/!d' imsi_get_dada.sh
 source imsi_get_dada.sh
 
+# get the experiment name (will determine what files to generate)
+expname=$(grep experiment_name ${WRK_DIR}/imsi_configuration_*.yaml) 
+EXPNAME=${expname#*:} # remove the pre-amble and only save the name
+
 # Inner loop
 inner_loop_count=$(( number_of_model_internal_chunks / number_of_model_chunks ))
 for index in $(seq 1 $inner_loop_count); do
@@ -81,8 +85,8 @@ for index in $(seq 1 $inner_loop_count); do
   # TODO: environment variable names may/will have changed and may not be accessible
   # TODO: is there a better way to loop through the years instead of re-looping for each file type???
 
-  # initial conditions
-  if [[ $inner_loop_start_date == $run_start_date ]] ; then
+  # initial conditions (if not CanTODS OMIP simulation)
+  if [[ $inner_loop_start_date == $run_start_date ]] && [[ "$EXPNAME" != *"CanTODS"*"OMIP"* ]]; then
     if [[ $ocean_from_initialization == "on" ]] ; then
       # Start from rest
       # attempt to access filess in database in case they already exist
@@ -125,7 +129,7 @@ for index in $(seq 1 $inner_loop_count); do
     fi
   fi
     
-  # boundary conditions
+  # boundary conditions (if a CanTODS simulation)
   if [[ $CanNEMO_CONFIG == *"CanTODS"* ]] ; then
     DneB=0  # check if any files are in the databse ( "any in DB"="ne in DD"="DneB" :) )
     # loop through relevant forcing years
@@ -142,15 +146,11 @@ for index in $(seq 1 $inner_loop_count); do
         # file not in database; proceed
         if [[ ! -L obc_pac.nc ]] && [[ ! -e obc_pac.nc ]] ; then
           # get the Pacfific boundary file for remapping
-          access bdy_pac.nc dada_bdy_pac.nc
-          with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y $( fileYear ${year} ) -o dada_obc_pac_yYYYY.nc -t 1 -b bdy_pac.nc >> bc_status
-          release bdy_pac.nc
+          with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y $( fileYear ${year} ) -o dada_obc_pac_yYYYY.nc -t 1 -B dada_bdy_pac.nc >> bc_status
         fi
         if [[ ! -L obc_atl.nc ]] && [[ ! -e obc_atl.nc ]] ; then
           # get the atlantic boundary file for remapping
-          access bdy_atl.nc dada_bdy_atl.nc
-          with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y $( fileYear ${year} ) -o dada_obc_atl_yYYYY.nc -t 1 -b bdy_atl.nc >> bc_status
-          release bdy_atl.nc
+          with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y $( fileYear ${year} ) -o dada_obc_atl_yYYYY.nc -t 1 -B dada_bdy_atl.nc >> bc_status
         fi
       fi
       release obc_pac.nc  # release any potential links
@@ -163,10 +163,10 @@ for index in $(seq 1 $inner_loop_count); do
     fi
   fi
 
-  # atmospheric forcing if downscaling
-  # if not downscaling (i.e., forced CanTODS run, or using OMIP forcing),
+  # atmospheric forcing if remapping from CanESM run
+  # if not downscaling (i.e., OMIP forcing),
   # then forcing is obtained in nemo_prelude and weighting is used
-  if [[ $experiment != *"OMIP"* ]] || [[ $CanNEMO_CONFIG != *"CanTODS"* ]]; then
+  if [[ "$EXPNAME" != *"OMIP"* ]] ; then
     DneB=0  # check if any files are in the databse
     # loop through relevant forcing years
     for year in $(seq $year1 $year2); do
@@ -190,7 +190,7 @@ for index in $(seq 1 $inner_loop_count); do
   fi
 
   # sea-surface salinity
-  if [[ $nn_sssr != 0 ]]  && [[ $experiment != *"OMIP" ]] ; then
+  if [[ $nn_sssr != 0 ]]  && [[ "$EXPNAME" != *"OMIP" ]] ; then
     DneB=0  # check if any files are in the databse
     # loop through relevant forcing years
     for year in $(seq $year1 $year2); do
@@ -225,7 +225,7 @@ for index in $(seq 1 $inner_loop_count); do
 
   # river forcing
   # TODO: rivers will need to be remapped properly
-  if [[ ${ln_rnf} != ".false." ]]  && [[ $experiment != *"OMIP"* ]] ; then
+  if [[ ${ln_rnf} != ".false." ]]  && [[ "$EXPNAME" != *"OMIP"* ]] ; then
     # attempt to access file in database in case it already exists
     access rvr_dada.nc rvr_dada.nc na
     if [[ -L rvr_dada.nc ]] && [[ -e rvr_dada.nc ]] ; then
