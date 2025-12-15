@@ -135,8 +135,8 @@ for index in $(seq 1 $inner_loop_count); do
     # loop through relevant forcing years
     for year in $( seq $year1 $year2 ); do
       # attempt to access files in database in case they already exist
-      access obc_pac.nc dada_obc_southP_y$( forcingYear ${year} ).nc na
-      access obc_atl.nc dada_obc_southA_y$( forcingYear ${year} ).nc na
+      access obc_pac.nc dada_obc_pac_y$( forcingYear ${year} ).nc na
+      access obc_atl.nc dada_obc_atl_y$( forcingYear ${year} ).nc na
       if [[ -L obc_pac.nc && -L obc_atl.nc ]] && [[ -e obc_pac.nc && -e obc_atl.nc ]] ; then
         # do not generate new files since they are both available
         DneB=1
