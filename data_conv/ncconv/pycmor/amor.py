@@ -36,8 +36,8 @@ STR_TYPES = (str,)
 if sys.version_info.major == 2: STR_TYPES += (unicode,)
 
 # Load module that reads CCCma binary format.
-CCC_METHOD = 'cccma_py'
-# CCC_METHOD = 'ccc'
+CCC_METHOD = 'cccma_py'  #does not work in py3
+CCC_METHOD = 'ccc'
 if CCC_METHOD == 'cccma_py':
     # Use the cccma_py module created by Bill Bird as part of cview. 
     # This module was made available on ppp (science network) by simply copying 
