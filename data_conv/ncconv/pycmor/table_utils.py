@@ -35,8 +35,8 @@ import multiprocessing
 from pathlib import Path
 
 
-STR_TYPES = (str,)
-if sys.version_info.major == 2: STR_TYPES += (unicode,)
+# STR_TYPES = (str,)
+# if sys.version_info.major == 2: STR_TYPES += (unicode,)
 
 # specific deployment specific locations
 _source_location_template = "/home/ords/crd/ccrn/{user}/{runid}/code/CanESM"        # gets overwritten if CCRNSRC is populated
@@ -175,6 +175,8 @@ def convert_table(
         chunk,
         model_hash="Unknown",
         cmorvars=None,
+        frequency=None,
+        region=None,
         nemo_mesh_mask_file=None,
         use_cmorvar_logfile=False,
         check_deltas=False,
@@ -218,6 +220,12 @@ def convert_table(
             source code hash for the runid in question. Defaults to "Unknown"
         cmorvars : list **optional**
             list of cmor variable names to process. Defaults to ``None``.
+        frequency : str **optional**
+            Frequency of CMOR variables.
+            Needs to be supplied if CMOR tables don't specify frequency (CMIP7).
+        region : str **optional**
+            Region of CMOR variables.
+            Needs to be supplied if CMOR tables don't specify region (CMIP7).
         nemo_mesh_mask_file : str **optional**
             The name of a saved nemo mesh mask file to use. Defaults to
             ``sc_{runid}_{chunk}_mesh_mask.nc``.
@@ -528,7 +536,8 @@ def convert_table(
     # Variable loop
     #===============
     num_vars_to_convert = len(tab_dat)
-    convert_rows = sorted(tab_dat.iteritems())
+    convert_rows = sorted(tab_dat.items())
+
     print("Attempting to convert {} variables from CMOR table {}".format(num_vars_to_convert, cmor_table))
 
     for var, row in convert_rows:
@@ -713,7 +722,9 @@ def convert_table(
             var_version = set_var_version( var, cmor_table, expdict[runid], retracted_df, default_version, new_version )
         user_f, setusertab_err = create_user_table(runid, row, conv_realm, model_hash=model_hash,
                                         expdict=expdict, outpath=outpath, version=var_version,
-                                        production=production, project=project, CV_dir=CV_dir, user_f_template=user_f_template)
+                                        production=production, project=project, CV_dir=CV_dir,
+                                        user_f_template=user_f_template,
+                                        frequency=frequency, region=region)
         pycmor_logfile.write(setusertab_err)
 
         # -- Convert imsi  Realms
@@ -723,7 +734,12 @@ def convert_table(
             nemo_grid = xr.open_dataset(nemo_mesh_mask_file)
             # Here we don't strip out the last z level because it is necessary to calculate the correct cell bound
             # for the depth cordinate
-            nemo_grid = nmor.strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False)
+            nemo_grid = nmor.strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False,
+                                      xidx = [], 
+                                      yidx = [])
+            #nemo_grid = nmor.strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False,
+             #                         xidx = [0,nemo_grid.dims['x']-1], 
+              #                        yidx = [nemo_grid.dims['y']-1])
 
             try:
                 # Read the dataset
@@ -789,7 +805,7 @@ def convert_table(
                 cmor.setup(**cmor_setup_config)
                 cmor.dataset_json(str(user_f))
                 user_input = canproc_amor.load_user_input(user_f)
-                unique_filename = f"{var}_{canproc_to_cmor_table[cmor_table]}.nc"
+
                 result = access_file(
                     unique_filename, pycmor_logfile, out_path="input"
                 )  # check that file exists
@@ -809,6 +825,7 @@ def convert_table(
 
                 # Run conversion directly (no multiprocessing for now)
                 canproc_amor_agcm_to_cmor_kwargs = {
+                    "project": project,
                     "cmortable": Path(cmortables_dir) / f"{project}_{cmor_table}.json",
                     "cmorvar": str(var),
                     "cccts_file": Path(file_dir),
@@ -897,23 +914,10 @@ def convert_table(
                 d_return = { 'success': False, 'cmor_final_filename': "" }
                 d['d_return'] = d_return
 
-            amor_queue = multiprocessing.Manager()
-            d_return = amor_queue.dict()
-            d['d_return'] = d_return
-            try:
-                amor_conversion_process = multiprocessing.Process(
-                        target=amor.agcm_to_cmor,
-                        kwargs=d)
-                amor_conversion_process.start()
-                amor_conversion_process.join()
+                amor.agcm_to_cmor(**d)
                 successful_conv     = d_return['success']
                 cmor_final_filename = d_return['cmor_final_filename']
-            except Exception as exc:
-                amor_exception_handler(exc, d_return)
-            finally:
-                amor_conversion_process.terminate()
-                
-            #import pdb; pdb.set_trace()
+
             if 'exc_type' in d_return: # indicates an exception occurred
                 #if type(exc) == cmor.CMORError:
                 errtxt = d_return['errtxt']
@@ -1038,7 +1042,7 @@ def convert_table(
                 json.dump(dct, f, indent=2, sort_keys=True)
             # write txt file log in readable format
             with open(pycmorlog_f,'w') as f:
-                for v, txt in dct['vars'].iteritems():
+                for v, txt in dct['vars'].items():
                     f.write("\n{}:\n".format(v))
                     f.write("\t{}".format("\n\t".join(txt.split("\n"))))
                     f.write("\n")
@@ -1242,7 +1246,8 @@ def access_file(fn, logfile=None, out_path=Path.cwd()):
 
 
 def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_template='cccma_user_input.json', CV_dir=None,
-                        expdict=None, outpath='output', version='version', production=False, project=None):
+                        expdict=None, outpath='output', version='version', production=False, project=None,
+                        frequency=None, region=None):
     """
         Using the variable table, experiment table, and the source id CV, create custom
         user table for this variable, using the template provided.
@@ -1322,14 +1327,27 @@ def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_templat
     user_tab['CCCma_pycmor_hash'] = "not applicable"
 
     # store out-path and version info
-    if isinstance(outpath, STR_TYPES):
+    if isinstance(outpath, str):
         # Specify output dir where CMOR-ized netcdf files will be placed
         if len(outpath) > 0:
             if not os.path.exists(outpath): os.makedirs(outpath)
             user_tab['outpath'] = outpath
-    if isinstance(version, STR_TYPES):
+    if isinstance(version, str):
         # Specify the final component of the pathname
         if len(version) > 0: user_tab['version'] = version
+
+    # for k,v in user_tab.items():
+    #     if type(v) != str:
+    #         print(k, v, type(v))
+    # stop
+
+    # If a project requires frequency and realm (because these are not specified by the CMOR tables),
+    # add them here to the user table so that they show up in the output netcdf file's global attributes.
+    if project in ['CMIP7']:
+        user_tab.update({
+            'frequency': frequency,
+            'region': region,
+        })
 
     # write new file
     with open(user_f_output, 'w') as f:
@@ -1426,7 +1444,7 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
     #============================
     # execute simple replacements
     #============================
-    for user_key, exp_key in replace_dict.iteritems():
+    for user_key, exp_key in replace_dict.items():
         updated_user_tab[user_key] = runid_dat[exp_key]
 
     #=====================================
@@ -1475,8 +1493,8 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
     flt_brncht_chld = cftime.date2num(tmp,ref_time,calendar)
 
     #   -- set required values in updated user table
-    updated_user_tab['branch_time_in_parent']   = flt_brncht_prnt
-    updated_user_tab['branch_time_in_child']    = flt_brncht_chld
+    updated_user_tab['branch_time_in_parent']   = float(flt_brncht_prnt)
+    updated_user_tab['branch_time_in_child']    = float(flt_brncht_chld)
     updated_user_tab['parent_time_units']       = parent_ref_time
 
     # model grid information
@@ -1566,7 +1584,7 @@ def get_model_hash(runid, source_location=None, run_user=None, events_database=N
         if os.path.exists(source_location):
             try: 
                 _model_hash = subprocess.check_output(['git','--git-dir','{}/.git'.format(source_location),'rev-parse','HEAD']).strip()
-                print("\tSet model hash to {}".format(_model_hash))
+                # print("\tSet model hash to {}".format(_model_hash))
             except subprocess.CalledProcessError:
                 print('\tFailed to query {} for the model hash! Command output'.format(source_location))
                 print('\t{}'.format(traceback.format_exc()))
@@ -1594,7 +1612,7 @@ def get_model_hash(runid, source_location=None, run_user=None, events_database=N
             if len(sha_entries) == 1:
                 # should return a single element list with a single element tuple
                 _model_hash = sha_entries[0][0]
-                print("\tSet model hash to {}".format(_model_hash))
+                # print("\tSet model hash to {}".format(_model_hash))
             else:
                 print("\tFailed to pull most recent event for {runid} from events database".format(runid=runid))
                 print("\t{database}".format(database=events_database))
@@ -1676,6 +1694,10 @@ def get_model_hash(runid, source_location=None, run_user=None, events_database=N
         if (model_hash is None) or (not model_hash):
             continue
         else:
+            if isinstance(model_hash, bytes):
+                model_hash = model_hash.decode('UTF-8')
+            assert isinstance(model_hash, str), 'model hash should be string' # if not string, will cause problem saving user table as json file later
+            print("\tSet model hash to {}".format(model_hash))
             break
 
     if (model_hash is None) or (not model_hash):
@@ -1691,47 +1713,63 @@ def get_model_hash(runid, source_location=None, run_user=None, events_database=N
 
 def parse_exptable(exptable):
     """
-        parse the pipe (``|``) delimited experiment table turning it into a nested dictionary
-        where the first key represents the runid.
+        Read experiments table file.
+
+        If input file is in TWiki table format (as a txt file), parse the pipe (``|``) delimited
+        experiment table turning it into a nested dictionary where the first key represents the runid.
 
         Parameters
         ----------
             exptable : str
-                absolute location of the pipe delimieted experiment table
+                absolute location of the experiment table
 
         Returns
         -------
             expdict : dict
-                dictionary of the data contained in exptable
+                dictionary of the data contained in exptable, indexed by runid
     """
-    #--- get experiment table
-    with open(exptable,'r') as f:
-        table = f.readlines()
+    exptable_format = 'twiki table'
+    if os.path.splitext(exptable)[-1] == '.json':
+        exptable_format = 'json'
 
-    #--- parse out column names
-    # skip first and last entries in split list, which are null entries
-    cnames_tmp = table[0].strip().split('|')[1:-1]
-    cnames = [ cname.strip() for cname in cnames_tmp ]
+    if exptable_format == 'twiki table':
+        #--- get experiment table
+        with open(exptable,'r') as f:
+            table = f.readlines()
 
-    #--- create experiment dictionary
-    expdict = {}
-    for row in table[1:]:
-        runid_dict      = {}
-        row_entries_tmp = row.strip().split('|')[1:-1]
-        row_entries     = [ entry.strip() for entry in row_entries_tmp ]
+        #--- parse out column names
+        # skip first and last entries in split list, which are null entries
+        cnames_tmp = table[0].strip().split('|')[1:-1]
+        cnames = [ cname.strip() for cname in cnames_tmp ]
 
-        # if row in empty, skip
-        if not row_entries: continue
+        #--- create experiment dictionary
+        expdict = {}
+        for row in table[1:]:
+            runid_dict      = {}
+            row_entries_tmp = row.strip().split('|')[1:-1]
+            row_entries     = [ entry.strip() for entry in row_entries_tmp ]
 
-        # loop over row entries and create dictionary for desired runid
-        for key,entry in zip(cnames,row_entries):
-            # set runid as dictionary key
-            if key == 'Run ID':
-                runid = entry
-            runid_dict[key] = entry
+            # if row in empty, skip
+            if not row_entries: continue
 
-        # insert into expdict
-        expdict[runid] = runid_dict
+            # loop over row entries and create dictionary for desired runid
+            for key,entry in zip(cnames,row_entries):
+                # set runid as dictionary key
+                if key == 'Run ID':
+                    runid = entry
+                runid_dict[key] = entry
+
+            # insert into expdict
+            expdict[runid] = runid_dict
+
+    elif exptable_format == 'json':
+        # get experiment table in json format, i.e. already in the format of a python dict
+        with open(exptable, 'r') as f:
+            expdict = json.load(f)
+
+    else:
+        raise Exception('Unknown format for experiments table: ' + exptable_format)
+
     return expdict
 
 def conv_str2date(date):
@@ -1975,7 +2013,7 @@ def check_version_format(version):
       "v20190306" (6 Mar 2019)
       "v20190429" (29 Apr 2019)
     '''
-    if not isinstance(version, STR_TYPES):
+    if not isinstance(version, str):
         raise Exception('version should be a string')
     if not ( len(version) == 9 and version.startswith('v') and version.count('v') == 1 ):
         raise Exception('version={} has incorrect format. Example of correct format: version="v20190429"'.format(version))
