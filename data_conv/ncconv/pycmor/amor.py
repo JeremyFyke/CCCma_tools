@@ -2850,7 +2850,7 @@ def agcm_to_cmor(
                             tab_name = f'atmos_{frequency}_{region}'
                             tab_file = f"{project}-CCCma_{tab_name}.json"  #might need to revisit this!
                             cmor_ps_prefix= 'ps_'  #surface pressure names in cmip7 depend on frequency and region, so we search the cmortable
-                            cmor_ps_varname = fetch_ps_varname_from_cmortable(tab_file, source_vtabdir, cmor_ps_prefix)
+                            cmor_ps_varname, dimensions_ps = fetch_ps_varname_from_cmortable(tab_file, source_vtabdir, cmor_ps_prefix)
 
                         suffix   = "{}_for_AGCM_ML_{}".format(cccvar_ps.lower(),tab_name)
                         ccc_pfx  = cccts.rpartition( '_' + cccdiagfile )[0] # e.g. cccdiagfile = 'gs', 'ds', etc
@@ -2863,11 +2863,13 @@ def agcm_to_cmor(
                         
                         cmorvar_ps = cmor_ps_varname
                         if project == 'CMIP6' or project == 'SNAPSI':
+                            # fetch surface pressure dims from the same table as the present variable
                             cmortable_ps = cmortable
-                        elif project ==  'CMIP7':
-                            cmortable_ps = 'atmos'
+                            dimensions_ps = d_table[cmortable_ps]['variable_entry'][cmorvar_ps]['dimensions']
 
-                        dimensions_ps = d_table[cmortable_ps]['variable_entry'][cmorvar_ps]['dimensions']
+                        elif project ==  'CMIP7':
+                            # surface pressure always comes from 'atmos', and we already got dimensions_ps when we fetched the pressure name
+                            cmortable_ps = 'atmos'
 
                         if not isinstance(dimensions_ps, list):  
                             dimensions_ps = dimensions_ps.split()
@@ -3300,7 +3302,8 @@ def fetch_ps_varname_from_cmortable(cmortable, source_vtabdir, surf_pres_prefix)
         if ps_match:
             surf_pres_varname = key
 
-    return surf_pres_varname
+    surf_pres_dims = surf_pres_table[surf_pres_varname]['dimensions']
+    return surf_pres_varname, surf_pres_dims
 
 def generate_surface_pressure_for_model_levs(ccc_pfx, out_suff, cmortable, source_vtabdir, project, surf_pres_varname='ps'):
     """
