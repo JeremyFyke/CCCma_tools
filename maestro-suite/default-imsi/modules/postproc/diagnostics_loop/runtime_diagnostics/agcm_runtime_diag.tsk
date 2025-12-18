@@ -17,7 +17,7 @@ if (( with_rtd == 1 )); then
     source ${CANESM_SRC_ROOT}/CanDIAG/diag4/rtdiag74.sh
     
     # get agcm_classic from namelist
-    namelist_file=${WRK_DIR}/config/CanAM/namelists/model_settings.nml
+    namelist_file=${WRK_DIR}/config/CanAM/namelists/canam_settings
     agcm_classic=$(get_namelist_var agcm_classic ${namelist_file})
     if [[ "${agcm_classic}" == ".true." ]]; then
         source ${CANESM_SRC_ROOT}/CanDIAG/diag4/classic-rtd.sh
