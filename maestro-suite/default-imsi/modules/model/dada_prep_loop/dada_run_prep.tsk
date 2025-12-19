@@ -28,13 +28,11 @@ forcingYear() {
 mkdir -p $RUNPATH
 
 # get copy of the domain.cfg file (from imsi_get_input_files)
-\cp ${WRK_DIR}/config/imsi_get_input_files.sh imsi_get_domain.sh
-sed -i '/domain_cfg\|dada_bdy\|dada_ic_template/!d' imsi_get_domain.sh
+sed '/domain_cfg\|dada_bdy\|dada_ic_template/!d' ${WRK_DIR}/config/imsi_get_input_files.sh > imsi_get_domain.sh
 source imsi_get_domain.sh
 
 # again copy imsi_get_input_files and only keep the DADA + iaf_offset export statements
-\cp ${WRK_DIR}/config/imsi_get_input_files.sh imsi_get_dada.sh
-sed -i '/dada\|DADA\|iaf_/!d; /=/!d' imsi_get_dada.sh
+sed '/dada\|DADA\|iaf_/!d; /=/!d' ${WRK_DIR}/config/imsi_get_input_files.sh > imsi_get_dada.sh
 source imsi_get_dada.sh
 
 # get the experiment name (will determine what files to generate)
