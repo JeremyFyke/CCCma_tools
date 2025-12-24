@@ -565,7 +565,7 @@
   "simass": {
     "CCCma TS var name": "simass",
     "CCCma diag file": "1m_icemod",
-    "CCCma optional deck": "mltbyrhoic",
+    "CCCma optional deck": null,
     "CCCma units": " m ",
     "CCCma hist file": "1m_icemod",
     "CCCma check": "DY; MS.",
@@ -713,7 +713,7 @@
   "sisnmass": {
     "CCCma TS var name": "sisnmass",
     "CCCma diag file": "1m_icemod",
-    "CCCma optional deck": "mltbyrhosn",
+    "CCCma optional deck": null,
     "CCCma units": " m ",
     "CCCma hist file": "1m_icemod",
     "CCCma check": "DY; MS.",
