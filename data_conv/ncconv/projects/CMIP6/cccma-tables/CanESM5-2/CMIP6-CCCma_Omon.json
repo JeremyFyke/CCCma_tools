@@ -1507,9 +1507,9 @@
     "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,GeoMIP:1,OMIP:1), amip (VIACSAB:2), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,OMIP:1), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,OMIP:1,VolMIP:1,VIACSAB:2), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,OMIP:1,VolMIP:1,VIACSAB:2)"
   },
   "masso": {
-    "CCCma TS var name": " volo",
+    "CCCma TS var name": "masso",
     "CCCma diag file": "1m_scalar",
-    "CCCma optional deck": "mltbyrhozero",
+    "CCCma optional deck": null,
     "CCCma units": " m3",
     "CCCma hist file": "1m_scalar_ar6",
     "CCCma check": "DY",
@@ -1779,9 +1779,9 @@
     "experiments": "  abrupt-4xCO2 (AerChemMIP:3,C4MIP:3,CDRMIP:3,CMIP:3,GeoMIP:3,OMIP:3), amip (CDRMIP:3), 1pctCO2 (AerChemMIP:3,C4MIP:3,CDRMIP:3,CMIP:3,OMIP:3), historical (AerChemMIP:3,C4MIP:3,CDRMIP:3,CMIP:3,GeoMIP:3,HighResMIP:3,OMIP:3), piControl (AerChemMIP:3,C4MIP:3,CDRMIP:3,CMIP:3,GeoMIP:3,HighResMIP:3,OMIP:3)"
   },
   "pbo": {
-    "CCCma TS var name": " botpres ",
+    "CCCma TS var name": "pbo",
     "CCCma diag file": "1m_grid_t",
-    "CCCma optional deck": "mltby10000",
+    "CCCma optional deck": null,
     "CCCma units": " dbar ",
     "CCCma hist file": "1m_grid_t_ar6",
     "CCCma check": "DY; OS",
@@ -2485,9 +2485,9 @@
     "experiments": "  abrupt-4xCO2 (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:2), 1pctCO2 (AerChemMIP:3,CMIP:3,OMIP:3), historical (VolMIP:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,HighResMIP:3,OMIP:3), piControl (VolMIP:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,HighResMIP:3,OMIP:3)"
   },
   "umo": {
-    "CCCma TS var name": "u_masstr ueiv_masstr ",
+    "CCCma TS var name": "umo",
     "CCCma diag file": "1m_grid_u",
-    "CCCma optional deck": "sum2files",
+    "CCCma optional deck": null,
     "CCCma units": " kg s-1 ",
     "CCCma hist file": "1m_grid_u_ar6",
     "CCCma check": "DY",
@@ -2506,9 +2506,9 @@
     "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,CMIP:1,GeoMIP:1,OMIP:1,CDRMIP:3), amip (CMIP:1,VIACSAB:1,CDRMIP:3), 1pctCO2 (AerChemMIP:1,CFMIP:1,CMIP:1,OMIP:1,VIACSAB:1,CDRMIP:3), historical (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,OMIP:1,VIACSAB:1,VIACSAB:1,VolMIP:1,DCPP:2,PAMIP:2,VIACSAB:2,CDRMIP:3), piControl (AerChemMIP:1,CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,OMIP:1,VIACSAB:1,VolMIP:1,CDRMIP:3)"
   },
   "vmo": {
-    "CCCma TS var name": " v_masstr veiv_masstr ",
+    "CCCma TS var name": "vmo",
     "CCCma diag file": "1m_grid_v",
-    "CCCma optional deck": "sum2files",
+    "CCCma optional deck": null,
     "CCCma units": " kg s-1 ",
     "CCCma hist file": "1m_grid_v_ar6",
     "CCCma check": "DY",
@@ -2609,7 +2609,7 @@
   "wfo": {
     "CCCma TS var name": "sowaflup",
     "CCCma diag file": "1m_grid_t",
-    "CCCma optional deck": "mltbym1",
+    "CCCma optional deck": null,
     "CCCma units": " kg m-2 s-1",
     "CCCma check": "DY",
     "CCCma comment": "1. sowaflup except for FAFMIP experiments. 2. Post-processing: (1) sum of sowaflup & wfcorr if FAFMIP experiments; (2) sign change.",
@@ -2632,9 +2632,9 @@
     "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CMIP:1,GeoMIP:1,OMIP:1), amip (VIACSAB:1), 1pctCO2 (AerChemMIP:1,CMIP:1,OMIP:1,VIACSAB:1), historical (AerChemMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,OMIP:1,VIACSAB:1), piControl (AerChemMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,OMIP:1,VIACSAB:1)"
   },
   "wmo": {
-    "CCCma TS var name": " w_masstr weiv_masstr ",
+    "CCCma TS var name": "wmo",
     "CCCma diag file": "1m_grid_w",
-    "CCCma optional deck": "sum2files",
+    "CCCma optional deck": null,
     "CCCma units": " kg s-1 ",
     "CCCma hist file": "1m_grid_w_ar6",
     "CCCma check": "DY",
@@ -2749,9 +2749,9 @@
     "experiments": "  abrupt-4xCO2 (AerChemMIP:2,CMIP:2,GeoMIP:2,OMIP:2), 1pctCO2 (AerChemMIP:2,CMIP:2,OMIP:2), historical (AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,OMIP:2), piControl (AerChemMIP:2,CMIP:2,GeoMIP:2,HighResMIP:2,OMIP:2)"
   },
   "zos": {
-    "CCCma TS var name": " sossheig sshtot ",
+    "CCCma TS var name": "zos",
     "CCCma diag file": "1m_grid_t 1m_scalar",
-    "CCCma optional deck": "sub_timeseries",
+    "CCCma optional deck": null,
     "CCCma units": " m ",
     "CCCma hist file": " 1m_grid_t (sossheig) 1m_scalar (sshtot) ",
     "CCCma check": "DY; OS",
@@ -2772,9 +2772,9 @@
     "experiments": "  abrupt-4xCO2 (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1), 1pctCO2 (AerChemMIP:3,CMIP:3,OMIP:3), historical (VIACSAB:1,DCPP:2,PAMIP:2,AerChemMIP:3,CMIP:3,GeoMIP:3,HighResMIP:3,OMIP:3), piControl (AerChemMIP:3,CMIP:3,GeoMIP:3,HighResMIP:3,OMIP:3)"
   },
   "zostoga": {
-    "CCCma TS var name": " zostoga ",
+    "CCCma TS var name": "zostoga",
     "CCCma diag file": "1m_scalar",
-    "CCCma optional deck": "subcnst",
+    "CCCma optional deck": null,
     "CCCma units": " m ",
     "CCCma hist file": "1m_scalar_ar6",
     "CCCma check": "DY; OS",

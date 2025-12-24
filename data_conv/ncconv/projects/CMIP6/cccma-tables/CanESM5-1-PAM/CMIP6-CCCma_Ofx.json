@@ -21,9 +21,9 @@
     "experiments": "  abrupt-4xCO2 (CFMIP:1,CMIP:1,CMIP:1,OMIP:1,PMIP:1), amip (CFMIP:1,CMIP:1,PMIP:1,VIACSAB:1), 1pctCO2 (CFMIP:1,CMIP:1,OMIP:1,PMIP:1,VIACSAB:1), historical (CFMIP:1,CMIP:1,DCPP:1,OMIP:1,PAMIP:1,PMIP:1,VIACSAB:1), piControl (CFMIP:1,CMIP:1,OMIP:1,PMIP:1)"
   },
   "deptho": {
-    "CCCma TS var name": "areacello",
+    "CCCma TS var name": "deptho",
     "CCCma diag file": "1y_grid_t",
-    "CCCma optional deck": "e3tmlttmask_integral",
+    "CCCma optional deck": null,
     "CCCma units": " m",
     "CCCma hist file": " ",
     "CCCma check": "DY",
@@ -40,9 +40,9 @@
     "experiments": "  abrupt-4xCO2 (CMIP:1,CMIP:1,OMIP:1,CMIP:2,PMIP:2), amip (CMIP:1,CMIP:2,PMIP:2), 1pctCO2 (CMIP:1,OMIP:1,CMIP:2,PMIP:2), historical (CMIP:1,OMIP:1,CMIP:2,DCPP:2,PAMIP:2,PMIP:2), piControl (CMIP:1,OMIP:1,CMIP:2,PMIP:2)"
   },
   "masscello": {
-    "CCCma TS var name": "thkcello",
+    "CCCma TS var name": "masscello",
     "CCCma diag file": "1y_grid_t",
-    "CCCma optional deck": "mltbyrhozero",
+    "CCCma optional deck": null,
     "CCCma units": " m",
     "CCCma hist file": "1y_grid_t ",
     "CCCma check": "DY",
@@ -79,9 +79,9 @@
     "experiments": "  abrupt-4xCO2 (CMIP:1), amip (CMIP:1), 1pctCO2 (CMIP:1), historical (CMIP:1), piControl (CMIP:1)"
   },
   "volcello": {
-    "CCCma TS var name": "thkcello areacello",
+    "CCCma TS var name": "volcello",
     "CCCma diag file": "1y_grid_t",
-    "CCCma optional deck": "var3dmltvar2d",
+    "CCCma optional deck": null,
     "CCCma units": "m2 m",
     "CCCma hist file": "1y_grid_t",
     "CCCma check": "DY",
