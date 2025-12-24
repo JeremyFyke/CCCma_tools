@@ -1019,7 +1019,7 @@
     "CCCma TS var name": "sisnmass",
     "CCCma diag file": "1m_icemod",
     "CCCma units": " m ",
-    "CCCma optional deck": "mltbyrhosn",
+    "CCCma optional deck": null,
     "CCCma comment": null,
     "CCCma NetCDF comment": "rhosn = 330 kg m-3",
     "CCCma target vertical grid": null,
