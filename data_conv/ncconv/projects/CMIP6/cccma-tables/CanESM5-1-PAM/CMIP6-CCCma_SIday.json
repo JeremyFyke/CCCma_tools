@@ -1,8 +1,8 @@
 {
   "siconc": {
-    "CCCma TS var name": " siconc ",
+    "CCCma TS var name": "siconc",
     "CCCma diag file": "1d_icemod",
-    "CCCma optional deck": "mltby100_ocn",
+    "CCCma optional deck": null,
     "CCCma units": "1",
     "CCCma hist file": "1d_icemod",
     "CCCma check": "DY; MS.",
@@ -20,9 +20,9 @@
     "experiments": "  abrupt-4xCO2 (CMIP:1,SIMIP:1), amip (CMIP:1), 1pctCO2 (CMIP:1,SIMIP:1), historical (CMIP:1,SIMIP:1), piControl (CMIP:1,SIMIP:1)"
   },
   "sisnthick": {
-    "CCCma TS var name": " isnowthi siconc",
+    "CCCma TS var name": "sisnthick",
     "CCCma diag file": "1d_icemod",
-    "CCCma optional deck": "divtwo_fillmissing",
+    "CCCma optional deck": null,
     "CCCma units": " m ",
     "CCCma hist file": "1d_icemod",
     "CCCma check": "DY; MS.",
@@ -31,9 +31,9 @@
     "experiments": "  abrupt-4xCO2 (SIMIP:1), 1pctCO2 (SIMIP:1), historical (SIMIP:1), piControl (SIMIP:1)"
   },
   "sispeed": {
-    "CCCma TS var name": " ivel_cea siconc",
+    "CCCma TS var name": "sispeed",
     "CCCma diag file": "1d_icemod",
-    "CCCma optional deck": "divtwo_fillmissing",
+    "CCCma optional deck": null,
     "CCCma units": " m s-1 ",
     "CCCma hist file": "1d_icemod",
     "CCCma check": "DY; MS.",
@@ -42,9 +42,9 @@
     "experiments": "  abrupt-4xCO2 (SIMIP:1), 1pctCO2 (SIMIP:1), historical (SIMIP:1), piControl (SIMIP:1)"
   },
   "sitemptop": {
-    "CCCma TS var name": " sitemptop_cea siconc",
+    "CCCma TS var name": "sitemptop",
     "CCCma diag file": "1d_icemod",
-    "CCCma optional deck": "divtwo_fillmissing",
+    "CCCma optional deck": null,
     "CCCma units": " K ",
     "CCCma hist file": "1d_icemod",
     "CCCma check": "DY; MS.",
@@ -53,9 +53,9 @@
     "experiments": "  abrupt-4xCO2 (SIMIP:1), 1pctCO2 (SIMIP:1), historical (SIMIP:1,DCPP:3,PAMIP:3), piControl (SIMIP:1)"
   },
   "sithick": {
-    "CCCma TS var name": " iicethic siconc",
+    "CCCma TS var name": "sithick",
     "CCCma diag file": "1d_icemod",
-    "CCCma optional deck": " divtwo_fillmissing",
+    "CCCma optional deck": null,
     "CCCma units": " m ",
     "CCCma hist file": "1d_icemod",
     "CCCma check": "DY; MS.",
@@ -74,9 +74,9 @@
     "experiments": "  abrupt-4xCO2 (SIMIP:1), 1pctCO2 (SIMIP:1), historical (SIMIP:1), piControl (SIMIP:1)"
   },
   "siu": {
-    "CCCma TS var name": " siu_cea fr_iu ",
+    "CCCma TS var name": "siu",
     "CCCma diag file": "1d_grid_u",
-    "CCCma optional deck": " divtwo_fillmissing",
+    "CCCma optional deck": null,
     "CCCma units": " m s-1 ",
     "CCCma hist file": "1d_grid_u_ar6",
     "CCCma check": "DY; MS.",
@@ -85,9 +85,9 @@
     "experiments": "  abrupt-4xCO2 (CFMIP:1,SIMIP:1), amip (CFMIP:1,CMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1,SIMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1), piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1,VolMIP:1)"
   },
   "siv": {
-    "CCCma TS var name": " siv_cea fr_iv ",
+    "CCCma TS var name": "siv",
     "CCCma diag file": "1d_grid_v",
-    "CCCma optional deck": " divtwo_fillmissing",
+    "CCCma optional deck": null,
     "CCCma units": " m s-1 ",
     "CCCma hist file": "1d_grid_v_ar6",
     "CCCma check": "DY; MS.",
