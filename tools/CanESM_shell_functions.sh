@@ -524,13 +524,15 @@ function update_coupler_counters(){
     is_defined $namelist_file   || bail "namelist_file is empty!"
     is_defined $runid           || bail "runid is empty!"
 
-    # set start/stop date values
+    # set start date values
     start_date_array=( ${start_date//-/ } )
+    sim_start_year=${start_date_array[0]}
+    sim_start_month=${start_date_array[1]}
+   
+    # set stop date values
     stop_date_array=( ${stop_date//-/ } )
-    env_run_start_year=${start_date_array[0]}
-    env_run_start_month=${start_date_array[1]}
-    env_run_stop_year=${stop_date_array[0]}
-    env_run_stop_month=${stop_date_array[1]}
+    sim_stop_year=${stop_date_array[0]}
+    sim_stop_month=${stop_date_array[1]}
 
     # set additional legacy variables
     #   - need to increment start_date by a day to get 'env_start' which follows the
