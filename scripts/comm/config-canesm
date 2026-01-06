@@ -448,18 +448,27 @@ function get_and_config_agcm_namelists(){
 
     # get namelists
     for nl_file in $namelists_to_extract; do
+        # map prefixed names to canonical targets
+        if [[ $nl_file == canam_settings* ]]; then
+            target="canam_settings"
+        elif [[ $nl_file == classic_settings* ]]; then
+            target="classic_settings"
+        else
+            target="$nl_file"
+        fi
+    
         # skip if file is already present, to avoid overwritting user settings
-        if is_file $nl_file; then
-            echo "$nl_file present in $(pwd) - delete if you want new one extracted"
+        if is_file "$target"; then
+            echo "$target present in $(pwd) - delete if you want new one extracted"
             continue
         fi
-
-        nl_file_path=${storage_dir}/${nl_file}
-
-        if ! is_file $nl_file_path; then
+    
+        nl_file_path="${storage_dir}/${nl_file}"
+    
+        if ! is_file "$nl_file_path"; then
             bail "Failed to extract $nl_file_path for the AGCM! File doesn't exist?"
         else
-            cp $nl_file_path $nl_file
+            cp "$nl_file_path" "$target" || bail "Failed to copy $nl_file_path to $target"
         fi
     done
 
