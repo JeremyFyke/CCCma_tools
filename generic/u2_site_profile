@@ -12,7 +12,7 @@ export CCC_TMPFSDIR=${PBSTMPFSDIR}
 
 # setup ORDENV environment
 export ORDENV_SITE_PROFILE=20241031
-export ORDENV_COMM_PROFILE=eccc/20240318
+export ORDENV_COMM_PROFILE=eccc/20251126
 export ORDENV_GROUP_PROFILE=eccc/cmc/1.16.0
 . /fs/ssm/main/env/ordenv-boot-20240709.sh > /dev/null 2>&1
 
