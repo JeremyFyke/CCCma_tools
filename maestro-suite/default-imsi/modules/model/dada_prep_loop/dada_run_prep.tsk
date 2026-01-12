@@ -65,6 +65,7 @@ for index in $(seq 1 $inner_loop_count); do
   cp ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.json remap_canesm.json
 
   # overwrite default JSON file values
+  sed -i "/\"runid\":/c\ \"runid\": \"${runid}\"," remap_canesm.json
   sed -i "/\"parent_path\":/c\ \"parent_path\": \"${dada_parent_path}\"," remap_canesm.json
   sed -i "/\"parent_name\":/c\ \"parent_name\": \"${dada_parent_run}\"," remap_canesm.json
   sed -i "/\"parent_ensemble\":/c\ \"parent_ensemble\": \"${dada_parent_ensemble}\"," remap_canesm.json
