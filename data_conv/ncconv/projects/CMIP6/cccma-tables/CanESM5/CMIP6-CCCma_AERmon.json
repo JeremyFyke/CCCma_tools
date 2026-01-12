@@ -4,103 +4,41 @@
     "CCCma diag file": "gp",
     "CCCma hist file": "gs",
     "CCCma hist var names": "ABST",
-    "CCCma check": "Knut/Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), DAMIP(1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), PMIP(1,1,1,1,1), VIACSAB(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,GeoMIP:1,PMIP:1), amip (AerChemMIP:1,CFMIP:1,HighResMIP:1,PMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,PMIP:1), historical (AerChemMIP:1,CFMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,VIACSAB:1), piControl (AerChemMIP:1,CFMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,VIACSAB:1)"
+    "CCCma check": "Knut/Jason"
   },
   "airmass": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "TBA",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
-  },
-  "aoanh": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma check": "?",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
+    "CCCma check": "TBA"
   },
   "bldep": {
     "CCCma TS var name": "PBLH",
     "CCCma diag file": "gp",
     "CCCma hist file": "gs",
     "CCCma hist var names": "PBLH",
-    "CCCma check": "Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
-  },
-  "c2h2": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma check": "?",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
-  },
-  "c2h6": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma check": "?",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
-  },
-  "c3h6": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma check": "?",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
-  },
-  "c3h8": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma check": "?",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
+    "CCCma check": "Jason"
   },
   "ccn": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "Ruth"
   },
   "cdnc": {
-    "CCCma TS var name": "LNC CLIQ",
+    "CCCma TS var name": "ZCDN",
     "CCCma diag file": "gp",
-    "CCCma optional deck": "mask_mltby1e6",
-    "CCCma hist file": "gs",
-    "CCCma hist var names": "LNC CLIQ",
-    "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1), amip (AerChemMIP:1,CFMIP:1), 1pctCO2 (AerChemMIP:1,CFMIP:1), historical (AerChemMIP:1,CFMIP:1,DAMIP:1), piControl (AerChemMIP:1,CFMIP:1,DAMIP:1)"
-  },
-  "ch3coch3": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma check": "?",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
+    "CCCma hist file": "gp",
+    "CCCma hist var names": "ZCDN",
+    "CCCma check": "Ruth"
   },
   "ch4": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "?",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
+    "CCCma check": "?"
   },
   "cheaqpso4": {
-    "CCCma TS var name": "SLO3 SLHP SDO3 SDHP SSO3 SSHP",
-    "CCCma diag file": "gp",
-    "CCCma optional deck": "addsixmltby3",
-    "CCCma hist file": "gs",
-    "CCCma hist var names": "SLO3 SLHP SDO3 SDHP SSO3 SSHP",
-    "CCCma check": "Knut/Jason",
-    "CCCma comment": "3.00*(slo3+slhp+sdo3+sdhp+sso3+sshp)",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "Knut/Jason/Ruth"
   },
   "chegpso4": {
     "CCCma TS var name": "DOX4",
@@ -109,120 +47,65 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "DOX4",
     "CCCma check": "Knut/Jason",
-    "CCCma comment": "3.00*dox4",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
+    "CCCma comment": "3*dox4 to convert M(S) to M(SO4)"
   },
   "chepasoa": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "chepsoa": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "cltc": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
-  },
-  "co": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma check": "?",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
-  },
-  "co2": {
-    "CCCma TS var name": "CO2_MC",
-    "CCCma diag file": "gp",
-    "CCCma optional deck": "co2toppmv",
-    "CCCma hist file": "ss",
-    "CCCma hist var names": "CO2",
-    "CCCma hist var frequency": "spectral at ISTR",
-    "CCCma check": "Jason",
-    "CCCma comment": "CO2*28.970/44.011*1E6, may need revision in xstats5.dk, mass concentration, MMR*RHO, needed conversion to right units, ML, Charles,Knut",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "cod": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
-  },
-  "dms": {
-    "CCCma TS var name": "DMS_MC",
-    "CCCma diag file": "gp",
-    "CCCma optional deck": "mltby0.9",
-    "CCCma hist file": "ss",
-    "CCCma hist var names": "DMS",
-    "CCCma check": "Knut/Jason",
-    "CCCma comment": "0.9*DMS",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1), amip (AerChemMIP:1,CFMIP:1), 1pctCO2 (AerChemMIP:1,CFMIP:1), historical (AerChemMIP:1,CFMIP:1,DAMIP:1), piControl (AerChemMIP:1,CFMIP:1,DAMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "drybc": {
-    "CCCma TS var name": "DDB",
+    "CCCma TS var name": "VBCD",
     "CCCma diag file": "gp",
-    "CCCma hist file": "gs",
-    "CCCma hist var names": "DDB",
-    "CCCma check": "Knut/Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma hist var names": "VBCD",
+    "CCCma check": "Ruth/Cyndi"
   },
   "drydust": {
-    "CCCma TS var name": "DDD",
+    "CCCma TS var name": "VMDD",
     "CCCma diag file": "gp",
     "CCCma hist file": "gs",
-    "CCCma hist var names": "DDD",
-    "CCCma check": "Knut/Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), PMIP(1,1,1,1,1), VIACSAB(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,GeoMIP:1,PMIP:1), amip (AerChemMIP:1,HighResMIP:1,PMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,PMIP:1), historical (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,VIACSAB:1), piControl (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,VIACSAB:1)"
+    "CCCma hist var names": "VMDD",
+    "CCCma check": "Ruth/Cyndi"
   },
   "drynh3": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1), VIACSAB(1,1,1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,VIACSAB:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1,VIACSAB:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1)"
+    "CCCma check": "N/A, Jason"
   },
   "drynh4": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1), VIACSAB(1,1,1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,VIACSAB:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1,VIACSAB:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1)"
+    "CCCma check": "N/A, Jason"
   },
   "drynoy": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "dryo3": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "dryoa": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1), VIACSAB(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1)"
+    "CCCma TS var name":"VOAD",
+    "CCCma diag file": "gp",
+    "CCCma check": "Ruth/Cyndi"
   },
   "dryso2": {
     "CCCma TS var name": "DD4",
@@ -231,73 +114,53 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "DD4",
     "CCCma check": "Knut/Jason",
-    "CCCma comment": "2*DD4",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), VIACSAB(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,GeoMIP:1), amip (AerChemMIP:1,HighResMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,VIACSAB:1), piControl (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,VIACSAB:1)"
+    "CCCma comment": "2*DD4 to covert M(S) to M(SO2)"
   },
   "dryso4": {
-    "CCCma TS var name": "DD6",
+    "CCCma TS var name": "VASD",
     "CCCma diag file": "gp",
-    "CCCma optional deck": "mltby3",
+    "CCCma optional deck": "mltby0.73",
     "CCCma hist file": "gs",
-    "CCCma hist var names": "DD6",
-    "CCCma check": "Knut/Jason",
-    "CCCma comment": "3*DD6",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), VIACSAB(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,GeoMIP:1), amip (AerChemMIP:1,HighResMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,VIACSAB:1), piControl (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,VIACSAB:1)"
+    "CCCma hist var names": "VASD",
+    "CCCma check": "Knut/Jason/Ruth",
+    "CCCma comment": "0.73*VASD to convert M(AS) to M(SO4)"
   },
   "dryss": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), VIACSAB(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,GeoMIP:1), amip (AerChemMIP:1,HighResMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,VIACSAB:1), piControl (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,VIACSAB:1)"
+    "CCCma TS var name": "VSSD",
+    "CCCma diag file": "gp",
+    "CCCma check": "Ruth/Cyndi"
   },
   "emiaco": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "emianox": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "emiaoa": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "emibc": {
-    "CCCma TS var name": "ESFB EAIB ESTB EFIB",
+    "CCCma TS var name": "EABB",
     "CCCma diag file": "gp",
-    "CCCma optional deck": "addfour",
     "CCCma hist file": "gs",
-    "CCCma hist var names": "ESFB EAIB ESTB EFIB",
-    "CCCma check": "Knut/Jason",
-    "CCCma comment": "ESFB+EAIB+ESTB+EFIB",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1), VIACSAB(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1)"
+    "CCCma hist var names": "EABB",
+    "CCCma check": "Knut/Jason/Ruth"
   },
   "emibvoc": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "emico": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "emidms": {
     "CCCma TS var name": "EDSL EDSO",
@@ -306,483 +169,294 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "EDSL EDSO",
     "CCCma check": "Knut/Jason",
-    "CCCma comment": "1.94*(EDSL+EDSO)",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1), VIACSAB(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1)"
+    "CCCma comment": "1.94*(EDSL+EDSO) to convert M(S) to M(DMS)"
   },
-  "emidust": {
-    "CCCma TS var name": "ESD",
+  "emidust": { 
+    "CCCma TS var name": "VMDE",
     "CCCma diag file": "gp",
     "CCCma hist file": "gs",
-    "CCCma hist var names": "ESD",
-    "CCCma check": "Knut/Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), PMIP(1,1,1,1,1), VIACSAB(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,GeoMIP:1,PMIP:1), amip (AerChemMIP:1,HighResMIP:1,PMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,PMIP:1), historical (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,VIACSAB:1), piControl (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,VIACSAB:1)"
+    "CCCma hist var names": "VMDE",
+    "CCCma check": "Knut/Jason/Ruth"
   },
   "emiisop": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "emilnox": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "eminh3": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1), VIACSAB(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1)"
+    "CCCma check": "N/A, Jason"
   },
   "eminox": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "emioa": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma TS var name": "EABO",
+    "CCCma diag file": "gp",
+    "CCCma optional deck": "mltby1.4",
+    "CCCma hist file": "gs",
+    "CCCma hist var_names": "EABO",
+    "CCCma check": "Knut/Jason/Ruth",
+    "CCCma comment": "1.4*EABO to convert M(OC) to M(OA)"
   },
   "emiso2": {
-    "CCCma TS var name": "ESFS EAIS ESTS EFIS ESVC ESVE NOXD DOXD",
+    "CCCma TS var name": "EAB4 ESVC ESVE NOXD DOXD",
     "CCCma diag file": "gp",
-    "CCCma optional deck": "addeightmltby2",
+    "CCCma optional deck": "addfivemltby2",
     "CCCma hist file": "gs",
-    "CCCma hist var names": "ESFS EAIS ESTS EFIS ESVC ESVE NOXD DOXD",
-    "CCCma check": "Knut/Jason",
-    "CCCma comment": "2.00*(ESFS+EAIS+ESTS+EFIS+ESVC+ESVE+NOXD+DOXD)",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), VIACSAB(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,GeoMIP:1), amip (AerChemMIP:1,HighResMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,VIACSAB:1), piControl (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,VIACSAB:1)"
+    "CCCma hist var names": "EAB4 ESVC ESVE NOXD DOXD",
+    "CCCma check": "Knut/Ruth",
+    "CCCma comment": "2*(EAB4+ESVC+ESVE+NOXD+DOXD) to convert M(S) to M(SO2)"
   },
   "emiso4": {
-    "CCCma TS var name": "ESFS",
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Knut/Ruth"
+  },
+  "emiss": { 
+    "CCCma TS var name": "VSSE",
     "CCCma diag file": "gp",
-    "CCCma optional deck": "mltby0",
     "CCCma hist file": "gs",
-    "CCCma hist var names": "ESFS",
-    "CCCma check": "Knut/Jason",
-    "CCCma comment": "0.0*ESFS",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), VIACSAB(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,GeoMIP:1), amip (AerChemMIP:1,HighResMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,VIACSAB:1), piControl (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,VIACSAB:1)"
-  },
-  "emiss": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), VIACSAB(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,GeoMIP:1), amip (AerChemMIP:1,HighResMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,VIACSAB:1), piControl (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,VIACSAB:1)"
-  },
-  "emivoc": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma hist var names": "VSSE",
+    "CCCma check": "Knut/Jason/Ruth"
   },
   "h2o": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
-  },
-  "hcho": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
-  },
-  "hcl": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "hno3": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "isop": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "jno2": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "lossch4": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "lossco": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "lossn2o": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "lwp": {
     "CCCma TS var name": "CLWT",
     "CCCma diag file": "gp",
     "CCCma hist file": "gs",
     "CCCma hist var names": "CLWT",
-    "CCCma check": "Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1), PMIP(1,1,1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,PMIP:1), amip (AerChemMIP:1,HighResMIP:1,PMIP:1), 1pctCO2 (AerChemMIP:1,PMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1,PMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1,PMIP:1)"
+    "CCCma check": "Jason"
   },
   "mmraerh2o": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), GeoMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,GeoMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,GeoMIP:1), piControl (AerChemMIP:1,DAMIP:1,GeoMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "mmrbc": {
-    "CCCma TS var name": "BCO BCY",
+    "CCCma TS var name": "acbc",
     "CCCma diag file": "gp",
-    "CCCma optional deck": "addtwo",
-    "CCCma hist file": "ss",
-    "CCCma hist var names": "BCO BCY",
-    "CCCma check": "Knut/Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), DAMIP(1,1), PMIP(1,1,1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,PMIP:1), amip (AerChemMIP:1,CFMIP:1,PMIP:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,PMIP:1), historical (AerChemMIP:1,CFMIP:1,DAMIP:1,PMIP:1), piControl (AerChemMIP:1,CFMIP:1,DAMIP:1,PMIP:1)"
-  },
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "acbc",
+    "CCCma check": "Knut/Jason/Ruth"
+  },  
   "mmrdust": {
-    "CCCma TS var name": "DUA DUC",
+    "CCCma TS var name": "ACMD",
     "CCCma diag file": "gp",
-    "CCCma optional deck": "addtwo",
-    "CCCma hist file": "ss",
-    "CCCma hist var names": "DUA DUC",
-    "CCCma check": "Knut/Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), DAMIP(1,1), GeoMIP(1,1,1), PMIP(1,1,1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,GeoMIP:1,PMIP:1), amip (AerChemMIP:1,CFMIP:1,PMIP:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,PMIP:1), historical (AerChemMIP:1,CFMIP:1,DAMIP:1,GeoMIP:1,PMIP:1), piControl (AerChemMIP:1,CFMIP:1,DAMIP:1,GeoMIP:1,PMIP:1)"
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "ACMD",
+    "CCCma check": "Knut/Jason/Ruth"
   },
   "mmrnh4": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1), amip (AerChemMIP:1,CFMIP:1), 1pctCO2 (AerChemMIP:1,CFMIP:1), historical (AerChemMIP:1,CFMIP:1,DAMIP:1), piControl (AerChemMIP:1,CFMIP:1,DAMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "mmrno3": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1), amip (AerChemMIP:1,CFMIP:1), 1pctCO2 (AerChemMIP:1,CFMIP:1), historical (AerChemMIP:1,CFMIP:1,DAMIP:1), piControl (AerChemMIP:1,CFMIP:1,DAMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "mmroa": {
-    "CCCma TS var name": "OCO OCY",
+    "CCCma TS var name": "ACOA",   
     "CCCma diag file": "gp",
-    "CCCma optional deck": "addtwomltby1.4",
-    "CCCma hist file": "ss",
-    "CCCma hist var names": "OCO OCY",
-    "CCCma check": "Knut/Jason",
-    "CCCma comment": "1.4*(OCO+OCY)",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1), amip (AerChemMIP:1,CFMIP:1), 1pctCO2 (AerChemMIP:1,CFMIP:1), historical (AerChemMIP:1,CFMIP:1,DAMIP:1), piControl (AerChemMIP:1,CFMIP:1,DAMIP:1)"
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "ACOA",
+    "CCCma check": "Knut/Jason/Ruth"
   },
   "mmrpm1": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
+    "CCCma check": "N/A, Ruth"
   },
   "mmrpm10": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
+    "CCCma check": "N/A, Ruth"
   },
   "mmrpm2p5": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
+    "CCCma check": "N/A, Ruth"
   },
   "mmrso4": {
-    "CCCma TS var name": "SO4",
+    "CCCma TS var name": "ACAS",  
     "CCCma diag file": "gp",
-    "CCCma hist file": "ss",
-    "CCCma hist var names": "SO4",
-    "CCCma check": "Knut/Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), DAMIP(1,1), PMIP(1,1,1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,PMIP:1), amip (AerChemMIP:1,CFMIP:1,PMIP:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,PMIP:1), historical (AerChemMIP:1,CFMIP:1,DAMIP:1,PMIP:1), piControl (AerChemMIP:1,CFMIP:1,DAMIP:1,PMIP:1)"
+    "CCCma hist file": "gs",
+    "CCCma optional deck": "mltby0.73",
+    "CCCma hist var names": "ACAS",
+    "CCCma check": "Knut/Jason/Ruth",
+    "CCCma comment": "0.73*ACAS to convert M(AS) to M(SO4)"
   },
   "mmrsoa": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1), amip (AerChemMIP:1,CFMIP:1), 1pctCO2 (AerChemMIP:1,CFMIP:1), historical (AerChemMIP:1,CFMIP:1,DAMIP:1), piControl (AerChemMIP:1,CFMIP:1,DAMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "mmrss": {
-    "CCCma TS var name": "SSC SSA",
+    "CCCma TS var name": "ACSS",
     "CCCma diag file": "gp",
-    "CCCma optional deck": "addtwo",
-    "CCCma hist file": "ss",
-    "CCCma hist var names": "SSC SSA",
-    "CCCma check": "Knut/Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), DAMIP(1,1), GeoMIP(1,1,1), PMIP(1,1,1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,GeoMIP:1,PMIP:1), amip (AerChemMIP:1,CFMIP:1,PMIP:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,PMIP:1), historical (AerChemMIP:1,CFMIP:1,DAMIP:1,GeoMIP:1,PMIP:1), piControl (AerChemMIP:1,CFMIP:1,DAMIP:1,GeoMIP:1,PMIP:1)"
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "ACSS",
+    "CCCma check": "Knut/Jason/Ruth"
   },
   "n2o": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
-  },
-  "nh50": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
-  },
-  "no": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
-  },
-  "no2": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
-  },
-  "o3": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma check": "?, See Amon",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "o3loss": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "o3prod": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "o3ste": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "?, just a unit change?",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
+    "CCCma check": "N/A"
   },
   "od440aer": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "od550aer": {
     "CCCma TS var name": "ODST",
     "CCCma diag file": "gp",
     "CCCma hist file": "gs",
     "CCCma hist var names": "ODST",
-    "CCCma check": "Knut/Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), DAMIP(1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), PMIP(1,1,1,1,1), VIACSAB(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,GeoMIP:1,PMIP:1), amip (AerChemMIP:1,CFMIP:1,HighResMIP:1,PMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1,PMIP:1), historical (AerChemMIP:1,CFMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,VIACSAB:1), piControl (AerChemMIP:1,CFMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,VIACSAB:1)"
+    "CCCma check": "Knut/Jason"
   },
   "od550aerh2o": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "od550bb": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "od550bc": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "od550csaer": {
-    "CCCma TS var name": "ODST",
-    "CCCma diag file": "gp",
-    "CCCma hist file": "gs",
-    "CCCma hist var names": "ODST",
-    "CCCma check": "Knut/Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma check": "N/A, Ruth"
   },
   "od550dust": {
     "CCCma TS var name": "ODS3",
     "CCCma diag file": "gp",
     "CCCma hist file": "gs",
     "CCCma hist var names": "ODS3",
-    "CCCma check": "Knut/Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1), PMIP(1,1,1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,PMIP:1), amip (AerChemMIP:1,HighResMIP:1,PMIP:1), 1pctCO2 (AerChemMIP:1,PMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1,PMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1,PMIP:1)"
+    "CCCma check": "Knut/Jason"
   },
   "od550lt1aer": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), DAMIP(1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), VIACSAB(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,GeoMIP:1), amip (AerChemMIP:1,CFMIP:1,HighResMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,CFMIP:1), historical (AerChemMIP:1,CFMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,VIACSAB:1), piControl (AerChemMIP:1,CFMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,VIACSAB:1)"
+    "CCCma check": "N/A, Jason"
   },
   "od550no3": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "od550oa": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "od550so4": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1), PMIP(1,1,1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,PMIP:1), amip (AerChemMIP:1,HighResMIP:1,PMIP:1), 1pctCO2 (AerChemMIP:1,PMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1,PMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1,PMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "od550soa": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "od550ss": {
     "CCCma TS var name": "ODS2",
     "CCCma diag file": "gp",
     "CCCma hist file": "gs",
     "CCCma hist var names": "ODS2",
-    "CCCma check": "Knut/Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "Knut/Jason"
   },
   "od870aer": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1), VIACSAB(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1)"
+    "CCCma check": "N/A, Jason"
   },
   "oh": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
-  },
-  "pan": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
-  },
-  "pfull": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma check": "See Amon, same variable on different time?",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), PMIP(1,1,1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,PMIP:1), amip (AerChemMIP:1,PMIP:1), 1pctCO2 (AerChemMIP:1,PMIP:1), historical (AerChemMIP:1,DAMIP:1,PMIP:1), piControl (AerChemMIP:1,DAMIP:1,PMIP:1)"
-  },
-  "phalf": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma check": "See Amon, same variable on different time?",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), PMIP(1,1,1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,PMIP:1), amip (AerChemMIP:1,PMIP:1), 1pctCO2 (AerChemMIP:1,PMIP:1), historical (AerChemMIP:1,DAMIP:1,PMIP:1), piControl (AerChemMIP:1,DAMIP:1,PMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "photo1d": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "pod0": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
-  },
-  "ps": {
-    "CCCma TS var name": "PS",
-    "CCCma diag file": "gp",
-    "CCCma optional deck": "mltby100",
-    "CCCma units": "mb",
-    "CCCma hist file": "ss",
-    "CCCma hist var names": "LNSP",
-    "CCCma hist var frequency": "Spectral at ISSP",
-    "CCCma check": "Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "ptp": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "?",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "?"
   },
   "reffclwtop": {
     "CCCma TS var name": "RELL CLDL",
@@ -792,9 +466,7 @@
     "CCCma hist var names": "RELL CLDL",
     "CCCma hist var frequency": "ISRAD",
     "CCCma check": "Done, Jason",
-    "CCCma comment": "define xtrals, cldmic2",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), VIACSAB(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,GeoMIP:1), amip (AerChemMIP:1,HighResMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,VIACSAB:1), piControl (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,VIACSAB:1)"
+    "CCCma comment": "define xtrals, cldmic2"
   },
   "rlutaf": {
     "CCCma TS var name": "TALG",
@@ -802,9 +474,7 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "LAU1",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "Jason"
   },
   "rlutcsaf": {
     "CCCma TS var name": "TCLG",
@@ -812,9 +482,7 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "LCU1",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "Jason"
   },
   "rsutaf": {
     "CCCma TS var name": "TASG",
@@ -822,9 +490,7 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "SAU1",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), GeoMIP(1,1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,GeoMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1)"
+    "CCCma check": "Jason"
   },
   "rsutcsaf": {
     "CCCma TS var name": "TCSG",
@@ -832,9 +498,7 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "SCU1",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), GeoMIP(1,1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,GeoMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1)"
+    "CCCma check": "Jason"
   },
   "so2": {
     "CCCma TS var name": "SO2_MC",
@@ -843,16 +507,12 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "SO2_MC",
     "CCCma check": "Knut/Jason",
-    "CCCma comment": "0.9*SO2",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(1,1,1,1,1), DAMIP(1,1), GeoMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,CFMIP:1,GeoMIP:1), amip (AerChemMIP:1,CFMIP:1), 1pctCO2 (AerChemMIP:1,CFMIP:1), historical (AerChemMIP:1,CFMIP:1,DAMIP:1,GeoMIP:1), piControl (AerChemMIP:1,CFMIP:1,DAMIP:1,GeoMIP:1)"
+    "CCCma comment": "0.9*SO2"
   },
   "tatp": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "?",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "?"
   },
   "tntrl": {
     "CCCma TS var name": null,
@@ -860,163 +520,89 @@
     "CCCma hist file": "td",
     "CCCma hist var names": "TTPL",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
-    "CCCma comment": "cpp -> tprhsc",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(3,3,3), DAMIP(1,1,1,1,1,1,1), PMIP(1,1,1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,DAMIP:1,PMIP:1,CFMIP:3), amip (AerChemMIP:1,DAMIP:1,PMIP:1,CFMIP:3), 1pctCO2 (AerChemMIP:1,DAMIP:1,PMIP:1), historical (AerChemMIP:1,DAMIP:1,DAMIP:1,PMIP:1), piControl (AerChemMIP:1,DAMIP:1,DAMIP:1,PMIP:1,CFMIP:3)"
+    "CCCma check": "Jason"
   },
   "tntrs": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
     "CCCma hist file": "td",
-    "CCCma hist var names": "TTPL",
+    "CCCma hist var names": "TTPS",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma check": "Jason",
-    "CCCma comment": "cpp -> tprhsc",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), CFMIP(3,3,3), DAMIP(1,1,1,1,1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,DAMIP:1,CFMIP:3), amip (AerChemMIP:1,DAMIP:1,CFMIP:3), 1pctCO2 (AerChemMIP:1,DAMIP:1), historical (AerChemMIP:1,DAMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1,DAMIP:1,CFMIP:3)"
+    "CCCma check": "Jason"
   },
   "toz": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "?",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "?"
   },
   "tropoz": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "?",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "?"
   },
   "ttop": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
-  },
-  "ua": {
-    "CCCma TS var name": "U",
-    "CCCma diag file": "gp",
-    "CCCma hist file": "ss",
-    "CCCma hist var names": "P,C",
-    "CCCma hist var frequency": "Spectral at ISSP",
-    "CCCma check": "Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(2,2), VolMIP(1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:2), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1,VolMIP:1,HighResMIP:2)"
-  },
-  "va": {
-    "CCCma TS var name": "V",
-    "CCCma diag file": "gp",
-    "CCCma hist file": "ss",
-    "CCCma hist var names": "P,C",
-    "CCCma hist var frequency": "Spectral at ISSP",
-    "CCCma check": "Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(2,2)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:2), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:2)"
-  },
-  "wa": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma check": "TBA?, convert omega to vertical velocity? ",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "wetbc": {
-    "CCCma TS var name": "WDLB WDDB WDSB",
+    "CCCma TS var name": "VBCW",
     "CCCma diag file": "gp",
-    "CCCma optional deck": "addthree",
-    "CCCma hist file": "gs",
-    "CCCma hist var names": "WDLB WDDB WDSB",
-    "CCCma check": "Knut/Jason",
-    "CCCma comment": "WDLB+WDDB+WDSB",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma hist var names": "VBCW",
+    "CCCma check": "Knut/Ruth"
   },
   "wetdust": {
-    "CCCma TS var name": "WDLD WDDD WDSD",
+    "CCCma TS var name": "VMDW",
     "CCCma diag file": "gp",
-    "CCCma optional deck": "addthree",
-    "CCCma hist file": "gs",
-    "CCCma hist var names": "WDLD WDDD WDSD",
-    "CCCma check": "Knut/Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), PMIP(1,1,1,1,1), VIACSAB(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,GeoMIP:1,PMIP:1), amip (AerChemMIP:1,HighResMIP:1,PMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,PMIP:1), historical (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,VIACSAB:1), piControl (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,VIACSAB:1)"
+    "CCCma hist var names": "VMDD",
+    "CCCma check": "Knut/Ruth"
   },
   "wetnh3": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "wetnh4": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1), VIACSAB(1,1,1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1,VIACSAB:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1,VIACSAB:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1,VIACSAB:1)"
+    "CCCma check": "N/A, Jason"
   },
   "wetnoy": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "N/A, Jason"
   },
   "wetoa": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma TS var name": "VOAW",
+    "CCCma diag file": "gp",
+    "CCCma hist file": "gs",
+    "CCCma hist var_names": "VOAW",
+    "CCCma check": "Knut/Ruth"
   },
   "wetso2": {
-    "CCCma TS var name": "WDL4 WDD4 WDS4",
-    "CCCma diag file": "gp",
-    "CCCma optional deck": "addthreemltby2",
-    "CCCma hist file": "gs",
-    "CCCma hist var names": "WDL4 WDD4 WDS4",
-    "CCCma check": "Knut/Jason",
-    "CCCma comment": "2.00*(WDL4+WDD4+WDS4)",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), VIACSAB(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,GeoMIP:1), amip (AerChemMIP:1,HighResMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,VIACSAB:1), piControl (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,VIACSAB:1)"
+    "CCCma TS var name": null, 
+    "CCCma diag file": null,
+    "CCCma check": "Knut/Jason/Ruth",
   },
   "wetso4": {
-    "CCCma TS var name": "WDL6 WDD6 WDS6",
+    "CCCma TS var name": "VASW",
     "CCCma diag file": "gp",
-    "CCCma optional deck": "addthreemltby3",
+    "CCCma optional deck": "mltby0.73",
     "CCCma hist file": "gs",
-    "CCCma hist var names": "WDL6 WDD6 WDS6",
-    "CCCma check": "Knut/Jason",
-    "CCCma comment": "3.00*(WDL6+WDD6+WDS6)",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), VIACSAB(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,GeoMIP:1), amip (AerChemMIP:1,HighResMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,VIACSAB:1), piControl (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,VIACSAB:1)"
+    "CCCma hist var names": "VASW",
+    "CCCma check": "Knut/Jason/Ruth",
+    "CCCma comment": "0.73*VASW to convert M(AS) to M(SO4)"
   },
   "wetss": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma check": "N/A, Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), VIACSAB(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1,GeoMIP:1), amip (AerChemMIP:1,HighResMIP:1,VIACSAB:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,VIACSAB:1), piControl (AerChemMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,VIACSAB:1)"
-  },
-  "zg": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma hist file": "ss",
-    "CCCma hist var names": "PHIS",
-    "CCCma hist var frequency": "ISSP",
-    "CCCma check": "Jason",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1), piControl (AerChemMIP:1,DAMIP:1)"
+    "CCCma TS var name": "VSSW",
+    "CCCma diag file": "gp",
+    "CCCma hist file": "gs",
+    "CCCma hist var_names": "VSSW",
+    "CCCma check": "Knut/Ruth"
   },
   "ztp": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
-    "CCCma check": "?",
-    "MIPs (requesting)": "  AerChemMIP(1,1,1,1,1), DAMIP(1,1), HighResMIP(1,1,1)",
-    "experiments": "  abrupt-4xCO2 (AerChemMIP:1), amip (AerChemMIP:1,HighResMIP:1), 1pctCO2 (AerChemMIP:1), historical (AerChemMIP:1,DAMIP:1,HighResMIP:1), piControl (AerChemMIP:1,DAMIP:1,HighResMIP:1)"
+    "CCCma check": "N/A"
   }
 }

@@ -222,24 +222,24 @@
     "experiments": "  abrupt-4xCO2 (C4MIP:1), 1pctCO2 (C4MIP:1), historical (C4MIP:1), piControl (C4MIP:1)"
   },
   "loadbc": {
-    "CCCma TS var name": "vi03 vi04",
+    "CCCma TS var name": "vi07 vi10 vi13 vi16",
     "CCCma diag file": "dd",
-    "CCCma optional deck": "addtwo",
+    "CCCma optional deck": "addfour",
     "CCCma hist file": "gs",
-    "CCCma hist var names": "vi03 vi04",
-    "CCCma check": "Jason/Knut",
-    "CCCma comment": "vi03+vi04",
+    "CCCma hist var names": "vi07 vi10 vi13 vi16",
+    "CCCma check": "Jason/Knut/Ruth",
+    "CCCma comment": "ext mix BC (vi07) + BC component of int mix aer (vi10+vi13+vi16)",
     "MIPs (requesting)": "  CFMIP(1,1,1,1,1)",
     "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   },
   "loaddust": {
-    "CCCma TS var name": "vi09 vi10",
+    "CCCma TS var name": "vi05 vi06",
     "CCCma diag file": "dd",
     "CCCma optional deck": "addtwo",
     "CCCma hist file": "gs",
-    "CCCma hist var names": "vi09 vi10",
-    "CCCma check": "Jason/Knut",
-    "CCCma comment": "vi09+vi10, in cfday_cmip6.dk",
+    "CCCma hist var names": "vi05 vi06",
+    "CCCma check": "Jason/Knut/Ruth",
+    "CCCma comment": "two size sections of externally mixed dust",
     "MIPs (requesting)": "  CFMIP(1,1,1,1,1)",
     "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   },
@@ -258,13 +258,13 @@
     "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   },
   "loadoa": {
-    "CCCma TS var name": "vi05 vi06",
+    "CCCma TS var name": "vi08 vi09 vi12 vi15",
     "CCCma diag file": "dd",
-    "CCCma optional deck": "addtwomltby1.4",
+    "CCCma optional deck": "addfour",
     "CCCma hist file": "gs",
-    "CCCma hist var names": "vi05 vi06",
-    "CCCma check": "Jason/Knut",
-    "CCCma comment": "1.4*(vi05+vi06), in cfday_cmip6.dk",
+    "CCCma hist var names": "vi08 vi09 vi12 vi15",
+    "CCCma check": "Jason/Knut/Ruth",
+    "CCCma comment": "ext mix OA (vi08) + OA component of int mix aer (vi09+vi12+vi15)",
     "MIPs (requesting)": "  CFMIP(1,1,1,1,1)",
     "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   },
@@ -276,13 +276,13 @@
     "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   },
   "loadso4": {
-    "CCCma TS var name": "vi13",
+    "CCCma TS var name": "vi11 vi14 vi17",
     "CCCma diag file": "dd",
-    "CCCma optional deck": "mltby3",
+    "CCCma optional deck": "addthreemltby0.73",
     "CCCma hist file": "gs",
-    "CCCma hist var names": "vi13",
-    "CCCma check": "Jason/Knut",
-    "CCCma comment": "3.0*vi13, in cfday_cmip6.dk",
+    "CCCma hist var names": "vi11 vi14 vi17",
+    "CCCma check": "Jason/Knut/Ruth",
+    "CCCma comment": "ACAS component of internally mixed aerosol in 3 size sections, *0.73 to convert M(AS) to M(SO4)",
     "MIPs (requesting)": "  CFMIP(1,1,1,1,1)",
     "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   },
@@ -294,13 +294,13 @@
     "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   },
   "loadss": {
-    "CCCma TS var name": "vi07 vi08",
+    "CCCma TS var name": "vi03 vi04",
     "CCCma diag file": "dd",
     "CCCma optional deck": "addtwo",
     "CCCma hist file": "gs",
-    "CCCma hist var names": "vi07 vi08",
-    "CCCma check": "Jason/Knut",
-    "CCCma comment": "vi07+vi08, in cfday_cmip6.dk",
+    "CCCma hist var names": "vi03 vi04",
+    "CCCma check": "Jason/Knut/Ruth",
+    "CCCma comment": "two size sections of externally mixed sea salt",
     "MIPs (requesting)": "  CFMIP(1,1,1,1,1)",
     "experiments": "  abrupt-4xCO2 (CFMIP:1), amip (CFMIP:1), 1pctCO2 (CFMIP:1), historical (CFMIP:1), piControl (CFMIP:1)"
   },
