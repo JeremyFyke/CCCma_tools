@@ -109,7 +109,8 @@ for index in $(seq 1 $inner_loop_count); do
     else
       # hot start; interpolate restart files from parent run
       inDB=0
-      with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y ${dada_ic_year} -t 0 -H 1 -V 1 > ic_status
+      access nemors mc_${runid}_${dada_ic_year}_m$(printf '%02d' "${dada_ic_month}")_nemors
+      with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y ${dada_ic_year} -t 0 -H 1 > ic_status
     fi
     if [[ $inDB == 0 ]] && [[ -z "$(ls ./dada_ic_*.nc)" && -z "$(ls ./restart*.nc)" ]] ; then
       echo "ERROR: No IC files generated!"
@@ -121,7 +122,7 @@ for index in $(seq 1 $inner_loop_count); do
           save $ic_file $ic_file >> ic_status
         done
       else
-        for rs_file in $(ls restart*.nc) ; do
+        for rs_file in $(ls -d mc_${runid}*nemors) ; do
           save $rs_file $rs_file >> ic_status
         done
       fi
