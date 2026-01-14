@@ -62,7 +62,7 @@ for index in $(seq 1 $inner_loop_count); do
   source ${WRK_DIR}/config/shell_parameters
 
   # copy remapping JSON file locally
-  cp ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.json remap_canesm.json
+  cp ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm/remap_canesm.json remap_canesm.json
 
   # overwrite default JSON file values
   sed -i "/\"runid\":/c\ \"runid\": \"${runid}\"," remap_canesm.json
@@ -103,14 +103,14 @@ for index in $(seq 1 $inner_loop_count); do
         inDB=0
         release dada_ic_temperature.nc  # release links in case one of the files exist
         release dada_ic_salinity.nc
-        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -o dada_ic_VAR.nc -y ${dada_ic_year} -t 0 -m dada_ic_template.nc > ic_status
+        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm/remap_canesm.py -o dada_ic_VAR.nc -y ${dada_ic_year} -t 0 -m dada_ic_template.nc > ic_status
         release dada_ic_template.nc
       fi
     else
       # hot start; interpolate restart files from parent run
       inDB=0
       access nemors mc_${runid}_${dada_ic_year}_m$(printf '%02d' "${dada_ic_month}")_nemors na
-      with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y ${dada_ic_year} -t 0 -H 1 > ic_status
+      with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm/remap_canesm.py -y ${dada_ic_year} -t 0 -H 1 > ic_status
     fi
     if [[ $inDB == 0 ]] && [[ -z "$(ls ./dada_ic_*.nc)" && -z "$(ls ./restart*.nc)" ]] ; then
       echo "ERROR: No IC files generated!"
@@ -146,11 +146,11 @@ for index in $(seq 1 $inner_loop_count); do
         # file not in database; proceed
         if [[ ! -L obc_pac.nc ]] && [[ ! -e obc_pac.nc ]] ; then
           # get the Pacfific boundary file for remapping
-          with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y $( fileYear ${year} ) -o dada_obc_pac_yYYYY.nc -t 1 -B dada_bdy_pac.nc >> bc_status
+          with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm/remap_canesm.py -y $( fileYear ${year} ) -o dada_obc_pac_yYYYY.nc -t 1 -B dada_bdy_pac.nc >> bc_status
         fi
         if [[ ! -L obc_atl.nc ]] && [[ ! -e obc_atl.nc ]] ; then
           # get the atlantic boundary file for remapping
-          with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y $( fileYear ${year} ) -o dada_obc_atl_yYYYY.nc -t 1 -B dada_bdy_atl.nc >> bc_status
+          with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm/remap_canesm.py -y $( fileYear ${year} ) -o dada_obc_atl_yYYYY.nc -t 1 -B dada_bdy_atl.nc >> bc_status
         fi
       fi
       release obc_pac.nc  # release any potential links
@@ -179,7 +179,7 @@ for index in $(seq 1 $inner_loop_count); do
         echo "$( fileYear ${year} ) in database." >> frc_status
       else
         # file not in database; proceed
-        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y $( fileYear ${year} ) -o VAR_dada_yYYYY -t 2 >> frc_status
+        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm/remap_canesm.py -y $( fileYear ${year} ) -o VAR_dada_yYYYY -t 2 >> frc_status
       fi
     done
     # check if files in database or generatated
@@ -203,7 +203,7 @@ for index in $(seq 1 $inner_loop_count); do
         echo "$( fileYear ${year} ) in database." >> sos_status
       else
         # file not in database; proceed
-        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -y $( fileYear ${year} ) -o sss_dada_yYYYY.nc -t 4 >> sos_status
+        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm/remap_canesm.py -y $( fileYear ${year} ) -o sss_dada_yYYYY.nc -t 4 >> sos_status
       fi
     done
     # check if files in database or generatated
@@ -238,7 +238,7 @@ for index in $(seq 1 $inner_loop_count); do
       # file not in database; proceed
       if [[ -z "${dada_river_remap}" ]] ; then
         # don't remap/rescale rivers; simply copy river file
-        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -o rvr_dada -y $( fileYear ${year} ) -t 3 >> rvr_status
+        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm/remap_canesm.py -o rvr_dada -y $( fileYear ${year} ) -t 3 >> rvr_status
       else
         # remap/rescale rivers; need to get files for that
         y1=$(echo ${inner_loop_start_year} | awk  '{printf "%04d",$1}')
@@ -247,7 +247,7 @@ for index in $(seq 1 $inner_loop_count); do
         access $remapFile $dada_river_remap
         access dpg.nc $dada_parent_grid || ln -s $dada_parent_grid dpg.nc # get parent grid for remapping
         # rescale
-        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm.py -o rvr_dada -y $( fileYear ${year} ) -t 3 -v $remapFile -g dpg.nc >> rvr_status
+        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm/remap_canesm.py -o rvr_dada -y $( fileYear ${year} ) -t 3 -v $remapFile -g dpg.nc >> rvr_status
         # remove temporary files
         release -f $remapFile
         release -f dpg.nc
