@@ -73,6 +73,7 @@
     "CCCma TS var name": "VBCD",
     "CCCma diag file": "gp",
     "CCCma hist var names": "VBCD",
+    "CCCma optional deck": "minus",
     "CCCma check": "Ruth/Cyndi"
   },
   "drydust": {
@@ -80,6 +81,7 @@
     "CCCma diag file": "gp",
     "CCCma hist file": "gs",
     "CCCma hist var names": "VMDD",
+    "CCCma optional deck": "minus",
     "CCCma check": "Ruth/Cyndi"
   },
   "drynh3": {
@@ -105,29 +107,33 @@
   "dryoa": {
     "CCCma TS var name":"VOAD",
     "CCCma diag file": "gp",
+    "CCCma hist var names": "VOAD",
+    "CCCma hist file": "gs",
+    "CCCma optional deck": "minus",
     "CCCma check": "Ruth/Cyndi"
   },
   "dryso2": {
     "CCCma TS var name": "DD4",
     "CCCma diag file": "gp",
-    "CCCma optional deck": "mltby2",
+    "CCCma optional deck": "mltbym2",
     "CCCma hist file": "gs",
     "CCCma hist var names": "DD4",
     "CCCma check": "Knut/Jason",
-    "CCCma comment": "2*DD4 to covert M(S) to M(SO2)"
+    "CCCma comment": "-2*DD4 to covert M(S) to M(SO2) and change sign convention"
   },
   "dryso4": {
     "CCCma TS var name": "VASD",
     "CCCma diag file": "gp",
-    "CCCma optional deck": "mltby0.73",
+    "CCCma optional deck": "mltbym0.73",
     "CCCma hist file": "gs",
     "CCCma hist var names": "VASD",
     "CCCma check": "Knut/Jason/Ruth",
-    "CCCma comment": "0.73*VASD to convert M(AS) to M(SO4)"
+    "CCCma comment": "-0.73*VASD to convert M(AS) to M(SO4) and change sign convention"
   },
   "dryss": {
     "CCCma TS var name": "VSSD",
     "CCCma diag file": "gp",
+    "CCCma optional deck": "minus",
     "CCCma check": "Ruth/Cyndi"
   },
   "emiaco": {
@@ -549,12 +555,14 @@
     "CCCma TS var name": "VBCW",
     "CCCma diag file": "gp",
     "CCCma hist var names": "VBCW",
+    "CCCma optional deck": "minus",
     "CCCma check": "Knut/Ruth"
   },
   "wetdust": {
     "CCCma TS var name": "VMDW",
     "CCCma diag file": "gp",
-    "CCCma hist var names": "VMDD",
+    "CCCma hist var names": "VMDW",
+    "CCCma optional deck": "minus",
     "CCCma check": "Knut/Ruth"
   },
   "wetnh3": {
@@ -577,27 +585,33 @@
     "CCCma diag file": "gp",
     "CCCma hist file": "gs",
     "CCCma hist var_names": "VOAW",
+    "CCCma optional deck": "minus",
     "CCCma check": "Knut/Ruth"
   },
   "wetso2": {
-    "CCCma TS var name": null, 
-    "CCCma diag file": null,
+    "CCCma TS var name": "WDL4 WDD4 WDS4",
+    "CCCma diag file": "gp",
+    "CCCma optional deck": "addthreemltbym2",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "WDL4 WDD4 WDS4",
     "CCCma check": "Knut/Jason/Ruth",
+    "CCCma comment": "-2*DD4 to covert M(S) to M(SO2) and change sign convention"
   },
   "wetso4": {
     "CCCma TS var name": "VASW",
     "CCCma diag file": "gp",
-    "CCCma optional deck": "mltby0.73",
+    "CCCma optional deck": "mltbym0.73",
     "CCCma hist file": "gs",
     "CCCma hist var names": "VASW",
     "CCCma check": "Knut/Jason/Ruth",
-    "CCCma comment": "0.73*VASW to convert M(AS) to M(SO4)"
+    "CCCma comment": "-0.73*VASW to convert M(AS) to M(SO4)"
   },
   "wetss": {
     "CCCma TS var name": "VSSW",
     "CCCma diag file": "gp",
     "CCCma hist file": "gs",
     "CCCma hist var_names": "VSSW",
+    "CCCma optional deck": "mltbym1",
     "CCCma check": "Knut/Ruth"
   },
   "ztp": {
