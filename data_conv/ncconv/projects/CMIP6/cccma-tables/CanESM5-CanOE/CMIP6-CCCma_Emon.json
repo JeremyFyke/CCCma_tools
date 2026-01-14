@@ -2081,11 +2081,10 @@
     "experiments": "  piControl (HighResMIP:2), amip (HighResMIP:2)"
   },
   "t20d": {
-    "CCCma TS var name": "t20d",
-    "CCCma diag file": "1m_grid_t",
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
     "MIPs (requesting)": "  DCPP(1), PAMIP(1), PMIP(1,1,1,1)",
-    "experiments": "  abrupt-4xCO2 (PMIP:1), 1pctCO2 (PMIP:1), historical (DCPP:1,PAMIP:1,PMIP:1), piControl (PMIP:1)",
-    "CCCma hist file": "1m_grid_t"
+    "experiments": "  abrupt-4xCO2 (PMIP:1), 1pctCO2 (PMIP:1), historical (DCPP:1,PAMIP:1,PMIP:1), piControl (PMIP:1)"
   },
   "ta27": {
     "CCCma TS var name": null,
@@ -2121,32 +2120,28 @@
     "experiments": "  abrupt-4xCO2 (PMIP:1), amip (PMIP:1), 1pctCO2 (PMIP:1), historical (PMIP:1,DCPP:2,PAMIP:2), piControl (PMIP:1)"
   },
   "thetaot": {
-    "CCCma TS var name": "thetaot",
-    "CCCma diag file": "1m_grid_t",
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
     "MIPs (requesting)": "  DCPP(1), PAMIP(1), PMIP(1,1,1,1)",
-    "experiments": "  abrupt-4xCO2 (PMIP:1), 1pctCO2 (PMIP:1), historical (DCPP:1,PAMIP:1,PMIP:1), piControl (PMIP:1)",
-    "CCCma hist file": "1m_grid_t"
+    "experiments": "  abrupt-4xCO2 (PMIP:1), 1pctCO2 (PMIP:1), historical (DCPP:1,PAMIP:1,PMIP:1), piControl (PMIP:1)"
   },
   "thetaot2000": {
-    "CCCma TS var name": "thetaot2000",
-    "CCCma diag file": "1m_grid_t",
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
     "MIPs (requesting)": "  DCPP(1), PAMIP(1)",
-    "experiments": "  historical (DCPP:1,PAMIP:1)",
-    "CCCma hist file": "1m_grid_t"
+    "experiments": "  historical (DCPP:1,PAMIP:1)"
   },
   "thetaot300": {
-    "CCCma TS var name": "thetaot300",
-    "CCCma diag file": "1m_grid_t",
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
     "MIPs (requesting)": "  DCPP(1), PAMIP(1)",
-    "experiments": "  historical (DCPP:1,PAMIP:1)",
-    "CCCma hist file": "1m_grid_t"
+    "experiments": "  historical (DCPP:1,PAMIP:1)"
   },
   "thetaot700": {
-    "CCCma TS var name": "thetaot700",
-    "CCCma diag file": "1m_grid_t",
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
     "MIPs (requesting)": "  DCPP(1), PAMIP(1)",
-    "experiments": "  historical (DCPP:1,PAMIP:1)",
-    "CCCma hist file": "1m_grid_t"
+    "experiments": "  historical (DCPP:1,PAMIP:1)"
   },
   "tnhuspbl": {
     "CCCma TS var name": null,

@@ -65,9 +65,9 @@
     "experiments": "  abrupt-4xCO2 (CMIP:2,FAFMIP:2,GeoMIP:2,SIMIP:2), amip (VIACSAB:1,HighResMIP:2), 1pctCO2 (CMIP:2,FAFMIP:2,SIMIP:2), historical (VIACSAB:1,CMIP:2,DAMIP:2,GeoMIP:2,HighResMIP:2,SIMIP:2), piControl (CMIP:2,DAMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,SIMIP:2)"
   },
   "siconc": {
-    "CCCma TS var name": "siconc",
+    "CCCma TS var name": " soicecov ",
     "CCCma diag file": "1m_icemod",
-    "CCCma optional deck": null,
+    "CCCma optional deck": "mltby100_ocn",
     "CCCma units": "1",
     "CCCma hist file": "1m_icemod",
     "CCCma check": "DY; MS.",
@@ -563,14 +563,14 @@
     "experiments": "  abrupt-4xCO2 (CMIP:3,FAFMIP:3,GeoMIP:3,SIMIP:3), amip (HighResMIP:3), 1pctCO2 (CMIP:3,FAFMIP:3,SIMIP:3), historical (CMIP:3,DAMIP:3,GeoMIP:3,HighResMIP:3,SIMIP:3), piControl (CMIP:3,DAMIP:3,FAFMIP:3,GeoMIP:3,HighResMIP:3,SIMIP:3)"
   },
   "simass": {
-    "CCCma TS var name": "simass",
+    "CCCma TS var name": " iicethic ",
     "CCCma diag file": "1m_icemod",
-    "CCCma optional deck": null,
+    "CCCma optional deck": "mltbyrhoic",
     "CCCma units": " m ",
     "CCCma hist file": "1m_icemod",
     "CCCma check": "DY; MS.",
-    "CCCma comment": null,
-    "CCCma NetCDF comment": "rhoic = 917 kg m-3",
+    "CCCma comment": "1. Post-processing: (1) iicethic * rhoic where iicethic is cell averaged ice thickness & rhoic is sea ice density; rhoic=900 kg m-3 for LIM2 (917kg m-3 if CICE).",
+    "CCCma NetCDF comment": "rhoic = 900 kg m-3",
     "MIPs (requesting)": "  CMIP(1,1,1,1,1,1), DAMIP(1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), PMIP(1,1,1,1), SIMIP(1,1,1,1)",
     "experiments": "  abrupt-4xCO2 (CMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,SIMIP:1), amip (CMIP:1,HighResMIP:1), 1pctCO2 (CMIP:1,FAFMIP:1,PMIP:1,SIMIP:1), historical (CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,SIMIP:1), piControl (CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,SIMIP:1)"
   },
@@ -688,9 +688,9 @@
     "experiments": "  abrupt-4xCO2 (CMIP:2,FAFMIP:2,GeoMIP:2,SIMIP:2), amip (HighResMIP:2), 1pctCO2 (CMIP:2,FAFMIP:2,SIMIP:2), historical (CMIP:2,DAMIP:2,GeoMIP:2,HighResMIP:2,SIMIP:2), piControl (CMIP:2,DAMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,SIMIP:2)"
   },
   "sisnconc": {
-    "CCCma TS var name": "sisnconc",
+    "CCCma TS var name": " sisnconc ",
     "CCCma diag file": "1m_icemod",
-    "CCCma optional deck": null,
+    "CCCma optional deck": "mltby100_ocn",
     "CCCma units": "1",
     "CCCma hist file": "1m_icemod",
     "CCCma check": "DY; MS.",
@@ -711,21 +711,21 @@
     "experiments": "  abrupt-4xCO2 (CMIP:2,FAFMIP:2,GeoMIP:2,SIMIP:2), amip (HighResMIP:2), 1pctCO2 (CMIP:2,FAFMIP:2,SIMIP:2), historical (CMIP:2,DAMIP:2,GeoMIP:2,HighResMIP:2,SIMIP:2), piControl (CMIP:2,DAMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,SIMIP:2)"
   },
   "sisnmass": {
-    "CCCma TS var name": "sisnmass",
+    "CCCma TS var name": " isnowthi ",
     "CCCma diag file": "1m_icemod",
-    "CCCma optional deck": null,
+    "CCCma optional deck": "mltbyrhosn",
     "CCCma units": " m ",
     "CCCma hist file": "1m_icemod",
     "CCCma check": "DY; MS.",
-    "CCCma comment": null,
+    "CCCma comment": "1. Post-processing: (1) isnowthi * rhosn where rhosn is snow density, 330 kg m-3 for LIM2. ",
     "CCCma NetCDF comment": "rhosn = 330 kg m-3",
     "MIPs (requesting)": "  CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1), DAMIP(1,1), FAFMIP(1,1,1), GeoMIP(1,1,1), HighResMIP(1,1,1), SIMIP(1,1,1,1)",
     "experiments": "  abrupt-4xCO2 (CFMIP:1,CMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,SIMIP:1), amip (CFMIP:1,CMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1,CMIP:1,FAFMIP:1,SIMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,SIMIP:1), piControl (CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,SIMIP:1)"
   },
   "sisnthick": {
-    "CCCma TS var name": "sisnthick",
+    "CCCma TS var name": " isnowthi soicecov",
     "CCCma diag file": "1m_icemod",
-    "CCCma optional deck": null,
+    "CCCma optional deck": "divtwo_fillmissing",
     "CCCma units": " m ",
     "CCCma hist file": "1m_icemod",
     "CCCma check": "DY; MS.",
@@ -734,9 +734,9 @@
     "experiments": "  abrupt-4xCO2 (CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,SIMIP:1), amip (CFMIP:1,HighResMIP:1,VIACSAB:1), 1pctCO2 (CFMIP:1,CMIP:1,FAFMIP:1,PMIP:1,SIMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,SIMIP:1,VIACSAB:1,DCPP:2,PAMIP:2), piControl (CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,SIMIP:1,VIACSAB:1)"
   },
   "sispeed": {
-    "CCCma TS var name": "sispeed",
+    "CCCma TS var name": " ivel_cea soicecov",
     "CCCma diag file": "1m_icemod",
-    "CCCma optional deck": null,
+    "CCCma optional deck": "divtwo_fillmissing",
     "CCCma units": " m s-1 ",
     "CCCma hist file": "1m_icemod",
     "CCCma check": "DY; MS.",
@@ -840,9 +840,9 @@
     "experiments": "  abrupt-4xCO2 (CFMIP:1,CMIP:2,FAFMIP:2,GeoMIP:2,SIMIP:2), amip (CFMIP:1,HighResMIP:2), 1pctCO2 (CFMIP:1,CMIP:2,FAFMIP:2,SIMIP:2), historical (CFMIP:1,CMIP:2,DAMIP:2,GeoMIP:2,HighResMIP:2,SIMIP:2), piControl (CFMIP:1,CMIP:2,DAMIP:2,FAFMIP:2,GeoMIP:2,HighResMIP:2,SIMIP:2)"
   },
   "sitemptop": {
-    "CCCma TS var name": "sitemptop",
+    "CCCma TS var name": " sitemptop_cea soicecov",
     "CCCma diag file": "1m_icemod",
-    "CCCma optional deck": null,
+    "CCCma optional deck": "divtwo_fillmissing",
     "CCCma units": " K ",
     "CCCma hist file": "1m_icemod",
     "CCCma check": "DY; MS.",
@@ -851,9 +851,9 @@
     "experiments": "  abrupt-4xCO2 (CFMIP:1,CMIP:1,FAFMIP:1,GeoMIP:1,PMIP:1,SIMIP:1), amip (CFMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1,CMIP:1,FAFMIP:1,PMIP:1,SIMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,SIMIP:1,DCPP:3,PAMIP:3), piControl (CFMIP:1,CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,PMIP:1,SIMIP:1)"
   },
   "sithick": {
-    "CCCma TS var name": "sithick",
+    "CCCma TS var name": " iicethic soicecov",
     "CCCma diag file": "1m_icemod",
-    "CCCma optional deck": null,
+    "CCCma optional deck": "divtwo_fillmissing",
     "CCCma units": " m ",
     "CCCma hist file": "1m_icemod",
     "CCCma check": "DY; MS.",
@@ -871,9 +871,9 @@
     "experiments": "  abrupt-4xCO2 (CMIP:1,FAFMIP:1,GeoMIP:1,SIMIP:1), amip (HighResMIP:1), 1pctCO2 (CMIP:1,FAFMIP:1,SIMIP:1), historical (CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,SIMIP:1), piControl (CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,SIMIP:1)"
   },
   "siu": {
-    "CCCma TS var name": "siu",
+    "CCCma TS var name": " siu_cea fr_iu ",
     "CCCma diag file": "1m_grid_u",
-    "CCCma optional deck": null,
+    "CCCma optional deck": "divtwo_fillmissing",
     "CCCma units": " m s-1 ",
     "CCCma hist file": "1m_grid_u_ar6",
     "CCCma check": "DY; MS.",
@@ -882,9 +882,9 @@
     "experiments": "  abrupt-4xCO2 (CMIP:1,FAFMIP:1,GeoMIP:1,SIMIP:1), amip (HighResMIP:1), 1pctCO2 (CMIP:1,FAFMIP:1,SIMIP:1), historical (CMIP:1,DAMIP:1,GeoMIP:1,HighResMIP:1,SIMIP:1,DCPP:3,PAMIP:3), piControl (CMIP:1,DAMIP:1,FAFMIP:1,GeoMIP:1,HighResMIP:1,SIMIP:1)"
   },
   "siv": {
-    "CCCma TS var name": "siv",
+    "CCCma TS var name": " siv_cea fr_iv ",
     "CCCma diag file": "1m_grid_v",
-    "CCCma optional deck": null,
+    "CCCma optional deck": "divtwo_fillmissing",
     "CCCma units": " m s-1 ",
     "CCCma hist file": "1m_grid_v_ar6",
     "CCCma check": "DY; MS.",
