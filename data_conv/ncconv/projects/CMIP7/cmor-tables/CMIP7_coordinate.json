@@ -1517,7 +1517,7 @@
             "formula": "",
             "generic_level_name": "",
             "long_name": "Pressure Levels (19)",
-            "must_have_bounds": "yes",
+            "must_have_bounds": "no",
             "out_name": "plev",
             "positive": "down",
             "requested": [

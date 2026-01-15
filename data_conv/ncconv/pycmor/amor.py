@@ -2973,7 +2973,13 @@ def agcm_to_cmor(
                 # levels are pressure levels
                 if gr_units in ['Pa'] and dv['level_units'] in ['hPa']:
                     g_conv = 1e2
-                    assert gr_type in ['pressure']
+                    if project == 'CMIP6' or project == 'SNAPSI':
+                        assert gr_type in ['pressure']
+                    elif project == 'CMIP7':
+                        # RD: I don't know why this assertion needs to be here
+                        # but in cmip7, plev# translates to 'Pressure Levels (#)'
+                        # so it is much easier to invert the test
+                        assert 'Pressure Levels' in gr_type
                 elif gr_units in ['Pa'] and dv['level_units'] in ['Pa']:
                     pass
                 elif gr_units in ['m'] and dv['level_units'] in ['m']:
@@ -3065,6 +3071,7 @@ def agcm_to_cmor(
                 g = gr
                 del b, gr
                 
+                import pdb; pdb.set_trace()
                 # Do these levels require bounds?
                 if 'bnds' in d_levs_req[level_set]:
                     b = d_levs_req[level_set]['bnds']
@@ -3268,6 +3275,7 @@ def agcm_to_cmor(
     if write_ps:
         cmor.write(d_cmor_zfactor['ps'], ps, store_with=varid)
 
+    import pdb; pdb.set_trace()
     outfile=cmor.close(varid, file_name=True)
     cmor.close()
     
