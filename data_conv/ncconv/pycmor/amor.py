@@ -3076,7 +3076,6 @@ def agcm_to_cmor(
                 g = gr
                 del b, gr
                 
-                import pdb; pdb.set_trace()
                 # Do these levels require bounds?
                 if 'bnds' in d_levs_req[level_set]:
                     b = d_levs_req[level_set]['bnds']
@@ -3280,7 +3279,6 @@ def agcm_to_cmor(
     if write_ps:
         cmor.write(d_cmor_zfactor['ps'], ps, store_with=varid)
 
-    import pdb; pdb.set_trace()
     outfile=cmor.close(varid, file_name=True)
     cmor.close()
     
