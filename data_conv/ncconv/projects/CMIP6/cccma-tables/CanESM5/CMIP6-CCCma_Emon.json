@@ -458,9 +458,12 @@
     "experiments": "  abrupt-4xCO2 (PMIP:2), 1pctCO2 (PMIP:2), historical (C4MIP:2,LUMIP:2,PMIP:2), piControl (C4MIP:2,PMIP:2)"
   },
   "ec550aer": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma check": "Jason/Ruth",
+    "CCCma TS var name": "EC55",
+    "CCCma diag file": "gp",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "EV55",
+    "CCCma hist var frequency": "ISRAD",
+    "CCCma check": "Jason",
     "MIPs (requesting)": "  GeoMIP(1,1,1), VIACSAB(1,1,1)",
     "experiments": "  abrupt-4xCO2 (GeoMIP:1), piControl (GeoMIP:1,VIACSAB:1), historical (GeoMIP:1,VIACSAB:1), amip (VIACSAB:1)"
   },
@@ -1016,33 +1019,30 @@
     "experiments": "  historical (LUMIP:1)"
   },
   "loaddust": {
-    "CCCma TS var name": "vi05 vi06",
+    "CCCma TS var name": "vi09 vi10",
     "CCCma diag file": "gp",
     "CCCma optional deck": "addtwo",
     "CCCma hist file": "gs",
-    "CCCma hist var names": "vi05 vi06",
-    "CCCma check": "Jason/Knut/Ruth",
-    "CCCma comment": "two size sections of externally mixed dust",
+    "CCCma hist var names": "vi09 vi10",
+    "CCCma check": "Jason/Knut",
     "MIPs (requesting)": "  PMIP(1,1,1,1,1), VIACSAB(1,1,1,1,1)",
     "experiments": "  abrupt-4xCO2 (PMIP:1), amip (PMIP:1,VIACSAB:1), 1pctCO2 (PMIP:1,VIACSAB:1), historical (PMIP:1,VIACSAB:1,VIACSAB:1), piControl (PMIP:1,VIACSAB:1)"
   },
   "loadso4": {
-    "CCCma TS var name": "vi11 vi14 vi17",
+    "CCCma TS var name": "VI13",
     "CCCma diag file": "gp",
-    "CCCma optional deck": "addthreemltby0.73",
-    "CCCma hist var names": "vi11 vi14 vi17",
-    "CCCma check": "Jason/Knut/Ruth",
-    "CCCma comment": "ACAS component of internally mixed aerosol in 3 size sections, *0.73 to convert M(AS) to M(SO4)",
+    "CCCma optional deck": "mltby3",
+    "CCCma hist var names": "VI13",
+    "CCCma check": "Jason",
     "MIPs (requesting)": "  GeoMIP(1,1,1), VIACSAB(1,1,1)",
     "experiments": "  abrupt-4xCO2 (GeoMIP:1), piControl (GeoMIP:1,VIACSAB:1), historical (GeoMIP:1,VIACSAB:1), amip (VIACSAB:1)"
   },
   "loadss": {
-    "CCCma TS var name": "vi03 vi04",
+    "CCCma TS var name": "VI07  VI08",
     "CCCma diag file": "gp",
     "CCCma optional deck": "addtwo",
-    "CCCma hist var names": "VI03  VI04",
-    "CCCma check": "Jason/Ruth",
-    "CCCma comment": "two size sections of externally mixed sea salt",
+    "CCCma hist var names": "VI07  VI08",
+    "CCCma check": "Jason",
     "MIPs (requesting)": "  GeoMIP(1,1,1), VIACSAB(1,1,1)",
     "experiments": "  abrupt-4xCO2 (GeoMIP:1), piControl (GeoMIP:1,VIACSAB:1), historical (GeoMIP:1,VIACSAB:1), amip (VIACSAB:1)"
   },
