@@ -411,6 +411,7 @@ function update_gem_counters(){
     local num_days
     local num_hours
     local _isbeg _isbeg_hr
+    local _israd _israd_hr
     local _ outfreq
     for arg in "$@"; do
         case $arg in
@@ -453,11 +454,14 @@ function update_gem_counters(){
     # replace in the output settings file
     _isbeg=$( get_namelist_var isbeg $namelist_file )
     _isbeg_hr=$(( _isbeg / 3600 ))
+    _israd=$( get_namelist_var israd $namelist_file )
+    _israd_hr=$(( _israd / 3600 ))
     _outfreq=$( get_namelist_var Out3_close_interval_S $namelist_file )
     _outfreq=$( echo $_outfreq | tr '[:lower:]' '[:upper:]' )
     _outfreq=${_outfreq%H}
     sed -i 's/laststep/'"${num_hours}"'/g' $output_settings_file
     sed -i 's/isbeg_hr/'"${_isbeg_hr}"'/g' $output_settings_file
+    sed -i 's/israd_hr/'"${_israd_hr}"'/g' $output_settings_file
     sed -i 's/outfreq/'"${_outfreq}"'/g' $output_settings_file
 }
 
