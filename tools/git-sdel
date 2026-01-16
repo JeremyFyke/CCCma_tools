@@ -1,16 +1,29 @@
 #!/bin/bash
-# Delete branch from each repo at origin (gitlab) and locally
+# Delete branch from each repo locally, and optionally from remote
 
-# Verify that we are in the super-repo
-[ -d CanAM ] ||  { echo "ERROR: You MUST be in the CanESM super-repo" ; exit 1 ; }
+# 1. Verify that we are in the super-repo
+[ -d CanAM ] || { echo "ERROR: You MUST be in the CanESM super-repo" ; exit 1 ; }
 
-# First recurse every submodule from the bottom up.
-# This makes sure that when modifying a "lower" submodule
-# the "higher" one knows about it, including the super-repo.
-git sfed "git push origin --delete $1 || :"
-git sfed "git branch -D $1 || :"
+# 2. Check if the branch name (Arg 1) is provided
+if [ -z "$1" ]; then
+    echo "Usage: $0 <branch-name> [remote-name]"
+    echo "Note: If remote-name is provided, it deletes from remote. Otherwise, only local."
+    exit 1
+fi
 
-# Repeat the same thing in the super-repo
-git push origin --delete "$1"
-git branch -D $1
+BRANCH=$1
+REMOTE=$2
 
+# --- Execution ---
+
+# If a remote was provided, delete from remote first
+if [ -n "$REMOTE" ]; then
+    echo "Deleting branch '$BRANCH' from remote '$REMOTE'..."
+    git sfed "git push $REMOTE --delete $BRANCH || :"
+    git push $REMOTE --delete "$BRANCH" || :
+fi
+
+# Always delete locally
+echo "Deleting branch '$BRANCH' locally..."
+git sfed "git branch -D $BRANCH || :"
+git branch -D $BRANCH
