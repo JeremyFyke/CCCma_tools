@@ -3136,6 +3136,8 @@ def agcm_to_cmor(
             if 'time1' in dimensions:
                 # quick fix, 30jan.19
                 table_entry = 'time1'
+            elif 'time4' in dimensions:
+                table_entry = 'time4'
             
             if frequency in ['subhrPt']:
                 # With output every 2 model timesteps, CMOR has problems with
