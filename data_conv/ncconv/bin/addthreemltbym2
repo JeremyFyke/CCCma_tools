@@ -1,6 +1,6 @@
 #!/bin/sh
 set -e
-# add three files an multiply by 2
+# add three files an multiply by -2
 
 if [ $# -ne 5 ] ; then
   echo "Error in $0: invalid number of arguments $#"

@@ -1,6 +1,6 @@
 #!/bin/sh
 set -e
-# multiply input file by 0.73
+# multiply input file by -2.0
 
 if [ $# -ne 3 ] ; then
   echo "Error in $0: invalid number of arguments $#"
@@ -12,6 +12,6 @@ inp=$2
 out=$3
 
 access inp ${pfx}_${inp}
-echo "                 -2." | ccc xlin inp ${pfx}_${out}
+echo "                 -2.0" | ccc xlin inp ${pfx}_${out}
 
 release inp
