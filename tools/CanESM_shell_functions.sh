@@ -411,6 +411,7 @@ function update_gem_counters(){
     local num_days
     local num_hours
     local _isbeg _isbeg_hr
+    local _israd _israd_hr
     local _ outfreq
     for arg in "$@"; do
         case $arg in
@@ -453,11 +454,14 @@ function update_gem_counters(){
     # replace in the output settings file
     _isbeg=$( get_namelist_var isbeg $namelist_file )
     _isbeg_hr=$(( _isbeg / 3600 ))
+    _israd=$( get_namelist_var israd $namelist_file )
+    _israd_hr=$(( _israd / 3600 ))
     _outfreq=$( get_namelist_var Out3_close_interval_S $namelist_file )
     _outfreq=$( echo $_outfreq | tr '[:lower:]' '[:upper:]' )
     _outfreq=${_outfreq%H}
     sed -i 's/laststep/'"${num_hours}"'/g' $output_settings_file
     sed -i 's/isbeg_hr/'"${_isbeg_hr}"'/g' $output_settings_file
+    sed -i 's/israd_hr/'"${_israd_hr}"'/g' $output_settings_file
     sed -i 's/outfreq/'"${_outfreq}"'/g' $output_settings_file
 }
 
@@ -1464,6 +1468,10 @@ function get_list_of_cmorized_netcdf_files(){
     local include_fixed_files
     local default_netcdf_pattern
     local fixed_file_netcdf_pattern
+    local TO_DEPRECATE_6hr_pattern
+    local TO_DEPRECATE_6hr_start_date
+    local TO_DEPRECATE_6hr_start_year
+    local TO_DEPRECATE_6hr_start_month
     local TO_DEPRECATE_3hr_pattern
     local TO_DEPRECATE_3hr_stop_date
     local TO_DEPRECATE_3hr_stop_year
@@ -1477,7 +1485,8 @@ function get_list_of_cmorized_netcdf_files(){
 
     # parse arguments/flags
     #   - flags
-    while getopts fc flag; do
+    OPTIND=1
+    while getopts ":cf" flag; do
         case $flag in
             c) include_conversion_logs=1;;
             f) include_fixed_files=1    ;;
@@ -1511,6 +1520,7 @@ function get_list_of_cmorized_netcdf_files(){
 
     # get necessary date strings
     TO_DEPRECATE_3hr_stop_date=$(increment_day $chunk_stop_date 1)
+    TO_DEPRECATE_6hr_start_date=$(increment_day $chunk_start_date -1)
     tmp_array=( ${chunk_start_date//-/ } )
     chunk_start_year=${tmp_array[0]}
     chunk_start_month=${tmp_array[1]}
@@ -1520,10 +1530,14 @@ function get_list_of_cmorized_netcdf_files(){
     tmp_array=( ${TO_DEPRECATE_3hr_stop_date//-/ } )
     TO_DEPRECATE_3hr_stop_year=${tmp_array[0]}
     TO_DEPRECATE_3hr_stop_month=${tmp_array[1]}
+    tmp_array=( ${TO_DEPRECATE_6hr_start_date//-/ } )
+    TO_DEPRECATE_6hr_start_year=${tmp_array[0]}
+    TO_DEPRECATE_6hr_start_month=${tmp_array[1]}
 
     # find files!
     default_netcdf_pattern='*_'${chunk_start_year}'*'-${chunk_stop_year}'*'
-    TO_DEPRECATE_3hr_pattern="*_"${chunk_start_year}'*'-${TO_DEPRECATE_padded_3hr_stop_year}${TO_DEPRECATE_padded_3hr_stop_month}'*'
+    TO_DEPRECATE_3hr_pattern="*_"${chunk_start_year}'*'-${TO_DEPRECATE_3hr_stop_year}${TO_DEPRECATE_3hr_stop_month}'*'
+    TO_DEPRECATE_6hr_pattern="*_"${TO_DEPRECATE_6hr_start_year}${TO_DEPRECATE_6hr_start_month}'*'-${chunk_stop_year}'*'
     if (( include_conversion_logs == 1 )); then
         filelist="${data_directory}/conv_logs/${chunk_start_year}${chunk_start_month}_${chunk_stop_year}${chunk_stop_month}.tar.gz"
     else
@@ -1531,6 +1545,7 @@ function get_list_of_cmorized_netcdf_files(){
     fi
     filelist="${filelist} $(find $data_directory -name "$default_netcdf_pattern")"
     filelist="${filelist} $(find $data_directory -name "$TO_DEPRECATE_3hr_pattern")"
+    filelist="${filelist} $(find $data_directory -name "$TO_DEPRECATE_6hr_pattern")"
     if (( include_fixed_files == 1 )); then
         fixed_file_netcdf_pattern='.*_fx_.*\|.*_Ofx_.*\|.*_Efx_.*\|.*_AERfx_.*\|.*_IfxAnt_.*\|.*_IfxGre_.*'
         filelist="${filelist} $(find $data_directory -regex "$fixed_file_netcdf_pattern")"
