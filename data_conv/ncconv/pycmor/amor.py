@@ -3172,7 +3172,7 @@ def generate_surface_pressure_for_model_levs(ccc_pfx, out_suff, cmortable, sourc
     except KeyError:
         err_string =  "Trying generate intermediate surface pressure file for model level conversions "
         err_string += "in {} but {} can not be found in {}!".format(
-                        cmortable, surface_pres_varname,os.path.join(source_vtabdir,cmortable))
+                        cmortable, surf_pres_varname,os.path.join(source_vtabdir,cmortable))
         raise Exception(err_string)
 
     #---------------------------------------
