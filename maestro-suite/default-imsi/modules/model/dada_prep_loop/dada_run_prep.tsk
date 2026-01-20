@@ -33,7 +33,9 @@ source imsi_get_domain.sh
 
 # again copy imsi_get_input_files and only keep the DADA + iaf_offset export statements
 sed '/dada\|DADA\|iaf_/!d; /=/!d' ${WRK_DIR}/config/imsi_get_input_files.sh > imsi_get_dada.sh
+set -a # export variables to be used for envsubst later
 source imsi_get_dada.sh
+set +a
 
 # get the experiment name (will determine what files to generate)
 expname=$(grep experiment_name ${WRK_DIR}/imsi_configuration_*.yaml) 
@@ -61,25 +63,12 @@ for index in $(seq 1 $inner_loop_count); do
   # Notably $model and $model_rs 
   source ${WRK_DIR}/config/shell_parameters
 
-  # copy remapping JSON file locally
-  cp ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm/remap_canesm.json remap_canesm.json
-
-  # overwrite default JSON file values
-  sed -i "/\"runid\":/c\ \"runid\": \"${runid}\"," remap_canesm.json
-  sed -i "/\"parent_path\":/c\ \"parent_path\": \"${dada_parent_path}\"," remap_canesm.json
-  sed -i "/\"parent_name\":/c\ \"parent_name\": \"${dada_parent_run}\"," remap_canesm.json
-  sed -i "/\"parent_ensemble\":/c\ \"parent_ensemble\": \"${dada_parent_ensemble}\"," remap_canesm.json
-  sed -i "/\"parent_experiment\":/c\ \"parent_experiment\": \"${dada_parent_experiment}\"," remap_canesm.json
-  sed -i "/\"meshfile\":/c\ \"meshfile\": \"domain_cfg.nc\"," remap_canesm.json
-  sed -i "/\"ic_ind\":/c\ \"ic_ind\": $(( $dada_ic_month - 1 ))," remap_canesm.json
-  sed -i "/\"run_start_year\":/c\ \"run_start_year\": ${run_start_year}," remap_canesm.json
-  sed -i "/\"run_start_month\":/c\ \"run_start_month\": ${run_start_month}," remap_canesm.json
-  sed -i "/\"nemo_freq_months\":/c\ \"nemo_freq_months\": \"$(echo ${model_chunk_size} |tr -d [A-Z][a-z])\"," remap_canesm.json
-  if [[ ! -z "${dada_year_offset}" ]] && [[ ! -z "${dada_loop_year}" ]] ; then
-    sed -i "/\"iaf_year_offset\":/c\ \"iaf_year_offset\": \"${dada_year_offset}\"," remap_canesm.json
-    sed -i "/\"iaf_loop_year\":/c\ \"iaf_loop_year\": \"${dada_loop_year}\"," remap_canesm.json
-  fi
-  sed -i "/\"mor\":/c\ \"mor\": \"${dada_forcing_freq}\"," remap_canesm.json
+  # copy remapping JSON file locally and replace variables
+  if [[ -z ${dada_year_offset} ]] ; then export dada_year_offset=null ; fi
+  if [[ -z ${dada_loop_year} ]] ; then export dada_loop_year=null ; fi
+  export dada_ic_min1=$(( $dada_ic_month - 1 ))
+  export dada_freq_chunks=$(echo ${model_chunk_size} |tr -d [A-Z][a-z])
+  envsubst < ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm/remap_canesm.json > remap_canesm.json
 
   # TODO: environment variable names may/will have changed and may not be accessible
   # TODO: is there a better way to loop through the years instead of re-looping for each file type???
