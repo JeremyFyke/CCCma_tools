@@ -459,6 +459,16 @@
     "CCCma diag file": null,
     "CCCma check": "N/A, Jason"
   },
+  "ps": {
+    "CCCma TS var name": "PS",
+    "CCCma diag file": "gp",
+    "CCCma optional deck": "mltby100",
+    "CCCma units": "mb",
+    "CCCma hist file": "ss",
+    "CCCma hist var names": "LNSP",
+    "CCCma hist var frequency": "Spectral at ISSP",
+    "CCCma check": "Jason"
+  },
   "ptp": {
     "CCCma TS var name": null,
     "CCCma diag file": null,
