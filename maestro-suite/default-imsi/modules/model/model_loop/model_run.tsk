@@ -89,6 +89,8 @@ for index in $(seq 1 $inner_loop_count); do
     #  ------------------------------- Concatenate the stdout/stderr file for the ATM component
     if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "AMIP" ]; then
        touch canam_stdout_stderr
+       # preserve the rank.0.oe file for CI/CD check
+       cp rank.0.oe saved_rank.0.oe
        for ii in $(seq 1 ${CanAM_MPIPROCS}); do
            rank=$((ii - 1))
            echo "========== CanAM mpi rank ${rank} =============" >> canam_stdout_stderr
@@ -97,6 +99,7 @@ for index in $(seq 1 $inner_loop_count); do
            rm -f rank.${rank}.oe
        done
        cat canam_stdout_stderr
+       mv saved_rank.0.oe rank.0.oe
     fi
 
     #  ------------------------------- Exit if model is aborted
