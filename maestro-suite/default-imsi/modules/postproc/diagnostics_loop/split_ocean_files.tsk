@@ -1,5 +1,9 @@
 #!/bin/bash
 #   split_ocean_files.tsk
+if ((  $with_nemo_time_series != 1 )); then
+    echo split_ocean_files skipped
+    return
+fi
 # safe guard, split ocean files need the rebuild ocean tiles to work
 if (( with_nemo_time_series == 1 ));  then
     merged1y=$(( with_merge_1y_nemo==1 || POSTPROC_CHUNK_SIZE_MONTHS==12 )) 

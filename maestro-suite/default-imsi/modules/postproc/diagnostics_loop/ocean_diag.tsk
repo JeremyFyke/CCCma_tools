@@ -1,6 +1,9 @@
 #!/bin/bash
 #   ocean_diag.tsk
-
+if (( $with_nemo_diag != 1 )) && ((  $with_nemo_bgc_diag != 1 )); then
+    echo ocean_diag skipped
+    return
+fi
 # safe guard, diag need the rebuild ocean tiles to work
 if (( with_nemo_diag == 1 || with_nemo_bgc_diag == 1 ));  then
     merged1y=$(( with_merge_1y_nemo==1 || POSTPROC_CHUNK_SIZE_MONTHS==12 )) 

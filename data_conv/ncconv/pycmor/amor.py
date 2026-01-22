@@ -184,6 +184,7 @@ D_MODEL[model]['resolution']['alevel'] = '''
 del model
 D_MODEL['CanESM5-3-PAM'] = copy.deepcopy(D_MODEL['CanESM5-3'])
 
+D_MODEL['CanESM5-3-HR'] = copy.deepcopy(D_MODEL['CanESM5-3'])
 
 ###############################################################################
 # Stuff for error logging
