@@ -1,0 +1,19 @@
+
+# Basics 
+source $CCCMA_REF/config/computational_environment_ref-env
+
+load_imsi_latest ()
+{
+    echo "source $IMSI_VENV_PATH_LATEST/bin/activate";
+    source $IMSI_VENV_PATH_LATEST/bin/activate
+}
+
+load_cccma_env ()
+{
+    source $CCCMA_REF/config/computational_environment
+    export PATH=$CCCMA_REF/src/CCCma_tools/scripts/subproc:$CCCMA_REF/src/CCCma_tools/scripts/comm:$PATH
+    DATAPATH_DB="/home/scrd106/forcing_site7/databases/datapath.db" ; export DATAPATH_DB
+    HOSTID=$(/bin/hostname| cut -d'.' -f1 ) ; export HOSTID
+}
+
+
