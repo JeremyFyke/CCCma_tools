@@ -152,11 +152,10 @@
     "CCCma check": "N/A, Jason"
   },
   "emibc": {
-    "CCCma TS var name": "ESFB EAIB ESTB EFIB",
+    "CCCma TS var name": "VBCE",
     "CCCma diag file": "gp",
-    "CCCma optional deck": "addfour",
     "CCCma hist file": "gs",
-    "CCCma hist var names": "ESFB EAIB ESTB EFIB",
+    "CCCma hist var names": "VBCE",
     "CCCma check": "Knut/Jason/Ruth"
   },
   "emibvoc": {
@@ -206,11 +205,10 @@
     "CCCma check": "N/A, Jason"
   },
   "emioa": {
-    "CCCma TS var name": "ESFO EAIO ESTO EFIO",
+    "CCCma TS var name": "VOAE,
     "CCCma diag file": "gp",
-    "CCCma optional deck": "addfourmltby1.4",
     "CCCma hist file": "gs",
-    "CCCma hist var_names": "ESFO EAIO ESTO EFIO"
+    "CCCma hist var_names": "VOAE"
   },
   "emiso2": {
     "CCCma TS var name": "ESFS EAIS ESTS EFIS ESVC ESVE NOXD DOXD",
