@@ -1,0 +1,134 @@
+{
+  "acabf": {
+    "CCCma TS var name": "acabf",
+    "CCCma diag file": "yr"
+  },
+  "hfgeoubed": {
+    "CCCma TS var name": "hfgeoubed",
+    "CCCma diag file": "yr"
+  },
+  "iareafl": {
+    "CCCma TS var name": "iareafl",
+    "CCCma diag file": "yr"
+  },
+  "iareagr": {
+    "CCCma TS var name": "iareagr",
+    "CCCma diag file": "yr"
+  },
+  "libmassbffl": {
+    "CCCma TS var name": "libmassbffl",
+    "CCCma diag file": "yr"
+  },
+  "libmassbfgr": {
+    "CCCma TS var name": "libmassbfgr",
+    "CCCma diag file": "yr"
+  },
+  "licalvf": {
+    "CCCma TS var name": "licalvf",
+    "CCCma diag file": "yr"
+  },
+  "lifmassbf": {
+    "CCCma TS var name": "lifmassbf",
+    "CCCma diag file": "yr"
+  },
+  "lim": {
+    "CCCma TS var name": "lim",
+    "CCCma diag file": "yr"
+  },
+  "limnsw": {
+    "CCCma TS var name": "limnsw",
+    "CCCma diag file": "yr"
+  },
+  "litempbotfl": {
+    "CCCma TS var name": "litempbotfl",
+    "CCCma diag file": "yr"
+  },
+  "litempbotgr": {
+    "CCCma TS var name": "litempbotgr",
+    "CCCma diag file": "yr"
+  },
+  "litemptop": {
+    "CCCma TS var name": "litemptop",
+    "CCCma diag file": "yr"
+  },
+  "lithk": {
+    "CCCma TS var name": "lithk",
+    "CCCma diag file": "yr"
+  },
+  "modelCellAreai": {
+    "CCCma TS var name": "modelCellAreai",
+    "CCCma diag file": "yr"
+  },
+  "orog": {
+    "CCCma TS var name": "orog",
+    "CCCma diag file": "yr"
+  },
+  "sftflf": {
+    "CCCma TS var name": "sftflf",
+    "CCCma diag file": "yr"
+  },
+  "sftgif": {
+    "CCCma TS var name": "sftgif",
+    "CCCma diag file": "yr"
+  },
+  "sftgrf": {
+    "CCCma TS var name": "sftgrf",
+    "CCCma diag file": "yr"
+  },
+  "snc": {
+    "CCCma TS var name": "snc",
+    "CCCma diag file": "yr"
+  },
+  "strbasemag": {
+    "CCCma TS var name": "strbasemag",
+    "CCCma diag file": "yr"
+  },
+  "tendacabf": {
+    "CCCma TS var name": "tendacabf",
+    "CCCma diag file": "yr"
+  },
+  "tendlibmassbf": {
+    "CCCma TS var name": "tendlibmassbf",
+    "CCCma diag file": "yr"
+  },
+  "tendlicalvf": {
+    "CCCma TS var name": "tendlicalvf",
+    "CCCma diag file": "yr"
+  },
+  "topg": {
+    "CCCma TS var name": "topg",
+    "CCCma diag file": "yr"
+  },
+  "xvelbase": {
+    "CCCma TS var name": "xvelbase",
+    "CCCma diag file": "yr"
+  },
+  "xvelmean": {
+    "CCCma TS var name": "xvelmean",
+    "CCCma diag file": "yr"
+  },
+  "xvelsurf": {
+    "CCCma TS var name": "xvelsurf",
+    "CCCma diag file": "yr"
+  },
+  "yvelbase": {
+    "CCCma TS var name": "yvelbase",
+    "CCCma diag file": "yr"
+  },
+  "yvelmean": {
+    "CCCma TS var name": "yvelmean",
+    "CCCma diag file": "yr"
+  },
+  "yvelsurf": {
+    "CCCma TS var name": "yvelsurf",
+    "CCCma diag file": "yr"
+  },
+  "zvelbase": {
+    "CCCma TS var name": "zvelbase",
+    "CCCma diag file": "yr"
+  },
+  "zvelsurf": {
+    "CCCma TS var name": "zvelsurf",
+    "CCCma diag file": "yr"
+  }
+}

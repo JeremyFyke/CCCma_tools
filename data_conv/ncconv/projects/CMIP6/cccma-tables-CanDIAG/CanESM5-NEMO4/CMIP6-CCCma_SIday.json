@@ -1,0 +1,98 @@
+{
+  "siconc": {
+    "CCCma TS var name": " siconc ",
+    "CCCma diag file": "1d_icemod",
+    "CCCma optional deck": " ",
+    "CCCma units": "%",
+    "CCCma hist file": "1d_icemod",
+    "CCCma check": "NL; DY; MS.",
+    "CCCma comment": "1. Updated by NL, part of the field defined in XIOS.",
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1), CMIP(1,1,1,1,1,1,1), CORDEX(1), DAMIP(1,1), DCPP(3), HighResMIP(1,1,1), PAMIP(3), SIMIP(1,1,1,1), VolMIP(1)",
+    "experiments": "  abrupt-4xCO2 (CFMIP:1,CMIP:1,SIMIP:1), amip (CFMIP:1,CMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1,CMIP:1,SIMIP:1), historical (CFMIP:1,CMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1,DCPP:3,PAMIP:3), piControl (CFMIP:1,CMIP:1,CMIP:1,CORDEX:1,DAMIP:1,HighResMIP:1,SIMIP:1,VolMIP:1)"
+  },
+  "siconca": {
+    "CCCma TS var name": " sicn",
+    "CCCma diag file": "dd",
+    "CCCma optional deck": "mltby100_sicn",
+    "CCCma check": "Not in the SIMIP paper, DY",
+    "CCCma target horizontal grid": "atmos_grid",
+    "MIPs (requesting)": "  CMIP(1,1,1,1,1), SIMIP(1,1,1,1)",
+    "experiments": "  abrupt-4xCO2 (CMIP:1,SIMIP:1), amip (CMIP:1), 1pctCO2 (CMIP:1,SIMIP:1), historical (CMIP:1,SIMIP:1), piControl (CMIP:1,SIMIP:1)"
+  },
+  "sisnthick": {
+    "CCCma TS var name": " sisnthick siconc",
+    "CCCma diag file": "1d_icemod",
+    "CCCma optional deck": "divtwo_fillmissing",
+    "CCCma units": " m ",
+    "CCCma hist file": "1d_icemod",
+    "CCCma check": "NL; DY; MS.",
+    "CCCma comment": "1. Updated by NL, part of the field defined in XIOS.",
+    "MIPs (requesting)": "  SIMIP(1,1,1,1)",
+    "experiments": "  abrupt-4xCO2 (SIMIP:1), 1pctCO2 (SIMIP:1), historical (SIMIP:1), piControl (SIMIP:1)"
+  },
+  "sispeed": {
+    "CCCma TS var name": " sispeed siconc",
+    "CCCma diag file": "1d_icemod",
+    "CCCma optional deck": "divtwo_fillmissing",
+    "CCCma units": " m s-1 ",
+    "CCCma hist file": "1d_icemod",
+    "CCCma check": "NL; DY; MS.",
+    "CCCma comment": "1. Updated by NL, part of the field defined in XIOS.",
+    "MIPs (requesting)": "  SIMIP(1,1,1,1)",
+    "experiments": "  abrupt-4xCO2 (SIMIP:1), 1pctCO2 (SIMIP:1), historical (SIMIP:1), piControl (SIMIP:1)"
+  },
+  "sitemptop": {
+    "CCCma TS var name": " sitemptop siconc",
+    "CCCma diag file": "1d_icemod",
+    "CCCma optional deck": "divtwo_fillmissing",
+    "CCCma units": " K ",
+    "CCCma hist file": "1d_icemod",
+    "CCCma check": "NL; DY; MS.",
+    "CCCma comment": "1. Updated by NL, part of the field defined in XIOS.",
+    "MIPs (requesting)": "  DCPP(3), PAMIP(3), SIMIP(1,1,1,1)",
+    "experiments": "  abrupt-4xCO2 (SIMIP:1), 1pctCO2 (SIMIP:1), historical (SIMIP:1,DCPP:3,PAMIP:3), piControl (SIMIP:1)"
+  },
+  "sithick": {
+    "CCCma TS var name": " sithick siconc",
+    "CCCma diag file": "1d_icemod",
+    "CCCma optional deck": " divtwo_fillmissing",
+    "CCCma units": " m ",
+    "CCCma hist file": "1d_icemod",
+    "CCCma check": "NL; DY; MS.",
+    "CCCma comment": "1. Updated by NL, part of the field defined in XIOS.",
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1), CMIP(1,1,1), DAMIP(1,1), HighResMIP(1,1,1), SIMIP(1,1,1,1), VolMIP(1)",
+    "experiments": "  abrupt-4xCO2 (CFMIP:1,SIMIP:1), amip (CFMIP:1,CMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1,SIMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1), piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1,VolMIP:1)"
+  },
+  "sitimefrac": {
+    "CCCma TS var name": " sitimefrac",
+    "CCCma diag file": "1d_icemod",
+    "CCCma units": "1",
+    "CCCma hist file": "1d_icemod",
+    "CCCma check": "NL; DY; MS.",
+    "CCCma comment": "1. Updated by NL, part of the field_def_nemo-ice.xml",
+    "MIPs (requesting)": "  SIMIP(1,1,1,1)",
+    "experiments": "  abrupt-4xCO2 (SIMIP:1), 1pctCO2 (SIMIP:1), historical (SIMIP:1), piControl (SIMIP:1)"
+  },
+  "siu": {
+    "CCCma TS var name": " siu siconc",
+    "CCCma diag file": "1d_icemod",
+    "CCCma optional deck": " divtwo_fillmissing",
+    "CCCma units": " m s-1 ",
+    "CCCma hist file": "1d_icemod",
+    "CCCma check": "NL; DY; MS.",
+    "CCCma comment": "1. Updated by NL, part of the field_def_nemo-ice.xml",
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1), CMIP(1,1,1), DAMIP(1,1), HighResMIP(1,1,1), SIMIP(1,1,1,1), VolMIP(1)",
+    "experiments": "  abrupt-4xCO2 (CFMIP:1,SIMIP:1), amip (CFMIP:1,CMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1,SIMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1), piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1,VolMIP:1)"
+  },
+  "siv": {
+    "CCCma TS var name": " siv siconc",
+    "CCCma diag file": "1d_icemod",
+    "CCCma optional deck": " divtwo_fillmissing",
+    "CCCma units": " m s-1 ",
+    "CCCma hist file": "1d_icemod",
+    "CCCma check": "NL; DY; MS.",
+    "CCCma comment": "1. Updated by NL, part of the field_def_nemo-ice.xml",
+    "MIPs (requesting)": "  CFMIP(1,1,1,1,1), CMIP(1,1,1), DAMIP(1,1), HighResMIP(1,1,1), SIMIP(1,1,1,1), VolMIP(1)",
+    "experiments": "  abrupt-4xCO2 (CFMIP:1,SIMIP:1), amip (CFMIP:1,CMIP:1,HighResMIP:1), 1pctCO2 (CFMIP:1,SIMIP:1), historical (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1), piControl (CFMIP:1,CMIP:1,DAMIP:1,HighResMIP:1,SIMIP:1,VolMIP:1)"
+  }
+}

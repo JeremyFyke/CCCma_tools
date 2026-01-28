@@ -1,0 +1,70 @@
+{
+  "bldep": {
+    "CCCma TS var name": "bldep",
+    "CCCma diag file": "6hr"
+  },
+  "hurs": {
+    "CCCma TS var name": "hurs",
+    "CCCma diag file": "6hr"
+  },
+  "hus4": {
+    "CCCma TS var name": "hus4",
+    "CCCma diag file": "6hr"
+  },
+  "pr": {
+    "CCCma TS var name": "pr",
+    "CCCma diag file": "6hr"
+  },
+  "prhmax": {
+    "CCCma TS var name": "prhmax",
+    "CCCma diag file": "6hr"
+  },
+  "psl": {
+    "CCCma TS var name": "psl",
+    "CCCma diag file": "6hr"
+  },
+  "rv850": {
+    "CCCma TS var name": "rv850",
+    "CCCma diag file": "6hr"
+  },
+  "sfcWind": {
+    "CCCma TS var name": "sfcWind",
+    "CCCma diag file": "6hr"
+  },
+  "tas": {
+    "CCCma TS var name": "tas",
+    "CCCma diag file": "6hr"
+  },
+  "ua100m": {
+    "CCCma TS var name": "ua100m",
+    "CCCma diag file": "6hr"
+  },
+  "uas": {
+    "CCCma TS var name": "uas",
+    "CCCma diag file": "6hr"
+  },
+  "va100m": {
+    "CCCma TS var name": "va100m",
+    "CCCma diag file": "6hr"
+  },
+  "vas": {
+    "CCCma TS var name": "vas",
+    "CCCma diag file": "6hr"
+  },
+  "wap4": {
+    "CCCma TS var name": "wap4",
+    "CCCma diag file": "6hr"
+  },
+  "wsgmax100m": {
+    "CCCma TS var name": "wsgmax100m",
+    "CCCma diag file": "6hr"
+  },
+  "wsgmax10m": {
+    "CCCma TS var name": "wsgmax10m",
+    "CCCma diag file": "6hr"
+  },
+  "zg1000": {
+    "CCCma TS var name": "zg1000",
+    "CCCma diag file": "6hr"
+  }
+}

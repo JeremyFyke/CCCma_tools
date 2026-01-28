@@ -162,7 +162,7 @@ def calc_hash(inp):
 
     # calculate integer hash
     var_hash = 0
-    for var,dat in vardata.iteritems():
+    for var,dat in vardata.items():
         
         # convert to string (to be compatible with the hash() function)
         array_str = dat.values.tostring()

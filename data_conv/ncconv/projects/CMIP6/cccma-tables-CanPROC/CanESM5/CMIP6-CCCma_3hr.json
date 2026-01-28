@@ -1,0 +1,94 @@
+{
+  "clt": {
+    "CCCma TS var name": "clt",
+    "CCCma diag file": "3hr"
+  },
+  "hfls": {
+    "CCCma TS var name": "hfls",
+    "CCCma diag file": "3hr"
+  },
+  "hfss": {
+    "CCCma TS var name": "hfss",
+    "CCCma diag file": "3hr"
+  },
+  "huss": {
+    "CCCma TS var name": "huss",
+    "CCCma diag file": "3hrPt"
+  },
+  "mrro": {
+    "CCCma TS var name": "mrro",
+    "CCCma diag file": "3hr"
+  },
+  "mrsos": {
+    "CCCma TS var name": "mrsos",
+    "CCCma diag file": "3hrPt"
+  },
+  "pr": {
+    "CCCma TS var name": "pr",
+    "CCCma diag file": "3hr"
+  },
+  "prc": {
+    "CCCma TS var name": "prc",
+    "CCCma diag file": "3hr"
+  },
+  "prsn": {
+    "CCCma TS var name": "prsn",
+    "CCCma diag file": "3hr"
+  },
+  "ps": {
+    "CCCma TS var name": "ps",
+    "CCCma diag file": "3hrPt"
+  },
+  "rlds": {
+    "CCCma TS var name": "rlds",
+    "CCCma diag file": "3hr"
+  },
+  "rldscs": {
+    "CCCma TS var name": "rldscs",
+    "CCCma diag file": "3hr"
+  },
+  "rlus": {
+    "CCCma TS var name": "rlus",
+    "CCCma diag file": "3hr"
+  },
+  "rsds": {
+    "CCCma TS var name": "rsds",
+    "CCCma diag file": "3hr"
+  },
+  "rsdscs": {
+    "CCCma TS var name": "rsdscs",
+    "CCCma diag file": "3hr"
+  },
+  "rsdsdiff": {
+    "CCCma TS var name": "rsdsdiff",
+    "CCCma diag file": "3hr"
+  },
+  "rsus": {
+    "CCCma TS var name": "rsus",
+    "CCCma diag file": "3hr"
+  },
+  "rsuscs": {
+    "CCCma TS var name": "rsuscs",
+    "CCCma diag file": "3hr"
+  },
+  "tas": {
+    "CCCma TS var name": "tas",
+    "CCCma diag file": "3hrPt"
+  },
+  "tos": {
+    "CCCma TS var name": "tos",
+    "CCCma diag file": "3hrPt"
+  },
+  "tslsi": {
+    "CCCma TS var name": "tslsi",
+    "CCCma diag file": "3hrPt"
+  },
+  "uas": {
+    "CCCma TS var name": "uas",
+    "CCCma diag file": "3hrPt"
+  },
+  "vas": {
+    "CCCma TS var name": "vas",
+    "CCCma diag file": "3hrPt"
+  }
+}
