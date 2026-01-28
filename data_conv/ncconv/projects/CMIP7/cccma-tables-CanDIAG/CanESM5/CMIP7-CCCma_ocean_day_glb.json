@@ -275,14 +275,14 @@
     "units": "m",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacello",
-    "CCCma TS var name": "",
-    "CCCma diag file": "",
-    "CCCma optional deck": "",
-    "CCCma units": "",
-    "CCCma hist file": "",
+    "CCCma TS var name": " sossheig sshtot ",
+    "CCCma diag file": "1d_grid_t 1d_scalar",
+    "CCCma optional deck": "sub_timeseries",
+    "CCCma units": " m ",
+    "CCCma hist file": " 1d_grid_t (sossheig) 1d_scalar (sshtot) ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": " 1. Consistency between the document and nemo code checked by DY (The CMIP6 requires zero global mean). 2. Post-processing: (1) sossheig - sshtot. "
   },
   "zostoga_tavg-u-hm-sea": {
     "CMIP7 Compound Name": "ocean.zostoga.tavg-u-hm-sea.day.GLB",
