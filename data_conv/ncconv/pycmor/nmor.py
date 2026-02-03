@@ -213,6 +213,12 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     varid = cmor.variable(cmorvar, units, axes, positive=positive,
                           original_name=cccvar, history=ccchistory,
                           comment=ccccomment, missing_value=misval)
+
+    # before writing, if field contains NaNs, set them to cmor's official missing value 
+    if np.isnan(dr.vardata[cccvar].values).any():
+        nanargs = np.where(np.isnan(dr.vardata[cccvar].values))
+        dr.vardata[cccvar].values[nanargs] = 1.e20  
+
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Do the CMOR writing
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++

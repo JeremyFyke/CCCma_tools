@@ -1604,7 +1604,13 @@ def load_ccc(
                 time_input = 'YYYYMMDD'
             elif frequency in ['6hr', '6hrPt']:
                 time_input = 'YYYYMMDDHH'
-            elif frequency in ['3hr', '3hrPt', '1hr', '1hrPt', '1hrCM', 'subhrPt']:
+            elif frequency in ['3hr', '3hrPt']:
+                if 'CanESM6' in model:
+                    # in GEM atmos, 3hr vars seem to have date format at this point
+                    time_input = 'YYYYMMDDHH'
+                else:
+                    time_input = 'model timestep'
+            elif frequency in [ '1hr', '1hrPt', '1hrCM', 'subhrPt']:
                 time_input = 'model timestep'
             else:
                 msg('Unknown frequency: ' + frequency, excep=True)
@@ -1661,7 +1667,6 @@ def load_ccc(
             tspd = spd/float(delt) # no. of model timesteps per day
             ts0 = tdms0*tspd
             ts1 = tdms1*tspd
-
 
             # Is the field accumulated?
             #how_determine_accumulated = 'time of day'
@@ -1861,8 +1866,8 @@ def load_ccc(
                         # I think we never end up here because model output
                         # at frequency higher than 6 hrs has model timestep
                         # as the time grid in the ccc file.
-                        raise Exception('does frequency={} ever go here?'\
-                            .format(frequency))
+                        # raise Exception('does frequency={} ever go here?'\
+                        #     .format(frequency))
                     elif frequency in ['1hr', '1hrPt', '1hrCM']: 
                         td_gap = np.ones(ntim)/hpd
                         # I think we never end up here because model output
