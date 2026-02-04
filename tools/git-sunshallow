@@ -3,10 +3,21 @@
 # note: does NOT assume you are in the superrepo (so this command can work
 # for individual submodules too)
 
+DEFAULT_REMOTE_NAME=origin
+
+# args
+remote_name="${1:-$DEFAULT_REMOTE_NAME}"
+
+# check that remote is valid (current repo only)
+if ! git remote get-url "$remote_name" >/dev/null 2>&1; then
+  git remote get-url "$remote_name"   # the actual error
+fi
+
 # restore tracking branches first
 # (for checkout after unshallowing; --single-branch is retained even after unshallow)
-git remote set-branches origin '*'
-git submodule foreach --recursive "git remote set-branches origin '*'"
+git remote set-branches $remote_name '*'
+git submodule foreach --recursive "git remote set-branches $remote_name '*'"
 
-git fetch --unshallow
-git submodule foreach --recursive "git fetch --unshallow"
+
+git fetch $remote_name --unshallow
+git submodule foreach --recursive "git fetch $remote_name --unshallow"
