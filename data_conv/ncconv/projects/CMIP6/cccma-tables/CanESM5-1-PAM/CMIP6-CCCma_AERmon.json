@@ -205,7 +205,7 @@
     "CCCma check": "N/A, Jason"
   },
   "emioa": {
-    "CCCma TS var name": "VOAE,
+    "CCCma TS var name": "VOAE",
     "CCCma diag file": "gp",
     "CCCma hist file": "gs",
     "CCCma hist var_names": "VOAE"
