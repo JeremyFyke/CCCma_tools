@@ -1,0 +1,194 @@
+{
+  "aerasymbnd": {
+    "CCCma TS var name": "aerasymbnd",
+    "CCCma diag file": "3hrPt"
+  },
+  "aeroptbnd": {
+    "CCCma TS var name": "aeroptbnd",
+    "CCCma diag file": "3hrPt"
+  },
+  "aerssabnd": {
+    "CCCma TS var name": "aerssabnd",
+    "CCCma diag file": "3hrPt"
+  },
+  "albdiffbnd": {
+    "CCCma TS var name": "albdiffbnd",
+    "CCCma diag file": "3hrPt"
+  },
+  "albdirbnd": {
+    "CCCma TS var name": "albdirbnd",
+    "CCCma diag file": "3hrPt"
+  },
+  "cfadDbze94": {
+    "CCCma TS var name": "cfadDbze94",
+    "CCCma diag file": "3hrPt"
+  },
+  "cfadLidarsr532": {
+    "CCCma TS var name": "cfadLidarsr532",
+    "CCCma diag file": "3hrPt"
+  },
+  "ch4": {
+    "CCCma TS var name": "ch4",
+    "CCCma diag file": "3hrPt"
+  },
+  "clcalipso": {
+    "CCCma TS var name": "clcalipso",
+    "CCCma diag file": "3hrPt"
+  },
+  "clcalipso2": {
+    "CCCma TS var name": "clcalipso2",
+    "CCCma diag file": "3hrPt"
+  },
+  "clhcalipso": {
+    "CCCma TS var name": "clhcalipso",
+    "CCCma diag file": "3hrPt"
+  },
+  "clisccp": {
+    "CCCma TS var name": "clisccp",
+    "CCCma diag file": "3hrPt"
+  },
+  "cllcalipso": {
+    "CCCma TS var name": "cllcalipso",
+    "CCCma diag file": "3hrPt"
+  },
+  "clmcalipso": {
+    "CCCma TS var name": "clmcalipso",
+    "CCCma diag file": "3hrPt"
+  },
+  "clmisr": {
+    "CCCma TS var name": "clmisr",
+    "CCCma diag file": "3hrPt"
+  },
+  "cltcalipso": {
+    "CCCma TS var name": "cltcalipso",
+    "CCCma diag file": "3hrPt"
+  },
+  "co2": {
+    "CCCma TS var name": "co2",
+    "CCCma diag file": "3hrPt"
+  },
+  "hus": {
+    "CCCma TS var name": "hus",
+    "CCCma diag file": "3hrPt"
+  },
+  "hus7h": {
+    "CCCma TS var name": "hus7h",
+    "CCCma diag file": "3hrPt"
+  },
+  "jpdftaureicemodis": {
+    "CCCma TS var name": "jpdftaureicemodis",
+    "CCCma diag file": "3hrPt"
+  },
+  "jpdftaureliqmodis": {
+    "CCCma TS var name": "jpdftaureliqmodis",
+    "CCCma diag file": "3hrPt"
+  },
+  "n2o": {
+    "CCCma TS var name": "n2o",
+    "CCCma diag file": "3hrPt"
+  },
+  "o3": {
+    "CCCma TS var name": "o3",
+    "CCCma diag file": "3hrPt"
+  },
+  "parasolRefl": {
+    "CCCma TS var name": "parasolRefl",
+    "CCCma diag file": "3hrPt"
+  },
+  "ps": {
+    "CCCma TS var name": "ps",
+    "CCCma diag file": "3hrPt"
+  },
+  "rsdcs": {
+    "CCCma TS var name": "rsdcs",
+    "CCCma diag file": "3hrPt"
+  },
+  "rsdcsaf": {
+    "CCCma TS var name": "rsdcsaf",
+    "CCCma diag file": "3hrPt"
+  },
+  "rsdcsafbnd": {
+    "CCCma TS var name": "rsdcsafbnd",
+    "CCCma diag file": "3hrPt"
+  },
+  "rsdcsbnd": {
+    "CCCma TS var name": "rsdcsbnd",
+    "CCCma diag file": "3hrPt"
+  },
+  "rsdscsaf": {
+    "CCCma TS var name": "rsdscsaf",
+    "CCCma diag file": "3hrPt"
+  },
+  "rsdscsafbnd": {
+    "CCCma TS var name": "rsdscsafbnd",
+    "CCCma diag file": "3hrPt"
+  },
+  "rsdscsbnd": {
+    "CCCma TS var name": "rsdscsbnd",
+    "CCCma diag file": "3hrPt"
+  },
+  "rsucs": {
+    "CCCma TS var name": "rsucs",
+    "CCCma diag file": "3hrPt"
+  },
+  "rsucsaf": {
+    "CCCma TS var name": "rsucsaf",
+    "CCCma diag file": "3hrPt"
+  },
+  "rsucsafbnd": {
+    "CCCma TS var name": "rsucsafbnd",
+    "CCCma diag file": "3hrPt"
+  },
+  "rsucsbnd": {
+    "CCCma TS var name": "rsucsbnd",
+    "CCCma diag file": "3hrPt"
+  },
+  "rsuscsaf": {
+    "CCCma TS var name": "rsuscsaf",
+    "CCCma diag file": "3hrPt"
+  },
+  "rsuscsafbnd": {
+    "CCCma TS var name": "rsuscsafbnd",
+    "CCCma diag file": "3hrPt"
+  },
+  "rsuscsbnd": {
+    "CCCma TS var name": "rsuscsbnd",
+    "CCCma diag file": "3hrPt"
+  },
+  "rsutcsaf": {
+    "CCCma TS var name": "rsutcsaf",
+    "CCCma diag file": "3hrPt"
+  },
+  "rsutcsafbnd": {
+    "CCCma TS var name": "rsutcsafbnd",
+    "CCCma diag file": "3hrPt"
+  },
+  "rsutcsbnd": {
+    "CCCma TS var name": "rsutcsbnd",
+    "CCCma diag file": "3hrPt"
+  },
+  "solbnd": {
+    "CCCma TS var name": "solbnd",
+    "CCCma diag file": "3hrPt"
+  },
+  "sza": {
+    "CCCma TS var name": "sza",
+    "CCCma diag file": "3hrPt"
+  },
+  "ta7h": {
+    "CCCma TS var name": "ta7h",
+    "CCCma diag file": "3hrPt"
+  },
+  "ua7h": {
+    "CCCma TS var name": "ua7h",
+    "CCCma diag file": "3hrPt"
+  },
+  "va7h": {
+    "CCCma TS var name": "va7h",
+    "CCCma diag file": "3hrPt"
+  },
+  "wap7h": {
+    "CCCma TS var name": "wap7h",
+    "CCCma diag file": "3hrPt"
+  }
+}
