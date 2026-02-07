@@ -37,6 +37,8 @@ fi
 # Run the BGC diagnositcs
 #~~~~~~~~~~~~~~~~~~~~~~~~~
 if (( with_nemo_bgc_diag == 1 )) && [[ "$nemo_carbon" == "on" ]]; then
+    nemo_data_si_nomask=${runid}_nemo_data_si_nomask.nc
+    
     tmp_bgc_diag_dir=tmp_nemo_bgc_diag_$$
     mkdir $tmp_bgc_diag_dir
     (   cd $tmp_bgc_diag_dir;                   \

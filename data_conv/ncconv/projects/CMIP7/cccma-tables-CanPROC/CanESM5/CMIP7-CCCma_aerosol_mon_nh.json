@@ -1,0 +1,15 @@
+{
+  "aoanh_tavg-al-hxy-u": {
+    "CCCma TS var name": "aoanh",
+    "CCCma diag file": "mon",
+    "CMIP7 Compound Name": "aerosol.aoanh.tavg-al-hxy-u.mon.NH",
+    "CMIP6 Compound Name": "AERmon.aoanh",
+    "long_name": "Northern Hemisphere Tracer Lifetime",
+    "frequency": "mon",
+    "region": "nh",
+    "standard_name": "tracer_lifetime",
+    "units": "yr",
+    "dimensions": "longitude latitude alevel time",
+    "cell_measures": "area: areacella"
+  }
+}
