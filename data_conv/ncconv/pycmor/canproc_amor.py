@@ -92,6 +92,7 @@ def write_variable(data, varid, deflate: int, user_input: dict):
 
 
 def agcm_to_cmor(
+    project: str,
     cmortable: Path,
     cmorvar: str,
     cccts_file: Path,
@@ -103,9 +104,8 @@ def agcm_to_cmor(
     Minimal CMORization for 2D gridded data.
     Assumes incoming data already has lat/lon/time with no preprocessing needed.
     """
-
     # Load tables
-    tables = load_cmor_tables(cmortable)
+    tables = load_cmor_tables(cmortable, project=project)
     cmor.set_table(tables["cmortable"])
 
     # Load data

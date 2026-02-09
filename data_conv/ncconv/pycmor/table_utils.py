@@ -43,35 +43,27 @@ _default_runlog_dir = '/home/scrd104/public_html/canesm-run-logs'
 user_req_vars_in_tables = []    # list of user requested vars that were found in requested CMOR tables
 var_hashes = {}                 # dictionary to store the new variable hashes, if produced
 
-def get_vartab(vtabdir, cmor_table, project, filename_template='{project}-CCCma_{table}'):
+def get_vartab(vtabdir, table_filename):
     """
-    Load the CCCma table json file.
+    Load the variables table json file.
+    Simple general function to load JSON files. Can be used to load CMOR tables or CCCma tables.
 
         Parameters
         ----------
             vtabdir : str
                 absolute path of directory containing the variable json tables
-            cmor_table : str
-                cmor table identifier, e.g. "Amon"
-            project : str
-                project identifier, e.g. "CMIP6"
-            filename_template : str
-                specifies the naming convention of the json files
-                different names help distinguish CCCma variable tables from official project tables
+            table_filename : str
+                filename for the variable tables
 
         Returns
         -------
             table : dict
                 dictionary containing the desired variable table data
     """
-    # get table
-    d = {'project' : project, 'table' : cmor_table}
-    table_fl = filename_template.format(**d) + '.json'
-
-    table_pth   = os.path.join(vtabdir,table_fl)
-    with open(table_pth) as jsf:
+    table_path = os.path.join(vtabdir, table_filename)
+    with open(table_path) as jsf:
         table = json.load(jsf)
-        print('Loaded json table: {}'.format(table_pth))
+        print('Loaded json table: {}'.format(table_path))
     
     if '_metadata_' in table:
         # _metadata_ recorded which version of spreadsheet the CCCma table json file was derived from.
@@ -97,6 +89,8 @@ def set_cccma_table_defaults(tab_dat, cccma_table_defaults):
         cmorvar_defaults = json.load(f)
     for cmorvar in tab_dat:
         for param in cmorvar_defaults:
+            if param == '_comment':
+                continue
             if param not in tab_dat[cmorvar]:
                 # If the parameter is not found in tab_dat[cmorvar], set it to the default value.
                 tab_dat[cmorvar][param] = cmorvar_defaults[param]
@@ -178,6 +172,8 @@ def convert_table(
         chunk,
         model_hash="Unknown",
         cmorvars=None,
+        frequency=None,
+        region=None,
         nemo_mesh_mask_file=None,
         use_cmorvar_logfile=False,
         check_deltas=False,
@@ -190,9 +186,10 @@ def convert_table(
         retracted_basefile='cmip6_experiments/retracted_vars.json',
         retracted_addfiles=None,
         exptable='cmip6_experiments/cmip6_experiment.txt',
-        usertable="cccma_user_table.json",
+        usertable=None,
         deflate=1,
-        diagnostics="CanDIAG"
+        diagnostics="CanDIAG",
+        parallelize=False
     ):
     """
     Loads the desired CCCCma variable table and loops over the variables, converting 
@@ -220,6 +217,12 @@ def convert_table(
             source code hash for the runid in question. Defaults to "Unknown"
         cmorvars : list **optional**
             list of cmor variable names to process. Defaults to ``None``.
+        frequency : str **optional**
+            Frequency of CMOR variables.
+            Needs to be supplied if CMOR tables don't specify frequency (CMIP7).
+        region : str **optional**
+            Region of CMOR variables.
+            Needs to be supplied if CMOR tables don't specify region (CMIP7).
         nemo_mesh_mask_file : str **optional**
             The name of a saved nemo mesh mask file to use. Defaults to
             ``sc_{runid}_{chunk}_mesh_mask.nc``.
@@ -265,16 +268,20 @@ def convert_table(
     #=================
     # General Preamble
     #=================
-    
+
     #-- define log dirs and files
-    pycmor_logfile  = 'pycmor-driver-log_{}_{}.log'.format(runid,cmor_table)
+    if project == 'CMIP6':
+        log_suffix = cmor_table
+    elif project == 'CMIP7':
+        log_suffix = f"{cmor_table}_{frequency}_{region}"
+    pycmor_logfile  = 'pycmor-driver-log_{}_{}.log'.format(runid,log_suffix)
     pycmor_logfile  = open(pycmor_logfile,"w")
     pycmorlog_dir   = 'pycmor_logs'                                     # directory containing pycmor logs
     cmorlog_dir     = 'cmor_logs'                                       # directory containing cmor logs
     complog_dir     = 'compliance_logs'                                 # directory containing compliance logs
-    pycmorlogtab_dir    = os.path.join(pycmorlog_dir,runid,cmor_table)  # runid/table specific pycmor logs
-    cmorlogtab_dir      = os.path.join(cmorlog_dir,runid,cmor_table)    # runid/table specific cmor logs
-    complogtab_dir      = os.path.join(complog_dir,runid,cmor_table)    # runid/table specific compliacne logs
+    pycmorlogtab_dir    = os.path.join(pycmorlog_dir,runid,log_suffix)  # runid/table specific pycmor logs
+    cmorlogtab_dir      = os.path.join(cmorlog_dir,runid,log_suffix)    # runid/table specific cmor logs
+    complogtab_dir      = os.path.join(complog_dir,runid,log_suffix)    # runid/table specific compliacne logs
     default_source_id   = 'CanESM5'                                     # default source id -> could maybe be a function arg
     if not nemo_mesh_mask_file:                                         # if the user didn't provide a nemo mesh mask file
         mask_pfx = 'sc_{runid}_{chunk}'.format(runid=runid,chunk=chunk)
@@ -327,17 +334,16 @@ def convert_table(
 
     # Location of CCCma tables.
     # These tables map requested variables (in the project's CMOR tables) to CCCma model output variables.
-    vtabdir_selection = {
-        "CanDIAG": Path(project_dir, 'cccma-tables'),
-        "CanPROC": Path(project_dir, 'cccma-tables-new-amor')
-    }
-    vtabdir = str(vtabdir_selection[diagnostics])
+    vtabdir = str(Path(project_dir, f'cccma-tables-{diagnostics}'))
 
     # Default values of CCCma table parameters.
     # (if this name changes then update it in create_cccma_tables.py as well)
-    cccma_table_defaults = os.path.join(project_dir, 'cccma_table_defaults_{project}.json'.format(project=project))
+    cccma_table_defaults = os.path.join(project_dir, f'cccma_table_defaults_{project}.json')
 
-    # User table, supplying netcdf global metadata.
+    # Template user table, supplying default values of netcdf metadata global attributes.
+    if not usertable:
+        # If path to template user table not passed as input, specify it here
+        usertable = f'cccma_user_input_{project}.json'
     user_f_template = os.path.join(project_dir, usertable)
 
     # Location of CV info (used to populate netcdf global metadata).
@@ -394,8 +400,14 @@ def convert_table(
     print(tables_str)
 
     # Load CCCma tables into dict tab_dat
-    tab_dat = get_vartab(source_vtabdir, cmor_table, project, filename_template='{project}-CCCma_{table}')
-    
+    cccma_table_filename = f'{project}-CCCma_{cmor_table}'
+    if frequency:
+        cccma_table_filename += f'_{frequency}'
+    if region:
+        cccma_table_filename += f'_{region}'
+    cccma_table_filename += '.json'
+    tab_dat = get_vartab(source_vtabdir, cccma_table_filename)
+
     # Set default CCCma table parameter values
     set_cccma_table_defaults(tab_dat, cccma_table_defaults)
     
@@ -527,7 +539,6 @@ def convert_table(
     print("Attempting to convert {} variables from CMOR table {}".format(num_vars_to_convert, cmor_table))
 
     for var, row in convert_rows:
-
         #==================
         # Variable Preamble
         #==================
@@ -709,7 +720,9 @@ def convert_table(
             var_version = set_var_version( var, cmor_table, expdict[runid], retracted_df, default_version, new_version )
         user_f, setusertab_err = create_user_table(runid, row, conv_realm, model_hash=model_hash,
                                         expdict=expdict, outpath=outpath, version=var_version,
-                                        production=production, project=project, CV_dir=CV_dir, user_f_template=user_f_template)
+                                        production=production, project=project, CV_dir=CV_dir,
+                                        user_f_template=user_f_template,
+                                        frequency=frequency, region=region)
         pycmor_logfile.write(setusertab_err)
 
         # -- Convert ocean  Realms
@@ -747,7 +760,7 @@ def convert_table(
 
                 cmor_final_filename = cmor.get_final_filename()
 
-            # Handle exceptions
+            # Handle ejxceptions
             except Exception as exc:
                 errtxt = "{}\n{}\n".format(exc,traceback.format_exc())
                 if type(exc) == cmor.CMORError:
@@ -806,10 +819,11 @@ def convert_table(
 
                 # Run conversion directly (no multiprocessing for now)
                 canproc_amor_agcm_to_cmor_kwargs = {
+                    "project": project,
                     "cmortable": Path(cmortables_dir) / f"{project}_{cmor_table}.json",
                     "cmorvar": str(var),
                     "cccts_file": Path(file_dir),
-                    "cccvar": str(tsvars[0]),
+                    "cccvar": cccvar,
                     "user_input": user_input,
                     "deflate": deflate,
                 }
@@ -855,6 +869,8 @@ def convert_table(
                'cmortable'     : str(cmor_table),
                'project'       : project,
                'cmorvar'       : str(var),
+               'frequency'     : frequency,
+               'region'        : region,
                'source_vtabdir': source_vtabdir,
                'cccts'         : str(file4cmor),
                'cccvar'        : str(tsvars[0]),
@@ -868,26 +884,33 @@ def convert_table(
                'production'    : production,
                'cmortables_dir' : cmortables_dir,
             }
+            if parallelize:
+                amor_queue = multiprocessing.Manager()
+                d_return = amor_queue.dict()
+                
+                try:
+                    amor_conversion_process = multiprocessing.Process(
+                            target=amor.agcm_to_cmor,
+                            kwargs=d)
+                    amor_conversion_process.start()
+                    amor_conversion_process.join()
+                    if amor_conversion_process.exitcode != 0:
+                        # multiprocess doesn't reliably throw exceptions for all
+                        #   failures (specific example is OOM killers from the system)
+                        raise Exception(f"agcm_to_cmor failed for {var} - exit code {amor_conversion_process.exitcode}")
+                    successful_conv     = d_return['success']
+                    cmor_final_filename = d_return['cmor_final_filename']
+                except Exception as exc:
+                    amor_exception_handler(exc, d_return)
+                finally:
+                    amor_conversion_process.terminate()
+            else:
+                d_return = { 'success': False, 'cmor_final_filename': "" }
+                d['d_return'] = d_return
 
-            amor_queue = multiprocessing.Manager()
-            d_return = amor_queue.dict()
-            d['d_return'] = d_return
-            try:
-                amor_conversion_process = multiprocessing.Process(
-                        target=amor.agcm_to_cmor,
-                        kwargs=d)
-                amor_conversion_process.start()
-                amor_conversion_process.join()
-                if amor_conversion_process.exitcode != 0:
-                    # multiprocess doesn't reliably throw exceptions for all
-                    #   failures (specific example is OOM killers from the system)
-                    raise Exception(f"agcm_to_cmor failed for {var} - exit code {amor_conversion_process.exitcode}")
+                amor.agcm_to_cmor(**d)
                 successful_conv     = d_return['success']
                 cmor_final_filename = d_return['cmor_final_filename']
-            except Exception as exc:
-                amor_exception_handler(exc, d_return)
-            finally:
-                amor_conversion_process.terminate()
 
             if 'exc_type' in d_return: # indicates an exception occurred
                 #if type(exc) == cmor.CMORError:
@@ -912,6 +935,8 @@ def convert_table(
             pycmor_logfile.write(logtxt)
             cmor_out_fl = cmor_final_filename
             conv_files[-1]['file'] = cmor_out_fl
+
+            print(f'Wrote CMORized output file: {os.path.normpath(cmor_final_filename)}\n')
 
             if test_compliance:
                 # test compliance on outputted file
@@ -955,7 +980,7 @@ def convert_table(
     #===============================
     for ts_file in glob.glob("sc_*"):
         print("Cleaning {}".format(ts_file))
-        os.remove(ts_file)
+        os.remove(ts_file)  
 
     #===================================
     # Output stats and create final logs
@@ -1215,7 +1240,8 @@ def access_file(fn, logfile=None, out_path=Path.cwd()):
 
 
 def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_template='cccma_user_input.json', CV_dir=None,
-                        expdict=None, outpath='output', version='version', production=False, project=None):
+                        expdict=None, outpath='output', version='version', production=False, project=None,
+                        frequency=None, region=None):
     """
         Using the variable table, experiment table, and the source id CV, create custom
         user table for this variable, using the template provided.
@@ -1308,6 +1334,14 @@ def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_templat
     #     if type(v) != str:
     #         print(k, v, type(v))
     # stop
+
+    # If a project requires frequency and realm (because these are not specified by the CMOR tables),
+    # add them here to the user table so that they show up in the output netcdf file's global attributes.
+    if project in ['CMIP7']:
+        user_tab.update({
+            'frequency': frequency,
+            'region': region,
+        })
 
     # write new file
     with open(user_f_output, 'w') as f:
@@ -1414,7 +1448,7 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
     expvariant = runid_dat['Variant Label']
     for var_inf in variant_indices:
         # regex looks for variant index id and matches the index number after it
-        reg_pat = "(?<={})\d+".format(var_inf[1])
+        reg_pat = "(?<={})\\d+".format(var_inf[1])
         ind     = re.search(reg_pat,expvariant).group(0)
         updated_user_tab[var_inf[0]] = ind
 
@@ -1478,7 +1512,7 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
     source_comp_info = source_id_dct['source_id'][source_id]['model_component'][realm]
 
     # -- extract grid info (this regex searches for text between parentheses)
-    grid = re.search('(?<=\().*(?=\))',source_comp_info['description']).group(0)
+    grid = re.search('(?<=\\().*(?=\\))',source_comp_info['description']).group(0)
 
     # -- set grid and nominal resolution
     updated_user_tab['grid']                = grid
@@ -1837,7 +1871,9 @@ def deduce_conversion_realm(var_dat):
 
     arealms = ['atmos', 'land', 'atmos land', 'landIce',
                 'land landIce', 'landIce land', 'aerosol',
-                'atmos atmosChem', 'atmosChem']
+                'atmos atmosChem', 'atmosChem', 'atmos aerosol land',
+                'atmosChem aerosol', 'atmos aerosol', 'aerosol atmos atmosChem',
+                'aerosol atmosChem', 'atmos atmosChem aerosol' ]
 
     #=====================
     # get target grid text

@@ -22,6 +22,8 @@ if use_cftime:
 
 assert not (use_cftime and use_cdtime), 'pick one'
 
+from datetime import timedelta
+
 # Define constants that set how many seconds per day, days per month, etc.
 conversion_factors = {
     'hours per day'         : 24.
@@ -255,6 +257,14 @@ def date2time(d, d_ref, calendar, t_units='days'):
     '''
     calendar_check(calendar)
 
+    # sometimes a time stamp with hour = 24 is provided (results in an error)
+    # fix: set time to zero, then roll date forward 1 day
+    roll_date = False
+    if 'hour' in d:
+        if d['hour'] == 24:
+            roll_date = True
+            d['hour'] = 0
+
     date_check(d)
     date_check(d_ref)
 
@@ -263,13 +273,16 @@ def date2time(d, d_ref, calendar, t_units='days'):
     
     if use_cftime:
         t_tar = tuple([ d_tar[s] for s in date_order ])
-        dt_tar = cftime.datetime(*t_tar)
+        dt_tar = cftime.datetime(*t_tar, calendar = calendar)
+        if roll_date: # add 1 day to time object to correct hour = 24 error
+            dt_tar = dt_tar + timedelta(days=1)
+
         t_ref = tuple([ d_ref[s] for s in date_order ])
-        dt_ref = cftime.datetime(*t_ref)
+        dt_ref = cftime.datetime(*t_ref, calendar = calendar)
         ref_date_str = t_units + ' since ' + str(dt_ref)
         t_day = cftime.date2num(dt_tar, ref_date_str, calendar=calendar)
-    
-    elif use_cdtime:
+
+    elif use_cdtime: #deprecated?
         for d in [d_tar, d_ref]:
             for s in date_order[:-1]: 
                 d[s] = int(d[s])
@@ -303,7 +316,7 @@ def date2time(d, d_ref, calendar, t_units='days'):
             '''
             t_day = tr_tar.value
             
-    else:
+    else: #deprecated?
     
         dpmy, years, months = get_dpmy(d_ref['year'], d_tar['year'], calendar)
         
@@ -367,7 +380,7 @@ def time2date(t, d_ref, calendar, t_units='days'):
         
         d_tar = {s : getattr(dt_tar,s) for s in date_order}
     
-    elif use_cdtime:
+    elif use_cdtime:  #deprecated?
         
         for s in date_order[:-1]: 
             d_ref[s] = int(d_ref[s])    
@@ -394,7 +407,7 @@ def time2date(t, d_ref, calendar, t_units='days'):
         d_tar = {s : getattr(tc_tar,s) for s in date_order}
 
 
-    else:
+    else: #deprecated?
 
         d_tar = {}
 
