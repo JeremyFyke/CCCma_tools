@@ -7,6 +7,6 @@
 if (( with_netcdf_conv == 1 )); then
     chunk=$(printf "%04d%02d_%04d%02d" $job_start_year $job_start_month $job_stop_year $job_stop_month)
     nc_output_dir=${RUNPATH}/nc_output
-    ncconv_type="CanDIAG"
+    ncconv_diagnostics_pipeline="CanDIAG"
     source ncconv.sh
 fi

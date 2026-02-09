@@ -778,10 +778,6 @@ def convert_table(
                 nemo_grid.close()
 
         elif conv_realm == 'atmos' and diagnostics == 'CanPROC':
-            canproc_to_cmor_table = {
-                "Amon": "mon",
-                "day": "day",
-            }
             # get table information
             # amor_queue = multiprocessing.Manager()
             # d_return = amor_queue.dict()
@@ -799,7 +795,7 @@ def convert_table(
                 cmor.setup(**cmor_setup_config)
                 cmor.dataset_json(str(user_f))
                 user_input = canproc_amor.load_user_input(user_f)
-                unique_filename = f"{var}_{canproc_to_cmor_table[cmor_table]}_{chunk}.nc"
+                unique_filename = f"{var}_{cmor_table}_{chunk}.nc"
                 result = access_file(
                     unique_filename, pycmor_logfile, out_path="input"
                 )  # check that file exists
@@ -823,7 +819,7 @@ def convert_table(
                     "cmortable": Path(cmortables_dir) / f"{project}_{cmor_table}.json",
                     "cmorvar": str(var),
                     "cccts_file": Path(file_dir),
-                    "cccvar": cccvar,
+                    "cccvar": str(tsvars[0]),
                     "user_input": user_input,
                     "deflate": deflate,
                 }
