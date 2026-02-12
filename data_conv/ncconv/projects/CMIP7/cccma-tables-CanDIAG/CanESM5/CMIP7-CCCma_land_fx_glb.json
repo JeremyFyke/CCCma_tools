@@ -66,14 +66,14 @@
     "units": "kg m-2",
     "dimensions": "longitude latitude",
     "cell_measures": "area: areacella",
-    "CCCma TS var name": "DATA_DESCRIPTION",
-    "CCCma diag file": "gp",
-    "CCCma optional deck": "soilstore",
+    "CCCma TS var name": "PORF",
+    "CCCma diag file": "tp",
+    "CCCma optional deck": "",
     "CCCma units": "",
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "sum(DZ*PORG)"
+    "CCCma comment": "sum(DZ*PORG) done internally option deck not used"
   },
   "orog_ti-u-hxy-u": {
     "CMIP7 Compound Name": "land.orog.ti-u-hxy-u.fx.GLB",
