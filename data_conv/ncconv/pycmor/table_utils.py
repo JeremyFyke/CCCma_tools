@@ -760,7 +760,7 @@ def convert_table(
 
                 cmor_final_filename = cmor.get_final_filename()
 
-            # Handle ejxceptions
+            # Handle exceptions
             except Exception as exc:
                 errtxt = "{}\n{}\n".format(exc,traceback.format_exc())
                 if type(exc) == cmor.CMORError:

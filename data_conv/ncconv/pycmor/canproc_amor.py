@@ -128,13 +128,46 @@ def agcm_to_cmor(
     # Define axes
     axes = define_axes(data, bounds, user_input)
 
+    d = {
+        'original_name'     : cccvar
+    ,   'missing_value'     : misval
+    }
+
+    table_data = load_user_input(cmortable)
+    if table_data['variable_entry'][cmorvar]['positive'] not in ['']:
+        # In the data request, the 'positive' attribute of CMORvar items
+        # is one of:
+        #   ['', 'up', 'down']
+        # http://clipc-services.ceda.ac.uk/dreq/u/ATTRIBUTE::CMORvar.positive.html
+        #
+        # By setting the 'positive' parameter in the call to cmor.variable(),
+        # we tell CMOR what direction corresponds to positive in the data
+        # array. CMOR then looks at the requested direction, which is given by
+        #   d_table[cmortable]['variable_entry'][cmorvar]['positive']
+        # (i.e. it's given by the data request) and flips the sign if
+        # necessary.
+        #
+        # Our practice is that the field passed to CMOR should already have
+        # the correct sign (i.e. if the field in the ccc time series files did
+        # not have the correct sign, then an optional deck should have been
+        # used to give it the correct sign). So here we set "positive" equal
+        # to the requested value. This will prevent CMOR from altering the
+        # sign of the field.
+        #
+        # Note, this is only an issue for variables that have 'up' or 'down'
+        # specified for the 'positive' parameter. For variables that don't have
+        # a prescribed value of 'positive' this is not an issue.
+
+        positive = table_data['variable_entry'][cmorvar]['positive']
+        assert positive in ['up', 'down'], 'value not allowed: positive=' + positive
+        d.update({'positive' : positive})
+
     # Define CMOR variable
     varid = cmor.variable(
         cmorvar,
         units,
         axes,
-        original_name=cccvar,
-        missing_value=misval,
+        **d
     )
 
     # Write data
@@ -142,37 +175,3 @@ def agcm_to_cmor(
 
     cmor.close()
     return True
-
-
-if __name__ == "__main__":
-
-    file_path_base = Path(
-        "/space/hall5/sitestore/eccc/crd/ccrn/users/rvs001/store/canesm-processor/"
-        "test/cmip6/jcl-diag-test-a-009_sample_output/diags"
-    )
-    base = Path("/home/rna001/DEVELOPMENT/i68/ncconv_subtree/ncconv")
-
-    cmor_setup_config = {
-        "inpath": str(base / "projects" / "CMIP6" / "cmor-tables"),
-        "netcdf_file_action": cmor.CMOR_REPLACE_4,
-    }
-
-    user_f = base / "projects" / "CMIP6" / "cccma_user_input.json"
-
-    # CMOR setup + user input happen BEFORE calling amor_to_cmor
-    cmor.setup(**cmor_setup_config)
-    cmor.dataset_json(str(user_f))
-    user_input = load_user_input(user_f)
-
-    var = "pr"
-    for freq in ["3hr"]:
-        freq_dir = file_path_base / freq
-
-        agcm_to_cmor(
-            cmortable=base / "projects" / "CMIP6" / "cmor-tables" / "CMIP6_Amon.json",
-            cmorvar=var,
-            cccts_file=freq_dir / f"{var}.nc",
-            cccvar=var,
-            user_input=user_input,
-            deflate=1,
-        )
