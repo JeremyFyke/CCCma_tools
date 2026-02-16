@@ -1,0 +1,21 @@
+{
+  "orog_ti-u-hxy-u": {
+    "CMIP7 Compound Name": "land.orog.ti-u-hxy-u.fx.30S-90S",
+    "CMIP6 Compound Name": "fx.orogSouth30",
+    "long_name": "Surface Altitude",
+    "frequency": "fx",
+    "region": "30S-90S",
+    "standard_name": "surface_altitude",
+    "units": "m",
+    "dimensions": "longitude latitude",
+    "cell_measures": "area: areacella",
+    "CCCma TS var name": "",
+    "CCCma diag file": "",
+    "CCCma optional deck": "",
+    "CCCma units": "",
+    "CCCma hist file": "",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma comment": ""
+  }
+}

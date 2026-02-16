@@ -1,0 +1,93 @@
+{
+  "clt_tavg-u-hxy-u": {
+    "CCCma TS var name": "clt",
+    "CCCma diag file": "1hr",
+    "CMIP7 Compound Name": "atmos.clt.tavg-u-hxy-u.1hr.30S-90S",
+    "CMIP6 Compound Name": "E1hr.clt",
+    "long_name": "Total Cloud Cover Percentage",
+    "frequency": "1hr",
+    "region": "30S-90S",
+    "standard_name": "cloud_area_fraction",
+    "units": "%",
+    "dimensions": "longitude latitude time",
+    "cell_measures": "area: areacella"
+  },
+  "hurs_tavg-h2m-hxy-u": {
+    "CCCma TS var name": "hurs",
+    "CCCma diag file": "1hr",
+    "CMIP7 Compound Name": "atmos.hurs.tavg-h2m-hxy-u.1hr.30S-90S",
+    "CMIP6 Compound Name": "E1hr.hursSouth30",
+    "long_name": "Hourly relative humidity at the surface",
+    "frequency": "1hr",
+    "region": "30S-90S",
+    "standard_name": "relative_humidity",
+    "units": "%",
+    "dimensions": "longitude latitude time height2m",
+    "cell_measures": "area: areacella"
+  },
+  "pr_tavg-u-hxy-u": {
+    "CCCma TS var name": "pr",
+    "CCCma diag file": "1hr",
+    "CMIP7 Compound Name": "atmos.pr.tavg-u-hxy-u.1hr.30S-90S",
+    "CMIP6 Compound Name": "E1hr.prSouth30",
+    "long_name": "Precipitation",
+    "frequency": "1hr",
+    "region": "30S-90S",
+    "standard_name": "precipitation_flux",
+    "units": "kg m-2 s-1",
+    "dimensions": "longitude latitude time",
+    "cell_measures": "area: areacella"
+  },
+  "ps_tpt-u-hxy-u": {
+    "CCCma TS var name": "ps",
+    "CCCma diag file": "1hr",
+    "CMIP7 Compound Name": "atmos.ps.tpt-u-hxy-u.1hr.30S-90S",
+    "CMIP6 Compound Name": "E1hr.psSouth30",
+    "long_name": "Surface Air Pressure",
+    "frequency": "1hr",
+    "region": "30S-90S",
+    "standard_name": "surface_air_pressure",
+    "units": "Pa",
+    "dimensions": "longitude latitude time1",
+    "cell_measures": "area: areacella"
+  },
+  "rlds_tavg-u-hxy-u": {
+    "CCCma TS var name": "rlds",
+    "CCCma diag file": "1hr",
+    "CMIP7 Compound Name": "atmos.rlds.tavg-u-hxy-u.1hr.30S-90S",
+    "CMIP6 Compound Name": "E1hr.rldsSouth30",
+    "long_name": "Surface Downwelling Longwave Radiation",
+    "frequency": "1hr",
+    "region": "30S-90S",
+    "standard_name": "surface_downwelling_longwave_flux_in_air",
+    "units": "W m-2",
+    "dimensions": "longitude latitude time",
+    "cell_measures": "area: areacella"
+  },
+  "rsds_tavg-u-hxy-u": {
+    "CCCma TS var name": "rsds",
+    "CCCma diag file": "1hr",
+    "CMIP7 Compound Name": "atmos.rsds.tavg-u-hxy-u.1hr.30S-90S",
+    "CMIP6 Compound Name": "E1hr.rsdsSouth30",
+    "long_name": "Hourly downward solar radiation flux at the surface",
+    "frequency": "1hr",
+    "region": "30S-90S",
+    "standard_name": "surface_downwelling_shortwave_flux_in_air",
+    "units": "W m-2",
+    "dimensions": "longitude latitude time",
+    "cell_measures": "area: areacella"
+  },
+  "sfcWind_tavg-h10m-hxy-u": {
+    "CCCma TS var name": "sfcWind",
+    "CCCma diag file": "1hr",
+    "CMIP7 Compound Name": "atmos.sfcWind.tavg-h10m-hxy-u.1hr.30S-90S",
+    "CMIP6 Compound Name": "E1hr.sfcWindSouth30",
+    "long_name": "Hourly surface wind speed",
+    "frequency": "1hr",
+    "region": "30S-90S",
+    "standard_name": "wind_speed",
+    "units": "m s-1",
+    "dimensions": "longitude latitude time height10m",
+    "cell_measures": "area: areacella"
+  }
+}

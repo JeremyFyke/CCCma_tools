@@ -1,0 +1,146 @@
+{
+  "acabfIs": {
+    "CCCma TS var name": "acabfIs",
+    "CCCma diag file": "mon"
+  },
+  "agesno": {
+    "CCCma TS var name": "agesno",
+    "CCCma diag file": "mon"
+  },
+  "hfdsn": {
+    "CCCma TS var name": "hfdsn",
+    "CCCma diag file": "mon"
+  },
+  "hflsIs": {
+    "CCCma TS var name": "hflsIs",
+    "CCCma diag file": "mon"
+  },
+  "hfssIs": {
+    "CCCma TS var name": "hfssIs",
+    "CCCma diag file": "mon"
+  },
+  "icemIs": {
+    "CCCma TS var name": "icemIs",
+    "CCCma diag file": "mon"
+  },
+  "litemptopIs": {
+    "CCCma TS var name": "litemptopIs",
+    "CCCma diag file": "mon"
+  },
+  "lwsnl": {
+    "CCCma TS var name": "lwsnl",
+    "CCCma diag file": "mon"
+  },
+  "mrroIs": {
+    "CCCma TS var name": "mrroIs",
+    "CCCma diag file": "mon"
+  },
+  "orogIs": {
+    "CCCma TS var name": "orogIs",
+    "CCCma diag file": "mon"
+  },
+  "pflw": {
+    "CCCma TS var name": "pflw",
+    "CCCma diag file": "mon"
+  },
+  "prraIs": {
+    "CCCma TS var name": "prraIs",
+    "CCCma diag file": "mon"
+  },
+  "prsnIs": {
+    "CCCma TS var name": "prsnIs",
+    "CCCma diag file": "mon"
+  },
+  "rldsIs": {
+    "CCCma TS var name": "rldsIs",
+    "CCCma diag file": "mon"
+  },
+  "rlusIs": {
+    "CCCma TS var name": "rlusIs",
+    "CCCma diag file": "mon"
+  },
+  "rsdsIs": {
+    "CCCma TS var name": "rsdsIs",
+    "CCCma diag file": "mon"
+  },
+  "rsusIs": {
+    "CCCma TS var name": "rsusIs",
+    "CCCma diag file": "mon"
+  },
+  "sbl": {
+    "CCCma TS var name": "sbl",
+    "CCCma diag file": "mon"
+  },
+  "sblIs": {
+    "CCCma TS var name": "sblIs",
+    "CCCma diag file": "mon"
+  },
+  "sftflf": {
+    "CCCma TS var name": "sftflf",
+    "CCCma diag file": "mon"
+  },
+  "sftgif": {
+    "CCCma TS var name": "sftgif",
+    "CCCma diag file": "mon"
+  },
+  "sftgrf": {
+    "CCCma TS var name": "sftgrf",
+    "CCCma diag file": "mon"
+  },
+  "snc": {
+    "CCCma TS var name": "snc",
+    "CCCma diag file": "mon"
+  },
+  "sncIs": {
+    "CCCma TS var name": "sncIs",
+    "CCCma diag file": "mon"
+  },
+  "snd": {
+    "CCCma TS var name": "snd",
+    "CCCma diag file": "mon"
+  },
+  "snicefreezIs": {
+    "CCCma TS var name": "snicefreezIs",
+    "CCCma diag file": "mon"
+  },
+  "snicemIs": {
+    "CCCma TS var name": "snicemIs",
+    "CCCma diag file": "mon"
+  },
+  "snm": {
+    "CCCma TS var name": "snm",
+    "CCCma diag file": "mon"
+  },
+  "snmIs": {
+    "CCCma TS var name": "snmIs",
+    "CCCma diag file": "mon"
+  },
+  "snw": {
+    "CCCma TS var name": "snw",
+    "CCCma diag file": "mon"
+  },
+  "sootsn": {
+    "CCCma TS var name": "sootsn",
+    "CCCma diag file": "mon"
+  },
+  "tasIs": {
+    "CCCma TS var name": "tasIs",
+    "CCCma diag file": "mon"
+  },
+  "tpf": {
+    "CCCma TS var name": "tpf",
+    "CCCma diag file": "mon"
+  },
+  "tsIs": {
+    "CCCma TS var name": "tsIs",
+    "CCCma diag file": "mon"
+  },
+  "tsn": {
+    "CCCma TS var name": "tsn",
+    "CCCma diag file": "mon"
+  },
+  "tsnIs": {
+    "CCCma TS var name": "tsnIs",
+    "CCCma diag file": "mon"
+  }
+}
