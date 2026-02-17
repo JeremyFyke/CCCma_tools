@@ -87,11 +87,16 @@
                     index="diagnostics_loop=$((LOOP_INDEX))"
                     local_index="wrap_up_loop=$((LOOP_INDEX))"/>
         <SUBMITS sub_name="netcdf_conv"/>
+        <SUBMITS sub_name="cmorization"/>
         <SUBMITS sub_name="archive_data"/>
         <SUBMITS sub_name="clean_loop_files"/>
         <TASK name="netcdf_conv"/>
+        <TASK name="cmorization"/>
         <TASK name="archive_data">
              <DEPENDS_ON dep_name="/canesm/postproc/wrap_up_loop/netcdf_conv"
+                         index="wrap_up_loop=$((LOOP_INDEX))"
+                         local_index="wrap_up_loop=$((LOOP_INDEX))"/>
+             <DEPENDS_ON dep_name="/canesm/postproc/wrap_up_loop/cmorization"
                          index="wrap_up_loop=$((LOOP_INDEX))"
                          local_index="wrap_up_loop=$((LOOP_INDEX))"/>
             <SUBMITS sub_name="clean_run_files"/>
@@ -101,6 +106,9 @@
             <DEPENDS_ON dep_name="/canesm/postproc/wrap_up_loop/netcdf_conv"
                 index="wrap_up_loop=$((LOOP_INDEX))"
                 local_index="wrap_up_loop=$((LOOP_INDEX))"/>
+            <DEPENDS_ON dep_name="/canesm/postproc/wrap_up_loop/cmorization"
+                        index="wrap_up_loop=$((LOOP_INDEX))"
+                        local_index="wrap_up_loop=$((LOOP_INDEX))"/>
             <DEPENDS_ON dep_name="/canesm/postproc/wrap_up_loop/clean_run_files"
                         index="wrap_up_loop=$((LOOP_INDEX))"
                         local_index="wrap_up_loop=$((LOOP_INDEX))"/>
