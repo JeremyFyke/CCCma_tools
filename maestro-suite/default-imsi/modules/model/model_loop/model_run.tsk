@@ -2,6 +2,14 @@
 # This script runs the canesm / canam / cannemo model. It replaces gcmrun/ogcmrun etc
 # This is the imsi specific version, and is using many input and features from imsi
 set -e
+
+# fail the model_run when post-proc is failing to preven data accumulation
+# (depend on what is in "$SEQ_EXP_HOME/sequencing/status/", this can only be done in Maestro)
+if [[ -f "$SEQ_EXP_HOME/sequencing/status/${SEQ_DATE}/canesm/postproc.abort.stop" \
+      && "$stop_when_postproc_fails" == "1" ]]; then
+    bail 'postproc FAILED, stopping the model_run loop to prevent piling up model files. Solve the problem in postproc before re-launching this job'
+fi
+#
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 
 with_venv "$IMSI_VENV" imsi log-state -m "$(basename "${BASH_SOURCE[0]}") : start=${job_start_date} stop=${job_stop_date}" -p ${WRK_DIR}
