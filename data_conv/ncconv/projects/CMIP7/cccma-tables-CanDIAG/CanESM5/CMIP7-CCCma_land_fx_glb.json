@@ -67,7 +67,7 @@
     "dimensions": "longitude latitude",
     "cell_measures": "area: areacella",
     "CCCma TS var name": "PORF",
-    "CCCma diag file": "dd",
+    "CCCma diag file": "gp",
     "CCCma optional deck": "",
     "CCCma units": "",
     "CCCma hist file": "",
