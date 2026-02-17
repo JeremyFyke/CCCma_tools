@@ -906,7 +906,7 @@ function config_coupler_nl_coupler_par(){
     local use_routehandle_files
     local use_gem
     local yyg_correction_type
-    local write_history
+    local write_time_dependent_history
     local cpl_river_route
     local cpl_use_initial_conditions
 
@@ -931,7 +931,7 @@ function config_coupler_nl_coupler_par(){
     use_gem=${cancpl_use_gem}
     cpl_use_initial_conditions=${cancpl_cpl_use_initial_conditions}
     yyg_correction_type=${cancpl_yyg_correction_type}
-    write_history=${cancpl_write_history}
+    write_time_dependent_history=${cancpl_write_time_dependent_history}
     cpl_river_route=${cancpl_river_route}
     cpl_verbosity=${cpl_verbosity}
 
@@ -965,7 +965,7 @@ function config_coupler_nl_coupler_par(){
                            _char_tracer                  \
                            nlon_i                        \
                            nlat_i                        \
-                           write_history                 \
+                           write_time_dependent_history  \
                            cpl_use_initial_conditions    \
                            cpl_river_route               \
                            cpl_verbosity                 \
