@@ -37,10 +37,10 @@ def define_axes(data, bounds, dimension_str: str, user_input: dict) -> list[int]
 
     def find_dim(substring: str) -> str:
         dim = next((d for d in dims if substring in d), None)
-        if dim is None:
-            raise ValueError(
-                f"No dimension containing '{substring}' found in CMOR dimensions: {dimension_str}"
-            )
+        #if dim is None:
+        #    raise ValueError(
+        #        f"No dimension containing '{substring}' found in CMOR dimensions: {dimension_str}"
+        #    )
         return dim
 
     # ---- Time axis ---------------------------------------------------------
@@ -57,13 +57,16 @@ def define_axes(data, bounds, dimension_str: str, user_input: dict) -> list[int]
     if "level" in data.dims:
         # CMOR dimension names from table
         plev_table_entry = find_dim("plev")
-        ilev = cmor.axis(
-            table_entry=plev_table_entry,
-            units=data["level"].attrs.get("units"),
-            coord_vals=data["level"].values,
-            cell_bounds=bounds.get("level_bnds"),
-        )
-        axes.append(ilev)
+        if plev_table_entry is None:
+            pass
+        else:
+            ilev = cmor.axis(
+                table_entry=plev_table_entry,
+                units=data["level"].attrs.get("units"),
+                coord_vals=data["level"].values,
+                cell_bounds=bounds.get("level_bnds"),
+            )
+            axes.append(ilev)
 
     # ---- Latitude ----------------------------------------------------------
     if "lat" in data.dims:
