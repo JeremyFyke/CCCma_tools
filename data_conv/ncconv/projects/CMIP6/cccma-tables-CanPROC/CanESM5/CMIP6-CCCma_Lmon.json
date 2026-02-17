@@ -1,0 +1,214 @@
+{
+  "baresoilFrac": {
+    "CCCma TS var name": "baresoilFrac",
+    "CCCma diag file": "mon"
+  },
+  "burntFractionAll": {
+    "CCCma TS var name": "burntFractionAll",
+    "CCCma diag file": "mon"
+  },
+  "c3PftFrac": {
+    "CCCma TS var name": "c3PftFrac",
+    "CCCma diag file": "mon"
+  },
+  "c4PftFrac": {
+    "CCCma TS var name": "c4PftFrac",
+    "CCCma diag file": "mon"
+  },
+  "cCwd": {
+    "CCCma TS var name": "cCwd",
+    "CCCma diag file": "mon"
+  },
+  "cLeaf": {
+    "CCCma TS var name": "cLeaf",
+    "CCCma diag file": "mon"
+  },
+  "cLitter": {
+    "CCCma TS var name": "cLitter",
+    "CCCma diag file": "mon"
+  },
+  "cLitterAbove": {
+    "CCCma TS var name": "cLitterAbove",
+    "CCCma diag file": "mon"
+  },
+  "cLitterBelow": {
+    "CCCma TS var name": "cLitterBelow",
+    "CCCma diag file": "mon"
+  },
+  "cProduct": {
+    "CCCma TS var name": "cProduct",
+    "CCCma diag file": "mon"
+  },
+  "cRoot": {
+    "CCCma TS var name": "cRoot",
+    "CCCma diag file": "mon"
+  },
+  "cSoilFast": {
+    "CCCma TS var name": "cSoilFast",
+    "CCCma diag file": "mon"
+  },
+  "cSoilMedium": {
+    "CCCma TS var name": "cSoilMedium",
+    "CCCma diag file": "mon"
+  },
+  "cSoilSlow": {
+    "CCCma TS var name": "cSoilSlow",
+    "CCCma diag file": "mon"
+  },
+  "cVeg": {
+    "CCCma TS var name": "cVeg",
+    "CCCma diag file": "mon"
+  },
+  "cropFrac": {
+    "CCCma TS var name": "cropFrac",
+    "CCCma diag file": "mon"
+  },
+  "evspsblsoi": {
+    "CCCma TS var name": "evspsblsoi",
+    "CCCma diag file": "mon"
+  },
+  "evspsblveg": {
+    "CCCma TS var name": "evspsblveg",
+    "CCCma diag file": "mon"
+  },
+  "fFire": {
+    "CCCma TS var name": "fFire",
+    "CCCma diag file": "mon"
+  },
+  "fGrazing": {
+    "CCCma TS var name": "fGrazing",
+    "CCCma diag file": "mon"
+  },
+  "fHarvest": {
+    "CCCma TS var name": "fHarvest",
+    "CCCma diag file": "mon"
+  },
+  "fLitterSoil": {
+    "CCCma TS var name": "fLitterSoil",
+    "CCCma diag file": "mon"
+  },
+  "fVegLitter": {
+    "CCCma TS var name": "fVegLitter",
+    "CCCma diag file": "mon"
+  },
+  "fVegSoil": {
+    "CCCma TS var name": "fVegSoil",
+    "CCCma diag file": "mon"
+  },
+  "gpp": {
+    "CCCma TS var name": "gpp",
+    "CCCma diag file": "mon"
+  },
+  "grassFrac": {
+    "CCCma TS var name": "grassFrac",
+    "CCCma diag file": "mon"
+  },
+  "lai": {
+    "CCCma TS var name": "lai",
+    "CCCma diag file": "mon"
+  },
+  "landCoverFrac": {
+    "CCCma TS var name": "landCoverFrac",
+    "CCCma diag file": "mon"
+  },
+  "mrfso": {
+    "CCCma TS var name": "mrfso",
+    "CCCma diag file": "mon"
+  },
+  "mrro": {
+    "CCCma TS var name": "mrro",
+    "CCCma diag file": "mon"
+  },
+  "mrros": {
+    "CCCma TS var name": "mrros",
+    "CCCma diag file": "mon"
+  },
+  "mrso": {
+    "CCCma TS var name": "mrso",
+    "CCCma diag file": "mon"
+  },
+  "mrsos": {
+    "CCCma TS var name": "mrsos",
+    "CCCma diag file": "mon"
+  },
+  "nbp": {
+    "CCCma TS var name": "nbp",
+    "CCCma diag file": "mon"
+  },
+  "npp": {
+    "CCCma TS var name": "npp",
+    "CCCma diag file": "mon"
+  },
+  "nppLeaf": {
+    "CCCma TS var name": "nppLeaf",
+    "CCCma diag file": "mon"
+  },
+  "nppRoot": {
+    "CCCma TS var name": "nppRoot",
+    "CCCma diag file": "mon"
+  },
+  "nppWood": {
+    "CCCma TS var name": "nppWood",
+    "CCCma diag file": "mon"
+  },
+  "pastureFrac": {
+    "CCCma TS var name": "pastureFrac",
+    "CCCma diag file": "mon"
+  },
+  "prveg": {
+    "CCCma TS var name": "prveg",
+    "CCCma diag file": "mon"
+  },
+  "rGrowth": {
+    "CCCma TS var name": "rGrowth",
+    "CCCma diag file": "mon"
+  },
+  "rMaint": {
+    "CCCma TS var name": "rMaint",
+    "CCCma diag file": "mon"
+  },
+  "ra": {
+    "CCCma TS var name": "ra",
+    "CCCma diag file": "mon"
+  },
+  "residualFrac": {
+    "CCCma TS var name": "residualFrac",
+    "CCCma diag file": "mon"
+  },
+  "rh": {
+    "CCCma TS var name": "rh",
+    "CCCma diag file": "mon"
+  },
+  "shrubFrac": {
+    "CCCma TS var name": "shrubFrac",
+    "CCCma diag file": "mon"
+  },
+  "tran": {
+    "CCCma TS var name": "tran",
+    "CCCma diag file": "mon"
+  },
+  "treeFrac": {
+    "CCCma TS var name": "treeFrac",
+    "CCCma diag file": "mon"
+  },
+  "treeFracPrimDec": {
+    "CCCma TS var name": "treeFracPrimDec",
+    "CCCma diag file": "mon"
+  },
+  "treeFracPrimEver": {
+    "CCCma TS var name": "treeFracPrimEver",
+    "CCCma diag file": "mon"
+  },
+  "treeFracSecDec": {
+    "CCCma TS var name": "treeFracSecDec",
+    "CCCma diag file": "mon"
+  },
+  "treeFracSecEver": {
+    "CCCma TS var name": "treeFracSecEver",
+    "CCCma diag file": "mon"
+  },
+  "tsl": {
+    "CCCma TS var name": "tsl",
+    "CCCma diag file": "mon"
+  }
+}

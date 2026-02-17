@@ -1,0 +1,22 @@
+{
+  "ps": {
+    "CCCma TS var name": "ps",
+    "CCCma diag file": "1hr"
+  },
+  "sfno2": {
+    "CCCma TS var name": "sfno2",
+    "CCCma diag file": "1hr"
+  },
+  "sfo3": {
+    "CCCma TS var name": "sfo3",
+    "CCCma diag file": "1hr"
+  },
+  "sfpm25": {
+    "CCCma TS var name": "sfpm25",
+    "CCCma diag file": "1hr"
+  },
+  "tas": {
+    "CCCma TS var name": "tas",
+    "CCCma diag file": "1hr"
+  }
+}
