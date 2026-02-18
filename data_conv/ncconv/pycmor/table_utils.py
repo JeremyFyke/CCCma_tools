@@ -778,6 +778,13 @@ def convert_table(
                 nemo_grid.close()
 
         elif conv_realm == 'atmos' and diagnostics == 'CanPROC':
+
+            if project == 'CMIP6':
+                unique_filename = f"{var}_{cmor_table}_{chunk}.nc"
+            elif project == 'CMIP7':
+                diagvar = str(row['CCCma TS var name'])
+                diagfile, _, _ = str(row['CMIP6 Compound Name']).partition('.')
+                unique_filename = f"{diagvar}_{diagfile}_{chunk}.nc"
             # get table information
             # amor_queue = multiprocessing.Manager()
             # d_return = amor_queue.dict()
@@ -795,7 +802,6 @@ def convert_table(
                 cmor.setup(**cmor_setup_config)
                 cmor.dataset_json(str(user_f))
                 user_input = canproc_amor.load_user_input(user_f)
-                unique_filename = f"{var}_{cmor_table}_{chunk}.nc"
                 result = access_file(
                     unique_filename, pycmor_logfile, out_path="input"
                 )  # check that file exists

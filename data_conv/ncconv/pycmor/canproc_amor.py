@@ -156,6 +156,10 @@ def agcm_to_cmor(
 
     #Get dimensions
     dimensions_str = table_data['variable_entry'][cmorvar]['dimensions']
+    if isinstance(dimensions_str, list):
+        # CMIP7 CMOR tables introduced dimensions as a list of strings.
+        # Code downstream of here assumes it's a space-delimited string (as for CMIP6).
+        dimensions_str = ' '.join(dimensions_str)
 
     # Define axes
     axes = define_axes(data, bounds, dimensions_str, user_input)

@@ -429,7 +429,7 @@
     "cell_measures": "area: areacella"
   },
   "hurs_tmax-h2m-hxy-u": {
-    "CCCma TS var name": "hurs",
+    "CCCma TS var name": "hursmax",
     "CCCma diag file": "day",
     "CMIP7 Compound Name": "atmos.hurs.tmax-h2m-hxy-u.day.GLB",
     "CMIP6 Compound Name": "day.hursmax",
@@ -442,7 +442,7 @@
     "cell_measures": "area: areacella"
   },
   "hurs_tmin-h2m-hxy-crp": {
-    "CCCma TS var name": "hurs",
+    "CCCma TS var name": "hursmin",
     "CCCma diag file": "day",
     "CMIP7 Compound Name": "atmos.hurs.tmin-h2m-hxy-crp.day.GLB",
     "CMIP6 Compound Name": "Eday.hursminCrop",
@@ -455,7 +455,7 @@
     "cell_measures": "area: areacella"
   },
   "hurs_tmin-h2m-hxy-u": {
-    "CCCma TS var name": "hurs",
+    "CCCma TS var name": "hursmin",
     "CCCma diag file": "day",
     "CMIP7 Compound Name": "atmos.hurs.tmin-h2m-hxy-u.day.GLB",
     "CMIP6 Compound Name": "day.hursmin",
@@ -1235,7 +1235,7 @@
     "cell_measures": "area: areacella"
   },
   "sfcWind_tmax-h10m-hxy-u": {
-    "CCCma TS var name": "sfcWind",
+    "CCCma TS var name": "sfcWindmax",
     "CCCma diag file": "day",
     "CMIP7 Compound Name": "atmos.sfcWind.tmax-h10m-hxy-u.day.GLB",
     "CMIP6 Compound Name": "day.sfcWindmax",
@@ -1365,7 +1365,7 @@
     "cell_measures": "area: areacella"
   },
   "tas_tmax-h2m-hxy-crp": {
-    "CCCma TS var name": "tas",
+    "CCCma TS var name": "tasmax",
     "CCCma diag file": "day",
     "CMIP7 Compound Name": "atmos.tas.tmax-h2m-hxy-crp.day.GLB",
     "CMIP6 Compound Name": "Eday.tasmaxCrop",
@@ -1378,7 +1378,7 @@
     "cell_measures": "area: areacella"
   },
   "tas_tmax-h2m-hxy-u": {
-    "CCCma TS var name": "tas",
+    "CCCma TS var name": "tasmax",
     "CCCma diag file": "day",
     "CMIP7 Compound Name": "atmos.tas.tmax-h2m-hxy-u.day.GLB",
     "CMIP6 Compound Name": "day.tasmax",
@@ -1391,7 +1391,7 @@
     "cell_measures": "area: areacella"
   },
   "tas_tmin-h2m-hxy-crp": {
-    "CCCma TS var name": "tas",
+    "CCCma TS var name": "tasmin",
     "CCCma diag file": "day",
     "CMIP7 Compound Name": "atmos.tas.tmin-h2m-hxy-crp.day.GLB",
     "CMIP6 Compound Name": "Eday.tasminCrop",
@@ -1404,7 +1404,7 @@
     "cell_measures": "area: areacella"
   },
   "tas_tmin-h2m-hxy-u": {
-    "CCCma TS var name": "tas",
+    "CCCma TS var name": "tasmin",
     "CCCma diag file": "day",
     "CMIP7 Compound Name": "atmos.tas.tmin-h2m-hxy-u.day.GLB",
     "CMIP6 Compound Name": "day.tasmin",
