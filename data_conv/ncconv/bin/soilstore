@@ -16,21 +16,21 @@ access  desc ${pfx}_${desc}
 
 if [[ $(ggstat desc|grep MASK) ]]; then
   # for CanESM2; land fraction is mask
-  echo "C*SELECT.  STEP         0 999999999    1         1    3 NAME MASK  DZG PORG" | ccc select desc mask dzg porg
-  mlt dzg porg dzgporg
-  echo "          3" | ccc bins dzgporg dzgporgbin
-  echo "                  3." | ccc xlin dzgporgbin dzgporgbin1
-  echo "C*FMSKPLT         -1 NEXT   EQ     -1.00    1     1.E38    1" | ccc fmskplt dzgporgbin1 ${pfx}_${out} mask
+  echo "C*SELECT.  STEP         0 999999999    1         1    3 NAME MASK  DZG porf" | ccc select desc mask dzg porf
+  mlt dzg porf dzgporf
+  echo "          3" | ccc bins dzgporf dzgporfbin
+  echo "                  3." | ccc xlin dzgporfbin dzgporfbin1
+  echo "C*FMSKPLT         -1 NEXT   EQ     -1.00    1     1.E38    1" | ccc fmskplt dzgporfbin1 ${pfx}_${out} mask
   
-  release desc dzg porg dzgporg dzgporgbin dzgporgbin1 mask
+  release desc dzg porf dzgporf dzgporfbin dzgporfbin1 mask
 else
   # for CanESM5; land fraction is flnd (dry land only)
-  echo "C*SELECT.  STEP         0 999999999    1         1    3 NAME FLND  DZG PORG" | ccc select desc flnd dzg porg
-  mlt dzg porg dzgporg
-  echo "          3" | ccc bins dzgporg dzgporgbin
-  echo "                  3." | ccc xlin dzgporgbin dzgporgbin1
+  echo "C*SELECT.  STEP         0 999999999    1         1    3 NAME FLND  DZG porf" | ccc select desc flnd dzg porf
+  mlt dzg porf dzgporf
+  echo "          3" | ccc bins dzgporf dzgporfbin
+  echo "                  3." | ccc xlin dzgporfbin dzgporfbin1
 
-  echo "C*FMSKPLT         -1 NEXT   GT      0.00    1     1.E38    1" | ccc fmskplt dzgporgbin1 ${pfx}_${out} flnd
+  echo "C*FMSKPLT         -1 NEXT   GT      0.00    1     1.E38    1" | ccc fmskplt dzgporfbin1 ${pfx}_${out} flnd
 
-  release desc dzg porg dzgporg dzgporgbin dzgporgbin1 flnd 
+  release desc dzg porf dzgporf dzgporfbin dzgporfbin1 flnd 
 fi
