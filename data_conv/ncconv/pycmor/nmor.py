@@ -49,7 +49,12 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     # Create convenience variables from spreadsheet information
     ccchistory = str(rowvar['CCCma optional deck'])
     ccccomment = str(rowvar['CCCma NetCDF comment'])
-    cmor_dims = rowvar['dimensions'].split(' ')
+    # The check below is necessary because some cmor tables give dimensions as a single string, some as a list
+    # We should consider converting one to the other
+    if not isinstance(rowvar['dimensions'], list):  
+        cmor_dims = rowvar['dimensions'].split(' ') # dimensions is given as a string, convert to list
+    else:
+        cmor_dims = rowvar['dimensions']
     units = str(rowvar['units'])
 
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -208,6 +213,12 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     varid = cmor.variable(cmorvar, units, axes, positive=positive,
                           original_name=cccvar, history=ccchistory,
                           comment=ccccomment, missing_value=misval)
+
+    # before writing, if field contains NaNs, set them to cmor's official missing value 
+    if np.isnan(dr.vardata[cccvar].values).any():
+        nanargs = np.where(np.isnan(dr.vardata[cccvar].values))
+        dr.vardata[cccvar].values[nanargs] = 1.e20  
+
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Do the CMOR writing
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++

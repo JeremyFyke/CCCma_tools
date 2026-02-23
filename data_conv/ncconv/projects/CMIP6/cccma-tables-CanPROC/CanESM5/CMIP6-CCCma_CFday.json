@@ -1,0 +1,146 @@
+{
+  "albisccp": {
+    "CCCma TS var name": "albisccp",
+    "CCCma diag file": "day"
+  },
+  "ccb": {
+    "CCCma TS var name": "ccb",
+    "CCCma diag file": "day"
+  },
+  "cct": {
+    "CCCma TS var name": "cct",
+    "CCCma diag file": "day"
+  },
+  "cl": {
+    "CCCma TS var name": "cl",
+    "CCCma diag file": "day"
+  },
+  "clcalipso": {
+    "CCCma TS var name": "clcalipso",
+    "CCCma diag file": "day"
+  },
+  "clhcalipso": {
+    "CCCma TS var name": "clhcalipso",
+    "CCCma diag file": "day"
+  },
+  "cli": {
+    "CCCma TS var name": "cli",
+    "CCCma diag file": "day"
+  },
+  "clisccp": {
+    "CCCma TS var name": "clisccp",
+    "CCCma diag file": "day"
+  },
+  "clivi": {
+    "CCCma TS var name": "clivi",
+    "CCCma diag file": "day"
+  },
+  "cllcalipso": {
+    "CCCma TS var name": "cllcalipso",
+    "CCCma diag file": "day"
+  },
+  "clmcalipso": {
+    "CCCma TS var name": "clmcalipso",
+    "CCCma diag file": "day"
+  },
+  "cltcalipso": {
+    "CCCma TS var name": "cltcalipso",
+    "CCCma diag file": "day"
+  },
+  "cltisccp": {
+    "CCCma TS var name": "cltisccp",
+    "CCCma diag file": "day"
+  },
+  "clw": {
+    "CCCma TS var name": "clw",
+    "CCCma diag file": "day"
+  },
+  "clwvi": {
+    "CCCma TS var name": "clwvi",
+    "CCCma diag file": "day"
+  },
+  "hur": {
+    "CCCma TS var name": "hur",
+    "CCCma diag file": "day"
+  },
+  "hus": {
+    "CCCma TS var name": "hus",
+    "CCCma diag file": "day"
+  },
+  "mc": {
+    "CCCma TS var name": "mc",
+    "CCCma diag file": "day"
+  },
+  "pctisccp": {
+    "CCCma TS var name": "pctisccp",
+    "CCCma diag file": "day"
+  },
+  "pfull": {
+    "CCCma TS var name": "pfull",
+    "CCCma diag file": "day"
+  },
+  "phalf": {
+    "CCCma TS var name": "phalf",
+    "CCCma diag file": "day"
+  },
+  "ps": {
+    "CCCma TS var name": "ps",
+    "CCCma diag file": "day"
+  },
+  "rldscs": {
+    "CCCma TS var name": "rldscs",
+    "CCCma diag file": "day"
+  },
+  "rlutcs": {
+    "CCCma TS var name": "rlutcs",
+    "CCCma diag file": "day"
+  },
+  "rsdscs": {
+    "CCCma TS var name": "rsdscs",
+    "CCCma diag file": "day"
+  },
+  "rsdt": {
+    "CCCma TS var name": "rsdt",
+    "CCCma diag file": "day"
+  },
+  "rsuscs": {
+    "CCCma TS var name": "rsuscs",
+    "CCCma diag file": "day"
+  },
+  "rsut": {
+    "CCCma TS var name": "rsut",
+    "CCCma diag file": "day"
+  },
+  "rsutcs": {
+    "CCCma TS var name": "rsutcs",
+    "CCCma diag file": "day"
+  },
+  "ta": {
+    "CCCma TS var name": "ta",
+    "CCCma diag file": "day"
+  },
+  "ta700": {
+    "CCCma TS var name": "ta700",
+    "CCCma diag file": "day"
+  },
+  "ua": {
+    "CCCma TS var name": "ua",
+    "CCCma diag file": "day"
+  },
+  "va": {
+    "CCCma TS var name": "va",
+    "CCCma diag file": "day"
+  },
+  "wap": {
+    "CCCma TS var name": "wap",
+    "CCCma diag file": "day"
+  },
+  "wap500": {
+    "CCCma TS var name": "wap500",
+    "CCCma diag file": "day"
+  },
+  "zg": {
+    "CCCma TS var name": "zg",
+    "CCCma diag file": "day"
+  }
+}

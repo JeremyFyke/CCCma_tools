@@ -1,0 +1,13 @@
+<NODE_RESOURCES>
+  
+    <BATCH
+        catchup="9"
+        machine="${FRONTEND}"
+        memory="6G"
+        queue="${FRONTEND_DEFAULT_Q}"
+        cpu="2"
+        wallclock="30"
+        soumet_args="-shell bash"
+    />
+
+</NODE_RESOURCES>

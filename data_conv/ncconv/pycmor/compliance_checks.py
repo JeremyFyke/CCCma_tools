@@ -48,7 +48,8 @@ def verify_CMORtab(tab_dat, CMOR_table, project, cmortab_dir='cmip6-cmor-tables/
     """
     
     # get true table values
-    true_CMOR_tab        = tu.get_vartab(cmortab_dir,CMOR_table,project,filename_template='{project}_{table}')
+    cmortable_filename = f'{project}_{CMOR_table}.json'
+    true_CMOR_tab        = tu.get_vartab(cmortab_dir, cmortable_filename)
     true_CMOR_tab_dat    = true_CMOR_tab['variable_entry']
 
     # loop through tab_dat and compare values against true_CMOR_tab_dat

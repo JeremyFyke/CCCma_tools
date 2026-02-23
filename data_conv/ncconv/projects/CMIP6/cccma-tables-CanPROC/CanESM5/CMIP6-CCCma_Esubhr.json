@@ -1,0 +1,134 @@
+{
+  "bldep": {
+    "CCCma TS var name": "bldep",
+    "CCCma diag file": "subhrPt"
+  },
+  "hfls": {
+    "CCCma TS var name": "hfls",
+    "CCCma diag file": "subhrPt"
+  },
+  "hfss": {
+    "CCCma TS var name": "hfss",
+    "CCCma diag file": "subhrPt"
+  },
+  "hus": {
+    "CCCma TS var name": "hus",
+    "CCCma diag file": "subhrPt"
+  },
+  "huss": {
+    "CCCma TS var name": "huss",
+    "CCCma diag file": "subhrPt"
+  },
+  "mc": {
+    "CCCma TS var name": "mc",
+    "CCCma diag file": "subhrPt"
+  },
+  "pr": {
+    "CCCma TS var name": "pr",
+    "CCCma diag file": "subhrPt"
+  },
+  "prc": {
+    "CCCma TS var name": "prc",
+    "CCCma diag file": "subhrPt"
+  },
+  "prw": {
+    "CCCma TS var name": "prw",
+    "CCCma diag file": "subhrPt"
+  },
+  "ps": {
+    "CCCma TS var name": "ps",
+    "CCCma diag file": "subhrPt"
+  },
+  "reffclic": {
+    "CCCma TS var name": "reffclic",
+    "CCCma diag file": "subhrPt"
+  },
+  "reffclis": {
+    "CCCma TS var name": "reffclis",
+    "CCCma diag file": "subhrPt"
+  },
+  "reffclwc": {
+    "CCCma TS var name": "reffclwc",
+    "CCCma diag file": "subhrPt"
+  },
+  "reffclws": {
+    "CCCma TS var name": "reffclws",
+    "CCCma diag file": "subhrPt"
+  },
+  "rlut": {
+    "CCCma TS var name": "rlut",
+    "CCCma diag file": "subhrPt"
+  },
+  "rsdt": {
+    "CCCma TS var name": "rsdt",
+    "CCCma diag file": "subhrPt"
+  },
+  "rsut": {
+    "CCCma TS var name": "rsut",
+    "CCCma diag file": "subhrPt"
+  },
+  "ta": {
+    "CCCma TS var name": "ta",
+    "CCCma diag file": "subhrPt"
+  },
+  "tas": {
+    "CCCma TS var name": "tas",
+    "CCCma diag file": "subhrPt"
+  },
+  "tnhus": {
+    "CCCma TS var name": "tnhus",
+    "CCCma diag file": "subhrPt"
+  },
+  "tnhuspbl": {
+    "CCCma TS var name": "tnhuspbl",
+    "CCCma diag file": "subhrPt"
+  },
+  "tnhusscp": {
+    "CCCma TS var name": "tnhusscp",
+    "CCCma diag file": "subhrPt"
+  },
+  "tnt": {
+    "CCCma TS var name": "tnt",
+    "CCCma diag file": "subhrPt"
+  },
+  "tntd": {
+    "CCCma TS var name": "tntd",
+    "CCCma diag file": "subhrPt"
+  },
+  "tntpbl": {
+    "CCCma TS var name": "tntpbl",
+    "CCCma diag file": "subhrPt"
+  },
+  "tntrl": {
+    "CCCma TS var name": "tntrl",
+    "CCCma diag file": "subhrPt"
+  },
+  "tntrlcs": {
+    "CCCma TS var name": "tntrlcs",
+    "CCCma diag file": "subhrPt"
+  },
+  "tntrs": {
+    "CCCma TS var name": "tntrs",
+    "CCCma diag file": "subhrPt"
+  },
+  "tntrscs": {
+    "CCCma TS var name": "tntrscs",
+    "CCCma diag file": "subhrPt"
+  },
+  "tntscp": {
+    "CCCma TS var name": "tntscp",
+    "CCCma diag file": "subhrPt"
+  },
+  "ua": {
+    "CCCma TS var name": "ua",
+    "CCCma diag file": "subhrPt"
+  },
+  "va": {
+    "CCCma TS var name": "va",
+    "CCCma diag file": "subhrPt"
+  },
+  "wap": {
+    "CCCma TS var name": "wap",
+    "CCCma diag file": "subhrPt"
+  }
+}
