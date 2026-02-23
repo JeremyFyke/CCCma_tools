@@ -16,7 +16,7 @@ access  desc ${pfx}_${desc}
 
 if [[ $(ggstat desc|grep MASK) ]]; then
   # for CanESM2; land fraction is mask
-  echo "C*SELECT.  STEP         0 999999999    1         1    3 NAME MASK  DZG porg" | ccc select desc mask dzg porg
+  echo "C*SELECT.  STEP         0 999999999    1         1    3 NAME MASK  DZG PORG" | ccc select desc mask dzg porg
   mlt dzg porg dzgporg
   echo "          3" | ccc bins dzgporg dzgporgbin
   echo "                  3." | ccc xlin dzgporgbin dzgporgbin1
@@ -25,7 +25,7 @@ if [[ $(ggstat desc|grep MASK) ]]; then
   release desc dzg porg dzgporg dzgporgbin dzgporgbin1 mask
 else
   # for CanESM5; land fraction is flnd (dry land only)
-  echo "C*SELECT.  STEP         0 999999999    1         1    3 NAME FLND  DZG porg" | ccc select desc flnd dzg porg
+  echo "C*SELECT.  STEP         0 999999999    1         1    3 NAME FLND  DZG PORG" | ccc select desc flnd dzg porg
   mlt dzg porg dzgporg
   echo "          3" | ccc bins dzgporg dzgporgbin
   echo "                  3." | ccc xlin dzgporgbin dzgporgbin1
