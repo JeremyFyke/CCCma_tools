@@ -732,7 +732,7 @@ def convert_table(
                                         frequency=frequency, region=region)
         pycmor_logfile.write(setusertab_err)
 
-        # -- Convert imsi  Realms
+        # -- Convert ocean  Realms
         if conv_realm == 'ocean':
 
             # open the nemo_mesh_mask file (accessed about and potentially used by optional decks)
@@ -785,14 +785,6 @@ def convert_table(
                 nemo_grid.close()
 
         elif conv_realm == 'atmos' and diagnostics == 'CanPROC':
-
-            cccvar = str(row['CCCma TS var name'])
-            diagfile = str(row['CCCma diag file'])
-            # (diagfile was set above, but reset here because some values are case senstive, e.g. for frequency "monC")
-
-            # Set input filename
-            unique_filename = f"{cccvar}_{diagfile}.nc"
-
             # get table information
             # amor_queue = multiprocessing.Manager()
             # d_return = amor_queue.dict()
@@ -810,7 +802,7 @@ def convert_table(
                 cmor.setup(**cmor_setup_config)
                 cmor.dataset_json(str(user_f))
                 user_input = canproc_amor.load_user_input(user_f)
-
+                unique_filename = f"{var}_{cmor_table}_{chunk}.nc"
                 result = access_file(
                     unique_filename, pycmor_logfile, out_path="input"
                 )  # check that file exists
@@ -834,7 +826,7 @@ def convert_table(
                     "cmortable": Path(cmortables_dir) / f"{project}_{cmor_table}.json",
                     "cmorvar": str(var),
                     "cccts_file": Path(file_dir),
-                    "cccvar": cccvar,
+                    "cccvar": str(tsvars[0]),
                     "user_input": user_input,
                     "deflate": deflate,
                 }
