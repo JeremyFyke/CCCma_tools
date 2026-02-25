@@ -11,6 +11,63 @@ load_cccma_env ()
 }
 
 
+list_imsi_venvs()
+{
+    local version=""
+    local all_flag=false
+
+    local usage
+    read -r -d '' usage << 'EOF'
+Usage: list_imsi_venvs [VERSION] [--all] [--help]
+
+List the available imsi environment versions.
+
+    VERSION   Optional version number (eg. 0.7.8)
+    --all     Include all matching environment versions
+    --help    Show this message and exit
+EOF
+
+    # allow '--all' and/or with version
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            --all)
+                all_flag=true
+                shift
+                ;;
+            --help)
+                echo "$usage"
+                return 0
+                ;;
+            *)
+                if [[ -z "$version" ]]; then
+                    version="$1"
+                else
+                    echo "Unexpected argument: $1" >&2
+                    return 1
+                fi
+                shift
+                ;;
+        esac
+    done
+
+    local VENV_PATTERN
+    if [[ -n "$version" ]]; then
+        # specific
+        VENV_PATTERN="pyenv_*imsi_v${version}*_[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]"
+    else
+        # all versions
+        VENV_PATTERN="pyenv_*imsi_v*_[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]"
+    fi
+
+    if [[ "$all_flag" == true ]]; then
+        find $IMSI_VENV_PATH -maxdepth 1 -type d -name $VENV_PATTERN | sort
+    else
+        find $IMSI_VENV_PATH -maxdepth 1 -type d -name $VENV_PATTERN \
+            ! -name "*dev*" ! -name "*rc*" | sort
+    fi
+}
+
+
 load_imsi_latest ()
 {
     echo "source $IMSI_VENV_PATH_LATEST/bin/activate";
