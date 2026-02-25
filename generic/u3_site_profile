@@ -73,3 +73,55 @@ load_imsi_latest ()
     echo "source $IMSI_VENV_PATH_LATEST/bin/activate";
     source $IMSI_VENV_PATH_LATEST/bin/activate
 }
+
+
+load_imsi ()
+{
+    local version=$1
+
+    if [[ -z "$version" ]]; then
+        echo "Missing argument: version"
+        return 1
+    fi
+
+    if [[ "$version" == "--help" ]]; then
+        cat <<EOF
+Usage: load_imsi [VERSION]
+
+Activate the specified imsi version.
+
+Options:
+    VERSION   Version number to activate (eg. 0.7.8)
+    --help    Show this message and exit
+EOF
+        return 0
+    fi
+
+    local count=0
+    local -a vfound=()
+    local line
+
+    if [[ $version == "latest" ]]; then
+        load_imsi_latest
+        return 0
+    fi
+
+    cmd=(list_imsi_venvs "$version" "--all")
+
+    while IFS= read -r line; do
+        vfound[$count]="$line"
+        ((count++))
+    done < <( "${cmd[@]}" )
+
+    if (( $count == 0 )); then
+        echo "No IMSI version found for ${version}."
+        echo "To activate the latest version, use: load_imsi_latest"
+    elif (( $count == 1 )); then
+        echo "source ${vfound[0]}/bin/activate"
+        source ${vfound[0]}/bin/activate
+    else
+        echo "More than one IMSI version available; no automatic activation."
+        echo "Do one of the following commands for ${version}:"
+        printf "source %s/bin/activate\n" ${vfound[@]}
+    fi
+}
