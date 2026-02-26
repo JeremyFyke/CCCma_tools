@@ -2,6 +2,14 @@
 # This script runs the canesm / canam / cannemo model. It replaces gcmrun/ogcmrun etc
 # This is the imsi specific version, and is using many input and features from imsi
 set -e
+
+# fail the model_run when post-proc is failing to preven data accumulation
+# (depend on what is in "$SEQ_EXP_HOME/sequencing/status/", this can only be done in Maestro)
+if [[ -f "$SEQ_EXP_HOME/sequencing/status/${SEQ_DATE}/canesm/postproc.abort.stop" \
+      && "$stop_when_postproc_fails" == "1" ]]; then
+    bail 'postproc FAILED, stopping the model_run loop to prevent piling up model files. Solve the problem in postproc before re-launching this job'
+fi
+#
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 
 with_venv "$IMSI_VENV" imsi log-state -m "$(basename "${BASH_SOURCE[0]}") : start=${job_start_date} stop=${job_stop_date}" -p ${WRK_DIR}
@@ -62,7 +70,7 @@ for index in $(seq 1 $inner_loop_count); do
       total_mpi_tasks=$(( total_mpi_tasks + CanCPL_MPIPROCS ))
     fi
 
-    if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "OMIP" ] || (( USE_SAS == 1 )); then
+    if [ "${model_config}" = "ESM" ] || [[ "${model_config}" == "OMIP"* ]] || (( USE_SAS == 1 )); then
         source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_nemo_imsi.sh
         nemo_end_step=$(get_namelist_var nn_itend namelist_cfg) # this is required by directory packing below to know the RS to use
         total_mpi_tasks=$(( total_mpi_tasks + CanNEMO_MPIPROCS ))
@@ -119,7 +127,7 @@ for index in $(seq 1 $inner_loop_count); do
           source ${CANESM_SRC_ROOT}/imsi-config/lib/post_cpl_imsi.sh
         fi
         
-        if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "OMIP" ] || (( USE_SAS == 1 )); then
+        if [ "${model_config}" = "ESM" ] || [[ "${model_config}" == "OMIP"* ]] || (( USE_SAS == 1 )); then
             source ${CANESM_SRC_ROOT}/imsi-config/lib/post_nemo_imsi.sh
         fi
 

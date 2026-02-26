@@ -1,0 +1,78 @@
+{
+  "clivi": {
+    "CCCma TS var name": "clivi",
+    "CCCma diag file": "3hr"
+  },
+  "clwvi": {
+    "CCCma TS var name": "clwvi",
+    "CCCma diag file": "3hr"
+  },
+  "gpp": {
+    "CCCma TS var name": "gpp",
+    "CCCma diag file": "3hr"
+  },
+  "prcsh": {
+    "CCCma TS var name": "prcsh",
+    "CCCma diag file": "3hr"
+  },
+  "prra": {
+    "CCCma TS var name": "prra",
+    "CCCma diag file": "3hr"
+  },
+  "prrc": {
+    "CCCma TS var name": "prrc",
+    "CCCma diag file": "3hr"
+  },
+  "prsnc": {
+    "CCCma TS var name": "prsnc",
+    "CCCma diag file": "3hr"
+  },
+  "prw": {
+    "CCCma TS var name": "prw",
+    "CCCma diag file": "3hr"
+  },
+  "psl": {
+    "CCCma TS var name": "psl",
+    "CCCma diag file": "3hr"
+  },
+  "ra": {
+    "CCCma TS var name": "ra",
+    "CCCma diag file": "3hr"
+  },
+  "rh": {
+    "CCCma TS var name": "rh",
+    "CCCma diag file": "3hr"
+  },
+  "rlut": {
+    "CCCma TS var name": "rlut",
+    "CCCma diag file": "3hr"
+  },
+  "rlutcs": {
+    "CCCma TS var name": "rlutcs",
+    "CCCma diag file": "3hr"
+  },
+  "rsdt": {
+    "CCCma TS var name": "rsdt",
+    "CCCma diag file": "3hr"
+  },
+  "rsut": {
+    "CCCma TS var name": "rsut",
+    "CCCma diag file": "3hr"
+  },
+  "rsutcs": {
+    "CCCma TS var name": "rsutcs",
+    "CCCma diag file": "3hr"
+  },
+  "sfcWind": {
+    "CCCma TS var name": "sfcWind",
+    "CCCma diag file": "3hr"
+  },
+  "uas": {
+    "CCCma TS var name": "uas",
+    "CCCma diag file": "3hr"
+  },
+  "vas": {
+    "CCCma TS var name": "vas",
+    "CCCma diag file": "3hr"
+  }
+}
