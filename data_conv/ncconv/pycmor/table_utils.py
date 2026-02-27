@@ -25,6 +25,7 @@ import getpass
 import datetime
 import cftime
 import canproc_amor
+import numpy as np
 import xarray as xr
 import cmor
 import compliance_checks as cc
@@ -1871,7 +1872,7 @@ def deduce_conversion_realm(var_dat):
     orealms = ['ocean', 'seaIce', 'ocnBgchem', 'ocean seaIce',
                 'seaIce ocean']
 
-    arealms = ['atmos', 'land', 'atmos land', 'landIce',
+    arealms = ['atmos', 'land', 'atmos land', 'atmos land landIce', 'landIce',
                 'land landIce', 'landIce land', 'aerosol',
                 'atmos atmosChem', 'atmosChem', 'atmos aerosol land',
                 'atmosChem aerosol', 'atmos aerosol', 'aerosol atmos atmosChem',

@@ -377,7 +377,7 @@
     "cell_measures": "area: areacella"
   },
   "hur_tavg-700hPa-hxy-air": {
-    "CCCma TS var name": "hur",
+    "CCCma TS var name": "hur700",
     "CCCma diag file": "day",
     "CMIP7 Compound Name": "atmos.hur.tavg-700hPa-hxy-air.day.GLB",
     "CMIP6 Compound Name": "CFday.hur700",
@@ -406,7 +406,7 @@
     "CCCma TS var name": "hur",
     "CCCma diag file": "day",
     "CMIP7 Compound Name": "atmos.hur.tavg-p19-hxy-u.day.GLB",
-    "CMIP6 Compound Name": "day.hur",
+    "CMIP6 Compound Name": "Eday.hur",
     "long_name": "Relative Humidity",
     "frequency": "day",
     "region": "glb",
@@ -484,7 +484,7 @@
     "CCCma TS var name": "hus",
     "CCCma diag file": "day",
     "CMIP7 Compound Name": "atmos.hus.tavg-p19-hxy-u.day.GLB",
-    "CMIP6 Compound Name": "day.hus",
+    "CMIP6 Compound Name": "Eday.hus",
     "long_name": "Specific Humidity",
     "frequency": "day",
     "region": "glb",
@@ -1287,7 +1287,7 @@
     "cell_measures": "area: areacella"
   },
   "ta_tavg-700hPa-hxy-air": {
-    "CCCma TS var name": "ta",
+    "CCCma TS var name": "ta700",
     "CCCma diag file": "day",
     "CMIP7 Compound Name": "atmos.ta.tavg-700hPa-hxy-air.day.GLB",
     "CMIP6 Compound Name": "CFday.ta700",
@@ -1329,7 +1329,7 @@
     "CCCma TS var name": "ta",
     "CCCma diag file": "day",
     "CMIP7 Compound Name": "atmos.ta.tavg-p19-hxy-air.day.GLB",
-    "CMIP6 Compound Name": "day.ta",
+    "CMIP6 Compound Name": "Eday.ta",
     "long_name": "Air Temperature",
     "frequency": "day",
     "region": "glb",
@@ -1628,7 +1628,7 @@
     "CCCma TS var name": "ua",
     "CCCma diag file": "day",
     "CMIP7 Compound Name": "atmos.ua.tavg-p19-hxy-air.day.GLB",
-    "CMIP6 Compound Name": "day.ua",
+    "CMIP6 Compound Name": "Eday.ua",
     "long_name": "Eastward Wind",
     "frequency": "day",
     "region": "glb",
@@ -1771,7 +1771,7 @@
     "CCCma TS var name": "va",
     "CCCma diag file": "day",
     "CMIP7 Compound Name": "atmos.va.tavg-p19-hxy-air.day.GLB",
-    "CMIP6 Compound Name": "day.va",
+    "CMIP6 Compound Name": "Eday.va",
     "long_name": "Northward Wind",
     "frequency": "day",
     "region": "glb",
@@ -1833,7 +1833,7 @@
     "cell_measures": "area: areacella"
   },
   "wap_tavg-500hPa-hxy-air": {
-    "CCCma TS var name": "wap",
+    "CCCma TS var name": "wap500",
     "CCCma diag file": "day",
     "CMIP7 Compound Name": "atmos.wap.tavg-500hPa-hxy-air.day.GLB",
     "CMIP6 Compound Name": "CFday.wap500",
@@ -1862,7 +1862,7 @@
     "CCCma TS var name": "wap",
     "CCCma diag file": "day",
     "CMIP7 Compound Name": "atmos.wap.tavg-p19-hxy-u.day.GLB",
-    "CMIP6 Compound Name": "day.wap",
+    "CMIP6 Compound Name": "Eday.wap",
     "long_name": "Omega (=dp/dt)",
     "frequency": "day",
     "region": "glb",
@@ -1911,7 +1911,7 @@
     "cell_measures": ""
   },
   "zg_tavg-1000hPa-hxy-air": {
-    "CCCma TS var name": "zg",
+    "CCCma TS var name": "zg1000",
     "CCCma diag file": "day",
     "CMIP7 Compound Name": "atmos.zg.tavg-1000hPa-hxy-air.day.GLB",
     "CMIP6 Compound Name": "AERday.zg1000",
@@ -1924,7 +1924,7 @@
     "cell_measures": "area: areacella"
   },
   "zg_tavg-500hPa-hxy-air": {
-    "CCCma TS var name": "zg",
+    "CCCma TS var name": "zg500",
     "CCCma diag file": "day",
     "CMIP7 Compound Name": "atmos.zg.tavg-500hPa-hxy-air.day.GLB",
     "CMIP6 Compound Name": "AERday.zg500",
@@ -1953,7 +1953,7 @@
     "CCCma TS var name": "zg",
     "CCCma diag file": "day",
     "CMIP7 Compound Name": "atmos.zg.tavg-p19-hxy-air.day.GLB",
-    "CMIP6 Compound Name": "day.zg",
+    "CMIP6 Compound Name": "Eday.zg",
     "long_name": "Geopotential Height",
     "frequency": "day",
     "region": "glb",

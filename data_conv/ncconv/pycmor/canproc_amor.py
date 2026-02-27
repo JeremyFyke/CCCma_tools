@@ -28,6 +28,14 @@ def get_time_sample_points(time):
     return np.array(mids)
 
 
+def center_times(times):
+    """Given an array of time bounds, return the centered time values."""
+    centered = []
+    for idx in range(len(times) - 1):
+        centered.append((times[idx] + times[idx + 1]) / 2)
+    return centered
+
+
 def define_axes(data, bounds, dimension_str: str, user_input: dict) -> list[int]:
     """Define CMOR axes for time, level, latitude, and longitude."""
 
@@ -106,7 +114,8 @@ def write_variable(data, varid, deflate: int, user_input: dict):
 
     if time_axes:  # one or more time axes exist
         for tdim in time_axes:
-            time_midpoint = get_time_sample_points(data[tdim].values)
+            #time_midpoint = get_time_sample_points(data[tdim].values)
+            time_midpoint = center_times(data[tdim].values)
             cmor.write(
                 varid,
                 data.values,
@@ -139,9 +148,13 @@ def agcm_to_cmor(
     ds = xr.open_dataset(cccts_file, engine="netcdf4", decode_times=False)
 
     # find rows where left bound > right bound (i.e. wrap around)
-    lon_bnds = ds["lon_bnds"].values.transpose()
-    mask = lon_bnds[:, 0] > lon_bnds[:, 1]
-    lon_bnds[mask, 0] -= 360.0
+    if "lon_bnds" in ds:
+        lon_bnds = ds["lon_bnds"].values.transpose()
+        mask = lon_bnds[:, 0] > lon_bnds[:, 1]
+        lon_bnds[mask, 0] -= 360.0
+    else:
+        # Zonal fields
+        lon_bnds = None
 
     bounds = {
         "lat_bnds": ds["lat_bnds"].values.transpose(),
