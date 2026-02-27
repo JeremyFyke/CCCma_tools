@@ -286,6 +286,13 @@ def convert_table(
     cmorlogtab_dir      = os.path.join(cmorlog_dir,runid,log_suffix)    # runid/table specific cmor logs
     complogtab_dir      = os.path.join(complog_dir,runid,log_suffix)    # runid/table specific compliacne logs
     default_source_id   = 'CanESM5'                                     # default source id -> could maybe be a function arg
+    
+    #-- setup files that will be used to list outputs by realm
+    successful_output_log_dir = 'successful_outputs_by_realm'
+    if not os.path.exists(successful_output_log_dir):
+        mkclean_dir(successful_output_log_dir)
+    successful_output_logfile = os.path.join(successful_output_log_dir, cmor_table)
+    
     if not nemo_mesh_mask_file:                                         # if the user didn't provide a nemo mesh mask file
         mask_pfx = 'sc_{runid}_{chunk}'.format(runid=runid,chunk=chunk)
         nemo_mesh_mask_file = "{}_mesh_mask.nc".format(mask_pfx)
@@ -743,7 +750,7 @@ def convert_table(
 
             try:
                 # Read the dataset
-                vardata = xr.open_dataset(file4cmor, decode_times = False)
+                vardata = xr.open_dataset(file4cmor, decode_times = False, mask_and_scale = False)
 
                 # call nemo_to_cmor with args from the variable table
                 successful_conv = nmor.nemo_to_cmor('{}_{}.json'.format(project,cmor_table),
@@ -943,6 +950,12 @@ def convert_table(
             conv_files[-1]['file'] = cmor_out_fl
 
             print(f'Wrote CMORized output file: {os.path.normpath(cmor_final_filename)}\n')
+
+            # save the filename and path to the file list by realm
+            proj_index = cmor_final_filename.find(project) # remove dirs in front of project dir (these won't be copied by ncconv)
+            final_filename_relative_path = os.path.normpath(cmor_final_filename[proj_index:])
+            with open(successful_output_logfile, "a") as success_file:
+                success_file.write(final_filename_relative_path + '\n')
 
             if test_compliance:
                 # test compliance on outputted file
