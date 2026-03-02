@@ -25,6 +25,7 @@ import getpass
 import datetime
 import cftime
 import canproc_amor
+import numpy as np
 import xarray as xr
 import cmor
 import compliance_checks as cc
@@ -767,7 +768,7 @@ def convert_table(
 
                 cmor_final_filename = cmor.get_final_filename()
 
-            # Handle ejxceptions
+            # Handle exceptions
             except Exception as exc:
                 errtxt = "{}\n{}\n".format(exc,traceback.format_exc())
                 if type(exc) == cmor.CMORError:
@@ -785,6 +786,13 @@ def convert_table(
                 nemo_grid.close()
 
         elif conv_realm == 'atmos' and diagnostics == 'CanPROC':
+
+            if project == 'CMIP6':
+                unique_filename = f"{var}_{cmor_table}_{chunk}.nc"
+            elif project == 'CMIP7':
+                diagvar = str(row['CCCma TS var name'])
+                diagfile, _, _ = str(row['CMIP6 Compound Name']).partition('.')
+                unique_filename = f"{diagvar}_{diagfile}_{chunk}.nc"
             # get table information
             # amor_queue = multiprocessing.Manager()
             # d_return = amor_queue.dict()
@@ -802,7 +810,6 @@ def convert_table(
                 cmor.setup(**cmor_setup_config)
                 cmor.dataset_json(str(user_f))
                 user_input = canproc_amor.load_user_input(user_f)
-                unique_filename = f"{var}_{cmor_table}_{chunk}.nc"
                 result = access_file(
                     unique_filename, pycmor_logfile, out_path="input"
                 )  # check that file exists
@@ -1878,7 +1885,7 @@ def deduce_conversion_realm(var_dat):
     orealms = ['ocean', 'seaIce', 'ocnBgchem', 'ocean seaIce',
                 'seaIce ocean']
 
-    arealms = ['atmos', 'land', 'atmos land', 'landIce',
+    arealms = ['atmos', 'land', 'atmos land', 'atmos land landIce', 'landIce',
                 'land landIce', 'landIce land', 'aerosol',
                 'atmos atmosChem', 'atmosChem', 'atmos aerosol land',
                 'atmosChem aerosol', 'atmos aerosol', 'aerosol atmos atmosChem',
