@@ -25,6 +25,7 @@ import getpass
 import datetime
 import cftime
 import canproc_amor
+import numpy as np
 import xarray as xr
 import cmor
 import compliance_checks as cc
@@ -283,6 +284,13 @@ def convert_table(
     cmorlogtab_dir      = os.path.join(cmorlog_dir,runid,log_suffix)    # runid/table specific cmor logs
     complogtab_dir      = os.path.join(complog_dir,runid,log_suffix)    # runid/table specific compliacne logs
     default_source_id   = 'CanESM5'                                     # default source id -> could maybe be a function arg
+
+    #-- setup files that will be used to list outputs by realm
+    successful_output_log_dir = 'successful_outputs_by_realm'
+    if not os.path.exists(successful_output_log_dir):
+        mkclean_dir(successful_output_log_dir)
+    successful_output_logfile = os.path.join(successful_output_log_dir, cmor_table)
+
     if not nemo_mesh_mask_file:                                         # if the user didn't provide a nemo mesh mask file
         mask_pfx = 'sc_{runid}_{chunk}'.format(runid=runid,chunk=chunk)
         nemo_mesh_mask_file = "{}_mesh_mask.nc".format(mask_pfx)
@@ -741,7 +749,7 @@ def convert_table(
 
             try:
                 # Read the dataset
-                vardata = xr.open_dataset(file4cmor, decode_times = False)
+                vardata = xr.open_dataset(file4cmor, decode_times = False, mask_and_scale=False)
 
                 # call nemo_to_cmor with args from the variable table
                 successful_conv = nmor.nemo_to_cmor('{}_{}.json'.format(project,cmor_table),
@@ -760,7 +768,7 @@ def convert_table(
 
                 cmor_final_filename = cmor.get_final_filename()
 
-            # Handle ejxceptions
+            # Handle exceptions
             except Exception as exc:
                 errtxt = "{}\n{}\n".format(exc,traceback.format_exc())
                 if type(exc) == cmor.CMORError:
@@ -778,6 +786,13 @@ def convert_table(
                 nemo_grid.close()
 
         elif conv_realm == 'atmos' and diagnostics == 'CanPROC':
+
+            if project == 'CMIP6':
+                unique_filename = f"{var}_{cmor_table}_{chunk}.nc"
+            elif project == 'CMIP7':
+                diagvar = str(row['CCCma TS var name'])
+                diagfile, _, _ = str(row['CMIP6 Compound Name']).partition('.')
+                unique_filename = f"{diagvar}_{diagfile}_{chunk}.nc"
             # get table information
             # amor_queue = multiprocessing.Manager()
             # d_return = amor_queue.dict()
@@ -795,7 +810,6 @@ def convert_table(
                 cmor.setup(**cmor_setup_config)
                 cmor.dataset_json(str(user_f))
                 user_input = canproc_amor.load_user_input(user_f)
-                unique_filename = f"{var}_{cmor_table}_{chunk}.nc"
                 result = access_file(
                     unique_filename, pycmor_logfile, out_path="input"
                 )  # check that file exists
@@ -933,6 +947,12 @@ def convert_table(
             conv_files[-1]['file'] = cmor_out_fl
 
             print(f'Wrote CMORized output file: {os.path.normpath(cmor_final_filename)}\n')
+
+            # save the filename and path to the file list by realm
+            proj_index = cmor_final_filename.find(project) # remove dirs in front of project dir (these won't be copied by ncconv)
+            final_filename_relative_path = os.path.normpath(cmor_final_filename[proj_index:])
+            with open(successful_output_logfile, "a") as success_file:
+                success_file.write(final_filename_relative_path + '\n')
 
             if test_compliance:
                 # test compliance on outputted file
@@ -1865,7 +1885,7 @@ def deduce_conversion_realm(var_dat):
     orealms = ['ocean', 'seaIce', 'ocnBgchem', 'ocean seaIce',
                 'seaIce ocean']
 
-    arealms = ['atmos', 'land', 'atmos land', 'landIce',
+    arealms = ['atmos', 'land', 'atmos land', 'atmos land landIce', 'landIce',
                 'land landIce', 'landIce land', 'aerosol',
                 'atmos atmosChem', 'atmosChem', 'atmos aerosol land',
                 'atmosChem aerosol', 'atmos aerosol', 'aerosol atmos atmosChem',

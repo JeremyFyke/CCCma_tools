@@ -247,7 +247,7 @@
     "cell_measures": "area: areacella"
   },
   "ua_tavg-10hPa-hxy-air": {
-    "CCCma TS var name": "ua",
+    "CCCma TS var name": "ua10",
     "CCCma diag file": "day",
     "CMIP7 Compound Name": "aerosol.ua.tavg-10hPa-hxy-air.day.GLB",
     "CMIP6 Compound Name": "AERday.ua10",
@@ -260,7 +260,7 @@
     "cell_measures": "area: areacella"
   },
   "zg_tavg-10hPa-hxy-air": {
-    "CCCma TS var name": "zg",
+    "CCCma TS var name": "zg10",
     "CCCma diag file": "day",
     "CMIP7 Compound Name": "aerosol.zg.tavg-10hPa-hxy-air.day.GLB",
     "CMIP6 Compound Name": "AERday.zg10",

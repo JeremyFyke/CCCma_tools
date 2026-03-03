@@ -28,37 +28,71 @@ def get_time_sample_points(time):
     return np.array(mids)
 
 
-def define_axes(data, bounds, user_input: dict) -> list[int]:
-    """Define CMOR axes for lat, lon, time (if present)."""
-    axes = []
+def center_times(times):
+    """Given an array of time bounds, return the centered time values."""
+    centered = []
+    for idx in range(len(times) - 1):
+        centered.append((times[idx] + times[idx + 1]) / 2)
+    return centered
 
-    # if "time: point" appears in cell_methods, use time1
-    time_dimension_name = "time1" if "time: point" in data.attrs.get("cell_methods", "") else "time"
-    # Time axis
+
+def define_axes(data, bounds, dimension_str: str, user_input: dict) -> list[int]:
+    """Define CMOR axes for time, level, latitude, and longitude."""
+
+    axes: list[int] = []
+
+    dims = dimension_str.split()
+
+    def find_dim(substring: str) -> str:
+        dim = next((d for d in dims if substring in d), None)
+        #if dim is None:
+        #    raise ValueError(
+        #        f"No dimension containing '{substring}' found in CMOR dimensions: {dimension_str}"
+        #    )
+        return dim
+
+    # ---- Time axis ---------------------------------------------------------
     if "time" in data.dims:
+        # CMOR dimension names from table
+        time_table_entry = find_dim("time")
         itime = cmor.axis(
-            table_entry=time_dimension_name,
-            units=data.time.attrs.get("units", None),
+            table_entry=time_table_entry,
+            units=data["time"].attrs.get("units"),
         )
         axes.append(itime)
 
-    # Latitude
+    # ---- Vertical axis -----------------------------------------------------
+    if "level" in data.dims:
+        # CMOR dimension names from table
+        plev_table_entry = find_dim("plev")
+        if plev_table_entry is None:
+            pass
+        else:
+            ilev = cmor.axis(
+                table_entry=plev_table_entry,
+                units=data["level"].attrs.get("units"),
+                coord_vals=data["level"].values,
+                cell_bounds=bounds.get("level_bnds"),
+            )
+            axes.append(ilev)
+
+    # ---- Latitude ----------------------------------------------------------
     if "lat" in data.dims:
         ilat = cmor.axis(
             table_entry="latitude",
             units="degrees_north",
             coord_vals=data["lat"].values,
-            cell_bounds=bounds["lat_bnds"]
+            cell_bounds=bounds.get("lat_bnds")
         )
         axes.append(ilat)
 
-    # Longitude
+    # ---- Longitude ---------------------------------------------------------
     if "lon" in data.dims:
         ilon = cmor.axis(
             table_entry="longitude",
             units="degrees_east",
             coord_vals=data["lon"].values,
-            cell_bounds=bounds["lon_bnds"]
+            cell_bounds=bounds.get("lon_bnds"),
         )
         axes.append(ilon)
 
@@ -80,7 +114,8 @@ def write_variable(data, varid, deflate: int, user_input: dict):
 
     if time_axes:  # one or more time axes exist
         for tdim in time_axes:
-            time_midpoint = get_time_sample_points(data[tdim].values)
+            #time_midpoint = get_time_sample_points(data[tdim].values)
+            time_midpoint = center_times(data[tdim].values)
             cmor.write(
                 varid,
                 data.values,
@@ -106,18 +141,25 @@ def agcm_to_cmor(
     """
     # Load tables
     tables = load_cmor_tables(cmortable, project=project)
+    table_data = load_user_input(cmortable)
     cmor.set_table(tables["cmortable"])
 
     # Load data
     ds = xr.open_dataset(cccts_file, engine="netcdf4", decode_times=False)
+
     # find rows where left bound > right bound (i.e. wrap around)
-    lon_bnds = ds["lon_bnds"].values.transpose()
-    mask = lon_bnds[:, 0] > lon_bnds[:, 1]
-    lon_bnds[mask, 0] -= 360.0
+    if "lon_bnds" in ds:
+        lon_bnds = ds["lon_bnds"].values.transpose()
+        mask = lon_bnds[:, 0] > lon_bnds[:, 1]
+        lon_bnds[mask, 0] -= 360.0
+    else:
+        # Zonal fields
+        lon_bnds = None
 
     bounds = {
         "lat_bnds": ds["lat_bnds"].values.transpose(),
         "lon_bnds": lon_bnds,
+        "level_bnds": ds["level_bnds"].values.transpose() if "level_bnds" in ds else None,
     }
 
     data = ds[cccvar]
@@ -125,16 +167,55 @@ def agcm_to_cmor(
     units = data.attrs.get("units", "1")
     misval = 1.0e20
 
+    #Get dimensions
+    dimensions_str = table_data['variable_entry'][cmorvar]['dimensions']
+    if isinstance(dimensions_str, list):
+        # CMIP7 CMOR tables introduced dimensions as a list of strings.
+        # Code downstream of here assumes it's a space-delimited string (as for CMIP6).
+        dimensions_str = ' '.join(dimensions_str)
+
     # Define axes
-    axes = define_axes(data, bounds, user_input)
+    axes = define_axes(data, bounds, dimensions_str, user_input)
+
+    d = {
+        'original_name'     : cccvar
+    ,   'missing_value'     : misval
+    }
+
+    if table_data['variable_entry'][cmorvar]['positive'] not in ['']:
+        # In the data request, the 'positive' attribute of CMORvar items
+        # is one of:
+        #   ['', 'up', 'down']
+        # http://clipc-services.ceda.ac.uk/dreq/u/ATTRIBUTE::CMORvar.positive.html
+        #
+        # By setting the 'positive' parameter in the call to cmor.variable(),
+        # we tell CMOR what direction corresponds to positive in the data
+        # array. CMOR then looks at the requested direction, which is given by
+        #   d_table[cmortable]['variable_entry'][cmorvar]['positive']
+        # (i.e. it's given by the data request) and flips the sign if
+        # necessary.
+        #
+        # Our practice is that the field passed to CMOR should already have
+        # the correct sign (i.e. if the field in the ccc time series files did
+        # not have the correct sign, then an optional deck should have been
+        # used to give it the correct sign). So here we set "positive" equal
+        # to the requested value. This will prevent CMOR from altering the
+        # sign of the field.
+        #
+        # Note, this is only an issue for variables that have 'up' or 'down'
+        # specified for the 'positive' parameter. For variables that don't have
+        # a prescribed value of 'positive' this is not an issue.
+
+        positive = table_data['variable_entry'][cmorvar]['positive']
+        assert positive in ['up', 'down'], 'value not allowed: positive=' + positive
+        d.update({'positive' : positive})
 
     # Define CMOR variable
     varid = cmor.variable(
         cmorvar,
         units,
         axes,
-        original_name=cccvar,
-        missing_value=misval,
+        **d
     )
 
     # Write data
@@ -142,37 +223,3 @@ def agcm_to_cmor(
 
     cmor.close()
     return True
-
-
-if __name__ == "__main__":
-
-    file_path_base = Path(
-        "/space/hall5/sitestore/eccc/crd/ccrn/users/rvs001/store/canesm-processor/"
-        "test/cmip6/jcl-diag-test-a-009_sample_output/diags"
-    )
-    base = Path("/home/rna001/DEVELOPMENT/i68/ncconv_subtree/ncconv")
-
-    cmor_setup_config = {
-        "inpath": str(base / "projects" / "CMIP6" / "cmor-tables"),
-        "netcdf_file_action": cmor.CMOR_REPLACE_4,
-    }
-
-    user_f = base / "projects" / "CMIP6" / "cccma_user_input.json"
-
-    # CMOR setup + user input happen BEFORE calling amor_to_cmor
-    cmor.setup(**cmor_setup_config)
-    cmor.dataset_json(str(user_f))
-    user_input = load_user_input(user_f)
-
-    var = "pr"
-    for freq in ["3hr"]:
-        freq_dir = file_path_base / freq
-
-        agcm_to_cmor(
-            cmortable=base / "projects" / "CMIP6" / "cmor-tables" / "CMIP6_Amon.json",
-            cmorvar=var,
-            cccts_file=freq_dir / f"{var}.nc",
-            cccvar=var,
-            user_input=user_input,
-            deflate=1,
-        )

@@ -1859,7 +1859,7 @@
     "cell_measures": "area: areacella"
   },
   "sfcWind_tmaxavg-h10m-hxy-u": {
-    "CCCma TS var name": "sfcWind",
+    "CCCma TS var name": "sfcWindmax",
     "CCCma diag file": "mon",
     "CMIP7 Compound Name": "atmos.sfcWind.tmaxavg-h10m-hxy-u.mon.GLB",
     "CMIP6 Compound Name": "Emon.sfcWindmax",
@@ -1937,7 +1937,7 @@
     "cell_measures": "area: areacella"
   },
   "tas_tmaxavg-h2m-hxy-u": {
-    "CCCma TS var name": "tas",
+    "CCCma TS var name": "tasmax",
     "CCCma diag file": "mon",
     "CMIP7 Compound Name": "atmos.tas.tmaxavg-h2m-hxy-u.mon.GLB",
     "CMIP6 Compound Name": "Amon.tasmax",
@@ -1950,7 +1950,7 @@
     "cell_measures": "area: areacella"
   },
   "tas_tminavg-h2m-hxy-u": {
-    "CCCma TS var name": "tas",
+    "CCCma TS var name": "tasmin",
     "CCCma diag file": "mon",
     "CMIP7 Compound Name": "atmos.tas.tminavg-h2m-hxy-u.mon.GLB",
     "CMIP6 Compound Name": "Amon.tasmin",

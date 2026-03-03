@@ -99,10 +99,9 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
                                       xidx = [], yidx = [], zidx = [-1])
     #dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var, 
                                       #xidx = [0,-1], yidx = [-1], zidx = [-1])
-            
-    # Skip applying the mask if this is a 'basin' diagnostic
-    if dr.field_type != 'basin':
-        dr.apply_mask(nemo_grid, misval)
+        
+    # apply the ocean mask (basins and sftof will be skipped)
+    dr.apply_mask(nemo_grid, misval)
 
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Define grid & variable using CMOR table properties
@@ -213,11 +212,6 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     varid = cmor.variable(cmorvar, units, axes, positive=positive,
                           original_name=cccvar, history=ccchistory,
                           comment=ccccomment, missing_value=misval)
-
-    # before writing, if field contains NaNs, set them to cmor's official missing value 
-    if np.isnan(dr.vardata[cccvar].values).any():
-        nanargs = np.where(np.isnan(dr.vardata[cccvar].values))
-        dr.vardata[cccvar].values[nanargs] = 1.e20  
 
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Do the CMOR writing
