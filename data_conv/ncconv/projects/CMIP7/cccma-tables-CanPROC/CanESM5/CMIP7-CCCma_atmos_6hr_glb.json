@@ -1,6 +1,6 @@
 {
   "hur_tpt-100hPa-hxy-u": {
-    "CCCma TS var name": "hur",
+    "CCCma TS var name": "hur100",
     "CCCma diag file": "6hr",
     "CMIP7 Compound Name": "atmos.hur.tpt-100hPa-hxy-u.6hr.GLB",
     "CMIP6 Compound Name": "6hrPlevPt.hur100",
@@ -13,7 +13,7 @@
     "cell_measures": "area: areacella"
   },
   "hur_tpt-500hPa-hxy-air": {
-    "CCCma TS var name": "hur",
+    "CCCma TS var name": "hur500",
     "CCCma diag file": "6hr",
     "CMIP7 Compound Name": "atmos.hur.tpt-500hPa-hxy-air.6hr.GLB",
     "CMIP6 Compound Name": "6hrPlevPt.hur500",
@@ -26,7 +26,7 @@
     "cell_measures": "area: areacella"
   },
   "hur_tpt-850hPa-hxy-air": {
-    "CCCma TS var name": "hur",
+    "CCCma TS var name": "hur850",
     "CCCma diag file": "6hr",
     "CMIP7 Compound Name": "atmos.hur.tpt-850hPa-hxy-air.6hr.GLB",
     "CMIP6 Compound Name": "6hrPlevPt.hur850",
@@ -65,7 +65,7 @@
     "cell_measures": "area: areacella"
   },
   "hus_tpt-p7h-hxy-air": {
-    "CCCma TS var name": "hus",
+    "CCCma TS var name": "hus7h",
     "CCCma diag file": "6hr",
     "CMIP7 Compound Name": "atmos.hus.tpt-p7h-hxy-air.6hr.GLB",
     "CMIP6 Compound Name": "6hrPlevPt.hus7h",
@@ -237,7 +237,7 @@
     "CCCma TS var name": "psl",
     "CCCma diag file": "6hr",
     "CMIP7 Compound Name": "atmos.psl.tpt-u-hxy-u.6hr.GLB",
-    "CMIP6 Compound Name": "6hrPlevPt.psl",
+    "CMIP6 Compound Name": "6hrLev.psl",
     "long_name": "Sea Level Pressure",
     "frequency": "6hr",
     "region": "glb",
@@ -338,7 +338,7 @@
     "cell_measures": "area: areacella"
   },
   "ta_tpt-p5u-hxy-u": {
-    "CCCma TS var name": "ta",
+    "CCCma TS var name": "taUTLS",
     "CCCma diag file": "6hr",
     "CMIP7 Compound Name": "atmos.ta.tpt-p5u-hxy-u.6hr.GLB",
     "CMIP6 Compound Name": "6hrPlevPt.taUTLS",
@@ -351,7 +351,7 @@
     "cell_measures": "area: areacella"
   },
   "ta_tpt-p7h-hxy-air": {
-    "CCCma TS var name": "ta",
+    "CCCma TS var name": "ta7h",
     "CCCma diag file": "6hr",
     "CMIP7 Compound Name": "atmos.ta.tpt-p7h-hxy-air.6hr.GLB",
     "CMIP6 Compound Name": "6hrPlevPt.ta7h",
@@ -403,7 +403,7 @@
     "cell_measures": "area: areacella"
   },
   "ua_tpt-200hPa-hxy-u": {
-    "CCCma TS var name": "ua",
+    "CCCma TS var name": "ua200",
     "CCCma diag file": "6hr",
     "CMIP7 Compound Name": "atmos.ua.tpt-200hPa-hxy-u.6hr.GLB",
     "CMIP6 Compound Name": "6hrPlevPt.ua200",
@@ -442,7 +442,7 @@
     "cell_measures": "area: areacella"
   },
   "ua_tpt-p5u-hxy-air": {
-    "CCCma TS var name": "ua",
+    "CCCma TS var name": "uaUTLS",
     "CCCma diag file": "6hr",
     "CMIP7 Compound Name": "atmos.ua.tpt-p5u-hxy-air.6hr.GLB",
     "CMIP6 Compound Name": "6hrPlevPt.uaUTLS",
@@ -455,7 +455,7 @@
     "cell_measures": "area: areacella"
   },
   "ua_tpt-p7h-hxy-air": {
-    "CCCma TS var name": "ua",
+    "CCCma TS var name": "ua7h",
     "CCCma diag file": "6hr",
     "CMIP7 Compound Name": "atmos.ua.tpt-p7h-hxy-air.6hr.GLB",
     "CMIP6 Compound Name": "6hrPlevPt.ua7h",
@@ -494,7 +494,7 @@
     "cell_measures": "area: areacella"
   },
   "va_tpt-200hPa-hxy-u": {
-    "CCCma TS var name": "va",
+    "CCCma TS var name": "va200",
     "CCCma diag file": "6hr",
     "CMIP7 Compound Name": "atmos.va.tpt-200hPa-hxy-u.6hr.GLB",
     "CMIP6 Compound Name": "6hrPlevPt.va200",
@@ -533,7 +533,7 @@
     "cell_measures": "area: areacella"
   },
   "va_tpt-p5u-hxy-air": {
-    "CCCma TS var name": "va",
+    "CCCma TS var name": "vaUTLS",
     "CCCma diag file": "6hr",
     "CMIP7 Compound Name": "atmos.va.tpt-p5u-hxy-air.6hr.GLB",
     "CMIP6 Compound Name": "6hrPlevPt.vaUTLS",
@@ -546,7 +546,7 @@
     "cell_measures": "area: areacella"
   },
   "va_tpt-p7h-hxy-air": {
-    "CCCma TS var name": "va",
+    "CCCma TS var name": "va7h",
     "CCCma diag file": "6hr",
     "CMIP7 Compound Name": "atmos.va.tpt-p7h-hxy-air.6hr.GLB",
     "CMIP6 Compound Name": "6hrPlevPt.va7h",
@@ -585,10 +585,10 @@
     "cell_measures": "area: areacella"
   },
   "zg_tavg-1000hPa-hxy-air": {
-    "CCCma TS var name": "zg",
+    "CCCma TS var name": "zg1000",
     "CCCma diag file": "6hr",
     "CMIP7 Compound Name": "atmos.zg.tavg-1000hPa-hxy-air.6hr.GLB",
-    "CMIP6 Compound Name": "6hrPlev.zg1000",
+    "CMIP6 Compound Name": "6hrPlev.zg",
     "long_name": "Geopotential Height at 1000hPa",
     "frequency": "6hr",
     "region": "glb",
@@ -598,7 +598,7 @@
     "cell_measures": "area: areacella"
   },
   "zg_tpt-500hPa-hxy-air": {
-    "CCCma TS var name": "zg",
+    "CCCma TS var name": "zg500",
     "CCCma diag file": "6hr",
     "CMIP7 Compound Name": "atmos.zg.tpt-500hPa-hxy-air.6hr.GLB",
     "CMIP6 Compound Name": "6hrPlevPt.zg500",
@@ -611,7 +611,7 @@
     "cell_measures": "area: areacella"
   },
   "zg_tpt-700hPa-hxy-u": {
-    "CCCma TS var name": "zg",
+    "CCCma TS var name": "zg700",
     "CCCma diag file": "6hr",
     "CMIP7 Compound Name": "atmos.zg.tpt-700hPa-hxy-u.6hr.GLB",
     "CMIP6 Compound Name": "6hrPlevPt.zg700",
@@ -624,7 +624,7 @@
     "cell_measures": "area: areacella"
   },
   "zg_tpt-925hPa-hxy-u": {
-    "CCCma TS var name": "zg",
+    "CCCma TS var name": "zg925",
     "CCCma diag file": "6hr",
     "CMIP7 Compound Name": "atmos.zg.tpt-925hPa-hxy-u.6hr.GLB",
     "CMIP6 Compound Name": "6hrPlevPt.zg925",
@@ -663,7 +663,7 @@
     "cell_measures": "area: areacella"
   },
   "zg_tpt-p7h-hxy-air": {
-    "CCCma TS var name": "zg",
+    "CCCma TS var name": "zg7h",
     "CCCma diag file": "6hr",
     "CMIP7 Compound Name": "atmos.zg.tpt-p7h-hxy-air.6hr.GLB",
     "CMIP6 Compound Name": "6hrPlevPt.zg7h",

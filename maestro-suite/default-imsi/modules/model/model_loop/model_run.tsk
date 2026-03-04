@@ -94,14 +94,21 @@ for index in $(seq 1 $inner_loop_count); do
     ${WRK_DIR}/config/imsi-model-run.sh && model_status=$? || model_status=$?
     printf "Model run completed!\n\t model_status=$model_status\n"
 
-    #  ------------------------------- Concatenate the stdout/stderr file by component
-    # NCS: I'm not putting this saving of rank/ocean.output files in here.
-    # Why? If the model crashed, users can/should inspect the tmpdir not RUNPATH. 
-    # If it did not crash, this is almost certainly never looked at.
-    # If something is really needed for posterity, it can/should be put in restarts (as is ocean.output)
-    # Also, concatentated files are just brutal to parse. I think this mostly
-    # only exists because it was done as legacy under cccjob where there was active
-    # scratch cleanup, but does not make as much sense under the new systems.
+    #  ------------------------------- Concatenate the stdout/stderr file for the ATM component
+    if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "AMIP" ]; then
+       touch canam_stdout_stderr
+       # preserve the rank.0.oe file for CI/CD check
+       cp rank.0.oe saved_rank.0.oe
+       for ii in $(seq 1 ${CanAM_MPIPROCS}); do
+           rank=$((ii - 1))
+           echo "========== CanAM mpi rank ${rank} =============" >> canam_stdout_stderr
+           rank_id=$(printf "mpi rank %4s:" $rank)
+           sed -e "s/^/$rank_id/" rank.${rank}.oe >> canam_stdout_stderr
+           rm -f rank.${rank}.oe
+       done
+       cat canam_stdout_stderr
+       mv saved_rank.0.oe rank.0.oe
+    fi
 
     #  ------------------------------- Exit if model is aborted
     if (( model_status != 0 )) ; then
