@@ -217,7 +217,7 @@ class nmor_var( object ):
             misval             (real)        : Missing value to use for masked fields
         """
         # First check to see if we should return immediately, then proceed to other types
-        if   self.field_type in ['timeseries', 'basin']:
+        if   self.field_type in ['timeseries', 'basin'] or self.cccvar == "sftof":
             return self
         elif self.field_type in ['x-section', 'y-section']:
             # We don't have a good way to deal with this other than assuming that 0. is a missing value

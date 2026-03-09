@@ -99,10 +99,9 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
                                       xidx = [], yidx = [], zidx = [-1])
     #dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var, 
                                       #xidx = [0,-1], yidx = [-1], zidx = [-1])
-            
-    # Skip applying the mask if this is a 'basin' diagnostic
-    if dr.field_type != 'basin':
-        dr.apply_mask(nemo_grid, misval)
+    
+    # Apply missing values to masked out cells
+    dr.apply_mask(nemo_grid, misval)
 
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Define grid & variable using CMOR table properties
