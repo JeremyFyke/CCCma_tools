@@ -9,6 +9,7 @@ runid=$1
 ctablist=$2
 varslist=$3
 ncout=$4
+conv_project=$5
 
 ###if [[ $ncout == *nc_output ]]; then
 ###  # this is inline run
@@ -35,11 +36,11 @@ ncout=$4
 ###echo $stop_time
 ###
 ##################################################################
-# get full path of cmip6 directory
+# get full path of project directory
 cd $ncout
-dircmip6=${ncout}/$(find CMIP6 -maxdepth 5 -mindepth 5 -type d)
+dir_project=${ncout}/$(find ${conv_project} -maxdepth 5 -mindepth 5 -type d)
 
-cd $dircmip6
+cd $dir_project
 [[ $ctablist ]] || ctablist=$(ls )
 
 # Don't concatenate fixed and 6hrLev tables. sub-daily tables need to be tested for different time stamps
@@ -62,16 +63,16 @@ for ctab in $ctablist; do
     *1hr*) freq=1hr ; maxyear2D=10 ; maxyear3D=1  ;;
   esac
 
-  cd $dircmip6/$ctab
+  cd $dir_project/$ctab
   [[ $varslist ]] || varslist=$(ls -1)
 
   for var in $varslist; do
       #touch the flag
-      touch $dircmip6/.concatenating_${runid}_${ctab}_${var}
+      touch $dir_project/.concatenating_${runid}_${ctab}_${var}
 
     ##if [[ -z $varslist || " $varslist " =~ " $var " ]]; then
-      vers=$(ls -1 $dircmip6/$ctab/$var/gn|tail -1)
-      cd $dircmip6/$ctab/$var/gn/$vers
+      vers=$(ls -1 $dir_project/$ctab/$var/gn|tail -1)
+      cd $dir_project/$ctab/$var/gn/$vers
       fnamtype=${var}_${ctab}_*_*_*_gn_
       fnamlist=$(ls )
 
@@ -169,7 +170,7 @@ for ctab in $ctablist; do
         #make sure all files have same time stamp pattern
         if [[ ${date1}-${date2} != ${year1}${mdh1}-${year2}${mdh2} ]]; then
           echo ">>> ERROR: $fnam doesn't contain full year data of ${year1}${mdh1}-${year2}${mdh2}"
-          rm -f $dircmip6/.concatenating_${runid}_${ctab}_${var}
+          rm -f $dir_project/.concatenating_${runid}_${ctab}_${var}
           break
         fi
 
@@ -177,9 +178,9 @@ for ctab in $ctablist; do
         if [[ -n $date3 ]]; then
           if [[ $date3 -gt $date1 ]]; then
             echo ">>> ERROR: chunk ${date1}-${date3} is overlapped at: "
-            echo "$dircmip6/$ctab/$var/gn/$vers "
+            echo "$dir_project/$ctab/$var/gn/$vers "
             ls -l ${fnamtype}*.nc
-            rm -f $dircmip6/.concatenating_${runid}_${ctab}_${var}
+            rm -f $dir_project/.concatenating_${runid}_${ctab}_${var}
             exit
           elif [[ $date3 -lt $date1 ]]; then
             year3=$(echo $date3|cut -c1-4)
@@ -191,7 +192,7 @@ for ctab in $ctablist; do
             #sleep 3
 
             #echo ">>> ERROR: chunk ${date3}-${date1} is missing at: "
-            #echo "$dircmip6/$ctab/$var/gn/$vers \n"
+            #echo "$dir_project/$ctab/$var/gn/$vers \n"
             #ls -l ${fnamtype}*.nc
             #exit
           fi
@@ -222,7 +223,7 @@ for ctab in $ctablist; do
       if [[ $yrbeg -gt $start_year || $yrend -ne $stop_year ]]; then
         echo " ******** Some file is missing from $start_year to $stop_year:"
         ls -l ${fnamtype}*.nc
-        rm -f $dircmip6/.concatenating_${runid}_${ctab}_${var}
+        rm -f $dir_project/.concatenating_${runid}_${ctab}_${var}
         break
       fi
 
@@ -276,7 +277,7 @@ for ctab in $ctablist; do
       ###            idx=$((yr2-year1+1))
       ###            idx=$((idx*nyr))
       ###
-      ###            echo "Spliting ... $dircmip6/$ctab/$var/gn/$vers/$fnam"
+      ###            echo "Spliting ... $dir_project/$ctab/$var/gn/$vers/$fnam"
       ###            fnam1=$(echo $fnam | sed "s/-${date2}/-${date3}/")
       ###            fnam2=$(echo $fnam | sed "s/_${date1}/_${date4}/")
       ###
@@ -334,23 +335,23 @@ for ctab in $ctablist; do
       
             if [[ ${date1}-${date2} != ${year1}${mdh1}-${year2}${mdh2} ]]; then
               echo ">>> ERROR: $fnam doesn't contain full year data"
-              echo "$dircmip6/$ctab/$var/gn/$vers/$fname \n"
-              rm -f $dircmip6/.concatenating_${runid}_${ctab}_${var}
+              echo "$dir_project/$ctab/$var/gn/$vers/$fname \n"
+              rm -f $dir_project/.concatenating_${runid}_${ctab}_${var}
               exit
             fi
 
             if [[ -n $date3 ]]; then
               if [[ $date3 -gt $date1 ]]; then
                 echo ">>> ERROR: chunk ${date1}-${date3} is overlapped at: "
-                echo "$dircmip6/$ctab/$var/gn/$vers \n"
+                echo "$dir_project/$ctab/$var/gn/$vers \n"
                 ls -l ${fnamtype}*.nc
-                rm -f $dircmip6/.concatenating_${runid}_${ctab}_${var}
+                rm -f $dir_project/.concatenating_${runid}_${ctab}_${var}
                 exit
               elif [[ $date3 -lt $date1 ]]; then
                 echo ">>> ERROR: chunk ${date3} is missing at: "
-                echo "$dircmip6/$ctab/$var/gn/$vers \n"
+                echo "$dir_project/$ctab/$var/gn/$vers \n"
                 ls -l ${fnamtype}*.nc
-                rm -f $dircmip6/.concatenating_${runid}_${ctab}_${var}
+                rm -f $dir_project/.concatenating_${runid}_${ctab}_${var}
                 exit
               fi
             fi
@@ -370,14 +371,14 @@ for ctab in $ctablist; do
           outsize=$(ls -l ${fnamlist} |awk -F" " 'BEGIN { sum=0 } { sum+=$5 } END { printf "%d\n", sum }')
 
           if [[ $outsize -le $maxsize ]]; then #concatenate
-            echo "Concatenating ... $dircmip6/$ctab/$var/gn/$vers/$outfnam"
+            echo "Concatenating ... $dir_project/$ctab/$var/gn/$vers/$outfnam"
 
             #echo  ${fnamlist} $outfnam 
             ncrcat -h ${fnamlist} $outfnam && rm -f $fnamlist
           else
             echo ">>> ERROR: the total size of output file $outsize is larger than $maxsize "
-            echo ">>> Check files in ... $dircmip6/$ctab/$var"
-            rm -f $dircmip6/.concatenating_${runid}_${ctab}_${var}
+            echo ">>> Check files in ... $dir_project/$ctab/$var"
+            rm -f $dir_project/.concatenating_${runid}_${ctab}_${var}
             break
           fi
         fi
@@ -386,7 +387,7 @@ for ctab in $ctablist; do
       done
     ##fi
     #remove the flag
-    rm -f $dircmip6/.concatenating_${runid}_${ctab}_${var}
+    rm -f $dir_project/.concatenating_${runid}_${ctab}_${var}
   done    #variable loop
   varslist=""
 done    #ctablist loop

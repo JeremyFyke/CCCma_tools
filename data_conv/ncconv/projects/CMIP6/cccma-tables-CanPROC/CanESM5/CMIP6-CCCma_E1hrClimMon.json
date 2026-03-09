@@ -1,0 +1,22 @@
+{
+  "rlut": {
+    "CCCma TS var name": "rlut",
+    "CCCma diag file": "1hrCM"
+  },
+  "rlutcs": {
+    "CCCma TS var name": "rlutcs",
+    "CCCma diag file": "1hrCM"
+  },
+  "rsdt": {
+    "CCCma TS var name": "rsdt",
+    "CCCma diag file": "1hrCM"
+  },
+  "rsut": {
+    "CCCma TS var name": "rsut",
+    "CCCma diag file": "1hrCM"
+  },
+  "rsutcs": {
+    "CCCma TS var name": "rsutcs",
+    "CCCma diag file": "1hrCM"
+  }
+}

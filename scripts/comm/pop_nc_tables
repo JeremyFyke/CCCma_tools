@@ -332,6 +332,7 @@ if (( PRODUCTION != 1 )); then
 
     # check if we want to override the license
     [[ -z "$ncconv_override_license" ]] || flgs=$flgs" -l $ncconv_override_license"
+    [[ -z "$ncconv_diagnostics_pipeline" ]] || flgs=$flgs" -p $ncconv_diagnostics_pipeline"
 fi
 ${NCCONV_DIR}/tools/config_conversion_tables $flgs ncconv_dir=$NCCONV_DIR dest_dir=${WRK_DIR}/config/netcdf_conv\
                                                    conv_project=$ncconv_conv_project runid=$runid source_id=$source_id\
