@@ -30,7 +30,7 @@ cdo mulc,1e+2 tmp1 tmp2
 ncwa -O -a z tmp2 tmp3
 
 # Rename t to time_counter, and tmask to areacello
-ncrename -d t,time_counter -v tmask,areacello tmp3 ${pfx}_${out}
+ncrename -d .t,time_counter -v tmask,areacello tmp3 ${pfx}_${out}
 chmod ug+w ${pfx}_${out}
 
 # Select nav_lon & nav_lat
