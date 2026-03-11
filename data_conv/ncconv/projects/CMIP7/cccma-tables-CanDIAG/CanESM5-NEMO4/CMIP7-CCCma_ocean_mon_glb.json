@@ -1935,7 +1935,7 @@
     "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added by NL directly from XIOS."
+    "CCCma comment": "1. Added by NL directly from XIOS. 2. Coded by GS as potential temperature in NEMO's diaar5.F90."
   },
   "tos_tavg-u-hm-sea": {
     "CMIP7 Compound Name": "ocean.tos.tavg-u-hm-sea.mon.GLB",
