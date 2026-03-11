@@ -184,7 +184,7 @@
     "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": " ",
     "CCCma units": " kg m-2 s-1 ",
-    "CCCma hist file": "1m_grid_t_ar6",
+    "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY."
