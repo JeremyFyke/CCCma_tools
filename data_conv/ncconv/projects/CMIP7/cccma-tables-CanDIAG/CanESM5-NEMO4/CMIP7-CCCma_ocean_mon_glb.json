@@ -1438,7 +1438,7 @@
     "CCCma diag file": "1m_scalar",
     "CCCma optional deck": " ",
     "CCCma units": 0.001,
-    "CCCma hist file": "1m_scalar_ar6",
+    "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY. "
