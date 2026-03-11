@@ -221,11 +221,11 @@
     "CCCma TS var name": "hfbasin",
     "CCCma diag file": "1m_diaptr",
     "CCCma optional deck": " ",
-    "CCCma units": " pw ",
+    "CCCma units": " W ",
     "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS (TODO convert the units)."
+    "CCCma comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS."
   },
   "hfbasinpadv_tavg-u-hyb-sea": {
     "CMIP7 Compound Name": "ocean.hfbasinpadv.tavg-u-hyb-sea.mon.GLB",
@@ -259,11 +259,11 @@
     "CCCma TS var name": "hfbasinpmadv",
     "CCCma diag file": "1m_diaptr",
     "CCCma optional deck": " ",
-    "CCCma units": " pw ",
+    "CCCma units": " W ",
     "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS (TODO convert the units)."
+    "CCCma comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS."
   },
   "hfbasinpmdiff_tavg-u-hyb-sea": {
     "CMIP7 Compound Name": "ocean.hfbasinpmdiff.tavg-u-hyb-sea.mon.GLB",
@@ -278,11 +278,11 @@
     "CCCma TS var name": "hfbasinpmdiff",
     "CCCma diag file": "1m_diaptr",
     "CCCma optional deck": " ",
-    "CCCma units": " pw ",
+    "CCCma units": " W ",
     "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS (TODO convert the units)."
+    "CCCma comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS."
   },
   "hfbasinpsmadv_tavg-u-hyb-sea": {
     "CMIP7 Compound Name": "ocean.hfbasinpsmadv.tavg-u-hyb-sea.mon.GLB",
@@ -582,11 +582,11 @@
     "CCCma TS var name": "htovgyre",
     "CCCma diag file": "1m_diaptr",
     "CCCma optional deck": " ",
-    "CCCma units": " pw ",
+    "CCCma units": " W ",
     "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS (TODO convert the units)."
+    "CCCma comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS."
   },
   "htovovrt_tavg-u-hyb-sea": {
     "CMIP7 Compound Name": "ocean.htovovrt.tavg-u-hyb-sea.mon.GLB",
@@ -601,7 +601,7 @@
     "CCCma TS var name": " htovovrt",
     "CCCma diag file": "1m_diaptr",
     "CCCma optional deck": " ",
-    "CCCma units": " pw ",
+    "CCCma units": " W ",
     "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
@@ -826,14 +826,14 @@
     "units": "kg s-1",
     "dimensions": "latitude olevel basin time",
     "cell_measures": "",
-    "CCCma TS var name": "zomsfatl zomsfipc zomsfglo ",
-    "CCCma diag file": "1m_diaptr",
-    "CCCma optional deck": "compute_msftmz.py",
-    "CCCma units": "Sv",
-    "CCCma hist file": "1m_diaptr",
+    "CCCma TS var name": "",
+    "CCCma diag file": "",
+    "CCCma optional deck": "",
+    "CCCma units": "",
+    "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Code is revised by DY to add an option to integrate from bottom to surface based on the document, and to eliminate zonal mean fields in order to reduce the file sizes (set ln_diaptr = .true., ln_diaznl = .false., ln_subbas = .true., ln_ptrcomp = .true., nn_fwri = 24). Also time mean from 1d to 1m is already done in the offilne computation script written by DY. 2. Post-processing: (1) unit conversion (1035 * 1e+6 for LIM; 1026 * 1e+6 for CICE)."
+    "CCCma comment": "1. Removed by GJS; we provide msftyz."
   },
   "msftm_tavg-rho-hyb-sea": {
     "CMIP7 Compound Name": "ocean.msftm.tavg-rho-hyb-sea.mon.GLB",
@@ -864,14 +864,14 @@
     "units": "kg s-1",
     "dimensions": "latitude olevel basin time",
     "cell_measures": "",
-    "CCCma TS var name": "zomsfeiv",
-    "CCCma diag file": "1m_diaptr",
-    "CCCma optional deck": "expand_basin_convert_msftmzmpa.py",
-    "CCCma units": "Sv",
-    "CCCma hist file": "1m_diaptr",
+    "CCCma TS var name": "",
+    "CCCma diag file": "",
+    "CCCma optional deck": "",
+    "CCCma units": "",
+    "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Code is revised by DY to add an option to integrate from bottom to surface, and to eliminate zonal mean fields (set ln_diaptr = .true., ln_diaznl = .false., ln_subbas = .true., ln_ptrcomp = .true., nn_fwri = 24). 2. Post-processing: (1) unit conversion (1035 * 1e+6 for LIM; 1026 * 1e+6 for CICE). "
+    "CCCma comment": ""
   },
   "msftmmpa_tavg-rho-hyb-sea": {
     "CMIP7 Compound Name": "ocean.msftmmpa.tavg-rho-hyb-sea.mon.GLB",
@@ -924,11 +924,11 @@
     "CCCma TS var name": "msftyz",
     "CCCma diag file": "1m_diaptr",
     "CCCma optional deck": "",
-    "CCCma units": "Sv",
+    "CCCma units": "kg s-1",
     "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1.Added by NL, part of the fields defined in XIOS (TODO, convert the units and validate)."
+    "CCCma comment": "1.Added by NL, part of the fields defined in XIOS (TODO, validate)."
   },
   "msfty_tavg-rho-ht-sea": {
     "CMIP7 Compound Name": "ocean.msfty.tavg-rho-ht-sea.mon.GLB",
@@ -1377,11 +1377,11 @@
     "units": "kg s-1",
     "dimensions": "latitude basin time",
     "cell_measures": "",
-    "CCCma TS var name": "",
-    "CCCma diag file": "",
+    "CCCma TS var name": "sltbasin",
+    "CCCma diag file": "1m_diaptr",
     "CCCma optional deck": "",
-    "CCCma units": "",
-    "CCCma hist file": "",
+    "CCCma units": " kg/s ",
+    "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": ""
@@ -1399,11 +1399,11 @@
     "CCCma TS var name": " sltovgyre",
     "CCCma diag file": "1m_diaptr",
     "CCCma optional deck": " ",
-    "CCCma units": "Giga g/s",
+    "CCCma units": "kg/s",
     "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS (TODO convert the units)."
+    "CCCma comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS."
   },
   "sltovovrt_tavg-u-hyb-sea": {
     "CMIP7 Compound Name": "ocean.sltovovrt.tavg-u-hyb-sea.mon.GLB",
@@ -1418,11 +1418,11 @@
     "CCCma TS var name": "sltovovrt",
     "CCCma diag file": "1m_diaptr",
     "CCCma optional deck": " ",
-    "CCCma units": " Giga g/s",
+    "CCCma units": "kg/s",
     "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1.Added by NL, part of the fields defined in XIOS (TODO, convert the units and validate)."
+    "CCCma comment": "1.Added by NL, part of the fields defined in XIOS."
   },
   "so_tavg-ol-hm-sea": {
     "CMIP7 Compound Name": "ocean.so.tavg-ol-hm-sea.mon.GLB",
