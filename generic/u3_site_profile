@@ -11,6 +11,16 @@ load_cccma_env ()
 }
 
 
+format_imsi_venv_paths() {
+        while IFS= read -r path; do
+            base=${path##*/}             # pyenv_*_v*_yyyy-mm-dd
+            vpart=${base#pyenv_*imsi_}   # v*_yyyy-mm-dd
+            vpart=${vpart%%_*}           # v*
+            vpart=${vpart#v}             # 0.1.2
+            printf '%-12s %s\n' "$vpart" "$path"
+        done
+}
+
 list_imsi_venvs()
 {
     local version=""
@@ -54,16 +64,20 @@ EOF
     if [[ -n "$version" ]]; then
         # specific
         VENV_PATTERN="pyenv_*imsi_v${version}*_[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]"
+        format_cmd=cat
     else
         # all versions
         VENV_PATTERN="pyenv_*imsi_v*_[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]"
+        format_cmd=format_imsi_venv_paths
     fi
 
     if [[ "$all_flag" == true ]]; then
-        find $IMSI_VENV_PATH -maxdepth 1 -type d -name $VENV_PATTERN | sort
+        find $IMSI_VENV_PATH -maxdepth 1 -type d -name $VENV_PATTERN \
+            -print | $format_cmd | sort
     else
         find $IMSI_VENV_PATH -maxdepth 1 -type d -name $VENV_PATTERN \
-            ! -name "*dev*" ! -name "*rc*" | sort
+            ! -name "*dev*" ! -name "*rc*" \
+            -print | $format_cmd | sort
     fi
 }
 
