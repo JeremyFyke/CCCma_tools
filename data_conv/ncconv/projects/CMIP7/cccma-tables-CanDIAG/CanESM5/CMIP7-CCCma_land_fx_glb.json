@@ -49,7 +49,7 @@
     "cell_measures": "area: areacella",
     "CCCma TS var name": "DATA_DESCRIPTION",
     "CCCma diag file": "gp",
-    "CCCma optional deck": "soilthick",
+    "CCCma optional deck": "soildepth",
     "CCCma units": "",
     "CCCma hist file": "",
     "CCCma hist var names": "",
