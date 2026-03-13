@@ -81,11 +81,11 @@ EOF
     fi
 }
 
-
+# convenience / original method
 load_imsi_latest ()
 {
-    echo "source $IMSI_VENV_PATH_LATEST/bin/activate";
-    source $IMSI_VENV_PATH_LATEST/bin/activate
+    echo "source $IMSI_VENV_PATH/latest/bin/activate";
+    source $IMSI_VENV_PATH/latest/bin/activate
 }
 
 
