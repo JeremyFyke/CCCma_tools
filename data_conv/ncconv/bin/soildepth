@@ -24,7 +24,7 @@ fi
 
 
 ### select dzg and porg from data_description
-echo "C*SELECT.  STEP         0 999999999    1         1   $no_of_layers NAME  DZG PORG" | ccc select desc dzg porg
+echo "C*SELECT.  STEP         0 999999999    1         1   $use_no_of_layers NAME  DZG PORG" | ccc select desc dzg porg
 echo "BINS         $use_no_of_layers" | ccc bins dzg dzgbin
 echo "XLIN              $use_no_of_layers" | ccc xlin dzgbin dzgsum
 
