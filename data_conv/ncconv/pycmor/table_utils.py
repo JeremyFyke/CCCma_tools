@@ -1476,10 +1476,7 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
             parent_expID    = expdict[parent_runid]['Experiment ID']
             parent_actvID   = expdict[parent_runid]['Activity ID']
             parent_varlbl   = expdict[parent_runid]['Variant Label']
-            updated_user_tab['parent_source_id']     = parent_srcID
-            updated_user_tab['parent_experiment_id'] = parent_expID
-            updated_user_tab['parent_activity_id']   = parent_actvID
-            updated_user_tab['parent_variant_label'] = parent_varlbl
+            exptbl_brncht_prnt = runid_dat['Branch Time in Parent']
         except KeyError:
             if production:
                 exp_text  = "Could not find the parent runid ---> {} <--- ".format(parent_runid)
@@ -1490,10 +1487,28 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
             err_log += "Parent runid {} not found in {}\n".format(parent_runid,exptable)
             err_log += "Failed to set 'parent_experiment_id' and 'parent_variant_label' in user table\n"
             err_log += "*********************************\n\n"
+            print(err_log)
+            # put current runid info as placeholders
+            parent_srcID    = expdict[runid]['Source ID']
+            parent_expID    = expdict[runid]['Experiment ID']
+            parent_actvID   = expdict[runid]['Activity ID']
+            parent_varlbl   = expdict[runid]['Variant Label']
+            exptbl_brncht_prnt = runid_dat['Branch Time in Parent']
+    else: # case when parent_runid == 'none'
+        parent_runid    = "no parent"
+        parent_srcID    = expdict[runid]['Source ID']
+        parent_expID    = "no parent"
+        parent_actvID   = "no parent"
+        parent_varlbl   = expdict[runid]['Variant Label']
+        exptbl_brncht_prnt = "0001:01:01:00"
+
+    updated_user_tab['parent_source_id']     = parent_srcID
+    updated_user_tab['parent_experiment_id'] = parent_expID
+    updated_user_tab['parent_activity_id']   = parent_actvID
+    updated_user_tab['parent_variant_label'] = parent_varlbl
 
     # set branch time information
     #   -- get experiment table info
-    exptbl_brncht_prnt = runid_dat['Branch Time in Parent']
     exptbl_brncht_chld = runid_dat['Branch Time in Child']
 
     #   -- convert to floats (consistent units/calendar in static user table)
