@@ -102,6 +102,8 @@ function get_tables(){
     mkdir -p ${dest_dir}/projects/${conv_project}
 
     cp -r ${src_dir}/* ${dest_dir}/projects/${conv_project}
+    conv_cmor_table_dir=${dest_dir}/projects/${conv_project}/cmor-tables
+    conv_main_cv_file=$conv_cmor_table_dir/${conv_project}_CV.json
 }
 
 function add_to_tables(){
@@ -116,13 +118,11 @@ function add_to_tables(){
     #
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     file_prefix="cccma_" # currently we assume this static prefix.. but this could be mod'd in the future
-    conv_cmor_table_dir=${dest_dir}/projects/${conv_project}/cmor-tables
     if [[ "$add_diag_pipeline" == "1" ]]; then
         conv_variable_table_dir=${dest_dir}/projects/${conv_project}/cccma-tables-${diag_pipeline}
     else
         conv_variable_table_dir=${dest_dir}/projects/${conv_project}/cccma-tables
     fi 
-    conv_main_cv_file=$conv_cmor_table_dir/${conv_project}_CV.json
 
     if [[ ! -d "${path2extra_json_files}" ]]; then
         >&2 echo "$path2extra_json_files doesnt exist!"
