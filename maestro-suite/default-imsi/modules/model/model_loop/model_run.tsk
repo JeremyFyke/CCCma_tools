@@ -10,135 +10,256 @@ if [[ -f "$SEQ_EXP_HOME/sequencing/status/${SEQ_DATE}/canesm/postproc.abort.stop
     bail 'postproc FAILED, stopping the model_run loop to prevent piling up model files. Solve the problem in postproc before re-launching this job'
 fi
 #
-source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
-
-with_venv "$IMSI_VENV" imsi log-state -m "$(basename "${BASH_SOURCE[0]}") : start=${job_start_date} stop=${job_stop_date}" -p ${WRK_DIR}
 
 #~~~~~~~~~~~~~~~~~~
 # setup directories
 #~~~~~~~~~~~~~~~~~~
-tmp_rundir=$(pwd)/..    # above the "work" directory created by maestro
-local_bin_dir=${tmp_rundir}/bin
-tmp_workspace=${tmp_rundir}/work
-mkdir $local_bin_dir
-cd $tmp_workspace
+job_rundir=$(pwd)/..                 #${TASK_BASEDIR}
+job_workspace=$(pwd)                 #${TASK_WORK}
+job_input_dir=${job_rundir}/input    #${TASK_INPUT}
+job_output_dir=${job_rundir}/output  #${TASK_OUTPUT}
+mkdir -p ${job_input_dir} ${job_output_dir}   # This is of course done automatically in maestro
+
 # make sure RUNPATH is created
 mkdir -p $RUNPATH
 
-#~~~~~~~~~~~~~~~~~~~
-# Internal Looping
-#~~~~~~~~~~~~~~~~~~~
-inner_loop_count=$(( number_of_model_internal_chunks / number_of_model_chunks ))
-for index in $(seq 1 $inner_loop_count); do
-    with_venv "$IMSI_VENV" imsi chunk-manager create-time-env-file from-index --start-time=$job_start_date --stop-time=$job_stop_date \
-                      --chunk-size=$model_internal_chunk_size --loop-index=$index --prefix="inner_loop" --output-file="inner_loop_time_params"
-    source inner_loop_time_params
-    
-    echo "Processing inner loop: $inner_loop_start_date to $inner_loop_stop_date"
-    
-    # set time params needed for accessing files. Consider replacing with consistent
-    # timers (e.g. inner_loop_start). Interface like this maybe should be defined in
-    # shell parameters.
-    year=${inner_loop_start_YYYY} 
+# Sourcing this file will populate variables relying on "inner loop" timers, set directly above
+# Notably $model and $model_rs
+source ${WRK_DIR}/config/shell_parameters
 
-    # Sourcing this file will populate variables relying on "inner loop" timers, set directly above
-    # Notably $model and $model_rs 
-    source ${WRK_DIR}/config/shell_parameters
+# set time params needed for updating the component model namelist settings;
+### Use logic for internal chunking in days, if present in the configuration system
+if [[ -n "${model_internal_chunk_days}" ]] ; then
+   nbclone=$(printf "%d" $((10#${model_run})))
+   days_completed0=$((${nbclone}*${model_internal_chunk_days}))
+   start_date_yyyymmdd=$(echo $job_start_date | cut -c1-10)
+   if (( days_completed0 > 0 )) ; then
+      job_segment_start_date=$(increment_day ${start_date_yyyymmdd} ${days_completed0})
+   else
+      job_segment_start_date=${start_date_yyyymmdd}
+   fi
+   days_completed1=$(( ${days_completed0} + ${model_internal_chunk_days} - 1 ))
+   job_segment_stop_date=$(increment_day ${start_date_yyyymmdd} ${days_completed1})
+   stop_date_yyyymmdd=$(echo $job_stop_date | cut -c1-10)
+   date_check=$(date_precedes ${job_segment_stop_date} ${stop_date_yyyymmdd})
+   if [ "${date_check}" != true ] ; then
+      job_segment_stop_date=${stop_date_yyyymmdd}
+   fi
+elif [[ -n "${MODEL_INTERNAL_CHUNK_SIZE_MONTHS}" ]] ; then
+   nbclone=$(printf "%d" $((10#${model_run})))
+   months_completed=$((${nbclone}*${MODEL_INTERNAL_CHUNK_SIZE_MONTHS}))
+   start_date_yyyymmdd=$(echo $job_start_date | cut -c1-10)
+   if (( nbclone > 0 )) ; then
+      job_segment_start_date=$(calc_chunk_stop_date ${start_date_yyyymmdd} ${months_completed})
+      job_segment_start_date=$(increment_day ${job_segment_start_date} 1)
+   else
+      job_segment_start_date=${start_date_yyyymmdd}
+   fi
+   job_segment_stop_date=$(calc_chunk_stop_date ${job_segment_start_date} ${MODEL_INTERNAL_CHUNK_SIZE_MONTHS})
+   stop_date_yyyymmdd=$(echo $job_stop_date | cut -c1-10)
+   date_check=$(date_precedes ${job_segment_stop_date} ${stop_date_yyyymmdd})
+   if [ "${date_check}" != true ] ; then
+      job_segment_stop_date=${stop_date_yyyymmdd}
+   fi
+else
+   echo "Exiting!!! No internal chunking mechanism specified"
+   exit 1
+fi
 
-      # remove execution specific files (for internal chunking)
-      rm -f * # ocean.output* ${RANK_OUTPUT_PRFX}.* time.step*
+with_venv "$IMSI_VENV" imsi log-state -m "$(basename "${BASH_SOURCE[0]}") : start=${job_segment_start_date} stop=${job_segment_stop_date}" -p ${WRK_DIR}
 
-    # NB even though this is being called inside the internal loop, there is a danger if
-    # the internal loop >12m. In this case, the model run will span multiple years, but
-    # only the input files for the first year will be obtained (due to getting split files).
-    # So currently, while a submission can be run for >12m, each execution should be <=12m.
-    # It is possible to add logic to relax this, ala, for year in inner_loop_start_year:inner_loop_stop_year.
-    # Note, the assumption is not different from the config-canesm system. Indeed, the solution here
-    # is far more robust, because the config-canesm system obtains files even outside the inner loop.
-    # that makes very hard assumptions that were not advertised!
-    source ${WRK_DIR}/config/imsi_get_input_files.sh
+# remove execution specific files (for internal chunking)
+rm -f ocean.output* rank.* canam_stdout_stderr
 
-    # Do model specific preludes 
-    total_mpi_tasks=0
-    if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "AMIP" ]; then
-      source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_canam_imsi.sh
-      total_mpi_tasks=$(( total_mpi_tasks + CanAM_MPIPROCS ))
+total_mpi_tasks=0
+if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "AMIP" ]; then
+  #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  # Set GEM Specific environment
+  gem_input_dir=${job_input_dir}
+  gem_output_dir=${job_output_dir}
+  prep_config_dir=${job_input_dir}/cfg_0000
+  if (( nbclone == 0 )) ; then
+     mkdir -p ${job_workspace}/cfg_0000
+     ln -sf ${PREP_BASEDIR}/atm ${job_input_dir}/cfg_0000
+     ln -sf ${PREP_BASEDIR}/atm/model_settings.nml ${job_workspace}/cfg_0000/model_settings.nml
+     ln -sf ${PREP_BASEDIR}/atm/output_settings ${job_workspace}/cfg_0000/output_settings
+  fi
+
+  Fcst_rstrt_S="$(days_between ${start_date_yyyymmdd} ${job_segment_stop_date})d"
+  mod_nl ${job_workspace}/cfg_0000/model_settings.nml _char_Fcst_rstrt_S
+  ln -sf ${WRK_DIR}/bin/${CanAM_EXEC} ./${CanAM_EXEC}
+  #  NOTE: it seems this needs to be unset when editfst (maybe other fst utils?) is ran, else
+  #      it affects the behaviour of those tools - it seems other tools also used CCARD_ARGS if it
+  #      is present in the environment.
+  export CCARD_ARGS="-dom_start 0 -dom_end 0 -dom_last 0 -npex $GEM_NPEX -npey $GEM_NPEY -ngrids $GEM_NGRIDS -smtdyn 0 -smtphy 0 -along_Y .true. -input $gem_input_dir -output $gem_output_dir"
+
+  total_mpi_tasks=$(( total_mpi_tasks + CanAM_MPIPROCS ))
+fi
+
+if [ "${model_config}" = "ESM" ] || ([ "${model_config}" = "AMIP" ] && (( USE_SAS == 1 ))); then
+    total_mpi_tasks=$(( total_mpi_tasks + CanCPL_MPIPROCS ))
+    if (( nbclone == 0 )) ; then
+       mv ${PREP_BASEDIR}/cpl/* ${job_workspace}/
+       ln -sf ${WRK_DIR}/bin/${CanCPL_EXEC} ./${CanCPL_EXEC}
     fi
 
-    if [ "${model_config}" = "ESM" ] || ([ "${model_config}" = "AMIP" ] && (( USE_SAS == 1 ))); then
-      source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_cpl_imsi.sh
-      total_mpi_tasks=$(( total_mpi_tasks + CanCPL_MPIPROCS ))
+    # update the coupler's counters
+    update_coupler_counters start_date=${job_segment_start_date} \
+                            stop_date=${job_segment_stop_date} \
+                            namelist_file=nl_coupler_par \
+                            runid=$RUNID
+fi
+
+if [ "${model_config}" = "ESM" ] || [[ "${model_config}" == "OMIP"* ]] || (( USE_SAS == 1 )); then
+    total_mpi_tasks=$(( total_mpi_tasks + CanNEMO_MPIPROCS ))
+    if (( nbclone == 0 )) ; then
+       mv ${PREP_BASEDIR}/ocn/* ${job_workspace}/
+       ln -sf ${WRK_DIR}/bin/${CanNEMO_EXEC} ./${CanNEMO_EXEC}
     fi
 
-    if [ "${model_config}" = "ESM" ] || [[ "${model_config}" == "OMIP"* ]] || (( USE_SAS == 1 )); then
-        source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_nemo_imsi.sh
-        nemo_end_step=$(get_namelist_var nn_itend namelist_cfg) # this is required by directory packing below to know the RS to use
-        total_mpi_tasks=$(( total_mpi_tasks + CanNEMO_MPIPROCS ))
-        if (( USE_SAS == 1 )); then
-          ln -s  namelist_cfg namelist_sas_cfg && ln -s namelist_ref namelist_sas_ref
-          ln -s time_sas.step time.step && ln -s sas.output ocean.output && ln -s timing_sas.output timing.output 
-        fi
+    #~~~~~~~~~~~~~~~~~
+    # Update  nemo's counters
+    #~~~~~~~~~~~~~~~~~
+    # get nemo timestep info
+    #NOTE: we strip the trailing decimal place as its assumed this is
+    #      in integer seconds. If this is not true, this will need to be revisited
+    nemo_timestep=$( get_namelist_var rn_Dt namelist_cfg | sed 's/\.$//' )
+    # counters
+    update_nemo_counters start_date=${job_segment_start_date} \
+                         stop_date=${job_segment_stop_date} \
+                         nemo_timestep=$nemo_timestep \
+                         namelist_file=namelist_cfg \
+                         ref_date=${run_start_date%%T*}
+
+    if (( USE_SAS == 1 )); then
+      ln -sf  namelist_cfg namelist_sas_cfg && ln -sf namelist_ref namelist_sas_ref
+      ln -sf time_sas.step time.step && ln -sf sas.output ocean.output && ln -sf timing_sas.output timing.output
     fi
 
-    # Create output files into which stdout/err will be written
-    # This is necessary to have them respect umask permissions. If the scheduler/mpirun creates them
-    # they will be read only by the user (problem for debugging support)
-    for i in $(seq 1 $total_mpi_tasks); do
-        rank=$((i - 1))
-        touch rank.${rank}.oe # this name is a convention, not really necessary to configure
-        chmod +r rank.${rank}.oe
-    done
-
-    # Run the model
-    # Model run script generated within imsi is executed
-    ${WRK_DIR}/config/imsi-model-run.sh && model_status=$? || model_status=$?
-    printf "Model run completed!\n\t model_status=$model_status\n"
-
-    #  ------------------------------- Concatenate the stdout/stderr file for the ATM component
-    if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "AMIP" ]; then
-       touch canam_stdout_stderr
-       # preserve the rank.0.oe file for CI/CD check
-       cp rank.0.oe saved_rank.0.oe
-       for ii in $(seq 1 ${CanAM_MPIPROCS}); do
-           rank=$((ii - 1))
-           echo "========== CanAM mpi rank ${rank} =============" >> canam_stdout_stderr
-           rank_id=$(printf "mpi rank %4s:" $rank)
-           sed -e "s/^/$rank_id/" rank.${rank}.oe >> canam_stdout_stderr
-           rm -f rank.${rank}.oe
-       done
-       cat canam_stdout_stderr
-       mv saved_rank.0.oe rank.0.oe
+    if (( nbclone > 0 )) ; then
+       # apply to namelists so nemo picks up the right restart files
+       nemo_rstrt_step=$(get_namelist_var nn_it000 namelist_cfg) # Internal restart step
+       nemo_rstrt_step=$(( nemo_rstrt_step - 1 ))
+       ln_rstart=.true.
+       ln_rsttr=.true.
+       nn_istate=0
+       cn_ocerst_in=${runid}_$(printf "%08d" ${nemo_rstrt_step})_restart
+       cn_icerst_in=${runid}_$(printf "%08d" ${nemo_rstrt_step})_restart_ice
+       mod_nl namelist_cfg ln_rstart nn_istate cn_ocerst_in
+       mod_nl namelist_ice_cfg cn_icerst_in
+       if [ -e namelist_top_cfg ]; then
+           cn_trcrst_in=${runid}_$(printf "%08d" ${nemo_rstrt_step})_restart_trc
+           mod_nl namelist_top_cfg ln_rsttr cn_trcrst_in
+       fi
     fi
+fi
 
-    #  ------------------------------- Exit if model is aborted
-    if (( model_status != 0 )) ; then
-      bail_message="The model exited with a non-zero exit status!"
-      bail_message+=" See rank specific files and ocean.output (if running NEMO) at $(pwd)!"
-      bail "$bail_message"
-    fi
+# Create output files into which stdout/err will be written
+# This is necessary to have them respect umask permissions. If the scheduler/mpirun creates them
+# they will be read only by the user (problem for debugging support)
+for i in $(seq 1 $total_mpi_tasks); do
+    rank=$((i - 1))
+    touch rank.${rank}.oe # this name is a convention, not really necessary to configure
+    chmod +r rank.${rank}.oe
+done
 
-    # If model completed as expected then do postlude wrap up
-    if (( ${model_status} == 0 )) ; then            
-        if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "AMIP" ]; then
-          source ${CANESM_SRC_ROOT}/imsi-config/lib/post_canam_imsi.sh
-        fi
+# Run the model
+# Model run script generated within imsi is executed
+${WRK_DIR}/config/imsi-model-run.sh && model_status=$? || model_status=$?
+printf "Model run completed!\n\t model_status=$model_status\n"
 
-        if [ "${model_config}" = "ESM" ] || ([ "${model_config}" = "AMIP" ] && (( USE_SAS == 1 ))); then
-          source ${CANESM_SRC_ROOT}/imsi-config/lib/post_cpl_imsi.sh
-        fi
-        
-        if [ "${model_config}" = "ESM" ] || [[ "${model_config}" == "OMIP"* ]] || (( USE_SAS == 1 )); then
-            source ${CANESM_SRC_ROOT}/imsi-config/lib/post_nemo_imsi.sh
-        fi
+#  ------------------------------- Concatenate the stdout/stderr file for the ATM component
+if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "AMIP" ]; then
+   touch canam_stdout_stderr
+   # preserve the rank.0.oe file for CI/CD check
+   cp rank.0.oe saved_rank.0.oe
+   for ii in $(seq 1 ${CanAM_MPIPROCS}); do
+       rank=$((ii - 1))
+       echo "========== CanAM mpi rank ${rank} =============" >> canam_stdout_stderr
+       rank_id=$(printf "mpi rank %4s:" $rank)
+       sed -e "s/^/$rank_id/" rank.${rank}.oe >> canam_stdout_stderr
+       rm -f rank.${rank}.oe
+   done
+   cat canam_stdout_stderr
+   mv saved_rank.0.oe rank.0.oe
+fi
 
-        # output the shell environment, to be saved
-        env > ${model_rs}env                # This we have to do here.
+#  ------------------------------- Exit if model is aborted
+if (( model_status != 0 )) ; then
+  bail_message="The model exited with a non-zero exit status!"
+  bail_message+=" See rank specific files and ocean.output (if running NEMO) at $(pwd)!"
+  bail "$bail_message"
+fi
 
-        # Put the output files into defined directories and save them
-        source ${WRK_DIR}/config/imsi_directory_packing.sh
-        export RUNPATH=${RUNPATH}/${year}
-        mkdir -p ${RUNPATH}
-        source ${WRK_DIR}/config/imsi_save_output_files.sh
-    fi
-done #END OF INTERNAL LOOP
+# # Deal with the coupler's restarts
+if [ "${model_config}" = "ESM" ] || ([ "${model_config}" = "AMIP" ] && (( USE_SAS == 1 ))); then
+  source ${CANESM_SRC_ROOT}/imsi-config/lib/post_cpl_imsi.sh
+fi
+
+# Check model run status
+if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "AMIP" ]; then
+   agcm_status_file=./status_MOD.dot
+   nb_abort=0
+   nb_restart=0
+   nb_end=0
+
+   stat_file=${job_output_dir}/cfg_0000/${agcm_status_file}
+   if [ -s ${stat_file} ] ; then
+      . ${stat_file}
+      if [ "$_status" = "ABORT" ] ; then ((nb_abort=nb_abort+1))    ; fi
+      if [ "$_status" = "RS"    ] ; then ((nb_restart=nb_restart+1)); fi
+      if [ "$_status" = "ED"    ] ; then ((nb_end=nb_end+1))        ; fi
+   else
+      _status="ABORT"
+      ((nb_abort=nb_abort+1))
+   fi
+elif [[ "${model_config}" == "OMIP"* ]] ; then
+#internal restart not supported for OMIP mode (yet)
+   _status="ED"
+fi
+action="end"
+
+#initiate internal restart or stop the model run as appropriate
+if [[ "$_status" == "ED" ]] ; then
+   # Force iteration status end with ^last tag
+   clone=${model_run}^last
+
+   source ${CANESM_SRC_ROOT}/imsi-config/lib/post_canesm.sh
+
+   #Submit the post model run's task
+   #if [[ ${SEQ_XFER} != "stop" ]] ; then
+   #   if [[ -n "${SEQ_CONTAINER_LOOP_ARGS}" ]]; then
+   #      args="${SEQ_CONTAINER_LOOP_ARGS}"
+   #   else
+   #      args=""
+   #   fi
+   #   ${SEQ_BIN}/maestro -n ${SEQ_CONTAINER}/post_model_run -s submit ${args} -f ${SEQ_XFER}
+   #fi
+elif [[ "$_status" == "RS" ]] ; then
+   # Restart for the next time-slice by creating a working directory linked
+   #  back to the first slice
+   if [[ ${SEQ_XFER} != "stop" ]] ; then
+      action="submit"
+   fi
+   # Must use 10# to indicate decimal (leading zeros mean octal) for the value of Runmod
+   clone=$(printf "%03d" $((${nbclone}+1)))
+
+   # Create linkback for working directory
+   model_workbase=${TASK_BASEDIR%${model_run}}
+   rm -fr ${model_workbase}${clone}
+   ln -s $(realpath ${model_workbase}000) ${model_workbase}${clone}
+
+else
+   echo "Unknown _status ${_status} retrieved"
+   exit 1
+fi
+
+# Launch next restart increment
+if [[ -n "${SEQ_CONTAINER_LOOP_ARGS}" ]]; then
+   args="${SEQ_CONTAINER_LOOP_ARGS},model_run=${clone}"
+else
+   args="-l model_run=${clone}"
+fi
+
+${SEQ_BIN}/maestro -n ${SEQ_CONTAINER}/model_run -s ${action} ${args}
 

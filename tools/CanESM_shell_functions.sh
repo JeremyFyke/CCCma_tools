@@ -82,26 +82,24 @@ function is_directory(){
 
 function date_precedes(){
     # check if the first input date (date1) precedes the second input date (date2)
-    #   where the return status is:
-    #        0 if date1  < date2 (meaning date1 DOES precede date2)
-    #       -1 if date1  > date2 (meaning date1 is after date2)
-    #       -2 if date1 == date2 
+    #   where the return data is:
+    #       true if date1  < date2 (meaning date1 DOES precede date2)
+    #      false if date1  > date2 (meaning date1 is after date2)
+    #      false if date1 == date2
     #
-    #   Additional error status:
-    #       -3 -> incorrect inputs
-    #       -4 -> function could not determine the answer (THIS SHOULDN'T HAPPEN)
 
     local date1 date1_array date1_year date1_month date1_day date1_dayofyear
     local date2 date2_array date2_year date2_month date2_day date2_dayofyear
+    local date1_precedes
     date1=$1
     date2=$2
     if [[ $# -ne 2 ]]; then
         >&2 echo "date_precedes: illegal number of input parameters"
-        return -3
+        return -1
     fi
     if ! [[ $date1 =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || ! [[ $date2 =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
         >&2 echo "date_precedes: input dates must be in YYYY-MM-DD format"
-        return -3
+        return -1
     fi
 
     # split dates
@@ -114,28 +112,29 @@ function date_precedes(){
     date2_month=$( strip_leading_zeros ${date2_array[1]} )
     date2_day=$( strip_leading_zeros ${date2_array[2]} )
 
+    date1_precedes=false
     if (( date1_year < date2_year )); then
         # date1 does precede date2
-        return 0
+        date1_precedes=true
     elif (( date1_year > date2_year )); then
         # date1 does NOT precede date2 
-        return -1
+        date1_precedes=false
     elif (( date1_year == date2_year )); then
         # need to check day of year
         date1_dayofyear=$(conv_month_day_to_day_of_year $date1_month $date1_day) 
         date2_dayofyear=$(conv_month_day_to_day_of_year $date2_month $date2_day)
         if (( date1_dayofyear < date2_dayofyear )); then
             # date1 does precede date2
-            return 0
+            date1_precedes=true
         elif (( date1_dayofyear > date2_dayofyear )); then
             # date1 does NOT precede date2 
-            return -1
+            date1_precedes=false
         elif (( date1_dayofyear == date2_dayofyear )); then
             # dates are equal
-            return -3
+            date1_precedes=false
         fi
     fi
-    return -4
+    echo $date1_precedes
 }
 
 function strip_leading_zeros(){
@@ -770,7 +769,7 @@ function increment_day(){
     local new_day_of_year new_month_day new_year
     local year_increment
     date_string=$1
-    day_increment=$2
+    day_increment=$( strip_leading_zeros $2 )
 
     # make sure arguments were provided
     if ! is_defined $date_string || ! is_defined $day_increment; then
@@ -779,7 +778,7 @@ function increment_day(){
 
     # make sure the right format of args were provided (YYYY-MM-DD for date_string and a negative/positive integer for 
     #   day_increment (where the first number can't be a 0)
-    if ! [[ $date_string =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || ! [[ $day_increment =~ ^[-+]?[1-9]+[0-9]?$ ]]; then
+    if ! [[ $date_string =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || ! [[ $day_increment =~ ^[-+]?[0-9]+$ ]]; then
         bail "the given date must be given in the following format YYYY-MM-DD and the day increment must be an integer without leading zeros!"    
     fi
 
@@ -1266,7 +1265,8 @@ function get_number_of_chunks(){
     if ! [[ $stop_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
         bail "stop_date must be given in YYYY-MM-DD"
     fi
-    ! date_precedes $start_date $stop_date && bail "stop_date must be after start_date!"
+    date_check=$(date_precedes $start_date $stop_date)
+    [[ "${date_check}" != true ]]  && bail "stop_date must be after start_date!"
 
     # split dates
     tmp_array=( ${start_date//-/ } )
