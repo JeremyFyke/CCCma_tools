@@ -1091,6 +1091,7 @@ function csf_mv_files_to_dir(){
     # This function moves all files matching a pattern ($1) into a directory ($2)
     # and if $3=verify, it will ensure that there is at least one
     # match.
+    set -ex
     if [ -z "$1" ]; then 
         echo "ERROR: no files provided to files_to_dir" ; 
         #exit 1 
@@ -1109,11 +1110,11 @@ function csf_mv_files_to_dir(){
     DOMV=1
     if ! [ -z "$3" ]; then
         if [ "$3" == "verify" ]; then
-            files=`ls -1 $file_pattern 2>/dev/null`
-            if [ -z $files ]; then
-                echo "ERROR: No files found matching $file_pattern in file_to_dir"
-                DOMV=0
-            fi
+           if ! compgen -G "$file_pattern" > /dev/null ; then
+              echo "WARNING, no file with pattern $file_pattern found in files_to_dir"
+              DOMV=0
+              return 0
+           fi
         else 
             echo "ERROR: invalid argurment $3 provided to files_to_dir" 
           #  exit 1
