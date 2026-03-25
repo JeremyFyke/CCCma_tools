@@ -32,19 +32,21 @@ source ${WRK_DIR}/config/shell_parameters
 if [[ -n "${model_internal_chunk_days}" ]] ; then
    nbclone=$(printf "%d" $((10#${model_run})))
    days_completed0=$((${nbclone}*${model_internal_chunk_days}))
-   start_date_yyyymmdd=$(echo $job_start_date | cut -c1-10)
-   if (( days_completed0 > 0 )) ; then
-      job_segment_start_date=$(increment_day ${start_date_yyyymmdd} ${days_completed0})
-   else
-      job_segment_start_date=${start_date_yyyymmdd}
-   fi
+   start_date_yyyymmdd=$(echo $job_start_date | cut -c1-10 | sed "s/-//g" )
+   segment_start_date=$(r.date ${start_date_yyyymmdd} +${days_completed0}D)
    days_completed1=$(( ${days_completed0} + ${model_internal_chunk_days} - 1 ))
-   job_segment_stop_date=$(increment_day ${start_date_yyyymmdd} ${days_completed1})
-   stop_date_yyyymmdd=$(echo $job_stop_date | cut -c1-10)
-   date_check=$(date_precedes ${job_segment_stop_date} ${stop_date_yyyymmdd})
-   if [ "${date_check}" != true ] ; then
-      job_segment_stop_date=${stop_date_yyyymmdd}
+   segment_stop_date=$(r.date ${start_date_yyyymmdd} +${days_completed1}D)
+   stop_date_yyyymmdd=$(echo $job_stop_date | cut -c1-10 | sed "s/-//g" )
+   date_check=$(r.date ${segment_stop_date} ${stop_date_yyyymmdd})
+   if (( date_check > 0 )) ; then
+      segment_stop_date=${stop_date_yyyymmdd}
    fi
+
+   job_segment_start_date=${segment_start_date:0:4}"-"${segment_start_date:4:2}"-"${segment_start_date:6:2}
+   job_segment_stop_date=${segment_stop_date:0:4}"-"${segment_stop_date:4:2}"-"${segment_stop_date:6:2}
+
+### Or, use logic for internal chunking in months, if present in the configuration system
+# NOTE: that this logic is limited to run start at the beginning (first day) of the month
 elif [[ -n "${MODEL_INTERNAL_CHUNK_SIZE_MONTHS}" ]] ; then
    nbclone=$(printf "%d" $((10#${model_run})))
    months_completed=$((${nbclone}*${MODEL_INTERNAL_CHUNK_SIZE_MONTHS}))
@@ -61,6 +63,8 @@ elif [[ -n "${MODEL_INTERNAL_CHUNK_SIZE_MONTHS}" ]] ; then
    if [ "${date_check}" != true ] ; then
       job_segment_stop_date=${stop_date_yyyymmdd}
    fi
+   segment_start_date=$(echo $job_segment_start_date | sed "s/-//g" )
+   segment_stop_date=$(echo $job_segment_stop_date | sed "s/-//g" )
 else
    echo "Exiting!!! No internal chunking mechanism specified"
    exit 1
@@ -85,7 +89,7 @@ if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "AMIP" ]; then
      ln -sf ${PREP_BASEDIR}/atm/output_settings ${job_workspace}/cfg_0000/output_settings
   fi
 
-  Fcst_rstrt_S="$(days_between ${start_date_yyyymmdd} ${job_segment_stop_date})d"
+  Fcst_rstrt_S="$(r.date ${segment_stop_date} ${start_date_yyyymmdd})H"
   mod_nl ${job_workspace}/cfg_0000/model_settings.nml _char_Fcst_rstrt_S
   ln -sf ${WRK_DIR}/bin/${CanAM_EXEC} ./${CanAM_EXEC}
   #  NOTE: it seems this needs to be unset when editfst (maybe other fst utils?) is ran, else
