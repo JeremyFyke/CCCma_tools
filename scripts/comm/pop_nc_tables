@@ -248,8 +248,8 @@ if [ $first_pass -eq 1 ]; then
             fi
         elif [ $is_db -eq 1 ]; then # make a link to the restart and grab experiments.txt when is_db
             ( ${SRC_PATH}/CCCma_tools/scripts/subproc/access exptab_rs $exptab && \
-            cp exptab_rs/experiments*.txt $ncconv_exptab ) 2>&1 >/dev/null  && exists_any=1 || exists_any=0
-            release exptab_rs
+            cp exptab_rs/experiments*.txt $ncconv_exptab ) >/dev/null 2>&1  && exists_any=1 || exists_any=0
+            rm -rf exptab_rs
         elif [ $is_arch -eq 1 ]; then # extract from archive and grab experiments.txt when is_arch
             (hpcarcname=$(hpcarchive -u $parent_archive_user -L -s -f $exptab -x -p $parent_archive_class | head -1 ) && \
                hpcarcname=${hpcarcname##* } && \
@@ -304,9 +304,14 @@ NEW_ENTRY=$(${NCCONV_DIR}/tools/create_experiment_entry runid=$runid run_start=$
 # If this is a CMIP run confirm that the parent_runid is ALSO in the table
 #-------------------------------------------------------------------------
 
-runids=$(awk '{print $2}' $ncconv_exptab)
-if [[ ncconv_exptab_strict_parent -eq 1 ]] && [[ "$parent_runid" != "none" ]]; then
-    [[ $runids =~ $parent_runid ]] || bail "ncconv_exptab_strict_parent==1: the parent runid MUST have an entry in the experiment table!"
+runids="$(awk '{print $2}' $ncconv_exptab)"
+
+if [[ "$parent_runid" != "none" ]] && [[ "$runids" != *$parent_runid* ]]; then
+   [[ ncconv_exptab_strict_parent -eq 1 ]] && bail "ncconv_exptab_strict_parent==1: the parent runid MUST have an entry in the experiment table!"
+   # built the parent_source_id in the ${soutce_id}-${runid} format
+   parent_source_id="${source_id/$runid/$parent_runid}"
+else # get the parent_source_id from the table
+    parent_source_id=$( grep -m 1 "^| *$parent_runid* |"  $ncconv_exptab | cut -d'|' -f4 | sed 's/^ *//; s/ *$//' )
 fi
 
 #----------------------------------------------------------------------------------------------
@@ -427,4 +432,5 @@ fi
 
 ${NCCONV_DIR}/tools/config_conversion_tables $flgs ncconv_dir=$NCCONV_DIR dest_dir=${WRK_DIR}/config/netcdf_conv\
                                                    conv_project=$ncconv_conv_project runid=$runid source_id=$source_id\
-                                                   exp_id=$experiment_id activity_id=$activity_id subexp_id=$subexperiment_id
+                                                   exp_id=$experiment_id activity_id=$activity_id subexp_id=$subexperiment_id\
+                                                   parent_source_id=$parent_source_id parent_runid=$parent_runid
