@@ -168,11 +168,13 @@ function set_model_variant_settings() {
 
 
 function config_agcm_canam_settings(){
+    local _canam_nl_file
     local gas_chem
     local radforce_trop_idx
 
+    _canam_nl_file=$1
     radforce_trop_idx=$trop_idx
-    mod_nl canam_settings    ap_uicefac \
+    mod_nl $_canam_nl_file   ap_uicefac \
                              ap_facaut \
                              ap_facacc \
                              ap_scale_scmbf \
@@ -191,7 +193,7 @@ function config_agcm_canam_settings(){
                              ap_gwd_gphil >> ${mod_nl_log_file} 2>&1
 
 
-    mod_nl canam_settings    ntld            \
+    mod_nl $_canam_nl_file   ntld            \
                              ntlk            \
                              ntwt            \
                              lndcvrmod       \
@@ -199,7 +201,7 @@ function config_agcm_canam_settings(){
                              ioztyp          \
                              ioxtyp >> ${mod_nl_log_file} 2>&1
 
-    mod_nl canam_settings isbeg           \
+    mod_nl $_canam_nl_file isbeg           \
                           israd           \
                           issp            \
                           isgg            \
@@ -241,7 +243,7 @@ function config_agcm_canam_settings(){
 
 # Set the runtime model options for changed settings in the verified runmodes
     gas_chem=$gaschem
-    mod_nl canam_settings use_gem         \
+    mod_nl $_canam_nl_file use_gem         \
                           with_solvar     \
                           gas_chem        \
                           lightning       \
@@ -273,7 +275,7 @@ function config_agcm_canam_settings(){
 
     # v5.2 release cycle developmental settings.
     # Note that some of the settings will be removed at the end of the v5.2 release development cycles.
-    mod_nl canam_settings cslm_mod        \
+    mod_nl $_canam_nl_file cslm_mod        \
                           reduced_lake_levels \
                           use_tke \
                           _char_scheme_deep_conv \
@@ -302,8 +304,10 @@ function config_agcm_canam_settings(){
 function config_agcm_classic_settings(){
 
     # Set the runtime options for changed settings in the CLASSIC runmodes.
+    local _classic_nl_file
 
-    mod_nl classic_settings dofire         \
+    _classic_nl_file=$1
+    mod_nl $_classic_nl_file dofire         \
                             _char_fracSnowParam  \
                             EcTResistancePart \
                             turbationON    \
@@ -334,7 +338,7 @@ function config_agcm_gem_settings(){
     #           but neither tools are great.
     #       - we only set params if they exist - defaults should be applied in the stored versions
     #           of the file
-    local _nl_file="gem_settings.nml"
+    local _nl_file
     local _isgg_hr
     local _isbeg_hr
     local _israd_hr
@@ -352,6 +356,7 @@ function config_agcm_gem_settings(){
     ! is_defined $isbeg && bail "isbeg must be defined!"
     ! is_defined $isgg  && bail "isgg must be defined!"
 
+    _nl_file=$1
     # calculate hourly frequencies
     _isbeg_hr=$(( isbeg / 3600 ))
     _isgg_hr=$(( isgg / 3600 ))
@@ -472,30 +477,32 @@ function get_and_config_agcm_namelists(){
         fi
     done
 
+    # configure output settings
+    if [[ "$namelists_to_extract" == *output_settings* ]]; then
+        config_agcm_output_settings
+        return 0
+    fi
+
     # configure namelists
     #   - Add more configuration functions if necessary, or we can programatically determine what config
     #     functions need to be called
-    if [[ "$namelists_to_extract" == *gem_settings.nml* ]]; then
-	config_agcm_gem_settings
-        rm -f model_settings.nml
-        if [[ $mam == ".true." ]] ; then
-          echo "Adding contents of L80_gem_settings to model_settings.nml"
-          cat L80_gem_settings.nml >> model_settings.nml
-        else
-          cat gem_settings.nml >> model_settings.nml
-        fi
-    fi
-    if [[ "$namelists_to_extract" == *canam_settings* ]]; then
-        config_agcm_canam_settings
-        cat canam_settings >> model_settings.nml
-    fi
-    if [[ "$namelists_to_extract" == *classic_settings* ]]; then
-        config_agcm_classic_settings
-        cat classic_settings >> model_settings.nml
-    fi
-    if [[ "$namelists_to_extract" == *output_settings* ]]; then
-        config_agcm_output_settings
-    fi
+    dest_file="model_settings.nml"
+    rm -f $dest_file
+    touch $dest_file
+    for nl_file in $namelists_to_extract; do
+       if [[ "$nl_file" == *gem_settings* ]]; then
+          config_agcm_gem_settings $nl_file
+          cat "$nl_file" >> "$dest_file"
+       fi
+       if [[ "$nl_file" == *canam_settings* ]]; then
+          config_agcm_canam_settings $nl_file
+          cat "$nl_file" >> "$dest_file"
+       fi
+       if [[ "$nl_file" == *classic_settings* ]]; then
+          config_agcm_classic_settings $nl_file
+          cat "$nl_file" >> "$dest_file"
+       fi
+    done
 }
 
 function config_nemo_namelist_pisces(){
@@ -888,6 +895,8 @@ function config_coupler_nl_coupler_par(){
     local env_runid
     local nlon_o
     local nlat_o
+    local nlon_a
+    local nlat_a
     local bulk_in_cpl
     local cpl_rs_abort_if_missing_field
     local specified_bc_file
@@ -943,6 +952,16 @@ function config_coupler_nl_coupler_par(){
                   { nlon_o=1440 ; nlat_o=1206 ; nlon_i=1440 ; nlat_i=1206 ; } ;;
     esac
 
+    # determine the AGCM dimensions
+    case $CanAM_CONFIG in
+          *YY100*)
+                  { nlon_a=303  ; nlat_a=115   ; } ;;
+          *YY050*)
+                  { nlon_a=593  ; nlat_a=217   ; } ;;
+          *YY025*)
+                  { nlon_a=1173 ; nlat_a=421   ; } ;;
+    esac
+
     # make the modifications
     mod_nl nl_coupler_par  cpl_rs_abort_if_missing_field \
                            zero_runoff_sent_to_ocean     \
@@ -969,6 +988,8 @@ function config_coupler_nl_coupler_par(){
                            cpl_use_initial_conditions    \
                            cpl_river_route               \
                            cpl_verbosity                 \
+                           nlon_a                        \
+                           nlat_a                        \
                            nlon_o                        \
                            nlat_o >> ${mod_nl_log_file} 2>&1
 }
