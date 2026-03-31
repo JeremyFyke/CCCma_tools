@@ -1122,7 +1122,11 @@ function csf_mv_files_to_dir(){
     fi
     if [ "$DOMV" == 1 ]; then
         mkdir -p $target_dir
-        mv $file_pattern $target_dir
+        files2mv=$(echo $file_pattern)
+        for file in $files2mv ; do
+           filep=$(realpath $file)
+           mv $filep $target_dir
+        done
     fi
 }
 function calc_chunk_start_date(){
