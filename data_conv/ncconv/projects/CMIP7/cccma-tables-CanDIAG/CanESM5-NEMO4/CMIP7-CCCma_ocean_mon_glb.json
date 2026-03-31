@@ -1206,7 +1206,7 @@
     "units": "mol m-3",
     "dimensions": "longitude latitude olevel time",
     "cell_measures": "area: areacello volume: volcello",
-    "CCCma TS var name": "SF6",
+    "CCCma TS var name": "sf6",
     "CCCma diag file": "1m_btrc_t",
     "CCCma optional deck": " ",
     "CCCma units": " ",
