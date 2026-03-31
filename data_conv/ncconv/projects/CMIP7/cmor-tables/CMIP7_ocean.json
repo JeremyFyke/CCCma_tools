@@ -1155,7 +1155,7 @@
             "cell_methods": "grid_longitude: sum where sea time: mean",
             "comment": "",
             "dimensions": [
-                "gridlatitude",
+                "latitude",
                 "olevel",
                 "basin",
                 "time"
@@ -1172,7 +1172,7 @@
             "cell_methods": "grid_longitude: sum where sea time: mean",
             "comment": "",
             "dimensions": [
-                "gridlatitude",
+                "latitude",
                 "rho",
                 "basin",
                 "time"
@@ -1189,7 +1189,7 @@
             "cell_methods": "grid_longitude: sum where sea time: mean",
             "comment": "",
             "dimensions": [
-                "gridlatitude",
+                "latitude",
                 "olevel",
                 "basin",
                 "time"
@@ -1206,7 +1206,7 @@
             "cell_methods": "grid_longitude: sum where sea time: mean",
             "comment": "",
             "dimensions": [
-                "gridlatitude",
+                "latitude",
                 "rho",
                 "basin",
                 "time"
