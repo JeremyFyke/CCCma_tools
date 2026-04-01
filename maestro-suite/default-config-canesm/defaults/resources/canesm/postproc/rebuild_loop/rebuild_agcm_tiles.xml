@@ -6,10 +6,11 @@
 
     <BATCH  
         machine="${FRONTEND}"
-        memory="32G"
+        memory="160G"
         queue="${FRONTEND_DEFAULT_Q}"
-        mpi="1"
+        mpi="0"
         wallclock="120"
+        cpu="80"
         soumet_args="-shell bash"
         />
 

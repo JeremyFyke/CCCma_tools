@@ -10,7 +10,6 @@ if (( with_nemo_time_series == 1 ));  then
     [ $with_rbld_nemo != 1 -o $merged1y != 1 ] &&  bail "The split_ocean_files needs the files to be re-tiled and merged. Put with_rbld_nemo = 1 and with_merge_1y_nemo = 1 in the configuration file"
 fi
 
-
 year=$(pad_integer ${job_stop_year} 4)
 mon=$(pad_integer ${job_stop_month} 2)
 if (( $with_merge_1y_nemo == 1 )); then  

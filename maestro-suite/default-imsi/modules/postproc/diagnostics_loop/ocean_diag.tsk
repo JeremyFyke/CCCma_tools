@@ -4,6 +4,7 @@ if (( $with_nemo_diag != 1 )) && ((  $with_nemo_bgc_diag != 1 )); then
     echo ocean_diag skipped
     return
 fi
+
 # safe guard, diag need the rebuild ocean tiles to work
 if (( with_nemo_diag == 1 || with_nemo_bgc_diag == 1 ));  then
     merged1y=$(( with_merge_1y_nemo==1 || POSTPROC_CHUNK_SIZE_MONTHS==12 )) 
@@ -35,7 +36,7 @@ fi
 #~~~~~~~~~~~~~~~~~~~~~~~~~
 # Run the BGC diagnositcs
 #~~~~~~~~~~~~~~~~~~~~~~~~~
-if (( with_nemo_bgc_diag == 1 )) && [[ "$nemo_carbon" == "on" ]]; then
+if (( with_nemo_bgc_diag == 1 )) && [[ "$nemo_carbon" == "on" ]]; then    
     tmp_bgc_diag_dir=tmp_nemo_bgc_diag_$$
     mkdir $tmp_bgc_diag_dir
     (   cd $tmp_bgc_diag_dir;                   \

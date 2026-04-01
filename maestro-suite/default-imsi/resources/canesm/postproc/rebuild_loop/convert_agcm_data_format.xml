@@ -1,0 +1,17 @@
+<NODE_RESOURCES>
+  <!-- See follow links for info: 
+       - https://wiki.cmc.ec.gc.ca/wiki/Maestro/sequencer#Batch_System_Resources
+       - https://portal.science.gc.ca/confluence/display/HPCSDOCS/ord_soumet+Usage
+   -->
+
+    <BATCH  
+        machine="${FRONTEND}"
+        memory="30G"
+        queue="${FRONTEND_DEFAULT_Q}"
+        mpi="0"
+        wallclock="120"
+        cpu="30"
+        soumet_args="-shell bash"
+        />
+
+</NODE_RESOURCES>
