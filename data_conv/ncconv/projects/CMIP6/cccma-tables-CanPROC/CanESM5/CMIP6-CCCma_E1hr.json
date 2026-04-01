@@ -1,0 +1,66 @@
+{
+  "pr": {
+    "CCCma TS var name": "pr",
+    "CCCma diag file": "1hr"
+  },
+  "prc": {
+    "CCCma TS var name": "prc",
+    "CCCma diag file": "1hr"
+  },
+  "psl": {
+    "CCCma TS var name": "psl",
+    "CCCma diag file": "1hrPt"
+  },
+  "rlut": {
+    "CCCma TS var name": "rlut",
+    "CCCma diag file": "1hrPt"
+  },
+  "ta": {
+    "CCCma TS var name": "ta",
+    "CCCma diag file": "1hrPt"
+  },
+  "ta27": {
+    "CCCma TS var name": "ta27",
+    "CCCma diag file": "1hrPt"
+  },
+  "tntr27": {
+    "CCCma TS var name": "tntr27",
+    "CCCma diag file": "1hrPt"
+  },
+  "ua": {
+    "CCCma TS var name": "ua",
+    "CCCma diag file": "1hrPt"
+  },
+  "ua27": {
+    "CCCma TS var name": "ua27",
+    "CCCma diag file": "1hrPt"
+  },
+  "utendnogw27": {
+    "CCCma TS var name": "utendnogw27",
+    "CCCma diag file": "1hrPt"
+  },
+  "va": {
+    "CCCma TS var name": "va",
+    "CCCma diag file": "1hrPt"
+  },
+  "va27": {
+    "CCCma TS var name": "va27",
+    "CCCma diag file": "1hrPt"
+  },
+  "vtendnogw27": {
+    "CCCma TS var name": "vtendnogw27",
+    "CCCma diag file": "1hrPt"
+  },
+  "wap": {
+    "CCCma TS var name": "wap",
+    "CCCma diag file": "1hrPt"
+  },
+  "wap27": {
+    "CCCma TS var name": "wap27",
+    "CCCma diag file": "1hrPt"
+  },
+  "zg27": {
+    "CCCma TS var name": "zg27",
+    "CCCma diag file": "1hrPt"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "epfy": {
+    "CCCma TS var name": "epfy",
+    "CCCma diag file": "mon"
+  },
+  "epfz": {
+    "CCCma TS var name": "epfz",
+    "CCCma diag file": "mon"
+  },
+  "jo2": {
+    "CCCma TS var name": "jo2",
+    "CCCma diag file": "mon"
+  },
+  "jo3": {
+    "CCCma TS var name": "jo3",
+    "CCCma diag file": "mon"
+  },
+  "oxloss": {
+    "CCCma TS var name": "oxloss",
+    "CCCma diag file": "mon"
+  },
+  "oxprod": {
+    "CCCma TS var name": "oxprod",
+    "CCCma diag file": "mon"
+  },
+  "sltbasin": {
+    "CCCma TS var name": "sltbasin",
+    "CCCma diag file": "mon"
+  },
+  "tntc": {
+    "CCCma TS var name": "tntc",
+    "CCCma diag file": "mon"
+  },
+  "tntmp": {
+    "CCCma TS var name": "tntmp",
+    "CCCma diag file": "mon"
+  },
+  "tntnogw": {
+    "CCCma TS var name": "tntnogw",
+    "CCCma diag file": "mon"
+  },
+  "tntogw": {
+    "CCCma TS var name": "tntogw",
+    "CCCma diag file": "mon"
+  },
+  "tntrl": {
+    "CCCma TS var name": "tntrl",
+    "CCCma diag file": "mon"
+  },
+  "tntrlcs": {
+    "CCCma TS var name": "tntrlcs",
+    "CCCma diag file": "mon"
+  },
+  "tntrs": {
+    "CCCma TS var name": "tntrs",
+    "CCCma diag file": "mon"
+  },
+  "tntrscs": {
+    "CCCma TS var name": "tntrscs",
+    "CCCma diag file": "mon"
+  },
+  "tntscp": {
+    "CCCma TS var name": "tntscp",
+    "CCCma diag file": "mon"
+  },
+  "utendepfd": {
+    "CCCma TS var name": "utendepfd",
+    "CCCma diag file": "mon"
+  },
+  "utendnogw": {
+    "CCCma TS var name": "utendnogw",
+    "CCCma diag file": "mon"
+  },
+  "vmrox": {
+    "CCCma TS var name": "vmrox",
+    "CCCma diag file": "mon"
+  },
+  "vtem": {
+    "CCCma TS var name": "vtem",
+    "CCCma diag file": "mon"
+  },
+  "vtendnogw": {
+    "CCCma TS var name": "vtendnogw",
+    "CCCma diag file": "mon"
+  },
+  "wtem": {
+    "CCCma TS var name": "wtem",
+    "CCCma diag file": "mon"
+  },
+  "xgwdparam": {
+    "CCCma TS var name": "xgwdparam",
+    "CCCma diag file": "mon"
+  },
+  "ygwdparam": {
+    "CCCma TS var name": "ygwdparam",
+    "CCCma diag file": "mon"
+  },
+  "zmtnt": {
+    "CCCma TS var name": "zmtnt",
+    "CCCma diag file": "mon"
+  }
+}
