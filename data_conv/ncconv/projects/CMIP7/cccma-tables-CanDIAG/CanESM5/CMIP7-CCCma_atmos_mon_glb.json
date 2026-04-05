@@ -484,14 +484,14 @@
     "units": "kg m-2",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacella",
-    "CCCma TS var name": "",
-    "CCCma diag file": "",
-    "CCCma optional deck": "",
+    "CCCma TS var name": "MDIP MDIC",
+    "CCCma diag file": "gp",
+    "CCCma optional deck": "cospmask",
     "CCCma units": "",
-    "CCCma hist file": "",
-    "CCCma hist var names": "",
-    "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "MDIP MDIC",
+    "CCCma hist var frequency": "ISRAD",
+    "CCCma comment": "Need to turn on use_cosp and adjust namelist"
   },
   "clmisr_tavg-h16-hxy-air": {
     "CMIP7 Compound Name": "atmos.clmisr.tavg-h16-hxy-air.mon.GLB",
@@ -522,13 +522,13 @@
     "units": "%",
     "dimensions": "longitude latitude plev7c tau time",
     "cell_measures": "area: areacella",
-    "CCCma TS var name": "",
-    "CCCma diag file": "",
-    "CCCma optional deck": "",
+    "CCCma TS var name": "MDTP SUNL",
+    "CCCma diag file": "gp",
+    "CCCma optional deck": "cospmask_prestau_v2",
     "CCCma units": "",
-    "CCCma hist file": "",
-    "CCCma hist var names": "",
-    "CCCma hist var frequency": "",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "MDTP SUNL",
+    "CCCma hist var frequency": "ISRAD",
     "CCCma comment": ""
   },
   "clmodisiceReff_tavg-u-hxy-u": {
@@ -826,14 +826,14 @@
     "units": "kg m-2",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacella",
-    "CCCma TS var name": "",
-    "CCCma diag file": "",
-    "CCCma optional deck": "",
+    "CCCma TS var name": "MDWP MDIP SUNL",
+    "CCCma diag file": "gp",
+    "CCCma optional deck": "cosp_add_two_mask",
     "CCCma units": "",
-    "CCCma hist file": "",
-    "CCCma hist var names": "",
-    "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "MDWP MDIP",
+    "CCCma hist var frequency": "ISRAD",
+    "CCCma comment": "Need to turn on use_cosp and adjust namelist."
   },
   "co23D_tavg-al-hxy-u": {
     "CMIP7 Compound Name": "atmos.co23D.tavg-al-hxy-u.mon.GLB",
@@ -1719,14 +1719,14 @@
     "units": "kg m-2 s-1",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacella",
-    "CCCma TS var name": "",
-    "CCCma diag file": "",
-    "CCCma optional deck": "",
-    "CCCma units": "",
-    "CCCma hist file": "",
-    "CCCma hist var names": "",
-    "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma TS var name": "PCP PCPN",
+    "CCCma diag file": "gp",
+    "CCCma optional deck": "subtract",
+    "CCCma units": "kg m-2 s-1",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "PCP PCPN",
+    "CCCma hist var frequency": "ISRAD",
+    "CCCma comment": "PCP-PCPN (all precipitation minus snowfall)"
   },
   "prsn18O_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.prsn18O.tavg-u-hxy-u.mon.GLB",
@@ -1966,14 +1966,14 @@
     "units": "m",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacella",
-    "CCCma TS var name": "",
-    "CCCma diag file": "",
-    "CCCma optional deck": "",
-    "CCCma units": "",
-    "CCCma hist file": "",
-    "CCCma hist var names": "",
-    "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma TS var name": "RELL CLDL",
+    "CCCma diag file": "gp",
+    "CCCma optional deck": "divtwo",
+    "CCCma units": "m",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "RELL CLDL",
+    "CCCma hist var frequency": "ISRAD",
+    "CCCma comment": "RELL/CLDL, note that this is weighted so RELL is mean of RELL*CLDL, xtrals to true and cosp_mic2.sh diagnostics"
   },
   "rld4co2_tavg-alh-hxy-u": {
     "CMIP7 Compound Name": "atmos.rld4co2.tavg-alh-hxy-u.mon.GLB",
@@ -2213,14 +2213,14 @@
     "units": "W m-2",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacella",
-    "CCCma TS var name": "",
-    "CCCma diag file": "",
-    "CCCma optional deck": "",
-    "CCCma units": "",
-    "CCCma hist file": "",
-    "CCCma hist var names": "",
-    "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma TS var name": "FDLC FLGC",
+    "CCCma diag file": "gp",
+    "CCCma optional deck": "subtract",
+    "CCCma units": "W m-2",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "FDLC FLGC",
+    "CCCma hist var frequency": "ISRAD",
+    "CCCma comment": "FDLC-FLGC"
   },
   "rlut4co2_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.rlut4co2.tavg-u-hxy-u.mon.GLB",
@@ -2650,12 +2650,12 @@
     "units": "W m-2",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacella",
-    "CCCma TS var name": "BALT",
+    "CCCma TS var name": "BALT FLAM FSAM",
     "CCCma diag file": "gp",
-    "CCCma optional deck": "",
+    "CCCma optional deck": "balt_to_balx",
     "CCCma units": "W m-2",
     "CCCma hist file": "gs",
-    "CCCma hist var names": "FSO FSLO FSR OLR",
+    "CCCma hist var names": "BALT FLAM FSAM",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": ""
   },
@@ -2688,14 +2688,14 @@
     "units": "m-3",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacella",
-    "CCCma TS var name": "",
-    "CCCma diag file": "",
-    "CCCma optional deck": "",
-    "CCCma units": "",
-    "CCCma hist file": "",
-    "CCCma hist var names": "",
-    "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma TS var name": "CTLN CLDL",
+    "CCCma diag file": "gp",
+    "CCCma optional deck": "divtwo",
+    "CCCma units": "1/m^3",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "CTLN CLDL",
+    "CCCma hist var frequency": "ISRAD",
+    "CCCma comment": "xtrals switch to true and cldmic2.sh diagnostics"
   },
   "sfcWind_tavg-h10m-hxy-u": {
     "CMIP7 Compound Name": "atmos.sfcWind.tavg-h10m-hxy-u.mon.GLB",
@@ -3376,10 +3376,10 @@
     "CCCma diag file": "gp",
     "CCCma optional deck": "addtwo",
     "CCCma units": "",
-    "CCCma hist file": "td",
+    "CCCma hist file": "gs",
     "CCCma hist var names": "TTPS TTPL",
     "CCCma hist var frequency": "",
-    "CCCma comment": "cpp   tprhsc, rhs_cmip6.dk"
+    "CCCma comment": ""
   },
   "tntrl_tavg-al-hxy-u": {
     "CMIP7 Compound Name": "atmos.tntrl.tavg-al-hxy-u.mon.GLB",
@@ -3391,14 +3391,14 @@
     "units": "K s-1",
     "dimensions": "longitude latitude alevel time",
     "cell_measures": "area: areacella",
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
+    "CCCma TS var name": "TTPL",
+    "CCCma diag file": "gp",
     "CCCma optional deck": "",
     "CCCma units": "",
-    "CCCma hist file": "td",
+    "CCCma hist file": "gs",
     "CCCma hist var names": "TTPL",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma comment": "cpp -> tprhsc"
+    "CCCma comment": ""
   },
   "tntrl_tavg-p39-hy-air": {
     "CMIP7 Compound Name": "atmos.tntrl.tavg-p39-hy-air.mon.GLB",
@@ -3414,7 +3414,7 @@
     "CCCma diag file": "xp",
     "CCCma optional deck": "",
     "CCCma units": "",
-    "CCCma hist file": "td",
+    "CCCma hist file": "gs",
     "CCCma hist var names": "TTPL",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": ""
@@ -3433,10 +3433,10 @@
     "CCCma diag file": "gp",
     "CCCma optional deck": "",
     "CCCma units": "",
-    "CCCma hist file": "td",
+    "CCCma hist file": "gs",
     "CCCma hist var names": "TTLC",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma comment": "cpp -> tprhsc or radforce, rhs_cmip6"
+    "CCCma comment": ""
   },
   "tntrlcs_tavg-p39-hy-air": {
     "CMIP7 Compound Name": "atmos.tntrlcs.tavg-p39-hy-air.mon.GLB",
@@ -3452,10 +3452,10 @@
     "CCCma diag file": "zp",
     "CCCma optional deck": "",
     "CCCma units": "",
-    "CCCma hist file": "td",
+    "CCCma hist file": "gs",
     "CCCma hist var names": "TTLC",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma comment": "cpp   tprhsc, rhs_cmip6.dk, add together"
+    "CCCma comment": ""
   },
   "tntrs_tavg-al-hxy-u": {
     "CMIP7 Compound Name": "atmos.tntrs.tavg-al-hxy-u.mon.GLB",
@@ -3467,14 +3467,14 @@
     "units": "K s-1",
     "dimensions": "longitude latitude alevel time",
     "cell_measures": "area: areacella",
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
+    "CCCma TS var name": "TTPS",
+    "CCCma diag file": "gp",
     "CCCma optional deck": "",
     "CCCma units": "",
-    "CCCma hist file": "td",
-    "CCCma hist var names": "TTPL",
+    "CCCma hist file": "gs",
+    "CCCma hist var names": "TTPS",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma comment": "cpp -> tprhsc"
+    "CCCma comment": ""
   },
   "tntrs_tavg-p39-hy-air": {
     "CMIP7 Compound Name": "atmos.tntrs.tavg-p39-hy-air.mon.GLB",
@@ -3490,7 +3490,7 @@
     "CCCma diag file": "xp",
     "CCCma optional deck": "",
     "CCCma units": "",
-    "CCCma hist file": "td",
+    "CCCma hist file": "gs",
     "CCCma hist var names": "TTPS",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": ""
@@ -3509,10 +3509,10 @@
     "CCCma diag file": "gp",
     "CCCma optional deck": "",
     "CCCma units": "",
-    "CCCma hist file": "td",
+    "CCCma hist file": "gs",
     "CCCma hist var names": "TTSC",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma comment": "cpp -> tprhsc or radforce, rhs_cmip6"
+    "CCCma comment": ""
   },
   "tntrscs_tavg-p39-hy-air": {
     "CMIP7 Compound Name": "atmos.tntrscs.tavg-p39-hy-air.mon.GLB",
@@ -3528,10 +3528,10 @@
     "CCCma diag file": "zp",
     "CCCma optional deck": "",
     "CCCma units": "",
-    "CCCma hist file": "td",
+    "CCCma hist file": "gs",
     "CCCma hist var names": "TTSC",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma comment": "cpp   tprhsc, rhs_cmip6.dk, add together"
+    "CCCma comment": ""
   },
   "tntscp_tavg-al-hxy-u": {
     "CMIP7 Compound Name": "atmos.tntscp.tavg-al-hxy-u.mon.GLB",
