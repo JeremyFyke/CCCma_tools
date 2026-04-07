@@ -5,11 +5,11 @@
   },
   "chlos": {
     "CCCma check": null,
-    "CCCma hist file": null,
+    "CCCma hist file": "1d_diad_t",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": null,
-    "CCCma diag file": null,
+    "CCCma diag file": "1d_diad_t",
     "CCCma units": null,
     "CCCma optional deck": null,
     "CCCma comment": null,
