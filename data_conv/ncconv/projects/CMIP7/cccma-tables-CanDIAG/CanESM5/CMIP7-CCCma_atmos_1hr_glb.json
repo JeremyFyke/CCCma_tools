@@ -106,7 +106,7 @@
     "cell_measures": "area: areacella",
     "CCCma TS var name": "1H01 1H02 1H03",
     "CCCma diag file": "1h",
-    "CCCma optional deck": "",
+    "CCCma optional deck": "addthree",
     "CCCma units": "kg m-2 s-1",
     "CCCma hist file": "gs",
     "CCCma hist var names": "1H01, 1H02, 1H03",
