@@ -1604,13 +1604,13 @@
     "experiments": "  abrupt-4xCO2 (AerChemMIP:3,CMIP:3,GeoMIP:3,OMIP:3), amip (VIACSAB:1,VIACSAB:2), 1pctCO2 (VIACSAB:2,AerChemMIP:3,CMIP:3,OMIP:3), historical (VIACSAB:1,VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,HighResMIP:3,OMIP:3), piControl (VIACSAB:2,AerChemMIP:3,CMIP:3,GeoMIP:3,HighResMIP:3,OMIP:3)"
   },
   "graz": {
-    "CCCma check": null,
+    "CCCma check": "Added by KR",
     "CCCma hist file": "1m_diad_t",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "graz",
     "CCCma diag file": "1m_diad_t",
-    "CCCma units": "mol m-2 s-1",
+    "CCCma units": "mol m-3 s-1",
     "CCCma optional deck": null,
     "CCCma comment": null,
     "CCCma NetCDF comment": null,
