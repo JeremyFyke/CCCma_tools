@@ -206,6 +206,33 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, nemo_cfg
     if 'siline' in cmor_dims:
         line_names = [ str(name) for name in coord_tab['axis_entry']['siline']['requested'] ]
         axes.append(cmor.axis(table_entry='siline', coord_vals = line_names, units = ""))
+    if 'oplayer4' in cmor_dims:
+        #Hardcoding oplayer4 for now for simplicity. 
+        #Consider if other types of ocean axes can be treated the same way and generalize if so
+        #First, get the layer values and bounds from the coordinates table:
+        layer_vals = [ float(val) for val in coord_tab['axis_entry']['oplayer4']['requested'] ]
+        layer_bnds = [ float(val) for val in coord_tab['axis_entry']['oplayer4']['requested_bounds'] ]
+        #The requested bounds has to twice the length or length + 1 of requested values
+        if len(layer_bnds) == 2*len(layer_vals):
+            #Reshape layer_bnds as a 2-D list
+            bnds_tmp = []
+            for i in range(len(layer_vals)):
+                bnds_tmp.append( [layer_bnds[2*i], layer_bnds[2*i+1]] )
+            layer_bnds = bnds_tmp
+        elif len(layer_bnds) == len(layer_vals) + 1:
+            #1-D list is fine in this case
+            pass
+        else:
+            raise Exception('"requested_bounds" for "oplayer4" do not have the correct size for "requested" values. "requested_bounds" must either be: 1) twice the length of "requested", or 2) 1 entry longer than "requested" (if data is contiguous)')
+        #check that the values of the incoming data match the coordinate table definition
+        incoming_dtype = dr.vardata[cccvar]['oplayer4'].values.dtype  #make sure that we match the data type for the comparison
+        comp_to_coord_table = dr.vardata[cccvar]['oplayer4'].values == np.array(layer_vals, dtype=incoming_dtype)
+        if not comp_to_coord_table.all():
+            raise Exception(f'Values for oplayer4 axis ({dr.vardata[cccvar]["oplayer4"].values}) do not match requested values of ({layer_vals})')
+        #Finally, get the units:
+        layer_units = coord_tab['axis_entry']['oplayer4']['units'] 
+        axes.append(cmor.axis(table_entry='oplayer4', coord_vals = layer_vals, units = layer_units,
+                                cell_bounds=layer_bnds))
         
     if ccccomment == "None": ccccomment = None # needed incase a null comment was cast to a string
     if ccchistory == "None": ccchistory = None
