@@ -737,7 +737,8 @@ def get_requested_levels(d_json):
         levs_req_bnds   = d_coord[gn]['requested_bounds']
         levs_val        = d_coord[gn]['value']
         levs_units      = d_coord[gn]['units']
-        levs_type       = d_coord[gn]['long_name']
+        levs_type       = d_coord[gn]['long_name']  #TODO: test whether 'long_name' can be completely replaced with 'standard_name', which has less variation across cmip versions and axis definitions
+        levs_std_name   = d_coord[gn]['standard_name']
 
         levs = None
         if levs_req not in ['']:
@@ -761,7 +762,8 @@ def get_requested_levels(d_json):
             d_levs_req[gn] = {
                 'levels' : np.array(levs), 
                 'units' : levs_units, 
-                'type' : levs_type
+                'type' : levs_type,
+                'std_name': levs_std_name
             }
             if levs_req_bnds not in ['']:
                 n = len(levs)
@@ -3048,19 +3050,14 @@ def agcm_to_cmor(
                 gr       = d_levs_req[level_set]['levels']
                 gr_units = d_levs_req[level_set]['units']
                 gr_type  = d_levs_req[level_set]['type']
+                gr_std_name = d_levs_req[level_set]['std_name']
                 
                 g_conv = 1.
                 # If gr_units is a pressure unit (e.g. 'Pa') then requested
                 # levels are pressure levels
                 if gr_units in ['Pa'] and dv['level_units'] in ['hPa']:
                     g_conv = 1e2
-                    if project == 'CMIP6' or project == 'SNAPSI':
-                        assert gr_type in ['pressure']
-                    elif project == 'CMIP7':
-                        # RD: I don't know why this assertion needs to be here
-                        # but in cmip7, plev# translates to 'Pressure Levels (#)'
-                        # so it is much easier to invert the test
-                        assert 'Pressure Levels' in gr_type
+                    assert gr_std_name in [ 'air_pressure' ]
                 elif gr_units in ['Pa'] and dv['level_units'] in ['Pa']:
                     pass
                 elif gr_units in ['m'] and dv['level_units'] in ['m']:
@@ -3073,7 +3070,8 @@ def agcm_to_cmor(
                 # gr now contains the requested levels, expressed in the units
                 # of the ccc file's levels.
                 
-                if gr_type in ['pressure']:
+                #check standard_name 
+                if gr_std_name in [ 'air_pressure' ]: 
 
                     #missing_levels_method = 'remove missing levels'
                     missing_levels_method = 'fill with missing values'
