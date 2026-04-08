@@ -186,25 +186,6 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         axes.append(cmor.axis(table_entry='iceband', coord_vals = hi_mean[:jpl], units = "m",
                          cell_bounds=cell_bounds))
 
-    if   dr.field_type == '3d':
-        axes.extend((idep, grid_id))
-    elif dr.field_type == '2d':
-        axes.append(grid_id)
-
-    # Deal with some special cases
-    if 'basin' in cmor_dims:
-        basin_names = [ str(name) for name in coord_tab['axis_entry']['basin']['requested'] ]
-        basin_id = cmor.axis(table_entry='basin', coord_vals = basin_names, units ="")
-        axes.append(basin_id)
-        if dr.has_z:
-            axes.append(idep)
-        axes.append(latgr_id)
-    if 'oline' in cmor_dims:
-        line_names = [ str(name) for name in coord_tab['axis_entry']['oline']['requested'] ]
-        axes.append(cmor.axis(table_entry='oline', coord_vals = line_names, units = ""))
-    if 'siline' in cmor_dims:
-        line_names = [ str(name) for name in coord_tab['axis_entry']['siline']['requested'] ]
-        axes.append(cmor.axis(table_entry='siline', coord_vals = line_names, units = ""))
     if 'oplayer4' in cmor_dims:
         #Hardcoding oplayer4 for now for simplicity. 
         #Consider if other types of ocean axes can be treated the same way and generalize if so
@@ -232,6 +213,26 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         layer_units = coord_tab['axis_entry']['oplayer4']['units'] 
         axes.append(cmor.axis(table_entry='oplayer4', coord_vals = layer_vals, units = layer_units,
                                 cell_bounds=layer_bnds))
+
+    if   dr.field_type == '3d':
+        axes.extend((idep, grid_id))
+    elif dr.field_type == '2d':
+        axes.append(grid_id)
+
+    # Deal with some special cases
+    if 'basin' in cmor_dims:
+        basin_names = [ str(name) for name in coord_tab['axis_entry']['basin']['requested'] ]
+        basin_id = cmor.axis(table_entry='basin', coord_vals = basin_names, units ="")
+        axes.append(basin_id)
+        if dr.has_z:
+            axes.append(idep)
+        axes.append(latgr_id)
+    if 'oline' in cmor_dims:
+        line_names = [ str(name) for name in coord_tab['axis_entry']['oline']['requested'] ]
+        axes.append(cmor.axis(table_entry='oline', coord_vals = line_names, units = ""))
+    if 'siline' in cmor_dims:
+        line_names = [ str(name) for name in coord_tab['axis_entry']['siline']['requested'] ]
+        axes.append(cmor.axis(table_entry='siline', coord_vals = line_names, units = ""))
         
     if ccccomment == "None": ccccomment = None # needed incase a null comment was cast to a string
     if ccchistory == "None": ccchistory = None
