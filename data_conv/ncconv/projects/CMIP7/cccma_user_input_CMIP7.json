@@ -3,8 +3,9 @@
            "_controlled_vocabulary_file": "CMIP7_CV.json",
            "_AXIS_ENTRY_FILE":         "CMIP7_coordinate.json",
            "_FORMULA_VAR_FILE":        "CMIP7_formula_terms.json",
+           "_cmip7_option": 1,
 
-           "tracking_prefix":        "hdl:21.14100",
+           "tracking_prefix":        "hdl:21.14107",
            "activity_id":            "CMIP",
 
 
@@ -20,14 +21,13 @@
            "#time_axis_origin":      "days since 1850-01-01 0:0:0.0",
            "calendar":               "365_day",
 
-           "realization_index":      "1",
-           "initialization_index":   "1",
-           "physics_index":          "1",
-           "forcing_index":          "1",
+           "realization_index":      "r1",
+           "initialization_index":   "i1",
+           "physics_index":          "p1",
+           "forcing_index":          "f1",
 
            "#contact ":              "Not required",
            "contact ":               "f.cccma.info-info.ccmac.f@ec.gc.ca",
-           "contact ":               "james.anstey@ec.gc.ca",
 
            "#history":               "not required, supplemented by CMOR",
            "history":                "",
@@ -39,7 +39,7 @@
            "references":             "testing CMIP7 CMORization",
 
            "grid":                   "ORCA1",
-           "grid_label":             "gn",
+           "grid_label":             "g999",
            "nominal_resolution":     "100 km",
 
            "institution_id":         "CCCma",
@@ -63,7 +63,7 @@
            "source_id":               "PCMDI-test-1-0",
 
            "#source":                "source title, first part is source_id",
-           "source":                 "PCMDI-test 1.0 (1989)",
+           "__source":                 "PCMDI-test 1.0 (1989)",
            "release_year":           2025,           
 
            "_history_template":       "%s ;rewrote data to be consistent with <activity_id> for variable <variable_id> found in table <table_id>.",
@@ -71,7 +71,7 @@
 
            "archive_id": "WCRP",
            "drs_specs": "MIP-DRS7",
-           "license_id": "CC BY 4.0",
+           "license_id": "CC-BY-4.0",
 
 
            "license":                 "CMIP7 model data produced by The Government of Canada (Canadian Centre for Climate Modelling and Analysis, Environment and Climate Change Canada) is licensed under a Creative Commons Attribution 4.0 International License (https://creativecommons.org/licenses). Consult https://pcmdi.llnl.gov/CMIP7/TermsOfUse for terms of use governing CMIP7 output, including citation requirements and proper acknowledgment. Further information about this data, including some limitations, can be found via the further_info_url (recorded as a global attribute in this file) and at https:///pcmdi.llnl.gov/. The data producers and data providers make no warranty, either express or implied, including, but not limited to, warranties of merchantability and fitness for a particular purpose. All liabilities arising from the supply of the information (including any liability arising in negligence) are excluded to the fullest extent permitted by law."
