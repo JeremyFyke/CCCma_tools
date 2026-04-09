@@ -1352,7 +1352,8 @@ def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_templat
     source_id_f = os.path.join(CV_dir,"{project}_source_id.json".format(project=project))
 
     user_tab, setexp_err = set_exp_info(user_tab, runid, realm, model_hash=model_hash, 
-                                        expdict=expdict, source_id_f=source_id_f, production=production)
+                                        expdict=expdict, source_id_f=source_id_f, production=production,
+                                        project=project)
     err_log += setexp_err
 
     # set pycmor hash to n/a for inline conversions as the version is controlled by the CanESM version
@@ -1391,7 +1392,7 @@ def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_templat
     return user_f_output, err_log
 
 def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exptable='cmip6_experiments/cmip6_experiment.txt',
-                    source_id_f=None, production=False):
+                    source_id_f=None, production=False, project=None):
     """
         Take in an existing user table and replace values with information defined in experiment table
 
@@ -1451,6 +1452,8 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
                         ('initialization_index','i'),
                         ('physics_index','p'),
                         ('forcing_index','f') ]
+    if project is None:
+        raise ValueError('Project must be defined in order to set variant indices correctly')
 
     # init error log and updated user table
     err_log = ""
@@ -1490,7 +1493,17 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
         # regex looks for variant index id and matches the index number after it
         reg_pat = "(?<={})\\d+".format(var_inf[1])
         ind     = re.search(reg_pat,expvariant).group(0)
-        updated_user_tab[var_inf[0]] = ind
+        if project in ['CMIP7']:
+            # For CMIP7, variant indice is passed to CMOR with the letter included ("r1", etc).
+            # variant_index_label is the letter preceding the index value ("r" for realization_index, etc).
+            # Note, this requires "_cmip7_option": 1 in the user table (tested in CMOR 3.14.0).
+            variant_index_label = var_inf[0][0]
+            updated_user_tab[var_inf[0]] = variant_index_label + ind
+        else:
+            # CMIP6-era behaviour: variant indices are passed to CMOR without the letter ("1", etc)
+            updated_user_tab[var_inf[0]] = ind
+    #     updated_user_tab[var_inf[0]] = ind
+    # breakpoint()
 
     # parent experiment ID and variant label
     parent_runid = runid_dat['Parent Run ID']
