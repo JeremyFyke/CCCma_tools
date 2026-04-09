@@ -95,10 +95,15 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     # Load the variable into the 'nmor_var' class which contains the xarray dataset and additional
     # grid information
     dr = nmor_var(vardata, cccts, cccvar, cmor_dims)
+    # CanESM6.0 and 5.3(?) already have extra rows in x and y stripped. Use this:
+    # dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var, 
+    #                                   xidx = [], yidx = [], zidx = [-1])
+    # CanESM5.1: we need to do the stripping here for x and y, use this:
     dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var, 
-                                      xidx = [], yidx = [], zidx = [-1])
-    #dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var, 
-                                      #xidx = [0,-1], yidx = [-1], zidx = [-1])
+                                      xidx = [0,-1], yidx = [-1], zidx = [-1])
+    #TODO: adapt the above to work with different versions of CanESM
+    # We could branch on the source_id (which requires some hardcoding)
+    # or devise a way to configure whether x and y need to be stripped in tables
     
     # Apply missing values to masked out cells
     dr.apply_mask(nemo_grid, misval)
