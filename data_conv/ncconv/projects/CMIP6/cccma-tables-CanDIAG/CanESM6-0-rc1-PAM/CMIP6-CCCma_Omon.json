@@ -2641,7 +2641,7 @@
   },
   "msftbarot": {
     "CCCma check": "DY",
-    "CCCma hist file": null,
+    "CCCma hist file": "1m_grid_u_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "msftbarot",
@@ -3669,7 +3669,7 @@
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "sfdsi",
-    "CCCma diag file": "1m_grid_t_ar6",
+    "CCCma diag file": "1m_grid_t",
     "CCCma units": "kg m-2 s-1",
     "CCCma optional deck": null,
     "CCCma comment": null,
@@ -4052,7 +4052,7 @@
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
-    "CCCma TS var name": " thetaoga",
+    "CCCma TS var name": "thetaoga",
     "CCCma diag file": "1m_scalar",
     "CCCma units": " degC ",
     "CCCma optional deck": null,
@@ -4145,7 +4145,7 @@
   },
   "umo": {
     "CCCma check": "NL; DY",
-    "CCCma hist file": "1m_grid_u",
+    "CCCma hist file": "1m_grid_u_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "umo",
@@ -4177,7 +4177,7 @@
   },
   "vmo": {
     "CCCma check": "DY",
-    "CCCma hist file": "1m_grid_v",
+    "CCCma hist file": "1m_grid_v_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "vmo",
@@ -4226,7 +4226,7 @@
   },
   "volo": {
     "CCCma check": "DY; OS",
-    "CCCma hist file": "1m_scalar ",
+    "CCCma hist file": "1m_scalar",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "volo",
@@ -4338,7 +4338,7 @@
   },
   "wfcorr": {
     "CCCma check": "zeros except for faf-all & faf-water, DY",
-    "CCCma hist file": null,
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "wfcorr",
@@ -4386,7 +4386,7 @@
   },
   "wmo": {
     "CCCma check": "DY",
-    "CCCma hist file": "1m_grid_w",
+    "CCCma hist file": "1m_grid_w_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "wmo",
