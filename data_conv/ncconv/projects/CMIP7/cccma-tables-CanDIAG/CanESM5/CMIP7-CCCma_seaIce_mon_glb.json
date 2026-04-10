@@ -263,6 +263,7 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
+    "CCCma target horizontal grid": "atmos_grid",
     "CCCma comment": "SICN*FOCN on agcm grid"
   },
   "sidconcdyn_tavg-u-hxy-sea": {

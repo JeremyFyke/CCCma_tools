@@ -126,6 +126,7 @@
     "CCCma TS var name": " sicn",
     "CCCma diag file": "dd",
     "CCCma optional deck": "mltby100_sicn",
+    "CCCma target horizontal grid": "atmos_grid",
     "CCCma units": "",
     "CCCma hist file": "",
     "CCCma hist var names": "",
