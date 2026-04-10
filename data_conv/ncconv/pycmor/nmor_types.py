@@ -242,9 +242,9 @@ class nmor_var( object ):
                 mask = nemo_grid['vmask'][0,0,...]
         elif self.field_type == '3d':
             nz = len(self.vardata[self.depth_var])
-            if   self.hor_stagger == 't' and self.is_bgc == 0:
+            if   self.hor_stagger == 't' and not self.is_bgc:
                 mask = nemo_grid['tmask'][0,:nz,...]
-            elif self.hor_stagger == 't' and self.is_bgc == 1: # Adding bgc tmask to mask out Caspian Sea
+            elif self.hor_stagger == 't' and self.is_bgc: # Adding bgc tmask to mask out Caspian Sea
                 mask = nemo_grid['tmask_bgc_closea'][0,:nz,...] 
             elif self.hor_stagger == 'u':
                 mask = nemo_grid['umask'][0,:nz,...]
