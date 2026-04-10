@@ -16,7 +16,7 @@
     "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "GS: Not currently produced"
+    "CCCma comment": "GS: We provide Omon.pfscint instead."
   },
   "agessc_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.agessc.tavg-ol-hxy-sea.mon.GLB",
@@ -47,14 +47,14 @@
     "units": "degC",
     "dimensions": "olevel time",
     "cell_measures": "",
-    "CCCma TS var name": " ",
-    "CCCma diag file": null,
+    "CCCma TS var name": "bigthetaoga",
+    "CCCma diag file": "1m_scalar",
     "CCCma optional deck": " ",
     "CCCma units": " ",
-    "CCCma hist file": "N/A",
+    "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " "
+    "CCCma comment": "Provided as a time-series; the dimensions given by the CMIP7 Data Request, '(olevel, time)', are in error."
   },
   "bigthetao_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.bigthetao.tavg-ol-hxy-sea.mon.GLB",
@@ -66,11 +66,11 @@
     "units": "degC",
     "dimensions": "longitude latitude olevel time",
     "cell_measures": "area: areacello volume: volcello",
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
+    "CCCma TS var name": "bigthetao",
+    "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": "",
-    "CCCma units": "",
-    "CCCma hist file": "N/A",
+    "CCCma units": "degC",
+    "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": ""
@@ -225,7 +225,7 @@
     "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS."
+    "CCCma comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS. GS: This is actually the j-ward heat transport by the RESOLVED advection and assuming a centred secord order advection scheme."
   },
   "hfbasinpadv_tavg-u-hyb-sea": {
     "CMIP7 Compound Name": "ocean.hfbasinpadv.tavg-u-hyb-sea.mon.GLB",
@@ -624,7 +624,7 @@
     "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added by NL directly from XIOS."
+    "CCCma comment": "The Boussinesq reference density rhozero is 1026.0 kg m-3"
   },
   "masso_tavg-u-hm-sea": {
     "CMIP7 Compound Name": "ocean.masso.tavg-u-hm-sea.mon.GLB",
@@ -1156,7 +1156,7 @@
     "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "GS: We provide Omon.pfscint instead."
   },
   "sduo_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.sduo.tavg-u-hxy-sea.mon.GLB",
@@ -1441,7 +1441,7 @@
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Consistency between the document and nemo code checked by DY. "
+    "CCCma comment": "Provided as a time-series; the dimensions given by the CMIP7 Data Request, '(olevel, time)', are in error."
   },
   "so_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.so.tavg-ol-hxy-sea.mon.GLB",
@@ -1814,10 +1814,10 @@
     "units": "degC",
     "dimensions": "olevel time",
     "cell_measures": "",
-    "CCCma TS var name": " thetaoga",
+    "CCCma TS var name": "thetaoga",
     "CCCma diag file": "1m_scalar",
     "CCCma optional deck": "",
-    "CCCma units": " degC ",
+    "CCCma units": "degC",
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
@@ -1836,7 +1836,7 @@
     "CCCma TS var name": "thetao",
     "CCCma diag file": "1m_grid_t ",
     "CCCma optional deck": "",
-    "CCCma units": "degC ",
+    "CCCma units": "degC",
     "CCCma hist file": "1m_grid_t ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",

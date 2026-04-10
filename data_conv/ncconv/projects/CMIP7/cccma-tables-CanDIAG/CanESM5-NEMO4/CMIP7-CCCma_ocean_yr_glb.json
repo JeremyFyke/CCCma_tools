@@ -161,14 +161,14 @@
     "units": "degC kg m-2",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacello",
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
+    "CCCma TS var name": "ocontempmint",
+    "CCCma diag file": "1y_grid_T",
     "CCCma optional deck": "",
-    "CCCma units": "",
-    "CCCma hist file": "N/A",
+    "CCCma units": "degC kg m-2",
+    "CCCma hist file": "1y_grid_T_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "GS: We provide Omon.chcint and the Boussinesq reference density of 1026 kg/m3."
   },
   "ocontemppadvect_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.ocontemppadvect.tavg-ol-hxy-sea.yr.GLB",
@@ -548,7 +548,7 @@
     "CCCma hist file": "1y_grid_t_ar6 ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "NL: Remove the mean 1m => 1y"
+    "CCCma comment": "NL: Remove the mean 1m => 1y. GS: We provide Omon.pfscint and the Boussinesq reference density of 1026 kg/m3."
   },
   "tnkebto_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.tnkebto.tavg-u-hxy-sea.yr.GLB",
