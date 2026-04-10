@@ -1499,10 +1499,10 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
             exptbl_brncht_prnt = runid_dat['Branch Time in Parent']
     else: # case when parent_runid == 'none'
         parent_runid    = "no parent"
-        parent_srcID    = "no parent"
+        parent_srcID    = expdict[runid]['Source ID']
         parent_expID    = "no parent"
         parent_actvID   = "no parent"
-        parent_varlbl   = "no parent"
+        parent_varlbl   = expdict[runid]['Variant Label']
         exptbl_brncht_prnt = "0001:01:01:00"
 
     updated_user_tab['parent_source_id']     = parent_srcID
