@@ -234,39 +234,34 @@ if [ $first_pass -eq 1 ]; then
         # Skip empty entries (e.g., leading/trailing or double colons)
         [[ -z "$exptab" ]] && continue
 
-        is_git=$( is_git_repo $exptab ) # test if git repo
-        is_db=$( is_restart_db $exptab ) # test if restart if a database
-        is_arch=$(is_restart_arch $exptab) # test if configuration in archive
-        is_url=$( is_url_link $exptab ) # test if url link to wget
-
-        if [ $is_git -eq 1 ]; then # clone the repo when it is_git
+        # have the il/elif in the order from the quickest to the longest to not do the longest test if other succeeded
+        if [ -f $exptab ]; then # is a file, copy the template file to to dst
+            cp $exptab $ncconv_exptab && exists_any=1
+        elif [ -d $exptab ]; then # is a directory, copy all CONTENTS of src dir to dst
+            cp -r $exptab/* $EXPTAB_DIR && exists_any=1
+        elif [ $( is_url_link $exptab ) -eq 1 ]; then # get the experiment.txt with wget when is_url
+            wget -O $ncconv_exptab $exptab >/dev/null 2>&1 &&  exists_any=1
+        elif [ $( is_git_repo $exptab ) -eq 1 ]; then # clone the repo when it is_git
             if [[ -z $ncconv_exptab_cmmt ]]; then
                 # no requested branch/SHA1
-                git clone $exptab $EXPTAB_DIR && exists_any=1 || exists_any=0
+                git clone $exptab $EXPTAB_DIR && exists_any=1
             else
-                git clone --branch $ncconv_exptab_cmmt $exptab $EXPTAB_DIR && exists_any=1 || exists_any=0
+                git clone --branch $ncconv_exptab_cmmt $exptab $EXPTAB_DIR && exists_any=1
             fi
-        elif [ $is_db -eq 1 ]; then # make a link to the restart and grab experiments.txt when is_db
+        elif [ $( is_restart_db $exptab ) -eq 1 ]; then # make a link to the restart and grab experiments.txt when is_db
             ( ${SRC_PATH}/CCCma_tools/scripts/subproc/access exptab_rs $exptab && \
-            cp exptab_rs/experiments*.txt $ncconv_exptab ) >/dev/null 2>&1  && exists_any=1 || exists_any=0
+                cp exptab_rs/experiments*.txt $ncconv_exptab ) >/dev/null 2>&1  && exists_any=1
             rm -rf exptab_rs
-        elif [ $is_arch -eq 1 ]; then # extract from archive and grab experiments.txt when is_arch
+        elif [ $(is_restart_arch $exptab) -eq 1 ]; then # extract from archive and grab experiments.txt when is_arch
+            echo "Extracting exptab from archive..."
             (hpcarcname=$(hpcarchive -u $parent_archive_user -L -s -f $exptab -x -p $parent_archive_class | head -1 ) && \
                hpcarcname=${hpcarcname##* } && \
                hpcarchive -p $parent_archive_class -u ${parent_archive_user} -r -c ${hpcarcname} && \
                cp ${hpcarcname}/config/netcdf_conv/experiments_table/experiments.txt $EXPTAB_DIR ) \
-               >/dev/null 2>&1 && exists_any=1 || exists_any=0
+               >/dev/null 2>&1 && exists_any=1
              rm -rf ${hpcarcname} # remove put here to avoid keeping ${hpcarcname} if cp failed
-        elif [ $is_url -eq 1 ]; then # get the experiment.txt with wget when is_url
-            wget -O $ncconv_exptab $exptab >/dev/null 2>&1 && exists_any=1 || exists_any=0 
-        elif [[ -d $exptab ]]; then # is a directory, copy all CONTENTS of src dir to dst
-            cp -r $exptab/* $EXPTAB_DIR && exists_any=1 || exists_any=0
-        elif [[ -f $exptab ]]; then # is a file, copy the template file to to dst (and possibly rename)
-            cp $exptab $ncconv_exptab && exists_any=1 || exists_any=0
         fi
-    
-        # Break at end of loop to exist for the first exists_any=1
-        [[ $exists_any -eq 1 ]] && break
+        [[ $exists_any -eq 1 ]] && break 
 
     done
 
