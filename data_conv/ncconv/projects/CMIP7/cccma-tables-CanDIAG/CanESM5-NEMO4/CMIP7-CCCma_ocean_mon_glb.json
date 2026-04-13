@@ -2479,14 +2479,14 @@
     "units": "m",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacello",
-    "CCCma TS var name": " zos zosga ",
-    "CCCma diag file": "1m_grid_t 1m_scalar",
-    "CCCma optional deck": "sub_timeseries",
-    "CCCma units": " m ",
-    "CCCma hist file": " 1m_grid_t (zos) 1m_scalar (zosga) ",
+    "CCCma TS var name": "zos",
+    "CCCma diag file": "1m_grid_t",
+    "CCCma optional deck": "",
+    "CCCma units": "m",
+    "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " 1. Consistency between the document and nemo code checked by DY (The CMIP6 requires zero global mean). 2. Post-processing: (1) zos - zosga. "
+    "CCCma comment": ""
   },
   "zossq_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.zossq.tavg-u-hxy-sea.mon.GLB",
