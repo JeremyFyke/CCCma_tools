@@ -45,7 +45,7 @@
     "region": "glb",
     "standard_name": "sea_water_conservative_temperature",
     "units": "degC",
-    "dimensions": "olevel time",
+    "dimensions": "time",
     "cell_measures": "",
     "CCCma TS var name": "bigthetaoga",
     "CCCma diag file": "1m_scalar",
@@ -1432,7 +1432,7 @@
     "region": "glb",
     "standard_name": "sea_water_salinity",
     "units": "1E-03",
-    "dimensions": "olevel time",
+    "dimensions": "time",
     "cell_measures": "",
     "CCCma TS var name": "soga",
     "CCCma diag file": "1m_scalar",
@@ -1812,7 +1812,7 @@
     "region": "glb",
     "standard_name": "sea_water_potential_temperature",
     "units": "degC",
-    "dimensions": "olevel time",
+    "dimensions": "time",
     "cell_measures": "",
     "CCCma TS var name": "thetaoga",
     "CCCma diag file": "1m_scalar",
@@ -1821,7 +1821,7 @@
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Consistency between the document and nemo code checked by DY. "
+    "CCCma comment": "Provided as a time-series; the dimensions given by the CMIP7 Data Request, '(olevel, time)', are in error."
   },
   "thetao_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.thetao.tavg-ol-hxy-sea.mon.GLB",
