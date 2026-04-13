@@ -16,7 +16,7 @@
     "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "GS: We provide Omon.pfscint instead."
+    "CCCma comment": "GS: Not currently produced"
   },
   "agessc_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.agessc.tavg-ol-hxy-sea.mon.GLB",
@@ -45,16 +45,16 @@
     "region": "glb",
     "standard_name": "sea_water_conservative_temperature",
     "units": "degC",
-    "dimensions": "time",
+    "dimensions": "olevel time",
     "cell_measures": "",
-    "CCCma TS var name": "bigthetaoga",
-    "CCCma diag file": "1m_scalar",
+    "CCCma TS var name": " ",
+    "CCCma diag file": null,
     "CCCma optional deck": " ",
     "CCCma units": " ",
-    "CCCma hist file": "1m_scalar",
+    "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "Provided as a time-series; the dimensions given by the CMIP7 Data Request, '(olevel, time)', are in error."
+    "CCCma comment": " "
   },
   "bigthetao_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.bigthetao.tavg-ol-hxy-sea.mon.GLB",
@@ -66,11 +66,11 @@
     "units": "degC",
     "dimensions": "longitude latitude olevel time",
     "cell_measures": "area: areacello volume: volcello",
-    "CCCma TS var name": "bigthetao",
-    "CCCma diag file": "1m_grid_t",
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
     "CCCma optional deck": "",
-    "CCCma units": "degC",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma units": "",
+    "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": ""
@@ -225,7 +225,7 @@
     "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS. GS: This is actually the j-ward heat transport by the RESOLVED advection and assuming a centred secord order advection scheme."
+    "CCCma comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS."
   },
   "hfbasinpadv_tavg-u-hyb-sea": {
     "CMIP7 Compound Name": "ocean.hfbasinpadv.tavg-u-hyb-sea.mon.GLB",
@@ -621,10 +621,10 @@
     "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": " ",
     "CCCma units": " m ",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "The Boussinesq reference density rhozero is 1026.0 kg m-3"
+    "CCCma comment": "1. Added by NL directly from XIOS."
   },
   "masso_tavg-u-hm-sea": {
     "CMIP7 Compound Name": "ocean.masso.tavg-u-hm-sea.mon.GLB",
@@ -1156,7 +1156,7 @@
     "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "GS: We provide Omon.pfscint instead."
+    "CCCma comment": ""
   },
   "sduo_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.sduo.tavg-u-hxy-sea.mon.GLB",
@@ -1432,7 +1432,7 @@
     "region": "glb",
     "standard_name": "sea_water_salinity",
     "units": "1E-03",
-    "dimensions": "time",
+    "dimensions": "olevel time",
     "cell_measures": "",
     "CCCma TS var name": "soga",
     "CCCma diag file": "1m_scalar",
@@ -1441,7 +1441,7 @@
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "Provided as a time-series; the dimensions given by the CMIP7 Data Request, '(olevel, time)', are in error."
+    "CCCma comment": "1. Consistency between the document and nemo code checked by DY. "
   },
   "so_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.so.tavg-ol-hxy-sea.mon.GLB",
@@ -1514,7 +1514,7 @@
     "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": " ",
     "CCCma units": 0.001,
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY. "
@@ -1812,12 +1812,12 @@
     "region": "glb",
     "standard_name": "sea_water_potential_temperature",
     "units": "degC",
-    "dimensions": "time",
+    "dimensions": "olevel time",
     "cell_measures": "",
-    "CCCma TS var name": "thetaoga",
+    "CCCma TS var name": " thetaoga",
     "CCCma diag file": "1m_scalar",
     "CCCma optional deck": "",
-    "CCCma units": "degC",
+    "CCCma units": " degC ",
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
@@ -1836,7 +1836,7 @@
     "CCCma TS var name": "thetao",
     "CCCma diag file": "1m_grid_t ",
     "CCCma optional deck": "",
-    "CCCma units": "degC",
+    "CCCma units": "degC ",
     "CCCma hist file": "1m_grid_t ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
@@ -2008,7 +2008,7 @@
     "CCCma diag file": "1m_grid_u",
     "CCCma optional deck": "",
     "CCCma units": " kg s-1 ",
-    "CCCma hist file": "1m_grid_u",
+    "CCCma hist file": "1m_grid_u_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Updated by NL direclty from XIOS"
@@ -2046,7 +2046,7 @@
     "CCCma diag file": "1m_grid_v",
     "CCCma optional deck": "",
     "CCCma units": " kg s-1 ",
-    "CCCma hist file": "1m_grid_v",
+    "CCCma hist file": "1m_grid_v_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Updated by NL.(sum remove, needed?)"
@@ -2331,7 +2331,7 @@
     "CCCma diag file": "1m_grid_w",
     "CCCma optional deck": "",
     "CCCma units": " kg s-1 ",
-    "CCCma hist file": "1m_grid_w",
+    "CCCma hist file": "1m_grid_w_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": " 1. Updated by NL.(sum remove, needed?)"
@@ -2521,7 +2521,7 @@
     "CCCma diag file": "1m_scalar",
     "CCCma optional deck": "subcnst",
     "CCCma units": " m ",
-    "CCCma hist file": "1m_scalar",
+    "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": " 1. Consistency between the document and nemo code checked by DY. 2. Post-processing: relative to rc3.1-pictrl multi-year mean value over 5201-6151."
