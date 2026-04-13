@@ -1,5 +1,7 @@
 #!/bin/bash
 #   split_ocean_files.tsk
+# NOTE: This task is only valid for CanNEMO run done with monthly chnking in a 12-month period
+
 if ((  $with_nemo_time_series != 1 )); then
     echo split_ocean_files skipped
     return
@@ -10,14 +12,13 @@ if (( with_nemo_time_series == 1 ));  then
     [ $with_rbld_nemo != 1 -o $merged1y != 1 ] &&  bail "The split_ocean_files needs the files to be re-tiled and merged. Put with_rbld_nemo = 1 and with_merge_1y_nemo = 1 in the configuration file"
 fi
 
-year=$(pad_integer ${job_stop_year} 4)
-mon=$(pad_integer ${job_stop_month} 2)
-if (( $with_merge_1y_nemo == 1 )); then  
-    # with_merge_1y_nemo merged the sub-yearly files, nemo_rtd_mons list now only use the first element of months_gs
-    nemo_rtd_mons=$( echo $months_gs | tr ',' ' ' | xargs printf "%02d " | cut -d " " -f1 )
-else # with_merge_1y_nemo disabled, nemo_rtd_mons list stay complete
-    nemo_rtd_mons=$( echo $months_gs | tr ',' ' ' | xargs printf "%02d ")
-fi
+start_month=$job_start_MM
+start_year=$job_start_YYYY
+stop_month=$job_stop_MM
+stop_year=$job_stop_YYYY
+start_date=${job_start_YYYY}${job_start_MM}${job_start_DD}
+stop_date=${job_stop_YYYY}${job_stop_MM}${job_stop_DD}
+model1=${uxxx}_${runid}_${start_date}_${stop_date}_
 
 if (( with_nemo_time_series == 1 )); then
     source ${CANESM_SRC_ROOT}/CanNEMO/diag/canesm_nemo_split.sh

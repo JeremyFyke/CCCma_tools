@@ -1,5 +1,7 @@
 #!/bin/bash
 #   rebuild_ocean_tiles.tsk
+# NOTE: This task is only valid for CanNEMO run done with monthly chunking in a 12-month period
+
 if (( with_rbld_nemo == 1 )); then
     # Set the name of the coordinates file. We only need the first one so just use the job_start year/month
     # This'll be fetched in nemo_rebuild.sh
@@ -8,23 +10,11 @@ if (( with_rbld_nemo == 1 )); then
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # Rebuild the files produced by the associated model chunk(s)
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    # Note:
+    num_model_chunks=$(( MODEL_CHUNK_SIZE_MONTHS / MODEL_INTERNAL_CHUNK_SIZE_MONTHS ))
     model1=$(echo "${model%_}") ;                               \
     mkdir tmp_ocean_rebuild_${job_start_MM}_${job_start_YYYY};  \
     cd tmp_ocean_rebuild_${job_start_MM}_${job_start_YYYY};     \
     source $CANESM_SRC_ROOT/CanNEMO/lib/nemo_rebuild.sh
 else
     echo "Skipping ocean rebuilding as with_rbld_nemo != 1"
-fi
-
-if  [ $with_merge_1y_nemo == 1 ]; then
-  #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  # Merge sub-yearly files in a full 1y file
-  #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   nemo_rtd_mons=$( echo $months_gs | tr ',' ' ' | xargs printf "%02d ")
-   echo "Merge sub-yearly files inot a full 1y file"
-   year=${job_start_YYYY};        \
-   source $CANESM_SRC_ROOT/CanNEMO/lib/nemo_merge_1y.sh
-else
-    echo "Skipping ocean merge sub-yearly files as with_merge_1y_nemo != 1"
 fi
