@@ -620,7 +620,7 @@
     "CCCma TS var name": "masscello",
     "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": " ",
-    "CCCma units": " m ",
+    "CCCma units": "kg m-2",
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
@@ -638,12 +638,12 @@
     "cell_measures": "",
     "CCCma TS var name": "masso",
     "CCCma diag file": "1m_scalar",
-    "CCCma optional deck": "mltbyrhozero",
-    "CCCma units": " m3",
+    "CCCma optional deck": "",
+    "CCCma units": "kg",
     "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Consistency with the codument checked by DY, i.e., for a Boussinesq model, M = sum (rhozero * dV) (see cmip6 doc p33). Note that nemo has masstot computed based on in-situ density (key_diaar5). 2. Post-processing: (1) rhozero * volo; (2) rhozero should be archived in the same file. "
+    "CCCma comment": "The Boussinesq reference density rhozero is 1026.0 kg m-3"
   },
   "mfo_tavg-u-ht-sea": {
     "CMIP7 Compound Name": "ocean.mfo.tavg-u-ht-sea.mon.GLB",
