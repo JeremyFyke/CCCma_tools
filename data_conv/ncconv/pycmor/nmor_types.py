@@ -151,7 +151,8 @@ class nmor_var( object ):
         for file_id in tbgc_grid_names: 
             if file_id in self.filename: 
                 stagger['filename'] = 't'
-                self.is_bgc = True
+                if self.cccvar not in ['cfc11','cfc12','sf6']:
+                    self.is_bgc = True
                 break
         for file_id in u_grid_names:
             if file_id in self.filename:
