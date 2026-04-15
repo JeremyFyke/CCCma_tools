@@ -489,7 +489,7 @@
     "CCCma diag file": "1m_grid_u",
     "CCCma optional deck": " ",
     "CCCma units": " kg/s",
-    "CCCma hist file": "1m_grid_u_ar6",
+    "CCCma hist file": "1m_grid_u",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
@@ -508,7 +508,7 @@
     "CCCma diag file": "1m_grid_v",
     "CCCma optional deck": " ",
     "CCCma units": " kg/s",
-    "CCCma hist file": "1m_grid_v_ar6",
+    "CCCma hist file": "1m_grid_v",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
