@@ -1784,22 +1784,14 @@ def load_ccc(
                     
                 if validate_time_ranges:
                     # Check that valid values were found.
-                    valid_range = {
-                        'year' : [yr0, yr1],
-                        'month' : [1, mpy],
-                        'day' : [1, max(dpm)],
-                        'hour' : [0, hpd], 
-                    }
-                    for s in valid_range:
-                        k = s[0].upper()
-                        if k not in d_date_part:
-                            continue
-                        date_part = d_date_part[k] # date_part = arrray of values, e.g. array of years
-                        valid_min = min(valid_range[s])
-                        valid_max = max(valid_range[s])
-                        if np.any(date_part < valid_min) or np.any(date_part > valid_max):
-                            raise Exception(f'{s} values should be in range [{valid_min}, {valid_max}], but found these values: {str(date_part)}')
-                    del k,s,date_part,valid_range,valid_min,valid_max
+                    # TODO: lift the assumption of start and stop on Jan 1 and Dec 31
+                    # This is modified to check the time range, rather than date range
+                    # to remove challenges around last day:hour 24 vs last day + 1:hour 00
+                    valid_min_date = { 'year': yr0, 'month': 1, 'day': 1, 'hour': 0 }
+                    valid_min = mt.date2time(valid_min_date, d_ref, calendar, t_units=td_units)
+                    valid_max_date = { 'year': yr1, 'month': mpy, 'day': max(dpm), 'hour': hpd }
+                    valid_max = mt.date2time(valid_max_date, d_ref, calendar, t_units=td_units)
+                    # The actual check occurs after time array "td" is generated
 
                 if relabel_model_years: 
                     d_date_part['Y'] -= model_year_offset
@@ -1834,7 +1826,12 @@ def load_ccc(
                 td = np.array( [mt.date2time(d, d_ref, calendar, t_units=td_units) for d in ld ] )
                     
                 assert np.all( np.diff(td) > 0 ), 'Times should be monotonically increasing'
-                    
+
+                if validate_time_ranges:
+                    #check valid times, using min and max times generated above
+                    if np.any(td < valid_min) or np.any(td > valid_max):
+                        raise Exception(f'{s} values should be in range [{valid_min}, {valid_max}], but found these values: {str(td)}')
+
                 # Create time bounds array
                 #nt = len(td)
                 assert len(td) == ntim
@@ -1940,7 +1937,7 @@ def load_ccc(
 
                 td_last = td_first + td_gap
                 td_bnds = np.array( list(zip(td_first, td_last)) ) # list() is required for py3
-                
+
             elif time_input in ['model timestep']:
                 # tv = no. of timesteps since start of model run
 
@@ -1964,9 +1961,10 @@ def load_ccc(
                 # Create time bounds array
                 #nt = len(td)
                 assert len(td) == ntim
-                td_first = np.array(td)
                 if frequency in ['3hr', '3hrPt']:
                     td_gap = np.ones(ntim)/(hpd/3.)
+                elif frequency in ['1hr', '1hrPt']:
+                    td_gap = np.ones(ntim)/hpd
                 elif frequency in ['subhrPt']:
                     # Find spacing in timesteps, convert it to spacing in days
                     d0 = np.diff(tv)
@@ -1983,7 +1981,8 @@ def load_ccc(
                     # Since td_first is set above to indicate the time
                     # found in file, subtract the gap from it so that
                     # it indicates the start of the accumulation period.
-                    td_first -= td_gap
+                    td_first = np.concatenate([[td[0] - td_gap[0]], td[:-1]])
+                    td_last = td.copy()
                 else:
                     # td_first indicates the sampled time. We want this value
                     # to be in the middle of the time bounds so that the time
@@ -1991,9 +1990,9 @@ def load_ccc(
                     # time. So subtract half the sampling interval, so that
                     # CMOR will correctly set the time grid and filename time
                     # string.
-                    td_first -= td_gap/2.
-                    
-                td_last = td_first + td_gap
+                    td_first = td - td_gap/2. 
+                    td_last = np.concatenate([td_first[1:], [td_first[-1] + td_gap[-1]]])
+                
                 #td_bnds = np.array( zip(td_first, td_last) )
                 td_bnds = np.array( list(zip(td_first, td_last)) ) # list() is required for py3
                 
@@ -2042,7 +2041,7 @@ def load_ccc(
     # end of loop over variables in the ccc file
     ###########################################################################
     del lv
-    
+
     # Dict d_var now holds all variables found in the file. 
     # Each key of dict d_var is a variable.
     # The info in d_var is just the contents of the ccc file, but it's been
