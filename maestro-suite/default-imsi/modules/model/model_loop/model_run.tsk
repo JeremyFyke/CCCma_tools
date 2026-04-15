@@ -82,7 +82,7 @@ for index in $(seq 1 $inner_loop_count); do
     fi
 
     # If model completed as expected then do postlude wrap up
-    if (( ${model_status} == 0 )) ; then            
+    if (( ${model_status} == 0 )) ; then
         if [ "${model_type}" = "ESM" ] || [ "${model_type}" = "AMIP" ]; then
           source ${CANESM_SRC_ROOT}/imsi-config/lib/post_canam_imsi.sh
           source ${CANESM_SRC_ROOT}/imsi-config/lib/post_cpl_imsi.sh
