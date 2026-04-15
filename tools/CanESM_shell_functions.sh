@@ -1813,3 +1813,87 @@ function is_file_or_valid_link() {
     fi
     return $exit_status
 }
+
+reformat_imsi_logfile_for_runlog() {
+    # Reformat the imsi log metadata file so that the .imsi/states
+    # hash contains the msg and log_datetime inside of that key level.
+    # If ".imsi/states" is missing entirely, creates the key and empty value.
+    # Additionally append:
+    #    - state has into metdata
+    #    - job datetime into state
+
+    local input="$1"
+    local output="$2"
+
+    jq '
+    if has(".imsi/states") then
+        .run_tracker.metadata.user as $u   # FIXME/TODO
+        | .[".imsi/states"] as $top
+        | ($top
+        | to_entries
+        | map(select(.key != "msg" and .key != "log_datetime"))
+        | .[0].key) as $state_key
+
+        # special handling for run_storage_dir
+        # FIXME/TODO remove once available: https://gitlab.science.gc.ca/CanESM/imsi/-/merge_requests/129
+        | .run_tracker.metadata.location.run_storage_dir |= gsub("\\$\\{USER\\}"; $u)
+
+        # copy msg/date to level down
+        | .[".imsi/states"][$state_key].msg  = .[".imsi/states"].msg
+        | .[".imsi/states"][$state_key].log_datetime = .[".imsi/states"].log_datetime
+
+        # copy run date into level down
+        | .[".imsi/states"][$state_key].job_start_date = .run_tracker.metadata.model_run_sequence.current_job_start
+
+        # copy state key into metadata
+        | .run_tracker.metadata.model_run_sequence.current_imsi_state_hash = $state_key
+
+        # delete top‑level msg/date
+        | del(.[".imsi/states"].msg, .[".imsi/states"].log_datetime)
+
+        # enforce order: msg, date, then the rest
+        | .[".imsi/states"][$state_key] |= (
+            to_entries
+            | (map(select(.key == "job_start_date"))
+            + map(select(.key == "msg"))
+            + map(select(.key == "log_datetime"))
+            + map(select(.key != "job_start_date" and .key != "msg" and .key != "log_datetime")))
+            | map({(.key): .value}) | add
+        )
+    else
+        # if states were missing, add empty
+        .["imsi/states"] = {}
+    end
+    ' ${input} > ${output}
+}
+
+# for Run Tracker
+merge_runlog_for_tracking() {
+    # merge the imsi log metadata files together, such that:
+    #   metadata taken from the newest file (from update)
+    #      except init_systime (from previous)
+    #   .imsi/states information is merged
+
+    local update="$1"
+    local previous="$2"
+    local output="${3:-$2}"
+
+    local tmpfile=$(mktemp)
+
+    jq -n \
+        --argfile u "$update" \
+        --argfile p "$previous" '
+        {
+        run_tracker: {
+            metadata: (
+            $p.run_tracker.metadata
+            + ($u.run_tracker.metadata
+                | {tracking_systime}
+                | with_entries(select(.value != null))
+                )
+            )
+        },
+        ".imsi/states": ($p[".imsi/states"] * $u[".imsi/states"])
+        }
+    ' > "$tmpfile" && mv "$tmpfile" "$output"
+}
