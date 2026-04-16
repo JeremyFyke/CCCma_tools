@@ -138,7 +138,9 @@ for index in $(seq 1 $inner_loop_count); do
         source ${WRK_DIR}/config/imsi_directory_packing.sh
         export RUNPATH=${RUNPATH}/${year}
         mkdir -p ${RUNPATH}
-        source ${WRK_DIR}/config/imsi_save_output_files.sh
+        if (( save_output_files == 1 )); then
+          source ${WRK_DIR}/config/imsi_save_output_files.sh
+        fi
     fi
 done #END OF INTERNAL LOOP
 
