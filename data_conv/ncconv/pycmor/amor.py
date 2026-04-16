@@ -1955,11 +1955,7 @@ def load_ccc(
                 assert len(td) == ntim
                 if frequency in ['3hr', '3hrPt']:
                     td_gap = np.ones(ntim)/(hpd/3.)
-<<<<<<< HEAD
-                elif frequency in ['1hr', '1hrPt', '1hrCM']: 
-=======
                 elif frequency in ['1hr', '1hrPt']:
->>>>>>> d9c5bcb7 (pycmor:)
                     td_gap = np.ones(ntim)/hpd
                 elif frequency in ['subhrPt']:
                     # Find spacing in timesteps, convert it to spacing in days
