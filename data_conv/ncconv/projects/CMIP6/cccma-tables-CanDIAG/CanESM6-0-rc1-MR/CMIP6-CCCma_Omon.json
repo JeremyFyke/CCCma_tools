@@ -2641,7 +2641,7 @@
   },
   "msftbarot": {
     "CCCma check": "DY",
-    "CCCma hist file": "1m_grid_u_ar6",
+    "CCCma hist file": "1m_grid_u",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "msftbarot",
