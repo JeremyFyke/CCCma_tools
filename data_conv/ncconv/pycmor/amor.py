@@ -1132,17 +1132,9 @@ def load_ccc(
     lb.append(      dimensions  == 'longitude latitude alt40 scatratio time' \
                 and optdeck     == 'PLACEHOLDER' ) # will be cfadLidarsr532_Emon
 
-
     # template for a new case
     #lb.append(      dimensions  == '' \
     #            and optdeck     == '' )
-
-    if any(lb):
-        assert CCC_METHOD == 'cccma_py'  # 11may.23 have not yet tested other methods for these special cases
-
-        sort_vars=False
-        msg('Setting sort_vars=False for variable {}_{} with dimensions=\'{}\''\
-            .format(cmorvar, cmortable, dimensions))
 
     if CCC_METHOD == 'cccma_py':
         # Open ccc file ("ccc" = CCCma binary format)
@@ -2388,6 +2380,9 @@ def agcm_to_cmor(
     # that. Hence this option should be used with caution.
     set_grid = None # None ==> don't set any grids
 
+    # TODO: see if these block and the "expand_dim" blocks can be refactored,
+    # without having the KHEM -> tau dimension stacked inside the levels dim
+    # by the ccc reader. 
     d_coord = d_table['coordinate']['axis_entry']
     if   (  dimensions  == 'longitude latitude plev7c tau time' \
             and optdeck == 'cospmask_prestau_v2' ):
@@ -2489,7 +2484,7 @@ def agcm_to_cmor(
 
             # Move the dimension being expanded to be the last dimension of the data array (ad)
             n = len(ad.shape)
-            perm = range(n)
+            perm = list(range(n))
             perm[dim] = n-1
             perm[n-1] = dim
             ad = np.transpose(ad, perm)
@@ -2608,7 +2603,7 @@ def agcm_to_cmor(
         dim_lev = 2
         if dim != dim_lev:
             n = len(ad.shape)
-            perm = range(n)
+            perm = list(range(n))
             perm[dim] = dim_lev
             perm[dim_lev] = dim
             ad = np.transpose(ad, perm)
