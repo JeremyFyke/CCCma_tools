@@ -13,7 +13,10 @@ log_output_dir=${WRK_DIR}/.imsi/runlogging
 mkdir -p "$log_output_dir"
 
 # create the log for this model loop
-log_output_file=log_${runid}_${job_start_date}-${job_stop_date}.json
+run_start_date_YYYYMMDD=$(printf "%04d%02d%02d" $run_start_year $run_start_month $run_start_day )
+job_stop_date_YYYYMMDD=$(printf "%04d%02d%02d"  $job_stop_year  $job_stop_month  $job_stop_day )
+job_start_date_YYYYMMDD=$(printf "%04d%02d%02d" $job_start_year $job_start_month $job_start_day )
+log_output_file=log_${runid}_${job_start_date_YYYYMMDD}-${job_stop_date_YYYYMMDD}.json
 log_message="$(basename "${BASH_SOURCE[0]}") : start=${job_start_date} stop=${job_stop_date}"
 
 if [ -e $runlog_metadata_template ]; then
@@ -34,23 +37,25 @@ if [ -e $runlog_metadata_template ]; then
     -a current_start_datetime $job_start_date \
     -a init_imsi_state "$init_imsi_state" \
     -a canesm_src_setup_hash "$canesm_src_setup_hash" \
-    -o "$log_output_dir/$log_output_file" \
+    -o "$log_output_file" \
     --verbose
 else
   with_venv "$IMSI_VENV" imsi log-state -m "$log_message" -p "${WRK_DIR}"
 fi
 
 # merge log files
-runlog_file=runlog_${runid}_${job_start_date}-${job_stop_date}.json
-reformat_imsi_logfile_for_runlog $log_output_dir/$log_output_file $log_output_dir/$runlog_file
+joblog_file=runlog_${runid}_${job_start_date_YYYYMMDD}-${job_stop_date_YYYYMMDD}.json
+reformat_imsi_logfile_for_runlog $log_output_file $joblog_file
 
-runlog_runid=$log_output_dir/runlog_${runid}.json
-if [ -e $runlog_runid ]; then
+runlog_runid=runlog_${runid}.json
+if [ -e $log_output_dir/$runlog_runid ]; then
   # overwrite previous version
-  merge_runlog_for_tracking $runlog_runid $log_output_dir/$runlog_file $runlog_runid
+  merge_runlog_for_tracking $log_output_dir/$runlog_runid $joblog_file $runlog_runid
 else
-  cp $log_output_dir/$runlog_file $runlog_runid
+  cp $joblog_file $runlog_runid
 fi
+
+cp $joblog_file $runlog_runid $log_output_dir/
 
 #
 # model_run
