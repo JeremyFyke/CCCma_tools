@@ -49,13 +49,12 @@ reformat_imsi_logfile_for_runlog $log_output_file $joblog_file
 
 runlog_runid=runlog_${runid}.json
 if [ -e $log_output_dir/$runlog_runid ]; then
-  # overwrite previous version
+  # Create the combined lof file
   merge_runlog_for_tracking $log_output_dir/$runlog_runid $joblog_file $runlog_runid
 else
   cp $joblog_file $runlog_runid
 fi
 
-cp $joblog_file $runlog_runid $log_output_dir/
 
 #
 # model_run
@@ -81,7 +80,7 @@ for index in $(seq 1 $inner_loop_count); do
     source ${WRK_DIR}/config/shell_parameters
 
       # remove execution specific files (for internal chunking)
-      rm -f * # ocean.output* ${RANK_OUTPUT_PRFX}.* time.step*
+      rm -f ocean.output* rank.* time.step*
 
     # NB even though this is being called inside the internal loop, there is a danger if
     # the internal loop >12m. In this case, the model run will span multiple years, but
@@ -157,4 +156,12 @@ for index in $(seq 1 $inner_loop_count); do
         source ${WRK_DIR}/config/imsi_save_output_files.sh
     fi
 done #END OF INTERNAL LOOP
+
+# save the cumulated state and send to the tracking system (if all internal loop succeeded)
+cp $joblog_file $runlog_runid $log_output_dir/
+save $runlog_runid runlog_${runid}_${run_start_date_YYYYMMDD}-${job_stop_date_YYYYMMDD}.json
+if [[ $send_state_to_tracking -eq 1 ]]; then
+  cp -L $runlog_runid ${tracking_staging_dir}/$runlog_runid
+fi
+release $runlog_runid $joblog_file
 
