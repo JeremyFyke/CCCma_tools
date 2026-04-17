@@ -1,0 +1,36 @@
+#!/bin/sh
+set -e
+# mask out where first layer PORG is <= 0
+
+if [ $# -ne 4 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+inp=$2
+desc=$3
+out=$4
+
+release inp desc porg porg1 .ccc_cards
+access  inp  ${pfx}_${inp}
+access  desc ${pfx}_${desc}
+
+# Figure out how many layers there are for PORG (mirroring your soil logic)
+no_of_layers=`ggstat desc | grep DZG | wc -l`
+if [ $no_of_layers -gt 10 ]; then
+   use_no_of_layers=$no_of_layers
+else
+   use_no_of_layers=" $no_of_layers"
+fi
+
+# Select PORG field for all layers
+echo "C*SELECT.  STEP         0 999999999    1         1   $use_no_of_layers NAME  PORG" | ccc select desc porg
+
+# Select the first layer of PORG as the mask
+echo "C*SELLEV      1    1" | ccc sellev porg porg1
+
+# Mask: > 0.0 keeps, <= 0.0 sets to missing (1.E38).  
+echo "C*FMSKPLT         -1 NEXT   GT      0.00    1     1.E38    1    1" | ccc fmskplt inp ${pfx}_${out} porg1
+
+release inp desc porg porg1 .ccc_cards

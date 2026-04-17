@@ -1,0 +1,31 @@
+#!/bin/sh
+set -e
+# add two files, select first layer, and mask using first layer of PORG
+
+if [ $# -ne 5 ] ; then
+  echo "Usage: \$0 <prefix> <infile1> <infile2> <descfile> <outfile>"
+  exit 1
+fi
+
+pfx=\$1
+inp1=\$2
+inp2=\$3
+desc=\$4
+out=\$5
+
+release inp1 inp2 desc inp12 inp12_sellev porg porg1 .ccc_cards
+
+# Access inputs
+access inp1 ${pfx}_${inp1}
+access inp2 ${pfx}_${inp2}
+access desc ${pfx}_${desc}
+
+# Add fields
+add inp1 inp2 inp12
+
+# Select first layer of sum
+echo "              1    1" | ccc sellev inp12 inp12_sellev
+
+# --- Select PORG and masking ---
+# Get number of DZG layers (for selecting PORG properly)
+no_of_layers=`gg

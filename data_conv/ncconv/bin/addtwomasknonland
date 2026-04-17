@@ -1,0 +1,39 @@
+#!/bin/sh
+set -e
+# add two files (e.g., SIC and SNO) and mask using first layer of PORG (>0)
+
+if [ $# -ne 5 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+inp1=$2
+inp2=$3
+desc=$4
+out=$5
+
+release inp1 inp2 inp12 desc porg porg1 .ccc_cards
+access inp1 ${pfx}_${inp1}
+access inp2 ${pfx}_${inp2}
+access desc ${pfx}_${desc}
+
+# Add two files
+add inp1 inp2 inp12
+
+# Select all layers of PORG (matching soil thickness logic)
+no_of_layers=`ggstat desc | grep DZG | wc -l`
+if [ $no_of_layers -gt 10 ]; then
+   use_no_of_layers=$no_of_layers
+else
+   use_no_of_layers=" $no_of_layers"
+fi
+echo "C*SELECT.  STEP         0 999999999    1         1   $use_no_of_layers NAME  PORG" | ccc select desc porg
+
+# Select first layer of PORG as the mask
+echo "C*SELLEV      1    1" | ccc sellev porg porg1
+
+# Mask using PORG1: set to missing if PORG1 <= 0
+echo "C*FMSKPLT         -1 NEXT   GT      0.00    1     0.E00    1    1" | ccc fmskplt inp12 ${pfx}_${out} porg1
+
+release inp1 inp2 inp12 desc porg porg1 .ccc_cards

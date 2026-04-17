@@ -1,0 +1,44 @@
+#!/bin/sh
+set -e
+# mask with first layer of PORG > 0, then multiply by 12.011E-9
+
+if [ $# -ne 4 ] ; then
+  echo "Usage: $0 <prefix> <input> <desc> <output>"
+  exit 1
+fi
+
+pfx=$1
+inp=$2
+desc=$3
+out=$4
+
+# Step 1: Mask using first layer of PORG (set values where PORG1 <= 0 to missing 1.E38)
+release inp desc porg porg1 .ccc_cards
+access  inp  ${pfx}_${inp}
+access  desc ${pfx}_${desc}
+
+# Count number of DZG layers (for proper PORG selection)
+no_of_layers=`ggstat desc | grep DZG | wc -l`
+if [ $no_of_layers -gt 10 ]; then
+   use_no_of_layers=$no_of_layers
+else
+   use_no_of_layers=" $no_of_layers"
+fi
+
+# Select PORG field for all layers
+echo "C*SELECT.  STEP         0 999999999    1         1   $use_no_of_layers NAME  PORG" | ccc select desc porg
+
+# Select first layer of PORG
+echo "C*SELLEV      1    1" | ccc sellev porg porg1
+
+# Mask: only keep where PORG1 > 0, set to missing (1.E38) elsewhere
+echo "C*FMSKPLT         -1 NEXT   GT      0.00    1     1.E38    1    1" | ccc fmskplt inp ${pfx}_${out}_masked porg1
+
+release inp desc porg porg1 .ccc_cards
+
+# Step 2: Multiply retained values by 12.011E-9
+release inp
+access  inp ${pfx}_${out}_masked
+echo "           12.011E-9" | ccc xlin inp ${pfx}_${out}
+
+release inp ${pfx}_${out}_masked
