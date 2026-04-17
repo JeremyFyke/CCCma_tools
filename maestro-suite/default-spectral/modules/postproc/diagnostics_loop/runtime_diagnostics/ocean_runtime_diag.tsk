@@ -1,0 +1,20 @@
+#!/bin/bash
+#   ocean_runtime_diag.tsk
+if (( with_rtd_nemo == 1 )); then
+    year=$(pad_integer $job_stop_year 4)
+    mon=$(pad_integer $job_stop_month 2)
+    if (( $with_merge_1y_nemo == 1 ));then  
+        # with_merge_1y_nemo merged the sub-yearly files, nemo_rtd_mons list now only use the first element of months_gs
+        nemo_rtd_mons=$( echo $months_gs | tr ',' ' ' | xargs printf "%02d " | cut -d " " -f1 )  
+    else # with_merge_1y_nemo disabled, nemo_rtd_mons list stay complete
+        nemo_rtd_mons=$( echo $months_gs | tr ',' ' ' | xargs printf "%02d ")
+    fi
+
+
+    #~~~~~~~~~~~~~~~~~~~~~
+    # Run the diagnostics
+    #~~~~~~~~~~~~~~~~~~~~~
+    source ${CANESM_SRC_ROOT}/CanNEMO/rtd/canesm_nemo_runtime_diag.sh
+else
+    echo "Skipping ocean rtds as with_rtd_nemo != 1"
+fi

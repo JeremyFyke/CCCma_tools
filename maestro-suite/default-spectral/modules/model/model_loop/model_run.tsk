@@ -1,0 +1,104 @@
+#!/bin/bash
+# This script runs the canesm / canam / cannemo model. It replaces gcmrun/ogcmrun etc
+# This is the imsi specific version, and is using many input and features from imsi
+source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
+
+with_venv "$IMSI_VENV" imsi log-state -m "$(basename "${BASH_SOURCE[0]}") : start=${job_start_date} stop=${job_stop_date}" -p ${WRK_DIR}
+
+#assumes an integer ratio below--this should be enforced by imsi
+inner_loop_count=$(( number_of_model_internal_chunks / number_of_model_chunks ))
+
+for index in $(seq 1 $inner_loop_count); do
+    with_venv "$IMSI_VENV" imsi chunk-manager create-time-env-file from-index --start-time=$job_start_date --stop-time=$job_stop_date \
+                      --chunk-size=$model_internal_chunk_size --loop-index=$index --prefix="inner_loop" --output-file="inner_loop_time_params"
+    source inner_loop_time_params
+    
+    echo "Processing inner loop: $inner_loop_start_date to $inner_loop_stop_date"
+    
+    # set time params needed for accessing files. Consider replacing with consistent
+    # timers (e.g. inner_loop_start). Interface like this maybe should be defined in
+    # shell parameters.
+    year=${inner_loop_start_YYYY} 
+
+    # Sourcing this file will populate variables relying on "inner loop" timers, set directly above
+    # Notably $model and $model_rs 
+    source ${WRK_DIR}/config/shell_parameters
+
+      # remove execution specific files (for internal chunking)
+      rm -f * # ocean.output* ${RANK_OUTPUT_PRFX}.* time.step*
+
+    # NB even though this is being called inside the internal loop, there is a danger if
+    # the internal loop >12m. In this case, the model run will span multiple years, but
+    # only the input files for the first year will be obtained (due to getting split files).
+    # So currently, while a submission can be run for >12m, each execution should be <=12m.
+    # It is possible to add logic to relax this, ala, for year in inner_loop_start_year:inner_loop_stop_year.
+    # Note, the assumption is not different from the config-canesm system. Indeed, the solution here
+    # is far more robust, because the config-canesm system obtains files even outside the inner loop.
+    # that makes very hard assumptions that were not advertised!
+    source ${WRK_DIR}/config/imsi_get_input_files.sh
+
+    # Do model specific preludes 
+    total_mpi_tasks=0
+    if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "AMIP" ]; then
+      source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_canam_imsi.sh
+      source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_cpl_imsi.sh
+      total_mpi_tasks=$(( total_mpi_tasks + CanAM_MPIPROCS + CanCPL_MPIPROCS ))
+    fi
+
+    if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "OMIP" ]; then
+        source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_nemo_imsi.sh
+        nemo_end_step=`get_namelist_var nn_itend namelist_cfg` # this is required by directory packing below to know the RS to use
+        total_mpi_tasks=$(( total_mpi_tasks + CanNEMO_MPIPROCS ))
+    fi
+
+    # Create output files into which stdout/err will be written
+    # This is necessary to have them respect umask permissions. If the scheduler/mpirun creates them
+    # they will be read only by the user (problem for debugging support)
+    for i in $(seq 1 $total_mpi_tasks); do
+        rank=$((i - 1))
+        touch rank.${rank}.oe # this name is a convention, not really necessary to configure
+        chmod +r rank.${rank}.oe
+    done
+
+    # Run the model
+    # Model run script generated within imsi is executed
+    ${WRK_DIR}/config/imsi-model-run.sh && model_status=$? || model_status=$?
+    printf "Model run completed!\n\t model_status=$model_status\n"
+
+    #  ------------------------------- Concatenate the stdout/stderr file by component
+    # NCS: I'm not putting this saving of rank/ocean.output files in here.
+    # Why? If the model crashed, users can/should inspect the tmpdir not RUNPATH. 
+    # If it did not crash, this is almost certainly never looked at.
+    # If something is really needed for posterity, it can/should be put in restarts (as is ocean.output)
+    # Also, concatentated files are just brutal to parse. I think this mostly
+    # only exists because it was done as legacy under cccjob where there was active
+    # scratch cleanup, but does not make as much sense under the new systems.
+
+    #  ------------------------------- Exit if model is aborted
+    if (( model_status != 0 )) ; then
+      bail_message="The model existed with a non-zero exit status!"
+      bail_message+=" See saved ${model_rs}*_stdout_stderr files or rank specific files at $(pwd)!"
+      bail "$bail_message"
+    fi
+
+    # If model completed as expected then do postlude wrap up
+    if (( ${model_status} == 0 )) ; then            
+        if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "AMIP" ]; then
+          source ${CANESM_SRC_ROOT}/imsi-config/lib/post_canam_imsi.sh
+          source ${CANESM_SRC_ROOT}/imsi-config/lib/post_cpl_imsi.sh
+        fi
+        if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "OMIP" ]; then
+            source ${CANESM_SRC_ROOT}/imsi-config/lib/post_nemo_imsi.sh
+        fi
+
+        # output the shell environment, to be saved
+        env > ${model_rs}env                # This we have to do here.
+
+        # Put the output files into defined directories and save them
+        source ${WRK_DIR}/config/imsi_directory_packing.sh
+        export RUNPATH=${RUNPATH}/${year}
+        mkdir -p ${RUNPATH}
+        source ${WRK_DIR}/config/imsi_save_output_files.sh
+    fi
+done #END OF INTERNAL LOOP
+
