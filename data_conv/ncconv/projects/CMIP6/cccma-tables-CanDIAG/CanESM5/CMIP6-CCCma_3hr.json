@@ -182,7 +182,7 @@
     "CCCma TS var name": "tos",
     "CCCma diag file": "3h_grid_t",
     "CCCma units": "degC",
-    "CCCma hist file": "3h_grid_t",
+    "CCCma hist file": "3h_grid_t_ar6",
     "CCCma check": "DY",
     "MIPs (requesting)": "  CMIP(1,1,1,1,1,1), HighResMIP(1,1,1), VIACSAB(1,1,1)",
     "experiments": "  abrupt-4xCO2 (CMIP:1,CMIP:1), amip (CMIP:1,HighResMIP:1,VIACSAB:1), 1pctCO2 (CMIP:1,VIACSAB:1), historical (CMIP:1,HighResMIP:1,VIACSAB:1), piControl (CMIP:1,HighResMIP:1)"

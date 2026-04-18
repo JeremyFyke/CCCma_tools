@@ -1061,7 +1061,7 @@
   },
   "evs": {
     "CCCma check": "DY",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": " evs ",
@@ -1509,7 +1509,7 @@
   },
   "friver": {
     "CCCma check": "NL; DY",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "friver",
@@ -1573,7 +1573,7 @@
   },
   "fsitherm": {
     "CCCma check": "NL; DY",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "fsitherm",
@@ -1797,11 +1797,11 @@
   },
   "hflso": {
     "CCCma check": "NL; Do not provide, DY.",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "hflso",
-    "CCCma diag file": "1m_grid_t",
+    "CCCma diag file": "1m_grid_t_ar6",
     "CCCma units": null,
     "CCCma optional deck": null,
     "CCCma comment": "Added by NL directly from XIOS.",
@@ -1925,11 +1925,11 @@
   },
   "hfsso": {
     "CCCma check": "NL; DY",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "hfsso",
-    "CCCma diag file": "1m_grid_t",
+    "CCCma diag file": "1m_grid_t_ar6",
     "CCCma units": null,
     "CCCma optional deck": null,
     "CCCma comment": "Added by NL direclty from XIOS.",
@@ -2549,7 +2549,7 @@
   },
   "masso": {
     "CCCma check": "NL;DY",
-    "CCCma hist file": "1m_scalar",
+    "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "masso",
@@ -2565,7 +2565,7 @@
   },
   "mfo": {
     "CCCma check": "AS, DY",
-    "CCCma hist file": "1m_scalar",
+    "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "mfo",
@@ -2597,7 +2597,7 @@
   },
   "mlotstmax": {
     "CCCma check": "NL; DY",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "mlotstmax",
@@ -2613,7 +2613,7 @@
   },
   "mlotstmin": {
     "CCCma check": "NL; DY",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "mlotstmin",
@@ -2629,7 +2629,7 @@
   },
   "mlotstsq": {
     "CCCma check": "NL; DY",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "mlotstsq",
@@ -2965,7 +2965,7 @@
   },
   "obvfsq": {
     "CCCma check": "NL; DY; OS",
-    "CCCma hist file": "1m_grid_w",
+    "CCCma hist file": "1m_grid_w_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "obvfsq",
@@ -2997,7 +2997,7 @@
   },
   "pbo": {
     "CCCma check": "NL; DY; OS",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "pbo",
@@ -3556,7 +3556,7 @@
   },
   "prra": {
     "CCCma check": "NL; DY",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "prra",
@@ -3620,7 +3620,7 @@
   },
   "rsdo": {
     "CCCma check": "NL; DY; OS",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "rsdo",
@@ -3636,7 +3636,7 @@
   },
   "rsntds": {
     "CCCma check": "NL; DY; OS (but it is not clear to me if ocean albedo has been factored into this field)",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "rsntds",
@@ -3668,7 +3668,7 @@
   },
   "sfdsi": {
     "CCCma check": null,
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "sfdsi",
@@ -3780,7 +3780,7 @@
   },
   "sob": {
     "CCCma check": "NL; DY; OS",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "sob",
@@ -3796,7 +3796,7 @@
   },
   "soga": {
     "CCCma check": "NL; DY; OS",
-    "CCCma hist file": "1m_scalar",
+    "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "soga",
@@ -3812,7 +3812,7 @@
   },
   "sos": {
     "CCCma check": "NL; DY; OS",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "sos",
@@ -3828,7 +3828,7 @@
   },
   "sosga": {
     "CCCma check": "DY; OS",
-    "CCCma hist file": "1m_scalar",
+    "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "sosga",
@@ -4084,7 +4084,7 @@
   },
   "tob": {
     "CCCma check": "NL; DY; OS",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "tob",
@@ -4116,7 +4116,7 @@
   },
   "tosga": {
     "CCCma check": "DY; OS",
-    "CCCma hist file": "1m_scalar",
+    "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "tosga",
@@ -4132,7 +4132,7 @@
   },
   "tossq": {
     "CCCma check": "NL; DL",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "tossq",
@@ -4212,7 +4212,7 @@
   },
   "volcello": {
     "CCCma check": "See Ofx, DY",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "volcello",
@@ -4244,7 +4244,7 @@
   },
   "vsf": {
     "CCCma check": "DY",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "vsf",
@@ -4324,7 +4324,7 @@
   },
   "vsfsit": {
     "CCCma check": "NL; DY",
-    "CCCma hist file": "1m_ grid_t",
+    "CCCma hist file": "1m_ grid_t_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "vsfsit",
@@ -4340,7 +4340,7 @@
   },
   "wfcorr": {
     "CCCma check": "zeros except for faf-all & faf-water, DY",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "wfcorr",
@@ -4372,7 +4372,7 @@
   },
   "wfonocorr": {
     "CCCma check": "DY; OS",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "wfonocorr",
@@ -4612,7 +4612,7 @@
   },
   "zossq": {
     "CCCma check": "DY",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "zossq",
@@ -4628,7 +4628,7 @@
   },
   "zostoga": {
     "CCCma check": "DY; OS",
-    "CCCma hist file": "1m_scalar",
+    "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "zostoga",

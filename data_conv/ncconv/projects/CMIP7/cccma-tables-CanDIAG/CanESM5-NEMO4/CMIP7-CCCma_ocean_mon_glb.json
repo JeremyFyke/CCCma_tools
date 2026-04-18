@@ -13,7 +13,7 @@
     "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": "",
     "CCCma units": "kg m-2",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "GS: We provide Omon.pfscint instead."
@@ -89,7 +89,7 @@
     "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": "",
     "CCCma units": "J m-2",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": ""
@@ -108,7 +108,7 @@
     "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": " mltbym1",
     "CCCma units": "kg m-2 s-1 ",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY (key_coupled + conservative method), DY. 2. Post-processing: change sign."
@@ -640,7 +640,7 @@
     "CCCma diag file": "1m_scalar",
     "CCCma optional deck": "",
     "CCCma units": "kg",
-    "CCCma hist file": "1m_scalar",
+    "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "The Boussinesq reference density rhozero is 1026.0 kg m-3"
@@ -659,7 +659,7 @@
     "CCCma diag file": "1m_scalar",
     "CCCma optional deck": "",
     "CCCma units": "kg/s",
-    "CCCma hist file": "1m_scalar",
+    "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added by DY in offline computation routines (a mask file with 15 sections is provided by OS). 2. Post-processing: add definitions of oline."
@@ -697,7 +697,7 @@
     "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": "",
     "CCCma units": "m",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added by DY."
@@ -716,7 +716,7 @@
     "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": "",
     "CCCma units": "m",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added by DY."
@@ -735,7 +735,7 @@
     "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": "",
     "CCCma units": "m",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": " 1. Added by DY based on the document"
@@ -1001,7 +1001,7 @@
     "CCCma diag file": "1m_grid_w",
     "CCCma optional deck": "",
     "CCCma units": "s-2",
-    "CCCma hist file": "1m_grid_w",
+    "CCCma hist file": "1m_grid_w_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added by DY (set key_diaar5); Also note that the negative values appeared have to do with the formulation, see paper by Jack and McDougall (1995) for detail, DY. "
@@ -1039,7 +1039,7 @@
     "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": "",
     "CCCma units": "Pa",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY. Requires adjustment (see OMIP doc, p3253); the reference for the adjustment is in p70 (229) of Griffies and Greatbatch (2012). Or make a note in meta data. 2. Post-processing: (1) unit conversion ( * 1e+4 )."
@@ -1058,7 +1058,7 @@
     "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": "",
     "CCCma units": "kg m-2",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": ""
@@ -1077,7 +1077,7 @@
     "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": "",
     "CCCma units": "J m-2",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": ""
@@ -1153,7 +1153,7 @@
     "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": "",
     "CCCma units": "kg m-2",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "GS: We provide Omon.pfscint instead."
@@ -1248,7 +1248,7 @@
     "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": "",
     "CCCma units": "kg/m2/s",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY (set key_diaar5)."
@@ -1362,7 +1362,7 @@
     "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": "",
     "CCCma units": "kg m-2 -s ",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "Added by NL directly from XIOS."
@@ -1476,7 +1476,7 @@
     "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": "",
     "CCCma units": "0.001",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added by DY (set key_diaar5)."
@@ -1495,7 +1495,7 @@
     "CCCma diag file": "1m_scalar",
     "CCCma optional deck": " ",
     "CCCma units": 0.001,
-    "CCCma hist file": "1m_scalar",
+    "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added by DY (set key_diaar5)."
@@ -1533,7 +1533,7 @@
     "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": "",
     "CCCma units": "1e-6",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "Added by NL directly from NEMO4."
@@ -1932,7 +1932,7 @@
     "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": "",
     "CCCma units": "degC",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added by NL directly from XIOS. 2. Coded by GS as potential temperature in NEMO's diaar5.F90."
@@ -1951,7 +1951,7 @@
     "CCCma diag file": "1m_scalar",
     "CCCma optional deck": "",
     "CCCma units": "degC",
-    "CCCma hist file": "1m_scalar",
+    "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added by DY (NL: no need for key_diaar5 in NEMO4). "
@@ -1989,7 +1989,7 @@
     "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": "",
     "CCCma units": "degC*degC",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": " 1. Consistency between the document and nemo code checked by DY. "
@@ -2084,7 +2084,7 @@
     "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": "",
     "CCCma units": "m3",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Updated by NL"
@@ -2122,7 +2122,7 @@
     "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": "mltby1em3",
     "CCCma units": "kg*1e-3 m-2 s-1",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added by DY. emp_x_sss except FAFMIP experiments. 2. Post-processing: (1) unit conversion (*0.001)."
@@ -2217,7 +2217,7 @@
     "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": "",
     "CCCma units": "kg m-2 s-1 ",
-    "CCCma hist file": "1m_ grid_t",
+    "CCCma hist file": "1m_ grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY (set key_diaar5)."
@@ -2293,7 +2293,7 @@
     "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": "",
     "CCCma units": "kg m-2 s-1",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "zeros except for faf-all & faf-water"
@@ -2502,7 +2502,7 @@
     "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": "",
     "CCCma units": "m2",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added by DY based on the document as (sshn(:,:) - (zvolssh / area_tot)) ** 2. "

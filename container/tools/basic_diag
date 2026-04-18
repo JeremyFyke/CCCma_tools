@@ -35,7 +35,7 @@
   start_date=${DIAG_YEAR}0101
   stop_date=${DIAG_YEAR}1231
 
-  for sfx in 'grid_T' 'grid_U' 'grid_V' 'grid_W' 'icemod' 'diad_T' 'btrc_T' ; do
+  for sfx in 'grid_T' 'grid_U' 'grid_V' 'grid_W' 'icemod' 'diad_T' 'btrc_T' 'grid_T_ar6' 'grid_U_ar6' 'grid_V_ar6' 'grid_W_ar6' ; do
       pfx=${RUNID}_1m_${start_date}_${stop_date}_$sfx
       rebuild_nemo_tiles 
   done
