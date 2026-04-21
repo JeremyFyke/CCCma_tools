@@ -2,30 +2,148 @@
 set -e
 # add two files, select first layer, and mask using first layer of PORG
 
-if [ $# -ne 5 ] ; then
-  echo "Usage: \$0 <prefix> <infile1> <infile2> <descfile> <outfile>"
+# test this by commeting lines 23, 26, 30 i.e. the access lines and uncommenting the "ln -sf" lines below
+# and calling it as follows e.g.
+# ./wglfone_masknonland some_canem6_prefix boo1 boo2 mrsol
+
+
+if [ $# -ne 4 ] ; then
+  echo "Usage: \$0 <prefix> <infile1> <infile2> <outfile>"
   exit 1
 fi
 
-pfx=\$1
-inp1=\$2
-inp2=\$3
-desc=\$4
-out=\$5
+pfx=$1
+inp1=$2#!/bin/sh
+set -e
+# add two files, select first layer, and mask using first layer of PORG
+
+# test this by commeting lines 23, 26, 30 i.e. the access lines and uncommenting the "ln -sf" lines below
+# and calling it as follows e.g.
+# ./wglfone_masknonland some_canem6_prefix boo1 boo2 mrsol
+
+
+if [ $# -ne 4 ] ; then
+  echo "Usage: \$0 <prefix> <infile1> <infile2> <outfile>"
+  exit 1
+fi
+
+pfx=$1
+inp1=$2
+inp2=$3
+out=$4
 
 release inp1 inp2 desc inp12 inp12_sellev porg porg1 .ccc_cards
 
 # Access inputs
 access inp1 ${pfx}_${inp1}
+#ln -sf /fs/site7/eccc/crd/cccma/users/rsc001/canesm_runs/sc-can6-cm7-t4/data/2659/sc_sc-can6-cm7-t4_265901_265912_gp_wgf.001 inp1
+
 access inp2 ${pfx}_${inp2}
-access desc ${pfx}_${desc}
+#ln -sf /fs/site7/eccc/crd/cccma/users/rsc001/canesm_runs/sc-can6-cm7-t4/data/2659/sc_sc-can6-cm7-t4_265901_265912_gp_wgl.001 inp2
+
+# access data desp file
+pfxgp=`echo ${pfx} | sed -e "s/_dd/_gp/"`
+access desc ${pfxgp}_data_description
+#ln -sf /fs/site7/eccc/crd/cccma/users/rsc001/canesm_runs/sc-can6-cm7-t4/data/2659/sc_sc-can6-cm7-t4_265901_265912_gp_data_description.001 desc
 
 # Add fields
 add inp1 inp2 inp12
 
 # Select first layer of sum
-echo "              1    1" | ccc sellev inp12 inp12_sellev
+echo "              1    1" | ccc sellev inp12 inp12_level1
 
-# --- Select PORG and masking ---
-# Get number of DZG layers (for selecting PORG properly)
-no_of_layers=`gg
+
+# Figure out how many soil layers there using DZG (mirroring your soil logic)
+
+no_of_layers=`ggstat desc | grep DZG | wc -l`
+
+if [ $no_of_layers -gt 10 ]; then
+   use_no_of_layers=$no_of_layers
+else
+   use_no_of_layers=" $no_of_layers"
+fi
+
+# Select PORG field for all layers
+echo "C*SELECT.  STEP         0 999999999    1         1   $use_no_of_layers NAME PORG" | ccc select desc porg
+
+# Select first layer of PORG
+echo "C*SELLEV      1    1" | ccc sellev porg porg1
+
+
+# Masking should always be the last step
+# Mask: only keep where PORG1 > 0, set to missing (1.E38) elsewhere
+echo "C*FMSKPLT         -1 NEXT   GT      0.00    1     1.E38    1    1" | ccc fmskplt inp12_level1 ${pfx}_${out} porg1
+
+ggstat inp1
+ggstat inp2
+ggstat inp12
+ggstat inp12_level1
+ggstat ${pfx}_${out}
+
+release inp1 inp2 desc inp12 inp12_level1 porg porg1 .ccc_cards
+
+
+
+
+
+
+
+
+inp2=$3
+out=$4
+
+release inp1 inp2 desc inp12 inp12_sellev porg porg1 .ccc_cards
+
+# Access inputs
+access inp1 ${pfx}_${inp1}
+#ln -sf /fs/site7/eccc/crd/cccma/users/rsc001/canesm_runs/sc-can6-cm7-t4/data/2659/sc_sc-can6-cm7-t4_265901_265912_gp_wgf.001 inp1
+
+access inp2 ${pfx}_${inp2}
+#ln -sf /fs/site7/eccc/crd/cccma/users/rsc001/canesm_runs/sc-can6-cm7-t4/data/2659/sc_sc-can6-cm7-t4_265901_265912_gp_wgl.001 inp2
+
+# access data desp file
+access desc ${pfx}_${desc}
+#ln -sf /fs/site7/eccc/crd/cccma/users/rsc001/canesm_runs/sc-can6-cm7-t4/data/2659/sc_sc-can6-cm7-t4_265901_265912_gp_data_description.001 desc
+
+# Add fields
+add inp1 inp2 inp12
+
+# Select first layer of sum
+echo "              1    1" | ccc sellev inp12 inp12_level1
+
+
+# Figure out how many soil layers there using DZG (mirroring your soil logic)
+
+no_of_layers=`ggstat desc | grep DZG | wc -l`
+
+if [ $no_of_layers -gt 10 ]; then
+   use_no_of_layers=$no_of_layers
+else
+   use_no_of_layers=" $no_of_layers"
+fi
+
+# Select PORG field for all layers
+echo "C*SELECT.  STEP         0 999999999    1         1   $use_no_of_layers NAME PORG" | ccc select desc porg
+
+# Select first layer of PORG
+echo "C*SELLEV      1    1" | ccc sellev porg porg1
+
+
+# Masking should always be the last step
+# Mask: only keep where PORG1 > 0, set to missing (1.E38) elsewhere
+echo "C*FMSKPLT         -1 NEXT   GT      0.00    1     1.E38    1    1" | ccc fmskplt inp12_level1 ${pfx}_${out} porg1
+
+ggstat inp1
+ggstat inp2
+ggstat inp12
+ggstat inp12_level1
+ggstat ${pfx}_${out}
+
+release inp1 inp2 desc inp12 inp12_level1 porg porg1 .ccc_cards
+
+
+
+
+
+
+
