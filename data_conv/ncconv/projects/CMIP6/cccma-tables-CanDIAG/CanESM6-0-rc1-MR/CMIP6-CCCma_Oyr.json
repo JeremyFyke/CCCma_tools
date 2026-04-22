@@ -181,11 +181,11 @@
   },
   "cfc11": {
     "CCCma check": null,
-    "CCCma hist file": "1m_cfc_t",
+    "CCCma hist file": "1m_btrc_t",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
-    "CCCma TS var name": "CFC11",
-    "CCCma diag file": "1m_cfc_t",
+    "CCCma TS var name": "cfc11",
+    "CCCma diag file": "1m_btrc_t",
     "CCCma units": "mol m-3",
     "CCCma optional deck": "meanm2y",
     "CCCma comment": null,
@@ -197,11 +197,11 @@
   },
   "cfc12": {
     "CCCma check": null,
-    "CCCma hist file": "1m_cfc_t",
+    "CCCma hist file": "1m_btrc_t",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
-    "CCCma TS var name": "CFC12",
-    "CCCma diag file": "1m_cfc_t",
+    "CCCma TS var name": "cfc12",
+    "CCCma diag file": "1m_btrc_t",
     "CCCma units": null,
     "CCCma optional deck": "meanm2y",
     "CCCma comment": null,
@@ -517,7 +517,7 @@
   },
   "difvho": {
     "CCCma check": "NL; DL",
-    "CCCma hist file": "1m_grid_w_ar6 ",
+    "CCCma hist file": "1m_grid_w ",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": " difvho ",
@@ -533,7 +533,7 @@
   },
   "difvso": {
     "CCCma check": "NL; DL",
-    "CCCma hist file": "1m_grid_w_ar6",
+    "CCCma hist file": "1m_grid_w",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": " difvso ",
@@ -1093,7 +1093,7 @@
   },
   "opottempdiff": {
     "CCCma check": "DY; OS",
-    "CCCma hist file": "1y_grid_t_ar6",
+    "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": " ttrd_zdfp ",
@@ -1109,7 +1109,7 @@
   },
   "opottempmint": {
     "CCCma check": "NL; DY",
-    "CCCma hist file": "1y_grid_t_ar6 ",
+    "CCCma hist file": "1y_grid_t ",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "opottempmint",
@@ -1125,7 +1125,7 @@
   },
   "opottemppadvect": {
     "CCCma check": "DY; OS",
-    "CCCma hist file": "1y_grid_t_ar6 ",
+    "CCCma hist file": "1y_grid_t ",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "opottemppadvect",
@@ -1141,7 +1141,7 @@
   },
   "opottemppmdiff": {
     "CCCma check": "DY; OS",
-    "CCCma hist file": "1y_grid_t_ar6 ",
+    "CCCma hist file": "1y_grid_t ",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": " ttrd_ldf ttrd_zdf ttrd_zdfp ",
@@ -1173,7 +1173,7 @@
   },
   "opottemprmadvect": {
     "CCCma check": "DY; OS",
-    "CCCma hist file": "1y_grid_t_ar6",
+    "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "ttrd_xad ttrd_yad ttrd_zad ",
@@ -1189,7 +1189,7 @@
   },
   "opottemptend": {
     "CCCma check": "DY; OS",
-    "CCCma hist file": "1y_grid_t_ar6",
+    "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "opottemptend ",
@@ -1205,7 +1205,7 @@
   },
   "osaltdiff": {
     "CCCma check": "DY; OS",
-    "CCCma hist file": "1y_grid_t_ar6",
+    "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": " osaltdiff ",
@@ -1221,7 +1221,7 @@
   },
   "osaltpadvect": {
     "CCCma check": "DY; OS",
-    "CCCma hist file": "1y_grid_t_ar6 ",
+    "CCCma hist file": "1y_grid_t ",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": " osaltpadvect ",
@@ -1237,7 +1237,7 @@
   },
   "osaltpmdiff": {
     "CCCma check": "DY; OS",
-    "CCCma hist file": "1y_grid_t_ar6",
+    "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": " strd_ldf strd_zdf osaltdiff ",
@@ -1269,7 +1269,7 @@
   },
   "osaltrmadvect": {
     "CCCma check": "DY; OS",
-    "CCCma hist file": "1y_grid_t_ar6",
+    "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "strd_xad strd_yad strd_zad ",
@@ -1285,7 +1285,7 @@
   },
   "osalttend": {
     "CCCma check": "DY; OS",
-    "CCCma hist file": "1y_grid_t_ar6",
+    "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "osalttend ",
@@ -1749,7 +1749,7 @@
   },
   "rsdoabsorb": {
     "CCCma check": "DY",
-    "CCCma hist file": "1y_grid_t_ar6",
+    "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "rsdoabsorb",
@@ -1765,11 +1765,11 @@
   },
   "sf6": {
     "CCCma check": null,
-    "CCCma hist file": "1m_cfc_t",
+    "CCCma hist file": "1m_btrc_t",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
-    "CCCma TS var name": "SF6",
-    "CCCma diag file": "1m_cfc_t",
+    "CCCma TS var name": "sf6",
+    "CCCma diag file": "1m_btrc_t",
     "CCCma units": "mol m-3",
     "CCCma optional deck": "meanm2y",
     "CCCma comment": null,
@@ -1797,7 +1797,7 @@
   },
   "somint": {
     "CCCma check": "DY",
-    "CCCma hist file": "1y_grid_t_ar6 ",
+    "CCCma hist file": "1y_grid_t ",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "somint",
@@ -1861,7 +1861,7 @@
   },
   "tnpeo": {
     "CCCma check": "NL",
-    "CCCma hist file": "1y_grid_t_ar6",
+    "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": null,
     "CCCma hist var frequency": null,
     "CCCma TS var name": "tnpeo",
@@ -1880,7 +1880,7 @@
     "CCCma diag file": "1y_grid_t",
     "CCCma optional deck": " ",
     "CCCma units": "m3",
-    "CCCma hist file": "1y_grid_t_ar6",
+    "CCCma hist file": "1y_grid_t",
     "CCCma check": "NL",
     "CCCma comment": "1. Updated by NL",
     "priority": 3.0,

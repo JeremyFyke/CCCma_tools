@@ -87,7 +87,6 @@
             "cell_methods": "area: mean where sea time: mean",
             "comment": "",
             "dimensions": [
-                "olevel",
                 "time"
             ],
             "long_name": "Global Average Sea Water Conservative Temperature",
@@ -2016,7 +2015,6 @@
             "cell_methods": "area: mean where sea time: mean",
             "comment": "",
             "dimensions": [
-                "olevel",
                 "time"
             ],
             "long_name": "Global Mean Sea Water Salinity",
@@ -2420,7 +2418,6 @@
             "cell_methods": "area: mean where sea time: mean",
             "comment": "",
             "dimensions": [
-                "olevel",
                 "time"
             ],
             "long_name": "Global Average Sea Water Potential Temperature",
