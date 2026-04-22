@@ -45,7 +45,7 @@ access  inp ${pfx}_${inp}
 #ln -sf /fs/site7/eccc/crd/cccma/users/rsc001/canesm_runs/sc-can6-cm7-t4/data/2659/sc_sc-can6-cm7-t4_265901_265912_tp_cffv.001 inp
 
 # access data_description file for PORG
-pfxgp=`echo ${pfx} | sed -e "s/_dd/_gp/"`
+pfxgp=`echo ${pfx} | sed -e "s/_dd/_gp/" | sed -e "s/_tp/_gp/"`
 access desc ${pfxgp}_data_description
 #ln -sf /fs/site7/eccc/crd/cccma/users/rsc001/canesm_runs/sc-can6-cm7-t4/data/2659/sc_sc-can6-cm7-t4_265901_265912_gp_data_description.001 desc
 
