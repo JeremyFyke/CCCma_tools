@@ -1955,7 +1955,7 @@ def load_ccc(
                 assert len(td) == ntim
                 if frequency in ['3hr', '3hrPt']:
                     td_gap = np.ones(ntim)/(hpd/3.)
-                elif frequency in ['1hr', '1hrPt']:
+                elif frequency in ['1hr', '1hrPt', '1hrCM']: 
                     td_gap = np.ones(ntim)/hpd
                 elif frequency in ['subhrPt']:
                     # Find spacing in timesteps, convert it to spacing in days
@@ -3171,7 +3171,7 @@ def agcm_to_cmor(
             ,   'coord_vals'        : g
             ,   'cell_bounds'       : b
             }
-            
+
             d_cmor_axis[dn] = cmor.axis(**d)
             axis_ids += [ d_cmor_axis[dn] ]
          
