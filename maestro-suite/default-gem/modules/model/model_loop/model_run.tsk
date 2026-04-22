@@ -57,12 +57,12 @@ fi
 
 # merge log files
 joblog_file=runlog_${runid}_${job_start_date_YYYYMMDD}-${job_stop_date_YYYYMMDD}.json
-reformat_imsi_logfile_for_runlog $log_output_file $joblog_file
+reformat_imsi_logfile_for_runlog $log_output_file $joblog_file || { echo "reformating runlogs failed" >&2; exit 1; }
 
 runlog_runid=runlog_${runid}.json
 if [ -e $log_output_dir/$runlog_runid ]; then
   # Create the combined log file
-  merge_runlog_for_tracking $log_output_dir/$runlog_runid $joblog_file $runlog_runid
+  merge_runlog_for_tracking $log_output_dir/$runlog_runid $joblog_file $runlog_runid || { echo "merging runlogs failed" >&2; exit 1; }
 else
   cp $joblog_file $runlog_runid
 fi
