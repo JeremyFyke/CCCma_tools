@@ -653,6 +653,7 @@ def convert_table(
             print("Using {} as the nemo mask file!".format(nemo_mesh_mask_file))
             if not os.path.exists(nemo_mesh_mask_file):
                 result = access_file(nemo_mesh_mask_file, pycmor_logfile)
+
                 if result == 1:
                     exc_str = "Failed to access {}! Are you sure this file was saved?".format(nemo_mesh_mask_file)
                     exc_str += " If not, specify a known mask via the -m flag in the pycmor call!"
@@ -741,12 +742,17 @@ def convert_table(
             nemo_grid = xr.open_dataset(nemo_mesh_mask_file)
             # Here we don't strip out the last z level because it is necessary to calculate the correct cell bound
             # for the depth cordinate
+            # CanESM6.0 and 5.3(?) don't need to have x and y rows stripped, use this:
+            # nemo_grid = nmor.strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False,
+            #                           xidx = [], 
+            #                           yidx = [])
+            # CanESM5.1 needs to have x and y stripped, use this:
             nemo_grid = nmor.strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False,
-                                      xidx = [], 
-                                      yidx = [])
-            #nemo_grid = nmor.strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False,
-             #                         xidx = [0,nemo_grid.dims['x']-1], 
-              #                        yidx = [nemo_grid.dims['y']-1])
+                                     xidx = [0,nemo_grid.dims['x']-1], 
+                                     yidx = [nemo_grid.dims['y']-1])
+            #TODO: adapt the above to work with different versions of CanESM
+            # We could branch on the source_id (which requires some hardcoding)
+            # or devise a way to configure whether x and y need to be stripped in tables
 
             try:
                 # Read the dataset
@@ -1248,7 +1254,6 @@ def access_file(fn, logfile=None, out_path=Path.cwd()):
     """
     print("trying to access {}".format(fn))
     subprocess.call(['access', fn, fn], cwd=out_path)
-
     if not Path(out_path, fn).exists():
     # verify the output file was created
         if logfile:
