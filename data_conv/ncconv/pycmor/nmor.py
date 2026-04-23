@@ -148,8 +148,8 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, nemo_cfg
         #lat_bnds = dr.calc_lat_bnds()
         first_lat_bnds=2*nemo_cfg['gphit'].copy().squeeze()-nemo_cfg['gphif'].copy().squeeze()
         first_lat_bnds=np.mean(first_lat_bnds[0,:]) # neee a squeeze before using 0th indices (if time dimension used)
-        lat_bnds = np.append(first_lat_bnds,np.mean(nemo_cfg['gphif'].copy(),axis=1))
-        latgr_id = cmor.axis(table_entry='latitude',units='degrees_north', coord_vals=np.mean(nemo_cfg['gphit'].squeeze().values,axis=1),
+        lat_bnds = np.append(first_lat_bnds,np.mean(nemo_grid['gphif'].copy(),axis=1))
+        latgr_id = cmor.axis(table_entry='gridlatitude',units='degrees_north', coord_vals=np.mean(nemo_grid['gphit'].squeeze().values,axis=1),
                            cell_bounds = lat_bnds)
 
     # Time axis
