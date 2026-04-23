@@ -1,2 +1,2 @@
 #!/bin/bash
-source $CANESM_SRC_ROOT/CCCma_tools/maestro-suite/default-imsi/scripts/clean_maestro_loop_files.sh
+source $CANESM_SRC_ROOT/CCCma_tools/maestro-suite/default-gem/scripts/clean_maestro_loop_files.sh
