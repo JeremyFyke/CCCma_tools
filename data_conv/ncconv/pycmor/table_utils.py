@@ -1382,13 +1382,19 @@ def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_templat
     #         print(k, v, type(v))
     # stop
 
-    # If a project requires frequency and realm (because these are not specified by the CMOR tables),
-    # add them here to the user table so that they show up in the output netcdf file's global attributes.
     if project in ['CMIP7']:
+        # Since frequency and realm are not specified by the CMIP7 CMOR tables, add them here to the
+        # user table so that they show up in the output netcdf file's global attributes.
         user_tab.update({
             'frequency': frequency,
             'region': region,
         })
+
+        # Include the optional global attribute cmip6_compound_name, if available
+        if 'CMIP6 Compound Name' in vardat:
+            user_tab.update({
+                'cmip6_compound_name': vardat['CMIP6 Compound Name']
+            })
 
     # write new file
     with open(user_f_output, 'w') as f:
