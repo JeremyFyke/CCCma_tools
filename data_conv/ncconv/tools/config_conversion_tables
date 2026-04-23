@@ -65,9 +65,11 @@ function parse_args(){
                          exp_id) exp_id=$val ;;
                     activity_id) activity_id=$val ;;
                       subexp_id) subexp_id=$val ;;
-                              *) >&2 echo "Invalid command line arg --> $arg <--"; exit 1 ;;
+               parent_source_id) parent_source_id=$val ;;
+                   parent_runid) parent_runid=$val ;;
+                              *) >&2 echo "Invalid command line1 arg --> $arg <--"; exit 1 ;;
                 esac ;;
-              *) >&2 echo "Invalid command line arg --> $arg <--"; exit 1 ;;
+              *) >&2 echo "Invalid command line2 arg --> $arg <--"; exit 1 ;;
         esac
     done
 
@@ -102,6 +104,8 @@ function get_tables(){
     mkdir -p ${dest_dir}/projects/${conv_project}
 
     cp -r ${src_dir}/* ${dest_dir}/projects/${conv_project}
+    conv_cmor_table_dir=${dest_dir}/projects/${conv_project}/cmor-tables
+    conv_main_cv_file=$conv_cmor_table_dir/${conv_project}_CV.json
 }
 
 function add_to_tables(){
@@ -116,13 +120,11 @@ function add_to_tables(){
     #
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     file_prefix="cccma_" # currently we assume this static prefix.. but this could be mod'd in the future
-    conv_cmor_table_dir=${dest_dir}/projects/${conv_project}/cmor-tables
     if [[ "$add_diag_pipeline" == "1" ]]; then
         conv_variable_table_dir=${dest_dir}/projects/${conv_project}/cccma-tables-${diag_pipeline}
     else
         conv_variable_table_dir=${dest_dir}/projects/${conv_project}/cccma-tables
     fi 
-    conv_main_cv_file=$conv_cmor_table_dir/${conv_project}_CV.json
 
     if [[ ! -d "${path2extra_json_files}" ]]; then
         >&2 echo "$path2extra_json_files doesnt exist!"
@@ -140,6 +142,7 @@ function add_to_tables(){
     # define true source id, as some runs will have the runid stored in the source id
     #   This "true" source id defines the variable tables to use and is used throughout the CV files
     vartab_source_id=${source_id%-${runid}}
+    parent_vartab_source_id=${parent_source_id%-${parent_runid}}
 
     # add new variables
     if [[ "$add_cccma_vars" == "1" ]]; then
@@ -178,6 +181,9 @@ function add_to_tables(){
     # copy the source id entry if source id = a valid source id with a runid attached
     if [[ "$vartab_source_id" != "$source_id" ]]; then
         check_CVs -q --src $vartab_source_id --CV $conv_main_cv_file && alter_cmor_tabs cpCVent -s $source_id $vartab_source_id --CV $conv_main_cv_file
+    fi
+    if [[ "$parent_vartab_source_id" != "$parent_source_id" ]]; then
+        check_CVs -q --src $parent_vartab_source_id --CV $conv_main_cv_file && alter_cmor_tabs cpCVent -s $parent_source_id $parent_vartab_source_id --CV $conv_main_cv_file
     fi
     return 0
 }

@@ -126,6 +126,7 @@
     "CCCma TS var name": " sicn",
     "CCCma diag file": "dd",
     "CCCma optional deck": "mltby100_sicn",
+    "CCCma target horizontal grid": "atmos_grid",
     "CCCma units": "",
     "CCCma hist file": "",
     "CCCma hist var names": "",
@@ -640,7 +641,7 @@
     "CCCma diag file": "1d_grid_u",
     "CCCma optional deck": " divtwo_fillmissing",
     "CCCma units": " m s-1 ",
-    "CCCma hist file": "1d_grid_u_ar6",
+    "CCCma hist file": "1d_grid_u",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added in nemo code by DY; CMIP6 requests area-weighted average; siu_cea = u_ice * fr_iu, where u_ice is ice velocity along i-axis and fr_iu is ice fraction at u grid. 2. Post-processing: (1) siu_cea / fr_iu (if fr_iu > 0.0, both siu_cea and fr_iu are daily means); (2) ice-free grid cells (currently zeros) to be filled with missing values."
@@ -659,7 +660,7 @@
     "CCCma diag file": "1d_grid_v",
     "CCCma optional deck": " divtwo_fillmissing",
     "CCCma units": " m s-1 ",
-    "CCCma hist file": "1d_grid_v_ar6",
+    "CCCma hist file": "1d_grid_v",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added in nemo vode by DY; CMIP6 requests area-weighted average; siv_cea = v_ice * fr_iv, where v_ice is ice velocity along j-axis and fr_iv is ice fraction at v grid. 2. Post-processing: siv_cea / fr_iv (if fr_iv > 0.0, both siv_cea and fr_iv are daily means); (2) ice-free grid cells (currently zeros) to be filled with missing values. "
