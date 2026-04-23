@@ -3173,8 +3173,6 @@ def agcm_to_cmor(
             cmor.set_variable_attribute(varid, 'long_name', 'c', var_long_name)
 
 
-
-
     if write_ps:
         # Add surface pressure to output file (for model levels output)
 
