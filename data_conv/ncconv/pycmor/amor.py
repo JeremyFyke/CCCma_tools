@@ -191,6 +191,12 @@ D_MODEL[model]['resolution'].update({
 del model
 
 
+# This is to produce CMORized files for purpose of testing CMIP7 ESGF publication process (Apr 2026)
+model = 'DUMMY-MODEL'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-1'])
+del model
+
+
 ###############################################################################
 # Stuff for error logging
 
