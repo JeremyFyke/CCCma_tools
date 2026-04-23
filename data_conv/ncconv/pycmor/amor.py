@@ -3139,6 +3139,42 @@ def agcm_to_cmor(
     # Since CanESM5 is 32-bit anyways, might as well set the precision here.
     # Not sure how to set it to 64-bit (if that were ever needed).
 
+    if project in ['CMIP7']:
+        # Apply attributes that are specific to a requested DR variable, as identified by its CMIP7 compound name.
+        # (The CMIP7 CMOR tables specify attributes that are specific to branded variables, which differs from a
+        # requested DR variable by not included frequency or region.)
+        
+        # Construct CMIP7 compound name of variable
+        var_info = d_table[cmortable]['variable_entry'][cmorvar]
+        realm = var_info['modeling_realm']
+        if cmorvar.count('_') != 1:
+            raise ValueError(f'Unexpected {project} branded variable name: {cmorvar}')
+        root_name, branding_suffix = cmorvar.split('_')
+        with open(user_f, 'r') as f:
+            dataset_info = json.load(f)
+        frequency = dataset_info['frequency']
+        region = dataset_info['region']
+        cmip7_compound_name = f'{realm}.{root_name}.{branding_suffix}.{frequency}.{region}'
+
+        print(f'Applying variable-specific attributes for {project} variable {cmip7_compound_name}')
+
+        # Apply cell measures
+        with open(os.path.join(cmortables_dir, f'{project}_cell_measures.json'), 'r') as f:
+            cell_measures = json.load(f)['cell_measures']
+        if cmip7_compound_name in cell_measures:
+            var_cell_measures = cell_measures[cmip7_compound_name]
+            cmor.set_variable_attribute(varid, 'cell_measures', 'c', var_cell_measures)
+
+        # Apply long_name override if there is one
+        with open(os.path.join(cmortables_dir, f'{project}_long_name_overrides.json'), 'r') as f:
+            overrides = json.load(f)['long_name_overrides']
+        if cmip7_compound_name in overrides:
+            var_long_name = overrides[cmip7_compound_name]
+            cmor.set_variable_attribute(varid, 'long_name', 'c', var_long_name)
+
+
+
+
     if write_ps:
         # Add surface pressure to output file (for model levels output)
 
