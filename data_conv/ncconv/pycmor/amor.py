@@ -2988,12 +2988,29 @@ def agcm_to_cmor(
                     # well as their bounds ('lev_bnds').
                     d = D_MODEL[model]['resolution']
                     ap, b           = coordab(lev,      d['coord'], d['plid'], d['pref'])
-                    ap_bnds, b_bnds = coordab(lev_bnds, d['coord'], d['plid'], d['pref'])
+
+                    # This might be better placed or handled, but we need to set these differently depending 
+                    # on whether 'must_have_bounds' is set for this coordinate
+                    if d_coord[level_set]['must_have_bounds'] == 'yes':
+                        ap_bnds, b_bnds = coordab(lev_bnds, d['coord'], d['plid'], d['pref'])
+                    else:
+                        ap_bnds = None
+                        b_bnds = None
+
+                    # the names of zfactors must match up with those defined in CMIP*_formula_terms 
+                    # for the respective coordinate 
+                    if 'half' in level_set:
+                        ap_name = 'ap_half'
+                        b_name = 'b_half'
+                    else:
+                        ap_name = 'ap'
+                        b_name = 'b'
+
                     # Create CMOR zfactors corresponding to the A,B coefficients.
                     d = {
                         'zaxis_id'          : d_cmor_axis[dn],
                         'axis_ids'          : [d_cmor_axis[dn],],
-                        'zfactor_name'      : 'ap',
+                        'zfactor_name'      : ap_name,
                         'units'             : units_ps,
                         'zfactor_values'    : ap,
                         'zfactor_bounds'    : ap_bnds,
@@ -3002,7 +3019,7 @@ def agcm_to_cmor(
                     d = {
                         'zaxis_id'          : d_cmor_axis[dn],
                         'axis_ids'          : [d_cmor_axis[dn],],
-                        'zfactor_name'      : 'b',
+                        'zfactor_name'      : b_name,
                         'zfactor_values'    : b,
                         'zfactor_bounds'    : b_bnds,
                     }
