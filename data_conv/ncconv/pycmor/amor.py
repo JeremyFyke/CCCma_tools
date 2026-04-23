@@ -979,7 +979,7 @@ def load_ccc(
     # 5000 of picontrol to appear as year 1 in the converted netcdf file.
     # Since we agreed (Jan 2019) NOT to do this for our CMIP6 output, 
     # relabel_model_years should be False for CMIP6 production.
-    relabel_model_years = not True
+    relabel_model_years = False
 
     # Options for displaying info about the data and its conversion.
     show_ccc_file_info = True
@@ -1191,29 +1191,37 @@ def load_ccc(
     # specified here by ref_date_str, it automatically converts the monotonic
     # time grid values into a date range and uses that in the time string
     # appearing in the netcdf file name.
-    get_ref_date_from_static_table = True
-    if get_ref_date_from_static_table:
-        # get ref date from static table (the user_f file)
-        ref_date = str(d_user_f['#time_axis_origin'])
-        # ref_date should be a string of the form 'days since 1850-01-01 0:0:0.0'.
-        # parse this string to make dict d_ref giving the date
-        s0 = 'days since '
-        assert ref_date.startswith(s0)
-        ymd, hms = ref_date.strip(s0).split()
+
+    # get ref date from user table (the user_f file)
+    ref_date = str(d_user_f['#time_axis_origin'])
+    # parse this string to make dict d_ref giving the date
+    s0 = 'days since '
+    if not ref_date.startswith(s0):
+        raise ValueError(f'Invalid reference date from user table: {ref_date}')
+    # remember original ref_date so that we can validate the parsing
+    ref_date0 = ref_date
+
+    ref_date = ref_date.strip(s0).strip()
+    if ' ' in ref_date:
+        # Assume format as "1850-01-01 0:0:0.0"
+        ref_date_format = '%.4i-%.2i-%.2i %i:%i:%.1f'
+        date_order = list(mt.date_order)
+        ymd, hms = ref_date.split()
         ymd = ymd.split('-')
         ymd = [int(s) for s in ymd]
         hms = hms.split(':')
         hms = [int(s) for s in hms[:2]] + [float(s) for s in hms[2:]]
-        l = ['year', 'month', 'day', 'hour', 'minute', 'second']
-        assert l == mt.date_order
         ymdhms = ymd + hms
-        d_ref = {s : ymdhms[m] for m,s in enumerate(l)}
-        ref_date0 = ref_date
+        d_ref = {s : ymdhms[m] for m,s in enumerate(date_order)}
+        del ymdhms, ymd, hms
     else:
-        # 13 Feb 2019: it was decided the ref date will be specific in the
-        # static table. So don't allow it to be specified here.
-        raise Exception('Must get time axis origin from static table')
-        #d_ref = {'year' : 1850, 'month' : 1, 'day' : 1}
+        # Assume format as "1850-01-01"
+        ref_date_format = '%.4i-%.2i-%.2i'
+        date_order = list(mt.date_order[:3])
+        ymd = ref_date.split('-')
+        ymd = [int(s) for s in ymd]
+        d_ref = {s : ymd[m] for m,s in enumerate(date_order)}
+        del ymd
         
     # Make string indicating the reference date.
     # E.g. 'days since 1850-01-01 12:0:0.0'.
@@ -1224,15 +1232,14 @@ def load_ccc(
     #time_output = 'seconds'
     time_output = 'days'
     mt.date_check(d_ref)
-    ref_date = str('%.4i-%.2i-%.2i %i:%i:%.1f' % \
-        tuple([d_ref[s] for s in mt.date_order]))
+    ref_date = str(ref_date_format % tuple([d_ref[s] for s in date_order]))
     ref_date_str = time_output + ' since ' + ref_date
     
-    if get_ref_date_from_static_table:
-        # ensure that ref date in static table was decoded correctly by making
-        # sure we get the same string back
-        assert ref_date_str == ref_date0, 'ref date string mismatch: ' \
-            + ref_date_str + ', ' + ref_date0
+    # ensure that ref date in user table was decoded correctly by making
+    # sure we get the same string back
+    assert ref_date_str == ref_date0, 'ref date string mismatch: ' \
+        + ref_date_str + ', ' + ref_date0
+    del ref_date0
 
     msg( 'Using reference date: ' + ref_date )
     
