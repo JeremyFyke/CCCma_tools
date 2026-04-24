@@ -2008,7 +2008,7 @@
     "CCCma diag file": "1m_grid_u",
     "CCCma optional deck": "sum2files",
     "CCCma units": " kg s-1 ",
-    "CCCma hist file": "1m_grid_u_ar6",
+    "CCCma hist file": "1m_grid_u",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added the parameterized portion by DY (set key_traldf_eiv, key_diaeiv and lk_diaar5). 2. Post-processing: (1) sum of u_masstr and ueiv_masstr"
@@ -2046,7 +2046,7 @@
     "CCCma diag file": "1m_grid_v",
     "CCCma optional deck": "sum2files",
     "CCCma units": " kg s-1 ",
-    "CCCma hist file": "1m_grid_v_ar6",
+    "CCCma hist file": "1m_grid_v",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added the parameterized portion by DY(set key_traldf_eiv, key_diaeiv and lk_diaar5). 2. Post-processing: (1) sum of v_masstr and veiv_masstr"
@@ -2331,7 +2331,7 @@
     "CCCma diag file": "1m_grid_w",
     "CCCma optional deck": "sum2files",
     "CCCma units": " kg s-1 ",
-    "CCCma hist file": "1m_grid_w_ar6",
+    "CCCma hist file": "1m_grid_w",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": " 1. Added the parameterized portion by DY (set key_traldf_eiv, key_diaeiv and lk_diaar5). 2. Post-processing: (1) sum of w_masstr and weiv_masstr."
