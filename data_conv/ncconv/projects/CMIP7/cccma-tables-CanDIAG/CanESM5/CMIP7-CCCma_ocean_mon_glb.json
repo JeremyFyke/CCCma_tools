@@ -218,14 +218,14 @@
     "units": "W",
     "dimensions": "latitude basin time",
     "cell_measures": "",
-    "CCCma TS var name": "sohtatl sophtadv sophtldf",
-    "CCCma diag file": "1m_diaptr",
-    "CCCma optional deck": "compute_hfbasin.py",
-    "CCCma units": " pw ",
-    "CCCma hist file": "1m_diaptr",
+    "CCCma TS var name": "",
+    "CCCma diag file": "",
+    "CCCma optional deck": "",
+    "CCCma units": "",
+    "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Based on on-the-fly diagnostics code which is revised by DY to eliminate zonal mean fields in order to reduce file sizes (set ln_diaznl  = .false., ln_diaptr  = .true., ln_subbas  = .true., ln_ptrcomp = .true. & nn_fwri = 24). sohtatl (Atlantic-Arctic advective + bolus); sophtadv (World Ocean advective + bolus); sophtldf (World Ocean, diffusive). 2. Post-processing: (1) for Atlantic-Arctic basin: sohtatl; for Indian-Pacific basin: sophtadv - sohtatl and then set to zero south of 30S and north of 67N; for World Ocean: sophtadv + sophtldf; (2) unit conversion (*1e+15)."
+    "CCCma comment": "1. Based on on-the-fly diagnostics code which is revised by DY to eliminate zonal mean fields in order to reduce file sizes (set ln_diaznl  = .false., ln_diaptr  = .true., ln_subbas  = .true., ln_ptrcomp = .true. & nn_fwri = 24). sohtatl (Atlantic-Arctic advective + bolus); sophtadv (World Ocean advective + bolus); sophtldf (World Ocean, diffusive). 2. Post-processing: (1) for Atlantic-Arctic basin: sohtatl; for Indian-Pacific basin: sophtadv - sohtatl and then set to zero south of 30S and north of 67N; for World Ocean: sophtadv + sophtldf; (2) unit conversion (*1e+15). 2. Removed by GS, see CanESM5!1228."
   },
   "hfbasinpadv_tavg-u-hyb-sea": {
     "CMIP7 Compound Name": "ocean.hfbasinpadv.tavg-u-hyb-sea.mon.GLB",
@@ -256,14 +256,14 @@
     "units": "W",
     "dimensions": "latitude basin time",
     "cell_measures": "",
-    "CCCma TS var name": " sophteiv",
-    "CCCma diag file": "1m_diaptr",
-    "CCCma optional deck": "expand_basin_convert.py",
-    "CCCma units": " pw ",
-    "CCCma hist file": "1m_diaptr",
+    "CCCma TS var name": "",
+    "CCCma diag file": "",
+    "CCCma optional deck": "",
+    "CCCma units": "",
+    "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Based on on-the-fly diagnostics code which is revised by DY to eliminate zonal mean fields in order to reduce file sizes (set ln_diaznl  = .false., ln_diaptr  = .true., ln_subbas  = .true., ln_ptrcomp = .true. & nn_fwri = 24). 2. Post-processing: (1) unit conversion (*1e+15)."
+    "CCCma comment": "1. Based on on-the-fly diagnostics code which is revised by DY to eliminate zonal mean fields in order to reduce file sizes (set ln_diaznl  = .false., ln_diaptr  = .true., ln_subbas  = .true., ln_ptrcomp = .true. & nn_fwri = 24). 2. Post-processing: (1) unit conversion (*1e+15). 2. Removed by GS, see CanESM5!1228."
   },
   "hfbasinpmdiff_tavg-u-hyb-sea": {
     "CMIP7 Compound Name": "ocean.hfbasinpmdiff.tavg-u-hyb-sea.mon.GLB",
@@ -275,14 +275,14 @@
     "units": "W",
     "dimensions": "latitude basin time",
     "cell_measures": "",
-    "CCCma TS var name": " sophtldf",
-    "CCCma diag file": "1m_diaptr",
-    "CCCma optional deck": "expand_basin_convert.py",
-    "CCCma units": " pw ",
-    "CCCma hist file": "1m_diaptr",
+    "CCCma TS var name": "",
+    "CCCma diag file": "",
+    "CCCma optional deck": "",
+    "CCCma units": "",
+    "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Based on on-the-fly diagnostics code which is revised by DY to eliminate zonal mean fields in order to reduce file sizes (set ln_diaznl  = .false., ln_diaptr  = .true., ln_subbas  = .true., ln_ptrcomp = .true. & nn_fwri = 24). 2. Post-processing:  (1) unit conversion (*1e+15)."
+    "CCCma comment": "1. Based on on-the-fly diagnostics code which is revised by DY to eliminate zonal mean fields in order to reduce file sizes (set ln_diaznl  = .false., ln_diaptr  = .true., ln_subbas  = .true., ln_ptrcomp = .true. & nn_fwri = 24). 2. Post-processing:  (1) unit conversion (*1e+15). 2. Removed by GS, see CanESM5!1228."
   },
   "hfbasinpsmadv_tavg-u-hyb-sea": {
     "CMIP7 Compound Name": "ocean.hfbasinpsmadv.tavg-u-hyb-sea.mon.GLB",
