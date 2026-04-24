@@ -1,0 +1,26 @@
+{
+    "project": "CMIP7",
+    "version": "DR-1.2.2.3-v1.0.5",
+    "config repo": {
+        "URL": "https://github.com/WCRP-CMIP/cmip7-cmor-tables",
+        "repo": "git@github.com:WCRP-CMIP/cmip7-cmor-tables.git",
+        "tables dir": "tables",
+        "CV file": "tables-cvs/cmor-cvs.json"
+    },
+    "chksums": {
+        "CMIP7_CV.json": "a0ab9303967ab39733c8411422fb239e",
+        "CMIP7_aerosol.json": "08a18daa66080b40106bf4cfce111038",
+        "CMIP7_atmos.json": "2f9a4e8dc61b12a4346dcc3bd83414b5",
+        "CMIP7_atmosChem.json": "4e0b775fc63ca133326e2a6522aa6e53",
+        "CMIP7_cell_measures.json": "f31df4f8630ea6b41a873284931f65dc",
+        "CMIP7_coordinate.json": "dfcb81bbba421cc5bd71a7c0272e7515",
+        "CMIP7_formula_terms.json": "78a4cb0d69f3dc615669803460feb9a9",
+        "CMIP7_grids.json": "dc2d08320e1508054d9c1aeb558e8093",
+        "CMIP7_land.json": "3868d3d245f4899cd4bc575e259d771b",
+        "CMIP7_landIce.json": "c39da33e850d4f0d846d0051e8c422cb",
+        "CMIP7_long_name_overrides.json": "2655ecfcf9c80dd04b5fe34401162599",
+        "CMIP7_ocean.json": "981269c887d0715575860a82a0a34189",
+        "CMIP7_ocnBgchem.json": "b435b8501315aa261be3b36b62b16ecf",
+        "CMIP7_seaIce.json": "89e00e09db5e02d3dd6e1b69697be2eb"
+    }
+}

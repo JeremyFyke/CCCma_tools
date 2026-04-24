@@ -1436,10 +1436,6 @@
             "vertical_label"
         ],
         "source_id": {
-            "CanESM5-1": {
-                "source": "TESTING - placeholder for CanESM5.1 info",
-                "source_id": "CanESM5-1"
-            },
             "CNRM-ESM2-1e": {
                 "source": "CNRM-ESM2-1e: aerosol: TACTIC_v2; atmosphere: Arpege-Climat Version 6.3; atmospheric_chemistry: REPROBUS-C (v2.0); land_surface: SURFEX v8 modeling platform; ocean: NEMO : Nucleus for European Modelling of the Ocean version 3.6 (OPA); ocean_biogeochemistry: Pelagic Interaction Scheme for Carbon and Ecosystem Studies model volume 2 version trace gases (PISCESv2-gas); sea_ice: GELATO",
                 "source_id": "CNRM-ESM2-1e"
