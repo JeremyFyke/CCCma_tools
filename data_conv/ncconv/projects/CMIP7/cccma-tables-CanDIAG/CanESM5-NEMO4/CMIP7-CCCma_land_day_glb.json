@@ -694,7 +694,7 @@
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacella",
     "CCCma TS var name": "GTT FARE",
-    "CCCma diag file": "dd",
+    "CCCma diag file": "gs",
     "CCCma optional deck": "tslsi_bind8_gs",
     "CCCma units": "K",
     "CCCma hist file": "gs",
