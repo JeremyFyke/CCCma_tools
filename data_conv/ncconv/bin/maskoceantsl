@@ -14,8 +14,8 @@ out=$4
 
 release inp desc
 access  inp  ${pfx}_${inp}
-pfx=`echo ${pfx} | sed -e "s/_dd/_gp/" | sed -e "s/_tp/_gp/"`
-access  desc ${pfx}_${desc}
+pfxgp=`echo ${pfx} | sed -e "s/_dd/_gp/" | sed -e "s/_tp/_gp/"`
+access  desc ${pfxgp}_${desc}
 
 if [[ $(ggstat desc|grep MASK) ]]; then
   # for CanESM2; land fraction is mask
