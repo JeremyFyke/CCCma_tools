@@ -12,7 +12,7 @@
 ROOT_ADDRESS=""
 SUPERREPO_NAME=""
 DEFAULT_ROOT_ADDRESS="git@gitlab.science.gc.ca"
-DEFAULT_SUPERREPO_NAME="CanESM5"
+DEFAULT_SUPERREPO_NAME="CanESM"
 while getopts r:s: flag; do
     case $flag in
         r) ROOT_ADDRESS="$OPTARG"   ;;

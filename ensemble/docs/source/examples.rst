@@ -31,7 +31,7 @@ A Step-by-Step Guide
    specified sea surface temperatures and sea ice (``AMIP``).
 
    ``ver`` specifies which version of the model we will use. This can be either a branch
-   name from the CanESM5 repository, or a commit hash. For our example lets call this ``test_run``
+   name from the CanESM repository, or a commit hash. For our example lets call this ``test_run``
    and make an ``AMIP`` ensemble from release candidate 3.1, the code used for the CMIP 6 experiments.
 
    .. code-block:: yaml
