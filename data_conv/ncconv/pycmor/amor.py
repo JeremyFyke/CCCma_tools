@@ -38,7 +38,6 @@ except :
 USE_T63_CCCMA_PY_LATS = False  # only for testing, to reproduce lat grids in previous netcdf files EXACTLY, remove later
 
 # Load module that reads CCCma binary format.
-import new_ccc
 import ccc
 
 # Identify the names of requested model level grids in the data request.
