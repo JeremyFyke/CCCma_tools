@@ -237,14 +237,14 @@
     "units": "m",
     "dimensions": "longitude latitude olevel",
     "cell_measures": "area: areacello volume: volcello",
-    "CCCma TS var name": "thkcello",
-    "CCCma diag file": "1ts_cfg",
+    "CCCma TS var name": "",
+    "CCCma diag file": "",
     "CCCma optional deck": "",
-    "CCCma units": "m",
-    "CCCma hist file": "1ts_cfg",
+    "CCCma units": "",
+    "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Consistency between the document and nemo code checked by DY (set key_diaar5, fse3t). "
+    "CCCma comment": "1. Consistency between the document and nemo code checked by DY (set key_diaar5, fse3t). 2. Removed by GS."
   },
   "volcello_ti-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.volcello.ti-ol-hxy-sea.fx.GLB",
