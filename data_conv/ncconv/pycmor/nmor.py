@@ -20,6 +20,15 @@ import json
 import cftime
 import sys
 
+# This is the mapping from the DR basin names to NEMO's history file basin indices
+basin_mapping = { 
+        'global_ocean': 1,
+        'atlantic_arctic_ocean': 2, # does NEMO include arctic here?
+        'indian_pacific_ocean': 5,
+        'pacific': 3, # not used in DR
+        'indian': 4
+}
+
 def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
                  positive='down', user_f='cccma_user_input.json', cmor_logfile=None,
                  cmortables_dir='cmip6-cmor-tables/Tables', project=None):
@@ -237,6 +246,12 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         if dr.has_z:
             axes.append(idep)
         axes.append(latgr_id)
+        # we need to redefine the dr object, without the undesired basins
+        basins_to_remove = []
+        for basin_mapping_name in basin_mapping.keys():
+            if not basin_mapping_name in basin_names:
+                basins_to_remove.append(basin_mapping[basin_mapping_name])
+        dr.vardata = dr.vardata.drop_sel(basin=basins_to_remove)
     if 'oline' in cmor_dims:
         line_names = [ str(name) for name in coord_tab['axis_entry']['oline']['requested'] ]
         axes.append(cmor.axis(table_entry='oline', coord_vals = line_names, units = ""))
@@ -303,6 +318,23 @@ def strip_extra_row_cols( data, has_x, has_y, has_z, xvar = 'x', yvar = 'y', zva
         retain_idx[zvar] = [ z for z in range(0,len(data[zvar])) if z not in zidx ]
 
     return data.isel(**retain_idx).copy()
+
+def patch_nemo_grid(grid, domain):
+    """
+    Patch fields in grid object using domain object, where grid is an xarray.Dataset from
+    the mesh_mask.nc file and domain is an xarray.Dataset from the domain_cfg.nc or 
+    coordinates.nc file. This is necessary because in some NEMO runs, the land tiles are
+    eliminated from the mesh_mask.nc file, but mesh_mask also contains important info not
+    contained in domain_cfg.nc
+    """
+
+    grid_names = [ 't', 'f', 'u', 'v' ]
+    fields_to_update = [ 'glam', 'gphi' ]
+
+    for field in fields_to_update:
+        for grid_name in grid_names:
+            field_name = field + grid_name
+            grid.update({ field_name: domain[field_name].squeeze() })
 
 def check_time_bounds( tabname, time, time_bnds, units, calendar ):
     """
