@@ -44,6 +44,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
           cccvar     (str)          : The CCCma variable name, as found in the cccts file.
           rowvar     (dict)         : Contains all the columns from the spreadsheet about this variable
           nemo_grid  (xr.dataset)   : Specifies the grid ("mesh_mask") file to use
+          nemo_cfg   (xr.dataset)   : Specifies the grid ("domain_cdf") file to use
           cmor_dims  (list)         : List all the CMOR specified dimensions
           positive   (str)          : 'up' or 'down' for fluxes
           user_f     (str)          : filename (or fullpath) of the user json file to be used by cmor
@@ -124,29 +125,29 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     cmor.set_table(tables['cmortable']) # the actual CMOR table being used, e.g. Omon
 
     if dr.has_x and dr.has_y:
-        # Take the lon/lat grid from the nemo_grid file instead of the timeseries file
+        # Take the lon/lat grid from the nemo_cdf file instead of the timeseries file
         latvar = 'gphi'+dr.hor_stagger
         lonvar = 'glam'+dr.hor_stagger
 
 
         cmor.set_table(tables['grids'])
         # Ensure that longitude goes from 0-360
-        lon_coords = np.mod(nemo_grid[lonvar].squeeze().values,360.)
+        lon_coords = np.mod(nemo_cfg[lonvar].squeeze().values,360.)
         x = dr.vardata.x.values
         ilon = cmor.axis(table_entry= 'i_index',
                          units= '1', coord_vals=x)
-        lat_coords = nemo_grid[latvar].squeeze().values
+        lat_coords = nemo_cfg[latvar].squeeze().values
         y = dr.vardata.y.values
         ilat = cmor.axis(table_entry= 'j_index',
                          units= '1', coord_vals=y)
         # Data contains x & y dimensions and grid needs to be defined
-        lat_vertices, lon_vertices = dr.calc_vertices(nemo_grid)
+        lat_vertices, lon_vertices = dr.calc_vertices(nemo_cfg)
         lon_vertices = np.mod(lon_vertices,360)
         grid_id = cmor.grid([ilat, ilon], lat_coords, lon_coords, lat_vertices, lon_vertices)
         cmor.set_table(tables['cmortable'])
     elif dr.has_x: #1D
-        # Take the lon grid from the nemo_grid file instead of the timeseries file
-        first_lon_bnds=2*nemo_grid['glamt'].copy().squeeze()-nemo_grid['glamf'].copy().squeeze()
+        # Take the lon grid from the nemo_cfg file instead of the timeseries file
+        first_lon_bnds=2*nemo_cfg['glamt'].copy().squeeze()-nemo_cfg['glamf'].copy().squeeze()
         first_lon_bnds=np.mean(first_lon_bnds[0,:]) # neee a squeeze before using 0th indices (if time dimension used)
         y_axis = nemo_grid['glamf'].get_axis_num('y')
         lon_bnds = np.append(first_lon_bnds,np.mean(nemo_grid['glamf'].copy(),axis=y_axis))
@@ -154,9 +155,9 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         lon_id = cmor.axis(table_entry='longitude',units='degrees_east', coord_vals=np.mean(nemo_grid['glamt'].values,axis=y_axis).squeeze(),
                            cell_bounds = lon_bnds)
     elif dr.has_y: #1D
-        # Take the lat grid from the nemo_grid file instead of the timeseries file
+        # Take the lat grid from the nemo_cfg file instead of the timeseries file
         #lat_bnds = dr.calc_lat_bnds()
-        first_lat_bnds=2*nemo_grid['gphit'].copy().squeeze()-nemo_grid['gphif'].copy().squeeze()
+        first_lat_bnds=2*nemo_cfg['gphit'].copy().squeeze()-nemo_cfg['gphif'].copy().squeeze()
         first_lat_bnds=np.mean(first_lat_bnds[0,:]) # neee a squeeze before using 0th indices (if time dimension used)
         x_axis = nemo_grid['gphif'].get_axis_num('x')
         lat_bnds = np.append(first_lat_bnds,np.mean(nemo_grid['gphif'].copy(),axis=x_axis).squeeze())
@@ -177,16 +178,16 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         # Note here that the bottom level of all files is identically 0.
         depth_coords = dr.vardata[dr.depth_var].values # depths
         # use gdep?_0 only if this is 1D (NEMO 3.4 => 1D ; NEMO4 => 3D )
-        if nemo_grid['gdepw_0'].data.ndim==2:
+        if nemo_cfg['gdepw_0'].data.ndim==2:
             depth_suffix='_0'
         else:
             depth_suffix='_1d'
 
         # For a t-grid, the cell bounds are top and bottom interface (w-points)
         if   dr.ver_stagger == 'w':
-            cell_bounds = np.append(0.,nemo_grid['gdept'+depth_suffix][0,:-1].copy())
+            cell_bounds = np.append(0.,nemo_cfg['gdept'+depth_suffix][0,:-1].copy())
         elif dr.ver_stagger == 't':
-            cell_bounds = np.append(0.,nemo_grid['gdepw'+depth_suffix][0,1:].copy())
+            cell_bounds = np.append(0.,nemo_cfg['gdepw'+depth_suffix][0,1:].copy())
         idep = cmor.axis(table_entry='depth_coord',
                          units='m', coord_vals=depth_coords,
                          cell_bounds=cell_bounds)
