@@ -695,7 +695,7 @@
     "cell_measures": "area: areacella",
     "CCCma TS var name": "GTT FARE",
     "CCCma diag file": "gs",
-    "CCCma optional deck": "tslsi_bind8_gs",
+    "CCCma optional deck": "tslsi_bind8",
     "CCCma units": "K",
     "CCCma hist file": "gs",
     "CCCma hist var names": "GTT FARE",

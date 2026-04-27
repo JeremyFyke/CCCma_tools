@@ -24,11 +24,16 @@ if [[ $(ggstat desc|grep MASK) ]]; then
 
   release inp desc mask .ccc_cards
 else
+  # bind 4 to get daly value from 4 6 hourly values
+
+  #bind 3hr data into daily data
+  echo "C* BINSML     4"|ccc binsml inp inp_day
+  
   # for CanESM5; land fraction is flnd+flku
   echo "C*SELECT.  STEP         0         0    1         1    1 NAME FLND FLKU" | ccc select desc flnd flku
   add flnd flku land
-  echo "C* FMSKPLT        -1 NEXT   GT      0.00    1     1.E38    1    1" | ccc fmskplt inp ${pfx}_${out} land
+  echo "C* FMSKPLT        -1 NEXT   GT      0.00    1     1.E38    1    1" | ccc fmskplt inp_day ${pfx}_${out} land
 
-  release inp desc flnd flku land .ccc_cards
+  release inp desc flnd flku land .ccc_cards inp_day
 fi
 
