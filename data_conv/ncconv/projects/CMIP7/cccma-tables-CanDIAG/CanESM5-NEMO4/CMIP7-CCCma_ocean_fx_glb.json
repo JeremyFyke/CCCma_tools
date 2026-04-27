@@ -54,7 +54,7 @@
     "CCCma hist file": "1ts_cfg",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " Changed by NL from \"bathy\" directly from XIOS."
+    "CCCma comment": " Changed by NL from \"bathy\" directly from XIOS.  GS added iom_put for `bathy`."
   },
   "dxto_ti-u-hxy-u": {
     "CMIP7 Compound Name": "ocean.dxto.ti-u-hxy-u.fx.GLB",
