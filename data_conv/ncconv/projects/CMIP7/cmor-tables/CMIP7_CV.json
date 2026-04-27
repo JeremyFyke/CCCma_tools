@@ -1,5 +1,10 @@
 {
     "CV": {
+        "Conventions": {
+            "CF-1.11": "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.11/cf-conventions.html",
+            "CF-1.12": "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.12/cf-conventions.html",
+            "CF-1.13": "https://cfconventions.org/Data/cf-conventions/cf-conventions-1.13/cf-conventions.html"
+        },
         "DRS": {
             "directory_path_example": "MIP-DRS7/CMIP7/CMIP/CNRM-CERFACS/CNRM-ESM2-1e/1pctCO2/r1i1p1f1/glb/mon/rsus/tavg-h2m-hxy-u/g101/20251104",
             "directory_path_template": "<drs_specs><mip_era><activity_id><institution_id><source_id><experiment_id><variant_label><region><frequency><variable_id><branding_suffix><grid_label><version>",
@@ -50,9 +55,7 @@
             "^[[:digit:]]\\{4\\}-[[:digit:]]\\{2\\}-[[:digit:]]\\{2\\}T[[:digit:]]\\{2\\}:[[:digit:]]\\{2\\}:[[:digit:]]\\{2\\}Z$"
         ],
         "data_specs_version": "MIP-DS7.1.0.0",
-        "drs_specs": {
-            "MIP-DRS7": "Data reference syntax (DRS) initially designed for use with CMIP7"
-        },
+        "drs_specs": "MIP-DRS7",
         "experiment_id": {
             "1pctCO2": {
                 "activity_id": [
@@ -1293,31 +1296,51 @@
         "frequency": {
             "1hr": {
                 "approx_interval": 0.041666666666666664,
+                "approx_interval_error": 0.2,
+                "approx_interval_warning": 0.1,
                 "description": "Hourly samples."
             },
             "3hr": {
                 "approx_interval": 0.125,
+                "approx_interval_error": 0.2,
+                "approx_interval_warning": 0.1,
                 "description": "Three hourly samples."
             },
             "6hr": {
                 "approx_interval": 0.25,
+                "approx_interval_error": 0.2,
+                "approx_interval_warning": 0.1,
                 "description": "Six hourly samples."
             },
             "day": {
                 "approx_interval": 1.0,
+                "approx_interval_error": 0.2,
+                "approx_interval_warning": 0.1,
                 "description": "Daily samples."
             },
             "dec": {
                 "approx_interval": 3652.5,
+                "approx_interval_error": 0.2,
+                "approx_interval_warning": 0.1,
                 "description": "Decadal samples. Note that this means that the time interval between each sample is not constant for some calendars."
             },
             "fx": "fixed (time invariant) field",
             "mon": {
                 "approx_interval": 30.0,
+                "approx_interval_error": 0.2,
+                "approx_interval_warning": 0.1,
                 "description": "Monthly samples. Note that this means that the time interval between each sample is not constant for some calendars."
+            },
+            "subhr": {
+                "approx_interval": 0.01736111111111111,
+                "approx_interval_error": 0.9,
+                "approx_interval_warning": 0.5,
+                "description": "Sub-hourly (i.e. more frequently than once per hour) samples."
             },
             "yr": {
                 "approx_interval": 365.25,
+                "approx_interval_error": 0.2,
+                "approx_interval_warning": 0.1,
                 "description": "Yearly (i.e. annual) samples. Note that this means that the time interval between each sample is not constant for some calendars."
             }
         },
@@ -1358,7 +1381,7 @@
                     "license_url": "https://creativecommons.org/publicdomain/zero/1.0"
                 }
             },
-            "license_template": "<license_id>; CMIP7 data produced by <institution_id> is licensed under a <license_type> License (<license_url>). Consult [TODO terms of use link] for terms of use governing CMIP7 output, including citation requirements and proper acknowledgment. The data producers and data providers make no warranty, either express or implied, including, but not limited to, warranties of merchantability and fitness for a particular purpose. All liabilities arising from the supply of the information (including any liability arising in negligence) are excluded to the fullest extent permitted by law."
+            "license_template": "<license_id>; CMIP7 data produced by <institution_id> is licensed under a <license_type> License (<license_url>). Consult https://wcrp-cmip.github.io/cmip7-guidance/docs/CMIP7/Guidance_for_users/#2-terms-of-use-and-citations-requirements for terms of use governing CMIP7 output, including citation requirements and proper acknowledgment. The data producers and data providers make no warranty, either express or implied, including, but not limited to, warranties of merchantability and fitness for a particular purpose. All liabilities arising from the supply of the information (including any liability arising in negligence) are excluded to the fullest extent permitted by law."
         },
         "mip_era": "CMIP7",
         "nominal_resolution": [
@@ -1458,7 +1481,7 @@
             "tsum": "Data is the sum over each time period (i.e. each reported interval defined by its time bounds)."
         },
         "tracking_id": [
-            "^hdl:21.14107/[0-9A-Fa-f]\\{8\\}-[0-9A-Fa-f]\\{4\\}-4[0-9A-Fa-f]\\{3\\}-[89ABab][0-9A-Fa-f]\\{3\\}-[0-9A-Fa-f]\\{12\\}$"
+            "^hdl:21.14107/[0-9A-Fa-f]\\{8\\}-[0-9A-Fa-f]\\{4\\}-[0-9A-Fa-f]\\{4\\}-[0-9A-Fa-f]\\{4\\}-[0-9A-Fa-f]\\{12\\}$"
         ],
         "variant_label": [
             "^r[[:digit:]]\\{1,\\}i[[:digit:]]\\{4\\}[[:digit:]]\\{2\\}[abcde]\\{0,\\}p[[:digit:]]\\{1,\\}f[[:digit:]]\\{1,\\}$",
