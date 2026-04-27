@@ -1092,14 +1092,14 @@
     "units": "Pa",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacello",
-    "CCCma TS var name": " ",
-    "CCCma diag file": null,
+    "CCCma TS var name": "pso",
+    "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": " ",
-    "CCCma units": " ",
-    "CCCma hist file": "  ",
+    "CCCma units": "Pa",
+    "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "zeros"
+    "CCCma comment": ""
   },
   "rsds_tavg-u-hxy-ifs": {
     "CMIP7 Compound Name": "ocean.rsds.tavg-u-hxy-ifs.mon.GLB",
