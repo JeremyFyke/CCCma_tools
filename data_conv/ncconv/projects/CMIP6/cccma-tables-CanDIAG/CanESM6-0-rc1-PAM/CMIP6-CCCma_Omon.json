@@ -4146,7 +4146,7 @@
   }, 
   "umo": {
     "CCCma check": "NL; DY", 
-    "CCCma hist file": "1m_grid_u_ar6", 
+    "CCCma hist file": "1m_grid_u", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": "umo", 
@@ -4178,7 +4178,7 @@
   }, 
   "vmo": {
     "CCCma check": "DY", 
-    "CCCma hist file": "1m_grid_v_ar6", 
+    "CCCma hist file": "1m_grid_v", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": "vmo", 

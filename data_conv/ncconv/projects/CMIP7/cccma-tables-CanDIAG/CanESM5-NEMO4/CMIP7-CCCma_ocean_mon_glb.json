@@ -2008,7 +2008,7 @@
     "CCCma diag file": "1m_grid_u",
     "CCCma optional deck": "",
     "CCCma units": " kg s-1 ",
-    "CCCma hist file": "1m_grid_u_ar6",
+    "CCCma hist file": "1m_grid_u",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Updated by NL direclty from XIOS"
@@ -2046,7 +2046,7 @@
     "CCCma diag file": "1m_grid_v",
     "CCCma optional deck": "",
     "CCCma units": " kg s-1 ",
-    "CCCma hist file": "1m_grid_v_ar6",
+    "CCCma hist file": "1m_grid_v",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Updated by NL.(sum remove, needed?)"
