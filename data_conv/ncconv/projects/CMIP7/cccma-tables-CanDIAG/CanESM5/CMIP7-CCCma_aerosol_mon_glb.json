@@ -1116,7 +1116,7 @@
     "CCCma optional deck": "mltby1.4",
     "CCCma units": "",
     "CCCma hist file": "gs",
-    "CCCma hist var names": "",
+    "CCCma hist var names": "EABO",
     "CCCma hist var frequency": "",
     "CCCma comment": "1.4*EABO to convert M(OC) to M(OA)"
   },
