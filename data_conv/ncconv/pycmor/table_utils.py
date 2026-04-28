@@ -665,7 +665,7 @@ def convert_table(
                     exc_str += " If not, specify a known mask via the -m flag in the pycmor call!"
                     raise Exception(exc_str)
         #-- access nemo domain cfg if its an ocean realm
-        if conv_realm == 'ocean': 
+        if conv_realm == 'ocean':
             print("Using {} as the nemo cfg file!".format(nemo_cfg_file))
             if not os.path.exists(nemo_cfg_file):
                 result = access_file(nemo_cfg_file, pycmor_logfile)
@@ -761,7 +761,7 @@ def convert_table(
             # open the nemo_mesh_mask file (accessed about and potentially used by optional decks)
             nemo_cfg = xr.open_dataset(nemo_cfg_file)
             nemo_cfg = nmor.strip_extra_row_cols(nemo_cfg, has_x = True, has_y = True, has_z = False,
-                                      xidx = [], 
+                                      xidx = [],
                                       yidx = [])
             try:
                 # Read the dataset
@@ -805,12 +805,20 @@ def convert_table(
 
         elif conv_realm == 'atmos' and diagnostics == 'CanPROC':
 
+            cmor_ps_varname = 'ps'  #surface pressure name in CMIP
             if project == 'CMIP6':
                 unique_filename = f"{var}_{cmor_table}_{chunk}.nc"
+                ps_filename = f"{cmor_ps_varname}_{cmor_table}_{chunk}.nc"
             elif project == 'CMIP7':
                 diagvar = str(row['CCCma TS var name'])
                 diagfile, _, _ = str(row['CMIP6 Compound Name']).partition('.')
                 unique_filename = f"{diagvar}_{diagfile}_{chunk}.nc"
+                # This is kludggy, but works
+                mon_tables = ["Amon", "AERmon", "CFmon", "Emon"]
+                if diagfile in mon_tables:
+                    ps_filename = f"{cmor_ps_varname}_Amon_{chunk}.nc"
+                else:
+                    ps_filename = f"{cmor_ps_varname}_{diagfile}_{chunk}.nc"
             # get table information
             # amor_queue = multiprocessing.Manager()
             # d_return = amor_queue.dict()
@@ -833,6 +841,13 @@ def convert_table(
                 )  # check that file exists
                 file_dir = Path.cwd() / "input" / unique_filename
 
+                #shot in the dark for obtaining ps data for processing 3D fields on model levels
+                result_ps = access_file(
+                    ps_filename, pycmor_logfile, out_path="input"
+                )  # check that file exists
+                file_dir_ps = Path.cwd() / "input" / ps_filename
+
+
                 if result == 1:
                     handle_access_failure(
                         file_dir,
@@ -853,6 +868,7 @@ def convert_table(
                     "cccts_file": Path(file_dir),
                     "cccvar": str(tsvars[0]),
                     "user_input": user_input,
+                    "ps_file": Path(file_dir_ps),
                     "deflate": deflate,
                 }
                 canproc_amor.agcm_to_cmor(**canproc_amor_agcm_to_cmor_kwargs)
@@ -1922,7 +1938,7 @@ def deduce_conversion_realm(var_dat):
                 'land landIce', 'landIce land', 'aerosol',
                 'atmos atmosChem', 'atmosChem', 'atmos aerosol land',
                 'atmosChem aerosol', 'atmos aerosol', 'aerosol atmos atmosChem',
-                'aerosol atmosChem', 'atmos atmosChem aerosol' ]
+                'aerosol atmosChem', 'atmos atmosChem aerosol', 'land ocean'  ]
 
     #=====================
     # get target grid text

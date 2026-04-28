@@ -101,20 +101,16 @@ def define_axes(data, bounds, dimension_str: str, user_input: dict) -> tuple[lis
         axis_dict['time'] = itime
 
     # ---- Vertical axis (pressure levels) -----------------------------------
-    if "level" in data.dims:
+    if "plev" in data.dims:
         # CMOR dimension names from table
         plev_table_entry = find_dim("plev")
-        if plev_table_entry is None:
-            pass
-        else:
-            ilev = cmor.axis(
-                table_entry=plev_table_entry,
-                units=data["level"].attrs.get("units"),
-                coord_vals=data["level"].values,
-                cell_bounds=bounds.get("level_bnds"),
-            )
-            axes.append(ilev)
-            axis_dict['level'] = ilev
+        iplev = cmor.axis(
+            table_entry=plev_table_entry,
+            units=data["plev"].attrs.get("units"),
+            coord_vals=data["plev"].values,
+        )
+        axes.append(iplev)
+        axis_dict['plev'] = iplev
 
     if "sdepth" in data.dims:
         sdepth_table_entry = find_dim("sdepth")
@@ -128,7 +124,7 @@ def define_axes(data, bounds, dimension_str: str, user_input: dict) -> tuple[lis
                 table_entry=sdepth_table_entry,
                 units=data["sdepth"].attrs.get("units"),
                 coord_vals=data["sdepth"].values,
-                cell_bounds=sdepth_bnds,
+                cell_bounds=sdepth_bnds
             )
             axes.append(isdepth)
             axis_dict['sdepth'] = isdepth
@@ -146,7 +142,7 @@ def define_axes(data, bounds, dimension_str: str, user_input: dict) -> tuple[lis
                 table_entry=alev_table_entry,
                 units=data.alevel.attrs.get("units"),
                 coord_vals=data["alevel"].values,
-                cell_bounds=alevel_bnds,
+                cell_bounds=alevel_bnds
             )
             axes.append(ialev)
             axis_dict['alevel'] = ialev
@@ -169,7 +165,7 @@ def define_axes(data, bounds, dimension_str: str, user_input: dict) -> tuple[lis
             table_entry="longitude",
             units="degrees_east",
             coord_vals=data["lon"].values,
-            cell_bounds=bounds.get("lon_bnds"),
+            cell_bounds=bounds.get("lon_bnds")
         )
         axes.append(ilon)
         axis_dict['lon'] = ilon
@@ -226,7 +222,7 @@ def agcm_to_cmor(
     table_data = load_user_input(cmortable)
     cmor.set_table(tables["cmortable"])
 
-    ds = xr.open_dataset(cccts_file, engine="netcdf4", decode_times=False, chunks='auto')
+    ds = xr.open_dataset(cccts_file, engine="netcdf4", decode_times=False)
 
     # find rows where left bound > right bound (i.e. wrap around)
     if "lon_bnds" in ds:
@@ -249,6 +245,8 @@ def agcm_to_cmor(
     data = ds[cccvar]
     units = data.attrs.get("units", "1")
     misval = 1.0e20
+
+    data = data.fillna(misval)
 
     dimensions_str = table_data['variable_entry'][cmorvar]['dimensions']
     if isinstance(dimensions_str, list):

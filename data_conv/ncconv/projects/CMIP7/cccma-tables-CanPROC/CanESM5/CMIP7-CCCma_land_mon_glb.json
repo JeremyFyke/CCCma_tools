@@ -312,7 +312,7 @@
     "cell_measures": "area: areacella"
   },
   "cSoil_tavg-d100cm-hxy-lnd": {
-    "CCCma TS var name": "cSoil",
+    "CCCma TS var name": "cSoilAbove1m",
     "CCCma diag file": "mon",
     "CMIP7 Compound Name": "land.cSoil.tavg-d100cm-hxy-lnd.mon.GLB",
     "CMIP6 Compound Name": "Emon.cSoilAbove1m",
@@ -325,7 +325,7 @@
     "cell_measures": "area: areacella"
   },
   "cSoil_tavg-sl-hxy-lnd": {
-    "CCCma TS var name": "cSoil",
+    "CCCma TS var name": "cSoilLevels",
     "CCCma diag file": "mon",
     "CMIP7 Compound Name": "land.cSoil.tavg-sl-hxy-lnd.mon.GLB",
     "CMIP6 Compound Name": "Emon.cSoilLevels",
