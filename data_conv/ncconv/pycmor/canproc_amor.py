@@ -11,6 +11,34 @@ def load_user_input(user_f: Path) -> dict:
     with open(user_f, "r") as f:
         return json.load(f)
 
+def get_bnds(arr):
+    """Given an array of coordinate values, return the corresponding bounds.
+
+    This is a simple method that creates bounds by averaging consecutive values.
+    For proper hybrid level bounds, use the alevel_bnd array from the input data instead.
+
+    Parameters
+    ----------
+    arr : numpy.ndarray
+        1D array of coordinate values
+
+    Returns
+    -------
+    numpy.ndarray
+        2D array of shape (len(arr), 2) with bounds for each coordinate value
+    """
+    # Compute midpoints between consecutive values
+    bnds = []
+    for i in range(len(arr)-1):
+        bnds.append([arr[i], arr[i+1]])
+    # For the last value, use spacing from previous pair
+    if len(arr) > 1:
+        spacing = arr[-1] - arr[-2]
+        bnds.append([arr[-1], arr[-1] + spacing])
+    else:
+        bnds.append([arr[0], arr[0] + 1.0])
+    return np.array(bnds)
+
 
 def load_cmor_tables(cmortable: Path, project: str = "CMIP6") -> dict:
     """Load CMOR tables for grids + variable table."""
@@ -36,19 +64,29 @@ def center_times(times):
     return centered
 
 
-def define_axes(data, bounds, dimension_str: str, user_input: dict) -> list[int]:
-    """Define CMOR axes for time, level, latitude, and longitude."""
+def sanitize_nonfinite(arr: np.ndarray, fill_value: float = 1.0e20) -> np.ndarray:
+    """Replace NaN/Inf with a finite fill value for CMOR compatibility."""
+    out = np.asarray(arr, dtype=np.float64)
+    return np.nan_to_num(out, nan=fill_value, posinf=fill_value, neginf=-fill_value)
+
+
+def define_axes(data, bounds, dimension_str: str, user_input: dict) -> tuple[list[int], dict, dict]:
+    """Define CMOR axes for time, level, latitude, and longitude.
+
+    Returns:
+        axes: list of CMOR axis IDs
+        axis_dict: dict mapping dimension name to axis ID
+        zfactor_axes: dict storing vertical axis IDs for later zfactor calls
+    """
 
     axes: list[int] = []
+    axis_dict: dict = {}
+    zfactor_axes: dict = {}
 
     dims = dimension_str.split()
 
     def find_dim(substring: str) -> str:
         dim = next((d for d in dims if substring in d), None)
-        #if dim is None:
-        #    raise ValueError(
-        #        f"No dimension containing '{substring}' found in CMOR dimensions: {dimension_str}"
-        #    )
         return dim
 
     # ---- Time axis ---------------------------------------------------------
@@ -60,8 +98,9 @@ def define_axes(data, bounds, dimension_str: str, user_input: dict) -> list[int]
             units=data["time"].attrs.get("units"),
         )
         axes.append(itime)
+        axis_dict['time'] = itime
 
-    # ---- Vertical axis -----------------------------------------------------
+    # ---- Vertical axis (pressure levels) -----------------------------------
     if "level" in data.dims:
         # CMOR dimension names from table
         plev_table_entry = find_dim("plev")
@@ -75,6 +114,43 @@ def define_axes(data, bounds, dimension_str: str, user_input: dict) -> list[int]
                 cell_bounds=bounds.get("level_bnds"),
             )
             axes.append(ilev)
+            axis_dict['level'] = ilev
+
+    if "sdepth" in data.dims:
+        sdepth_table_entry = find_dim("sdepth")
+
+        sdepth_bnds = bounds.get("sdepth_bnds")
+        if sdepth_bnds is None:
+            sdepth_bnds = get_bnds(data["sdepth"].values)
+
+        if sdepth_table_entry is not None:
+            isdepth = cmor.axis(
+                table_entry=sdepth_table_entry,
+                units=data["sdepth"].attrs.get("units"),
+                coord_vals=data["sdepth"].values,
+                cell_bounds=sdepth_bnds,
+            )
+            axes.append(isdepth)
+            axis_dict['sdepth'] = isdepth
+
+    # ---- Vertical axis (model/hybrid levels) --------------------------------
+    if "alevel" in data.dims:
+        # CMOR dimension names from table
+        alev_table_entry = data.alevel.attrs.get("CMIP7_coordinate", None)
+        if alev_table_entry:
+            alevel_bnds = bounds.get("alevel_bnds")
+            if alevel_bnds is None:
+                alevel_bnds = get_bnds(data["alevel"].values)
+
+            ialev = cmor.axis(
+                table_entry=alev_table_entry,
+                units=data.alevel.attrs.get("units"),
+                coord_vals=data["alevel"].values,
+                cell_bounds=alevel_bnds,
+            )
+            axes.append(ialev)
+            axis_dict['alevel'] = ialev
+            zfactor_axes['alevel'] = ialev  # Store for zfactor definition
 
     # ---- Latitude ----------------------------------------------------------
     if "lat" in data.dims:
@@ -85,6 +161,7 @@ def define_axes(data, bounds, dimension_str: str, user_input: dict) -> list[int]
             cell_bounds=bounds.get("lat_bnds")
         )
         axes.append(ilat)
+        axis_dict['lat'] = ilat
 
     # ---- Longitude ---------------------------------------------------------
     if "lon" in data.dims:
@@ -95,8 +172,9 @@ def define_axes(data, bounds, dimension_str: str, user_input: dict) -> list[int]
             cell_bounds=bounds.get("lon_bnds"),
         )
         axes.append(ilon)
+        axis_dict['lon'] = ilon
 
-    return axes
+    return axes, axis_dict, zfactor_axes
 
 
 def get_time_axes(data) -> list[str]:
@@ -133,19 +211,22 @@ def agcm_to_cmor(
     cccts_file: Path,
     cccvar: str,
     user_input: dict,
+    ps_file: Path | None = None,
     deflate: int = 1,
 ) -> bool:
     """
     Minimal CMORization for 2D gridded data.
     Assumes incoming data already has lat/lon/time with no preprocessing needed.
+
+    For variables with a hybrid vertical coordinate (alevel dimension), ps_file
+    must be provided — a NetCDF file containing surface pressure (ps) with
+    dimensions (time, lat, lon) and units of Pa.
     """
-    # Load tables
     tables = load_cmor_tables(cmortable, project=project)
     table_data = load_user_input(cmortable)
     cmor.set_table(tables["cmortable"])
 
-    # Load data
-    ds = xr.open_dataset(cccts_file, engine="netcdf4", decode_times=False)
+    ds = xr.open_dataset(cccts_file, engine="netcdf4", decode_times=False, chunks='auto')
 
     # find rows where left bound > right bound (i.e. wrap around)
     if "lon_bnds" in ds:
@@ -153,7 +234,6 @@ def agcm_to_cmor(
         mask = lon_bnds[:, 0] > lon_bnds[:, 1]
         lon_bnds[mask, 0] -= 360.0
     else:
-        # Zonal fields
         lon_bnds = None
 
     bounds = {
@@ -162,20 +242,22 @@ def agcm_to_cmor(
         "level_bnds": ds["level_bnds"].values.transpose() if "level_bnds" in ds else None,
     }
 
+    if "alevel_bnd" in ds:
+        alevel_bnd = ds["alevel_bnd"].values  # shape (n+1,)
+        bounds["alevel_bnds"] = np.column_stack([alevel_bnd[:-1], alevel_bnd[1:]])  # shape (n, 2)
+
     data = ds[cccvar]
-    # Metadata
     units = data.attrs.get("units", "1")
     misval = 1.0e20
 
-    #Get dimensions
     dimensions_str = table_data['variable_entry'][cmorvar]['dimensions']
     if isinstance(dimensions_str, list):
-        # CMIP7 CMOR tables introduced dimensions as a list of strings.
-        # Code downstream of here assumes it's a space-delimited string (as for CMIP6).
         dimensions_str = ' '.join(dimensions_str)
 
-    # Define axes
-    axes = define_axes(data, bounds, dimensions_str, user_input)
+    axes, axis_dict, zfactor_axes = define_axes(data, bounds, dimensions_str, user_input)
+
+    dims_req = dimensions_str.split()
+    time_dim_entry = next((d for d in dims_req if d.startswith("time")), "time")
 
     d = {
         'original_name'     : cccvar
@@ -183,43 +265,79 @@ def agcm_to_cmor(
     }
 
     if table_data['variable_entry'][cmorvar]['positive'] not in ['']:
-        # In the data request, the 'positive' attribute of CMORvar items
-        # is one of:
-        #   ['', 'up', 'down']
-        # http://clipc-services.ceda.ac.uk/dreq/u/ATTRIBUTE::CMORvar.positive.html
-        #
-        # By setting the 'positive' parameter in the call to cmor.variable(),
-        # we tell CMOR what direction corresponds to positive in the data
-        # array. CMOR then looks at the requested direction, which is given by
-        #   d_table[cmortable]['variable_entry'][cmorvar]['positive']
-        # (i.e. it's given by the data request) and flips the sign if
-        # necessary.
-        #
-        # Our practice is that the field passed to CMOR should already have
-        # the correct sign (i.e. if the field in the ccc time series files did
-        # not have the correct sign, then an optional deck should have been
-        # used to give it the correct sign). So here we set "positive" equal
-        # to the requested value. This will prevent CMOR from altering the
-        # sign of the field.
-        #
-        # Note, this is only an issue for variables that have 'up' or 'down'
-        # specified for the 'positive' parameter. For variables that don't have
-        # a prescribed value of 'positive' this is not an issue.
-
         positive = table_data['variable_entry'][cmorvar]['positive']
         assert positive in ['up', 'down'], 'value not allowed: positive=' + positive
         d.update({'positive' : positive})
 
-    # Define CMOR variable
+    ps_zfactor_id = None
+    ps_values = None
+
+    # Define zfactors for hybrid vertical coordinate if present
+    if 'alevel' in zfactor_axes and 'alevel' in data.dims:
+        if ps_file is None:
+            raise ValueError("ps_file must be provided for hybrid (alevel) variables")
+        ps = xr.open_dataset(ps_file, engine="netcdf4", decode_times=False)['ps']  # shape (time, lat, lon)
+        ialev = zfactor_axes['alevel']
+
+        if 'ap' not in ds or 'b' not in ds:
+            raise ValueError("Input data must contain 'ap' and 'b' coefficients for hybrid vertical coordinate")
+
+        ap = ds['ap'].values
+        b  = ds['b'].values
+
+        ap_bnds = get_bnds(ap)
+        b_bnds  = get_bnds(b)
+
+        ap = sanitize_nonfinite(ap)
+        b = sanitize_nonfinite(b)
+        ap_bnds = sanitize_nonfinite(ap_bnds)
+        b_bnds = sanitize_nonfinite(b_bnds)
+
+        cmor.zfactor(
+            zaxis_id=ialev,
+            zfactor_name='ap',
+            units='Pa',
+            axis_ids=[ialev],
+            zfactor_values=ap,
+            zfactor_bounds=ap_bnds,
+        )
+
+        cmor.zfactor(
+            zaxis_id=ialev,
+            zfactor_name='b',
+            units='',
+            axis_ids=[ialev],
+            zfactor_values=b,
+            zfactor_bounds=b_bnds,
+        )
+
+        zfactor_time_map = {"time": "ps", "time1": "ps1", "time2": "ps2"}
+        zfactor_name_ps = zfactor_time_map.get(time_dim_entry, "ps")
+        ps_zfactor_id = cmor.zfactor(
+            zaxis_id=ialev,
+            zfactor_name=zfactor_name_ps,
+            units='Pa',
+            axis_ids=[axis_dict['time'], axis_dict['lat'], axis_dict['lon']],
+        )
+        ps_values = sanitize_nonfinite(ps.values)
+
     varid = cmor.variable(
         cmorvar,
         units,
         axes,
         **d
     )
-
-    # Write data
     write_variable(data, varid, deflate, user_input)
+
+    if ps_zfactor_id is not None and ps_values is not None:
+        time_midpoints = np.array(center_times(data["time"].values))
+        cmor.write(
+            ps_zfactor_id,
+            ps_values,
+            time_vals=time_midpoints,
+            time_bnds=data["time"].values,
+            store_with=varid,
+        )
 
     cmor.close()
     return True
