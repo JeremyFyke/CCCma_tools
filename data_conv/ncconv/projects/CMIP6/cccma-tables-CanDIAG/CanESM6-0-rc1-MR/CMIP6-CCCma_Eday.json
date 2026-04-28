@@ -545,11 +545,12 @@
     "CCCma diag file": ""
   },
   "t20d": {
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
+    "CCCma TS var name": "t20d",
+    "CCCma diag file": "1d_grid_t",
     "priority": 2.0,
     "MIPs (requesting)": "  DCPP(2), PAMIP(2)",
-    "experiments": "  historical (DCPP:2,PAMIP:2)"
+    "experiments": "  historical (DCPP:2,PAMIP:2)",
+    "CCCma hist file": "1d_grid_t"
   },
   "ta": {
     "CCCma TS var name": "TEMP",

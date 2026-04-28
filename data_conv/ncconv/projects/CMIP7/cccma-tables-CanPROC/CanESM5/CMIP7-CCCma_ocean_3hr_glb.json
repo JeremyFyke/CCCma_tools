@@ -355,7 +355,7 @@
     "CCCma diag file": "3h_grid_t",
     "CCCma optional deck": "",
     "CCCma units": "degC",
-    "CCCma hist file": "3h_grid_t_ar6",
+    "CCCma hist file": "3h_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": ""

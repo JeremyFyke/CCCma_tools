@@ -190,6 +190,26 @@ model = 'CanESM6-0-rc1-PAM'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
 del model
 
+model = 'CanESM6-0-HR050'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
+D_MODEL[model]['resolution'].update({
+    'delt'          : 1200.,  # AGCM timestep, units: seconds
+    'nlon'          : 720,   # no. of longitudes
+    'nlat'          : 360,    # no. of latitudes
+    'horizontal res'  : 'GEM_YYG050',
+})
+del model
+model = 'CanESM6-0-HR025'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
+D_MODEL[model]['resolution'].update({
+    'delt'          : 600.,  # AGCM timestep, units: seconds
+    'nlon'          : 1440,   # no. of longitudes
+    'nlat'          : 720,    # no. of latitudes
+    'horizontal res'  : 'GEM_YYG025',
+})
+del model
+
+
 ###############################################################################
 # Stuff for error logging
 
@@ -331,6 +351,40 @@ def get_hor_grid(model):
 
         # longitude grid
         lon_spacing = 1.
+        lon_min = 0.
+        lon_max = 360 - lon_spacing
+        n = 1 + (lon_max - lon_min)/lon_spacing
+        lon = np.linspace(lon_min, lon_max, int(n))
+        lon_bnds = get_bounds(lon)
+
+    elif horizontal_res == 'GEM_YYG050':
+        # latitude grid
+        lat_spacing = 0.5
+        lat_min = -90 + lat_spacing/2
+        lat_max = 90 - lat_spacing/2
+        n = 1 + (lat_max - lat_min)/lat_spacing
+        lat = np.linspace(lat_min, lat_max, int(n))
+        lat_bnds = get_bounds(lat, -90, 90)
+
+        # longitude grid
+        lon_spacing = 0.5
+        lon_min = 0.
+        lon_max = 360 - lon_spacing
+        n = 1 + (lon_max - lon_min)/lon_spacing
+        lon = np.linspace(lon_min, lon_max, int(n))
+        lon_bnds = get_bounds(lon)
+
+    elif horizontal_res == 'GEM_YYG025':
+        # latitude grid
+        lat_spacing = 0.25
+        lat_min = -90 + lat_spacing/2
+        lat_max = 90 - lat_spacing/2
+        n = 1 + (lat_max - lat_min)/lat_spacing
+        lat = np.linspace(lat_min, lat_max, int(n))
+        lat_bnds = get_bounds(lat, -90, 90)
+
+        # longitude grid
+        lon_spacing = 0.5
         lon_min = 0.
         lon_max = 360 - lon_spacing
         n = 1 + (lon_max - lon_min)/lon_spacing
@@ -2934,12 +2988,29 @@ def agcm_to_cmor(
                     # well as their bounds ('lev_bnds').
                     d = D_MODEL[model]['resolution']
                     ap, b           = coordab(lev,      d['coord'], d['plid'], d['pref'])
-                    ap_bnds, b_bnds = coordab(lev_bnds, d['coord'], d['plid'], d['pref'])
+
+                    # This might be better placed or handled, but we need to set these differently depending 
+                    # on whether 'must_have_bounds' is set for this coordinate
+                    if d_coord[level_set]['must_have_bounds'] == 'yes':
+                        ap_bnds, b_bnds = coordab(lev_bnds, d['coord'], d['plid'], d['pref'])
+                    else:
+                        ap_bnds = None
+                        b_bnds = None
+
+                    # the names of zfactors must match up with those defined in CMIP*_formula_terms 
+                    # for the respective coordinate 
+                    if 'half' in level_set:
+                        ap_name = 'ap_half'
+                        b_name = 'b_half'
+                    else:
+                        ap_name = 'ap'
+                        b_name = 'b'
+
                     # Create CMOR zfactors corresponding to the A,B coefficients.
                     d = {
                         'zaxis_id'          : d_cmor_axis[dn],
                         'axis_ids'          : [d_cmor_axis[dn],],
-                        'zfactor_name'      : 'ap',
+                        'zfactor_name'      : ap_name,
                         'units'             : units_ps,
                         'zfactor_values'    : ap,
                         'zfactor_bounds'    : ap_bnds,
@@ -2948,7 +3019,7 @@ def agcm_to_cmor(
                     d = {
                         'zaxis_id'          : d_cmor_axis[dn],
                         'axis_ids'          : [d_cmor_axis[dn],],
-                        'zfactor_name'      : 'b',
+                        'zfactor_name'      : b_name,
                         'zfactor_values'    : b,
                         'zfactor_bounds'    : b_bnds,
                     }

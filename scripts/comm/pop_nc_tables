@@ -43,21 +43,75 @@ function bail(){
 	exit 1
 }
 
+function is_restart_db()(
+    # Check if it is a restart AND it is in the database
+    set -e
+    local exptab=$1
+    rc=0
+    if [[ "$exptab" == *"_agcmrs" ]] || [[ "$exptab" == *"_nemors" ]] || [[ "$exptab" == *"_nemors.tar" ]] || [[ "$exptab" == *"_cplrs" ]]; then
+        # exptab is named like a restarts, verify if in the database
+        ${SRC_PATH}/CCCma_tools/scripts/subproc/access tmp_exptab_rs "$exptab" na >/dev/null 2>&1
+        if [[ -e tmp_exptab_rs ]]; then
+          rc=1 # && echo "$exptab is named like a restarts, and found in $DATAPATH_DB"  >&2
+          release tmp_exptab_rs >/dev/null 2>&1
+        else
+          rc=0 # && echo  "$exptab is named like a restarts, but can't find it in the databases $DATAPATH_DB"  >&2 
+        fi
+    else
+        rc=0 #  && echo "$exptab is named not like a restarts"  >&2 
+    fi
+    # 1 = yes, 0 = no
+    printf '%s\n' "$rc"
+)
+
+function is_restart_arch()(
+    # Check if it is a restart AND it is in the archive
+    set -e
+    local exptab=$1
+    rc=0
+    if [[ "$exptab" == cfg_* ]] ; then
+        # exptab is named like a archive, verify if in the archive
+        if hpcarchive -u $parent_archive_user -L -s -f $exptab -x -p $parent_archive_class 2>/dev/null | grep -q .; then
+          rc=1 #  && echo "$exptab is named like a archive, and found" >&2
+        else
+          rc=0 # && echo  "$exptab is named like a archive, but can't find it" >&2 
+        fi
+    else
+        rc=0 # && echo "$exptab is named not like a archive"  >&2 
+    fi
+    # 1 = yes, 0 = no
+    printf '%s\n' "$rc"
+)
+
+function is_url_link() (
+  # check if this is an url with the "://" expression
+  local exptab="$1"
+
+  rc=0
+  if [[ $exptab =~ ^[A-Za-z][A-Za-z0-9+.-]*:// ]]; then
+    rc=1 # && echo $exptab is an url   >&2
+  else
+    rc=0 # && echo $exptab is NOT an url   >&2
+  fi
+  # 1 = yes, 0 = no
+  printf '%s\n' "$rc"
+)
+
 function is_git_repo()(
     set -e
-    local path=$1
-    if [[ "$path" == *".git" ]]; then
+    local exptab=$1
+    if [[ "$exptab" == *".git" ]]; then
         # git url
-        rc=0
-    elif [[ -d $path ]]; then
-        cd $path
-        test=$( git rev-parse >& /dev/null; echo $? )
-        (( test == 0 )) && rc=0 || rc=1
-    else
         rc=1
+    elif [[ -d $exptab ]]; then
+        cd $exptab
+        test=$( git rev-parse >& /dev/null; echo $? )
+        (( test == 0 )) && rc=1 || rc=0
+    else
+        rc=0
     fi
-    # 0 = yes, 1 = no
-    return $rc
+    # 1 = yes, 0 = no
+    printf '%s\n' "$rc"
 )
 
 # fuction to set a temporary git email for commit messages
@@ -110,6 +164,7 @@ NCCONV_DIR=${source_repo_location}/CCCma_tools/data_conv/ncconv
 
 # load config file
 source $config_file
+source $WRK_DIR/config/shell_parameters #DATAPATH_DB, parent_archive_user and parent_archive_class are missing, to be added in the imsi cap 
 
 eval ${ncconv_env_setup_command} || bail "The command '${ncconv_env_setup_command}' failed! Is your environment setup correctly?"
 
@@ -160,41 +215,77 @@ else
 fi
 
 
-# test if git repo
-#   - use ternary to invert the return status
-is_git=$( is_git_repo $ncconv_exptab_repo; echo $(( $? ? 0 : 1 )) )
-in_git=$( is_git_repo $EXPTAB_DIR; echo $(( $? ? 0 : 1 )) )
+#========================
+# Detect the nature of ncconv_exptab_repo and use the right method to extract EXPTAB_DIR
+#========================
 
 # set up experiment table dir if it doesn't exist yet
 if [ $first_pass -eq 1 ]; then
-    if [ $is_git -eq 1 ]; then
-        if [[ -z $ncconv_exptab_cmmt ]]; then
-            # no requested branch/SHA1
-            git clone $ncconv_exptab_repo $EXPTAB_DIR
-        else
-            git clone --branch $ncconv_exptab_cmmt $ncconv_exptab_repo $EXPTAB_DIR
+    # to detect if any items in the list ncconv_exptab_repo was found
+    exists_any=0
+
+    # ncconv_exptab_repo can be in a ['...','...'] format, need to be convert to pass the for loop
+    OLDIFS=$IFS; IFS=','
+    ncconv_exptab_repo=${ncconv_exptab_repo#\[}; ncconv_exptab_repo=${ncconv_exptab_repo%\]}
+    eval "ncconv_exptab_repo=(${ncconv_exptab_repo//\'/\"})"
+
+    # loop over all the entries (separated by ":") and exit at the first one found
+    for exptab in "${ncconv_exptab_repo[@]}"; do
+        # Skip empty entries (e.g., leading/trailing or double colons)
+        [[ -z "$exptab" ]] && continue
+
+        # have the il/elif in the order from the quickest to the longest to not do the longest test if other succeeded
+        if [ -f $exptab ]; then # is a file, copy the template file to to dst
+            cp $exptab $ncconv_exptab && exists_any=1
+        elif [ -d $exptab ]; then # is a directory, copy all CONTENTS of src dir to dst
+            cp -r $exptab/* $EXPTAB_DIR && exists_any=1
+        elif [ $( is_url_link $exptab ) -eq 1 ]; then # get the experiment.txt with wget when is_url
+            wget -O $ncconv_exptab $exptab >/dev/null 2>&1 &&  exists_any=1
+        elif [ $( is_git_repo $exptab ) -eq 1 ]; then # clone the repo when it is_git
+            if [[ -z $ncconv_exptab_cmmt ]]; then
+                # no requested branch/SHA1
+                git clone $exptab $EXPTAB_DIR && exists_any=1
+            else
+                git clone --branch $ncconv_exptab_cmmt $exptab $EXPTAB_DIR && exists_any=1
+            fi
+        elif [ $( is_restart_db $exptab ) -eq 1 ]; then # make a link to the restart and grab experiments.txt when is_db
+            ( ${SRC_PATH}/CCCma_tools/scripts/subproc/access exptab_rs $exptab && \
+                cp exptab_rs/experiments*.txt $ncconv_exptab ) >/dev/null 2>&1  && exists_any=1
+            rm -rf exptab_rs
+        elif [ $(is_restart_arch $exptab) -eq 1 ]; then # extract from archive and grab experiments.txt when is_arch
+            echo "Extracting exptab from archive..."
+            (hpcarcname=$(hpcarchive -u $parent_archive_user -L -s -f $exptab -x -p $parent_archive_class | head -1 ) && \
+               hpcarcname=${hpcarcname##* } && \
+               hpcarchive -p $parent_archive_class -u ${parent_archive_user} -r -c ${hpcarcname} && \
+               cp ${hpcarcname}/config/netcdf_conv/experiments_table/experiments.txt $EXPTAB_DIR ) \
+               >/dev/null 2>&1 && exists_any=1
+             rm -rf ${hpcarcname} # remove put here to avoid keeping ${hpcarcname} if cp failed
         fi
+        [[ $exists_any -eq 1 ]] && break 
+
+    done
+
+    # Restore IFS
+    IFS=$OLDIFS
+    
+    if [[ $exists_any -eq 0 ]]; then
+        bail "🚫 None of the paths exist in ncconv_exptab_repo"
     else
-        if [[ -d $ncconv_exptab_repo ]]; then
-            # copy all CONTENTS of src dir to dst
-            cp -r $ncconv_exptab_repo/* $EXPTAB_DIR
-        elif [[ -f $ncconv_exptab_repo ]]; then
-            # copy the template file to to dst (and possibly rename)
-            cp $ncconv_exptab_repo $ncconv_exptab
-        else
-            bail "$ncconv_exptab_repo is not a valid path"
-        fi
+        true # to avoid error in the "else" syntax
+        #echo "✅ valid experiment table found in $exptab"
     fi
-fi
-cd $EXPTAB_DIR
+fi # from [ $first_pass -eq 1 ];
 
 # to avoid a repo inside a repo: if the dir that the repo was instantiated
 # into is also a git repo, then default to using this repo instead
 # (simply remove the .git folder).
 # the git commands that follow will be part of that parent repo's hist.
+in_git=$( is_git_repo $EXPTAB_DIR )
 if [[ $in_git -eq 1 && -e $EXPTAB_DIR/.git ]]; then
     rm -rf $EXPTAB_DIR/.git
 fi
+
+cd $EXPTAB_DIR
 
 #-----------------------------
 # build experiment table entry
@@ -208,10 +299,14 @@ NEW_ENTRY=$(${NCCONV_DIR}/tools/create_experiment_entry runid=$runid run_start=$
 # If this is a CMIP run confirm that the parent_runid is ALSO in the table
 #-------------------------------------------------------------------------
 
-runids=$(awk '{print $2}' $EXPTAB_FILENAME)
-if (( PRODUCTION == 1 )); then
-    PARENT_RUNID_PAT='\b'$parent_runid'\b'
-    [[ $runids =~ $PARENT_RUNID_PAT ]] || bail "PRODUCTION==1: the parent runid MUST have an entry in the experiment table!"
+runids="$(awk '{print $2}' $ncconv_exptab)"
+
+if [[ "$parent_runid" != "none" ]] && [[ "$runids" != *$parent_runid* ]]; then
+   [[ ncconv_exptab_strict_parent -eq 1 ]] && bail "ncconv_exptab_strict_parent==1: the parent runid MUST have an entry in the experiment table!"
+   # built the parent_source_id in the ${soutce_id}-${runid} format
+   parent_source_id="${source_id/$runid/$parent_runid}"
+else # get the parent_source_id from the table
+    parent_source_id=$( grep -m 1 "^| *$parent_runid* |"  $ncconv_exptab | cut -d'|' -f4 | sed 's/^ *//; s/ *$//' )
 fi
 
 #----------------------------------------------------------------------------------------------
@@ -323,14 +418,14 @@ fi
 # Extract CVs for the run, check and configure them
 #   altering them if appropriate
 #===================================================
-if (( PRODUCTION != 1 )); then
+if (( add_cccma_json == 1 )); then
     # add extra variables/source_ids/activity_ids/experiment_ids etc..
     flgs="-a ${source_repo_location}/CONFIG/COMMON/ncconv_cccma_json_files"
-
-    # check if we want to override the license
-    [[ -z "$ncconv_override_license" ]] || flgs=$flgs" -l $ncconv_override_license"
-    [[ -z "$ncconv_diagnostics_pipeline" ]] || flgs=$flgs" -p $ncconv_diagnostics_pipeline"
 fi
+
+[[ -z "$ncconv_diagnostics_pipeline" ]] || flgs=$flgs" -p $ncconv_diagnostics_pipeline"
+
 ${NCCONV_DIR}/tools/config_conversion_tables $flgs ncconv_dir=$NCCONV_DIR dest_dir=${WRK_DIR}/config/netcdf_conv\
                                                    conv_project=$ncconv_conv_project runid=$runid source_id=$source_id\
-                                                   exp_id=$experiment_id activity_id=$activity_id subexp_id=$subexperiment_id
+                                                   exp_id=$experiment_id activity_id=$activity_id subexp_id=$subexperiment_id\
+                                                   parent_source_id=$parent_source_id parent_runid=$parent_runid
