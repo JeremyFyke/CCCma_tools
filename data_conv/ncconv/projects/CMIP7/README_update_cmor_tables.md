@@ -73,7 +73,7 @@ overwriting the previous `cmor-tables` dir, and commit the changes.
 
 ### Notes
 
-The above is tested for CMIP7.
-`get_cmor_tables.py` and `log_cmor_tables.py` may be easy to adapt for other projects, but it's not tested yet (Apr 2026).
+`get_cmor_tables.py` and `log_cmor_tables.py` may be easy to adapt for other projects but as of Apr 2026 have been used just for CMIP7.
 
 The above may not be the best approach but it's keeping me (James) sane while CMIP7 CMOR tables are being updated frequently (as of Spring 2026).
+Documenting the process here for myself and/or if others need to do it.

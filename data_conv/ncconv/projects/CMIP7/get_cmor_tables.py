@@ -77,6 +77,9 @@ if __name__ == '__main__':
     else:
         raise ValueError(f'Unknown project: {project}')
 
+    if project == 'CMIP7' and version < 'DR-1.2.2.3-v1.0.0':
+        cv_file = 'test/CMIP7-CV_for-cmor.json'
+
     # Clone CMOR tables repo
     tmp_dir = args.tmp_dir
     if os.path.exists(tmp_dir):
