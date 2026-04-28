@@ -693,14 +693,14 @@
     "units": "K",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacella",
-    "CCCma TS var name": "GTT FARE",
-    "CCCma diag file": "gs",
-    "CCCma optional deck": "tslsi_bind8",
+    "CCCma TS var name": "GTS",
+    "CCCma diag file": "dd",
+    "CCCma optional deck": "",
     "CCCma units": "K",
-    "CCCma hist file": "gs",
-    "CCCma hist var names": "GTT FARE",
-    "CCCma hist var frequency": "ISGG",
-    "CCCma comment": "(GTT(1)*FARE(1)+GTT(6)*FARE(6))/(FARE(1)+FARE(6)) ???(YJ---averaged over tile 1,2 and 6; binning over 8 3hrly saves to one daily save)"
+    "CCCma hist file": "",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma comment": "converted within daily_cmip6.sh (GTT(1)*FARE(1)+GTT(6)*FARE(6))/(FARE(1)+FARE(6)) ???(YJ---averaged over tile 1,2 and 6)"
   },
   "wtd_tavg-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.wtd.tavg-u-hxy-lnd.day.GLB",
