@@ -88,6 +88,17 @@ load_imsi_latest ()
     source $IMSI_VENV_PATH/latest/bin/activate
 }
 
+load_imsi_stable ()
+{
+    local stable="$IMSI_VENV_PATH/stable/bin/activate"
+
+    if [ ! -d "$stable" ]; then
+        echo "No stable version of imsi available"
+        return 0
+    fi
+    echo "source $IMSI_VENV_PATH/stable/bin/activate";
+    source $IMSI_VENV_PATH/stable/bin/activate
+}
 
 load_imsi ()
 {
@@ -117,6 +128,9 @@ EOF
 
     if [[ $version == "latest" ]]; then
         load_imsi_latest
+        return 0
+    elif [[ $version == "stable" ]]; then
+        load_imsi_stable
         return 0
     fi
 
