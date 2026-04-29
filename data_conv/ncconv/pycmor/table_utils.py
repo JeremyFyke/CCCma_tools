@@ -781,7 +781,6 @@ def convert_table(
                                                      file4cmor,
                                                      str(tsvars[0]), # first index hard coded to deal with how optional deck operations name the variable
                                                      nemo_grid,
-                                                     nemo_cfg,
                                                      row,
                                                      positive='down',
                                                      user_f=user_f,
