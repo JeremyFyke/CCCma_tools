@@ -241,6 +241,9 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     # Deal with some special cases
     if 'basin' in cmor_dims:
         basin_names = [ str(name) for name in coord_tab['axis_entry']['basin']['requested'] ]
+        # if {}_coordinates.json file does not have basin:requested defined, raise an error
+        if not basin_names:
+            raise Exception(f'{project}_coordinate.json must have "requested" values defined for axis "basin"')
         basin_id = cmor.axis(table_entry='basin', coord_vals = basin_names, units ="")
         axes.append(basin_id)
         if dr.has_z:
