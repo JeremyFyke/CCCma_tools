@@ -225,7 +225,7 @@
     "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS. GS: This is actually the j-ward heat transport by the RESOLVED advection and assuming a centred secord order advection scheme."
+    "CCCma comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS. GS: added as sophtadv + sophtldf"
   },
   "hfbasinpadv_tavg-u-hyb-sea": {
     "CMIP7 Compound Name": "ocean.hfbasinpadv.tavg-u-hyb-sea.mon.GLB",
