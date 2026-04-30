@@ -31,7 +31,7 @@ parser.add_argument("-d", "--diagnostics", type=str, default='CanDIAG',
 parser.add_argument("-m", "--nemo_mesh_file", type=str,
                         help="NEMO mesh mask file - defaults to sc_{runid}_{chunk}_mesh_mask.nc")
 parser.add_argument(      "--nemo_cfg_file", type=str,
-                        help="NEMO domain configuration file - defaults to mc_{runid}_{chunk}_domain_cfg.nc")
+                        help="NEMO domain configuration file - defaults to sc_{runid}_{chunk}_domain_cfg.nc")
 
 # The following arguments give project-specific information about the data that is being CMORized.
 # Three flavours of this information are required:
