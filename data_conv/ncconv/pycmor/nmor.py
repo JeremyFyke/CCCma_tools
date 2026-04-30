@@ -20,7 +20,7 @@ import json
 import cftime
 import sys
 
-def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
+def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, nemo_cfg, rowvar,
                  positive='down', user_f='cccma_user_input.json', cmor_logfile=None,
                  cmortables_dir='cmip6-cmor-tables/Tables', project=None,deflate=1):
     """Read a CCCma timeseries, define grids, and pass to CMOR
@@ -35,6 +35,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
           cccvar     (str)          : The CCCma variable name, as found in the cccts file.
           rowvar     (dict)         : Contains all the columns from the spreadsheet about this variable
           nemo_grid  (xr.dataset)   : Specifies the grid ("mesh_mask") file to use
+          nemo_cfg   (xr.dataset)   : Specifies the grid ("domain_cdf") file to use
           cmor_dims  (list)         : List all the CMOR specified dimensions
           positive   (str)          : 'up' or 'down' for fluxes
           user_f     (str)          : filename (or fullpath) of the user json file to be used by cmor
@@ -116,40 +117,40 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     cmor.set_table(tables['cmortable']) # the actual CMOR table being used, e.g. Omon
 
     if dr.has_x and dr.has_y:
-        # Take the lon/lat grid from the nemo_grid file instead of the timeseries file
+        # Take the lon/lat grid from the nemo_cdf file instead of the timeseries file
         latvar = 'gphi'+dr.hor_stagger
         lonvar = 'glam'+dr.hor_stagger
 
 
         cmor.set_table(tables['grids'])
         # Ensure that longitude goes from 0-360
-        lon_coords = np.mod(nemo_grid[lonvar].squeeze().values,360.)
+        lon_coords = np.mod(nemo_cfg[lonvar].squeeze().values,360.)
         x = dr.vardata.x.values
         ilon = cmor.axis(table_entry= 'i_index',
                          units= '1', coord_vals=x)
-        lat_coords = nemo_grid[latvar].squeeze().values
+        lat_coords = nemo_cfg[latvar].squeeze().values
         y = dr.vardata.y.values
         ilat = cmor.axis(table_entry= 'j_index',
                          units= '1', coord_vals=y)
         # Data contains x & y dimensions and grid needs to be defined
-        lat_vertices, lon_vertices = dr.calc_vertices(nemo_grid)
+        lat_vertices, lon_vertices = dr.calc_vertices(nemo_cfg)
         lon_vertices = np.mod(lon_vertices,360)
         grid_id = cmor.grid([ilat, ilon], lat_coords, lon_coords, lat_vertices, lon_vertices)
         cmor.set_table(tables['cmortable'])
     elif dr.has_x: #1D
-        # Take the lon grid from the nemo_grid file instead of the timeseries file
-        first_lon_bnds=2*nemo_grid['glamt'].copy().squeeze()-nemo_grid['glamf'].copy().squeeze()
+        # Take the lon grid from the nemo_cfg file instead of the timeseries file
+        first_lon_bnds=2*nemo_cfg['glamt'].copy().squeeze()-nemo_cfg['glamf'].copy().squeeze()
         first_lon_bnds=np.mean(first_lon_bnds[0,:]) # neee a squeeze before using 0th indices (if time dimension used)
-        lon_bnds = np.append(first_lon_bnds,np.mean(nemo_grid['glamf'].copy(),axis=1))
-        lon_id = cmor.axis(table_entry='longitude',units='degrees_east', coord_vals=np.mean(nemo_grid['glamt'][:,0].squeeze().values,axis=0),
+        lon_bnds = np.append(first_lon_bnds,np.mean(nemo_cfg['glamf'].copy(),axis=1))
+        lon_id = cmor.axis(table_entry='longitude',units='degrees_east', coord_vals=np.mean(nemo_cfg['glamt'][:,0].squeeze().values,axis=0),
                            cell_bounds = lon_bnds)
     elif dr.has_y: #1D
-        # Take the lat grid from the nemo_grid file instead of the timeseries file
+        # Take the lat grid from the nemo_cfg file instead of the timeseries file
         #lat_bnds = dr.calc_lat_bnds()
-        first_lat_bnds=2*nemo_grid['gphit'].copy().squeeze()-nemo_grid['gphif'].copy().squeeze()
+        first_lat_bnds=2*nemo_cfg['gphit'].copy().squeeze()-nemo_cfg['gphif'].copy().squeeze()
         first_lat_bnds=np.mean(first_lat_bnds[0,:]) # neee a squeeze before using 0th indices (if time dimension used)
         lat_bnds = np.append(first_lat_bnds,np.mean(nemo_grid['gphif'].copy(),axis=1))
-        latgr_id = cmor.axis(table_entry='latitude',units='degrees_north', coord_vals=np.mean(nemo_grid['gphit'].squeeze().values,axis=1),
+        latgr_id = cmor.axis(table_entry='gridlatitude',units='degrees_north', coord_vals=np.mean(nemo_grid['gphit'].squeeze().values,axis=1),
                            cell_bounds = lat_bnds)
 
     # Time axis
@@ -164,16 +165,16 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         # Note here that the bottom level of all files is identically 0.
         depth_coords = dr.vardata[dr.depth_var].values # depths
         # use gdep?_0 only if this is 1D (NEMO 3.4 => 1D ; NEMO4 => 3D )
-        if nemo_grid['gdepw_0'].data.ndim==2:
+        if nemo_cfg['gdepw_0'].data.ndim==2:
             depth_suffix='_0'
         else:
             depth_suffix='_1d'
 
         # For a t-grid, the cell bounds are top and bottom interface (w-points)
         if   dr.ver_stagger == 'w':
-            cell_bounds = np.append(0.,nemo_grid['gdept'+depth_suffix][0,:-1].copy())
+            cell_bounds = np.append(0.,nemo_cfg['gdept'+depth_suffix][0,:-1].copy())
         elif dr.ver_stagger == 't':
-            cell_bounds = np.append(0.,nemo_grid['gdepw'+depth_suffix][0,1:].copy())
+            cell_bounds = np.append(0.,nemo_cfg['gdepw'+depth_suffix][0,1:].copy())
         idep = cmor.axis(table_entry='depth_coord',
                          units='m', coord_vals=depth_coords,
                          cell_bounds=cell_bounds)
@@ -186,6 +187,34 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         cell_bounds = np.append(0.,hi_max[:jpl].copy())
         axes.append(cmor.axis(table_entry='iceband', coord_vals = hi_mean[:jpl], units = "m",
                          cell_bounds=cell_bounds))
+
+    if 'oplayer4' in cmor_dims:
+        #Hardcoding oplayer4 for now for simplicity. 
+        #Consider if other types of ocean axes can be treated the same way and generalize if so
+        #First, get the layer values and bounds from the coordinates table:
+        layer_vals = [ float(val) for val in coord_tab['axis_entry']['oplayer4']['requested'] ]
+        layer_bnds = [ float(val) for val in coord_tab['axis_entry']['oplayer4']['requested_bounds'] ]
+        #The requested bounds has to twice the length or length + 1 of requested values
+        if len(layer_bnds) == 2*len(layer_vals):
+            #Reshape layer_bnds as a 2-D list
+            bnds_tmp = []
+            for i in range(len(layer_vals)):
+                bnds_tmp.append( [layer_bnds[2*i], layer_bnds[2*i+1]] )
+            layer_bnds = bnds_tmp
+        elif len(layer_bnds) == len(layer_vals) + 1:
+            #1-D list is fine in this case
+            pass
+        else:
+            raise Exception('"requested_bounds" for "oplayer4" do not have the correct size for "requested" values. "requested_bounds" must either be: 1) twice the length of "requested", or 2) 1 entry longer than "requested" (if data is contiguous)')
+        #check that the values of the incoming data match the coordinate table definition
+        incoming_dtype = dr.vardata[cccvar]['oplayer4'].values.dtype  #make sure that we match the data type for the comparison
+        comp_to_coord_table = dr.vardata[cccvar]['oplayer4'].values == np.array(layer_vals, dtype=incoming_dtype)
+        if not comp_to_coord_table.all():
+            raise Exception(f'Values for oplayer4 axis ({dr.vardata[cccvar]["oplayer4"].values}) do not match requested values of ({layer_vals})')
+        #Finally, get the units:
+        layer_units = coord_tab['axis_entry']['oplayer4']['units'] 
+        axes.append(cmor.axis(table_entry='oplayer4', coord_vals = layer_vals, units = layer_units,
+                                cell_bounds=layer_bnds))
 
     if   dr.field_type == '3d':
         axes.extend((idep, grid_id))

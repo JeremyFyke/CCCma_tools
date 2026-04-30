@@ -1,0 +1,68 @@
+#!/bin/sh
+set -e
+
+# change burnt fraction units in monthly file from percentage burned per day averaged over
+# the month to percentage burned per month by multiplying by days/month
+
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1 # prefix
+inp=$2 # input file 
+out=$3 # output variable name
+
+
+release inp
+access  inp ${pfx}_${inp}
+
+# extract individual months
+
+echo "C*RCOPY            1         1" | ccc rcopy inp inp01
+echo "C*RCOPY            2         2" | ccc rcopy inp inp02
+echo "C*RCOPY            3         3" | ccc rcopy inp inp03
+echo "C*RCOPY            4         4" | ccc rcopy inp inp04
+echo "C*RCOPY            5         5" | ccc rcopy inp inp05
+echo "C*RCOPY            6         6" | ccc rcopy inp inp06
+echo "C*RCOPY            7         7" | ccc rcopy inp inp07
+echo "C*RCOPY            8         8" | ccc rcopy inp inp08
+echo "C*RCOPY            9         9" | ccc rcopy inp inp09
+echo "C*RCOPY           10        10" | ccc rcopy inp inp10
+echo "C*RCOPY           11        11" | ccc rcopy inp inp11
+echo "C*RCOPY           12        12" | ccc rcopy inp inp12
+
+# mlt by days/month
+
+echo "C*XLIN            31        0." | ccc xlin inp01 out01
+echo "C*XLIN            28        0." | ccc xlin inp02 out02
+echo "C*XLIN            31        0." | ccc xlin inp03 out03
+echo "C*XLIN            30        0." | ccc xlin inp04 out04
+echo "C*XLIN            31        0." | ccc xlin inp05 out05
+echo "C*XLIN            30        0." | ccc xlin inp06 out06
+echo "C*XLIN            31        0." | ccc xlin inp07 out07
+echo "C*XLIN            31        0." | ccc xlin inp08 out08
+echo "C*XLIN            30        0." | ccc xlin inp09 out09
+echo "C*XLIN            31        0." | ccc xlin inp10 out10
+echo "C*XLIN            30        0." | ccc xlin inp11 out11
+echo "C*XLIN            31        0." | ccc xlin inp12 out12
+
+
+# put months back together to a year
+
+cat out01 out02 out03 out04 out05 out06 out07 out08 out09 out10 out11 out12 > out_full_year
+
+# change units to % burned from fraction burned by multiplying with 100
+
+echo "C*XLIN          100.        0." | ccc xlin out_full_year ${pfx}_${out}
+
+release inp
+release inp01 inp02 inp03 inp04 inp05 inp06 inp07 inp08 inp09 inp10 inp11 inp12
+release out01 out02 out03 out04 out05 out06 out07 out08 out09 out10 out11 out12
+release out_full_year
+
+
+
+
+
+
