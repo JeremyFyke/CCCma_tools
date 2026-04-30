@@ -28,14 +28,14 @@
     "units": "1",
     "dimensions": "longitude latitude",
     "cell_measures": "area: areacello",
-    "CCCma TS var name": "basins",
-    "CCCma diag file": "1ts_cfg",
+    "CCCma TS var name": "basin",
+    "CCCma diag file": "custom",
     "CCCma optional deck": "",
     "CCCma units": "1",
-    "CCCma hist file": "1ts_cfg",
+    "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. The file on T grid is downloaded from PCMDI website (CNRM-CM5) with MB's help, /rc40/data/ORCA/ORCA1/pcmdi_ar5_fx/basin_fx_CNRM-CM5-2_1pctCO2_r0i0p0.nc, DY. 2. Post-processing: \"For some grid staggering, the tracer mask differs from the velocity mask, in which case a mask for the velocity cells should be provided to the CMIP6 archive as a distinct output variable, with  the  same  standard  name  of  region.  The  two variables are distinguished in netCDF by their coordinates, one  being  on  the  tracer  grid  and  the  other  on  the  velocity grid.\". In our NEMO case, we will have U and V grids in addition to the T grid, DY. Please comment!"
+    "CCCma comment": "1. Generated in-house by GJS."
   },
   "deptho_ti-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.deptho.ti-u-hxy-sea.fx.GLB",
