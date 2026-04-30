@@ -1390,11 +1390,26 @@ def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_templat
             'region': region,
         })
 
-        # Include the optional global attribute cmip6_compound_name, if available
+        # Include the optional CMIP7 global attribute cmip6_compound_name, if available
         if 'CMIP6 Compound Name' in vardat:
             user_tab.update({
                 'cmip6_compound_name': vardat['CMIP6 Compound Name']
             })
+
+        # Add CMIP7 CMOR tables version as global attribute, if available.
+        # The CMOR tables version string includes the Data Request version that was used to build the
+        # CMOR tables, so add this too.
+        # These are not an official CMIP7 global attributes, but can be useful in tracking data provenance.
+        filepath = os.path.join('projects', project, 'cmor-tables', 'cmor_tables_version_log.json')
+        if os.path.exists(filepath):
+            with open(filepath, 'r') as f:
+                cmor_tables_version = json.load(f)['version']
+        # Example CMIP7 CMOR tables version: "DR-1.2.2.3-v1.0.6"
+        dreq_version = 'v' + cmor_tables_version.split('-')[1]
+        user_tab.update({
+            'cmip7_cmor_tables_version': cmor_tables_version,
+            'cmip7_data_request_version': dreq_version
+        })
 
     # write new file
     with open(user_f_output, 'w') as f:
