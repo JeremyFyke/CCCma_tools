@@ -1,3 +1,8 @@
+## Updating CMOR tables in ncconv
+
+As of Apr 2026 there are still semi-frequent updates to CMIP7 CMOR tables, so it's useful to have a systematic way to update and keep track of what version we have. 
+This README documents how to do that.
+
 
 ### Provenance of CMOR tables
 
@@ -17,9 +22,7 @@ Using CMIP7 as the example, this is the origin of CMOR table files:
 
 Here is a workflow for updating CMIP7 CMOR tables in `ncconv` while keeping track of which version we're using.
 
-0. In your local `ncconv` clone go to `projects/CMIP7`
-
-1. Look at `cmor-tables/cmor_tables_version_log.json`, which should have a header like
+1. In `ncconv` go to `projects/CMIP7` and look at `cmor-tables/cmor_tables_version_log.json`, which should have a header like
 
 ```json
     "project": "CMIP7",
@@ -32,9 +35,9 @@ Here is a workflow for updating CMIP7 CMOR tables in `ncconv` while keeping trac
     },
 ```
 
-2. Looking at the Releases page of <https://github.com/WCRP-CMIP/cmip7-cmor-tables> to see if the above is the latest release (indicated by "version").
+2. Check the Releases page of <https://github.com/WCRP-CMIP/cmip7-cmor-tables> to see if the above is the latest release (indicated by "version").
 
-3. If it's not, then do:
+3. If it's not, do:
 
 ```sh
 ./get_cmor_tables.py CMIP7 DR-1.2.2.3-v1.0.6
@@ -58,7 +61,7 @@ Then compare to the incoming:
 ```sh
 diff cmor-tables_DR-1.2.2.3-v1.0.6/cmor_tables_version_log.json tmp.json
 ```
-`log_cmor_tables.py` may also be useful if you want to check if the chksums in `cmor_tables_version_log.json` are actually the correct ones for the files in a dir.
+`log_cmor_tables.py` is also useful to check if the chksums in `cmor_tables_version_log.json` are the correct ones for the files in a dir.
 
 5. Once sure, do 
 ```sh
@@ -68,12 +71,11 @@ overwriting the previous `cmor-tables` dir, and commit the changes.
 
 ⚠️ The `cmor_tables_version_log.json` file should not be manually edited!
 
-6. Be a good citizen and update `CHANGELOG_CMIP7.md`.
+6. Update `CHANGELOG_CMIP7.md`.
 
 
 ### Notes
 
-`get_cmor_tables.py` and `log_cmor_tables.py` may be easy to adapt for other projects but as of Apr 2026 have been used just for CMIP7.
+- `get_cmor_tables.py` and `log_cmor_tables.py` may be easy to adapt for other projects but as of Apr 2026 have been used just for CMIP7.
 
-The above may not be the best approach but it's keeping me (James) sane while CMIP7 CMOR tables are being updated frequently (as of Spring 2026).
-Documenting the process here for myself and/or if others need to do it.
+
