@@ -37,8 +37,8 @@ cccma-tables-CanDIAG/CanESM5_v1.2.2.3
 ```
 with CCCma table json files.
 CCCma-specific information from the previous version of the tables has been imported into the new ones, based on matching DR variables between old and new versions using their "uid" persistent unique identifier in the CMIP7 DR.
-The old tables folder, `cccma-tables-CanDIAG/CanESM5` in this example, is *not* been overwritten.
-Do this manually:
+The old tables folder (`cccma-tables-CanDIAG/CanESM5` in this example) is *not* overwritten.
+If confident that the new tables can replace the old, overwrite the old dir by changing the name of the new dir:
 ```bash
 cd cccma-tables-CanDIAG
 mv CanESM5_v1.2.2.3 CanESM5
@@ -57,8 +57,8 @@ Recommended:
 ```
 i.e., using the *current* DR version in place of the update. Then compare logfiles of the current and "new" tables:
 ```
-./log_cmor_tables.py cccma-tables-CanDIAG/CanESM5 old.json  # current tables
-./log_cmor_tables.py cccma-tables-CanDIAG/CanESM5_v1.2.2.2 new.json  # newly-generated tables dir
+./log_cmor_tables.py cccma-tables-CanDIAG/CanESM5 old.json  # create logfile for current tables
+./log_cmor_tables.py cccma-tables-CanDIAG/CanESM5_v1.2.2.2 new.json  # create logfile for newly-generated tables dir
 diff old.json new.json
 ```
 If the old tables were successfully recreated, the diff will be blank.
