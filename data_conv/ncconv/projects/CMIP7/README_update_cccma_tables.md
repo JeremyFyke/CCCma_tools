@@ -43,7 +43,7 @@ If confident that the new tables can replace the old, overwrite the old dir by c
 cd cccma-tables-CanDIAG
 mv CanESM5_v1.2.2.3 CanESM5
 ```
-and then commit the changes.
+and then commit the changes after a quick look at the `git diff` as a sanity check (i.e., do updates in the CCCma tables look as expected based on the incoming DR changes).
 
 Recommended:
 

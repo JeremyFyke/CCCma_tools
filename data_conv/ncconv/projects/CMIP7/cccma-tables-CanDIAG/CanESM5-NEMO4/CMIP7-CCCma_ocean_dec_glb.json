@@ -1,6 +1,6 @@
 {
   "bigthetao_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.bigthetao.tavg-ol-hxy-sea.dec.GLB",
+    "CMIP7 Compound Name": "ocean.bigthetao.tavg-ol-hxy-sea.dec.glb",
     "CMIP6 Compound Name": "Odec.bigthetao",
     "long_name": "Sea Water Conservative Temperature",
     "frequency": "dec",
@@ -19,7 +19,7 @@
     "CCCma comment": ""
   },
   "masscello_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.masscello.tavg-ol-hxy-sea.dec.GLB",
+    "CMIP7 Compound Name": "ocean.masscello.tavg-ol-hxy-sea.dec.glb",
     "CMIP6 Compound Name": "Odec.masscello",
     "long_name": "Ocean Grid-Cell Mass per Area",
     "frequency": "dec",
@@ -38,7 +38,7 @@
     "CCCma comment": "The Boussinesq reference density rhozero is 1026.0 kg m-3"
   },
   "masso_tavg-u-hm-sea": {
-    "CMIP7 Compound Name": "ocean.masso.tavg-u-hm-sea.dec.GLB",
+    "CMIP7 Compound Name": "ocean.masso.tavg-u-hm-sea.dec.glb",
     "CMIP6 Compound Name": "Odec.masso",
     "long_name": "Sea Water Mass",
     "frequency": "dec",
@@ -57,7 +57,7 @@
     "CCCma comment": ""
   },
   "opottemptend_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.opottemptend.tavg-ol-hxy-sea.dec.GLB",
+    "CMIP7 Compound Name": "ocean.opottemptend.tavg-ol-hxy-sea.dec.glb",
     "CMIP6 Compound Name": "Odec.opottemptend",
     "long_name": "Tendency of Sea Water Potential Temperature Expressed as Heat Content",
     "frequency": "dec",
@@ -76,7 +76,7 @@
     "CCCma comment": ""
   },
   "so_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.so.tavg-ol-hxy-sea.dec.GLB",
+    "CMIP7 Compound Name": "ocean.so.tavg-ol-hxy-sea.dec.glb",
     "CMIP6 Compound Name": "Odec.so",
     "long_name": "Sea Water Salinity",
     "frequency": "dec",
@@ -95,7 +95,7 @@
     "CCCma comment": ""
   },
   "tauuo_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.tauuo.tavg-u-hxy-sea.dec.GLB",
+    "CMIP7 Compound Name": "ocean.tauuo.tavg-u-hxy-sea.dec.glb",
     "CMIP6 Compound Name": "Odec.tauuo",
     "long_name": "Sea Water Surface Downward X Stress",
     "frequency": "dec",
@@ -114,7 +114,7 @@
     "CCCma comment": ""
   },
   "tauvo_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.tauvo.tavg-u-hxy-sea.dec.GLB",
+    "CMIP7 Compound Name": "ocean.tauvo.tavg-u-hxy-sea.dec.glb",
     "CMIP6 Compound Name": "Odec.tauvo",
     "long_name": "Sea Water Surface Downward Y Stress",
     "frequency": "dec",
@@ -133,7 +133,7 @@
     "CCCma comment": ""
   },
   "thetao_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.thetao.tavg-ol-hxy-sea.dec.GLB",
+    "CMIP7 Compound Name": "ocean.thetao.tavg-ol-hxy-sea.dec.glb",
     "CMIP6 Compound Name": "Odec.thetao",
     "long_name": "Sea Water Potential Temperature",
     "frequency": "dec",
@@ -152,7 +152,7 @@
     "CCCma comment": ""
   },
   "thkcello_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.thkcello.tavg-ol-hxy-sea.dec.GLB",
+    "CMIP7 Compound Name": "ocean.thkcello.tavg-ol-hxy-sea.dec.glb",
     "CMIP6 Compound Name": "Odec.thkcello",
     "long_name": "Ocean Model Cell Thickness",
     "frequency": "dec",
@@ -171,7 +171,7 @@
     "CCCma comment": ""
   },
   "volcello_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.volcello.tavg-ol-hxy-sea.dec.GLB",
+    "CMIP7 Compound Name": "ocean.volcello.tavg-ol-hxy-sea.dec.glb",
     "CMIP6 Compound Name": "Odec.volcello",
     "long_name": "Ocean Grid-Cell Volume",
     "frequency": "dec",
@@ -190,7 +190,7 @@
     "CCCma comment": ""
   },
   "volo_tavg-u-hm-sea": {
-    "CMIP7 Compound Name": "ocean.volo.tavg-u-hm-sea.dec.GLB",
+    "CMIP7 Compound Name": "ocean.volo.tavg-u-hm-sea.dec.glb",
     "CMIP6 Compound Name": "Odec.volo",
     "long_name": "Sea Water Volume",
     "frequency": "dec",
