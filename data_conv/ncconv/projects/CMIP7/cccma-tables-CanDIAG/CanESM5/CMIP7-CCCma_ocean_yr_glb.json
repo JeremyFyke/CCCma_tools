@@ -1,6 +1,6 @@
 {
   "difmxybo_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.difmxybo.tavg-ol-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.difmxybo.tavg-ol-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.difmxybo",
     "long_name": "Ocean Momentum XY Biharmonic Diffusivity",
     "frequency": "yr",
@@ -19,7 +19,7 @@
     "CCCma comment": " "
   },
   "difmxylo_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.difmxylo.tavg-ol-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.difmxylo.tavg-ol-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.difmxylo",
     "long_name": "Ocean Momentum XY Laplacian Diffusivity",
     "frequency": "yr",
@@ -38,7 +38,7 @@
     "CCCma comment": " "
   },
   "diftrblo_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.diftrblo.tavg-ol-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.diftrblo.tavg-ol-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.diftrblo",
     "long_name": "Ocean Tracer Diffusivity Due to Parameterized Mesoscale Advection",
     "frequency": "yr",
@@ -57,7 +57,7 @@
     "CCCma comment": "1. key_traldf_eiv and key_traldf_c2d. 2. Post-processing: (1) 1m->1y; (2) 2D->3D."
   },
   "diftrelo_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.diftrelo.tavg-ol-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.diftrelo.tavg-ol-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.diftrelo",
     "long_name": "Ocean Tracer Epineutral Laplacian Diffusivity",
     "frequency": "yr",
@@ -76,7 +76,7 @@
     "CCCma comment": " see ln_traldf_iso? "
   },
   "difvho_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.difvho.tavg-ol-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.difvho.tavg-ol-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.difvho",
     "long_name": "Ocean Vertical Heat Diffusivity",
     "frequency": "yr",
@@ -95,7 +95,7 @@
     "CCCma comment": "1. Post-processing: 1m -> 1y "
   },
   "difvso_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.difvso.tavg-ol-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.difvso.tavg-ol-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.difvso",
     "long_name": "Ocean Vertical Salt Diffusivity",
     "frequency": "yr",
@@ -114,7 +114,7 @@
     "CCCma comment": "1. Post-processing: 1m -> 1y "
   },
   "dispkexyfo_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.dispkexyfo.tavg-u-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.dispkexyfo.tavg-u-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.dispkexyfo",
     "long_name": "Ocean Kinetic Energy Dissipation per Unit Area Due to XY Friction",
     "frequency": "yr",
@@ -133,7 +133,7 @@
     "CCCma comment": " "
   },
   "ocontempdiff_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.ocontempdiff.tavg-ol-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.ocontempdiff.tavg-ol-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.ocontempdiff",
     "long_name": "Tendency of Sea Water Conservative Temperature Expressed as Heat Content Due to Parameterized Dianeutral Mixing",
     "frequency": "yr",
@@ -152,7 +152,7 @@
     "CCCma comment": " "
   },
   "ocontempmint_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.ocontempmint.tavg-u-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.ocontempmint.tavg-u-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.ocontempmint",
     "long_name": "Depth Integral of Product of Sea Water Density and Conservative Temperature",
     "frequency": "yr",
@@ -171,7 +171,7 @@
     "CCCma comment": ""
   },
   "ocontemppadvect_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.ocontemppadvect.tavg-ol-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.ocontemppadvect.tavg-ol-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.ocontemppadvect",
     "long_name": "Tendency of Sea Water Conservative Temperature Expressed as Heat Content Due to Parameterized Eddy Advection",
     "frequency": "yr",
@@ -190,7 +190,7 @@
     "CCCma comment": " "
   },
   "ocontemppmdiff_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.ocontemppmdiff.tavg-ol-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.ocontemppmdiff.tavg-ol-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.ocontemppmdiff",
     "long_name": "Tendency of Sea Water Conservative Temperature Expressed as Heat Content Due to Parameterized Mesoscale Diffusion",
     "frequency": "yr",
@@ -209,7 +209,7 @@
     "CCCma comment": " "
   },
   "ocontemppsmadvect_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.ocontemppsmadvect.tavg-ol-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.ocontemppsmadvect.tavg-ol-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.ocontemppsmadvect",
     "long_name": "Tendency of Sea Water Conservative Temperature Expressed as Heat Content Due to Parameterized Submesoscale Advection",
     "frequency": "yr",
@@ -228,7 +228,7 @@
     "CCCma comment": " "
   },
   "ocontemprmadvect_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.ocontemprmadvect.tavg-ol-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.ocontemprmadvect.tavg-ol-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.ocontemprmadvect",
     "long_name": "Tendency of Sea Water Conservative Temperature Expressed as Heat Content Due to Residual Mean Advection",
     "frequency": "yr",
@@ -247,7 +247,7 @@
     "CCCma comment": ""
   },
   "ocontemptend_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.ocontemptend.tavg-ol-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.ocontemptend.tavg-ol-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.ocontemptend",
     "long_name": "Tendency of Sea Water Conservative Temperature Expressed as Heat Content",
     "frequency": "yr",
@@ -266,7 +266,7 @@
     "CCCma comment": " "
   },
   "opottempdiff_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.opottempdiff.tavg-ol-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.opottempdiff.tavg-ol-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.opottempdiff",
     "long_name": "Tendency of Sea Water Potential Temperature Expressed as Heat Content Due to Parameterized Dianeutral Mixing",
     "frequency": "yr",
@@ -285,7 +285,7 @@
     "CCCma comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) unit conversion ( * (rhozero * cpocean * e3t ) ); (2) archive rhozero & cpocean in the same file."
   },
   "opottempmint_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.opottempmint.tavg-u-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.opottempmint.tavg-u-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.opottempmint",
     "long_name": "Integral with Respect to Depth of Product of Sea Water Density and Potential Temperature",
     "frequency": "yr",
@@ -304,7 +304,7 @@
     "CCCma comment": "1. Added by DY. 2. Post-processing: 1m -> 1y"
   },
   "opottemppadvect_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.opottemppadvect.tavg-ol-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.opottemppadvect.tavg-ol-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.opottemppadvect",
     "long_name": "Tendency of Sea Water Potential Temperature Expressed as Heat Content Due to Parameterized Eddy Advection",
     "frequency": "yr",
@@ -323,7 +323,7 @@
     "CCCma comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (unit conversion ( * (rhozero * cpocean * e3t ) ); (2) archive rhozero & cpocean in the same file."
   },
   "opottemppmdiff_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.opottemppmdiff.tavg-ol-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.opottemppmdiff.tavg-ol-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.opottemppmdiff",
     "long_name": "Tendency of Sea Water Potential Temperature Expressed as Heat Content Due to Parameterized Mesoscale Diffusion",
     "frequency": "yr",
@@ -342,7 +342,7 @@
     "CCCma comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) ttrd_ldf + ttrd_zdf - ttrd_zdfp; (2) unit conversion ( * (rhozero * cpocean * e3t ) ); (3) archive rhozero & cpocean in the same file."
   },
   "opottemppsmadvect_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.opottemppsmadvect.tavg-ol-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.opottemppsmadvect.tavg-ol-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.opottemppsmadvect",
     "long_name": "Tendency of Sea Water Potential Temperature Expressed as Heat Content Due to Parameterized Submesoscale Advection",
     "frequency": "yr",
@@ -361,7 +361,7 @@
     "CCCma comment": ""
   },
   "opottemprmadvect_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.opottemprmadvect.tavg-ol-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.opottemprmadvect.tavg-ol-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.opottemprmadvect",
     "long_name": "Tendency of Sea Water Potential Temperature Expressed as Heat Content Due to Residual Mean Advection",
     "frequency": "yr",
@@ -380,7 +380,7 @@
     "CCCma comment": "1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) ttrd_xad + ttrd_yad + ttrd_zad; (2) unit conversion ( * (rhozero * cpocean * e3t ) ); (3) archive rhozero & cpocean in the same file."
   },
   "opottemptend_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.opottemptend.tavg-ol-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.opottemptend.tavg-ol-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.opottemptend",
     "long_name": "Tendency of Sea Water Potential Temperature Expressed as Heat Content",
     "frequency": "yr",
@@ -399,7 +399,7 @@
     "CCCma comment": "1. Added by DY in offline computation routines for CanESM5; Implemented by DY in xnemo for nemo-only. 2. Post-processing: archive rhozero & cpocean in the same file."
   },
   "osaltdiff_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.osaltdiff.tavg-ol-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.osaltdiff.tavg-ol-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.osaltdiff",
     "long_name": "Tendency of Sea Water Salinity Expressed as Salt Content Due to Parameterized Dianeutral Mixing",
     "frequency": "yr",
@@ -418,7 +418,7 @@
     "CCCma comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) unit conversion ( 1.e-3 * rhozero * e3t ); (2) archive rhozero in the same file."
   },
   "osaltpadvect_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.osaltpadvect.tavg-ol-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.osaltpadvect.tavg-ol-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.osaltpadvect",
     "long_name": "Tendency of Sea Water Salinity Expressed as Salt Content Due to Parameterized Eddy Advection",
     "frequency": "yr",
@@ -437,7 +437,7 @@
     "CCCma comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) unit conversion ( 1.e-3 * rhozero * e3t ); (2) archive rhozero in the same file."
   },
   "osaltpmdiff_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.osaltpmdiff.tavg-ol-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.osaltpmdiff.tavg-ol-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.osaltpmdiff",
     "long_name": "Tendency of Sea Water Salinity Expressed as Salt Content Due to Parameterized Mesoscale Diffusion",
     "frequency": "yr",
@@ -456,7 +456,7 @@
     "CCCma comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) strd_ldf + strd_zdf - strd_zdfp; (2) unit conversion ( * 1.e-3 * rhozero * e3t ); (3) archive rhozero in the same file."
   },
   "osaltpsmadvect_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.osaltpsmadvect.tavg-ol-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.osaltpsmadvect.tavg-ol-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.osaltpsmadvect",
     "long_name": "Tendency of Sea Water Salinity Expressed as Salt Content Due to Parameterized Submesoscale Advection",
     "frequency": "yr",
@@ -475,7 +475,7 @@
     "CCCma comment": " "
   },
   "osaltrmadvect_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.osaltrmadvect.tavg-ol-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.osaltrmadvect.tavg-ol-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.osaltrmadvect",
     "long_name": "Tendency of Sea Water Salinity Expressed as Salt Content Due to Residual Mean Advection",
     "frequency": "yr",
@@ -494,7 +494,7 @@
     "CCCma comment": "1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) strd_xad + strd_yad + strd_zad; (2) unit conversion ( * 1.e-3 * rhozero * e3t ); (3) archive rhozero in the same file."
   },
   "osalttend_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.osalttend.tavg-ol-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.osalttend.tavg-ol-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.osalttend",
     "long_name": "Tendency of Sea Water Salinity Expressed as Salt Content",
     "frequency": "yr",
@@ -513,7 +513,7 @@
     "CCCma comment": "1. Added by DY in offline computation routines for CanESM5; Implemented by DY in xnemo for nemo-only. 2. Post-processing; (1) archive rhozero in the same file."
   },
   "rsdoabsorb_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.rsdoabsorb.tavg-ol-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.rsdoabsorb.tavg-ol-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.rsdoabsorb",
     "long_name": "Net Rate of Absorption of Shortwave Energy in Ocean Layer",
     "frequency": "yr",
@@ -532,7 +532,7 @@
     "CCCma comment": "1. Added by DY."
   },
   "somint_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.somint.tavg-u-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.somint.tavg-u-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.somint",
     "long_name": "Depth Integral of Product of Sea Water Density and Prognostic Salinity",
     "frequency": "yr",
@@ -551,7 +551,7 @@
     "CCCma comment": "1. Added by DY. 2. Post-processing: 1m-> 1y"
   },
   "tnkebto_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.tnkebto.tavg-u-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.tnkebto.tavg-u-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.tnkebto",
     "long_name": "Tendency of Ocean Eddy Kinetic Energy Content Due to Parameterized Eddy Advection",
     "frequency": "yr",
@@ -570,7 +570,7 @@
     "CCCma comment": " "
   },
   "tnpeo_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.tnpeo.tavg-u-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.tnpeo.tavg-u-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.tnpeo",
     "long_name": "Tendency of Ocean Potential Energy Content",
     "frequency": "yr",
@@ -589,7 +589,7 @@
     "CCCma comment": " "
   },
   "volcello_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.volcello.tavg-ol-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.volcello.tavg-ol-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Oyr.volcello",
     "long_name": "Ocean Grid-Cell Volume",
     "frequency": "yr",
@@ -608,7 +608,7 @@
     "CCCma comment": ""
   },
   "zfullo_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.zfullo.tavg-ol-hxy-sea.yr.GLB",
+    "CMIP7 Compound Name": "ocean.zfullo.tavg-ol-hxy-sea.yr.glb",
     "CMIP6 Compound Name": "Eyr.zfullo",
     "long_name": "Depth Below Geoid of Ocean Layer",
     "frequency": "yr",
