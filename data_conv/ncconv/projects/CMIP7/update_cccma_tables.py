@@ -54,8 +54,6 @@ def parse_args():
     parser.add_argument('-cs', '--clean-slate', action='store_true', default=False,
                         help='overwrite any previous version of the new CCCma tables dir \
                             (ensures a clean slate for the updated tables)')
-    parser.add_argument('-i', '--implemented-vars', type=str,
-                        help='filename to write list of implemented variables (simple text file)')
     
     return parser.parse_args()
 
@@ -310,21 +308,21 @@ if __name__ == '__main__':
             print(f'Wrote {outfile} for {len(cccma_table_new)} variables')
 
     # Write simple text file listing which variables have been implemented in the CCCma tables.
-    if args.implemented_vars:
-        var_list = []
-        for cccma_table_name in new_cccma_tables:
-            for cccma_var_info in new_cccma_tables[cccma_table_name].values():
-                cmip7_compound_name = cccma_var_info['CMIP7 Compound Name']
-                
-                implemented = \
-                    isinstance(cccma_var_info['CCCma TS var name'], str) \
-                and len(cccma_var_info['CCCma TS var name'].strip()) > 0 \
-                and isinstance(cccma_var_info['CCCma diag file'], str) \
-                and len(cccma_var_info['CCCma diag file'].strip()) > 0
+    var_list = []
+    for cccma_table_name in new_cccma_tables:
+        for cccma_var_info in new_cccma_tables[cccma_table_name].values():
+            cmip7_compound_name = cccma_var_info['CMIP7 Compound Name']
+            
+            implemented = \
+                isinstance(cccma_var_info['CCCma TS var name'], str) \
+            and len(cccma_var_info['CCCma TS var name'].strip()) > 0 \
+            and isinstance(cccma_var_info['CCCma diag file'], str) \
+            and len(cccma_var_info['CCCma diag file'].strip()) > 0
 
-                if implemented:
-                    var_list.append(cmip7_compound_name)
-        var_list = sorted(var_list, key=str.lower)
-        with open(args.implemented_vars, 'w') as f:
-            f.write('\n'.join(var_list))
-            print(f'Wrote {args.implemented_vars} listing {len(var_list)} implemented DR variables in CCCma tables')
+            if implemented:
+                var_list.append(cmip7_compound_name)
+    var_list = sorted(var_list, key=str.lower)
+    outfile = f'implemented_{diagnostics}_{source_id}.txt'
+    with open(outfile, 'w') as f:
+        f.write('\n'.join(var_list))
+        print(f'Wrote {outfile} listing {len(var_list)} implemented DR variables in CCCma tables')

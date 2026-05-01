@@ -109,18 +109,10 @@ compare_attributes:
 ```
 
 By default `compare_variables` checks for differences across *all* DR variables, but it's useful to know which *implemented* variables are affected.
-To get a list of implemented variables, in the call to `update_cccma_tables.py` use the `-i` option to provide a filename for a list of implemented variables, e.g. `-i implemented.txt`.
-This produces a simple text file listing variable names:
+`update_cccma_tables.py` produces a filename listing implemented variables, which can be used as a filter by `compare_variables`:
 ```bash
-aerosol.abs550aer.tavg-u-hxy-u.mon.glb
-aerosol.ccldncl.tavg-u-hxy-ccl.day.glb
-aerosol.cdnc.tavg-al-hxy-u.mon.glb
-...
+compare_variables v1.2.2.2.json v1.2.2.3.json -i implemented_CanDIAG_CanESM5.txt
 ```
-Then call `compare_variables` using this list as a filter:
-```bash
-compare_variables v1.2.2.2.json v1.2.2.3.json -i implemented.txt
-```
-The comparison will now be restricted to only the variables listed in `implemented.txt`.
+The comparison will now be restricted to only the variables listed in the file.
 
 
