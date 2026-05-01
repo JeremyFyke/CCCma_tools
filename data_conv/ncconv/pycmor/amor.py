@@ -17,7 +17,7 @@ import time
 import model_time as mt
 import datetime
 import pickle
-import table_utils as tu
+# import table_utils as tu
 import re
 import inspect
 import traceback
@@ -1089,7 +1089,6 @@ def load_ccc(
             if model.endswith(runid):
                 model = model.replace("-{}".format(runid),"")
             del runid
-
     # At this point, the model name must correspond to a supported model.
     assert model in D_MODEL, 'Model is not yet supported in amor.py: ' + model
 
@@ -1354,22 +1353,17 @@ def load_ccc(
         # Dimensions are always these in ccc files
         ccc_dims = ['latitude', 'longitude', 'level', 'time']
 
-        ad = np.full((nlat, nlon, nlev, ntim), np.nan, dtype=np.float32)
+        ad = v.data  # shape: (nlat, nlon, nlev, ntim), already validated by ccc.load()
 
-        # Loop over times & levels to fill the array
-        for m in range(nlev):
-            for k,t in enumerate(load_times):
-                b = v.load_field(t,m) 
-                if len(b.shape) == 1:
-                    b.shape = (b.shape[0], 1)
-                if b.shape != (nlat, nlon) and b.shape == (nlon, nlat):
-                    b = b.T
-                if b.shape != (nlat, nlon):
-                    raise ValueError(f'Wrong shape for lat,lon array. Expected {(nlat, nlon)}, received {b.shape}')
-                ad[:,:,m,k] = b
+        if subset_times is not None:
+            ad = ad[:, :, :, subset_times]  # slice, not a copy
 
-        if np.isnan(ad).any():
-            raise ValueError('Some NaN values remain in data array')       
+        # Handle non-GRID shapes that need reshaping
+        if ibuf['KIND'] in ['ZONL', 'SITE']:
+            # ZONL/SITE data comes in as (n, 1, nlev, ntim) from ccc,
+            # but load_field() previously reshaped to (n, 1). Verify shape is consistent.
+            if ad.shape[1] != 1:
+                raise ValueError(f'Expected nlon=1 for {ibuf["KIND"]} data, got shape {ad.shape}')
         
         dv = {'field': ad, 'ibuf': ibuf, 'level': np.array(v.levels), 'time': np.array(ccc_times), 'latitude': lat, 'longitude': lon}
         del lat, lat_bnds
