@@ -17,7 +17,7 @@ import time
 import model_time as mt
 import datetime
 import pickle
-# import table_utils as tu
+import table_utils as tu
 import re
 import inspect
 import traceback
@@ -2788,7 +2788,7 @@ def agcm_to_cmor(
                             tab_name = f'atmos_{frequency}_{region}'
                             tab_file = f"{project}-CCCma_{tab_name}.json"  #might need to revisit this!
                             cmor_ps_prefix= 'ps_'  #surface pressure names in cmip7 depend on frequency and region, so we search the cmortable
-                            cmor_ps_varname, dimensions_ps = fetch_ps_varname_from_cmortable(tab_file, source_vtabdir, cmor_ps_prefix)
+                            cmor_ps_varname, dimensions_ps = fetch_ps_varname_from_cmortable(tab_file, source_vtabdir, cmor_ps_prefix, cmorvar)
 
                         suffix   = "{}_for_AGCM_ML_{}".format(cccvar_ps.lower(),tab_name)
                         ccc_pfx  = cccts.rpartition( '_' + cccdiagfile )[0] # e.g. cccdiagfile = 'gs', 'ds', etc
@@ -3247,19 +3247,26 @@ def agcm_to_cmor(
     })
     return True
 
-def fetch_ps_varname_from_cmortable(cmortable, source_vtabdir, surf_pres_prefix):
+def fetch_ps_varname_from_cmortable(cmortable, source_vtabdir, surf_pres_prefix, cmorvar):
     """
         Search 'cmortable' for the surface pressure variable name and return 
     """
-    #TODO: some of the shorter period variables (sub-daily) have multiple 
-    #"ps_" variables. Have to think on which are needed and how to distinguish them!
     surf_pres_table = tu.get_vartab(source_vtabdir, cmortable)
 
-    pattern_to_match = r"^{}".format(surf_pres_prefix)
+    # We need to check the time branding on cmorvar to make sure it matches
+    # This is needed for 6hr tables, e.g., where there are two ps vars
+    var_short, branding = cmorvar.split('_')  #split on underscore to separate short name and branding
+    time_brand = branding.split('-')[0]  #time brand is the first entry in hyphenated brand
+
+    surf_pres_varname = False
+    pattern_to_match = r"^{}".format(surf_pres_prefix + time_brand)
     for key in surf_pres_table.keys():
         ps_match = re.match(pattern_to_match, key)
         if ps_match:
             surf_pres_varname = key
+
+    if not surf_pres_varname:
+        raise Exception(f'Could not file surface pressure variable with prefix {surf_pres_prefix + time_brand} in table {cmortable}')
 
     surf_pres_dims = surf_pres_table[surf_pres_varname]['dimensions']
     return surf_pres_varname, surf_pres_dims
