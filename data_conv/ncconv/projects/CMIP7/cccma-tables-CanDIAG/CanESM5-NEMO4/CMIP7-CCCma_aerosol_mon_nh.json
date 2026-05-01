@@ -1,6 +1,6 @@
 {
   "aoanh_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "aerosol.aoanh.tavg-al-hxy-u.mon.NH",
+    "CMIP7 Compound Name": "aerosol.aoanh.tavg-al-hxy-u.mon.nh",
     "CMIP6 Compound Name": "AERmon.aoanh",
     "long_name": "Northern Hemisphere Tracer Lifetime",
     "frequency": "mon",

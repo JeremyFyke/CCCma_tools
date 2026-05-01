@@ -1,6 +1,6 @@
 {
   "sbl_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "landIce.sbl.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "landIce.sbl.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.sbl",
     "long_name": "Surface Snow and Ice Sublimation Flux",
     "frequency": "subhr",
