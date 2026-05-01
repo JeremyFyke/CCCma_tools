@@ -11,11 +11,11 @@ First get ncconv and activate an env that has CMOR:
 ```bash
 git clone git@gitlab.science.gc.ca:CanESM/ncconv.git
 cd ncconv
-git checkout update_CMIP7_DR_v1.2.2.3 # TEMPORARY, will remove when this branch is merged
+git checkout update_CMIP7_DR_v1.2.2.3 # TEMPORARY! remove after this branch is merged
 conda activate /fs/homeu3/eccc/crd/ords/cccma/rja001/.conda/envs/rja_cmor3.14.2
 ```
 
-Please note that:
+Note that:
 - possibly `load_cccma_env` needs to be invoked to make conda available, or use your own conda such as miniforge.
 - If `conda activate` doesn't work, try `source activate`.
 - The `rja_cmor3.14.2` is just an example, you can another env if it has the dependencies,
