@@ -202,8 +202,8 @@
     "CCCma TS var name": "thkcello",
     "CCCma diag file": "1y_grid_t",
     "CCCma optional deck": "mltbyrhozero",
-    "CCCma units": " m",
-    "CCCma hist file": "1y_grid_t ",
+    "CCCma units": "m",
+    "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. The post-processing procedure is based on the document checked by DY (only on tracer grid, see the guide paper p3243; set key_diaar5). 2. Post-processing: (1) thkcello * rhozero."
@@ -221,8 +221,8 @@
     "CCCma TS var name": "sftof",
     "CCCma diag file": "1y_grid_t",
     "CCCma optional deck": " ",
-    "CCCma units": 1.0,
-    "CCCma hist file": "1y_grid_t_ar6",
+    "CCCma units": "%",
+    "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": ""

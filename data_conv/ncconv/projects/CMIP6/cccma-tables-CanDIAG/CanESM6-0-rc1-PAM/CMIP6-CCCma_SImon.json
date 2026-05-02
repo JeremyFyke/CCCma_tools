@@ -325,7 +325,7 @@
   }, 
   "sidmasstranx": {
     "CCCma check": "NL", 
-    "CCCma hist file": "1m_grid_u_ar6", 
+    "CCCma hist file": "1m_grid_u", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": "sidmasstranx ", 
@@ -341,7 +341,7 @@
   }, 
   "sidmasstrany": {
     "CCCma check": "NL", 
-    "CCCma hist file": "1m_grid_v_ar6", 
+    "CCCma hist file": "1m_grid_v", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": "sidmasstrany ", 
