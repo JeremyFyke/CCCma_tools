@@ -23,10 +23,10 @@ import sys
 # This is the mapping from the DR basin names to NEMO's history file basin indices
 basin_mapping = { 
         'global_ocean': 1,
-        'atlantic_arctic_ocean': 2, # does NEMO include arctic here?
+        'atlantic_arctic_ocean': 2,
         'indian_pacific_ocean': 5,
-        'pacific': 3, # not used in DR
-        'indian': 4
+        'pacific': 3,  # not used in DR
+        'indian': 4  # not used in DR
 }
 
 def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
