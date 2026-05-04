@@ -4,8 +4,6 @@
 import argparse
 import json
 import os
-import shutil
-from collections import OrderedDict, defaultdict
 
 from update_cccma_tables import is_implemented
 

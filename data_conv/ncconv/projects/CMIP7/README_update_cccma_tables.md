@@ -57,8 +57,8 @@ Recommended:
 ```
 i.e., using the *current* DR version in place of the update. Then compare logfiles of the current and "new" tables:
 ```
-./log_cmor_tables.py cccma-tables-CanDIAG/CanESM5 old.json  # create logfile for current tables
-./log_cmor_tables.py cccma-tables-CanDIAG/CanESM5_v1.2.2.2 new.json  # create logfile for newly-generated tables dir
+./log_tables.py cccma-tables-CanDIAG/CanESM5 old.json  # create logfile for current tables
+./log_tables.py cccma-tables-CanDIAG/CanESM5_v1.2.2.2 new.json  # create logfile for newly-generated tables dir
 diff old.json new.json
 ```
 If the old tables were successfully recreated, the diff will be blank.
