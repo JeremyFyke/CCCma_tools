@@ -12,6 +12,10 @@ import shutil
 from collections import OrderedDict, defaultdict
 
 def set_region_case(region: str) -> str:
+    '''
+    Set region case as used in CMIP7 DR v1.2.2.3.
+    Prior to v1.2.2.3, region was in upper case (e.g. "GLB" instead of "glb").
+    '''
     if region in ['30S-90S']:
         pass
     else:
@@ -19,7 +23,11 @@ def set_region_case(region: str) -> str:
     return region
 
 def get_cccma_table_name(var_info: dict) -> str:
-    # CMIP7 CMOR tables are named by realm + frequency + region
+    '''
+    Return name of CMIP7 CCCma table.
+    CMIP7 CCCma tables are named by realm + frequency + region.
+    Example: atmos_mon_glb
+    '''
     realm = var_info['modeling_realm']
     if ' ' in realm:
         # If more than one realm, use the first one (primary realm)
@@ -28,6 +36,18 @@ def get_cccma_table_name(var_info: dict) -> str:
     region = var_info['region']
     region = set_region_case(region)
     return f'{realm}_{frequency}_{region}'
+
+def is_implemented(cccma_var_info: dict) -> bool:
+    '''
+    Check attribute values in CCCma table variable entry to see if a variable
+    has been implemented. Returning True if it has, otherwise return False.
+    '''
+    implemented = \
+        isinstance(cccma_var_info['CCCma TS var name'], str) \
+    and len(cccma_var_info['CCCma TS var name'].strip()) > 0 \
+    and isinstance(cccma_var_info['CCCma diag file'], str) \
+    and len(cccma_var_info['CCCma diag file'].strip()) > 0
+    return implemented
 
 def parse_args():
     ''' Parse command line arguments'''
@@ -311,16 +331,8 @@ if __name__ == '__main__':
     var_list = []
     for cccma_table_name in new_cccma_tables:
         for cccma_var_info in new_cccma_tables[cccma_table_name].values():
-            cmip7_compound_name = cccma_var_info['CMIP7 Compound Name']
-            
-            implemented = \
-                isinstance(cccma_var_info['CCCma TS var name'], str) \
-            and len(cccma_var_info['CCCma TS var name'].strip()) > 0 \
-            and isinstance(cccma_var_info['CCCma diag file'], str) \
-            and len(cccma_var_info['CCCma diag file'].strip()) > 0
-
-            if implemented:
-                var_list.append(cmip7_compound_name)
+            if is_implemented(cccma_var_info):
+                var_list.append(cccma_var_info['CMIP7 Compound Name'])
     var_list = sorted(var_list, key=str.lower)
     outfile = f'implemented_{diagnostics}_{source_id}.txt'
     with open(outfile, 'w') as f:
