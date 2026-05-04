@@ -176,6 +176,7 @@ def convert_table(
         frequency=None,
         region=None,
         nemo_mesh_mask_file=None,
+        nemo_cfg_file=None,
         use_cmorvar_logfile=False,
         check_deltas=False,
         test_compliance=False,
@@ -226,6 +227,9 @@ def convert_table(
             Needs to be supplied if CMOR tables don't specify region (CMIP7).
         nemo_mesh_mask_file : str **optional**
             The name of a saved nemo mesh mask file to use. Defaults to
+            ``sc_{runid}_{chunk}_mesh_mask.nc``.
+        nemo_cfg_file : str **optional**
+            The name of a saved nemo domain file to use. Defaults to
             ``sc_{runid}_{chunk}_mesh_mask.nc``.
         use_cmorvar_logfile : bool **optional**
             if set to ``True``, stores individual ``CMOR`` logs in
@@ -294,6 +298,10 @@ def convert_table(
     if not nemo_mesh_mask_file:                                         # if the user didn't provide a nemo mesh mask file
         mask_pfx = 'sc_{runid}_{chunk}'.format(runid=runid,chunk=chunk)
         nemo_mesh_mask_file = "{}_mesh_mask.nc".format(mask_pfx)
+
+    if not nemo_cfg_file:                                         # if the user didn't provide a nemo domain file
+        cfg_pfx = 'mc_{runid}_{chunk}'.format(runid=runid,chunk=chunk)
+        nemo_cfg_file = nemo_mesh_mask_file
 
     #-- define which tables should _only_ be converted if the given chunk contains N full calendar years (Jan-Dec)
     tables_requiring_full_calendar_years = [ "Oyr" ]
@@ -656,6 +664,15 @@ def convert_table(
                     exc_str = "Failed to access {}! Are you sure this file was saved?".format(nemo_mesh_mask_file)
                     exc_str += " If not, specify a known mask via the -m flag in the pycmor call!"
                     raise Exception(exc_str)
+        #-- access nemo domain cfg if its an ocean realm
+        if conv_realm == 'ocean': 
+            print("Using {} as the nemo cfg file!".format(nemo_cfg_file))
+            if not os.path.exists(nemo_cfg_file):
+                result = access_file(nemo_cfg_file, pycmor_logfile)
+                if result == 1:
+                    exc_str = "Failed to access {}! Are you sure this file was saved?".format(nemo_cfg_file)
+                    exc_str += " If not, specify a known mask via the --nemo_cfg_file flag in the pycmor call!"
+                    raise Exception(exc_str)
 
         # -- initiate CMOR log file
         if use_cmorvar_logfile:
@@ -738,15 +755,14 @@ def convert_table(
 
             # open the nemo_mesh_mask file (accessed about and potentially used by optional decks)
             nemo_grid = xr.open_dataset(nemo_mesh_mask_file)
-            # Here we don't strip out the last z level because it is necessary to calculate the correct cell bound
-            # for the depth cordinate
             nemo_grid = nmor.strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False,
                                       xidx = [], 
                                       yidx = [])
-            #nemo_grid = nmor.strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False,
-             #                         xidx = [0,nemo_grid.dims['x']-1], 
-              #                        yidx = [nemo_grid.dims['y']-1])
-
+            # open the nemo_mesh_mask file (accessed about and potentially used by optional decks)
+            nemo_cfg = xr.open_dataset(nemo_cfg_file)
+            nemo_cfg = nmor.strip_extra_row_cols(nemo_cfg, has_x = True, has_y = True, has_z = False,
+                                      xidx = [], 
+                                      yidx = [])
             try:
                 # Read the dataset
                 vardata = xr.open_dataset(file4cmor, decode_times = False, mask_and_scale=False)
@@ -758,6 +774,7 @@ def convert_table(
                                                      file4cmor,
                                                      str(tsvars[0]), # first index hard coded to deal with how optional deck operations name the variable
                                                      nemo_grid,
+                                                     nemo_cfg,
                                                      row,
                                                      positive='down',
                                                      user_f=user_f,
@@ -784,6 +801,7 @@ def convert_table(
             finally:
                 vardata.close()
                 nemo_grid.close()
+                nemo_cfg.close()
 
         elif conv_realm == 'atmos' and diagnostics == 'CanPROC':
 
@@ -1476,10 +1494,7 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
             parent_expID    = expdict[parent_runid]['Experiment ID']
             parent_actvID   = expdict[parent_runid]['Activity ID']
             parent_varlbl   = expdict[parent_runid]['Variant Label']
-            updated_user_tab['parent_source_id']     = parent_srcID
-            updated_user_tab['parent_experiment_id'] = parent_expID
-            updated_user_tab['parent_activity_id']   = parent_actvID
-            updated_user_tab['parent_variant_label'] = parent_varlbl
+            exptbl_brncht_prnt = runid_dat['Branch Time in Parent']
         except KeyError:
             if production:
                 exp_text  = "Could not find the parent runid ---> {} <--- ".format(parent_runid)
@@ -1490,10 +1505,28 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
             err_log += "Parent runid {} not found in {}\n".format(parent_runid,exptable)
             err_log += "Failed to set 'parent_experiment_id' and 'parent_variant_label' in user table\n"
             err_log += "*********************************\n\n"
+            print(err_log)
+            # put current runid info as placeholders
+            parent_srcID    = expdict[runid]['Source ID']
+            parent_expID    = expdict[runid]['Experiment ID']
+            parent_actvID   = expdict[runid]['Activity ID']
+            parent_varlbl   = expdict[runid]['Variant Label']
+            exptbl_brncht_prnt = runid_dat['Branch Time in Parent']
+    else: # case when parent_runid == 'none'
+        parent_runid    = "no parent"
+        parent_srcID    = expdict[runid]['Source ID']
+        parent_expID    = "no parent"
+        parent_actvID   = "no parent"
+        parent_varlbl   = expdict[runid]['Variant Label']
+        exptbl_brncht_prnt = "0001:01:01:00"
+
+    updated_user_tab['parent_source_id']     = parent_srcID
+    updated_user_tab['parent_experiment_id'] = parent_expID
+    updated_user_tab['parent_activity_id']   = parent_actvID
+    updated_user_tab['parent_variant_label'] = parent_varlbl
 
     # set branch time information
     #   -- get experiment table info
-    exptbl_brncht_prnt = runid_dat['Branch Time in Parent']
     exptbl_brncht_chld = runid_dat['Branch Time in Child']
 
     #   -- convert to floats (consistent units/calendar in static user table)
