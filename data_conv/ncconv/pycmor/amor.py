@@ -3222,8 +3222,13 @@ def agcm_to_cmor(
         
         d_cmor_zfactor['ps'] = cmor.zfactor(**d)
 
-
-    cmor.write(varid, ad)
+    # this copies ad -- blowing up peak memory
+    # cmor.write(varid, ad)
+    # rather, chunk along the time dimension, accessing ad directly in small slices
+    n_times = ad.shape[dims.index('time')]
+    for t in range(n_times):
+        ad_t = np.ascontiguousarray(ad[..., t:t+1])
+        cmor.write(varid, ad_t, ntimes_passed=1)
 
     if write_ps:
         cmor.write(d_cmor_zfactor['ps'], ps, store_with=varid)
