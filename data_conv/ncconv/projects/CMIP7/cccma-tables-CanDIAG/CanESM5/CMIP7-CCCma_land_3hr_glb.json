@@ -85,14 +85,14 @@
     "units": "kg m-2 s-1",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacella",
-    "CCCma TS var name": "",
-    "CCCma diag file": "",
+    "CCCma TS var name": "rofo",
+    "CCCma diag file": "3h",
     "CCCma optional deck": "",
-    "CCCma units": "",
-    "CCCma hist file": "",
+    "CCCma units": "kg m-2 s-1",
+    "CCCma hist file": "3hr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "accumulated, land tile only"
   },
   "mrsol_tavg-d100cm-hxy-lnd": {
     "CMIP7 Compound Name": "land.mrsol.tavg-d100cm-hxy-lnd.3hr.glb",
