@@ -35,7 +35,7 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "The Boussinesq reference density rhozero is 1026.0 kg m-3"
   },
   "masso_tavg-u-hm-sea": {
     "CMIP7 Compound Name": "ocean.masso.tavg-u-hm-sea.dec.glb",
