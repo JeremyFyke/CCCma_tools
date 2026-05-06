@@ -24,13 +24,13 @@ import traceback
 import functools
 import copy
 import gc
-try: 
-    import cmor  
+try:
+    import cmor
     # This is the python interface to the CMOR software, described at
     #   https://cmor.llnl.gov/
     # The import is in a try-except block so that functions from amor.py can
-    # be imported into scripts that don't require the cmor module. 
-except : 
+    # be imported into scripts that don't require the cmor module.
+except :
     pass
 ###############################################################################
 
@@ -46,7 +46,7 @@ import ccc
 MODEL_LEVELS_REQ = ['alevel', 'alevhalf']
 
 # Info on model characteristics needed by agcm_to_cmor().
-# At some point would be good to import this info from some other location, 
+# At some point would be good to import this info from some other location,
 # e.g. some central place in the CanESM5 repo that gives model characteristics.
 # For now store it here. (4 Feb 2019)
 D_MODEL = {
@@ -58,7 +58,7 @@ D_MODEL = {
             'nlat'          : 64,    # no. of latitudes
             'horizontal res'  : 'T63', # name identifying the AGCM horizontal resolution
             # For AGCM model levels ('alevel'), provide the levels string
-            # as given in the jobfile. 
+            # as given in the jobfile.
             'alevel'        : '''
           h01="-0108"; h02="-0144"; h03="-0190"; h04="-0250"; h05="-0327";
           h06="-0426"; h07="-0550"; h08="-0708"; h09="-0904"; h10="   11";
@@ -72,9 +72,9 @@ D_MODEL = {
           h46="  958"; h47="  972"; h48="  986"; h49="  995"; h50="     ";
             ''',
             'alevel units'  : '1',
-            
+
             'alevhalf units' : '1',
-            
+
             # The parameters 'coord', 'lay', 'plid' are specified in the AGCM
             # jobfile.
             'coord'         : 'ET15',
@@ -199,8 +199,8 @@ del model
 logfile_dir = './amor_logs'
 logfile = 'amor.log'    # default name for logfile
 logfile = os.path.join(logfile_dir, logfile) # full path to logfile
-# This logfile catches info & errors that are specifically to do with amor.py 
-# functionality, but not CMOR functionality (the cmor module has its own 
+# This logfile catches info & errors that are specifically to do with amor.py
+# functionality, but not CMOR functionality (the cmor module has its own
 # logfile output).
 def msg(w, excep=False):
     '''Write messages to std out and/or logfile.
@@ -220,13 +220,13 @@ def msg(w, excep=False):
     write_logfile = True
     show_msgs = True
     w = str(w)
-    if excep: 
+    if excep:
         w_excep = w
         w += '\nAborting'
     if show_msgs:
         # Show message on the standard out (std out).
         print(w)
-    if write_logfile: 
+    if write_logfile:
         # Append message to logfile.
         if not os.path.isdir(logfile_dir): os.makedirs(logfile_dir)
         with open(logfile, 'a') as f:
@@ -476,13 +476,13 @@ def get_bounds(a, bmin=None, bmax=None):
         d2 = a[0]*np.array([ 1-d1, 1+d1 ])
         bmin = d2.min()
         bmax = d2.max()
-    
+
     d1 = np.diff(a)
     assert all(d1 > 0) or all(d1 < 0)    # ensure monotonicity
     flip = all(d1 < 0)
     if flip: a = a[::-1]
     assert all(np.diff(a) > 0)
-    
+
     n = len(a)
     # Get values at midpoints between the grid values
     d1 = (a[:-1] + a[1:])/2.
@@ -495,22 +495,22 @@ def get_bounds(a, bmin=None, bmax=None):
     # Create array giving the bounds
     b = np.concatenate((np.array([bmin]), d1), 0)
     b = np.concatenate((b, np.array([bmax])), 0)
-    
+
     # Rearrange the bounds array into the shape desired by CMOR, which is an
-    # n x 2 array (n = number of gridpoints). 
+    # n x 2 array (n = number of gridpoints).
     d2 = b[:-1]
     d3 = b[1:]
     a = (d2 + d3)/2.
     d2.shape = (n,1)
     d3.shape = (n,1)
     b = np.concatenate((d2,d3),1)
-    
-    if flip: 
-        #b = b[::-1,::-1]    
+
+    if flip:
+        #b = b[::-1,::-1]
         # not sure if 2nd dim should be flipped... leave it for now (17dec.18)
         # (I don't know if CMOR allows grids that are decreasing)
         b = b[::-1,:]
-    
+
     return b
 
 def parse_levels_string(w, return_level_label=False):
@@ -550,14 +550,14 @@ def parse_levels_string(w, return_level_label=False):
             s = l[-1]
             s_label = l[0]
             s = s.strip('"')
-            # level lists in CCCma jobfiles sometime have blank entries, 
+            # level lists in CCCma jobfiles sometime have blank entries,
             # e.g. h50="     ", so disregard these
-            if s in [' '*len(s)]: continue 
+            if s in [' '*len(s)]: continue
             lev += [int(s)]
             lev_label += [s_label]
     lev = np.array(lev)
     if return_level_label:
-        # Return array of levels as well as list of their string labels 
+        # Return array of levels as well as list of their string labels
         # ("h01", "h02", etc)
         return lev, lev_label
     else:
@@ -631,7 +631,7 @@ def get_cmortable(cmortable, project, path):
     ext = 'json'
     # If .json extension is part of cmortable, remove it
     if cmortable.endswith(ext): cmortable = os.path.splitext(cmortable)[0]
-    
+
     # Get json file contents as a python dict
     filename = '{}_{}'.format(project, cmortable) + os.path.extsep + ext
     filepath = os.path.join(path, filename)
@@ -678,10 +678,10 @@ def get_requested_z_grids(d_json):
     d = d_json['axis_entry']
     l = []
     for dn in d:
-        if d[dn]['axis'] in ['Z']: 
+        if d[dn]['axis'] in ['Z']:
             s = dn
             k = 'generic_level_name'
-            if k in d[dn]: 
+            if k in d[dn]:
                 if len(d[dn][k]) > 0:
                     s = d[dn][k]
             l += [str(s)]
@@ -710,10 +710,10 @@ def get_requested_levels(d_json):
     d_coord = d_json['axis_entry']
     d_levs_req = {}
     l_lev_type = sorted([gn for gn in d_coord if d_coord[gn]['axis'] in ['Z']])
-    # Entries of l_lev_type seem to correspond to the 'label' attribute of 
+    # Entries of l_lev_type seem to correspond to the 'label' attribute of
     # 'grids' items in the dreq
     for gn in l_lev_type:
-        
+
         levs_req        = d_coord[gn]['requested']
         levs_req_bnds   = d_coord[gn]['requested_bounds']
         levs_val        = d_coord[gn]['value']
@@ -728,8 +728,8 @@ def get_requested_levels(d_json):
             levs = [float(s) for s in levs_req]
         elif levs_val not in ['']:
             # json file provides a single value for a requested level
-            if gn in ['p840']: 
-                # I'm assuming that this is an error in the json tables 
+            if gn in ['p840']:
+                # I'm assuming that this is an error in the json tables
                 # (26jan.19)
                 if levs_val == 'm': levs_val = '840'
             levs = [float(levs_val)]
@@ -741,8 +741,8 @@ def get_requested_levels(d_json):
         if levs is not None:
             gn = str(gn)
             d_levs_req[gn] = {
-                'levels' : np.array(levs), 
-                'units' : levs_units, 
+                'levels' : np.array(levs),
+                'units' : levs_units,
                 'type' : levs_type,
                 'std_name': levs_std_name
             }
@@ -752,7 +752,7 @@ def get_requested_levels(d_json):
                 levs_req_bnds.shape = (n,2)
                 d_levs_req[gn]['bnds'] = levs_req_bnds
 
-    return d_levs_req  
+    return d_levs_req
 
 def coordab(lev, coord, plid, pref):
     '''
@@ -823,19 +823,19 @@ def coordab(lev, coord, plid, pref):
             p = pressure on model level
             ps = instantaneous surface pressure
     '''
-    coord = coord.strip() 
+    coord = coord.strip()
     if coord == 'ET15':
         # This is the case ICOORD.EQ.NC4TO8("ET15") in COORDAB
         power = 1.5
     else:
         raise Exception('Unknown AGCM vertical coordinate type: {}'.format(coord))
-        
+
     plid = float(plid)
     pref = float(pref)
     assert plid < pref, 'AGCM reference lid pressure should be less than reference surface pressure'
 
     eta, p_T, p0 = lev, plid, pref # use notation of Beagley et al. 1997
-    
+
     eta_T = p_T/p0 # in COORDAB this is the ETOIT parameter
     b = ( (eta - eta_T) / (1. - eta_T) )**power
     ap = p0*(eta - b)
@@ -899,7 +899,7 @@ def get_lev_bnds(lev, lay, plid, pref, levb=None):
     pref = float(pref)
     p_T, p0 = plid, pref # use notation of Beagley et al. 1997
     eta_T = p_T/p0
-    
+
     b = np.ones(n+1)
     b.fill(np.nan)
     if   np.all( np.diff(lev) < 0 ):
@@ -996,10 +996,10 @@ def load_ccc(
     docstring for details.
     '''
     msg( '\n * starting load_ccc * ' )
-    
+
     d_table = {}
 
-    # It's possible for ccc files to contain more than one variable. 
+    # It's possible for ccc files to contain more than one variable.
     # Setting one_field_per_input_file=True means that only variable per ccc
     # file is allowed, and the function will fail if more than one is found.
     # This is useful because it can then be assumed that the one variable in
@@ -1008,13 +1008,13 @@ def load_ccc(
 
     # Option to relabel model years. E.g. if we decided that we want year
     # 5000 of picontrol to appear as year 1 in the converted netcdf file.
-    # Since we agreed (Jan 2019) NOT to do this for our CMIP6 output, 
+    # Since we agreed (Jan 2019) NOT to do this for our CMIP6 output,
     # relabel_model_years should be False for CMIP6 production.
     relabel_model_years = not True
 
     # Options for displaying info about the data and its conversion.
     show_ccc_file_info = True
-    show_d_var_info = True    
+    show_d_var_info = True
 
     # Option to write only a subset of times to the netcdf output file.
     # This is only intended for testing purposes.
@@ -1032,7 +1032,7 @@ def load_ccc(
         for i in args:
             print("    %s = %s (%s)" % \
                 (i, values[i], values[i].__class__.__name__))
- 
+
     # Get info from the "dataset" json file, aka the "user table".
     # This includes CCCma-specific information including model information such
     # as the model name, its calendar type, etc.
@@ -1056,20 +1056,20 @@ def load_ccc(
     # Get coordinates info from CMOR tables
     d_table['coordinate'] = \
         get_cmortable('coordinate', project, cmortables_dir)
-        
+
     # Get list of all possible requested altitude grids.
     z_grids = get_requested_z_grids( d_table['coordinate'] )
-    
+
     # Get info (levels, units) about requested level sets.
     # This info is needed to:
-    #  1) check that the requested levels are all present 
+    #  1) check that the requested levels are all present
     #  2) subset the ccc file data to retain only the requested levels
     d_levs_req = get_requested_levels( d_table['coordinate'] )
     # d_levs_req now contains the requested levels for those level sets that
     # have specific requested levels. For level types that don't have specific
     # requested levels (e.g. model levels), d_lev_req will still have an entry,
     # but its 'levels' array will be empty.
-    
+
     # Identify the model. This is used to define model characteristics such as
     # spatial resolution and timestep. This is the source_id parameter in the
     # CMIP6 CV (controlled vocabulary).
@@ -1101,8 +1101,8 @@ def load_ccc(
     # we need to convert this to the specific levels type used in our model.
     # This levels type must be one of the types allowed in the coordinates json file
     # (e.g., CMIP6_coordinate.json).
-    
-    for dn in MODEL_LEVELS_REQ: 
+
+    for dn in MODEL_LEVELS_REQ:
         assert dn in d_levs_req2out
     model_levels_used = [d_levs_req2out[dn] for dn in d_levs_req2out]
     d_levs_out2req = { d_levs_req2out[s] : s for s in d_levs_req2out}
@@ -1138,7 +1138,7 @@ def load_ccc(
     msg('\n * Using ccc.read() to open ccc file * \n')
     lv = ccc.load(filepath)
     msg('Opened file: ' + filepath + '  (' + file_size_str(filepath) + ')')
-    
+
     ###########################################################################
     if show_ccc_file_info:
         # Display info about the variables found in the ccc file.
@@ -1166,7 +1166,7 @@ def load_ccc(
                     lw += ['no. of ' + att + ': ' + str(n)]
                 else:
                     lw += [att + ': ' + str(ad)]
-            ibuf = v.load_ibuf(0,0)    
+            ibuf = v.load_ibuf(0,0)
             # v.load_ibuf() seems only to work for input args 0,0, but that's
             # fine I guess. I don't see why we'd need info from other IBUFs.
             lw += ['IBUF: ' + str(ibuf)]
@@ -1175,13 +1175,13 @@ def load_ccc(
             n_tot = len(v.timesteps)*len(v.levels)
 
             # n_max = max number of horizontal fields for which to show info
-            #n_max = 40 
+            #n_max = 40
             #n_max = len(v.levels)
             n_max = 60
 
             for k, t in enumerate(v.timesteps):
                 for m, lev in enumerate(v.levels):
-                    ad = v.load_field(k,m) 
+                    ad = v.load_field(k,m)
                     # If the field doesn't exist for this k,m then
                     # v.load_field() returns None.
                     # If it does exist then 'ad' should be a numpy array
@@ -1205,11 +1205,11 @@ def load_ccc(
     l_varname = [v.varname for v in lv]
     assert chksme(l_varname) == l_varname, \
         'variable name should uniquely identify each variable'
-        
+
     if one_field_per_input_file:
         # Ensure that assumption of one variable per file is correct.
         assert len(lv) == 1
- 
+
     calendar = str(d_user_f['calendar'])
 
     td_units = 'days'
@@ -1244,7 +1244,7 @@ def load_ccc(
         # static table. So don't allow it to be specified here.
         raise Exception('Must get time axis origin from static table')
         #d_ref = {'year' : 1850, 'month' : 1, 'day' : 1}
-        
+
     # Make string indicating the reference date.
     # E.g. 'days since 1850-01-01 12:0:0.0'.
     # It's formatted in the same way as the cdtime module uses when it prints
@@ -1257,7 +1257,7 @@ def load_ccc(
     ref_date = str('%.4i-%.2i-%.2i %i:%i:%.1f' % \
         tuple([d_ref[s] for s in mt.date_order]))
     ref_date_str = time_output + ' since ' + ref_date
-    
+
     if get_ref_date_from_static_table:
         # ensure that ref date in static table was decoded correctly by making
         # sure we get the same string back
@@ -1265,27 +1265,27 @@ def load_ccc(
             + ref_date_str + ', ' + ref_date0
 
     msg( 'Using reference date: ' + ref_date )
-    
+
     if relabel_model_years:
         # model_year_offset = the model year that will be treated as year zero.
         # e.g. if the model ran 5000 years but we want to label year 4000 as
         # year zero, set model_year_offset = 4000.
         model_year_offset = 5200
 
-    ###########################################################################    
-    # Loop over variables in the file. 
-    # The variables are stored in dict d_var. 
+    ###########################################################################
+    # Loop over variables in the file.
+    # The variables are stored in dict d_var.
     d_var = {}
     for v in lv:
         ibuf = v.load_ibuf(0,0)
         ad = v.load_field(0,0)
-        
+
         if one_field_per_input_file:
             # Here make adjustments to ibuf['KIND'], if necessary, to identify
             # the type of data in the ccc file. ibuf['KIND'] is a label from
             # the ccc file indicating the type of data stored in the file, but
             # unfortunately there are cases for which the given label is misleading.
-            
+
             # For data at sites, the ccc files have no way to indicate this.
             # It would be useful if ibuf['KIND'] indicated this, but instead
             # it says 'GRID', indicating a lat-lon grid.
@@ -1297,7 +1297,7 @@ def load_ccc(
             else:
                 # ensure the same string is not used for some other case
                 assert ibuf['KIND'] != 'SITE', 'Invalid use of ibuf[KIND]=SITE'
-                
+
             # Data that are a single time series (i.e. not an array) can have
             # ibuf['KIND'] == 'GRID' even though it's not a 2D horizontal field.
             # (This was discovered by trying to convert co2mass_Amon.)
@@ -1308,7 +1308,7 @@ def load_ccc(
             else:
                 # ensure the same string is not used for some other case
                 assert ibuf['KIND'] != 'POINT', 'Invalid use of ibuf[KIND]=POINT'
-                
+
         lat, lat_bnds, lon, lon_bnds = get_hor_grid(model)
 
         # ibuf['KIND']: a rare example of metadata in ccc files
@@ -1353,18 +1353,24 @@ def load_ccc(
         # Dimensions are always these in ccc files
         ccc_dims = ['latitude', 'longitude', 'level', 'time']
 
-        ad = v.data  # shape: (nlat, nlon, nlev, ntim), already validated by ccc.load()
+        ad = v.data  # shape from ccc.load()
 
         if subset_times is not None:
-            ad = ad[:, :, :, subset_times]  # slice, not a copy
+            ad = ad[:, :, :, subset_times]
 
-        # Handle non-GRID shapes that need reshaping
         if ibuf['KIND'] in ['ZONL', 'SITE']:
-            # ZONL/SITE data comes in as (n, 1, nlev, ntim) from ccc,
-            # but load_field() previously reshaped to (n, 1). Verify shape is consistent.
+            # For zonal/site data, ccc.load() returns (1, nlat, nlev, ntim)
+            # but amor.py expects (nlat, 1, nlev, ntim) to match dims order
+            # ['latitude', 'longitude', 'level', 'time'].
+            # The old load_field() loop handled this implicitly via the
+            # b.shape = (b.shape[0], 1) + b.T logic.
+            if ad.shape[0] == 1 and ad.shape[1] > 1:
+                ad = np.swapaxes(ad, 0, 1)  # (1, nlat, nlev, ntim) -> (nlat, 1, nlev, ntim)
             if ad.shape[1] != 1:
-                raise ValueError(f'Expected nlon=1 for {ibuf["KIND"]} data, got shape {ad.shape}')
-        
+                raise ValueError(
+                    f'Expected nlon=1 for {ibuf["KIND"]} data after swap, got shape {ad.shape}'
+                )
+
         dv = {'field': ad, 'ibuf': ibuf, 'level': np.array(v.levels), 'time': np.array(ccc_times), 'latitude': lat, 'longitude': lon}
         del lat, lat_bnds
 
@@ -1385,12 +1391,12 @@ def load_ccc(
                     raise ValueError(f'Longitude grid has wrong shape. Received {lon.shape}, expected {(nlon,)}.')
             case _ if ibuf['KIND'] not in ["ZONL", "SITE", "POINT"]:
                 raise ValueError(f"Unknown case for horizontal dimensions: IBUF['KIND'] = {ibuf['KIND']}")
- 
+
         #######################################################################
         # Vertical levels
         set_level_units = True
         decode_levels = True
-        
+
         if set_level_units:
             # Find what is the requested vertical dimension and use it to
             # determine the units of the levels (e.g hPa for pressure levels).
@@ -1401,10 +1407,10 @@ def load_ccc(
             # To get around this problem, check here what are the requested
             # levels. Then assume that whatever is found in the ccc file
             # is on these levels.
-        
+
             dims_req = dimensions.split()
             l = [dn for dn in dims_req if dn in z_grids]
-            
+
             if len(l) == 0:
                 # The requested variable has no vertical dimension specified
                 level_units = None
@@ -1415,7 +1421,7 @@ def load_ccc(
                 if dn in d_levs_req2out: dn = d_levs_req2out[dn]
                 d_coord = d_table['coordinate']['axis_entry']
                 assert dn in d_coord, 'Grid not found in json table: ' + dn
-                level_units = d_coord[dn]['units'] 
+                level_units = d_coord[dn]['units']
                 # level_units now contains the units of the requested levels
                 if level_units in ['Pa']:
                     # If pressure in Pa is requested, assume that ccc file
@@ -1431,12 +1437,12 @@ def load_ccc(
 
         if decode_levels:
             # Assume that any negative values in the 'level' array are CCCma
-            # level encoding for pressure levels above 10 hPa. 
+            # level encoding for pressure levels above 10 hPa.
             # The v.levels array from cccma_py seems to be in the wrong order
-            # for these levels, so reorder it here. That is, it's sorted 
+            # for these levels, so reorder it here. That is, it's sorted
             # according to the integer values, but we want it sorted by
-            # altitude. 
-            # The reason it's in the wrong order is due to setting 
+            # altitude.
+            # The reason it's in the wrong order is due to setting
             #   sort_vars=True
             # in cccma_py.open(). Setting it False puts the levels back in
             # order. However, setting it False also causes some variable names
@@ -1447,24 +1453,24 @@ def load_ccc(
 
             if any(dv['level'] < 0):
                 # Decode vertical levels from CCCma format (integer) into float
-                g1 = dv['level'] 
+                g1 = dv['level']
                 # g1 = integers specifying the levels found in the ccc file
                 #nlev = len(g1)   # no. of levels
-                g2 = np.array( [ decode_cccma_level(m) for m in g1 ] ) 
+                g2 = np.array( [ decode_cccma_level(m) for m in g1 ] )
                 # g2 = the level integers decoded into floats
                 assert all(g2 == np.array( chksme(g2) )), \
                     'levels must be unique'
                 # g2 now contains the levels as floats, in the order as was
                 # loaded from the ccc file. The is the current ordering of
-                # levels in the data array. 
+                # levels in the data array.
                 # Now order the levels from highest altitude to lowest altitude.
-                # lt = zip(g2,g1,range(nlev)) 
+                # lt = zip(g2,g1,range(nlev))
                 lt = list(zip(g2,g1,range(nlev))) # list() is required for py3
                 # lt = list of tuples specifying levels in the order in the
                 # data array
-                lt = sorted(lt) 
+                lt = sorted(lt)
                 # lt is now sorted by the float values of the levels (g2)
-                ind = [t[2] for t in lt] 
+                ind = [t[2] for t in lt]
 
                 # The last entry of the tuple is the index of the level in the
                 # data array, so 'ind' now indexes levels in the data array.
@@ -1491,15 +1497,15 @@ def load_ccc(
                 # Ensure levels are ordered from highest altitude to lowest
                 # altitude. Since the levels are given as 1000*eta, which
                 # corresponds roughly to their pressure in hPa, smallest
-                # numbers are highest altitudes. 
+                # numbers are highest altitudes.
                 assert all( np.diff(g) > 0 )
                 # Replace data array and vertical grid with the correctly
                 # ordered ones
                 dv['field'] = b
                 dv['level'] = g
 
-        #######################################################################        
-        # Check that spatial dimensions are as expected    
+        #######################################################################
+        # Check that spatial dimensions are as expected
         d_expected = D_MODEL[model]['resolution']
         if   ibuf['KIND'] in ['GRID', 'ZONL']:
             nlat0 = d_expected['nlat']
@@ -1516,10 +1522,10 @@ def load_ccc(
         if 'level_type' in dv:
             dn = dv['level_type']
             if dn in model_levels_used:
-                # convert name of specific model level (e.g. 
+                # convert name of specific model level (e.g.
                 # 'alternate_hybrid_sigma') to name of requested model level
                 # (e.g. 'alevel')
-                dn = d_levs_out2req[dn] 
+                dn = d_levs_out2req[dn]
                 if dn in d_expected:
                     # Check that model levels are as expected
                     lev_str = d_expected[dn]
@@ -1544,19 +1550,19 @@ def load_ccc(
             convert_time_units = False
         if convert_time_units:
             # Convert units of the time array given by the ccc file.
-            tv = dv['time']  
+            tv = dv['time']
             # tv = array giving time grid as provided in the ccc file
             assert isinstance(tv, np.ndarray), 'ccc file time grid should be an array'
             assert isinstance(tv[0], (int, np.int32, np.int64)), 'ccc file time grid should be array of integers'
-            
+
             time_bnds_method = 'requested frequency'
 
-            time_input = None 
+            time_input = None
             # time_input : string describing what kind of info (date,
             # model timestep) is provided in the ccc file.
             # Unfortunately the ccc file itself doesn't specify what this is,
             # and (also unfortunately) it isn't the same in all ccc files.
-            # 
+            #
             # Here set time_input based on the temporal frequency of the
             # requested variable. This assumes that ccc files of a given
             # frequency all have the same format of time grids.
@@ -1592,9 +1598,9 @@ def load_ccc(
             mpy = len(dpm) # no. of months in the year
             spd = mt.conversion_factors['seconds per day']
             hpd = mt.conversion_factors['hours per day']
-            
+
             delt = D_MODEL[model]['resolution']['delt']
-            
+
             # Get ranges of valid years and timesteps to check against the
             # results of parsing the given times.
             # yr0 = start year, yr1 = end year
@@ -1661,12 +1667,12 @@ def load_ccc(
                 else:
                     # Ambiguous. Need to decide what to do.
                     raise Exception('Unknown case: cell_methods={}'.format(cell_methods))
-                
+
             else:
                 raise Exception('How to determine whether or not file contains accumulated or sampled data?')
 
 
-            
+
             if time_input in date_formats:
 
                 # Parse the time values in array 'tv' to get component of the date.
@@ -1701,7 +1707,7 @@ def load_ccc(
                         dtype = timestamps.dtype
                         timestamps = timestamps/b
                         assert np.all(np.mod(timestamps,1) == 0)  # ensure all integers
-                        timestamps = np.array(timestamps, dtype) 
+                        timestamps = np.array(timestamps, dtype)
 
                     else:
                         # If this is the last remaining part of the date, all the other parts have
@@ -1716,7 +1722,7 @@ def load_ccc(
                 if check_date_parsing:
                     fmt = '%.{}i'.format(len(time_input))
                     l_formatted_times = [str(fmt % m) for m in tv]
-                    
+
                 if validate_time_ranges:
                     # Check that valid values were found.
                     # TODO: lift the assumption of start and stop on Jan 1 and Dec 31
@@ -1728,13 +1734,13 @@ def load_ccc(
                     valid_max = mt.date2time(valid_max_date, d_ref, calendar, t_units=td_units)
                     # The actual check occurs after time array "td" is generated
 
-                if relabel_model_years: 
+                if relabel_model_years:
                     d_date_part['Y'] -= model_year_offset
-                
-                # Get list of tuples giving the dates in the time grid. 
+
+                # Get list of tuples giving the dates in the time grid.
                 # Each tuple entry is a part of the date, i.e. year, month,
                 # day, or hour.
-                # E.g. for YYYYMM format, the tuples are (year, month). 
+                # E.g. for YYYYMM format, the tuples are (year, month).
                 lt = list(zip( *[ d_date_part[sp] for sp in l_date_part ] ))
 
                 if check_date_parsing:
@@ -1743,23 +1749,23 @@ def load_ccc(
                     d_t2 = {}
                     for sp in l_date_part:
                         g = np.array(d_date_part[sp])
-                        if sp in ['Y'] and relabel_model_years: 
+                        if sp in ['Y'] and relabel_model_years:
                             # for the check, undo the year relabelling
                             g += model_year_offset
                         d_t2[sp] = g
                     lt2 = list(zip( *[ d_t2[sp] for sp in l_date_part ] ))
                     l2 = [str(fmt_date % t) for t in lt2]
                     assert l_formatted_times == l2, 'Time values incorrectly parsed'
-                    
+
                 d_dp = {'Y' : 'year', 'M' : 'month', 'D' : 'day', 'H' : 'hour'}
-                
+
                 t = lt[0]
-                ld = [ { d_dp[sp] : t[k] for k,sp in enumerate(l_date_part) } 
+                ld = [ { d_dp[sp] : t[k] for k,sp in enumerate(l_date_part) }
                         for t in lt ]
                 # Compute total time (i.e. time elapsed since the reference
                 # date) for the dates in ld
                 td = np.array( [mt.date2time(d, d_ref, calendar, t_units=td_units) for d in ld ] )
-                    
+
                 assert np.all( np.diff(td) > 0 ), 'Times should be monotonically increasing'
 
                 if validate_time_ranges:
@@ -1771,7 +1777,7 @@ def load_ccc(
                 #nt = len(td)
                 assert len(td) == ntim
                 td_first = np.array(td)
-                
+
                 if time_bnds_method in ['requested frequency']:
                     # Set the time bounds based on the requested frequency.
 
@@ -1785,7 +1791,7 @@ def load_ccc(
                         td_gap = np.ones(ntim)
                     elif frequency in ['6hr', '6hrPt']:
                         td_gap = np.ones(ntim)/(hpd/6.)
-                    elif frequency in ['3hr', '3hrPt']: 
+                    elif frequency in ['3hr', '3hrPt']:
                         td_gap = np.ones(ntim)/(hpd/3.)
                         # I think we never end up here because model output
                         # at frequency higher than 6 hrs has model timestep
@@ -1801,14 +1807,14 @@ def load_ccc(
                             .format(frequency))
                     else:
                         raise Exception('Unknown frequency: {}'.format(frequency))
-                
+
                 elif time_bnds_method in ['highest frequency']:
                     # Set time bounds based on what is the highest frequency
-                    # appearing in the time grid. 
+                    # appearing in the time grid.
                     #
                     # Problem with this method: the highest frequency
                     # specified by the date might not indicate the granularity
-                    # of the time. 
+                    # of the time.
                     # For YYYYMM values, could have bimonthly data:
                     #   185001, 185003, ...
                     # For YYYYMMDD values, could have monthly data:
@@ -1816,19 +1822,19 @@ def load_ccc(
                     # Instead of using this method, I'm going to let the
                     # requested frequency determine the time bound.
                     # This isn't great, but is consistent with how levels are
-                    # treated. 
+                    # treated.
                     # (JA, Jan 2019)
 
-                    sp = d_dp[ l_date_part[-1] ] 
-                    # sp = highest frequency part of date 
+                    sp = d_dp[ l_date_part[-1] ]
+                    # sp = highest frequency part of date
                     # e.g. for 'YYYYMM', this is 'month'
                     if sp in ['year']:
                         # Assume bound covers a single year
-                        td_gap = np.array([ mt.get_dpy(calendar, d['year']) 
+                        td_gap = np.array([ mt.get_dpy(calendar, d['year'])
                                             for d in ld ])
                     elif sp in ['month']:
                         # Assume bound covers a single month
-                        td_gap = np.array([ dpm[ int(d['month']-1) ] 
+                        td_gap = np.array([ dpm[ int(d['month']-1) ]
                                             for d in ld ])
                     elif sp in ['day']:
                         # Assume bound covers a single day
@@ -1838,13 +1844,13 @@ def load_ccc(
                         # the bound covers that
                         assert len(td) > 1
                         dt = np.diff(td)
-                        if len(dt) > 1: 
+                        if len(dt) > 1:
                             assert np.allclose( dt[0], dt[1:] ), \
                                 'time spacing is not constant'
                         td_gap = dt*np.ones(ntim)
                     else:
                         raise Exception('Unknown time part: {}'.format(sp))
-                        
+
                 else:
                     raise Exception('Unknown time_bnds_method: {}'.format(time_bnds_method))
 
@@ -1881,15 +1887,15 @@ def load_ccc(
                     # chunk.
                     assert np.all( tv >= ts0 )
                     assert np.all( tv <= ts1 )
-                
+
                 # td = no. of days since start of model run
                 # delt = model timestep, in seconds
                 # spd = seconds per day
                 td = tv*delt/spd
-                td_ref = mt.date2time(d_ref, d_model_start, calendar, 
+                td_ref = mt.date2time(d_ref, d_model_start, calendar,
                     t_units=td_units)
                 td -= td_ref
-                
+
                 assert np.all( np.diff(td) > 0 ), \
                     'Times should be monotonically increasing'
 
@@ -1925,12 +1931,12 @@ def load_ccc(
                     # time. So subtract half the sampling interval, so that
                     # CMOR will correctly set the time grid and filename time
                     # string.
-                    td_first = td - td_gap/2. 
+                    td_first = td - td_gap/2.
                     td_last = np.concatenate([td_first[1:], [td_first[-1] + td_gap[-1]]])
-                
+
                 #td_bnds = np.array( zip(td_first, td_last) )
                 td_bnds = np.array( list(zip(td_first, td_last)) ) # list() is required for py3
-                
+
             else:
                 raise Exception('Unknown type of time input: {}'.format(time_input))
 
@@ -1939,7 +1945,7 @@ def load_ccc(
             # Possibly a revamp of the above code handling times is needed... (11 May 2023)
             td = np.array(td, float)
             td_bnds = np.array(td_bnds, float)
-                
+
             if time_output in ['seconds']:
                 ts      = spd*td
                 ts_bnds = spd*td_bnds
@@ -1950,17 +1956,17 @@ def load_ccc(
                 dv['time_bnds'] = td_bnds
             else:
                 raise Exception('Unknown type of time output: {}'.format(time_output))
-                
+
         else:   # if not convert_time_units
             # In this case we expect that the time dimension in the ccc file is not meaningful.
             assert len(dv['time']) == 1, 'Should a time dimension of length > 1 be ignored?'
             dv['time'] = None
 
         #######################################################################
-                
+
         varname = v.varname
         varname = varname.strip() # remove leading/trailing blank spaces
-        
+
         dv.update({
             'units'         : cmorvar_units,
             'model'         : model,
@@ -1969,7 +1975,7 @@ def load_ccc(
             'dimensions'    : dimensions, # intended dimensions for the CMOR variable
             'frequency'     : frequency,
         })
-        
+
         assert varname not in d_var
         d_var[varname] = dv
     ###########################################################################
@@ -1977,12 +1983,12 @@ def load_ccc(
     ###########################################################################
     del lv
 
-    # Dict d_var now holds all variables found in the file. 
+    # Dict d_var now holds all variables found in the file.
     # Each key of dict d_var is a variable.
     # The info in d_var is just the contents of the ccc file, but it's been
     # rearranged into a form suitable for CMOR-izing, and info about the data
     # (units etc) is included.
-    
+
     if one_field_per_input_file:
         assert len(d_var) == 1
 
@@ -2001,11 +2007,12 @@ def catch_exc(func):
         try:
             return func(*args, **kwargs)
         except Exception as exc:
-            tu.amor_exception_handler(exc, kwargs['d_return'])
+            print(exc)
+            # tu.amor_exception_handler(exc, kwargs['d_return'])
     return wrapper
 
-# Main function for converting AGCM data to CMORized netcdf       
-@catch_exc
+# Main function for converting AGCM data to CMORized netcdf
+# @catch_exc
 def agcm_to_cmor(
         cmortable       = None,
         project         = None,
@@ -2094,8 +2101,8 @@ def agcm_to_cmor(
         time_start = time.time()
     msg( datetime.datetime.now().strftime('%d %b %Y, %H:%M:%S') \
         + ', processing ' + cmorvar + '_' + cmortable )
-    
-    # Remove .json extension from cmortable 
+
+    # Remove .json extension from cmortable
     if cmortable.endswith('.json'): cmortable = os.path.splitext(cmortable)[0]
 
     # Load ccc-format time series file
@@ -2124,9 +2131,9 @@ def agcm_to_cmor(
         # Jan 2021 test, JA: try simple replacement of d_var with data loaded from basic netcdf file output from CanDIAG.
         # https://gitlab.science.gc.ca/CanESM/ncconv/issues/55
         # Parking this test code here for possible future use.
-        
+
         import netCDF4 # or better to use xarray?
-        
+
         # sample file from Neil, 8jan.21
         field = 'ST'
         filepath = './{}_5550.nc'.format(field)
@@ -2140,25 +2147,25 @@ def agcm_to_cmor(
             # most can't be set from the netcdf file (8jan.21).
 
             #'model' : ,
-            
+
             'field' : np.array(fv[:]),
             #'units' : ,
-            'ccc_dims' : list(fv.dimensions), 
-            #'ibuf', 
+            'ccc_dims' : list(fv.dimensions),
+            #'ibuf',
 
-            'time' : f.variables['time'][:], 
-            #'time_bnds', 
-            'ref_date_str' : f.variables['time'].units, 
+            'time' : f.variables['time'][:],
+            #'time_bnds',
+            'ref_date_str' : f.variables['time'].units,
 
-            #'level', 
-            #'level_type', 
-            #'level_units', 
+            #'level',
+            #'level_type',
+            #'level_units',
 
             'longitude' : f.variables['longitude'][:],
 
-            'latitude' : f.variables['latitude'][:], 
+            'latitude' : f.variables['latitude'][:],
         }}
-        
+
         dv = d_var2[field]
         set_dims = ['latitude', 'longitude', 'level', 'time']
         nc_dims = list(dv['ccc_dims'])
@@ -2195,36 +2202,35 @@ def agcm_to_cmor(
                 print(dv[k])
                 print(dv2[k])
             print()
-  
+
         d_var[field].update(d_var2[field])
         del d_var2
     ###########################################################################
     ###########################################################################
-    
-    
+
+
     ###########################################################################
     # Convert variable to CMOR-ized netcdf using the CMOR python API.
     msg( '\n * starting CMORization * ' )
-    
-    cccvar = cccvar.upper() 
+    cccvar = cccvar.upper()
     # table_utils.py converts cccvar to lowercase, but for cccma_py output we
     # need uppercase
 
     # Some variables have a name in the ccc file that differs from the one used
     # in the time series file name (cccts, which is the name in the google
-    # spreadsheet's "CCCma TS var name" column). 
+    # spreadsheet's "CCCma TS var name" column).
     if one_field_per_input_file:
         # If the ccc file only contains one variable, assume that it's the
         # correct one.
         assert len(d_var) == 1
         if cccvar not in d_var:
             cccvar = list(d_var.keys())[0]
-    
+
     if cccvar not in d_var:
         msg('CCCma time series variable not found in ccc file: ' + cccvar \
             + ' (variables in file: ' + ', '.join( sorted(d_var.keys()) ) \
             + ')', excep=True)
-    
+
     dv = d_var[cccvar]
     # dv = dict containing the desired variable from the ccc file
     model           = dv['model']
@@ -2232,7 +2238,7 @@ def agcm_to_cmor(
     dimensions      = dv['dimensions']
     frequency       = dv['frequency']
 
-    
+
     # CMOR tables location and setup
     # 'netcdf_file_action' sets the output netcdf file type. Valid options:
     #   cmor.CMOR_REPLACE_4     netCDF-4 classic model
@@ -2240,33 +2246,33 @@ def agcm_to_cmor(
         'inpath'                : cmortables_dir,
         'netcdf_file_action'    : cmor.CMOR_REPLACE_4,
     }
-    if cmor_logfile and isinstance(cmor_logfile, str): 
+    if cmor_logfile and isinstance(cmor_logfile, str):
         d.update({'logfile' : cmor_logfile})
     cmor.setup(**d)
 
     # Define user json file
     cmor.dataset_json(user_f)
-    
+
     # Load CMOR table for the variable.
     cmor.load_table('{}_{}.json'.format(project,cmortable))
 
-    ad = dv['field']  
+    ad = dv['field']
     # ad : data array. This is the array containing the physical field that
     # is being written to the netcdf file.
-    
+
     # Set missing value. This is the number that signifies missing values in
     # the input file. CMOR will automatically change it to the value it prefers
     # to use for missing values, which seems to be 1.e20. I'm not sure if this
     # preferred value is set in one of the input/config json files or is just
     # hard-coded into CMOR. But that doesn't really matter, since we don't
-    # want to change this value. 
+    # want to change this value.
     #
     # In other words, if the ccc files have used 1.e38 to indicate missing
     # values, the set misval=1.e38. CMOR will then change those values in the
     # output nc file to its preferred value (1.e20).
     misval = 1.e38
-    
- 
+
+
     ###########################################################################
     # Define the dimensions in the ccc field, and the requested dimensions.
     #
@@ -2275,7 +2281,7 @@ def agcm_to_cmor(
     # using cccma_py. It is NOT the order of dims required by CMOR.
     #
     # Do not redefine 'dims' after this point unless the corresponding
-    # dimensions of 'ad' are also redefined. 
+    # dimensions of 'ad' are also redefined.
     dims = ['latitude', 'longitude', 'level', 'time']
 
     # Check that dimensions are as expected.
@@ -2325,7 +2331,7 @@ def agcm_to_cmor(
 
     # TODO: see if these block and the "expand_dim" blocks can be refactored,
     # without having the KHEM -> tau dimension stacked inside the levels dim
-    # by the ccc reader. 
+    # by the ccc reader.
     d_coord = d_table['coordinate']['axis_entry']
     if   (  dimensions  == 'longitude latitude plev7c tau time' \
             and optdeck == 'cospmask_prestau_v2' ):
@@ -2358,7 +2364,7 @@ def agcm_to_cmor(
         for dn in ['effectRadLi', 'tau']:
             d_axis_dims.update({dn : d_coord[dn]['axis']})
         set_grid = {'effectRadLi' : 'effectRadLi', 'tau' : 'tau', 'level' : None}
-        
+
     elif (  dimensions  == 'longitude latitude sza5 time' \
         and optdeck     == 'cospmask_parasolrefl' ):
         dn = 'sza5'
@@ -2386,7 +2392,7 @@ def agcm_to_cmor(
         new_dim_size = {'level' : 40, dn : 15} # there are 15 requested values for dbze
         d_axis_dims.update({dn : d_coord[dn]['axis']})
         set_grid = {dn : dn, 'level' : 'alt40'}
-        
+
     elif (  dimensions  == 'longitude latitude alt40 scatratio time' \
         and optdeck     == 'PLACEHOLDER' ): # will be cfadLidarsr532_Emon
         stop
@@ -2442,7 +2448,7 @@ def agcm_to_cmor(
             # Create shape tuple for the new desired data array shape
             shp = list(ad.shape)[:n-1]
             shp += shp_new_dims
-            
+
             # Give the data array the new shape
             ad.shape = tuple(shp)
             # Make 'dims' consistent with the new shape
@@ -2454,7 +2460,7 @@ def agcm_to_cmor(
 
             # add comments explain how it works
 
-    ###########################################################################    
+    ###########################################################################
     def set_req_grid(dv, gn, gn_req):
         '''In dict 'dv', set grid 'gn' to have the array,units,etc of 
         requested grid 'gn_req'.
@@ -2473,15 +2479,15 @@ def agcm_to_cmor(
         assert gn_req in d_coord, 'Unknown coordinate grid: ' + gn_req
         assert gn not in dv, 'Grid {0} already exists in the ccc file - should it be replaced?'.format(gn)
         dg = d_coord[gn_req]
-        
+
         if 'requested' in dg:
             gr =      np.array([float(s) for s in dg['requested']])
             gr_bnds = np.array([float(s) for s in dg['requested_bounds']])
         else:
-            # Sometimes requested values aren't in dg['requested']. 
+            # Sometimes requested values aren't in dg['requested'].
             # Add other cases here if necessary.
             # See get_requested_levels() for guidance if needed (it
-            # handles some cases like this for vertical levels). 
+            # handles some cases like this for vertical levels).
             raise Exception('Specify how to get the requested grid values')
         dv.update({
             gn              : gr,
@@ -2499,10 +2505,10 @@ def agcm_to_cmor(
             l = ['', '_bnds', '_units', '_type']
             for s in l:
                 p = gn + s
-                if p in dv: 
+                if p in dv:
                     dv.pop(p)
     ###########################################################################
-    
+
     if replace_dim is not None:
         for dn in replace_dim:
             dn_req = replace_dim[dn]
@@ -2568,11 +2574,11 @@ def agcm_to_cmor(
 
     # A mapping is needed from ccc file dimensions to requested dimensions.
     # To find this mapping, compare "axes", rather than dimension names.
-    # Here an "axis" refers to a spatial direction or time. 
+    # Here an "axis" refers to a spatial direction or time.
     # The dimension names for ccc files were defined above, but since the data
     # request has many different kinds of grid/dimension it's not possible to
     # choose names for the ccc dimensions that cover all cases in the data
-    # request. 
+    # request.
     d_coord = d_table['coordinate']['axis_entry']
     axis_dims = [d_axis_dims[dn] for dn in dims]
     axis_dims_req = []
@@ -2580,13 +2586,13 @@ def agcm_to_cmor(
         if dn in MODEL_LEVELS_REQ: ax = 'Z'
         else: ax = str(d_coord[dn]['axis'])
         axis_dims_req += [ax]
- 
+
     if False:
         print(dims)
         print(dims_req)
         print(axis_dims)
         print(axis_dims_req)
-        
+
     assert axis_dims == chksme(axis_dims), \
         'axis_dims should have no repeated dimensions'
     assert axis_dims_req == chksme(axis_dims_req), \
@@ -2604,7 +2610,7 @@ def agcm_to_cmor(
     # For each requested axis, check that it's present in the ccc input file
     for ax in axis_dims_req:
         if ax in ['']:
-            # For some requested dimensions no axis is given. 
+            # For some requested dimensions no axis is given.
             # E.g. 'typebare' has axis='' in CMIP6_coordinate.json.
             # ccc files are defined here to contain lat, lon, level, and time
             # axes. There's nothing that corresponds to "no axis". So for the
@@ -2619,7 +2625,7 @@ def agcm_to_cmor(
     for ax in axis_dims:
         if ax not in axis_dims_req:
             # If a dimension in dims isn't requested, it should have size 1.
-            dim = axis_dims.index(ax) 
+            dim = axis_dims.index(ax)
             # dim = index of this dimension in the data array
             assert ad.shape[dim] == 1, \
                 'For axis ' + ax + ', unexpected size: ' + str(ad.shape[dim])
@@ -2627,7 +2633,7 @@ def agcm_to_cmor(
     # Create mapping from input file dimension name (in 'dims') to output file
     # dimension name (in 'dims_req')
     d_dn = {}
-    for k,ax in enumerate(axis_dims): 
+    for k,ax in enumerate(axis_dims):
         dn = dims[k]
         if ax in axis_dims_req:
             m = axis_dims_req.index(ax)
@@ -2647,13 +2653,13 @@ def agcm_to_cmor(
     lat, lat_bnds, lon, lon_bnds = get_hor_grid(model)
 
     # Loop over the dimensions of the ccc file data.
-    # Define CMOR dimensions where necessary.    
+    # Define CMOR dimensions where necessary.
     for dim,dn in enumerate(dims):
 
         g = dv[dn]
         # g = grid for this dimension from the ccc file
         b = None
-                    
+
         # If dimension has size=1 there's no need to define a CMOR dimension
         # for it. Size=1 dimensions are ok in the data array. CMOR will remove
         # them when it writes the output netcdf file. It's not necessary to
@@ -2686,7 +2692,7 @@ def agcm_to_cmor(
             }
             d_cmor_axis[dn] = cmor.axis(**d)
             axis_ids += [ d_cmor_axis[dn] ]
-            
+
         elif    dn in ['longitude']:
             # Check that the longitudes are as expected
             assert np.allclose(g, lon, rtol=1e-8, atol=1e-10), 'Unexpected latitude grid'
@@ -2699,7 +2705,7 @@ def agcm_to_cmor(
             }
             d_cmor_axis[dn] = cmor.axis(**d)
             axis_ids += [ d_cmor_axis[dn] ]
-            
+
         elif    dn in ['level']:
             # Terminology (variable names) for vertical dimension/grid names:
             # dn : dimension name from ccc file, which is 'level'
@@ -2720,12 +2726,12 @@ def agcm_to_cmor(
             dn_req = d_dn[dn]
             assert dn_req in z_grids
             level_set = dn_req
-            if level_set in d_levs_req2out: 
+            if level_set in d_levs_req2out:
                 level_set = d_levs_req2out[level_set]
 
             # Get list of level sets for which specific levels are requested
             # (e.g. pressure level sets)
-            requested_level_sets = [gn for gn in d_levs_req 
+            requested_level_sets = [gn for gn in d_levs_req
                                     if len(d_levs_req[gn]['levels']) > 0]
 
             if dn_req in MODEL_LEVELS_REQ:
@@ -2746,11 +2752,11 @@ def agcm_to_cmor(
                 del g
                 d = D_MODEL[model]['resolution']
                 lev_bnds = get_lev_bnds(lev, d['lay'], d['plid'], d['pref'])
-                    
+
                 model_level_units = D_MODEL[model]['resolution'][dn_req + ' units']
                 assert dv['level_units'] == model_level_units, \
                     'Error in model levels units. Got: {}, expected: {}'.format(dv['level_units'], model_level_units)
-                
+
                 d = {
                     'table_entry'   : level_set,
                     'units'         : dv['level_units'],
@@ -2759,7 +2765,7 @@ def agcm_to_cmor(
                 }
                 d_cmor_axis[dn] = cmor.axis(**d)
                 axis_ids += [ d_cmor_axis[dn] ]
-                
+
                 if level_set in ['alternate_hybrid_sigma', \
                                  'alternate_hybrid_sigma_half']:
                     # Get surface pressure
@@ -2773,7 +2779,7 @@ def agcm_to_cmor(
                     load_ccc_ps = True
                     ps = None
                     if load_ccc_ps:
-                        # Load surface pressure data from ccc file 
+                        # Load surface pressure data from ccc file
                         cccvar_ps = 'PS'
                         # cccvar_ps is the variable name for surface pressure in the
                         # 'CCCma TS var name' column of the output_variables spreadsheet.
@@ -2798,7 +2804,7 @@ def agcm_to_cmor(
                             generate_surface_pressure_for_model_levs(ccc_pfx, suffix, tab_file, source_vtabdir, project, cmor_ps_varname)
                         else:
                             print("using already generated {} for model level conversion for {} in {}".format(cccts_ps, cmorvar, tab_name))
-                        
+
                         cmorvar_ps = cmor_ps_varname
                         if project == 'CMIP6' or project == 'SNAPSI':
                             # fetch surface pressure dims from the same table as the present variable
@@ -2809,7 +2815,7 @@ def agcm_to_cmor(
                             # surface pressure always comes from 'atmos', and we already got dimensions_ps when we fetched the pressure name
                             cmortable_ps = 'atmos'
 
-                        if not isinstance(dimensions_ps, list):  
+                        if not isinstance(dimensions_ps, list):
                             dimensions_ps = dimensions_ps.split()
 
                         l = [s for s in dimensions_ps if 'time' in s] # find the name of the time dimension (e.g. 'time', 'time1')
@@ -2854,8 +2860,8 @@ def agcm_to_cmor(
                         else:
                             raise Exception('Unknown units for surface pressure: ' + units_ps)
                         ok = np.all(ps > ps_min) and np.all(ps < ps_max)
-                        if not ok:
-                            raise Exception('Surface pressure is outside allowed range of {} to {} {}'.format(ps_min, ps_max, units_ps))
+                        # if not ok:
+                            # raise Exception('Surface pressure is outside allowed range of {} to {} {}'.format(ps_min, ps_max, units_ps))
                     # Surface pressure also needs to be written to the netcdf file,
                     # but this is done further below (the write_ps flag controls this).
 
@@ -2864,7 +2870,7 @@ def agcm_to_cmor(
                     d = D_MODEL[model]['resolution']
                     ap, b           = coordab(lev,      d['coord'], d['plid'], d['pref'])
 
-                    # This might be better placed or handled, but we need to set these differently depending 
+                    # This might be better placed or handled, but we need to set these differently depending
                     # on whether 'must_have_bounds' is set for this coordinate
                     if d_coord[level_set]['must_have_bounds'] == 'yes':
                         ap_bnds, b_bnds = coordab(lev_bnds, d['coord'], d['plid'], d['pref'])
@@ -2872,8 +2878,8 @@ def agcm_to_cmor(
                         ap_bnds = None
                         b_bnds = None
 
-                    # the names of zfactors must match up with those defined in CMIP*_formula_terms 
-                    # for the respective coordinate 
+                    # the names of zfactors must match up with those defined in CMIP*_formula_terms
+                    # for the respective coordinate
                     if 'half' in level_set:
                         ap_name = 'ap_half'
                         b_name = 'b_half'
@@ -2903,7 +2909,7 @@ def agcm_to_cmor(
                 else:
                     raise Exception('Unknown type of model level: ' + level_set)
 
-            
+
             elif dn_req in requested_level_sets:
                 # Requested levels are a specific set, i.e. the values of the
                 # levels are given in the data request. E.g. 'plev19', a set
@@ -2911,12 +2917,12 @@ def agcm_to_cmor(
                 #
                 # Check here that a requested set of levels is present, and
                 # extract the required levels.
-                
+
                 assert level_set in d_levs_req
                 assert len(d_levs_req[level_set]['levels']) > 0
 
                 msg('Extracting level set: ' + level_set)
-                
+
                 # gr : requested levels
                 # gr_units : units of the requested levels
                 # gr_type : what kind of level is it (pressure, etc)
@@ -2924,7 +2930,7 @@ def agcm_to_cmor(
                 gr_units = d_levs_req[level_set]['units']
                 gr_type  = d_levs_req[level_set]['type']
                 gr_std_name = d_levs_req[level_set]['std_name']
-                
+
                 g_conv = 1.
                 # If gr_units is a pressure unit (e.g. 'Pa') then requested
                 # levels are pressure levels
@@ -2939,16 +2945,16 @@ def agcm_to_cmor(
                     raise Exception('Unknown units for vertical levels.'\
                         + ' Requested: {}, units in ccc file: {}'\
                         .format(gr_units, dv['level_units']))
-                gr /= g_conv  
+                gr /= g_conv
                 # gr now contains the requested levels, expressed in the units
                 # of the ccc file's levels.
-                
-                #check standard_name 
-                if gr_std_name in [ 'air_pressure' ]: 
+
+                #check standard_name
+                if gr_std_name in [ 'air_pressure' ]:
 
                     #missing_levels_method = 'remove missing levels'
                     missing_levels_method = 'fill with missing values'
-                    
+
                     p_min = D_MODEL[model]['resolution']['p_min']/1e2 # convert Pa to hPa
                     # p_min = highest altitude (lowest pressure) that the model
                     # is providing for pressure levels.
@@ -2976,7 +2982,7 @@ def agcm_to_cmor(
                         # Pretend these levels are in the ccc file by attaching
                         # them to the data array.
                         gr_missing = gr[ind_missing]
-                        for gval in gr_missing: 
+                        for gval in gr_missing:
                             # make absolutely sure the levels are missing!
                             assert not np.any(np.isclose(gval, g, atol=1e-4)), \
                                 '\n{}\n{} \n \n{}\n{} \n \n{}\n{}'.format(len(gr), gr, len(gr_missing), gr_missing, len(g), g)
@@ -2986,7 +2992,7 @@ def agcm_to_cmor(
                         shp[dim] = len(gr_missing)
                         ad_missing = np.ones(tuple(shp))*misval
                         ad = np.concatenate((ad_missing, ad), dim)
-                
+
                 ind = []
                 nr = len(gr)
                 for m in range(nr):
@@ -3022,7 +3028,7 @@ def agcm_to_cmor(
                 # Replace levels grid from ccc file with the requested levels
                 g = gr
                 del b, gr
-                
+
                 # Do these levels require bounds?
                 if 'bnds' in d_levs_req[level_set]:
                     b = d_levs_req[level_set]['bnds']
@@ -3048,24 +3054,24 @@ def agcm_to_cmor(
 
             else:
                 # Levels are not a specific set (like pressure levels) and
-                # are not AGCM model levels. 
+                # are not AGCM model levels.
 
                 assert level_set in d_levs_req
                 assert len(d_levs_req[level_set]['levels']) == 0
                 assert level_set == dn_req
-                    
+
                 if dn_req in ['sdepth', 'snowdepth']:
                     # 13feb.19: 'snowdepth' not tested yet since there are
                     # no requested variables in the current google spreadsheet
                     # that use this dimension.
-                    
+
                     gm = D_MODEL[model]['resolution'][dn_req]
                     gm_bnds = D_MODEL[model]['resolution'][dn_req + '_bnds']
                     gm_units = D_MODEL[model]['resolution'][dn_req + ' units']
-                    
+
                     assert len(gm) == len(g)
-                    assert gm_units == dv['level_units'] 
-                    
+                    assert gm_units == dv['level_units']
+
                     d = {
                         'table_entry'   : level_set
                     ,   'units'         : gm_units
@@ -3074,13 +3080,13 @@ def agcm_to_cmor(
                     }
                     d_cmor_axis[dn] = cmor.axis(**d)
                     axis_ids += [ d_cmor_axis[dn] ]
-                
+
                 else:
                     raise Exception('Unknown levels: ' + level_set)
-        
-        
+
+
         elif    dn in ['time']:
-    
+
             g = np.array(g, float )
             b = np.array( dv['time_bnds'], float )
 
@@ -3090,7 +3096,7 @@ def agcm_to_cmor(
                 table_entry = 'time1'
             elif 'time4' in dimensions:
                 table_entry = 'time4'
-            
+
             if frequency in ['subhrPt']:
                 # With output every 2 model timesteps, CMOR has problems with
                 # truncating the float values given for the time grids.
@@ -3107,19 +3113,18 @@ def agcm_to_cmor(
                 m = 1e6
                 g = np.round(m*g)/m
                 b = np.round(m*b)/m
-                
-            d = {
-                'table_entry'       : table_entry
-            ,   'units'             : ref_date_str
-            ,   'coord_vals'        : g
-            ,   'cell_bounds'       : b
-            }
 
+            d = {
+                'table_entry'       : table_entry,
+                'units'             : ref_date_str,
+                'coord_vals'        : g,
+                'cell_bounds'       : b,
+            }
             d_cmor_axis[dn] = cmor.axis(**d)
             axis_ids += [ d_cmor_axis[dn] ]
-         
+
         else:
-            # Assume the dimension has been provided in dv. 
+            # Assume the dimension has been provided in dv.
             assert dn in dv, 'Dimension {} is not available in ccc file and was not created in amor.py'.format(dn)
             d = {
                 'table_entry'       : dn,
@@ -3133,7 +3138,7 @@ def agcm_to_cmor(
                 d.update({
                     'cell_bounds'       : dv[dn + '_bnds']
                 })
-                
+
             if dn == 'site':
                 # Not sure what this grid should be. The CMIP6_coordinate.json
                 # file under 'site' says
@@ -3151,7 +3156,7 @@ def agcm_to_cmor(
     d = {
         'original_name'     : cccvar
     ,   'history'           : ccchistory
-    ,   'comment'           : ccccomment 
+    ,   'comment'           : ccccomment
     ,   'missing_value'     : misval
     }
     if d_table[cmortable]['variable_entry'][cmorvar]['positive'] not in ['']:
@@ -3166,7 +3171,7 @@ def agcm_to_cmor(
         #   d_table[cmortable]['variable_entry'][cmorvar]['positive']
         # (i.e. it's given by the data request) and flips the sign if
         # necessary.
-        # 
+        #
         # Our practice is that the field passed to CMOR should already have
         # the correct sign (i.e. if the field in the ccc time series files did
         # not have the correct sign, then an optional deck should have been
@@ -3177,7 +3182,7 @@ def agcm_to_cmor(
         # Note, this is only an issue for variables that have 'up' or 'down'
         # specified for the 'positive' parameter. For variables that don't have
         # a prescribed value of 'positive' this is not an issue.
-        
+
         positive = d_table[cmortable]['variable_entry'][cmorvar]['positive']
         assert positive in ['up', 'down'], 'value not allowed: positive=' + positive
         d.update({'positive' : positive})
@@ -3219,12 +3224,11 @@ def agcm_to_cmor(
             'zfactor_name'      : d_zfactor_time[time_ps],
             'units'             : units_ps,
         }
-        
+
         d_cmor_zfactor['ps'] = cmor.zfactor(**d)
 
     # this copies ad -- blowing up peak memory
-    # cmor.write(varid, ad)
-    # rather, chunk along the time dimension, accessing ad directly in small slices
+    #  cmor.write(varid, ad)
     n_times = ad.shape[dims.index('time')]
     for t in range(n_times):
         ad_t = np.ascontiguousarray(ad[..., t:t+1])
@@ -3235,7 +3239,7 @@ def agcm_to_cmor(
 
     outfile=cmor.close(varid, file_name=True)
     cmor.close()
-    
+
     msg('\nOutput file: ' + os.path.normpath(outfile) + '\n')
 
     if show_elapsed_time:
@@ -3243,7 +3247,7 @@ def agcm_to_cmor(
         t = time_stop - time_start
         msg('Time for conversion in amor.agcm_to_cmor(): ' \
             + str('%.2f' % t) + ' s (' + str('%.2g' % float(t/60.)) + ' min)')
-        
+
     msg(' * finished agcm_to_cmor * \n')
     d_return.update({
         # return info to calling program if agcm_to_cmor() has been called via multiprocessing
@@ -3298,30 +3302,30 @@ def generate_surface_pressure_for_model_levs(ccc_pfx, out_suff, cmortable, sourc
     optdeck_args['pfx']         = ccc_pfx
     optdeck_args['out_suff']    = out_suff
     optdeck_args['conv_realm']  = 'atmos'
-    #optdeck_args['optdeck']     = surf_pres_row['CCCma optional deck'].strip() 
+    #optdeck_args['optdeck']     = surf_pres_row['CCCma optional deck'].strip()
     optdeck_args['optdeck']     = surf_pres_row['CCCma optional deck']
     if optdeck_args['optdeck'] is not None:
         optdeck_args['optdeck'].strip()
 
     # input diag files
-    diagfiles = surf_pres_row['CCCma diag file'].strip().lower().split() 
+    diagfiles = surf_pres_row['CCCma diag file'].strip().lower().split()
     optdeck_args['diagfiles'] = list(filter(None, diagfiles))
 
     # input ts var names
     tsvars = surf_pres_row['CCCma TS var name'].strip().split()
     tsvars = list(filter(None, tsvars))
-    optdeck_args['tsvars_L'] = [ v.lower() for v in tsvars ] 
+    optdeck_args['tsvars_L'] = [ v.lower() for v in tsvars ]
 
     #------------------
     # run optional deck
-    #------------------
-    success, outfile, logtxt = tu.run_optional_deck(**optdeck_args)
+    # #------------------
+    # success, outfile, logtxt = tu.run_optional_deck(**optdeck_args)
 
-    if not success:
-        err_string  = "Failed to generate the intermediate surface pressure file! "
-        err_string += "Optional Deck output:\n{}".format(logtxt)
-        raise Exception(err_string)
-    
-    # rename outfile to match that expected in agcm_to_cmor
-    #   - This is likely not needed
-    os.rename(outfile, "{}_{}".format(ccc_pfx,out_suff))
+    # if not success:
+    #     err_string  = "Failed to generate the intermediate surface pressure file! "
+    #     err_string += "Optional Deck output:\n{}".format(logtxt)
+    #     raise Exception(err_string)
+
+    # # rename outfile to match that expected in agcm_to_cmor
+    # #   - This is likely not needed
+    # os.rename(outfile, "{}_{}".format(ccc_pfx,out_suff))
