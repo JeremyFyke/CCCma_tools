@@ -48,22 +48,6 @@ def load_cmor_tables(cmortable: Path, project: str = "CMIP6") -> dict:
     }
 
 
-def get_time_sample_points(time):
-    """Compute midpoints between adjacent time points."""
-    mids = []
-    for t0, t1 in zip(time[:-1], time[1:]):
-        mids.append(t0 + (t1 - t0) / 2)
-    return np.array(mids)
-
-
-def center_times(times):
-    """Given an array of time bounds, return the centered time values."""
-    centered = []
-    for idx in range(len(times) - 1):
-        centered.append((times[idx] + times[idx + 1]) / 2)
-    return centered
-
-
 def sanitize_nonfinite(arr: np.ndarray, fill_value: float = 1.0e20) -> np.ndarray:
     """Replace NaN/Inf with a finite fill value for CMOR compatibility."""
     out = np.asarray(arr, dtype=np.float64)
@@ -178,7 +162,7 @@ def get_time_axes(data) -> list[str]:
     return [dim for dim in data.dims if dim.startswith("time")]
 
 
-def write_variable(data, varid, deflate: int, user_input: dict):
+def write_variable(data, varid, time_bounds, time_values, deflate: int, user_input: dict):
     """Write CMOR variable data, handling time axis if present."""
     if deflate > 1:
         cmor.set_deflate(varid, True, True, deflate)
@@ -187,15 +171,12 @@ def write_variable(data, varid, deflate: int, user_input: dict):
     time_axes = get_time_axes(data)
 
     if time_axes:  # one or more time axes exist
-        for tdim in time_axes:
-            #time_midpoint = get_time_sample_points(data[tdim].values)
-            time_midpoint = center_times(data[tdim].values)
-            cmor.write(
-                varid,
-                data.values,
-                time_vals=time_midpoint,
-                time_bnds=data[tdim].values,
-            )
+        cmor.write(
+            varid,
+            data.values,
+            time_vals=time_values,
+            time_bnds=time_bounds,
+        )
     else:  # fixed field (no time axis)
         cmor.write(varid, data.values)
 
@@ -241,6 +222,14 @@ def agcm_to_cmor(
     if "alevel_bnd" in ds:
         alevel_bnd = ds["alevel_bnd"].values  # shape (n+1,)
         bounds["alevel_bnds"] = np.column_stack([alevel_bnd[:-1], alevel_bnd[1:]])  # shape (n, 2)
+
+    # Obtain time values if present
+    if "time_bnds" in ds:
+        time_bounds = ds["time_bnds"].values.transpose()
+        time_values = ds["time"].values
+    else:
+        time_bounds = None
+        time_values = None
 
     data = ds[cccvar]
     units = data.attrs.get("units", "1")
@@ -325,15 +314,14 @@ def agcm_to_cmor(
         axes,
         **d
     )
-    write_variable(data, varid, deflate, user_input)
+    write_variable(data, varid, time_bounds, time_values, deflate, user_input)
 
     if ps_zfactor_id is not None and ps_values is not None:
-        time_midpoints = np.array(center_times(data["time"].values))
         cmor.write(
             ps_zfactor_id,
             ps_values,
-            time_vals=time_midpoints,
-            time_bnds=data["time"].values,
+            time_vals=time_values,
+            time_bnds=time_bounds,
             store_with=varid,
         )
 
