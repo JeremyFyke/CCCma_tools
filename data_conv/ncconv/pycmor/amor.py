@@ -1353,18 +1353,24 @@ def load_ccc(
         # Dimensions are always these in ccc files
         ccc_dims = ['latitude', 'longitude', 'level', 'time']
 
-        ad = v.data  # shape: (nlat, nlon, nlev, ntim), already validated by ccc.load()
+        ad = v.data  # shape from ccc.load()
 
         if subset_times is not None:
-            ad = ad[:, :, :, subset_times]  # slice, not a copy
+            ad = ad[:, :, :, subset_times]
 
-        # Handle non-GRID shapes that need reshaping
         if ibuf['KIND'] in ['ZONL', 'SITE']:
-            # ZONL/SITE data comes in as (n, 1, nlev, ntim) from ccc,
-            # but load_field() previously reshaped to (n, 1). Verify shape is consistent.
+            # For zonal/site data, ccc.load() returns (1, nlat, nlev, ntim)
+            # but amor.py expects (nlat, 1, nlev, ntim) to match dims order
+            # ['latitude', 'longitude', 'level', 'time'].
+            # The old load_field() loop handled this implicitly via the
+            # b.shape = (b.shape[0], 1) + b.T logic.
+            if ad.shape[0] == 1 and ad.shape[1] > 1:
+                ad = np.swapaxes(ad, 0, 1)  # (1, nlat, nlev, ntim) -> (nlat, 1, nlev, ntim)
             if ad.shape[1] != 1:
-                raise ValueError(f'Expected nlon=1 for {ibuf["KIND"]} data, got shape {ad.shape}')
-        
+                raise ValueError(
+                    f'Expected nlon=1 for {ibuf["KIND"]} data after swap, got shape {ad.shape}'
+                )
+
         dv = {'field': ad, 'ibuf': ibuf, 'level': np.array(v.levels), 'time': np.array(ccc_times), 'latitude': lat, 'longitude': lon}
         del lat, lat_bnds
 
