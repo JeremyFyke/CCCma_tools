@@ -678,7 +678,8 @@ def get_requested_levels(d_json):
         levs_req_bnds   = d_coord[gn]['requested_bounds']
         levs_val        = d_coord[gn]['value']
         levs_units      = d_coord[gn]['units']
-        levs_type       = d_coord[gn]['long_name']
+        levs_type       = d_coord[gn]['long_name']  #TODO: test whether 'long_name' can be completely replaced with 'standard_name', which has less variation across cmip versions and axis definitions
+        levs_std_name   = d_coord[gn]['standard_name']
 
         levs = None
         if levs_req not in ['']:
@@ -702,7 +703,8 @@ def get_requested_levels(d_json):
             d_levs_req[gn] = {
                 'levels' : np.array(levs), 
                 'units' : levs_units, 
-                'type' : levs_type
+                'type' : levs_type,
+                'std_name': levs_std_name
             }
             if levs_req_bnds not in ['']:
                 n = len(levs)
@@ -1130,17 +1132,9 @@ def load_ccc(
     lb.append(      dimensions  == 'longitude latitude alt40 scatratio time' \
                 and optdeck     == 'PLACEHOLDER' ) # will be cfadLidarsr532_Emon
 
-
     # template for a new case
     #lb.append(      dimensions  == '' \
     #            and optdeck     == '' )
-
-    if any(lb):
-        assert CCC_METHOD == 'cccma_py'  # 11may.23 have not yet tested other methods for these special cases
-
-        sort_vars=False
-        msg('Setting sort_vars=False for variable {}_{} with dimensions=\'{}\''\
-            .format(cmorvar, cmortable, dimensions))
 
     if CCC_METHOD == 'cccma_py':
         # Open ccc file ("ccc" = CCCma binary format)
@@ -1782,22 +1776,14 @@ def load_ccc(
                     
                 if validate_time_ranges:
                     # Check that valid values were found.
-                    valid_range = {
-                        'year' : [yr0, yr1],
-                        'month' : [1, mpy],
-                        'day' : [1, max(dpm)],
-                        'hour' : [0, hpd], 
-                    }
-                    for s in valid_range:
-                        k = s[0].upper()
-                        if k not in d_date_part:
-                            continue
-                        date_part = d_date_part[k] # date_part = arrray of values, e.g. array of years
-                        valid_min = min(valid_range[s])
-                        valid_max = max(valid_range[s])
-                        if np.any(date_part < valid_min) or np.any(date_part > valid_max):
-                            raise Exception(f'{s} values should be in range [{valid_min}, {valid_max}], but found these values: {str(date_part)}')
-                    del k,s,date_part,valid_range,valid_min,valid_max
+                    # TODO: lift the assumption of start and stop on Jan 1 and Dec 31
+                    # This is modified to check the time range, rather than date range
+                    # to remove challenges around last day:hour 24 vs last day + 1:hour 00
+                    valid_min_date = { 'year': yr0, 'month': 1, 'day': 1, 'hour': 0 }
+                    valid_min = mt.date2time(valid_min_date, d_ref, calendar, t_units=td_units)
+                    valid_max_date = { 'year': yr1, 'month': mpy, 'day': max(dpm), 'hour': hpd }
+                    valid_max = mt.date2time(valid_max_date, d_ref, calendar, t_units=td_units)
+                    # The actual check occurs after time array "td" is generated
 
                 if relabel_model_years: 
                     d_date_part['Y'] -= model_year_offset
@@ -1832,7 +1818,12 @@ def load_ccc(
                 td = np.array( [mt.date2time(d, d_ref, calendar, t_units=td_units) for d in ld ] )
                     
                 assert np.all( np.diff(td) > 0 ), 'Times should be monotonically increasing'
-                    
+
+                if validate_time_ranges:
+                    #check valid times, using min and max times generated above
+                    if np.any(td < valid_min) or np.any(td > valid_max):
+                        raise Exception(f'{s} values should be in range [{valid_min}, {valid_max}], but found these values: {str(td)}')
+
                 # Create time bounds array
                 #nt = len(td)
                 assert len(td) == ntim
@@ -1938,7 +1929,7 @@ def load_ccc(
 
                 td_last = td_first + td_gap
                 td_bnds = np.array( list(zip(td_first, td_last)) ) # list() is required for py3
-                
+
             elif time_input in ['model timestep']:
                 # tv = no. of timesteps since start of model run
 
@@ -1962,9 +1953,10 @@ def load_ccc(
                 # Create time bounds array
                 #nt = len(td)
                 assert len(td) == ntim
-                td_first = np.array(td)
                 if frequency in ['3hr', '3hrPt']:
                     td_gap = np.ones(ntim)/(hpd/3.)
+                elif frequency in ['1hr', '1hrPt']:
+                    td_gap = np.ones(ntim)/hpd
                 elif frequency in ['subhrPt']:
                     # Find spacing in timesteps, convert it to spacing in days
                     d0 = np.diff(tv)
@@ -1981,7 +1973,8 @@ def load_ccc(
                     # Since td_first is set above to indicate the time
                     # found in file, subtract the gap from it so that
                     # it indicates the start of the accumulation period.
-                    td_first -= td_gap
+                    td_first = np.concatenate([[td[0] - td_gap[0]], td[:-1]])
+                    td_last = td.copy()
                 else:
                     # td_first indicates the sampled time. We want this value
                     # to be in the middle of the time bounds so that the time
@@ -1989,9 +1982,9 @@ def load_ccc(
                     # time. So subtract half the sampling interval, so that
                     # CMOR will correctly set the time grid and filename time
                     # string.
-                    td_first -= td_gap/2.
-                    
-                td_last = td_first + td_gap
+                    td_first = td - td_gap/2. 
+                    td_last = np.concatenate([td_first[1:], [td_first[-1] + td_gap[-1]]])
+                
                 #td_bnds = np.array( zip(td_first, td_last) )
                 td_bnds = np.array( list(zip(td_first, td_last)) ) # list() is required for py3
                 
@@ -2040,7 +2033,7 @@ def load_ccc(
     # end of loop over variables in the ccc file
     ###########################################################################
     del lv
-    
+
     # Dict d_var now holds all variables found in the file. 
     # Each key of dict d_var is a variable.
     # The info in d_var is just the contents of the ccc file, but it's been
@@ -2387,6 +2380,9 @@ def agcm_to_cmor(
     # that. Hence this option should be used with caution.
     set_grid = None # None ==> don't set any grids
 
+    # TODO: see if these block and the "expand_dim" blocks can be refactored,
+    # without having the KHEM -> tau dimension stacked inside the levels dim
+    # by the ccc reader. 
     d_coord = d_table['coordinate']['axis_entry']
     if   (  dimensions  == 'longitude latitude plev7c tau time' \
             and optdeck == 'cospmask_prestau_v2' ):
@@ -2488,7 +2484,7 @@ def agcm_to_cmor(
 
             # Move the dimension being expanded to be the last dimension of the data array (ad)
             n = len(ad.shape)
-            perm = range(n)
+            perm = list(range(n))
             perm[dim] = n-1
             perm[n-1] = dim
             ad = np.transpose(ad, perm)
@@ -2607,7 +2603,7 @@ def agcm_to_cmor(
         dim_lev = 2
         if dim != dim_lev:
             n = len(ad.shape)
-            perm = range(n)
+            perm = list(range(n))
             perm[dim] = dim_lev
             perm[dim_lev] = dim
             ad = np.transpose(ad, perm)
@@ -2924,12 +2920,29 @@ def agcm_to_cmor(
                     # well as their bounds ('lev_bnds').
                     d = D_MODEL[model]['resolution']
                     ap, b           = coordab(lev,      d['coord'], d['plid'], d['pref'])
-                    ap_bnds, b_bnds = coordab(lev_bnds, d['coord'], d['plid'], d['pref'])
+
+                    # This might be better placed or handled, but we need to set these differently depending 
+                    # on whether 'must_have_bounds' is set for this coordinate
+                    if d_coord[level_set]['must_have_bounds'] == 'yes':
+                        ap_bnds, b_bnds = coordab(lev_bnds, d['coord'], d['plid'], d['pref'])
+                    else:
+                        ap_bnds = None
+                        b_bnds = None
+
+                    # the names of zfactors must match up with those defined in CMIP*_formula_terms 
+                    # for the respective coordinate 
+                    if 'half' in level_set:
+                        ap_name = 'ap_half'
+                        b_name = 'b_half'
+                    else:
+                        ap_name = 'ap'
+                        b_name = 'b'
+
                     # Create CMOR zfactors corresponding to the A,B coefficients.
                     d = {
                         'zaxis_id'          : d_cmor_axis[dn],
                         'axis_ids'          : [d_cmor_axis[dn],],
-                        'zfactor_name'      : 'ap',
+                        'zfactor_name'      : ap_name,
                         'units'             : units_ps,
                         'zfactor_values'    : ap,
                         'zfactor_bounds'    : ap_bnds,
@@ -2938,7 +2951,7 @@ def agcm_to_cmor(
                     d = {
                         'zaxis_id'          : d_cmor_axis[dn],
                         'axis_ids'          : [d_cmor_axis[dn],],
-                        'zfactor_name'      : 'b',
+                        'zfactor_name'      : b_name,
                         'zfactor_values'    : b,
                         'zfactor_bounds'    : b_bnds,
                     }
@@ -2967,19 +2980,14 @@ def agcm_to_cmor(
                 gr       = d_levs_req[level_set]['levels']
                 gr_units = d_levs_req[level_set]['units']
                 gr_type  = d_levs_req[level_set]['type']
+                gr_std_name = d_levs_req[level_set]['std_name']
                 
                 g_conv = 1.
                 # If gr_units is a pressure unit (e.g. 'Pa') then requested
                 # levels are pressure levels
                 if gr_units in ['Pa'] and dv['level_units'] in ['hPa']:
                     g_conv = 1e2
-                    if project == 'CMIP6' or project == 'SNAPSI':
-                        assert gr_type in ['pressure']
-                    elif project == 'CMIP7':
-                        # RD: I don't know why this assertion needs to be here
-                        # but in cmip7, plev# translates to 'Pressure Levels (#)'
-                        # so it is much easier to invert the test
-                        assert 'Pressure Levels' in gr_type
+                    assert gr_std_name in [ 'air_pressure' ]
                 elif gr_units in ['Pa'] and dv['level_units'] in ['Pa']:
                     pass
                 elif gr_units in ['m'] and dv['level_units'] in ['m']:
@@ -2992,7 +3000,8 @@ def agcm_to_cmor(
                 # gr now contains the requested levels, expressed in the units
                 # of the ccc file's levels.
                 
-                if gr_type in ['pressure']:
+                #check standard_name 
+                if gr_std_name in [ 'air_pressure' ]: 
 
                     #missing_levels_method = 'remove missing levels'
                     missing_levels_method = 'fill with missing values'

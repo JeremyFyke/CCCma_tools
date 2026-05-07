@@ -45,6 +45,15 @@
     "MIPs (requesting)": "  CMIP(1,1,1,1,1,1), HighResMIP(1,1,1), VIACSAB(1,1,2,2,2)",
     "experiments": "  abrupt-4xCO2 (CMIP:1,CMIP:1), amip (CMIP:1,HighResMIP:1,VIACSAB:1,VIACSAB:2), 1pctCO2 (CMIP:1), historical (CMIP:1,HighResMIP:1,VIACSAB:1,VIACSAB:2), piControl (CMIP:1,HighResMIP:1,VIACSAB:2)"
   },
+  "mrros": {
+    "CCCma TS var name": "rofo",
+    "CCCma diag file": "3h",
+    "CCCma units": "kg m-2 s-1",
+    "CCCma hist file": "3hr",
+    "CCCma comment": "accumulated, land tile only",
+    "MIPs (requesting)": "  CMIP(1,1,1,1,1,1), HighResMIP(1,1,1), VIACSAB(1,1,2,2,2)",
+    "experiments": "  abrupt-4xCO2 (CMIP:1,CMIP:1), amip (CMIP:1,HighResMIP:1,VIACSAB:1,VIACSAB:2), 1pctCO2 (CMIP:1), historical (CMIP:1,HighResMIP:1,VIACSAB:1,VIACSAB:2), piControl (CMIP:1,HighResMIP:1,VIACSAB:2)"
+  },
   "mrsos": {
     "CCCma TS var name": "wgl wgf",
     "CCCma diag file": "3h",
