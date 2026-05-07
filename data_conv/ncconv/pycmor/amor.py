@@ -3228,13 +3228,19 @@ def agcm_to_cmor(
         
         d_cmor_zfactor['ps'] = cmor.zfactor(**d)
 
-    # this copies ad -- blowing up peak memory
-    # cmor.write(varid, ad)
-    # rather, chunk along the time dimension, accessing ad directly in small slices
-    n_times = ad.shape[dims.index('time')]
-    for t in range(n_times):
-        ad_t = np.ascontiguousarray(ad[..., t:t+1])
-        cmor.write(varid, ad_t, ntimes_passed=1)
+    # write out the data
+    if frequency in [ 'fx', ]:
+        # for 'fx' fields (any others?) we don't need to loop over time
+        # and ntimes_passed=1 results in an error
+        cmor.write(varid, ad)
+    else:
+        # this copies ad -- blowing up peak memory
+        # cmor.write(varid, ad)
+        # rather, chunk along the time dimension, accessing ad directly in small slices
+        n_times = ad.shape[dims.index('time')]
+        for t in range(n_times):
+            ad_t = np.ascontiguousarray(ad[..., t:t+1])
+            cmor.write(varid, ad_t, ntimes_passed=1)
 
     if write_ps:
         cmor.write(d_cmor_zfactor['ps'], ps, store_with=varid)
