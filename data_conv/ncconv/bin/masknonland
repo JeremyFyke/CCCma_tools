@@ -1,0 +1,48 @@
+#!/bin/sh
+set -e
+# mask out where first layer PORG is <= 0
+
+# test this by commeting line 19 and 23 i.e. the access lines and uncommenting the "ln -sf" lines below
+# and calling it as follows e.g.
+# ./masknonland some_canesm6_prefix boo cfnp
+
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+inp=$2
+out=$3
+
+release inp desc porg porg1 
+access  inp ${pfx}_${inp}
+#ln -sf /fs/site7/eccc/crd/cccma/users/rsc001/canesm_runs/sc-can6-cm7-t4/data/2659/sc_sc-can6-cm7-t4_265901_265912_tp_cfnp.001 inp
+
+# access data_description file for PORG
+pfxgp=`echo ${pfx} | sed -e "s/_dd/_gp/"`
+access desc ${pfxgp}_data_description
+#ln -sf /fs/site7/eccc/crd/cccma/users/rsc001/canesm_runs/sc-can6-cm7-t4/data/2659/sc_sc-can6-cm7-t4_265901_265912_gp_data_description.001 desc
+
+
+# Figure out how many soil layers there using DZG (mirroring your soil logic)
+
+no_of_layers=`ggstat desc | grep DZG | wc -l`
+
+if [ $no_of_layers -gt 10 ]; then
+   use_no_of_layers=$no_of_layers
+else
+   use_no_of_layers=" $no_of_layers"
+fi
+
+# Select PORG field for all layers
+echo "C*SELECT.  STEP         0 999999999    1         1   $use_no_of_layers NAME PORG" | ccc select desc porg
+
+# Select the first layer of PORG as the mask
+echo "C*SELLEV      1    1" | ccc sellev porg porg1
+
+# Masking should be the last step
+# Mask: > 0.0 keeps, <= 0.0 sets to missing (1.E38).  
+echo "C*FMSKPLT         -1 NEXT   GT      0.00    1     1.E38    1    1" | ccc fmskplt inp ${pfx}_${out} porg1
+
+release inp desc porg porg1 .ccc_cards
