@@ -1,0 +1,37 @@
+#!/bin/sh
+set -e
+# soil depth 
+
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+desc=$2
+out=$3
+
+release desc
+access  desc ${pfx}_${desc}
+
+no_of_layers=`ggstat desc | grep DZG | wc -l`
+
+if [ $no_of_layers -gt 10 ]; then
+   use_no_of_layers=$no_of_layers
+else
+   use_no_of_layers=" $no_of_layers"
+fi
+
+
+### select dzg and porg from data_description
+echo "C*SELECT.  STEP         0 999999999    1         1   $use_no_of_layers NAME  DZG PORG" | ccc select desc dzg porg
+echo "BINS         $use_no_of_layers" | ccc bins dzg dzgbin
+echo "XLIN              $use_no_of_layers" | ccc xlin dzgbin dzgsum
+
+
+### use first layer porg as mask
+echo "C*SELLEV      1    1" | ccc sellev porg porg1
+echo "C*FMSKPLT         -1 NEXT   GT      0.00    1     1.E38    1    1" | ccc fmskplt dzgsum ${pfx}_${out} porg1
+
+release desc dzg porg dzgbin dzgsum porg1
+

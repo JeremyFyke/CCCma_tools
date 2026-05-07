@@ -47,14 +47,14 @@
     "units": "m",
     "dimensions": "longitude latitude",
     "cell_measures": "area: areacella",
-    "CCCma TS var name": "",
-    "CCCma diag file": "",
-    "CCCma optional deck": "",
+    "CCCma TS var name": "DATA_DESCRIPTION",
+    "CCCma diag file": "gp",
+    "CCCma optional deck": "soilstoreporf",
     "CCCma units": "",
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "sum(DZ*PORG) PORG is actualy PORF which is new CMIP7 field capacity"
   },
   "mrsofc_ti-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.mrsofc.ti-u-hxy-lnd.fx.GLB",
@@ -68,12 +68,12 @@
     "cell_measures": "area: areacella",
     "CCCma TS var name": "DATA_DESCRIPTION",
     "CCCma diag file": "gp",
-    "CCCma optional deck": "soilstore",
+    "CCCma optional deck": "soilstoreporf",
     "CCCma units": "",
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "sum(DZ*PORG)"
+    "CCCma comment": "sum(DZ*PORG) PORG is actualy PORF which is new CMIP7 field capacity"
   },
   "orog_ti-u-hxy-u": {
     "CMIP7 Compound Name": "land.orog.ti-u-hxy-u.fx.GLB",
