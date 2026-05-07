@@ -596,29 +596,6 @@ def convert_table(
         #   - could maybe be moved to the get_ggle_ss.py script
         row['CMOR table'] = cmor_table
 
-        #--- Check for presence of diagfile
-        #       - skip conversion attempt if not present
-        diagfile=row['CCCma diag file']
-
-        if diagfile:
-            diagfile = diagfile.strip().lower()
-        elif diagnostics == "CanDIAG":
-            # check if there is a value for 'CCCma check'
-            #   - check for None type, empty string, or '?'
-            if not row['CCCma check'] or not row['CCCma check'].strip() or row['CCCma check'].strip() == '?':
-                logtxt          =  "Diag file not defined for {} (Priority {:.0f}) and no confirmation text in 'CCCma Check'\n".format(var,row['priority'])
-                logtxt         += "\tAre we providing this variable?\n"
-                ndiag_ncheck   += 1
-                ndiag_ncheck_vars.append(var)
-            else:
-                logtxt = "Diag file not defined for {} (Priority {:.0f}). 'CCCma Check': {}\n".format(var,row['priority'],row['CCCma check'])
-
-            # update stats and skip
-            pycmor_logfile.write("{}\n".format(logtxt))
-            diagf_ndef  += 1
-            attpt_conv  -= 1
-            continue
-
         #--- Check for CCCma time series name
         #       - skip conversion if not present
         if row['CCCma TS var name'] and row['CCCma TS var name'].strip():
@@ -653,6 +630,29 @@ def convert_table(
             print(logtxt)
             cccma_tbl_def_err_vars, cccma_tbl_def_err = log_err(logtxt,cccma_tbl_def_err,
                                                             var,cccma_tbl_def_err_vars,pycmor_logfile)
+            continue
+
+        #--- Check for presence of diagfile
+        #       - skip conversion attempt if not present
+        diagfile=row['CCCma diag file']
+
+        if diagfile:
+            diagfile = diagfile.strip().lower()
+        elif diagnostics == "CanDIAG" or (conv_realm == 'ocean' and diagnostics == 'CanPROC'):
+            # check if there is a value for 'CCCma check'
+            #   - check for None type, empty string, or '?'
+            if not row['CCCma check'] or not row['CCCma check'].strip() or row['CCCma check'].strip() == '?':
+                logtxt          =  "Diag file not defined for {} (Priority {:.0f}) and no confirmation text in 'CCCma Check'\n".format(var,row['priority'])
+                logtxt         += "\tAre we providing this variable?\n"
+                ndiag_ncheck   += 1
+                ndiag_ncheck_vars.append(var)
+            else:
+                logtxt = "Diag file not defined for {} (Priority {:.0f}). 'CCCma Check': {}\n".format(var,row['priority'],row['CCCma check'])
+
+            # update stats and skip
+            pycmor_logfile.write("{}\n".format(logtxt))
+            diagf_ndef  += 1
+            attpt_conv  -= 1
             continue
 
         #-- access nemo mesh mask if its an ocean realm
@@ -733,6 +733,25 @@ def convert_table(
                 notfound_vars.append(var)
                 continue
         
+        elif conv_realm == 'ocean' and diagnostics == 'CanPROC':
+            # -- set CMOR input file and access it
+            pfx += "_{diagfile}".format(diagfile=diagfile)
+            file4cmor = "{}_{}".format(pfx,tsvars_L[0])
+            # Only for CMIP7
+            #file4cmor += ".nc"
+            # for CMIP6;
+            file4cmor = pycmor_to_deprecate.detect_nc_or_not(file4cmor)
+
+            result = access_file(file4cmor)
+            if result == 1:
+                # The file was not accessed successfully.
+                logtxt = 'failed to access input file {} for var {} (Priority {:.0f})\n'.format(file4cmor,var,row['priority'])
+                pycmor_logfile.write(logtxt)
+                print(logtxt)
+                notfound += 1
+                notfound_vars.append(var)
+                continue
+
         #===============
         # Run conversion
         #===============
@@ -1938,7 +1957,7 @@ def deduce_conversion_realm(var_dat):
                 'land landIce', 'landIce land', 'aerosol',
                 'atmos atmosChem', 'atmosChem', 'atmos aerosol land',
                 'atmosChem aerosol', 'atmos aerosol', 'aerosol atmos atmosChem',
-                'aerosol atmosChem', 'atmos atmosChem aerosol', 'land ocean'  ]
+                'aerosol atmosChem', 'atmos atmosChem aerosol', 'land ocean' ]
 
     #=====================
     # get target grid text
