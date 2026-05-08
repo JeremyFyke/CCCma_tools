@@ -181,6 +181,12 @@ def add_CV_entries(field_type, source_file, cv_file="cmip6-cmor-tables/Tables/CM
     except Exception:
         raise Exception("Failed to parse {}! Does it have correct json syntax?".format(source_file))
 
+    # cmip6 has sub_experiment_id while cmip7 does not
+    # so if not found, create it and add 'none' to allow cccma machinery to proceed
+    if not 'sub_experiment_id' in CV_dict['CV']:
+        CV_dict['CV']['sub_experiment_id'] = {}
+        CV_dict['CV']['sub_experiment_id']['none'] = 'none'
+
     # loop over all the entries and add them to the CV
     for entry in user_entries:
         # add entry to CV and write new file
