@@ -258,9 +258,15 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         dr.vardata = dr.vardata.drop_sel(basin=basins_to_remove)
     if 'oline' in cmor_dims:
         line_names = [ str(name) for name in coord_tab['axis_entry']['oline']['requested'] ]
+        # check that requested line length matches the dataset
+        if not len(line_names) == len(dr.vardata.line):
+            raise Exception(f'Requested number of "oline" entries ({len(line_names)} entries) does not match the "line" dimension for {cccvar} ({len(dr.vardata.line)} entries)')
         axes.append(cmor.axis(table_entry='oline', coord_vals = line_names, units = ""))
     if 'siline' in cmor_dims:
         line_names = [ str(name) for name in coord_tab['axis_entry']['siline']['requested'] ]
+        # check that requested line length matches the dataset
+        if not len(line_names) == len(dr.vardata.line_ice):
+            raise Exception(f'Requested number of "siline" entries ({len(line_names)} entries) does not match the "line" dimension for {cccvar} ({len(dr.vardata.line)} entries)')
         axes.append(cmor.axis(table_entry='siline', coord_vals = line_names, units = ""))
         
     if ccccomment == "None": ccccomment = None # needed incase a null comment was cast to a string
@@ -319,7 +325,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         for i in range(dr.ntime):
             vardat = dr.vardata[cccvar][i,...].values
             blist=[time_bounds[i,0], time_bounds[i,1]]
-            cmor.write(varid, vardat, 1, time_vals=dr.shifted_time[i], time_bnds=blist)
+            cmor.write(varid, vardat, ntimes_passed=1, time_vals=dr.shifted_time[i], time_bnds=blist)
     else:
         cmor.write(varid, dr.vardata[cccvar].values)
 
