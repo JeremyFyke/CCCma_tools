@@ -15,7 +15,6 @@ class nmor_var( object ):
         has_y       (bool)   : True if the variable has a latitudinal extent
         has_z       (bool)   : True if the variable has a depth extent
         has_t       (bool)   : True if the variable has a time extent
-        is_bgc      (bool)   : True if it's an ocean bgc variable (found in btrc or diad file)
         cccvar      (str)    : Name of the variable as it comes out of a CCCma model
         depth_var   (str)    : Name of the depth variable
         field_type  (str)    : The general calss of variable (2d, 3d, basin, strait, timeseries, etc)
@@ -30,7 +29,6 @@ class nmor_var( object ):
     has_y = False
     has_z = False
     has_t = False
-    is_bgc = False
 
     depth_var   = ''
     field_type  = ''
@@ -56,7 +54,7 @@ class nmor_var( object ):
         self.set_variable_coords(cmor_dims)
 
     def __repr__(self):
-        print("has_x: {} has_y: {} has_z: {} has_t: {} is_bgc: {}".format(self.has_x, self.has_y, self.has_z, self.has_t, self.is_bgc))
+        print("has_x: {} has_y: {} has_z: {} has_t: {}".format(self.has_x, self.has_y, self.has_z, self.has_t))
         print("depth_var: {} field_type: {} filename: {} hor_stagger: {} ver_stagger: {}".format(self.depth_var, self.field_type, self.filename, self.hor_stagger, self.ver_stagger))
         print(self.vardata)
 
@@ -137,8 +135,7 @@ class nmor_var( object ):
         stagger = dict.fromkeys( ['filename','depthname','longname'], None )
         ## First see if we can deduce the grid from the filename
         # Define the filenames corresponding to the t, u, and v points
-        t_grid_names = ['grid_t', 'grid_w']
-        tbgc_grid_names = ['ptrc_t','btrc_t', 'diad_t'] # include both ptrc and btrc for consistency across branches (ptrc are for CanESM5.1/NEMO3.4 and btrc are for CanESM6/NEMO4.2)
+        t_grid_names = ['grid_t', 'grid_w', 'ptrc_t', 'diad_t']
         u_grid_names = ['grid_u']
         v_grid_names = ['grid_v']
         f_grid_names = ['grid_f']
@@ -147,11 +144,6 @@ class nmor_var( object ):
         for file_id in t_grid_names:
             if file_id in self.filename:
                 stagger['filename'] = 't'
-                break
-        for file_id in tbgc_grid_names: 
-            if file_id in self.filename: 
-                stagger['filename'] = 't'
-                self.is_bgc = True
                 break
         for file_id in u_grid_names:
             if file_id in self.filename:
@@ -236,20 +228,16 @@ class nmor_var( object ):
             return np.where( self == 0., misval, self )
         # This inherently assumes that 2d fields should have the same mask as the surface
         elif self.field_type == '2d':
-            if   self.hor_stagger == 't' and not self.is_bgc:
+            if   self.hor_stagger == 't':
                 mask = nemo_grid['tmask'][0,0,...]
-            elif self.hor_stagger == 't' and self.is_bgc: # Adding bgc tmask to mask out Caspian Sea
-                mask = nemo_grid['tmask_bgc_closea'][0,0,...]
             elif self.hor_stagger == 'u':
                 mask = nemo_grid['umask'][0,0,...]
             elif self.hor_stagger == 'v':
                 mask = nemo_grid['vmask'][0,0,...]
         elif self.field_type == '3d':
             nz = len(self.vardata[self.depth_var])
-            if   self.hor_stagger == 't' and self.is_bgc == 0:
+            if   self.hor_stagger == 't':
                 mask = nemo_grid['tmask'][0,:nz,...]
-            elif self.hor_stagger == 't' and self.is_bgc == 1: # Adding bgc tmask to mask out Caspian Sea
-                mask = nemo_grid['tmask_bgc_closea'][0,:nz,...] 
             elif self.hor_stagger == 'u':
                 mask = nemo_grid['umask'][0,:nz,...]
             elif self.hor_stagger == 'v':
