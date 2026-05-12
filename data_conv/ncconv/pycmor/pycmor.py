@@ -92,7 +92,7 @@ parser.add_argument("-L", "--cmorvarlogs",
                         dest='use_cmorvar_logs', action='store_true', default=False)
 parser.add_argument("-o", "--outpath", type=str, default='output',
                         help="Output dir for CMORized netcdf files (if given, overrides 'outpath' in cccma_user_input.json)")
-parser.add_argument('--deflatelevel', type=int, default=1, help="deflatelevel for CMORized netCDF files.")
+parser.add_argument('--deflatelevel', type=int, default=0, help="deflatelevel for CMORized netCDF files.")
 parser.add_argument('--no_exclusions', action='store_true', default=False,
                         help=('make pycmor ignore ALL exclusion flags for this conversion, attempting to convert all the data it can.'+
                               ' This is useful when wanting to test full conversion capabilities.'))
