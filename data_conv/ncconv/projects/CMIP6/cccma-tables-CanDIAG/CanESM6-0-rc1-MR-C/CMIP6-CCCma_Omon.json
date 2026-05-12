@@ -1067,7 +1067,7 @@
     "CCCma TS var name": " evs ",
     "CCCma diag file": "1m_grid_t",
     "CCCma units": "kg m-2 s-1 ",
-    "CCCma optional deck": " mltbym1",
+    "CCCma optional deck": null,
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY (key_coupled + conservative method), DY. 2. Post-processing: change sign.",
     "CCCma NetCDF comment": "CanNEMO employs a virtual salt flux, but water flux is used in the free surface formulation, and hence useful to report.",
     "CCCma target vertical grid": null,

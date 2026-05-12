@@ -106,7 +106,7 @@
     "cell_measures": "area: areacello",
     "CCCma TS var name": " evs ",
     "CCCma diag file": "1m_grid_t",
-    "CCCma optional deck": " mltbym1",
+    "CCCma optional deck": null,
     "CCCma units": "kg m-2 s-1 ",
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
