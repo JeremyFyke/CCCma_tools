@@ -377,7 +377,7 @@
     "cell_measures": "area: areacella"
   },
   "cVeg_tavg-u-hxy-ng": {
-    "CCCma TS var name": "cVeg",
+    "CCCma TS var name": "cVegGrass",
     "CCCma diag file": "mon",
     "CMIP7 Compound Name": "land.cVeg.tavg-u-hxy-ng.mon.GLB",
     "CMIP6 Compound Name": "Emon.cVegGrass",
@@ -403,7 +403,7 @@
     "cell_measures": "area: areacella"
   },
   "cVeg_tavg-u-hxy-tree": {
-    "CCCma TS var name": "cVeg",
+    "CCCma TS var name": "cVegTree",
     "CCCma diag file": "mon",
     "CMIP7 Compound Name": "land.cVeg.tavg-u-hxy-tree.mon.GLB",
     "CMIP6 Compound Name": "Emon.cVegTree",
@@ -426,7 +426,8 @@
     "standard_name": "vegetation_area_fraction",
     "units": "%",
     "dimensions": "longitude latitude time",
-    "cell_measures": "area: areacella"
+    "cell_measures": "area: areacella",
+    "CCCma comment": "this is the same as vegFrac"
   },
   "cropFracC3_tavg-u-hxy-u": {
     "CCCma TS var name": "cropFracC3",
@@ -517,7 +518,8 @@
     "standard_name": "surface_upward_mass_flux_of_carbon_dioxide_expressed_as_carbon_due_to_anthropogenic_land_use_or_land_cover_change_excluding_forestry_and_agricultural_products",
     "units": "kg m-2 s-1",
     "dimensions": "longitude latitude time",
-    "cell_measures": "area: areacella"
+    "cell_measures": "area: areacella",
+    "CCCma comment": "this is the same as fDeforestToAtmos, anthropogenic wildfire can't be broken out in CLASSIC"
   },
   "fBNF_tavg-u-hxy-lnd": {
     "CCCma TS var name": "fBNF",
@@ -1326,7 +1328,7 @@
     "cell_measures": "area: areacella"
   },
   "mrsol_tavg-d10cm-hxy-lnd": {
-    "CCCma TS var name": "mrsol",
+    "CCCma TS var name": "mrsos",
     "CCCma diag file": "mon",
     "CMIP7 Compound Name": "land.mrsol.tavg-d10cm-hxy-lnd.mon.GLB",
     "CMIP6 Compound Name": "Lmon.mrsos",
@@ -2288,7 +2290,7 @@
     "cell_measures": "area: areacella"
   },
   "vegHeight_tavg-u-hxy-ng": {
-    "CCCma TS var name": "vegHeight",
+    "CCCma TS var name": "vegHeightGrass",
     "CCCma diag file": "mon",
     "CMIP7 Compound Name": "land.vegHeight.tavg-u-hxy-ng.mon.GLB",
     "CMIP6 Compound Name": "Emon.vegHeightGrass",
@@ -2301,7 +2303,7 @@
     "cell_measures": "area: areacella"
   },
   "vegHeight_tavg-u-hxy-shb": {
-    "CCCma TS var name": "vegHeight",
+    "CCCma TS var name": "vegHeightShrub",
     "CCCma diag file": "mon",
     "CMIP7 Compound Name": "land.vegHeight.tavg-u-hxy-shb.mon.GLB",
     "CMIP6 Compound Name": "Emon.vegHeightShrub",
@@ -2314,7 +2316,7 @@
     "cell_measures": "area: areacella"
   },
   "vegHeight_tavg-u-hxy-tree": {
-    "CCCma TS var name": "vegHeight",
+    "CCCma TS var name": "vegHeightTree",
     "CCCma diag file": "mon",
     "CMIP7 Compound Name": "land.vegHeight.tavg-u-hxy-tree.mon.GLB",
     "CMIP6 Compound Name": "Emon.vegHeightTree",

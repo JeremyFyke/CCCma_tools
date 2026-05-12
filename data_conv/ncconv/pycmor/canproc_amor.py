@@ -154,6 +154,17 @@ def define_axes(data, bounds, dimension_str: str, user_input: dict) -> tuple[lis
         axes.append(ilon)
         axis_dict['lon'] = ilon
 
+    # ---- Vegetation or Land Cover type----------------------------------------
+    if "vegtype" in data.dims:
+        vtype_table_entry = find_dim("vegtype")
+        iveg = cmor.axis(
+            table_entry=vtype_table_entry,
+            units="",
+            coord_vals=data["vegtype"].values,
+         )
+        axes.append(iveg)
+        axis_dict['vegtype'] = iveg
+
     return axes, axis_dict, zfactor_axes
 
 
