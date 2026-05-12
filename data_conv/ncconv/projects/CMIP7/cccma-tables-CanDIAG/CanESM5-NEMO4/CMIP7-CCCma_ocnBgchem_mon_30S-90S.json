@@ -182,12 +182,12 @@
     "cell_measures": "area: areacello",
     "CCCma TS var name": "dissicos",
     "CCCma diag file": "1m_btrc_t",
-    "CCCma optional deck": "deptht_l1_mltby1em3",
+    "CCCma optional deck": "",
     "CCCma units": "mmol m-3",
     "CCCma hist file": "1m_btrc_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "L1*1e-3"
+    "CCCma comment": ""
   },
   "dmso_tavg-d0m-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.dmso.tavg-d0m-hxy-sea.mon.30S-90S",
@@ -410,12 +410,12 @@
     "cell_measures": "area: areacello",
     "CCCma TS var name": "intpoc",
     "CCCma diag file": "1m_btrc_t",
-    "CCCma optional deck": "vertical_integral_times12em6",
+    "CCCma optional deck": "",
     "CCCma units": "mmol m-3",
     "CCCma hist file": "1m_btrc_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "vertical integral"
+    "CCCma comment": ""
   },
   "intpp_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.intpp.tavg-u-hxy-sea.mon.30S-90S",
