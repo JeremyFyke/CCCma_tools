@@ -600,12 +600,12 @@
     "cell_measures": "area: areacello",
     "CCCma TS var name": "ph",
     "CCCma diag file": "1m_diad_t",
-    "CCCma optional deck": "deptht_l1",
+    "CCCma optional deck": "",
     "CCCma units": "1",
     "CCCma hist file": "1m_diad_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "L1"
+    "CCCma comment": ""
   },
   "phyc_tavg-d0m-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.phyc.tavg-d0m-hxy-sea.mon.30S-90S",
@@ -826,13 +826,13 @@
     "units": "mol m-3",
     "dimensions": "longitude latitude time depth0m",
     "cell_measures": "area: areacello",
-    "CCCma TS var name": "ZOO",
+    "CCCma TS var name": "zoocos",
     "CCCma diag file": "1m_btrc_t",
-    "CCCma optional deck": "deptht_l1_mltby0.006625",
+    "CCCma optional deck": "",
     "CCCma units": "mmolN m-3",
     "CCCma hist file": "1m_btrc_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "L1*0.006625"
+    "CCCma comment": ""
   }
 }
