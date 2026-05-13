@@ -2540,7 +2540,7 @@
     "CCCma diag file": "gp",
     "CCCma optional deck": "addthreemltby1.4",
     "CCCma units": "",
-    "CCCma hist file": gs,
+    "CCCma hist file": "gs",
     "CCCma hist var names": "WDLO WDDO WDSO",
     "CCCma hist var frequency": "",
     "CCCma comment": ""
