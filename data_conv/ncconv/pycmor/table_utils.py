@@ -230,7 +230,7 @@ def convert_table(
             ``sc_{runid}_{chunk}_mesh_mask.nc``.
         nemo_cfg_file : str **optional**
             The name of a saved nemo domain file to use. Defaults to
-            ``sc_{runid}_{chunk}_mesh_mask.nc``.
+            ``sc_{runid}_{chunk}_domain_cfg.nc``.
         use_cmorvar_logfile : bool **optional**
             if set to ``True``, stores individual ``CMOR`` logs in
             ``./cmor_logs/${cmor_table}/`` directory, else the ``CMOR`` output
@@ -300,10 +300,10 @@ def convert_table(
     if not nemo_mesh_mask_file:                                         # if the user didn't provide a nemo mesh mask file
         mask_pfx = 'sc_{runid}_{chunk}'.format(runid=runid,chunk=chunk)
         nemo_mesh_mask_file = "{}_mesh_mask.nc".format(mask_pfx)
-
+        
     if not nemo_cfg_file:                                         # if the user didn't provide a nemo domain file
-        cfg_pfx = 'mc_{runid}_{chunk}'.format(runid=runid,chunk=chunk)
-        nemo_cfg_file = nemo_mesh_mask_file
+        mask_pfx = 'sc_{runid}_{chunk}'.format(runid=runid,chunk=chunk)
+        nemo_cfg_file = "{}_domain_cfg.nc".format(mask_pfx)
 
     #-- define which tables should _only_ be converted if the given chunk contains N full calendar years (Jan-Dec)
     tables_requiring_full_calendar_years = [ "Oyr" ]
@@ -666,16 +666,14 @@ def convert_table(
                     exc_str = "Failed to access {}! Are you sure this file was saved?".format(nemo_mesh_mask_file)
                     exc_str += " If not, specify a known mask via the -m flag in the pycmor call!"
                     raise Exception(exc_str)
-        #-- access nemo domain cfg if its an ocean realm
-        if conv_realm == 'ocean': 
-            print("Using {} as the nemo cfg file!".format(nemo_cfg_file))
+      
             if not os.path.exists(nemo_cfg_file):
                 result = access_file(nemo_cfg_file, pycmor_logfile)
                 if result == 1:
                     exc_str = "Failed to access {}! Are you sure this file was saved?".format(nemo_cfg_file)
-                    exc_str += " If not, specify a known mask via the --nemo_cfg_file flag in the pycmor call!"
+                    exc_str += " If not, specify a known domain/coordinates file via the --nemo_cfg_file flag in the pycmor call!"
                     raise Exception(exc_str)
-
+            
         # -- initiate CMOR log file
         if use_cmorvar_logfile:
             # define variable specific log file
@@ -760,11 +758,20 @@ def convert_table(
             nemo_grid = nmor.strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False,
                                       xidx = [], 
                                       yidx = [])
-            # open the nemo_mesh_mask file (accessed about and potentially used by optional decks)
+            #nemo_grid = nmor.strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False,
+             #                         xidx = [0,nemo_grid.dims['x']-1], 
+              #                        yidx = [nemo_grid.dims['y']-1])
+
+            # Land tiles are sometimes removed from mesh_mask, so we need the domain_cfg file to fill
+            # in missing data. Unfortunately, there are still items that only appear in mesh_mask, 
+            # so we cannot use *only* domain_cfg. On v5.1_maint (NEMO3), we'll need to use coordinates.nc
             nemo_cfg = xr.open_dataset(nemo_cfg_file)
             nemo_cfg = nmor.strip_extra_row_cols(nemo_cfg, has_x = True, has_y = True, has_z = False,
                                       xidx = [], 
                                       yidx = [])
+            nmor.patch_nemo_grid(nemo_grid, nemo_cfg)
+            nemo_cfg.close()
+
             try:
                 # Read the dataset
                 vardata = xr.open_dataset(file4cmor, decode_times = False, mask_and_scale=False)
@@ -776,7 +783,6 @@ def convert_table(
                                                      file4cmor,
                                                      str(tsvars[0]), # first index hard coded to deal with how optional deck operations name the variable
                                                      nemo_grid,
-                                                     nemo_cfg,
                                                      row,
                                                      positive='down',
                                                      user_f=user_f,

@@ -20,7 +20,16 @@ import json
 import cftime
 import sys
 
-def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, nemo_cfg, rowvar,
+# This is the mapping from the DR basin names to NEMO's history file basin indices
+basin_mapping = { 
+        'global_ocean': 1,
+        'atlantic_arctic_ocean': 2, # does NEMO include arctic here?
+        'indian_pacific_ocean': 5,
+        'pacific': 3, # not used in DR
+        'indian': 4
+}
+
+def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
                  positive='down', user_f='cccma_user_input.json', cmor_logfile=None,
                  cmortables_dir='cmip6-cmor-tables/Tables', project=None,deflate=1):
     """Read a CCCma timeseries, define grids, and pass to CMOR
@@ -35,7 +44,6 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, nemo_cfg
           cccvar     (str)          : The CCCma variable name, as found in the cccts file.
           rowvar     (dict)         : Contains all the columns from the spreadsheet about this variable
           nemo_grid  (xr.dataset)   : Specifies the grid ("mesh_mask") file to use
-          nemo_cfg   (xr.dataset)   : Specifies the grid ("domain_cdf") file to use
           cmor_dims  (list)         : List all the CMOR specified dimensions
           positive   (str)          : 'up' or 'down' for fluxes
           user_f     (str)          : filename (or fullpath) of the user json file to be used by cmor
@@ -124,33 +132,38 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, nemo_cfg
 
         cmor.set_table(tables['grids'])
         # Ensure that longitude goes from 0-360
-        lon_coords = np.mod(nemo_cfg[lonvar].squeeze().values,360.)
+        lon_coords = np.mod(nemo_grid[lonvar].squeeze().values,360.)
         x = dr.vardata.x.values
         ilon = cmor.axis(table_entry= 'i_index',
                          units= '1', coord_vals=x)
-        lat_coords = nemo_cfg[latvar].squeeze().values
+        lat_coords = nemo_grid[latvar].squeeze().values
         y = dr.vardata.y.values
         ilat = cmor.axis(table_entry= 'j_index',
                          units= '1', coord_vals=y)
         # Data contains x & y dimensions and grid needs to be defined
-        lat_vertices, lon_vertices = dr.calc_vertices(nemo_cfg)
+        lat_vertices, lon_vertices = dr.calc_vertices(nemo_grid)
         lon_vertices = np.mod(lon_vertices,360)
         grid_id = cmor.grid([ilat, ilon], lat_coords, lon_coords, lat_vertices, lon_vertices)
         cmor.set_table(tables['cmortable'])
     elif dr.has_x: #1D
-        # Take the lon grid from the nemo_cfg file instead of the timeseries file
-        first_lon_bnds=2*nemo_cfg['glamt'].copy().squeeze()-nemo_cfg['glamf'].copy().squeeze()
+        # Take the lon grid from the nemo_grid file instead of the timeseries file
+        first_lon_bnds=2*nemo_grid['glamt'].copy().squeeze()-nemo_grid['glamf'].copy().squeeze()
         first_lon_bnds=np.mean(first_lon_bnds[0,:]) # neee a squeeze before using 0th indices (if time dimension used)
-        lon_bnds = np.append(first_lon_bnds,np.mean(nemo_cfg['glamf'].copy(),axis=1))
-        lon_id = cmor.axis(table_entry='longitude',units='degrees_east', coord_vals=np.mean(nemo_cfg['glamt'][:,0].squeeze().values,axis=0),
+        y_axis = nemo_grid['glamf'].get_axis_num('y')
+        lon_bnds = np.append(first_lon_bnds,np.mean(nemo_grid['glamf'].copy(),axis=y_axis))
+        y_axis = nemo_grid['glamt'].get_axis_num('y')
+        lon_id = cmor.axis(table_entry='longitude',units='degrees_east', coord_vals=np.mean(nemo_grid['glamt'].values,axis=y_axis).squeeze(),
                            cell_bounds = lon_bnds)
     elif dr.has_y: #1D
-        # Take the lat grid from the nemo_cfg file instead of the timeseries file
+        # Take the lat grid from the nemo_grid file instead of the timeseries file
         #lat_bnds = dr.calc_lat_bnds()
-        first_lat_bnds=2*nemo_cfg['gphit'].copy().squeeze()-nemo_cfg['gphif'].copy().squeeze()
+        first_lat_bnds=2*nemo_grid['gphit'].copy().squeeze()-nemo_grid['gphif'].copy().squeeze()
         first_lat_bnds=np.mean(first_lat_bnds[0,:]) # neee a squeeze before using 0th indices (if time dimension used)
-        lat_bnds = np.append(first_lat_bnds,np.mean(nemo_grid['gphif'].copy(),axis=1))
-        latgr_id = cmor.axis(table_entry='gridlatitude',units='degrees_north', coord_vals=np.mean(nemo_grid['gphit'].squeeze().values,axis=1),
+        x_axis = nemo_grid['gphif'].get_axis_num('x')
+        lat_bnds = np.append(first_lat_bnds,np.mean(nemo_grid['gphif'].copy(),axis=x_axis).squeeze())
+        x_axis = nemo_grid['gphit'].get_axis_num('x')
+        lat_cens = np.mean(nemo_grid['gphit'].values,axis=x_axis).squeeze()
+        latgr_id = cmor.axis(table_entry='gridlatitude',units='degrees_north', coord_vals=np.mean(nemo_grid['gphit'].values,axis=x_axis).squeeze(),
                            cell_bounds = lat_bnds)
 
     # Time axis
@@ -165,16 +178,16 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, nemo_cfg
         # Note here that the bottom level of all files is identically 0.
         depth_coords = dr.vardata[dr.depth_var].values # depths
         # use gdep?_0 only if this is 1D (NEMO 3.4 => 1D ; NEMO4 => 3D )
-        if nemo_cfg['gdepw_0'].data.ndim==2:
+        if nemo_grid['gdepw_0'].data.ndim==2:
             depth_suffix='_0'
         else:
             depth_suffix='_1d'
 
         # For a t-grid, the cell bounds are top and bottom interface (w-points)
         if   dr.ver_stagger == 'w':
-            cell_bounds = np.append(0.,nemo_cfg['gdept'+depth_suffix][0,:-1].copy())
+            cell_bounds = np.append(0.,nemo_grid['gdept'+depth_suffix][0,:-1].copy())
         elif dr.ver_stagger == 't':
-            cell_bounds = np.append(0.,nemo_cfg['gdepw'+depth_suffix][0,1:].copy())
+            cell_bounds = np.append(0.,nemo_grid['gdepw'+depth_suffix][0,1:].copy())
         idep = cmor.axis(table_entry='depth_coord',
                          units='m', coord_vals=depth_coords,
                          cell_bounds=cell_bounds)
@@ -224,11 +237,20 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, nemo_cfg
     # Deal with some special cases
     if 'basin' in cmor_dims:
         basin_names = [ str(name) for name in coord_tab['axis_entry']['basin']['requested'] ]
+        # if {}_coordinates.json file does not have basin:requested defined, raise an error
+        if not basin_names:
+            raise Exception(f'{project}_coordinate.json must have "requested" values defined for axis "basin"')
         basin_id = cmor.axis(table_entry='basin', coord_vals = basin_names, units ="")
         axes.append(basin_id)
         if dr.has_z:
             axes.append(idep)
         axes.append(latgr_id)
+        # we need to redefine the dr object, without the undesired basins
+        basins_to_remove = []
+        for basin_mapping_name in basin_mapping.keys():
+            if not basin_mapping_name in basin_names:
+                basins_to_remove.append(basin_mapping[basin_mapping_name])
+        dr.vardata = dr.vardata.drop_sel(basin=basins_to_remove)
     if 'oline' in cmor_dims:
         line_names = [ str(name) for name in coord_tab['axis_entry']['oline']['requested'] ]
         axes.append(cmor.axis(table_entry='oline', coord_vals = line_names, units = ""))
@@ -298,6 +320,23 @@ def strip_extra_row_cols( data, has_x, has_y, has_z, xvar = 'x', yvar = 'y', zva
 
 
     return data.isel(**retain_idx).copy()
+
+def patch_nemo_grid(grid, domain):
+    """
+    Patch fields in grid object using domain object, where grid is an xarray.Dataset from
+    the mesh_mask.nc file and domain is an xarray.Dataset from the domain_cfg.nc or 
+    coordinates.nc file. This is necessary because in some NEMO runs, the land tiles are
+    eliminated from the mesh_mask.nc file, but mesh_mask also contains important info not
+    contained in domain_cfg.nc
+    """
+
+    grid_names = [ 't', 'f', 'u', 'v' ]
+    fields_to_update = [ 'glam', 'gphi' ]
+
+    for field in fields_to_update:
+        for grid_name in grid_names:
+            field_name = field + grid_name
+            grid.update({ field_name: domain[field_name].squeeze() })
 
 def check_time_bounds( tabname, time, time_bnds, units, calendar ):
     """
