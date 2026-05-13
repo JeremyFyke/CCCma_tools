@@ -228,8 +228,8 @@ def convert_table(
             Region of CMOR variables.
             Needs to be supplied if CMOR tables don't specify region (CMIP7).
         nemo_mesh_mask_file : str **optional**
-            The name of a saved nemo mesh mask file to use. If provided, the file
-            will be used to patch gaps in the mesh mask. 
+            The name of a saved nemo mesh mask file to use. Defaults to
+            ``sc_{runid}_{chunk}_mesh_mask.nc``.
         nemo_cfg_file : str **optional**
             The name of a saved nemo domain file to use. If provided, the file
             will be used to patch gaps in the mesh mask. 
