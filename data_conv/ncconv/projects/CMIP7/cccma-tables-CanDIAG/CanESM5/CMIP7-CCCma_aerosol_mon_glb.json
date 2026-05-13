@@ -2595,7 +2595,7 @@
     "cell_measures": "area: areacella",
     "CCCma TS var name": "WDLS WDDS WDSS",
     "CCCma diag file": "gp",
-    "CCCma optional deck": "",
+    "CCCma optional deck": "addthree",
     "CCCma units": "",
     "CCCma hist file": "gs",
     "CCCma hist var names": "WDLS WDDS WDSS",
