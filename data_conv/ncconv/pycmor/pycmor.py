@@ -57,9 +57,9 @@ parser.add_argument("-p", "--project",  type=str,
                         help="Project name (used to identify json tables containing conversion info for the project and model version)")
 parser.add_argument('--usertable', type=str,
                         help="Name of the user table file.")
-parser.add_argument("--exptable", type=str, default='cmip6_experiments/cmip6_experiment.txt',
+parser.add_argument("--exptable", type=str, default='experiments_table/experiments.txt',
                         help="path to experiment table, which identifies the model run using metadata defined by the project \
-                            (e.g. source_id, experiment_id); defaults to cmip6_experiments/cmip6_experiment.txt")
+                            (e.g. source_id, experiment_id); defaults to experiments_table/experiments.txt")
 parser.add_argument("-t", "--cccmatables",  type=str,
                         help="A whitespace separated list of the CCCma table(s) to process (e.g. Omon). \
                               Note that specification of CCCma tables has replaced CMOR tables in pycmor. \

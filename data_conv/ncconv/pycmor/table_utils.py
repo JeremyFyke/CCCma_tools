@@ -186,9 +186,9 @@ def convert_table(
         no_exclusions=False,
         default_version='version',
         new_version='updated_version',
-        retracted_basefile='cmip6_experiments/retracted_vars.json',
+        retracted_basefile='experiments_table/retracted_vars.json',
         retracted_addfiles=None,
-        exptable='cmip6_experiments/cmip6_experiment.txt',
+        exptable='experiments_table/experiments.txt',
         usertable=None,
         deflate=1,
         diagnostics="CanDIAG",
@@ -260,13 +260,13 @@ def convert_table(
         retracted_basefile : str **optional**
             the main file that is queried to ascertain if said variable was 
             retracted and needs an updated "version string".
-            Defaults to ``'cmip6_experiments/retracted_vars.json'``.
+            Defaults to ``'experiments_table/retracted_vars.json'``.
         retracted_addfiles : list of str **optional**
             a list of ESGF logfiles that can also be queried for additional
             retraction information. Defaults to ``None``.
         exptable : str **optional**
             text file containing experiment information. Defaults to
-            ``'cmip6_experiments/cmip6_experiment.txt'``.
+            ``'experiments_table/experiments.txt'``.
     """
     #=================
     # General Preamble
@@ -286,6 +286,13 @@ def convert_table(
     cmorlogtab_dir      = os.path.join(cmorlog_dir,runid,log_suffix)    # runid/table specific cmor logs
     complogtab_dir      = os.path.join(complog_dir,runid,log_suffix)    # runid/table specific compliacne logs
     default_source_id   = 'CanESM5'                                     # default source id -> could maybe be a function arg
+    
+    #-- setup files that will be used to list outputs by realm
+    successful_output_log_dir = 'successful_outputs_by_realm'
+    if not os.path.exists(successful_output_log_dir):
+        mkclean_dir(successful_output_log_dir)
+    successful_output_logfile = os.path.join(successful_output_log_dir, cmor_table)
+    
     if not nemo_mesh_mask_file:                                         # if the user didn't provide a nemo mesh mask file
         mask_pfx = 'sc_{runid}_{chunk}'.format(runid=runid,chunk=chunk)
         nemo_mesh_mask_file = "{}_mesh_mask.nc".format(mask_pfx)
@@ -646,6 +653,7 @@ def convert_table(
             print("Using {} as the nemo mask file!".format(nemo_mesh_mask_file))
             if not os.path.exists(nemo_mesh_mask_file):
                 result = access_file(nemo_mesh_mask_file, pycmor_logfile)
+
                 if result == 1:
                     exc_str = "Failed to access {}! Are you sure this file was saved?".format(nemo_mesh_mask_file)
                     exc_str += " If not, specify a known mask via the -m flag in the pycmor call!"
@@ -734,16 +742,21 @@ def convert_table(
             nemo_grid = xr.open_dataset(nemo_mesh_mask_file)
             # Here we don't strip out the last z level because it is necessary to calculate the correct cell bound
             # for the depth cordinate
+            # CanESM6.0 and 5.3(?) don't need to have x and y rows stripped, use this:
+            # nemo_grid = nmor.strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False,
+            #                           xidx = [], 
+            #                           yidx = [])
+            # CanESM5.1 needs to have x and y stripped, use this:
             nemo_grid = nmor.strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False,
-                                      xidx = [], 
-                                      yidx = [])
-            #nemo_grid = nmor.strip_extra_row_cols(nemo_grid, has_x = True, has_y = True, has_z = False,
-             #                         xidx = [0,nemo_grid.dims['x']-1], 
-              #                        yidx = [nemo_grid.dims['y']-1])
+                                     xidx = [0,nemo_grid.dims['x']-1], 
+                                     yidx = [nemo_grid.dims['y']-1])
+            #TODO: adapt the above to work with different versions of CanESM
+            # We could branch on the source_id (which requires some hardcoding)
+            # or devise a way to configure whether x and y need to be stripped in tables
 
             try:
                 # Read the dataset
-                vardata = xr.open_dataset(file4cmor, decode_times = False)
+                vardata = xr.open_dataset(file4cmor, decode_times = False, mask_and_scale = False)
 
                 # call nemo_to_cmor with args from the variable table
                 successful_conv = nmor.nemo_to_cmor('{}_{}.json'.format(project,cmor_table),
@@ -943,6 +956,12 @@ def convert_table(
             conv_files[-1]['file'] = cmor_out_fl
 
             print(f'Wrote CMORized output file: {os.path.normpath(cmor_final_filename)}\n')
+
+            # save the filename and path to the file list by realm
+            proj_index = cmor_final_filename.find(project) # remove dirs in front of project dir (these won't be copied by ncconv)
+            final_filename_relative_path = os.path.normpath(cmor_final_filename[proj_index:])
+            with open(successful_output_logfile, "a") as success_file:
+                success_file.write(final_filename_relative_path + '\n')
 
             if test_compliance:
                 # test compliance on outputted file
@@ -1235,7 +1254,6 @@ def access_file(fn, logfile=None, out_path=Path.cwd()):
     """
     print("trying to access {}".format(fn))
     subprocess.call(['access', fn, fn], cwd=out_path)
-
     if not Path(out_path, fn).exists():
     # verify the output file was created
         if logfile:
@@ -1356,7 +1374,7 @@ def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_templat
 
     return user_f_output, err_log
 
-def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exptable='cmip6_experiments/cmip6_experiment.txt',
+def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exptable='experiments_table/experiments.txt',
                     source_id_f=None, production=False):
     """
         Take in an existing user table and replace values with information defined in experiment table
@@ -1466,10 +1484,7 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
             parent_expID    = expdict[parent_runid]['Experiment ID']
             parent_actvID   = expdict[parent_runid]['Activity ID']
             parent_varlbl   = expdict[parent_runid]['Variant Label']
-            updated_user_tab['parent_source_id']     = parent_srcID
-            updated_user_tab['parent_experiment_id'] = parent_expID
-            updated_user_tab['parent_activity_id']   = parent_actvID
-            updated_user_tab['parent_variant_label'] = parent_varlbl
+            exptbl_brncht_prnt = runid_dat['Branch Time in Parent']
         except KeyError:
             if production:
                 exp_text  = "Could not find the parent runid ---> {} <--- ".format(parent_runid)
@@ -1480,10 +1495,28 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
             err_log += "Parent runid {} not found in {}\n".format(parent_runid,exptable)
             err_log += "Failed to set 'parent_experiment_id' and 'parent_variant_label' in user table\n"
             err_log += "*********************************\n\n"
+            print(err_log)
+            # put current runid info as placeholders
+            parent_srcID    = expdict[runid]['Source ID']
+            parent_expID    = expdict[runid]['Experiment ID']
+            parent_actvID   = expdict[runid]['Activity ID']
+            parent_varlbl   = expdict[runid]['Variant Label']
+            exptbl_brncht_prnt = runid_dat['Branch Time in Parent']
+    else: # case when parent_runid == 'none'
+        parent_runid    = "no parent"
+        parent_srcID    = expdict[runid]['Source ID']
+        parent_expID    = "no parent"
+        parent_actvID   = "no parent"
+        parent_varlbl   = expdict[runid]['Variant Label']
+        exptbl_brncht_prnt = "0001:01:01:00"
+
+    updated_user_tab['parent_source_id']     = parent_srcID
+    updated_user_tab['parent_experiment_id'] = parent_expID
+    updated_user_tab['parent_activity_id']   = parent_actvID
+    updated_user_tab['parent_variant_label'] = parent_varlbl
 
     # set branch time information
     #   -- get experiment table info
-    exptbl_brncht_prnt = runid_dat['Branch Time in Parent']
     exptbl_brncht_chld = runid_dat['Branch Time in Child']
 
     #   -- convert to floats (consistent units/calendar in static user table)
@@ -1668,8 +1701,8 @@ def get_model_hash(runid, source_location=None, run_user=None, events_database=N
         run_user = getpass.getuser() 
     if source_location is None:
         # need to avoid the deprecated "standard" environment
-        if ("CCRNSRC" in os.environ) and (not os.environ['CCRNSRC'] == "/home/scrd101"):
-            source_location = os.path.join(os.getenv('CCRNSRC'),'CanESM') 
+        if ("WRK_DIR" in os.environ):
+            source_location = os.path.join(os.getenv('WRK_DIR'),'src/')
         else:
             source_location = _source_location_template.format(runid=runid, user=run_user)
     if events_database is None:

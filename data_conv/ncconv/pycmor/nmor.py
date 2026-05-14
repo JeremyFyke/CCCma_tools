@@ -95,10 +95,15 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     # Load the variable into the 'nmor_var' class which contains the xarray dataset and additional
     # grid information
     dr = nmor_var(vardata, cccts, cccvar, cmor_dims)
+    # CanESM6.0 and 5.3(?) already have extra rows in x and y stripped. Use this:
+    # dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var, 
+    #                                   xidx = [], yidx = [], zidx = [-1])
+    # CanESM5.1: we need to do the stripping here for x and y, use this:
     dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var, 
-                                      xidx = [], yidx = [], zidx = [-1])
-    #dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var, 
-                                      #xidx = [0,-1], yidx = [-1], zidx = [-1])
+                                      xidx = [0,-1], yidx = [-1], zidx = [-1])
+    #TODO: adapt the above to work with different versions of CanESM
+    # We could branch on the source_id (which requires some hardcoding)
+    # or devise a way to configure whether x and y need to be stripped in tables
     
     # Apply missing values to masked out cells
     dr.apply_mask(nemo_grid, misval)
@@ -148,7 +153,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         first_lat_bnds=2*nemo_grid['gphit'].copy().squeeze()-nemo_grid['gphif'].copy().squeeze()
         first_lat_bnds=np.mean(first_lat_bnds[0,:]) # neee a squeeze before using 0th indices (if time dimension used)
         lat_bnds = np.append(first_lat_bnds,np.mean(nemo_grid['gphif'].copy(),axis=1))
-        latgr_id = cmor.axis(table_entry='latitude',units='degrees_north', coord_vals=np.mean(nemo_grid['gphit'].squeeze().values,axis=1),
+        latgr_id = cmor.axis(table_entry='gridlatitude',units='degrees_north', coord_vals=np.mean(nemo_grid['gphit'].squeeze().values,axis=1),
                            cell_bounds = lat_bnds)
 
     # Time axis
@@ -185,6 +190,34 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         cell_bounds = np.append(0.,hi_max[:jpl].copy())
         axes.append(cmor.axis(table_entry='iceband', coord_vals = hi_mean[:jpl], units = "m",
                          cell_bounds=cell_bounds))
+
+    if 'oplayer4' in cmor_dims:
+        #Hardcoding oplayer4 for now for simplicity. 
+        #Consider if other types of ocean axes can be treated the same way and generalize if so
+        #First, get the layer values and bounds from the coordinates table:
+        layer_vals = [ float(val) for val in coord_tab['axis_entry']['oplayer4']['requested'] ]
+        layer_bnds = [ float(val) for val in coord_tab['axis_entry']['oplayer4']['requested_bounds'] ]
+        #The requested bounds has to twice the length or length + 1 of requested values
+        if len(layer_bnds) == 2*len(layer_vals):
+            #Reshape layer_bnds as a 2-D list
+            bnds_tmp = []
+            for i in range(len(layer_vals)):
+                bnds_tmp.append( [layer_bnds[2*i], layer_bnds[2*i+1]] )
+            layer_bnds = bnds_tmp
+        elif len(layer_bnds) == len(layer_vals) + 1:
+            #1-D list is fine in this case
+            pass
+        else:
+            raise Exception('"requested_bounds" for "oplayer4" do not have the correct size for "requested" values. "requested_bounds" must either be: 1) twice the length of "requested", or 2) 1 entry longer than "requested" (if data is contiguous)')
+        #check that the values of the incoming data match the coordinate table definition
+        incoming_dtype = dr.vardata[cccvar]['oplayer4'].values.dtype  #make sure that we match the data type for the comparison
+        comp_to_coord_table = dr.vardata[cccvar]['oplayer4'].values == np.array(layer_vals, dtype=incoming_dtype)
+        if not comp_to_coord_table.all():
+            raise Exception(f'Values for oplayer4 axis ({dr.vardata[cccvar]["oplayer4"].values}) do not match requested values of ({layer_vals})')
+        #Finally, get the units:
+        layer_units = coord_tab['axis_entry']['oplayer4']['units'] 
+        axes.append(cmor.axis(table_entry='oplayer4', coord_vals = layer_vals, units = layer_units,
+                                cell_bounds=layer_bnds))
 
     if   dr.field_type == '3d':
         axes.extend((idep, grid_id))

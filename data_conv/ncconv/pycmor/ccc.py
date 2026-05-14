@@ -171,10 +171,10 @@ def variables(records, arrays=True):
         if ibuf['NAME'] != v['name']:
             # if name doesn't match previous record's name, start new variable
             v = {'name' : ibuf['NAME'], 'records' : [],
-                 'nlat' : ibuf['ILAT'], 'nlon' : ibuf['ILG'], 'level,time' : []}
+                 'nlat' : ibuf['ILAT'], 'nlon' : ibuf['ILG'], 'level,time,hem' : []}
             lv.append(v)
         v['records'].append(rec)
-        v['level,time'].append( (ibuf['LEVEL'], ibuf['TIME']) )
+        v['level,time,hem'].append( (ibuf['LEVEL'], ibuf['TIME'], ibuf['KHEM']) )
         assert ibuf['ILAT'] == v['nlat']
         assert ibuf['ILG']  == v['nlon']
 
@@ -182,29 +182,39 @@ def variables(records, arrays=True):
         for v in lv:
             # replace list of records with a single array
             nlat, nlon = v['nlat'], v['nlon']
-            v['levels'] = chksme([t[0] for t in v['level,time']])
-            v['times'] = chksme([t[1] for t in v['level,time']])
-            nlev, ntim = len(v['levels']), len(v['times'])
+            v['levels_tmp'] = chksme([t[0] for t in v['level,time,hem']])
+            v['times']  = chksme([t[1] for t in v['level,time,hem']])
+            v['hems']   = chksme([t[2] for t in v['level,time,hem']])
+            nlev, ntim, nhem = len(v['levels_tmp']), len(v['times']), len(v['hems'])
             nrec = len(v['records'])
-            assert nlev*ntim == nrec
-            assert len(v['level,time']) == nrec
-            shp = (nlat, nlon, nlev, ntim)
+            assert nlev*ntim*nhem == nrec
+            assert len(v['level,time,hem']) == nrec
+            shp = (nlat, nlon, nlev*nhem, ntim)
             v['dims'] = ['latitude', 'longitude', 'level', 'time']
             #ad = np.zeros(shp, dtype=np.float32)
             ad = np.full(shp, np.nan, dtype=np.float32)
             ad.fill(np.nan)
             v['ibuf'] = {}
             for k, rec in enumerate(v['records']):
-                lev, tim = v['level,time'][k]
+                lev, tim, hem = v['level,time,hem'][k]
                 assert rec['ibuf']['TIME'] == tim
                 assert rec['ibuf']['LEVEL'] == lev
+                assert rec['ibuf']['KHEM'] == hem
                 assert rec['data'].shape == (nlat*nlon,)
                 rec['data'].shape = (nlat,nlon)
-                (m,t) = v['levels'].index(lev), v['times'].index(tim)
-                ad[:,:,m,t] = rec['data']
-                v['ibuf'][(m,t)] = rec['ibuf']
+                (m,k,t) = v['levels_tmp'].index(lev), v['hems'].index(hem), v['times'].index(tim)
+                ad[:,:,nlev*k + m,t] = rec['data']
+                v['ibuf'][(nlev*k + m,t)] = rec['ibuf']
             assert not np.any(np.isnan(ad))
-            for s in ['records', 'level,time']:
+            # stack the khem dimension into the levels dimension
+            # TODO: See if this can be refactored. This was probably
+            # a limitation of the old ccc reader, but it might be 
+            # possible here to keep the khem dimension separate and 
+            # not have to later restructure the levels dim in amor.
+            v['levels'] = []
+            for ii in v['hems']:
+                v['levels'] += v['levels_tmp']
+            for s in ['records', 'level,time,hem', 'levels_tmp', 'hems']:
                 v.pop(s)
             v['data'] = ad
             for s in ['levels', 'times']:
