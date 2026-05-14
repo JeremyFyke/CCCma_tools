@@ -166,6 +166,56 @@ function set_model_variant_settings() {
   esac
 }
 
+function config_agcm_modl_dat(){
+    # make the modifications - everything beyond the above set vars should
+    #   come in through the config file (canesm.cfg)
+
+    # source canesm-shell-params.sh to aceess run start time info
+    source $WRK_DIR/config/canesm-shell-params.sh
+
+    # Redefine cf_sites, relax, and parallel_io settings as logicals
+    if [[ "${cf_sites}" == "on" ]]; then
+        cf_sites=.true.
+    else
+        cf_sites=.false.
+    fi
+    if [[ "${parallel_io}" == "on" ]]; then
+        parallel_io=.true.
+    else
+        parallel_io=.false.
+    fi
+    if [[ "${relax}" == "on" ]]; then
+        relax=.true.
+    else
+        relax=.false.
+    fi
+    if [[ "${agcm32bit}" == "on" ]]; then
+        use_canam_32bit=.true.
+    else
+        use_canam_32bit=.false.
+    fi
+
+    mod_nl modl.dat ilev            \
+                    levs            \
+                    levs1           \
+                    lmt             \
+                    lon             \
+                    iyear           \
+                    nnode_a         \
+                    delt            \
+                    ksteps          \
+                    agcm_river_routing \
+                    biogeochem         \
+                    cf_sites           \
+                    dynrhs             \
+                    isavdts            \
+                    myrssti            \
+                    parallel_io        \
+                    relax              \
+                    timers             \
+                    use_canam_32bit    \
+                    rcm >> ${mod_nl_log_file} 2>&1
+}
 
 function config_agcm_canam_settings(){
     local _canam_nl_file
@@ -244,7 +294,8 @@ function config_agcm_canam_settings(){
 
 # Set the runtime model options for changed settings in the verified runmodes
     gas_chem=$gaschem
-    mod_nl $_canam_nl_file use_gem         \
+    prognostic_ch4=$with_prognostic_ch4
+    mod_nl $_canam_nl_file use_gem        \
                           with_solvar     \
                           gas_chem        \
                           prognostic_ch4  \
@@ -257,7 +308,7 @@ function config_agcm_canam_settings(){
                           pla             \
                           pam             \
                           pp_solar_const  \
-			  pp_rdm_num_pert \
+                          pp_rdm_num_pert \
                           pp_moon_layer_CO2_fac \
                           pp_moon_layer_N2O_fac \
                           pp_moon_layer_CH4_fac \
