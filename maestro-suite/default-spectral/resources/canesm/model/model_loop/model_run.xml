@@ -1,0 +1,20 @@
+<NODE_RESOURCES>
+  <!-- See follow links for info: 
+       - https://wiki.cmc.ec.gc.ca/wiki/Maestro/sequencer#Batch_System_Resources
+       - https://portal.science.gc.ca/confluence/display/HPCSDOCS/ord_soumet+Usage
+   -->
+    <BATCH  
+        machine="${BACKEND}"
+        memory="2G"
+        queue="${BACKEND_DEFAULT_Q}"
+        mpi="1"
+        wallclock="120"
+        cpu="240"
+        soumet_args="-shell bash"
+        />
+
+  <!-- abort actions definition
+  <ABORT_ACTION name="rerun"/>
+  -->
+
+</NODE_RESOURCES>

@@ -4,4 +4,4 @@
 #~~~~~~~~~~~~~~~~~~~~
 # Archive file groups
 #~~~~~~~~~~~~~~~~~~~~
-source archive_run_files.sh
+source ${CANESM_SRC_ROOT}/CanDIAG/diag4/archive_run_files.sh

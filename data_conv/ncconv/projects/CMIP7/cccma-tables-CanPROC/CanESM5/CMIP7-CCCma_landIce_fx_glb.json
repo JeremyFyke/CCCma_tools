@@ -1,0 +1,41 @@
+{
+  "lithk_ti-u-hxy-u": {
+    "CCCma TS var name": "lithk",
+    "CCCma diag file": "fx",
+    "CMIP7 Compound Name": "landIce.lithk.ti-u-hxy-u.fx.GLB",
+    "CMIP6 Compound Name": "fx.lithk",
+    "long_name": "Ice sheet thickness",
+    "frequency": "fx",
+    "region": "glb",
+    "standard_name": "land_ice_thickness",
+    "units": "m",
+    "dimensions": "longitude latitude",
+    "cell_measures": "area: areacella"
+  },
+  "sftflf_ti-u-hxy-u": {
+    "CCCma TS var name": "sftflf",
+    "CCCma diag file": "fx",
+    "CMIP7 Compound Name": "landIce.sftflf.ti-u-hxy-u.fx.GLB",
+    "CMIP6 Compound Name": "Efx.sftflf",
+    "long_name": "Floating Ice Shelf Area Percentage",
+    "frequency": "fx",
+    "region": "glb",
+    "standard_name": "floating_ice_shelf_area_fraction",
+    "units": "%",
+    "dimensions": "longitude latitude",
+    "cell_measures": "area: areacella"
+  },
+  "sftgrf_ti-u-hxy-u": {
+    "CCCma TS var name": "sftgrf",
+    "CCCma diag file": "fx",
+    "CMIP7 Compound Name": "landIce.sftgrf.ti-u-hxy-u.fx.GLB",
+    "CMIP6 Compound Name": "Efx.sftgrf",
+    "long_name": "Grounded Ice Sheet Area Percentage",
+    "frequency": "fx",
+    "region": "glb",
+    "standard_name": "grounded_ice_sheet_area_fraction",
+    "units": "%",
+    "dimensions": "longitude latitude",
+    "cell_measures": "area: areacella"
+  }
+}

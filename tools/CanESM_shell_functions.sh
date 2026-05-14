@@ -7,6 +7,21 @@ function bail(){
     >&2 echo "  Error: $1"
     exit 1
 }
+
+function is_on_path(){
+    local bin
+    local exit_status
+    bin=$1
+    if which $bin > /dev/null 2>&1; then
+        # binary found on $PATH
+        exit_status=0
+    else
+        # binary not found on $PATH
+        exit_status=1
+    fi
+    return $exit_status
+}
+
 function is_defined(){
     local var
     local exit_status
@@ -366,9 +381,93 @@ function days_in_month() {
    echo $days_this_month
 }
 
+function update_gem_counters(){
+    set -e
+    # Update gem counters given start/stop dates, where the start/stop dates are
+    #   input as YYYY-MM-DD
+    #
+    #   Assumptions:
+    #       - time-step is given in seconds
+    #
+    #   TODO: get a review of this by AGCM folks to make sure we're updating what is needed
+    #   TODO: determine what Fcst_end_S and Fcst_spinphy_S is
+    #   TODO: get more clear information on laststep_m1 / prefinal_output_step_offset
+
+    # values that get updated
+    local Step_runstrt_S
+    local Fcst_end_S
+    local Fcst_spinphy_S
+    local phys_init_mode
+
+    # input params
+    local start_date
+    local stop_date
+    local namelist_file
+    local output_settings_file
+    local phys_from_rest_switch
+
+    # worker vars
+    local var val arg
+    local num_days
+    local num_hours
+    local _isbeg _isbeg_hr
+    local _israd _israd_hr
+    local _ outfreq
+    for arg in "$@"; do
+        case $arg in
+            *=*)
+                var=$(echo $arg | awk -F\= '{printf "%s",$1}')
+                val=$(echo $arg | awk -F\= '{printf "%s",$2}')
+                case $var in
+                                start_date) start_date="$val";;                     # YYYY-MM-DD
+                                 stop_date) stop_date="$val";;                      # YYYY-MM-DD
+                             namelist_file) namelist_file="$val" ;;                 # absolute path to namelist file
+                      output_settings_file) output_settings_file="$val" ;;          # absolute path to output settings file
+                     phys_from_rest_switch) phys_from_rest_switch="$val" ;;         # Physics initialization mode switch
+                                         *) bail "Invalid command line arg --> $arg <--" ;;
+                esac ;;
+              *) bail "Invalid command line arg --> $arg <--" ;;
+        esac
+    done
+
+    # check required vars
+    is_defined $start_date              || bail "start_date variable is empty!"
+    is_defined $stop_date               || bail "stop_date variable is empty!"
+    is_defined $namelist_file           || bail "namelist_file variable is empty!"
+    is_defined $output_settings_file    || bail "output_settings_file variable is empty"
+    is_defined $phys_from_rest_switch   || bail "phys_from_rest_switch variable is empty"
+
+    # determine how many days/hours we're running
+    num_days=$(days_between $start_date $stop_date)
+    num_hours=$(( num_days * 24 ))
+    Fcst_end_S="${num_days}d"
+    Fcst_spinphy_S="${num_days}d"
+
+    phys_init_mode=${phys_from_rest_switch}
+
+    # determine the GEM startdate string
+    Step_runstrt_S="${start_date//-/}.000000"
+
+    # replace in namelist file
+    mod_nl $namelist_file _char_Fcst_end_S _char_Fcst_spinphy_S _char_Step_runstrt_S phys_init_mode
+
+    # replace in the output settings file
+    _isbeg=$( get_namelist_var isbeg $namelist_file )
+    _isbeg_hr=$(( _isbeg / 3600 ))
+    _israd=$( get_namelist_var israd $namelist_file )
+    _israd_hr=$(( _israd / 3600 ))
+    _outfreq=$( get_namelist_var Out3_close_interval_S $namelist_file )
+    _outfreq=$( echo $_outfreq | tr '[:lower:]' '[:upper:]' )
+    _outfreq=${_outfreq%H}
+    sed -i 's/laststep/'"${num_hours}"'/g' $output_settings_file
+    sed -i 's/isbeg_hr/'"${_isbeg_hr}"'/g' $output_settings_file
+    sed -i 's/israd_hr/'"${_israd_hr}"'/g' $output_settings_file
+    sed -i 's/outfreq/'"${_outfreq}"'/g' $output_settings_file
+}
+
 function update_nemo_counters(){
     set -e
-    # Update nemo counters for the given start/stop dates, where the start/dates are 
+    # Update nemo counters for the given start/stop dates, where the start/stop dates are
     #   input in YYYY-MM-DD
     #
     #   Assumptions: 
@@ -482,12 +581,19 @@ function update_nemo_counters(){
 }
 
 function update_coupler_counters(){
+    # TODO: assess if its a good idea to have the coupler need stop date down to a minute
     set -e
     # values that get updated in namelist
     local sim_start_year
     local sim_start_month
+    local sim_start_day
+    local sim_start_hour
+    local sim_start_min
     local sim_stop_year
     local sim_stop_month
+    local sim_stop_day
+    local sim_stop_hour
+    local sim_stop_min
 
     # Note: these _also_ get updated in the namelist, but we should
     #   evaluate the need for them - they are redundant combinations of 
@@ -504,6 +610,10 @@ function update_coupler_counters(){
     # worker vars
     local start_date_array stop_date_array
     local incremented_start_date
+    local incremented_start_date_array
+    local incremented_start_date_year
+    local incremented_start_date_month
+    local incremented_stop_date
     for arg in "$@"; do
         case $arg in
             *=*)
@@ -525,14 +635,23 @@ function update_coupler_counters(){
     is_defined $runid           || bail "runid is empty!"
 
     # set start date values
-    start_date_array=( ${start_date//-/ } )
+    start_date_array=( ${start_date//-/ } 0 0)
     sim_start_year=${start_date_array[0]}
     sim_start_month=${start_date_array[1]}
-   
+    sim_start_day=${start_date_array[2]}
+    sim_start_hour=${start_date_array[3]}
+    sim_start_min=${start_date_array[4]}
+
     # set stop date values
-    stop_date_array=( ${stop_date//-/ } )
+    #   NOTE: because the sequencing assumes end of day on the stop date, and the coupler explicitly
+    #       uses 00:00 date barrier, we need to increment the stop date by one day so we get NEXT_DAY @ 00:00
+    incremented_stop_date=$( increment_day $stop_date 1 )
+    stop_date_array=( ${incremented_stop_date//-/ } 0 0 )
     sim_stop_year=${stop_date_array[0]}
     sim_stop_month=${stop_date_array[1]}
+    sim_stop_day=${stop_date_array[2]}
+    sim_stop_hour=${stop_date_array[3]}
+    sim_stop_min=${stop_date_array[4]}
 
     # set additional legacy variables
     #   - need to increment start_date by a day to get 'env_start' which follows the
@@ -545,7 +664,9 @@ function update_coupler_counters(){
     env_start="mc_${runid}_${incremented_start_year}_m${incremented_start_month}_"
 
     # make changes
-    mod_nl $namelist_file sim_start_year sim_start_month sim_stop_year sim_stop_month _char_env_model _char_env_start
+    mod_nl $namelist_file sim_start_year sim_start_month sim_start_day sim_start_hour sim_start_min \
+                          sim_stop_year sim_stop_month sim_stop_day sim_stop_hour sim_stop_min \
+                          _char_env_model _char_env_start
 }
 
 function update_agcm_counters(){
@@ -1673,7 +1794,7 @@ function is_within_range() {
 }
 
 function with_venv() {
-    local venv_path="$1"   
+    local venv_path="$1"
     shift
     ( source "$venv_path/bin/activate" && "$@" )
 }

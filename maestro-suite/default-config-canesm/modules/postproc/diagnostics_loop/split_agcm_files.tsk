@@ -33,10 +33,6 @@ if (( with_time_series == 1 )); then
         bail "split_agcm_files: diag2ts_prefix_list must have equal numbers of entries (using ':' as the delimiter)!"
     fi
 
-    # define the output prefix
-    #   TODO: the cccjob system allows this to be overwritten, but it appears to be never used. Assess if this is needed
-    mts_uxxx="sc"
-
     # set input time vars
     time_start_year=$(pad_integer $job_start_year 4)
     time_start_month=$(pad_integer $job_start_month 2)
@@ -46,6 +42,7 @@ if (( with_time_series == 1 )); then
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # Run the splitting script
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    export AWK=awk
     for (( i = 0; i < $num_filetypes; i++)); do
         filetype_specific_suffix_list=${suffix_list_array[i]}
         filetype_specific_suffix_list="${filetype_specific_suffix_list//-/ }"
@@ -60,7 +57,7 @@ if (( with_time_series == 1 )); then
         (   cd $tmp_work_space;                                 \
             diag_uxxx=$filetype;                                \
             diag_suffix_list=$filetype_specific_suffix_list;    \
-            source spltdiag.sh  )
+            source ${CANESM_SRC_ROOT}/CanDIAG/diag4/spltdiag.sh  )
     done
 else
     echo "Skipping AGCM time series creation as with_time_series != 1"

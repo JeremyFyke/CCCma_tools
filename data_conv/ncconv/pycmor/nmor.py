@@ -20,6 +20,15 @@ import json
 import cftime
 import sys
 
+# This is the mapping from the DR basin names to NEMO's history file basin indices
+basin_mapping = { 
+        'global_ocean': 1,
+        'atlantic_arctic_ocean': 2, # does NEMO include arctic here?
+        'indian_pacific_ocean': 5,
+        'pacific': 3, # not used in DR
+        'indian': 4
+}
+
 def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
                  positive='down', user_f='cccma_user_input.json', cmor_logfile=None,
                  cmortables_dir='cmip6-cmor-tables/Tables', project=None,deflate=1):
@@ -50,7 +59,12 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     # Create convenience variables from spreadsheet information
     ccchistory = str(rowvar['CCCma optional deck'])
     ccccomment = str(rowvar['CCCma NetCDF comment'])
-    cmor_dims = rowvar['dimensions'].split(' ')
+    # The check below is necessary because some cmor tables give dimensions as a single string, some as a list
+    # We should consider converting one to the other
+    if not isinstance(rowvar['dimensions'], list):  
+        cmor_dims = rowvar['dimensions'].split(' ') # dimensions is given as a string, convert to list
+    else:
+        cmor_dims = rowvar['dimensions']
     units = str(rowvar['units'])
 
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -95,10 +109,9 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
                                       xidx = [], yidx = [], zidx = [-1])
     #dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var, 
                                       #xidx = [0,-1], yidx = [-1], zidx = [-1])
-            
-    # Skip applying the mask if this is a 'basin' diagnostic
-    if dr.field_type != 'basin':
-        dr.apply_mask(nemo_grid, misval)
+        
+    # apply the ocean mask (basins and sftof will be skipped)
+    dr.apply_mask(nemo_grid, misval)
 
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Define grid & variable using CMOR table properties
@@ -112,7 +125,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     cmor.set_table(tables['cmortable']) # the actual CMOR table being used, e.g. Omon
 
     if dr.has_x and dr.has_y:
-        # Take the lon/lat grid from the nemo_grid file instead of the timeseries file
+        # Take the lon/lat grid from the nemo_cdf file instead of the timeseries file
         latvar = 'gphi'+dr.hor_stagger
         lonvar = 'glam'+dr.hor_stagger
 
@@ -136,16 +149,21 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         # Take the lon grid from the nemo_grid file instead of the timeseries file
         first_lon_bnds=2*nemo_grid['glamt'].copy().squeeze()-nemo_grid['glamf'].copy().squeeze()
         first_lon_bnds=np.mean(first_lon_bnds[0,:]) # neee a squeeze before using 0th indices (if time dimension used)
-        lon_bnds = np.append(first_lon_bnds,np.mean(nemo_grid['glamf'].copy(),axis=1))
-        lon_id = cmor.axis(table_entry='longitude',units='degrees_east', coord_vals=np.mean(nemo_grid['glamt'][:,0].squeeze().values,axis=0),
+        y_axis = nemo_grid['glamf'].get_axis_num('y')
+        lon_bnds = np.append(first_lon_bnds,np.mean(nemo_grid['glamf'].copy(),axis=y_axis))
+        y_axis = nemo_grid['glamt'].get_axis_num('y')
+        lon_id = cmor.axis(table_entry='longitude',units='degrees_east', coord_vals=np.mean(nemo_grid['glamt'].values,axis=y_axis).squeeze(),
                            cell_bounds = lon_bnds)
     elif dr.has_y: #1D
         # Take the lat grid from the nemo_grid file instead of the timeseries file
         #lat_bnds = dr.calc_lat_bnds()
         first_lat_bnds=2*nemo_grid['gphit'].copy().squeeze()-nemo_grid['gphif'].copy().squeeze()
         first_lat_bnds=np.mean(first_lat_bnds[0,:]) # neee a squeeze before using 0th indices (if time dimension used)
-        lat_bnds = np.append(first_lat_bnds,np.mean(nemo_grid['gphif'].copy(),axis=1))
-        latgr_id = cmor.axis(table_entry='latitude',units='degrees_north', coord_vals=np.mean(nemo_grid['gphit'].squeeze().values,axis=1),
+        x_axis = nemo_grid['gphif'].get_axis_num('x')
+        lat_bnds = np.append(first_lat_bnds,np.mean(nemo_grid['gphif'].copy(),axis=x_axis).squeeze())
+        x_axis = nemo_grid['gphit'].get_axis_num('x')
+        lat_cens = np.mean(nemo_grid['gphit'].values,axis=x_axis).squeeze()
+        latgr_id = cmor.axis(table_entry='gridlatitude',units='degrees_north', coord_vals=np.mean(nemo_grid['gphit'].values,axis=x_axis).squeeze(),
                            cell_bounds = lat_bnds)
 
     # Time axis
@@ -183,6 +201,34 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         axes.append(cmor.axis(table_entry='iceband', coord_vals = hi_mean[:jpl], units = "m",
                          cell_bounds=cell_bounds))
 
+    if 'oplayer4' in cmor_dims:
+        #Hardcoding oplayer4 for now for simplicity. 
+        #Consider if other types of ocean axes can be treated the same way and generalize if so
+        #First, get the layer values and bounds from the coordinates table:
+        layer_vals = [ float(val) for val in coord_tab['axis_entry']['oplayer4']['requested'] ]
+        layer_bnds = [ float(val) for val in coord_tab['axis_entry']['oplayer4']['requested_bounds'] ]
+        #The requested bounds has to twice the length or length + 1 of requested values
+        if len(layer_bnds) == 2*len(layer_vals):
+            #Reshape layer_bnds as a 2-D list
+            bnds_tmp = []
+            for i in range(len(layer_vals)):
+                bnds_tmp.append( [layer_bnds[2*i], layer_bnds[2*i+1]] )
+            layer_bnds = bnds_tmp
+        elif len(layer_bnds) == len(layer_vals) + 1:
+            #1-D list is fine in this case
+            pass
+        else:
+            raise Exception('"requested_bounds" for "oplayer4" do not have the correct size for "requested" values. "requested_bounds" must either be: 1) twice the length of "requested", or 2) 1 entry longer than "requested" (if data is contiguous)')
+        #check that the values of the incoming data match the coordinate table definition
+        incoming_dtype = dr.vardata[cccvar]['oplayer4'].values.dtype  #make sure that we match the data type for the comparison
+        comp_to_coord_table = dr.vardata[cccvar]['oplayer4'].values == np.array(layer_vals, dtype=incoming_dtype)
+        if not comp_to_coord_table.all():
+            raise Exception(f'Values for oplayer4 axis ({dr.vardata[cccvar]["oplayer4"].values}) do not match requested values of ({layer_vals})')
+        #Finally, get the units:
+        layer_units = coord_tab['axis_entry']['oplayer4']['units'] 
+        axes.append(cmor.axis(table_entry='oplayer4', coord_vals = layer_vals, units = layer_units,
+                                cell_bounds=layer_bnds))
+
     if   dr.field_type == '3d':
         axes.extend((idep, grid_id))
     elif dr.field_type == '2d':
@@ -191,11 +237,20 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     # Deal with some special cases
     if 'basin' in cmor_dims:
         basin_names = [ str(name) for name in coord_tab['axis_entry']['basin']['requested'] ]
+        # if {}_coordinates.json file does not have basin:requested defined, raise an error
+        if not basin_names:
+            raise Exception(f'{project}_coordinate.json must have "requested" values defined for axis "basin"')
         basin_id = cmor.axis(table_entry='basin', coord_vals = basin_names, units ="")
         axes.append(basin_id)
         if dr.has_z:
             axes.append(idep)
         axes.append(latgr_id)
+        # we need to redefine the dr object, without the undesired basins
+        basins_to_remove = []
+        for basin_mapping_name in basin_mapping.keys():
+            if not basin_mapping_name in basin_names:
+                basins_to_remove.append(basin_mapping[basin_mapping_name])
+        dr.vardata = dr.vardata.drop_sel(basin=basins_to_remove)
     if 'oline' in cmor_dims:
         line_names = [ str(name) for name in coord_tab['axis_entry']['oline']['requested'] ]
         axes.append(cmor.axis(table_entry='oline', coord_vals = line_names, units = ""))
@@ -209,8 +264,6 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     varid = cmor.variable(cmorvar, units, axes, positive=positive,
                           original_name=cccvar, history=ccchistory,
                           comment=ccccomment, missing_value=misval)
-    if deflate > 1:
-        cmor.set_deflate(varid, True, True, deflate)
 
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Do the CMOR writing
@@ -267,6 +320,23 @@ def strip_extra_row_cols( data, has_x, has_y, has_z, xvar = 'x', yvar = 'y', zva
 
 
     return data.isel(**retain_idx).copy()
+
+def patch_nemo_grid(grid, domain):
+    """
+    Patch fields in grid object using domain object, where grid is an xarray.Dataset from
+    the mesh_mask.nc file and domain is an xarray.Dataset from the domain_cfg.nc or 
+    coordinates.nc file. This is necessary because in some NEMO runs, the land tiles are
+    eliminated from the mesh_mask.nc file, but mesh_mask also contains important info not
+    contained in domain_cfg.nc
+    """
+
+    grid_names = [ 't', 'f', 'u', 'v' ]
+    fields_to_update = [ 'glam', 'gphi' ]
+
+    for field in fields_to_update:
+        for grid_name in grid_names:
+            field_name = field + grid_name
+            grid.update({ field_name: domain[field_name].squeeze() })
 
 def check_time_bounds( tabname, time, time_bnds, units, calendar ):
     """

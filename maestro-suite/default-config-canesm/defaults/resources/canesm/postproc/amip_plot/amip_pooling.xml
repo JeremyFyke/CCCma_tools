@@ -1,3 +1,4 @@
 <NODE_RESOURCES>
-  <BATCH machine="${FRONTEND}" queue="${FRONTEND_DEFAULT_Q}" wallclock="30"/>
+  <BATCH cpu="1" machine="${FRONTEND}" memory="3G" mpi="0" queue="${FRONTEND_DEFAULT_Q}" wallclock="60"/>
+  <ABORT_ACTION name="stop"/>
 </NODE_RESOURCES>

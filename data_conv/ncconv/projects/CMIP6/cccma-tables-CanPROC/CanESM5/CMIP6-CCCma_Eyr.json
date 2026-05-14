@@ -1,0 +1,78 @@
+{
+  "baresoilFrac": {
+    "CCCma TS var name": "baresoilFrac",
+    "CCCma diag file": "yr"
+  },
+  "cLitter": {
+    "CCCma TS var name": "cLitter",
+    "CCCma diag file": "yrPt"
+  },
+  "cLitterLut": {
+    "CCCma TS var name": "cLitterLut",
+    "CCCma diag file": "yrPt"
+  },
+  "cProduct": {
+    "CCCma TS var name": "cProduct",
+    "CCCma diag file": "yrPt"
+  },
+  "cProductLut": {
+    "CCCma TS var name": "cProductLut",
+    "CCCma diag file": "yrPt"
+  },
+  "cSoil": {
+    "CCCma TS var name": "cSoil",
+    "CCCma diag file": "yrPt"
+  },
+  "cSoilLut": {
+    "CCCma TS var name": "cSoilLut",
+    "CCCma diag file": "yrPt"
+  },
+  "cVeg": {
+    "CCCma TS var name": "cVeg",
+    "CCCma diag file": "yrPt"
+  },
+  "cVegLut": {
+    "CCCma TS var name": "cVegLut",
+    "CCCma diag file": "yrPt"
+  },
+  "cropFrac": {
+    "CCCma TS var name": "cropFrac",
+    "CCCma diag file": "yr"
+  },
+  "fracInLut": {
+    "CCCma TS var name": "fracInLut",
+    "CCCma diag file": "yr"
+  },
+  "fracLut": {
+    "CCCma TS var name": "fracLut",
+    "CCCma diag file": "yrPt"
+  },
+  "fracOutLut": {
+    "CCCma TS var name": "fracOutLut",
+    "CCCma diag file": "yr"
+  },
+  "grassFrac": {
+    "CCCma TS var name": "grassFrac",
+    "CCCma diag file": "yr"
+  },
+  "residualFrac": {
+    "CCCma TS var name": "residualFrac",
+    "CCCma diag file": "yr"
+  },
+  "shrubFrac": {
+    "CCCma TS var name": "shrubFrac",
+    "CCCma diag file": "yr"
+  },
+  "treeFrac": {
+    "CCCma TS var name": "treeFrac",
+    "CCCma diag file": "yr"
+  },
+  "vegFrac": {
+    "CCCma TS var name": "vegFrac",
+    "CCCma diag file": "yr"
+  },
+  "zfullo": {
+    "CCCma TS var name": "zfullo",
+    "CCCma diag file": "yr"
+  }
+}

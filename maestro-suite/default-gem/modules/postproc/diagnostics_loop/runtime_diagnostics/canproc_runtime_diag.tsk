@@ -1,0 +1,8 @@
+#!/bin/bash
+#   canproc_runtime_diag.tsk
+
+#export HDF5_USE_FILE_LOCKING=FALSE
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Set chunk string and run conversion code
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+source ${CANESM_SRC_ROOT}/CanDIAG/canproc/scripts/canproc_rtd_pipelines.sh

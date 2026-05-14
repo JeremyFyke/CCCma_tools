@@ -1,3 +1,4 @@
+
 #!/usr/bin/env python
 '''
 Native python reader for ccc-format files
@@ -5,10 +6,8 @@ Native python reader for ccc-format files
 ###############################################################################
 import os
 import struct
-from pathlib import Path
 import numpy as np
-from typing import Union
-import logging
+from dataclasses import dataclass
 ###############################################################################
 
 # Each horizontal field in a ccc file has an description record (IBUF) followed by the field itself (DATA).
@@ -93,7 +92,7 @@ def read(filepath, records='all'):
             ad = None
 
             skip_labels = []
-            for k,item in enumerate(STENCIL):
+            for item in STENCIL:
                 label = item['label']
                 if label in skip_labels:
                     continue
@@ -119,6 +118,7 @@ def read(filepath, records='all'):
                     count = ibuf['ILG']*ibuf['ILAT']
                     ad = np.fromfile(f, dtype=fmt, count=count)
                     nbytes = count*count_bytes[fmt]
+
                     if fmt == '>i':
                         ad = unpack_ccc_compression(ad, ibuf, params)
                     if verbose: # this should be a separate "message()" function that is called with the message and verbosity
@@ -154,79 +154,68 @@ def read(filepath, records='all'):
                     bytes_read += nbytes
         
             rec = {'ibuf' : ibuf, 'params' : params, 'data' : ad}
-            lr.append(rec)
-    if verbose: print('\nno. of records read: {}'.format(len(lr)))
-    return lr
+            yield rec
 
-            
-def variables(records, arrays=True):
-    '''
-    From an list of records produced by read(), group records into variables and return the list of variables.
-    '''
-    lv = []
-    v = {'name' : None}
-    for rec in records:
+
+def load(filepath):
+    # Pass 1: discover shape from headers only
+    name     = None
+    nlat = nlon = None
+    levels, times = [], []
+
+    for rec in read(filepath):
         ibuf = rec['ibuf']
-        assert ibuf['NAME'] is not None
-        if ibuf['NAME'] != v['name']:
-            # if name doesn't match previous record's name, start new variable
-            v = {'name' : ibuf['NAME'], 'records' : [],
-                 'nlat' : ibuf['ILAT'], 'nlon' : ibuf['ILG'], 'level,time' : []}
-            lv.append(v)
-        v['records'].append(rec)
-        v['level,time'].append( (ibuf['LEVEL'], ibuf['TIME']) )
-        assert ibuf['ILAT'] == v['nlat']
-        assert ibuf['ILG']  == v['nlon']
+        if name is None:
+            name  = ibuf['NAME']
+            nlat  = ibuf['ILAT']
+            nlon  = ibuf['ILG']
+        if ibuf['LEVEL'] not in levels:
+            levels.append(ibuf['LEVEL'])
+        if ibuf['TIME'] not in times:
+            times.append(ibuf['TIME'])
+        del rec['data']  # discard data in pass 1
 
-    if arrays:
-        for v in lv:
-            # replace list of records with a single array
-            nlat, nlon = v['nlat'], v['nlon']
-            v['levels'] = chksme([t[0] for t in v['level,time']])
-            v['times'] = chksme([t[1] for t in v['level,time']])
-            nlev, ntim = len(v['levels']), len(v['times'])
-            nrec = len(v['records'])
-            assert nlev*ntim == nrec
-            assert len(v['level,time']) == nrec
-            shp = (nlat, nlon, nlev, ntim)
-            v['dims'] = ['latitude', 'longitude', 'level', 'time']
-            #ad = np.zeros(shp, dtype=np.float32)
-            ad = np.full(shp, np.nan, dtype=np.float32)
-            ad.fill(np.nan)
-            v['ibuf'] = {}
-            for k, rec in enumerate(v['records']):
-                lev, tim = v['level,time'][k]
-                assert rec['ibuf']['TIME'] == tim
-                assert rec['ibuf']['LEVEL'] == lev
-                assert rec['data'].shape == (nlat*nlon,)
-                rec['data'].shape = (nlat,nlon)
-                (m,t) = v['levels'].index(lev), v['times'].index(tim)
-                ad[:,:,m,t] = rec['data']
-                v['ibuf'][(m,t)] = rec['ibuf']
-            assert not np.any(np.isnan(ad))
-            for s in ['records', 'level,time']:
-                v.pop(s)
-            v['data'] = ad
-            for s in ['levels', 'times']:
-                v[s] = np.array(v[s])
+    # Allocate once
+    ad       = np.empty((nlat, nlon, len(levels), len(times)), dtype=np.float32)
+    ibuf_map = {}
 
-    return lv
+    # Pass 2: fill
+    for rec in read(filepath):
+        ibuf = rec['ibuf']
+        level_index = {v: i for i, v in enumerate(levels)}
+        time_index  = {v: i for i, v in enumerate(times)}
+        m = level_index[ibuf['LEVEL']]
+        t = time_index[ibuf['TIME']]
+        rec['data'].shape = (nlat, nlon)
+        ad[:, :, m, t] = rec['data']
+        ibuf_map[(m, t)] = ibuf
+        del rec['data']
 
-class cccvar():
+    return [cccvar(
+        varname   = name,
+        data      = ad,
+        dims      = ['latitude', 'longitude', 'level', 'time'],
+        ibuf      = ibuf_map,
+        timesteps = np.array(times),
+        levels    = np.array(levels),
+    )]
+
+@dataclass
+class cccvar:
     '''
-    Mimic how cccma_py returns variables.
-    cccma_py was the binary used to load ccc files in pycmor for py2 (CMIP6-era).
+    Represents a single variable from a ccc-format file.
+    Mimics the interface of the legacy cccma_py reader.
     '''
-    def __init__(self,v):
-        self.data = v['data']
-        self.dims = v['dims']
-        self.ibuf = v['ibuf']
-        self.timesteps = v['times']
-        self.levels = v['levels']
-        self.varname = v['name']
+    varname  : str
+    data     : np.ndarray
+    dims     : list
+    ibuf     : dict
+    timesteps: np.ndarray
+    levels   : np.ndarray
+
     def load_field(self, time, level):
-        # They are ordered (time,level) in the function call because that's the
-        # way the cccma_py load_field() function does it. 
+        # Ordered (time, level) to match cccma_py load_field() convention.
         return self.data[:, :, level, time]
-    def load_ibuf(self,t,m):
-        return self.ibuf[(m,t)]
+
+    def load_ibuf(self, t, m):
+        return self.ibuf[(m, t)]
