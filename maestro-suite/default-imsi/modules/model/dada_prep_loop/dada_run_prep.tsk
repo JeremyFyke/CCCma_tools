@@ -168,7 +168,7 @@ for index in $(seq 1 $inner_loop_count); do
         echo "$( fileYear ${year} ) in database." >> frc_status
       else
         # file not in database; proceed
-        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm/remap_canesm.py -y $( fileYear ${year} ) -o VAR_dada_yYYYY -t 2 >> frc_status
+        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm/remap_canesm.py -y $( fileYear ${year} ) -o VAR_dada_yYYYY -t 22 >> frc_status
       fi
     done
     # check if files in database or generatated
