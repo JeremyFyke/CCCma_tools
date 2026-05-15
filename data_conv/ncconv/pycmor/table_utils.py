@@ -1465,6 +1465,9 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
         'run_variant'       : 'Variant Info',
         'comment'           : 'Comment',
                     }
+    
+    if project in [ 'CMIP7' ]:
+        replace_dict.pop('sub_experiment_id')
 
     # define variant info tuple
     variant_indices = [ ('realization_index','r'),
