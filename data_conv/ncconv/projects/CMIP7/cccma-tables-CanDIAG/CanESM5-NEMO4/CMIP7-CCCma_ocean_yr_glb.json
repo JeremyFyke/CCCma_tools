@@ -89,7 +89,7 @@
     "CCCma diag file": "1m_grid_w",
     "CCCma optional deck": " meanm2y ",
     "CCCma units": " m2 s-1 ",
-    "CCCma hist file": "1m_grid_w_ar6 ",
+    "CCCma hist file": "1m_grid_w ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Post-processing: 1m -> 1y "
@@ -108,7 +108,7 @@
     "CCCma diag file": "1m_grid_w",
     "CCCma optional deck": " meanm2y",
     "CCCma units": " m2 s-1",
-    "CCCma hist file": "1m_grid_w_ar6",
+    "CCCma hist file": "1m_grid_w",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Post-processing: 1m -> 1y "
@@ -161,14 +161,14 @@
     "units": "degC kg m-2",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacello",
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
+    "CCCma TS var name": "ocontempmint",
+    "CCCma diag file": "1y_grid_T",
     "CCCma optional deck": "",
-    "CCCma units": "",
-    "CCCma hist file": "N/A",
+    "CCCma units": "degC kg m-2",
+    "CCCma hist file": "1y_grid_T",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "GS: We provide Omon.chcint and the Boussinesq reference density of 1026 kg/m3."
   },
   "ocontemppadvect_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.ocontemppadvect.tavg-ol-hxy-sea.yr.GLB",
@@ -279,7 +279,7 @@
     "CCCma diag file": "1y_grid_t",
     "CCCma optional deck": "mltby_rhozero_cpoean_e3t",
     "CCCma units": " degC s-1 ",
-    "CCCma hist file": "1y_grid_t_ar6",
+    "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) unit conversion ( * (rhozero * cpocean * e3t ) ); (2) archive rhozero & cpocean in the same file."
@@ -296,9 +296,9 @@
     "cell_measures": "area: areacello",
     "CCCma TS var name": "opottempmint",
     "CCCma diag file": "1y_grid_t",
-    "CCCma optional deck": " ",
-    "CCCma units": "kg m-2 degC ",
-    "CCCma hist file": "1y_grid_t_ar6 ",
+    "CCCma optional deck": "",
+    "CCCma units": "degC kg m-2",
+    "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "NL: Remove the mean 1m => 1y"
@@ -317,7 +317,7 @@
     "CCCma diag file": "1y_grid_t",
     "CCCma optional deck": "mltby_rhozero_cpoean_e3t",
     "CCCma units": " degC s-1 ",
-    "CCCma hist file": "1y_grid_t_ar6 ",
+    "CCCma hist file": "1y_grid_t ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (unit conversion ( * (rhozero * cpocean * e3t ) ); (2) archive rhozero & cpocean in the same file."
@@ -336,7 +336,7 @@
     "CCCma diag file": "1y_grid_t",
     "CCCma optional deck": "sum2sub1_mltby_rhozero_cpoean_e3t",
     "CCCma units": " degC s-1 ",
-    "CCCma hist file": "1y_grid_t_ar6 ",
+    "CCCma hist file": "1y_grid_t ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) ttrd_ldf + ttrd_zdf - ttrd_zdfp; (2) unit conversion ( * (rhozero * cpocean * e3t ) ); (3) archive rhozero & cpocean in the same file."
@@ -374,7 +374,7 @@
     "CCCma diag file": "1y_grid_t",
     "CCCma optional deck": "sum3_mltby_rhozero_cpoean_e3t_nemo4",
     "CCCma units": "degC s-1",
-    "CCCma hist file": "1y_grid_t_ar6",
+    "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) ttrd_xad + ttrd_yad + ttrd_zad; (2) unit conversion ( * (rhozero * cpocean * e3t ) ); (3) archive rhozero & cpocean in the same file."
@@ -389,11 +389,11 @@
     "units": "W m-2",
     "dimensions": "longitude latitude olevel time",
     "cell_measures": "area: areacello volume: volcello",
-    "CCCma TS var name": "opottemptend ",
+    "CCCma TS var name": "opottemptend",
     "CCCma diag file": "1y_grid_t",
-    "CCCma optional deck": " ",
-    "CCCma units": " W m-2 ",
-    "CCCma hist file": "1y_grid_t_ar6",
+    "CCCma optional deck": "",
+    "CCCma units": "W m-2",
+    "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added by DY in offline computation routines for CanESM5; Implemented by DY in xnemo for nemo-only. 2. Post-processing: archive rhozero & cpocean in the same file."
@@ -412,7 +412,7 @@
     "CCCma diag file": "1y_grid_t",
     "CCCma optional deck": "mltby_rhozero_1em3_e3t",
     "CCCma units": " 1e-3 s-1 ",
-    "CCCma hist file": "1y_grid_t_ar6",
+    "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) unit conversion ( 1.e-3 * rhozero * e3t ); (2) archive rhozero in the same file."
@@ -431,7 +431,7 @@
     "CCCma diag file": "1y_grid_t",
     "CCCma optional deck": "mltby_rhozero_1em3_e3t",
     "CCCma units": " 1e-3 s-1 ",
-    "CCCma hist file": "1y_grid_t_ar6 ",
+    "CCCma hist file": "1y_grid_t ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) unit conversion ( 1.e-3 * rhozero * e3t ); (2) archive rhozero in the same file."
@@ -450,7 +450,7 @@
     "CCCma diag file": "1y_grid_t",
     "CCCma optional deck": "sum2sub1_mltby_rhozero_1em3_e3t",
     "CCCma units": " 1e-3 s-1 ",
-    "CCCma hist file": "1y_grid_t_ar6",
+    "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) strd_ldf + strd_zdf - osaltdiff; (2) unit conversion ( * 1.e-3 * rhozero * e3t ); (3) archive rhozero in the same file."
@@ -488,7 +488,7 @@
     "CCCma diag file": "1y_grid_t",
     "CCCma optional deck": "sum3_mltby_rhozero_1em3_e3t_nemo4",
     "CCCma units": "1e-3 s-1",
-    "CCCma hist file": "1y_grid_t_ar6",
+    "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) strd_xad + strd_yad + strd_zad; (2) unit conversion ( * 1.e-3 * rhozero * e3t ); (3) archive rhozero in the same file."
@@ -503,11 +503,11 @@
     "units": "kg m-2 s-1",
     "dimensions": "longitude latitude olevel time",
     "cell_measures": "area: areacello volume: volcello",
-    "CCCma TS var name": "osalttend ",
+    "CCCma TS var name": "osalttend",
     "CCCma diag file": "1y_grid_t",
-    "CCCma optional deck": " ",
-    "CCCma units": " kg m-2 s-1 ",
-    "CCCma hist file": "1y_grid_t_ar6",
+    "CCCma optional deck": "",
+    "CCCma units": "kg m-2 s-1",
+    "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added by DY in offline computation routines for CanESM5; Implemented by DY in xnemo for nemo-only. 2. Post-processing; (1) archive rhozero in the same file."
@@ -526,7 +526,7 @@
     "CCCma diag file": "1y_grid_t",
     "CCCma optional deck": "",
     "CCCma units": "W m-2",
-    "CCCma hist file": "1y_grid_t_ar6",
+    "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added by DY."
@@ -543,12 +543,12 @@
     "cell_measures": "area: areacello",
     "CCCma TS var name": "somint",
     "CCCma diag file": "1y_grid_t",
-    "CCCma optional deck": " ",
+    "CCCma optional deck": "",
     "CCCma units": "kg m-2 * (1e-3)",
-    "CCCma hist file": "1y_grid_t_ar6 ",
+    "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "NL: Remove the mean 1m => 1y"
+    "CCCma comment": "NL: Remove the mean 1m => 1y. GS: We provide Omon.pfscint and the Boussinesq reference density of 1026 kg/m3."
   },
   "tnkebto_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.tnkebto.tavg-u-hxy-sea.yr.GLB",
@@ -581,9 +581,9 @@
     "cell_measures": "area: areacello",
     "CCCma TS var name": "tnpeo",
     "CCCma diag file": "1y_grid_t",
-    "CCCma optional deck": " ",
+    "CCCma optional deck": "",
     "CCCma units": "W/m2",
-    "CCCma hist file": "1y_grid_t_ar6",
+    "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1.Added by NL, part of the fields defined in XIOS (TODO, convert the units and validate)."
@@ -600,9 +600,9 @@
     "cell_measures": "area: areacello",
     "CCCma TS var name": "volcello",
     "CCCma diag file": "1y_grid_t",
-    "CCCma optional deck": " ",
+    "CCCma optional deck": "",
     "CCCma units": "m3",
-    "CCCma hist file": "1y_grid_t_ar6",
+    "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Updated by NL"

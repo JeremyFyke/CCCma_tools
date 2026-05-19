@@ -30,6 +30,8 @@ parser.add_argument("-d", "--diagnostics", type=str, default='CanDIAG',
                         help="Diagnostics pipeline that produced the time series input files used by pycmor")
 parser.add_argument("-m", "--nemo_mesh_file", type=str,
                         help="NEMO mesh mask file - defaults to sc_{runid}_{chunk}_mesh_mask.nc")
+parser.add_argument(      "--nemo_cfg_file", type=str,
+                        help="NEMO domain configuration file - defaults to sc_{runid}_{chunk}_domain_cfg.nc")
 
 # The following arguments give project-specific information about the data that is being CMORized.
 # Three flavours of this information are required:
@@ -57,9 +59,9 @@ parser.add_argument("-p", "--project",  type=str,
                         help="Project name (used to identify json tables containing conversion info for the project and model version)")
 parser.add_argument('--usertable', type=str,
                         help="Name of the user table file.")
-parser.add_argument("--exptable", type=str, default='cmip6_experiments/cmip6_experiment.txt',
+parser.add_argument("--exptable", type=str, default='experiments_table/experiments.txt',
                         help="path to experiment table, which identifies the model run using metadata defined by the project \
-                            (e.g. source_id, experiment_id); defaults to cmip6_experiments/cmip6_experiment.txt")
+                            (e.g. source_id, experiment_id); defaults to experiments_table/experiments.txt")
 parser.add_argument("-t", "--cccmatables",  type=str,
                         help="A whitespace separated list of the CCCma table(s) to process (e.g. Omon). \
                               Note that specification of CCCma tables has replaced CMOR tables in pycmor. \
@@ -152,6 +154,7 @@ for cccmatable in cccmatables_list:
             region=region, 
             model_hash=model_hash,
             nemo_mesh_mask_file=args.nemo_mesh_file,
+            nemo_cfg_file=args.nemo_cfg_file,
             use_cmorvar_logfile=args.use_cmorvar_logs,
             check_deltas=args.check_deltas,
             test_compliance=args.test_compliance,

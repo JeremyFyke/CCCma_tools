@@ -42,11 +42,11 @@ add fare6 fare12 fare126
 div gts126 fare126 gts3hr
 
 #bind 3hr data into daily data
-echo "C* BINSML     8"|ccc binsml gts3hr gtsday
+echo "C* BINSML     8"|ccc binsml gts3hr ${pfx}_${out}
 
-delt=900; yearoff=0001
-deltmin=`echo "$delt"         | $AWK '{printf "%5d", $0/60.}'`
-echo "C*TSTEP   $deltmin     ${yearoff}010100          MODEL       YYYYMMDD" > ic.tstep_model
-tstep gtsday ${pfx}_${out} input=ic.tstep_model
+#delt=900; yearoff=0001
+#deltmin=`echo "$delt"         | $AWK '{printf "%5d", $0/60.}'`
+#echo "C*TSTEP   $deltmin     ${yearoff}010100          MODEL       YYYYMMDD" > ic.tstep_model
+#tstep gtsday ${pfx}_${out} input=ic.tstep_model
 
 release inp1 inp2 gtt* fare* gts*
