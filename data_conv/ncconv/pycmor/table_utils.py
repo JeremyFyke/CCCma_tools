@@ -503,6 +503,17 @@ def convert_table(
         if head != cwd and not os.path.exists(tail):
             os.symlink(path, tail)
 
+    # Access if CanPROC diagnostic output
+    if diagnostics == "CanPROC":
+        canproc_input_dir = f"canproc_diag_{chunk}"
+        out_path = Path.cwd() / "input"
+        print("trying to access canproc_diag_{}".format(chunk))
+        subprocess.call(['access', 'canproc_input', canproc_input_dir, 'na'], cwd=out_path)
+
+        if not Path(Path.cwd(), 'input', 'canproc_input').exists():
+            err_str =  "CanPROC diagnostics input directory not found."
+            raise Exception(err_str)
+
     # -- if given, limit the table data to variables in cmorvars (that exist in this table),
     #       else consider entire table
     if cmorvars:
@@ -837,13 +848,13 @@ def convert_table(
             elif project == 'CMIP7':
                 diagvar = str(row['CCCma TS var name'])
                 diagfile, _, _ = str(row['CMIP6 Compound Name']).partition('.')
-                unique_filename = f"{diagvar}_{diagfile}_{chunk}.nc"
+                unique_filename = f"{diagvar}_{diagfile}.nc"
                 # This is kludggy, but works
                 mon_tables = ["Amon", "AERmon", "CFmon", "Emon"]
                 if diagfile in mon_tables:
-                    ps_filename = f"{cmor_ps_varname}_Amon_{chunk}.nc"
+                    ps_filename = f"{cmor_ps_varname}_Amon.nc"
                 else:
-                    ps_filename = f"{cmor_ps_varname}_{diagfile}_{chunk}.nc"
+                    ps_filename = f"{cmor_ps_varname}_{diagfile}.nc"
             # get table information
             # amor_queue = multiprocessing.Manager()
             # d_return = amor_queue.dict()
@@ -861,21 +872,11 @@ def convert_table(
                 cmor.setup(**cmor_setup_config)
                 cmor.dataset_json(str(user_f))
                 user_input = canproc_amor.load_user_input(user_f)
-                result = access_file(
-                    unique_filename, pycmor_logfile, out_path="input"
-                )  # check that file exists
-                file_dir = Path.cwd() / "input" / unique_filename
+                file_dir = find_canproc_file(unique_filename, pycmor_logfile)
 
-                #shot in the dark for obtaining ps data for processing 3D fields on model levels
-                result_ps = access_file(
-                    ps_filename, pycmor_logfile, out_path="input"
-                )  # check that file exists
-                file_dir_ps = Path.cwd() / "input" / ps_filename
-
-
-                if result == 1:
+                if file_dir == None:
                     handle_access_failure(
-                        file_dir,
+                        unique_filename,
                         var,
                         row["priority"],
                         pycmor_logfile,
@@ -883,6 +884,10 @@ def convert_table(
                     )
                     notfound += 1
                     continue
+
+                #shot in the dark for obtaining ps data for processing 3D fields on model levels
+                file_dir_ps = find_canproc_file(ps_filename, pycmor_logfile)
+                ps_file = Path(file_dir_ps) if file_dir_ps is not None else None
 
 
                 # Run conversion directly (no multiprocessing for now)
@@ -893,7 +898,7 @@ def convert_table(
                     "cccts_file": Path(file_dir),
                     "cccvar": str(tsvars[0]),
                     "user_input": user_input,
-                    "ps_file": Path(file_dir_ps),
+                    "ps_file": ps_file,
                     "deflate": deflate,
                 }
                 canproc_amor.agcm_to_cmor(**canproc_amor_agcm_to_cmor_kwargs)
@@ -1313,6 +1318,23 @@ def access_file(fn, logfile=None, out_path=Path.cwd()):
     else:
         return 0
 
+
+def find_canproc_file(fn, logfile=None):
+    """ Tries to find CanPROC diagnostic input file fn, and writes errors to logfile,
+        returning None if the file is not found
+        Parameters
+        ----------
+            fn : str
+                unique file to file within the canproc_input subdirectory
+            logfile : str **optional**
+                log file to write error output to. Defaults to ``None``.
+    """
+    for path in Path("input/canproc_input").rglob(fn):
+        if logfile:
+            print("find file in {}".format(path))
+        return str(path.absolute())
+
+    return None
 
 def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_template='cccma_user_input.json', CV_dir=None,
                         expdict=None, outpath='output', version='version', production=False, project=None,

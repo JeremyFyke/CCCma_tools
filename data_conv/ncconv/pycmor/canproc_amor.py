@@ -177,6 +177,11 @@ def write_variable(data, varid, time_bounds, time_values, deflate: int, user_inp
     """Write CMOR variable data, handling time axis if present."""
     if deflate > 1:
         cmor.set_deflate(varid, True, True, deflate)
+        # Example for enabling Zstandard compression
+        # Disable default deflation first
+        #cmor.set_deflate(varid, False, False, 0)
+        # Enable Zstandard with a specific level
+        #cmor.set_zstandard(level=3)
 
     # figure out if the time axis is time or time1 etc
     time_axes = get_time_axes(data)
