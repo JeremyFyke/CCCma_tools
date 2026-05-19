@@ -185,9 +185,9 @@ def convert_table(
         no_exclusions=False,
         default_version='version',
         new_version='updated_version',
-        retracted_basefile='cmip6_experiments/retracted_vars.json',
+        retracted_basefile='experiments_table/retracted_vars.json',
         retracted_addfiles=None,
-        exptable='cmip6_experiments/cmip6_experiment.txt',
+        exptable='experiments_table/experiments.txt',
         usertable=None,
         deflate=1,
         diagnostics="CanDIAG",
@@ -262,13 +262,13 @@ def convert_table(
         retracted_basefile : str **optional**
             the main file that is queried to ascertain if said variable was 
             retracted and needs an updated "version string".
-            Defaults to ``'cmip6_experiments/retracted_vars.json'``.
+            Defaults to ``'experiments_table/retracted_vars.json'``.
         retracted_addfiles : list of str **optional**
             a list of ESGF logfiles that can also be queried for additional
             retraction information. Defaults to ``None``.
         exptable : str **optional**
             text file containing experiment information. Defaults to
-            ``'cmip6_experiments/cmip6_experiment.txt'``.
+            ``'experiments_table/experiments.txt'``.
     """
     #=================
     # General Preamble
@@ -1425,7 +1425,7 @@ def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_templat
 
     return user_f_output, err_log
 
-def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exptable='cmip6_experiments/cmip6_experiment.txt',
+def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exptable='experiments_table/experiments.txt',
                     source_id_f=None, production=False):
     """
         Take in an existing user table and replace values with information defined in experiment table
@@ -1752,8 +1752,8 @@ def get_model_hash(runid, source_location=None, run_user=None, events_database=N
         run_user = getpass.getuser() 
     if source_location is None:
         # need to avoid the deprecated "standard" environment
-        if ("CCRNSRC" in os.environ) and (not os.environ['CCRNSRC'] == "/home/scrd101"):
-            source_location = os.path.join(os.getenv('CCRNSRC'),'CanESM') 
+        if ("WRK_DIR" in os.environ):
+            source_location = os.path.join(os.getenv('WRK_DIR'),'src/')
         else:
             source_location = _source_location_template.format(runid=runid, user=run_user)
     if events_database is None:
