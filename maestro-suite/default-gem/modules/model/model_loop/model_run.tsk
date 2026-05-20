@@ -12,7 +12,61 @@ fi
 #
 source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
 
-with_venv "$IMSI_VENV" imsi log-state -m "$(basename "${BASH_SOURCE[0]}") : start=${job_start_date} stop=${job_stop_date}" -p ${WRK_DIR}
+#
+# logging infrastructure
+#
+
+runlog_metadata_template=${CANESM_SRC_ROOT}/imsi-config/templates/runlog_config.json
+log_output_dir=${WRK_DIR}/.imsi/runlogging
+
+mkdir -p "$log_output_dir"
+
+# create the log for this model loop
+run_start_date_YYYYMMDD=$(printf "%04d%02d%02d" $run_start_year $run_start_month $run_start_day )
+job_stop_date_YYYYMMDD=$(printf "%04d%02d%02d"  $job_stop_year  $job_stop_month  $job_stop_day )
+job_start_date_YYYYMMDD=$(printf "%04d%02d%02d" $job_start_year $job_start_month $job_start_day )
+log_output_file=log_${runid}_${job_start_date_YYYYMMDD}-${job_stop_date_YYYYMMDD}.json
+log_message="$(basename "${BASH_SOURCE[0]}") : start=${job_start_date} stop=${job_stop_date}"
+
+if [ -e $runlog_metadata_template ]; then
+
+  # additional metadata
+  README="${WRK_DIR}/README_${runid}.md"
+  readme_txt=$( [[ -f $README ]] && sed '1{/^#./d;}' $README || printf 'null' )
+  canesm_src_setup_hash="$( with_venv "$IMSI_VENV" imsi show state-init-src -p "${WRK_DIR}" 2>/dev/null || echo 'null')"
+  init_imsi_state="$( with_venv "$IMSI_VENV" imsi show state-init-hash -p "${WRK_DIR}" 2>/dev/null || echo 'null')"
+  imsi_version="$(with_venv "$IMSI_VENV" imsi --version 2>/dev/null || echo 'null')"
+
+  with_venv "$IMSI_VENV" imsi log-state \
+    -m "$log_message" \
+    -p "$WRK_DIR" \
+    --template $runlog_metadata_template \
+    --dump \
+    -a user $USER \
+    -a readme_txt "$readme_txt" \
+    -a imsi_version "$imsi_version" \
+    -a current_sys_time $( date --iso-8601=seconds ) \
+    -a current_start_datetime $job_start_date \
+    -a init_imsi_state "$init_imsi_state" \
+    -a canesm_src_setup_hash "$canesm_src_setup_hash" \
+    -o "$log_output_file" \
+    --verbose
+else
+  with_venv "$IMSI_VENV" imsi log-state -m "$log_message" -p "${WRK_DIR}"
+fi
+
+# merge log files
+joblog_file=runlog_${runid}_${job_start_date_YYYYMMDD}-${job_stop_date_YYYYMMDD}.json
+reformat_imsi_logfile_for_runlog $log_output_file $joblog_file
+
+runlog_runid=runlog_${runid}.json
+if [ -e $log_output_dir/$runlog_runid ]; then
+  # Create the combined log file
+  merge_runlog_for_tracking $log_output_dir/$runlog_runid $joblog_file $runlog_runid
+else
+  cp $joblog_file $runlog_runid
+fi
+
 
 #~~~~~~~~~~~~~~~~~~
 # setup directories
@@ -46,7 +100,7 @@ for index in $(seq 1 $inner_loop_count); do
     source ${WRK_DIR}/config/shell_parameters
 
       # remove execution specific files (for internal chunking)
-      rm -f * # ocean.output* ${RANK_OUTPUT_PRFX}.* time.step*
+      rm -f ocean.output* rank.* time.step*
 
     # NB even though this is being called inside the internal loop, there is a danger if
     # the internal loop >12m. In this case, the model run will span multiple years, but
@@ -144,3 +198,10 @@ for index in $(seq 1 $inner_loop_count); do
     fi
 done #END OF INTERNAL LOOP
 
+# save the cumulated state and send to the tracking system (if all internal loop succeeded)
+cp $joblog_file $runlog_runid $log_output_dir/
+save $runlog_runid runlog_${runid}_${run_start_date_YYYYMMDD}-${job_stop_date_YYYYMMDD}.json
+if [[ $send_state_to_tracking -eq 1 ]]; then
+  cp -L $runlog_runid ${tracking_staging_dir}/runlog_${runid}_${run_start_date_YYYYMMDD}-${job_stop_date_YYYYMMDD}.json
+fi
+release $runlog_runid $joblog_file
