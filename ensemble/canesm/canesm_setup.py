@@ -237,7 +237,7 @@ class CanESMsetup:
         try:
             self.run_command(setup_command, setup_run_env=False, run_directory = os.path.dirname(self.run_directory))
         except RemoteError as e:
-            # strict checking error can fail here on older versions of CanESM5 if the linked code has been changed
+            # strict checking error can fail here on older versions of CanESM if the linked code has been changed
             if '*** STRICT CHECKING ERROR ***' in str(e):
                 pass
             else:
@@ -384,7 +384,7 @@ class CanESMsetup:
             f'start time: {self.start_time}\n'
             f'stop time: {self.stop_time}\n\n'
             f'### Setup code information\n'
-            f'code repository: https: // gitlab.science.gc.ca / CanESM / canesm-ensemble\n'
+            f'code repository: https: // gitlab.science.gc.ca / CCCma / canesm-ensemble\n'
             f'code version: {canesm.__version__}\n\n'
             f'### Restart information\n'
             + "".join([f'{key}:{val}\n' for key, val in self.restart_files.items()])

@@ -1,0 +1,7 @@
+#!/bin/bash
+#   clean_files.tsk
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Delete various file groups
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+export RUNPATH=${RUNPATH}/${job_stop_YYYY} # If we want to keep year level trees
+source clean_run_files.sh

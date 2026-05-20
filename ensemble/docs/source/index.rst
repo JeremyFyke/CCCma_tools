@@ -9,8 +9,8 @@ Welcome to canesm-ensemble's documentation!
 |build-status| |coverage|
 
 
-To help with setting up CanESM5 ensemble members this code
-provides a wrapper around the `setup-canesm <https://gitlab.science.gc.ca/CanESM/CanESM5/blob/develop_canesm/Running_readme.md>`_ script. Here
+To help with setting up CanESM ensemble members this code
+provides a wrapper around the `setup-canesm <https://gitlab.science.gc.ca/CCCma/CanESM/blob/develop_canesm/Running_readme.md>`_ script. Here
 are a few key points
 
    * Used remotely from your laptop or from the science network
@@ -50,13 +50,13 @@ are a few key points
    help
    py3setup
 
-.. |build-status| image:: https://gitlab.science.gc.ca/CanESM/canesm-ensemble/badges/master/build.svg?style=flat
+.. |build-status| image:: https://gitlab.science.gc.ca/CCCma/canesm-ensemble/badges/master/build.svg?style=flat
     :alt: build status
-    :target: https://gitlab.science.gc.ca/CanESM/canesm-ensemble/commits/master
+    :target: https://gitlab.science.gc.ca/CCCma/canesm-ensemble/commits/master
 
-.. |coverage| image:: https://gitlab.science.gc.ca/CanESM/canesm-ensemble/badges/master/coverage.svg?style=flat
+.. |coverage| image:: https://gitlab.science.gc.ca/CCCma/canesm-ensemble/badges/master/coverage.svg?style=flat
     :alt: build status
-    :target: https://gitlab.science.gc.ca/CanESM/canesm-ensemble/commits/master
+    :target: https://gitlab.science.gc.ca/CCCma/canesm-ensemble/commits/master
 
 
 Indices and tables

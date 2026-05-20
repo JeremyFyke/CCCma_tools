@@ -32,7 +32,7 @@ basin_mapping = {
 
 def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
                  positive='down', user_f='cccma_user_input.json', cmor_logfile=None,
-                 cmortables_dir='cmip6-cmor-tables/Tables', project=None, deflate=0):
+                 cmortables_dir='cmip6-cmor-tables/Tables', project=None,deflate=1):
     """Read a CCCma timeseries, define grids, and pass to CMOR
 
        Inputs:
@@ -49,7 +49,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
           positive   (str)          : 'up' or 'down' for fluxes
           user_f     (str)          : filename (or fullpath) of the user json file to be used by cmor
           project (str)             : Name of project that has defined the CMOR tables, e.g. "CMIP6".
-          deflate (int)             : Deflate level for output file. (default 0; not recommended to do more than 2)
+          deflate (int)             : Deflate level for output file. (default 1; not recommended to do more than 2)
 
       Outputs:
           CMOR output is written to stdout/stderr

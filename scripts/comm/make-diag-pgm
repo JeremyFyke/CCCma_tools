@@ -61,16 +61,16 @@ usage(){
     echo "      make-diag-pgm -p eccc-u2 -c intel -s test.F"
     echo ""
     echo ' compile a double precision executable, test, from test.F, using the default platform (eccc-u2) and compiler (intel)'
-    echo '  combination, linking against the CanDIAG library under /path/to/user/CanESM5/CanDIAG/build/lib64 where'
-    echo '  the flags are pulled from /path/to/user/CanESM5/CanDIAG/build/PLATFORM/eccc-u2/make.template.intel'
+    echo '  combination, linking against the CanDIAG library under /path/to/user/CanESM/CanDIAG/build/lib64 where'
+    echo '  the flags are pulled from /path/to/user/CanESM/CanDIAG/build/PLATFORM/eccc-u2/make.template.intel'
     echo ""
-    echo "      make-diag-pgm -d -l /path/to/user/CanESM5/CanDIAG/build test.F"
+    echo "      make-diag-pgm -d -l /path/to/user/CanESM/CanDIAG/build test.F"
     echo ""
     echo ' compile a single precision executalble, test, from test.F, special-platform/special-machine intel compilation flags'
-    echo '   linking against CanDIAG library under /path/to/user/CanESM5/CanDIAG/build/lib64 where'
-    echo '   the flags would be pulled from /path/to/user/CanESM5/CanDIAG/build/PLATFORM/special-platform/make.template.intel.special-machine'
+    echo '   linking against CanDIAG library under /path/to/user/CanESM/CanDIAG/build/lib64 where'
+    echo '   the flags would be pulled from /path/to/user/CanESM/CanDIAG/build/PLATFORM/special-platform/make.template.intel.special-machine'
     echo ""
-    echo "      make-diag-pgm -l /path/to/user/CanESM5/CanDIAG/build -p special-platform -m special-machine test.F"
+    echo "      make-diag-pgm -l /path/to/user/CanESM/CanDIAG/build -p special-platform -m special-machine test.F"
     echo ""
 }
 

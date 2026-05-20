@@ -1,9 +1,26 @@
 <MODULE name="model">
+    <SUBMITS sub_name="dada_prep_loop"/>
     <SUBMITS sub_name="model_loop"/>
+    <LOOP name="dada_prep_loop">
+        <SUBMITS sub_name='dada_wait'/>
+        <SUBMITS sub_name='dada_run_prep'/>
+        <TASK name="dada_wait"/>
+        <TASK name="dada_run_prep">
+            <DEPENDS_ON dep_name="/canesm/model/dada_prep_loop/dada_wait"
+                    index="dada_prep_loop=$((LOOP_INDEX))"
+                    local_index="dada_prep_loop=$((LOOP_INDEX))"/>
+        </TASK>
+    </LOOP>
     <LOOP name="model_loop">
         <SUBMITS sub_name="model_run"/>
         <SUBMITS sub_name="clean_loop_files"/>
-        <TASK name="model_run"/>
+        <TASK name="model_run">
+            <!--Model highly unlikely to get ahead of prep stage as it will likely take longer than 5-10 minutes to run a chunk...
+                If, however, it does get ahead, then one can simply run in serial by uncommenting below.-->
+            <DEPENDS_ON dep_name="/canesm/model/dada_prep_loop"
+                    index="model_loop=$((LOOP_INDEX))"
+                    local_index="model_loop=$((LOOP_INDEX))"/>
+        </TASK>
         <TASK name="clean_loop_files">
             <DEPENDS_ON dep_name="/canesm/model/model_loop/model_run"
                         index="model_loop=$((LOOP_INDEX))"

@@ -21,7 +21,7 @@ function usage(){
     echo "                          REFENV, which is used to build a reference environment from the ESM config"
     echo ""
     echo "      repo            : defines the location of the CanESM git repo - can be a path to an on-disk repo or"
-    echo "                          git-url (see fetch_method). Defaults to git@gitlab.science.gc.ca:CanESM/CanESM5.git."
+    echo "                          git-url (see fetch_method). Defaults to git@gitlab.science.gc.ca:CCCma/CanESM.git."
     echo ""
     echo "      fetch_method    : defines how the source repo will be retrieved - currently accepts one of clone/link/copy."
     echo "                          Note that using 'clone' with repo= pointing to an on-disk repo is not currently supported."
@@ -33,7 +33,7 @@ function usage(){
 
 function parse_arguments(){
     # Define defaults
-    canesm_repo="git@gitlab.science.gc.ca:CanESM/CanESM5.git"
+    canesm_repo="git@gitlab.science.gc.ca:CCCma/CanESM.git"
     fetch_method="clone"
     production=0
     delete_existing_dirs=0

@@ -268,7 +268,9 @@ def convert_table(
             retraction information. Defaults to ``None``.
         exptable : str **optional**
             text file containing experiment information. Defaults to
-            ``'experiments_table/experiments.txt'``.
+            ``'cmip6_experiments/cmip6_experiment.txt'``.
+        deflate : int **optional**
+            desired deflate level for netCDF file
     """
     #=================
     # General Preamble
