@@ -21,7 +21,7 @@
   "hurs_tavg-h2m-hxy-u": {
     "CMIP7 Compound Name": "atmos.hurs.tavg-h2m-hxy-u.1hr.30S-90S",
     "CMIP6 Compound Name": "E1hr.hursSouth30",
-    "long_name": "Hourly relative humidity at the surface",
+    "long_name": "Near-Surface Relative Humidity",
     "frequency": "1hr",
     "region": "30S-90S",
     "standard_name": "relative_humidity",
@@ -97,7 +97,7 @@
   "rsds_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.rsds.tavg-u-hxy-u.1hr.30S-90S",
     "CMIP6 Compound Name": "E1hr.rsdsSouth30",
-    "long_name": "Hourly downward solar radiation flux at the surface",
+    "long_name": "Surface Downwelling Shortwave Radiation",
     "frequency": "1hr",
     "region": "30S-90S",
     "standard_name": "surface_downwelling_shortwave_flux_in_air",
@@ -116,7 +116,7 @@
   "sfcWind_tavg-h10m-hxy-u": {
     "CMIP7 Compound Name": "atmos.sfcWind.tavg-h10m-hxy-u.1hr.30S-90S",
     "CMIP6 Compound Name": "E1hr.sfcWindSouth30",
-    "long_name": "Hourly surface wind speed",
+    "long_name": "Near-Surface Wind Speed",
     "frequency": "1hr",
     "region": "30S-90S",
     "standard_name": "wind_speed",
