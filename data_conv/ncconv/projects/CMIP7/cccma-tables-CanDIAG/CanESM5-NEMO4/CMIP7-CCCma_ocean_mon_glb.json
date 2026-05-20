@@ -1361,11 +1361,11 @@
     "CCCma TS var name": "fsitherm",
     "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": "",
-    "CCCma units": "kg m-2 -s ",
+    "CCCma units": "kg m-2 s-1",
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "Added by NL directly from XIOS."
+    "CCCma comment": "Added by GS as -fmmflx in iceupdate.F90."
   },
   "sltbasin_tavg-u-hyb-sea": {
     "CMIP7 Compound Name": "ocean.sltbasin.tavg-u-hyb-sea.mon.GLB",
