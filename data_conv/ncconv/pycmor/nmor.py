@@ -272,6 +272,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
                           original_name=cccvar, history=ccchistory,
                           comment=ccccomment, missing_value=misval)
 
+    # Capped at 2 for CMORization (cannot exceed 2 per CMIP guidelines)
     if deflate > 0: cmor.set_deflate(varid, True, True, min([deflate,2]))
 
     if project in ['CMIP7']:

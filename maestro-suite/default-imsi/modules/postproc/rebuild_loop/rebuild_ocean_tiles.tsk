@@ -67,7 +67,7 @@ else
     echo "Skipping ocean merge sub-yearly files as with_merge_1y_nemo != 1"
 fi
 
-if (( with_delhistFE==0 || with_dump_hist==1 )) && (( with_nc_compress==1 )) ; then
+if (( with_delhistFE==0 || with_dump_hist==1 )) && (( with_nc_compress>0 )) ; then
   #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   # Compress nemo outputs if not done in previous steps
   #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
