@@ -1,6 +1,6 @@
 {
   "dcw_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.dcw.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "land.dcw.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.dcw",
     "long_name": "Change in Interception Storage",
     "frequency": "day",
@@ -19,7 +19,7 @@
     "CCCma comment": ""
   },
   "dgw_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.dgw.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "land.dgw.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.dgw",
     "long_name": "Change in Groundwater",
     "frequency": "day",
@@ -38,7 +38,7 @@
     "CCCma comment": ""
   },
   "drivw_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.drivw.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "land.drivw.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.drivw",
     "long_name": "Change in River Storage",
     "frequency": "day",
@@ -57,7 +57,7 @@
     "CCCma comment": ""
   },
   "dslw_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.dslw.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "land.dslw.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.dslw",
     "long_name": "Change in Soil Moisture",
     "frequency": "day",
@@ -76,7 +76,7 @@
     "CCCma comment": ""
   },
   "dsn_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.dsn.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "land.dsn.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.dsn",
     "long_name": "Change in Snow Water Equivalent",
     "frequency": "day",
@@ -95,7 +95,7 @@
     "CCCma comment": ""
   },
   "dsw_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.dsw.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "land.dsw.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.dsw",
     "long_name": "Change in Surface Water Storage",
     "frequency": "day",
@@ -113,8 +113,8 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
-  "esn_tavg-u-hxy-sn": {
-    "CMIP7 Compound Name": "land.esn.tavg-u-hxy-sn.day.GLB",
+  "esn_tavg-u-hxy-lnd": {
+    "CMIP7 Compound Name": "land.esn.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.esn",
     "long_name": "Snow Evaporation",
     "frequency": "day",
@@ -133,7 +133,7 @@
     "CCCma comment": ""
   },
   "evspsblpot_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.evspsblpot.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "land.evspsblpot.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.evspsblpot",
     "long_name": "Potential Evapotranspiration",
     "frequency": "day",
@@ -152,9 +152,9 @@
     "CCCma comment": ""
   },
   "evspsblsoi_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.evspsblsoi.tavg-u-hxy-u.day.GLB",
+    "CMIP7 Compound Name": "land.evspsblsoi.tavg-u-hxy-u.day.glb",
     "CMIP6 Compound Name": "Eday.evspsblsoi",
-    "long_name": "Daily water evaporation flux from soil",
+    "long_name": "Water Evaporation from Soil",
     "frequency": "day",
     "region": "glb",
     "standard_name": "water_evaporation_flux_from_soil",
@@ -171,9 +171,9 @@
     "CCCma comment": ""
   },
   "evspsblveg_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.evspsblveg.tavg-u-hxy-u.day.GLB",
+    "CMIP7 Compound Name": "land.evspsblveg.tavg-u-hxy-u.day.glb",
     "CMIP6 Compound Name": "Eday.evspsblveg",
-    "long_name": "Daily water evaporation flux from canopy",
+    "long_name": "Water evaporation from canopy",
     "frequency": "day",
     "region": "glb",
     "standard_name": "water_evaporation_flux_from_canopy",
@@ -190,7 +190,7 @@
     "CCCma comment": ""
   },
   "gppVgt_tavg-u-hxy-multi": {
-    "CMIP7 Compound Name": "land.gppVgt.tavg-u-hxy-multi.day.GLB",
+    "CMIP7 Compound Name": "land.gppVgt.tavg-u-hxy-multi.day.glb",
     "CMIP6 Compound Name": "Eday.gppVgt",
     "long_name": "Gross Primary Production on Vegetation type as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "day",
@@ -209,7 +209,7 @@
     "CCCma comment": ""
   },
   "irrDem_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.irrDem.tavg-u-hxy-u.day.GLB",
+    "CMIP7 Compound Name": "land.irrDem.tavg-u-hxy-u.day.glb",
     "CMIP6 Compound Name": "day.irrDem",
     "long_name": "irrigation water demand",
     "frequency": "day",
@@ -228,7 +228,7 @@
     "CCCma comment": ""
   },
   "irrGw_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.irrGw.tavg-u-hxy-u.day.GLB",
+    "CMIP7 Compound Name": "land.irrGw.tavg-u-hxy-u.day.glb",
     "CMIP6 Compound Name": "day.irrGw",
     "long_name": "irrigation water withdrawal from groundwater",
     "frequency": "day",
@@ -247,7 +247,7 @@
     "CCCma comment": ""
   },
   "irrLut_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.irrLut.tavg-u-hxy-u.day.GLB",
+    "CMIP7 Compound Name": "land.irrLut.tavg-u-hxy-u.day.glb",
     "CMIP6 Compound Name": "day.irrLut",
     "long_name": "irrigation water withdrawal",
     "frequency": "day",
@@ -266,7 +266,7 @@
     "CCCma comment": ""
   },
   "irrSurf_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.irrSurf.tavg-u-hxy-u.day.GLB",
+    "CMIP7 Compound Name": "land.irrSurf.tavg-u-hxy-u.day.glb",
     "CMIP6 Compound Name": "day.irrSurf",
     "long_name": "irrigation water withdrawal from surface water",
     "frequency": "day",
@@ -285,7 +285,7 @@
     "CCCma comment": ""
   },
   "laiVgt_tavg-u-hxy-multi": {
-    "CMIP7 Compound Name": "land.laiVgt.tavg-u-hxy-multi.day.GLB",
+    "CMIP7 Compound Name": "land.laiVgt.tavg-u-hxy-multi.day.glb",
     "CMIP6 Compound Name": "Eday.laiVgt",
     "long_name": "Leaf Area Index on Vegetation type",
     "frequency": "day",
@@ -304,7 +304,7 @@
     "CCCma comment": ""
   },
   "lai_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.lai.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "land.lai.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.lai",
     "long_name": "Leaf Area Index",
     "frequency": "day",
@@ -323,7 +323,7 @@
     "CCCma comment": ""
   },
   "mrro_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.mrro.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "land.mrro.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "day.mrro",
     "long_name": "Total Runoff",
     "frequency": "day",
@@ -342,7 +342,7 @@
     "CCCma comment": "land tile only"
   },
   "mrrob_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.mrrob.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "land.mrrob.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.mrrob",
     "long_name": "Subsurface Runoff",
     "frequency": "day",
@@ -361,7 +361,7 @@
     "CCCma comment": ""
   },
   "mrros_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.mrros.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "land.mrros.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.mrros",
     "long_name": "Surface Runoff",
     "frequency": "day",
@@ -380,7 +380,7 @@
     "CCCma comment": ""
   },
   "mrsfl_tavg-sl-hxy-lnd": {
-    "CMIP7 Compound Name": "land.mrsfl.tavg-sl-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "land.mrsfl.tavg-sl-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.mrsfl",
     "long_name": "Frozen Water Content of Soil Layer",
     "frequency": "day",
@@ -399,7 +399,7 @@
     "CCCma comment": ""
   },
   "mrsll_tavg-sl-hxy-lnd": {
-    "CMIP7 Compound Name": "land.mrsll.tavg-sl-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "land.mrsll.tavg-sl-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.mrsll",
     "long_name": "Liquid Water Content of Soil Layer",
     "frequency": "day",
@@ -418,7 +418,7 @@
     "CCCma comment": ""
   },
   "mrso_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.mrso.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "land.mrso.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "day.mrso",
     "long_name": "Total Soil Moisture Content",
     "frequency": "day",
@@ -437,7 +437,7 @@
     "CCCma comment": "Sum over layers of WGL+WGF, binning 4 ISGG saves to one daily save."
   },
   "mrsol_tavg-d10cm-hxy-lnd": {
-    "CMIP7 Compound Name": "land.mrsol.tavg-d10cm-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "land.mrsol.tavg-d10cm-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "day.mrsos",
     "long_name": "Moisture in Upper Portion of Soil Column",
     "frequency": "day",
@@ -456,7 +456,7 @@
     "CCCma comment": ""
   },
   "mrsol_tavg-sl-hxy-lnd": {
-    "CMIP7 Compound Name": "land.mrsol.tavg-sl-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "land.mrsol.tavg-sl-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.mrsol",
     "long_name": "Total Water Content of Soil Layer",
     "frequency": "day",
@@ -475,7 +475,7 @@
     "CCCma comment": ""
   },
   "mrsow_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.mrsow.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "land.mrsow.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.mrsow",
     "long_name": "Total Soil Wetness",
     "frequency": "day",
@@ -494,7 +494,7 @@
     "CCCma comment": ""
   },
   "mrtws_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.mrtws.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "land.mrtws.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.mrtws",
     "long_name": "Terrestrial Water Storage",
     "frequency": "day",
@@ -513,7 +513,7 @@
     "CCCma comment": ""
   },
   "nppVgt_tavg-u-hxy-multi": {
-    "CMIP7 Compound Name": "land.nppVgt.tavg-u-hxy-multi.day.GLB",
+    "CMIP7 Compound Name": "land.nppVgt.tavg-u-hxy-multi.day.glb",
     "CMIP6 Compound Name": "Eday.nppVgt",
     "long_name": "Net Primary Production on Vegetation type as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "day",
@@ -532,7 +532,7 @@
     "CCCma comment": ""
   },
   "qgwr_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.qgwr.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "land.qgwr.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.qgwr",
     "long_name": "Groundwater Recharge from Soil Layer",
     "frequency": "day",
@@ -551,7 +551,7 @@
     "CCCma comment": ""
   },
   "raVgt_tavg-u-hxy-multi": {
-    "CMIP7 Compound Name": "land.raVgt.tavg-u-hxy-multi.day.GLB",
+    "CMIP7 Compound Name": "land.raVgt.tavg-u-hxy-multi.day.glb",
     "CMIP6 Compound Name": "Eday.raVgt",
     "long_name": "Autotrophic Respiration on Vegetation type as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "day",
@@ -570,7 +570,7 @@
     "CCCma comment": ""
   },
   "rhVgt_tavg-u-hxy-multi": {
-    "CMIP7 Compound Name": "land.rhVgt.tavg-u-hxy-multi.day.GLB",
+    "CMIP7 Compound Name": "land.rhVgt.tavg-u-hxy-multi.day.glb",
     "CMIP6 Compound Name": "Eday.rhVgt",
     "long_name": "Heterotrophic Respiration on Vegetation type as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "day",
@@ -589,7 +589,7 @@
     "CCCma comment": ""
   },
   "rivi_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.rivi.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "land.rivi.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.rivi",
     "long_name": "River Inflow",
     "frequency": "day",
@@ -608,7 +608,7 @@
     "CCCma comment": ""
   },
   "rivo_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.rivo.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "land.rivo.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.rivo",
     "long_name": "River Discharge",
     "frequency": "day",
@@ -627,7 +627,7 @@
     "CCCma comment": ""
   },
   "rzwc_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.rzwc.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "land.rzwc.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.rzwc",
     "long_name": "Root Zone Soil Moisture",
     "frequency": "day",
@@ -646,7 +646,7 @@
     "CCCma comment": ""
   },
   "sw_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.sw.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "land.sw.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.sw",
     "long_name": "Surface Water Storage",
     "frequency": "day",
@@ -665,7 +665,7 @@
     "CCCma comment": ""
   },
   "tsl_tavg-sl-hxy-lnd": {
-    "CMIP7 Compound Name": "land.tsl.tavg-sl-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "land.tsl.tavg-sl-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.tsl",
     "long_name": "Temperature of Soil",
     "frequency": "day",
@@ -683,8 +683,8 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
-  "tslsi_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.tslsi.tavg-u-hxy-u.day.GLB",
+  "tslsi_tavg-u-hxy-lsi": {
+    "CMIP7 Compound Name": "land.tslsi.tavg-u-hxy-lsi.day.glb",
     "CMIP6 Compound Name": "day.tslsi",
     "long_name": "Surface Temperature Where Land or Sea Ice",
     "frequency": "day",
@@ -703,7 +703,7 @@
     "CCCma comment": "(GTT(1)*FARE(1)+GTT(6)*FARE(6))/(FARE(1)+FARE(6)) ???(YJ---averaged over tile 1,2 and 6; binning over 8 3hrly saves to one daily save)"
   },
   "wtd_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.wtd.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "land.wtd.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.wtd",
     "long_name": "Water Table Depth",
     "frequency": "day",

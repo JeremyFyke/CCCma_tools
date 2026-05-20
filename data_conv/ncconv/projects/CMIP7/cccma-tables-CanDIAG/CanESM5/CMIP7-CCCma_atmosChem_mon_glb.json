@@ -1,6 +1,6 @@
 {
   "c2h4_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.c2h4.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.c2h4.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.c2h4",
     "long_name": "C2H4  volume mixing ratio",
     "frequency": "mon",
@@ -19,7 +19,7 @@
     "CCCma comment": ""
   },
   "c2h5oh_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.c2h5oh.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.c2h5oh.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.c2h5oh",
     "long_name": "C2H5OH  volume mixing ratio",
     "frequency": "mon",
@@ -38,7 +38,7 @@
     "CCCma comment": ""
   },
   "c4h10_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.c4h10.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.c4h10.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.c4h10",
     "long_name": "C4H10  volume mixing ratio",
     "frequency": "mon",
@@ -56,8 +56,8 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
-  "cfc113_tavg-u-hm-u": {
-    "CMIP7 Compound Name": "atmosChem.cfc113.tavg-u-hm-u.mon.GLB",
+  "cfc113_tavg-u-hm-air": {
+    "CMIP7 Compound Name": "atmosChem.cfc113.tavg-u-hm-air.mon.glb",
     "CMIP6 Compound Name": "Amon.cfc113global",
     "long_name": "Global Mean Mole Fraction of CFC113",
     "frequency": "mon",
@@ -75,8 +75,8 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
-  "cfc11_tavg-u-hm-u": {
-    "CMIP7 Compound Name": "atmosChem.cfc11.tavg-u-hm-u.mon.GLB",
+  "cfc11_tavg-u-hm-air": {
+    "CMIP7 Compound Name": "atmosChem.cfc11.tavg-u-hm-air.mon.glb",
     "CMIP6 Compound Name": "Amon.cfc11global",
     "long_name": "Global Mean Mole Fraction of CFC11",
     "frequency": "mon",
@@ -94,8 +94,8 @@
     "CCCma hist var frequency": "ISDAY",
     "CCCma comment": "input files, CF11, Charles,Vivek, Larry"
   },
-  "cfc12_tavg-u-hm-u": {
-    "CMIP7 Compound Name": "atmosChem.cfc12.tavg-u-hm-u.mon.GLB",
+  "cfc12_tavg-u-hm-air": {
+    "CMIP7 Compound Name": "atmosChem.cfc12.tavg-u-hm-air.mon.glb",
     "CMIP6 Compound Name": "Amon.cfc12global",
     "long_name": "Global Mean Mole Fraction of CFC12",
     "frequency": "mon",
@@ -114,7 +114,7 @@
     "CCCma comment": "input files, CF12, Charles,Vivek. Larry"
   },
   "ch3oh_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.ch3oh.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.ch3oh.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.ch3oh",
     "long_name": "CH3OH  volume mixing ratio",
     "frequency": "mon",
@@ -133,7 +133,7 @@
     "CCCma comment": ""
   },
   "ch4_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.ch4.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.ch4.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.ch4",
     "long_name": "Mole Fraction of CH4",
     "frequency": "mon",
@@ -152,7 +152,7 @@
     "CCCma comment": ""
   },
   "ch4_tavg-p19-hxy-air": {
-    "CMIP7 Compound Name": "atmosChem.ch4.tavg-p19-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.ch4.tavg-p19-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Amon.ch4",
     "long_name": "Mole Fraction of CH4",
     "frequency": "mon",
@@ -171,7 +171,7 @@
     "CCCma comment": "IBUF(7)=10, only one value in record"
   },
   "ch4_tavg-p39-hy-air": {
-    "CMIP7 Compound Name": "atmosChem.ch4.tavg-p39-hy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.ch4.tavg-p39-hy-air.mon.glb",
     "CMIP6 Compound Name": "AERmonZ.ch4",
     "long_name": "Mole Fraction of CH4",
     "frequency": "mon",
@@ -189,8 +189,8 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
-  "ch4_tavg-u-hm-u": {
-    "CMIP7 Compound Name": "atmosChem.ch4.tavg-u-hm-u.mon.GLB",
+  "ch4_tavg-u-hm-air": {
+    "CMIP7 Compound Name": "atmosChem.ch4.tavg-u-hm-air.mon.glb",
     "CMIP6 Compound Name": "Amon.ch4global",
     "long_name": "Global Mean Mole Fraction of CH4",
     "frequency": "mon",
@@ -209,7 +209,7 @@
     "CCCma comment": ""
   },
   "ch4_tclm-p19-hxy-air": {
-    "CMIP7 Compound Name": "atmosChem.ch4.tclm-p19-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.ch4.tclm-p19-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Amon.ch4Clim",
     "long_name": "Mole Fraction of CH4",
     "frequency": "mon",
@@ -227,8 +227,8 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
-  "ch4_tclm-u-hm-u": {
-    "CMIP7 Compound Name": "atmosChem.ch4.tclm-u-hm-u.mon.GLB",
+  "ch4_tclm-u-hm-air": {
+    "CMIP7 Compound Name": "atmosChem.ch4.tclm-u-hm-air.mon.glb",
     "CMIP6 Compound Name": "Amon.ch4globalClim",
     "long_name": "Global Mean Mole Fraction of CH4",
     "frequency": "mon",
@@ -247,7 +247,7 @@
     "CCCma comment": ""
   },
   "ch4losssoil_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.ch4losssoil.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.ch4losssoil.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.ch4losssoil",
     "long_name": "loss of methane from the atmosphere due to biological consumption in the soil",
     "frequency": "mon",
@@ -266,7 +266,7 @@
     "CCCma comment": ""
   },
   "chegph2oo1d_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.chegph2oo1d.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.chegph2oo1d.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.chegph2oo1d",
     "long_name": "Primary production of OH (H2O+O1D)",
     "frequency": "mon",
@@ -285,7 +285,7 @@
     "CCCma comment": ""
   },
   "chepnh4_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.chepnh4.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.chepnh4.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.chepnh4",
     "long_name": "Net chemical production of ammonium aerosol",
     "frequency": "mon",
@@ -304,7 +304,7 @@
     "CCCma comment": ""
   },
   "chepno3_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.chepno3.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.chepno3.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.chepno3",
     "long_name": "Net chemical production of nitrate aerosol",
     "frequency": "mon",
@@ -323,7 +323,7 @@
     "CCCma comment": ""
   },
   "dms_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.dms.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.dms.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.dms",
     "long_name": "Dimethyl Sulphide (DMS) Mole Fraction",
     "frequency": "mon",
@@ -342,7 +342,7 @@
     "CCCma comment": "0.9*DMS"
   },
   "do3chm_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.do3chm.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.do3chm.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.do3chm",
     "long_name": "Net Chemistry Tendency of O3",
     "frequency": "mon",
@@ -361,7 +361,7 @@
     "CCCma comment": ""
   },
   "dryh2_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.dryh2.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.dryh2.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.dryh2",
     "long_name": "Total loss rate of molecular hydrogen (H2) from the atmosphere via soil sink",
     "frequency": "mon",
@@ -380,7 +380,7 @@
     "CCCma comment": ""
   },
   "dryhno3_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.dryhno3.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.dryhno3.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.dryhno3",
     "long_name": "Dry deposition of HNO3",
     "frequency": "mon",
@@ -399,7 +399,7 @@
     "CCCma comment": ""
   },
   "drynh3_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.drynh3.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.drynh3.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.drynh3",
     "long_name": "Dry Deposition Rate of NH3",
     "frequency": "mon",
@@ -418,7 +418,7 @@
     "CCCma comment": ""
   },
   "drynh4_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.drynh4.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.drynh4.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.drynh4",
     "long_name": "Dry Deposition Rate of NH4",
     "frequency": "mon",
@@ -437,7 +437,7 @@
     "CCCma comment": ""
   },
   "drynoy_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.drynoy.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.drynoy.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.drynoy",
     "long_name": "Dry Deposition Rate of NOy",
     "frequency": "mon",
@@ -456,7 +456,7 @@
     "CCCma comment": ""
   },
   "e90inst_tpt-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.e90inst.tpt-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.e90inst.tpt-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.e90inst",
     "long_name": "Artificial tracer with 90 day lifetime",
     "frequency": "mon",
@@ -475,7 +475,7 @@
     "CCCma comment": ""
   },
   "emiach4_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.emiach4.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.emiach4.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.emiach4",
     "long_name": "anthropogenic emission rate of CH4",
     "frequency": "mon",
@@ -493,15 +493,15 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
-  "emiavnox_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.emiavnox.tavg-al-hxy-u.mon.GLB",
+  "emiavnox_tavg-u-hxy-u": {
+    "CMIP7 Compound Name": "atmosChem.emiavnox.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.emiavnox",
     "long_name": "Emission rate of NOx from aviation",
     "frequency": "mon",
     "region": "glb",
-    "standard_name": "tendency_of_atmosphere_mole_concentration_of_nox_expressed_as_nitrogen",
-    "units": "mol m-2 s-1",
-    "dimensions": "longitude latitude alevel time",
+    "standard_name": "tendency_of_atmosphere_mass_content_of_nox_expressed_as_nitrogen_due_to_emission",
+    "units": "kg m-2 s-1",
+    "dimensions": "longitude latitude time",
     "cell_measures": "area: areacella",
     "CCCma TS var name": "",
     "CCCma diag file": "",
@@ -513,7 +513,7 @@
     "CCCma comment": ""
   },
   "emic2h4_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.emic2h4.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.emic2h4.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.emic2h4",
     "long_name": "total emission rate of C2H4",
     "frequency": "mon",
@@ -532,7 +532,7 @@
     "CCCma comment": ""
   },
   "emic2h5oh_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.emic2h5oh.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.emic2h5oh.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.emic2h5oh",
     "long_name": "total emission rate of C2H5OH",
     "frequency": "mon",
@@ -551,7 +551,7 @@
     "CCCma comment": ""
   },
   "emic2h6_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.emic2h6.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.emic2h6.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.emic2h6",
     "long_name": "total emission rate of C2H6",
     "frequency": "mon",
@@ -570,7 +570,7 @@
     "CCCma comment": ""
   },
   "emic3h6_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.emic3h6.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.emic3h6.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.emic3h6",
     "long_name": "total emission rate of C3H6",
     "frequency": "mon",
@@ -589,7 +589,7 @@
     "CCCma comment": ""
   },
   "emic3h8_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.emic3h8.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.emic3h8.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.emic3h8",
     "long_name": "total emission rate of C3H8",
     "frequency": "mon",
@@ -608,7 +608,7 @@
     "CCCma comment": ""
   },
   "emic4h10_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.emic4h10.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.emic4h10.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.emic4h10",
     "long_name": "total emission rate of C4H10",
     "frequency": "mon",
@@ -627,7 +627,7 @@
     "CCCma comment": ""
   },
   "emich3oh_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.emich3oh.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.emich3oh.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.emich3oh",
     "long_name": "total emission rate of CH3OH",
     "frequency": "mon",
@@ -646,7 +646,7 @@
     "CCCma comment": ""
   },
   "emich4_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.emich4.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.emich4.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.emich4",
     "long_name": "total emission rate of CH4",
     "frequency": "mon",
@@ -665,7 +665,7 @@
     "CCCma comment": ""
   },
   "emih2_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.emih2.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.emih2.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.emih2",
     "long_name": "Total emission rate of molecular hydrogen (H2)",
     "frequency": "mon",
@@ -684,7 +684,7 @@
     "CCCma comment": ""
   },
   "emilkch4_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.emilkch4.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.emilkch4.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.emilkch4",
     "long_name": "lake emission rate of CH4",
     "frequency": "mon",
@@ -703,7 +703,7 @@
     "CCCma comment": ""
   },
   "flashrate_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.flashrate.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.flashrate.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.flashrate",
     "long_name": "Lightning Flash Rate",
     "frequency": "mon",
@@ -722,7 +722,7 @@
     "CCCma comment": ""
   },
   "h2_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.h2.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.h2.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.h2",
     "long_name": "H2 volume mixing ratio",
     "frequency": "mon",
@@ -741,7 +741,7 @@
     "CCCma comment": ""
   },
   "h2loss_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.h2loss.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.h2loss.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.h2loss",
     "long_name": "Chemical destruction of atmospheric H2",
     "frequency": "mon",
@@ -760,7 +760,7 @@
     "CCCma comment": ""
   },
   "h2prod_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.h2prod.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.h2prod.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.h2prod",
     "long_name": "chemical production of atmospheric H2",
     "frequency": "mon",
@@ -778,8 +778,8 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
-  "hcfc22_tavg-u-hm-u": {
-    "CMIP7 Compound Name": "atmosChem.hcfc22.tavg-u-hm-u.mon.GLB",
+  "hcfc22_tavg-u-hm-air": {
+    "CMIP7 Compound Name": "atmosChem.hcfc22.tavg-u-hm-air.mon.glb",
     "CMIP6 Compound Name": "Amon.hcfc22global",
     "long_name": "Global Mean Mole Fraction of HCFC22",
     "frequency": "mon",
@@ -798,7 +798,7 @@
     "CCCma comment": ""
   },
   "meanage_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.meanage.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.meanage.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.meanage",
     "long_name": "Mean Age of Stratospheric Air",
     "frequency": "mon",
@@ -817,7 +817,7 @@
     "CCCma comment": ""
   },
   "meanage_tavg-p39-hy-air": {
-    "CMIP7 Compound Name": "atmosChem.meanage.tavg-p39-hy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.meanage.tavg-p39-hy-air.mon.glb",
     "CMIP6 Compound Name": "AERmonZ.meanage",
     "long_name": "Mean Age of Stratospheric Air",
     "frequency": "mon",
@@ -836,7 +836,7 @@
     "CCCma comment": ""
   },
   "n2o_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.n2o.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.n2o.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.n2o",
     "long_name": "Mole Fraction of N2O",
     "frequency": "mon",
@@ -855,7 +855,7 @@
     "CCCma comment": ""
   },
   "n2o_tavg-p19-hxy-air": {
-    "CMIP7 Compound Name": "atmosChem.n2o.tavg-p19-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.n2o.tavg-p19-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Amon.n2o",
     "long_name": "Mole Fraction of N2O",
     "frequency": "mon",
@@ -874,7 +874,7 @@
     "CCCma comment": "IBUF(7)=10, only one value in record"
   },
   "n2o_tavg-p39-hy-air": {
-    "CMIP7 Compound Name": "atmosChem.n2o.tavg-p39-hy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.n2o.tavg-p39-hy-air.mon.glb",
     "CMIP6 Compound Name": "AERmonZ.n2o",
     "long_name": "Mole Fraction of N2O",
     "frequency": "mon",
@@ -892,8 +892,8 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
-  "n2o_tavg-u-hm-u": {
-    "CMIP7 Compound Name": "atmosChem.n2o.tavg-u-hm-u.mon.GLB",
+  "n2o_tavg-u-hm-air": {
+    "CMIP7 Compound Name": "atmosChem.n2o.tavg-u-hm-air.mon.glb",
     "CMIP6 Compound Name": "Amon.n2oglobal",
     "long_name": "Global Mean Mole Fraction of N2O",
     "frequency": "mon",
@@ -912,7 +912,7 @@
     "CCCma comment": ""
   },
   "n2o_tclm-p19-hxy-air": {
-    "CMIP7 Compound Name": "atmosChem.n2o.tclm-p19-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.n2o.tclm-p19-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Amon.n2oClim",
     "long_name": "Mole Fraction of N2O",
     "frequency": "mon",
@@ -930,8 +930,8 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
-  "n2o_tclm-u-hm-u": {
-    "CMIP7 Compound Name": "atmosChem.n2o.tclm-u-hm-u.mon.GLB",
+  "n2o_tclm-u-hm-air": {
+    "CMIP7 Compound Name": "atmosChem.n2o.tclm-u-hm-air.mon.glb",
     "CMIP6 Compound Name": "Amon.n2oglobalClim",
     "long_name": "Global Mean Mole Fraction of N2O",
     "frequency": "mon",
@@ -950,7 +950,7 @@
     "CCCma comment": ""
   },
   "o3_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.o3.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.o3.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.o3",
     "long_name": "Mole Fraction of O3",
     "frequency": "mon",
@@ -969,7 +969,7 @@
     "CCCma comment": ""
   },
   "o3_tavg-p19-hxy-air": {
-    "CMIP7 Compound Name": "atmosChem.o3.tavg-p19-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.o3.tavg-p19-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Amon.o3",
     "long_name": "Mole Fraction of O3",
     "frequency": "mon",
@@ -988,7 +988,7 @@
     "CCCma comment": ""
   },
   "o3_tavg-p39-hy-air": {
-    "CMIP7 Compound Name": "atmosChem.o3.tavg-p39-hy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.o3.tavg-p39-hy-air.mon.glb",
     "CMIP6 Compound Name": "AERmonZ.o3",
     "long_name": "Mole Fraction of O3",
     "frequency": "mon",
@@ -1007,7 +1007,7 @@
     "CCCma comment": ""
   },
   "o3_tclm-p19-hxy-air": {
-    "CMIP7 Compound Name": "atmosChem.o3.tclm-p19-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.o3.tclm-p19-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Amon.o3Clim",
     "long_name": "Mole Fraction of O3",
     "frequency": "mon",
@@ -1026,7 +1026,7 @@
     "CCCma comment": ""
   },
   "o3_tpt-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.o3.tpt-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.o3.tpt-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.o3inst",
     "long_name": "O3 volume mixing ratio",
     "frequency": "mon",
@@ -1045,7 +1045,7 @@
     "CCCma comment": ""
   },
   "o3ste_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.o3ste.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.o3ste.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.o3ste",
     "long_name": "Stratospheric Ozone Tracer Volume Mixing Ratio",
     "frequency": "mon",
@@ -1064,7 +1064,7 @@
     "CCCma comment": ""
   },
   "rlutch4ref_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.rlutch4ref.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.rlutch4ref.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.rlutch4ref",
     "long_name": "TOA outgoing longwave flux assuming reference methane field",
     "frequency": "mon",
@@ -1083,7 +1083,7 @@
     "CCCma comment": ""
   },
   "rlutcsch4ref_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.rlutcsch4ref.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.rlutcsch4ref.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.rlutcsch4ref",
     "long_name": "TOA outgoing longwave flux assuming clear sky and reference methane field",
     "frequency": "mon",
@@ -1102,7 +1102,7 @@
     "CCCma comment": ""
   },
   "rlutcso3ref_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.rlutcso3ref.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.rlutcso3ref.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.rlutcso3ref",
     "long_name": "TOA outgoing longwave flux assuming clear sky and reference ozone field",
     "frequency": "mon",
@@ -1121,7 +1121,7 @@
     "CCCma comment": ""
   },
   "rluto3ref_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.rluto3ref.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.rluto3ref.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.rluto3ref",
     "long_name": "toa_outgoing_longwave_flux_assuming_reference_mole_fraction_of_ozone_in_air",
     "frequency": "mon",
@@ -1140,7 +1140,7 @@
     "CCCma comment": ""
   },
   "rsutch4ref_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.rsutch4ref.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.rsutch4ref.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.rsutch4ref",
     "long_name": "TOA outgoing shortwave flux assuming reference methane",
     "frequency": "mon",
@@ -1159,7 +1159,7 @@
     "CCCma comment": ""
   },
   "rsutcsch4ref_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.rsutcsch4ref.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.rsutcsch4ref.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.rsutcsch4ref",
     "long_name": "TOA outgoing shortwave flux assuming clear-sky and reference methane field",
     "frequency": "mon",
@@ -1178,7 +1178,7 @@
     "CCCma comment": ""
   },
   "rsutcso3ref_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.rsutcso3ref.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.rsutcso3ref.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.rsutcso3ref",
     "long_name": "TOA shortwave flux assuming clear sky and reference ozone",
     "frequency": "mon",
@@ -1197,7 +1197,7 @@
     "CCCma comment": ""
   },
   "rsuto3ref_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.rsuto3ref.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.rsuto3ref.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.rsuto3ref",
     "long_name": "TOA shortwave flux assuming reference ozone field",
     "frequency": "mon",
@@ -1216,7 +1216,7 @@
     "CCCma comment": ""
   },
   "stratch4loss_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.stratch4loss.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.stratch4loss.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.stratch4loss",
     "long_name": "Loss of Stratospheric Methane by all chemical destruction",
     "frequency": "mon",
@@ -1235,7 +1235,7 @@
     "CCCma comment": ""
   },
   "tropch4loss_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.tropch4loss.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.tropch4loss.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.tropch4loss",
     "long_name": "Loss of Tropospheric Methane by all chemical destruction",
     "frequency": "mon",
@@ -1254,7 +1254,7 @@
     "CCCma comment": ""
   },
   "tropch4lossoh_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.tropch4lossoh.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.tropch4lossoh.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.tropch4lossoh",
     "long_name": "Tropospheric loss of methane by OH",
     "frequency": "mon",
@@ -1273,7 +1273,7 @@
     "CCCma comment": ""
   },
   "tropdo3chm_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.tropdo3chm.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.tropdo3chm.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.tropdo3chm",
     "long_name": "Net Chemistry Tendency of O3 in troposphere",
     "frequency": "mon",
@@ -1292,7 +1292,7 @@
     "CCCma comment": ""
   },
   "tropo3ste_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.tropo3ste.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.tropo3ste.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.tropo3ste",
     "long_name": "Tropospheric ozone volume mixing ratio due to stratosphere-troposphere exchange (STE)",
     "frequency": "mon",
@@ -1311,7 +1311,7 @@
     "CCCma comment": ""
   },
   "wethno3_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.wethno3.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.wethno3.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.wethno3",
     "long_name": "wet deposition of HNO3",
     "frequency": "mon",
@@ -1330,7 +1330,7 @@
     "CCCma comment": ""
   },
   "wetnh3_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.wetnh3.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.wetnh3.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.wetnh3",
     "long_name": "Wet Deposition Rate of NH3",
     "frequency": "mon",
@@ -1349,7 +1349,7 @@
     "CCCma comment": ""
   },
   "wetnh4_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.wetnh4.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.wetnh4.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.wetnh4",
     "long_name": "Wet Deposition Rate of NH4",
     "frequency": "mon",
@@ -1368,7 +1368,7 @@
     "CCCma comment": ""
   },
   "wetno3_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.wetno3.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.wetno3.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.wetno3",
     "long_name": "Wet deposition of nitrate aerosol",
     "frequency": "mon",
@@ -1387,7 +1387,7 @@
     "CCCma comment": ""
   },
   "wetnoy_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.wetnoy.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmosChem.wetnoy.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.wetnoy",
     "long_name": "Wet Deposition Rate of NOy Including Aerosol Nitrate",
     "frequency": "mon",
