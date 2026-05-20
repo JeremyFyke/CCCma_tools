@@ -1,0 +1,36 @@
+{
+    "v51-cc-fc-lv2": {
+        "Run ID": "v51-cc-fc-lv2",
+        "Activity ID": "CMIP",
+        "Experiment ID": "piControl",
+        "Source ID": "CanESM5",
+        "sub Experiment ID": "none",
+        "Variant Label": "r1i1p2f1",
+        "Variant Info": "",
+        "Parent Run ID": "test-parent",
+        "Branch Time in Parent": "1950:01:01:00",
+        "Branch Time in Child": "1950:01:01:00",
+        "NC start:stop year": "1950:2014",
+        "user": "rja001",
+        "hall": "ppp6",
+        "Vars to exclude": "",
+        "Comment": ""
+    },
+    "test-parent": {
+        "Run ID": "test-parent",
+        "Activity ID": "CMIP",
+        "Experiment ID": "piControl-spinup",
+        "Source ID": "CanESM5",
+        "sub Experiment ID": "none",
+        "Variant Label": "r1i1p2f1",
+        "Variant Info": "",
+        "Parent Run ID": "test-parent2",
+        "Branch Time in Parent": "1950:01:01:00",
+        "Branch Time in Child": "1950:01:01:00",
+        "NC start:stop year": "1950:2014",
+        "user": "rja001",
+        "hall": "ppp6",
+        "Vars to exclude": "",
+        "Comment": ""
+    }
+}

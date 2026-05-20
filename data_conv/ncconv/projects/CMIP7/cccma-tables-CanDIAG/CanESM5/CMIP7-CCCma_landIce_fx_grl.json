@@ -1,6 +1,6 @@
 {
   "hfgeoubed_ti-u-hxy-gis": {
-    "CMIP7 Compound Name": "landIce.hfgeoubed.ti-u-hxy-gis.fx.GRL",
+    "CMIP7 Compound Name": "landIce.hfgeoubed.ti-u-hxy-gis.fx.grl",
     "CMIP6 Compound Name": "IfxGre.hfgeoubed",
     "long_name": "Geothermal Heat Flux Beneath Land Ice",
     "frequency": "fx",
@@ -19,7 +19,7 @@
     "CCCma comment": ""
   },
   "lithk_ti-u-hxy-is": {
-    "CMIP7 Compound Name": "landIce.lithk.ti-u-hxy-is.fx.GRL",
+    "CMIP7 Compound Name": "landIce.lithk.ti-u-hxy-is.fx.grl",
     "CMIP6 Compound Name": "IfxGre.lithk",
     "long_name": "Ice Sheet Thickness",
     "frequency": "fx",
@@ -38,7 +38,7 @@
     "CCCma comment": ""
   },
   "topg_ti-u-hxy-gis": {
-    "CMIP7 Compound Name": "landIce.topg.ti-u-hxy-gis.fx.GRL",
+    "CMIP7 Compound Name": "landIce.topg.ti-u-hxy-gis.fx.grl",
     "CMIP6 Compound Name": "IfxGre.topg",
     "long_name": "Bedrock Altitude",
     "frequency": "fx",
