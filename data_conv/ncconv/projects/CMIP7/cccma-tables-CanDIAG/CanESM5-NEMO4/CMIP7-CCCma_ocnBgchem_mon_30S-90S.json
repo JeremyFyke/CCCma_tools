@@ -598,7 +598,7 @@
     "units": "1",
     "dimensions": "longitude latitude time depth0m",
     "cell_measures": "area: areacello",
-    "CCCma TS var name": "ph",
+    "CCCma TS var name": "phos",
     "CCCma diag file": "1m_diad_t",
     "CCCma optional deck": "",
     "CCCma units": "1",
