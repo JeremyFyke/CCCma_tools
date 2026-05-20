@@ -272,9 +272,6 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
                           original_name=cccvar, history=ccchistory,
                           comment=ccccomment, missing_value=misval)
 
-    # Capped at 2 for CMORization (cannot exceed 2 per CMIP guidelines)
-    if deflate > 0: cmor.set_deflate(varid, True, True, min([deflate,2]))
-
     if project in ['CMIP7']:
         # Apply attributes that are specific to a requested DR variable, as identified by its CMIP7 compound name.
         # (The CMIP7 CMOR tables specify attributes that are specific to branded variables, which differs from a
@@ -310,9 +307,10 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         if cmip7_compound_name in overrides:
             var_long_name = overrides[cmip7_compound_name]
             cmor.set_variable_attribute(varid, 'long_name', 'c', var_long_name)
+    
+    # Capped at 2 for CMORization (cannot exceed 2 per CMIP guidelines)
+    if deflate > 0: cmor.set_deflate(varid, True, True, min([deflate,2]))
 
-
->>>>>>> CCCma/v6.0_release
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Do the CMOR writing
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
