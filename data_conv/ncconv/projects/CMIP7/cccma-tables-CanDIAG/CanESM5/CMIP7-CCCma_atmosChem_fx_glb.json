@@ -1,6 +1,6 @@
 {
   "ch4ref_ti-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.ch4ref.ti-al-hxy-u.fx.GLB",
+    "CMIP7 Compound Name": "atmosChem.ch4ref.ti-al-hxy-u.fx.glb",
     "CMIP6 Compound Name": "AERfx.ch4ref",
     "long_name": "Reference mole fraction of methane in air",
     "frequency": "fx",
@@ -19,7 +19,7 @@
     "CCCma comment": ""
   },
   "o3ref_tclm-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.o3ref.tclm-al-hxy-u.fx.GLB",
+    "CMIP7 Compound Name": "atmosChem.o3ref.tclm-al-hxy-u.fx.glb",
     "CMIP6 Compound Name": "AERfx.o3refClim",
     "long_name": "Fixed Reference Climatology of Mole Fraction of Ozone in Air",
     "frequency": "fx",
@@ -38,7 +38,7 @@
     "CCCma comment": ""
   },
   "o3ref_ti-al-hxy-u": {
-    "CMIP7 Compound Name": "atmosChem.o3ref.ti-al-hxy-u.fx.GLB",
+    "CMIP7 Compound Name": "atmosChem.o3ref.ti-al-hxy-u.fx.glb",
     "CMIP6 Compound Name": "AERfx.o3ref",
     "long_name": "Fixed Reference Mole Fraction of Ozone in Air",
     "frequency": "fx",

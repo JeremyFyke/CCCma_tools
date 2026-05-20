@@ -1,6 +1,6 @@
 {
   "albc_tavg-u-hxy-veg": {
-    "CMIP7 Compound Name": "land.albc.tavg-u-hxy-veg.mon.GLB",
+    "CMIP7 Compound Name": "land.albc.tavg-u-hxy-veg.mon.glb",
     "CMIP6 Compound Name": "Emon.albc",
     "long_name": "Canopy Albedo",
     "frequency": "mon",
@@ -19,7 +19,7 @@
     "CCCma comment": ""
   },
   "baresoilFrac_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.baresoilFrac.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "land.baresoilFrac.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Lmon.baresoilFrac",
     "long_name": "Bare Soil Percentage Area Coverage",
     "frequency": "mon",
@@ -38,7 +38,7 @@
     "CCCma comment": "This is time variant in !CanESM runs if they include land use change. This is basically 1 minus sum of fractional coverage of all vegetation types from a land cover scenario file."
   },
   "burntFractionAll_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.burntFractionAll.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "land.burntFractionAll.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Lmon.burntFractionAll",
     "long_name": "Percentage of Entire Grid Cell That Is Covered by Burnt Vegetation (All Classes)",
     "frequency": "mon",
@@ -57,7 +57,7 @@
     "CCCma comment": ""
   },
   "c13Land_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.c13Land.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.c13Land.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.c13Land",
     "long_name": "Mass of 13C in All Terrestrial Carbon Pools",
     "frequency": "mon",
@@ -76,7 +76,7 @@
     "CCCma comment": ""
   },
   "c13Litter_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.c13Litter.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.c13Litter.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.c13Litter",
     "long_name": "Mass of 13C in Litter Pool",
     "frequency": "mon",
@@ -95,7 +95,7 @@
     "CCCma comment": ""
   },
   "c13Soil_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.c13Soil.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.c13Soil.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.c13Soil",
     "long_name": "Mass of 13C in Soil Pool",
     "frequency": "mon",
@@ -114,7 +114,7 @@
     "CCCma comment": ""
   },
   "c13Veg_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.c13Veg.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.c13Veg.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.c13Veg",
     "long_name": "Mass of 13C in Vegetation",
     "frequency": "mon",
@@ -133,7 +133,7 @@
     "CCCma comment": ""
   },
   "c14Land_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.c14Land.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.c14Land.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.c14Land",
     "long_name": "Mass of 14C in All Terrestrial Carbon Pools",
     "frequency": "mon",
@@ -152,7 +152,7 @@
     "CCCma comment": ""
   },
   "c14Litter_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.c14Litter.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.c14Litter.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.c14Litter",
     "long_name": "Mass of 14C in Litter Pool",
     "frequency": "mon",
@@ -171,7 +171,7 @@
     "CCCma comment": ""
   },
   "c14Soil_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.c14Soil.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.c14Soil.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.c14Soil",
     "long_name": "Mass of 14C in Soil Pool",
     "frequency": "mon",
@@ -190,7 +190,7 @@
     "CCCma comment": ""
   },
   "c14Veg_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.c14Veg.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.c14Veg.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.c14Veg",
     "long_name": "Mass of 14C in Vegetation",
     "frequency": "mon",
@@ -209,7 +209,7 @@
     "CCCma comment": ""
   },
   "c3PftFrac_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.c3PftFrac.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "land.c3PftFrac.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Lmon.c3PftFrac",
     "long_name": "Percentage Cover by C3 Plant Functional Type",
     "frequency": "mon",
@@ -228,7 +228,7 @@
     "CCCma comment": "Land cover data are input into the model. This is basically sum of fractional coverage of vegetation types 1, 2, 3, 4, 5, 6 and 8"
   },
   "c4PftFrac_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.c4PftFrac.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "land.c4PftFrac.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Lmon.c4PftFrac",
     "long_name": "Percentage Cover by C4 Plant Functional Type",
     "frequency": "mon",
@@ -247,7 +247,7 @@
     "CCCma comment": "Land cover data are input into the model. This is basically sum of fractional coverage of vegetation types 7 and 9."
   },
   "cGeologicStorage_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.cGeologicStorage.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "land.cGeologicStorage.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Lmon.cGeologicStorage",
     "long_name": "Carbon Mass in Geologic Storage",
     "frequency": "mon",
@@ -266,7 +266,7 @@
     "CCCma comment": ""
   },
   "cLand_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.cLand.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.cLand.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.cLand",
     "long_name": "Total Carbon in All Terrestrial Carbon Pools",
     "frequency": "mon",
@@ -285,7 +285,7 @@
     "CCCma comment": ""
   },
   "cLeaf_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.cLeaf.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.cLeaf.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Lmon.cLeaf",
     "long_name": "Carbon Mass in Leaves",
     "frequency": "mon",
@@ -304,7 +304,7 @@
     "CCCma comment": ""
   },
   "cLitterCwd_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.cLitterCwd.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.cLitterCwd.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.cLitterCwd",
     "long_name": "Carbon Mass in Coarse Woody Debris",
     "frequency": "mon",
@@ -323,7 +323,7 @@
     "CCCma comment": ""
   },
   "cLitterSubSurf_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.cLitterSubSurf.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.cLitterSubSurf.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.cLitterSubSurf",
     "long_name": "Carbon Mass in Below-Ground Litter",
     "frequency": "mon",
@@ -342,7 +342,7 @@
     "CCCma comment": ""
   },
   "cLitterSurf_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.cLitterSurf.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.cLitterSurf.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.cLitterSurf",
     "long_name": "Carbon Mass in Above-Ground Litter",
     "frequency": "mon",
@@ -361,7 +361,7 @@
     "CCCma comment": ""
   },
   "cLitter_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.cLitter.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.cLitter.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Lmon.cLitter",
     "long_name": "Carbon Mass in Litter Pool",
     "frequency": "mon",
@@ -380,7 +380,7 @@
     "CCCma comment": ""
   },
   "cOther_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.cOther.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.cOther.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.cOther",
     "long_name": "Carbon Mass in Vegetation Components Other than Leaves, Stems and Roots",
     "frequency": "mon",
@@ -399,7 +399,7 @@
     "CCCma comment": ""
   },
   "cProduct_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.cProduct.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.cProduct.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Lmon.cProduct",
     "long_name": "Carbon Mass in Products of Land-Use Change",
     "frequency": "mon",
@@ -418,7 +418,7 @@
     "CCCma comment": "LUC products are not saved explicitly"
   },
   "cRoot_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.cRoot.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.cRoot.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Lmon.cRoot",
     "long_name": "Carbon Mass in Roots",
     "frequency": "mon",
@@ -437,7 +437,7 @@
     "CCCma comment": ""
   },
   "cSoilPools_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.cSoilPools.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.cSoilPools.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.cSoilPools",
     "long_name": "Carbon Mass in Each Model Soil Pool (Summed over Vertical Levels)",
     "frequency": "mon",
@@ -456,7 +456,7 @@
     "CCCma comment": ""
   },
   "cSoil_tavg-d100cm-hxy-lnd": {
-    "CMIP7 Compound Name": "land.cSoil.tavg-d100cm-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.cSoil.tavg-d100cm-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.cSoilAbove1m",
     "long_name": "Carbon Mass in Soil Pool Above 1m Depth",
     "frequency": "mon",
@@ -475,7 +475,7 @@
     "CCCma comment": ""
   },
   "cSoil_tavg-sl-hxy-lnd": {
-    "CMIP7 Compound Name": "land.cSoil.tavg-sl-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.cSoil.tavg-sl-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.cSoilLevels",
     "long_name": "Carbon Mass in Each Model Soil Level (Summed over All Soil Carbon Pools in That Level)",
     "frequency": "mon",
@@ -494,7 +494,7 @@
     "CCCma comment": ""
   },
   "cSoil_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.cSoil.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.cSoil.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.cSoil",
     "long_name": "Carbon Mass in Model Soil Pool",
     "frequency": "mon",
@@ -513,7 +513,7 @@
     "CCCma comment": ""
   },
   "cStem_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.cStem.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.cStem.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.cStem",
     "long_name": "Carbon Mass in Stem",
     "frequency": "mon",
@@ -532,7 +532,7 @@
     "CCCma comment": ""
   },
   "cVeg_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.cVeg.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.cVeg.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Lmon.cVeg",
     "long_name": "Carbon Mass in Vegetation",
     "frequency": "mon",
@@ -551,7 +551,7 @@
     "CCCma comment": ""
   },
   "cVeg_tavg-u-hxy-ng": {
-    "CMIP7 Compound Name": "land.cVeg.tavg-u-hxy-ng.mon.GLB",
+    "CMIP7 Compound Name": "land.cVeg.tavg-u-hxy-ng.mon.glb",
     "CMIP6 Compound Name": "Emon.cVegGrass",
     "long_name": "Carbon Mass in Vegetation on Grass Tiles",
     "frequency": "mon",
@@ -570,7 +570,7 @@
     "CCCma comment": ""
   },
   "cVeg_tavg-u-hxy-shb": {
-    "CMIP7 Compound Name": "land.cVeg.tavg-u-hxy-shb.mon.GLB",
+    "CMIP7 Compound Name": "land.cVeg.tavg-u-hxy-shb.mon.glb",
     "CMIP6 Compound Name": "Emon.cVegShrub",
     "long_name": "Carbon Mass in Vegetation on Shrub Tiles",
     "frequency": "mon",
@@ -589,7 +589,7 @@
     "CCCma comment": ""
   },
   "cVeg_tavg-u-hxy-tree": {
-    "CMIP7 Compound Name": "land.cVeg.tavg-u-hxy-tree.mon.GLB",
+    "CMIP7 Compound Name": "land.cVeg.tavg-u-hxy-tree.mon.glb",
     "CMIP6 Compound Name": "Emon.cVegTree",
     "long_name": "Carbon Mass in Vegetation on Tree Tiles",
     "frequency": "mon",
@@ -608,7 +608,7 @@
     "CCCma comment": ""
   },
   "cnc_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.cnc.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "land.cnc.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.cnc",
     "long_name": "Canopy Covered Area Percentage",
     "frequency": "mon",
@@ -627,7 +627,7 @@
     "CCCma comment": "this is the same as vegFrac"
   },
   "cropFracC3_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.cropFracC3.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "land.cropFracC3.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.cropFracC3",
     "long_name": "Percentage Cover by C3 Crops",
     "frequency": "mon",
@@ -646,7 +646,7 @@
     "CCCma comment": ""
   },
   "cropFracC4_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.cropFracC4.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "land.cropFracC4.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.cropFracC4",
     "long_name": "Percentage Cover by C4 Crops",
     "frequency": "mon",
@@ -665,7 +665,7 @@
     "CCCma comment": ""
   },
   "cropFrac_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.cropFrac.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "land.cropFrac.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Lmon.cropFrac",
     "long_name": "Percentage Crop Cover",
     "frequency": "mon",
@@ -684,7 +684,7 @@
     "CCCma comment": "This is the sum of fractional coverage of vegetation types 6 and 7."
   },
   "evspsblpot_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.evspsblpot.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.evspsblpot.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.evspsblpot",
     "long_name": "Potential Evapotranspiration",
     "frequency": "mon",
@@ -703,7 +703,7 @@
     "CCCma comment": ""
   },
   "evspsblsoi_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.evspsblsoi.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.evspsblsoi.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Lmon.evspsblsoi",
     "long_name": "Water Evaporation from Soil",
     "frequency": "mon",
@@ -722,7 +722,7 @@
     "CCCma comment": ""
   },
   "evspsblveg_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.evspsblveg.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.evspsblveg.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Lmon.evspsblveg",
     "long_name": "Evaporation from Canopy",
     "frequency": "mon",
@@ -741,7 +741,7 @@
     "CCCma comment": ""
   },
   "fAnthDisturb_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fAnthDisturb.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fAnthDisturb.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fAnthDisturb",
     "long_name": "Carbon Mass Flux from Vegetation, Litter or Soil Pools into the Atmosphere Due to any Human Activity [kgC m-2 s-1]",
     "frequency": "mon",
@@ -760,7 +760,7 @@
     "CCCma comment": ""
   },
   "fBNF_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fBNF.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fBNF.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fBNF",
     "long_name": "Biological Nitrogen Fixation",
     "frequency": "mon",
@@ -779,7 +779,7 @@
     "CCCma comment": ""
   },
   "fCLandToOcean_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fCLandToOcean.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fCLandToOcean.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fCLandToOcean",
     "long_name": "Lateral Transfer of Carbon out of Grid Cell That Eventually Goes into Ocean",
     "frequency": "mon",
@@ -798,7 +798,7 @@
     "CCCma comment": ""
   },
   "fDeforestToAtmos_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fDeforestToAtmos.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fDeforestToAtmos.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fDeforestToAtmos",
     "long_name": "Deforested Biomass That Goes into Atmosphere as a Result of Anthropogenic Land-Use Change [kgC m-2 s-1]",
     "frequency": "mon",
@@ -817,7 +817,7 @@
     "CCCma comment": "(CFLV)*12.011E-09 = Kg C/m2.s"
   },
   "fDeforestToProduct_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fDeforestToProduct.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fDeforestToProduct.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fDeforestToProduct",
     "long_name": "Deforested Biomass That Goes into Product Pool as a Result of Anthropogenic Land-Use Change",
     "frequency": "mon",
@@ -836,7 +836,7 @@
     "CCCma comment": "(CFLD+CFLH)*12.011E-09 = Kg C/m2.s"
   },
   "fFireAll_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fFireAll.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fFireAll.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fFireAll",
     "long_name": "Carbon Mass Flux into Atmosphere Due to CO2 Emission from Fire Including All Sources [kgC m-2 s-1]",
     "frequency": "mon",
@@ -855,7 +855,7 @@
     "CCCma comment": ""
   },
   "fFireNat_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fFireNat.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fFireNat.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fFireNat",
     "long_name": "Carbon Mass Flux into Atmosphere Due to CO2 Emission from Natural Fire [kgC m-2 s-1]",
     "frequency": "mon",
@@ -874,7 +874,7 @@
     "CCCma comment": ""
   },
   "fFire_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fFire.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fFire.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Lmon.fFire",
     "long_name": "Carbon Mass Flux into Atmosphere Due to CO2 Emission from Fire Excluding Land-Use Change [kgC m-2 s-1]",
     "frequency": "mon",
@@ -893,7 +893,7 @@
     "CCCma comment": "(CFFV + CFFD)*12.011E-9 ( CFFV CFFD are zero in !CanESM2 runs - VA)"
   },
   "fHarvestToAtmos_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fHarvestToAtmos.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fHarvestToAtmos.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fHarvestToAtmos",
     "long_name": "Harvested Biomass That Goes Straight into Atmosphere as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -912,7 +912,7 @@
     "CCCma comment": ""
   },
   "fHarvestToGeologicStorage_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fHarvestToGeologicStorage.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fHarvestToGeologicStorage.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Lmon.fHarvestToGeologicStorage",
     "long_name": "Harvested Biomass That Goes into Geological Storage",
     "frequency": "mon",
@@ -931,7 +931,7 @@
     "CCCma comment": ""
   },
   "fHarvestToProduct_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fHarvestToProduct.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fHarvestToProduct.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fHarvestToProduct",
     "long_name": "Harvested Biomass That Goes into Product Pool",
     "frequency": "mon",
@@ -950,7 +950,7 @@
     "CCCma comment": ""
   },
   "fLitterFire_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fLitterFire.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fLitterFire.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fLitterFire",
     "long_name": "Carbon Mass Flux from Litter, CWD or any non-Living Pool into Atmosphere Due to CO2 Emission from All Fire [kgC m-2 s-1]",
     "frequency": "mon",
@@ -969,7 +969,7 @@
     "CCCma comment": ""
   },
   "fLitterSoil_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fLitterSoil.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fLitterSoil.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Lmon.fLitterSoil",
     "long_name": "Total Carbon Mass Flux from Litter to Soil",
     "frequency": "mon",
@@ -988,7 +988,7 @@
     "CCCma comment": "CFHT*12.011E-9"
   },
   "fLuc_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fLuc.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fLuc.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fLuc",
     "long_name": "Net Carbon Mass Flux into Atmosphere Due to Land-Use Change [kgC m-2 s-1]",
     "frequency": "mon",
@@ -1007,7 +1007,7 @@
     "CCCma comment": "We can't save this because of the model structure."
   },
   "fLulccAtmLut_tavg-u-hxy-multi": {
-    "CMIP7 Compound Name": "land.fLulccAtmLut.tavg-u-hxy-multi.mon.GLB",
+    "CMIP7 Compound Name": "land.fLulccAtmLut.tavg-u-hxy-multi.mon.glb",
     "CMIP6 Compound Name": "Emon.fLulccAtmLut",
     "long_name": "Carbon Transferred Directly to Atmosphere Due to any Land-Use or Land-Cover Change Activities [kgC m-2 s-1]",
     "frequency": "mon",
@@ -1026,7 +1026,7 @@
     "CCCma comment": ""
   },
   "fN2O_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fN2O.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fN2O.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fN2O",
     "long_name": "Total Land N2O Flux",
     "frequency": "mon",
@@ -1045,7 +1045,7 @@
     "CCCma comment": ""
   },
   "fNAnthDisturb_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fNAnthDisturb.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fNAnthDisturb.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fNAnthDisturb",
     "long_name": "Nitrogen Mass Flux out of Land Due to any Human Activity",
     "frequency": "mon",
@@ -1064,7 +1064,7 @@
     "CCCma comment": ""
   },
   "fNLandToOcean_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fNLandToOcean.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fNLandToOcean.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fNLandToOcean",
     "long_name": "Lateral Transfer of Nitrogen out of Grid Cell That Eventually Goes into Ocean",
     "frequency": "mon",
@@ -1083,7 +1083,7 @@
     "CCCma comment": ""
   },
   "fNLitterSoil_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fNLitterSoil.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fNLitterSoil.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fNLitterSoil",
     "long_name": "Total Nitrogen Mass Flux from Litter to Soil",
     "frequency": "mon",
@@ -1102,7 +1102,7 @@
     "CCCma comment": ""
   },
   "fNOx_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fNOx.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fNOx.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fNOx",
     "long_name": "Total Land NOx Flux",
     "frequency": "mon",
@@ -1121,7 +1121,7 @@
     "CCCma comment": ""
   },
   "fNProduct_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fNProduct.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fNProduct.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fNProduct",
     "long_name": "Deforested or Harvested Biomass as a Result of Anthropogenic Land-Use or Change",
     "frequency": "mon",
@@ -1140,7 +1140,7 @@
     "CCCma comment": ""
   },
   "fNVegLitter_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fNVegLitter.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fNVegLitter.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fNVegLitter",
     "long_name": "Total Nitrogen Mass Flux from Vegetation to Litter",
     "frequency": "mon",
@@ -1159,7 +1159,7 @@
     "CCCma comment": ""
   },
   "fNVegSoil_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fNVegSoil.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fNVegSoil.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fNVegSoil",
     "long_name": "Total Nitrogen Mass Flux from Vegetation Directly to Soil",
     "frequency": "mon",
@@ -1178,7 +1178,7 @@
     "CCCma comment": ""
   },
   "fNdep_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fNdep.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fNdep.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fNdep",
     "long_name": "Dry and Wet Deposition of Reactive Nitrogen onto Land",
     "frequency": "mon",
@@ -1197,7 +1197,7 @@
     "CCCma comment": ""
   },
   "fNfert_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fNfert.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fNfert.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fNfert",
     "long_name": "Total Nitrogen Added for Cropland Fertilisation (Artificial and Manure)",
     "frequency": "mon",
@@ -1216,7 +1216,7 @@
     "CCCma comment": ""
   },
   "fNgasFire_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fNgasFire.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fNgasFire.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fNgasFire",
     "long_name": "Total Nitrogen Lost to the Atmosphere (Including NHx, NOx, N2O, N2) from Fire",
     "frequency": "mon",
@@ -1235,7 +1235,7 @@
     "CCCma comment": ""
   },
   "fNgasNonFire_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fNgasNonFire.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fNgasNonFire.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fNgasNonFire",
     "long_name": "Total Nitrogen Lost to the Atmosphere (Including NHx, NOx, N2O, N2) from All Processes Except Fire",
     "frequency": "mon",
@@ -1254,7 +1254,7 @@
     "CCCma comment": ""
   },
   "fNgas_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fNgas.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fNgas.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fNgas",
     "long_name": "Total Nitrogen Lost to the Atmosphere (Sum of NHx, NOx, N2O, N2)",
     "frequency": "mon",
@@ -1273,7 +1273,7 @@
     "CCCma comment": ""
   },
   "fNleach_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fNleach.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fNleach.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fNleach",
     "long_name": "Total Nitrogen Loss to Leaching or Runoff (Sum of Ammonium, Nitrite and Nitrate)",
     "frequency": "mon",
@@ -1292,7 +1292,7 @@
     "CCCma comment": ""
   },
   "fNloss_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fNloss.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fNloss.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fNloss",
     "long_name": "Total Nitrogen Lost (Including NHx, NOx, N2O, N2 and Leaching)",
     "frequency": "mon",
@@ -1311,7 +1311,7 @@
     "CCCma comment": ""
   },
   "fNnetmin_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fNnetmin.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fNnetmin.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fNnetmin",
     "long_name": "Net Nitrogen Release from Soil and Litter as the Outcome of Nitrogen Immobilisation and Gross Mineralisation",
     "frequency": "mon",
@@ -1330,7 +1330,7 @@
     "CCCma comment": ""
   },
   "fNup_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fNup.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fNup.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fNup",
     "long_name": "Total Plant Nitrogen Uptake (Sum of Ammonium and Nitrate) Irrespective of the Source of Nitrogen",
     "frequency": "mon",
@@ -1349,7 +1349,7 @@
     "CCCma comment": ""
   },
   "fProductDecomp_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fProductDecomp.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fProductDecomp.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fProductDecomp",
     "long_name": "Decomposition out of Product Pools to CO2 in Atmosphere as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -1368,7 +1368,7 @@
     "CCCma comment": ""
   },
   "fVegFire_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fVegFire.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fVegFire.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fVegFire",
     "long_name": "Carbon Mass Flux from Vegetation into Atmosphere Due to CO2 Emission from All Fire [kgC m-2 s-1]",
     "frequency": "mon",
@@ -1387,7 +1387,7 @@
     "CCCma comment": ""
   },
   "fVegLitterMortality_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fVegLitterMortality.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fVegLitterMortality.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fVegLitterMortality",
     "long_name": "Total Carbon Mass Flux from Vegetation to Litter as a Result of Mortality",
     "frequency": "mon",
@@ -1406,7 +1406,7 @@
     "CCCma comment": ""
   },
   "fVegLitterSenescence_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fVegLitterSenescence.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fVegLitterSenescence.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fVegLitterSenescence",
     "long_name": "Total Carbon Mass Flux from Vegetation to Litter as a Result of Leaf, Branch, and Root Senescence",
     "frequency": "mon",
@@ -1425,7 +1425,7 @@
     "CCCma comment": "(CFLF)*12.011E-09 = Kg C/m2.s"
   },
   "fVegLitter_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fVegLitter.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fVegLitter.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Lmon.fVegLitter",
     "long_name": "Total Carbon Mass Flux from Vegetation to Litter",
     "frequency": "mon",
@@ -1444,7 +1444,7 @@
     "CCCma comment": "CFLF*12.011E-9"
   },
   "fVegSoilMortality_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fVegSoilMortality.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fVegSoilMortality.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fVegSoilMortality",
     "long_name": "Total Carbon Mass Flux from Vegetation to Soil as a Result of Mortality",
     "frequency": "mon",
@@ -1463,7 +1463,7 @@
     "CCCma comment": ""
   },
   "fVegSoilSenescence_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fVegSoilSenescence.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fVegSoilSenescence.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.fVegSoilSenescence",
     "long_name": "Total Carbon Mass Flux from Vegetation to Soil as a Result of Leaf, Branch, and Root Senescence",
     "frequency": "mon",
@@ -1482,7 +1482,7 @@
     "CCCma comment": ""
   },
   "fVegSoil_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.fVegSoil.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.fVegSoil.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Lmon.fVegSoil",
     "long_name": "Total Carbon Mass Flux from Vegetation Directly to Soil",
     "frequency": "mon",
@@ -1501,7 +1501,7 @@
     "CCCma comment": ""
   },
   "fracLut_tpt-u-hxy-u": {
-    "CMIP7 Compound Name": "land.fracLut.tpt-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "land.fracLut.tpt-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.fracLut",
     "long_name": "Percentage of Grid Cell for Each Land-Use Tile",
     "frequency": "mon",
@@ -1520,7 +1520,7 @@
     "CCCma comment": ""
   },
   "gppLut_tavg-u-hxy-multi": {
-    "CMIP7 Compound Name": "land.gppLut.tavg-u-hxy-multi.mon.GLB",
+    "CMIP7 Compound Name": "land.gppLut.tavg-u-hxy-multi.mon.glb",
     "CMIP6 Compound Name": "Emon.gppLut",
     "long_name": "Gross Primary Production on Land-Use Tile as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -1539,7 +1539,7 @@
     "CCCma comment": ""
   },
   "gpp_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.gpp.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.gpp.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Lmon.gpp",
     "long_name": "Carbon Mass Flux out of Atmosphere Due to Gross Primary Production on Land [kgC m-2 s-1]",
     "frequency": "mon",
@@ -1558,7 +1558,7 @@
     "CCCma comment": "changed up to down! d(u-mol C/m2.s) x (12.011E-9) = Kg C/m2.s"
   },
   "gpp_tavg-u-hxy-ng": {
-    "CMIP7 Compound Name": "land.gpp.tavg-u-hxy-ng.mon.GLB",
+    "CMIP7 Compound Name": "land.gpp.tavg-u-hxy-ng.mon.glb",
     "CMIP6 Compound Name": "Emon.gppGrass",
     "long_name": "Gross Primary Production on Grass Tiles as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -1577,7 +1577,7 @@
     "CCCma comment": ""
   },
   "gpp_tavg-u-hxy-shb": {
-    "CMIP7 Compound Name": "land.gpp.tavg-u-hxy-shb.mon.GLB",
+    "CMIP7 Compound Name": "land.gpp.tavg-u-hxy-shb.mon.glb",
     "CMIP6 Compound Name": "Emon.gppShrub",
     "long_name": "Gross Primary Production on Shrub Tiles as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -1596,7 +1596,7 @@
     "CCCma comment": ""
   },
   "gpp_tavg-u-hxy-tree": {
-    "CMIP7 Compound Name": "land.gpp.tavg-u-hxy-tree.mon.GLB",
+    "CMIP7 Compound Name": "land.gpp.tavg-u-hxy-tree.mon.glb",
     "CMIP6 Compound Name": "Emon.gppTree",
     "long_name": "Gross Primary Production on Tree Tiles as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -1615,7 +1615,7 @@
     "CCCma comment": ""
   },
   "gppc13_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.gppc13.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.gppc13.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.gppc13",
     "long_name": "Carbon-13 Mass Flux out of Atmosphere Due to Gross Primary Production on Land [kgC m-2 s-1]",
     "frequency": "mon",
@@ -1634,7 +1634,7 @@
     "CCCma comment": ""
   },
   "gppc14_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.gppc14.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.gppc14.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.gppc14",
     "long_name": "Carbon-14 Mass Flux out of Atmosphere Due to Gross Primary Production on Land [kgC m-2 s-1]",
     "frequency": "mon",
@@ -1653,7 +1653,7 @@
     "CCCma comment": ""
   },
   "grassFracC3_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.grassFracC3.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "land.grassFracC3.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.grassFracC3",
     "long_name": "C3 Natural Grass Area Percentage",
     "frequency": "mon",
@@ -1672,7 +1672,7 @@
     "CCCma comment": ""
   },
   "grassFracC4_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.grassFracC4.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "land.grassFracC4.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.grassFracC4",
     "long_name": "C4 Natural Grass Area Percentage",
     "frequency": "mon",
@@ -1691,7 +1691,7 @@
     "CCCma comment": ""
   },
   "grassFrac_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.grassFrac.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "land.grassFrac.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Lmon.grassFrac",
     "long_name": "Natural Grass Area Percentage",
     "frequency": "mon",
@@ -1710,7 +1710,7 @@
     "CCCma comment": ""
   },
   "hflsLut_tavg-u-hxy-multi": {
-    "CMIP7 Compound Name": "land.hflsLut.tavg-u-hxy-multi.mon.GLB",
+    "CMIP7 Compound Name": "land.hflsLut.tavg-u-hxy-multi.mon.glb",
     "CMIP6 Compound Name": "Emon.hflsLut",
     "long_name": "Latent Heat Flux on Land-Use Tile",
     "frequency": "mon",
@@ -1729,7 +1729,7 @@
     "CCCma comment": ""
   },
   "hfssLut_tavg-u-hxy-multi": {
-    "CMIP7 Compound Name": "land.hfssLut.tavg-u-hxy-multi.mon.GLB",
+    "CMIP7 Compound Name": "land.hfssLut.tavg-u-hxy-multi.mon.glb",
     "CMIP6 Compound Name": "Emon.hfssLut",
     "long_name": "Sensible Heat Flux on Land-Use Tile",
     "frequency": "mon",
@@ -1748,7 +1748,7 @@
     "CCCma comment": ""
   },
   "irrLut_tavg-u-hxy-multi": {
-    "CMIP7 Compound Name": "land.irrLut.tavg-u-hxy-multi.mon.GLB",
+    "CMIP7 Compound Name": "land.irrLut.tavg-u-hxy-multi.mon.glb",
     "CMIP6 Compound Name": "Emon.irrLut",
     "long_name": "Irrigation Flux Including any Irrigation for Crops, Trees, Pasture, or Urban Lawns",
     "frequency": "mon",
@@ -1767,7 +1767,7 @@
     "CCCma comment": ""
   },
   "laiLut_tavg-u-hxy-multi": {
-    "CMIP7 Compound Name": "land.laiLut.tavg-u-hxy-multi.mon.GLB",
+    "CMIP7 Compound Name": "land.laiLut.tavg-u-hxy-multi.mon.glb",
     "CMIP6 Compound Name": "Emon.laiLut",
     "long_name": "Leaf Area Index on Land-Use Tile",
     "frequency": "mon",
@@ -1786,7 +1786,7 @@
     "CCCma comment": ""
   },
   "lai_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.lai.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.lai.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Lmon.lai",
     "long_name": "Leaf Area Index",
     "frequency": "mon",
@@ -1805,7 +1805,7 @@
     "CCCma comment": ""
   },
   "landCoverFrac_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.landCoverFrac.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "land.landCoverFrac.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Lmon.landCoverFrac",
     "long_name": "Percentage of Area by Vegetation or Land-Cover Category",
     "frequency": "mon",
@@ -1824,7 +1824,7 @@
     "CCCma comment": "Bare soil is calculated above, we don't have fractional lakes and urban areas are not present in !CanESM runs but are a small fraction in non-carbon runs, see above. [ Vivek's understanding is that this is the fractional coverage of 9 PFTs that we use. So this is a 9 level field]."
   },
   "mrro_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.mrro.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.mrro.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Lmon.mrro",
     "long_name": "Total Runoff",
     "frequency": "mon",
@@ -1843,7 +1843,7 @@
     "CCCma comment": ""
   },
   "mrros_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.mrros.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.mrros.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Lmon.mrros",
     "long_name": "Surface Runoff",
     "frequency": "mon",
@@ -1862,7 +1862,7 @@
     "CCCma comment": ""
   },
   "mrsfl_tavg-sl-hxy-lnd": {
-    "CMIP7 Compound Name": "land.mrsfl.tavg-sl-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.mrsfl.tavg-sl-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.mrsfl",
     "long_name": "Frozen Water Content of Soil Layer",
     "frequency": "mon",
@@ -1881,7 +1881,7 @@
     "CCCma comment": ""
   },
   "mrsll_tavg-sl-hxy-lnd": {
-    "CMIP7 Compound Name": "land.mrsll.tavg-sl-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.mrsll.tavg-sl-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.mrsll",
     "long_name": "Liquid Water Content of Soil Layer",
     "frequency": "mon",
@@ -1900,7 +1900,7 @@
     "CCCma comment": ""
   },
   "mrso_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.mrso.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.mrso.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Lmon.mrso",
     "long_name": "Total Soil Moisture Content",
     "frequency": "mon",
@@ -1919,7 +1919,7 @@
     "CCCma comment": "sum(WGL+WGF)"
   },
   "mrsolLut_tavg-d10cm-hxy-multi": {
-    "CMIP7 Compound Name": "land.mrsolLut.tavg-d10cm-hxy-multi.mon.GLB",
+    "CMIP7 Compound Name": "land.mrsolLut.tavg-d10cm-hxy-multi.mon.glb",
     "CMIP6 Compound Name": "Emon.mrsosLut",
     "long_name": "Moisture in Upper Portion of Soil Column of Land-Use Tile",
     "frequency": "mon",
@@ -1938,7 +1938,7 @@
     "CCCma comment": ""
   },
   "mrsol_tavg-d10cm-hxy-lnd": {
-    "CMIP7 Compound Name": "land.mrsol.tavg-d10cm-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.mrsol.tavg-d10cm-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Lmon.mrsos",
     "long_name": "Moisture in Upper Portion of Soil Column",
     "frequency": "mon",
@@ -1957,7 +1957,7 @@
     "CCCma comment": "WGL(1)+WGF(1)"
   },
   "mrsol_tavg-sl-hxy-lnd": {
-    "CMIP7 Compound Name": "land.mrsol.tavg-sl-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.mrsol.tavg-sl-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.mrsol",
     "long_name": "Total Water Content of Soil Layer",
     "frequency": "mon",
@@ -1976,7 +1976,7 @@
     "CCCma comment": "Sum all 6? That is, 3 layers WGL and 3 layers WGF? Any weights? [ Vivek's answer = No, wglfsum was designed to sum liquid and frozen soil moisture over all layers. Here, we do not sum over all layers. We add WGL and WGF over individual layers ] [YJ-change deck into addtwo, March 8]"
   },
   "mrtws_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.mrtws.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.mrtws.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.mrtws",
     "long_name": "Terrestrial Water Storage",
     "frequency": "mon",
@@ -1995,7 +1995,7 @@
     "CCCma comment": ""
   },
   "nLand_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.nLand.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.nLand.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.nLand",
     "long_name": "Total Nitrogen in All Terrestrial Nitrogen Pools",
     "frequency": "mon",
@@ -2014,7 +2014,7 @@
     "CCCma comment": ""
   },
   "nLeaf_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.nLeaf.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.nLeaf.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.nLeaf",
     "long_name": "Nitrogen Mass in Leaves",
     "frequency": "mon",
@@ -2033,7 +2033,7 @@
     "CCCma comment": ""
   },
   "nLitterCwd_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.nLitterCwd.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.nLitterCwd.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.nLitterCwd",
     "long_name": "Nitrogen Mass in Coarse Woody Debris",
     "frequency": "mon",
@@ -2052,7 +2052,7 @@
     "CCCma comment": ""
   },
   "nLitterSubSurf_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.nLitterSubSurf.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.nLitterSubSurf.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.nLitterSubSurf",
     "long_name": "Nitrogen Mass in Below-Ground Litter (non CWD)",
     "frequency": "mon",
@@ -2071,7 +2071,7 @@
     "CCCma comment": ""
   },
   "nLitterSurf_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.nLitterSurf.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.nLitterSurf.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.nLitterSurf",
     "long_name": "Nitrogen Mass in Above-Ground Litter (non CWD)",
     "frequency": "mon",
@@ -2090,7 +2090,7 @@
     "CCCma comment": ""
   },
   "nLitter_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.nLitter.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.nLitter.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.nLitter",
     "long_name": "Nitrogen Mass in Litter Pool",
     "frequency": "mon",
@@ -2109,7 +2109,7 @@
     "CCCma comment": ""
   },
   "nMineralNH4_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.nMineralNH4.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.nMineralNH4.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.nMineralNH4",
     "long_name": "Mineral Ammonium in the Soil",
     "frequency": "mon",
@@ -2128,7 +2128,7 @@
     "CCCma comment": ""
   },
   "nMineralNO3_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.nMineralNO3.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.nMineralNO3.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.nMineralNO3",
     "long_name": "Mineral Nitrate in the Soil",
     "frequency": "mon",
@@ -2147,7 +2147,7 @@
     "CCCma comment": ""
   },
   "nMineral_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.nMineral.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.nMineral.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.nMineral",
     "long_name": "Mineral Nitrogen in the Soil",
     "frequency": "mon",
@@ -2166,7 +2166,7 @@
     "CCCma comment": ""
   },
   "nOther_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.nOther.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.nOther.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.nOther",
     "long_name": "Nitrogen Mass in Vegetation Components Other than Leaves, Stem and Root",
     "frequency": "mon",
@@ -2185,7 +2185,7 @@
     "CCCma comment": ""
   },
   "nProduct_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.nProduct.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.nProduct.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.nProduct",
     "long_name": "Nitrogen Mass in Products of Land-Use Change",
     "frequency": "mon",
@@ -2204,7 +2204,7 @@
     "CCCma comment": ""
   },
   "nRoot_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.nRoot.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.nRoot.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.nRoot",
     "long_name": "Nitrogen Mass in Roots",
     "frequency": "mon",
@@ -2223,7 +2223,7 @@
     "CCCma comment": ""
   },
   "nSoil_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.nSoil.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.nSoil.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.nSoil",
     "long_name": "Nitrogen Mass in Soil Pool",
     "frequency": "mon",
@@ -2242,7 +2242,7 @@
     "CCCma comment": ""
   },
   "nStem_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.nStem.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.nStem.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.nStem",
     "long_name": "Nitrogen Mass in Stem",
     "frequency": "mon",
@@ -2261,7 +2261,7 @@
     "CCCma comment": ""
   },
   "nVeg_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.nVeg.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.nVeg.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.nVeg",
     "long_name": "Nitrogen Mass in Vegetation",
     "frequency": "mon",
@@ -2280,7 +2280,7 @@
     "CCCma comment": ""
   },
   "nbpLut_tavg-u-hxy-multi": {
-    "CMIP7 Compound Name": "land.nbpLut.tavg-u-hxy-multi.mon.GLB",
+    "CMIP7 Compound Name": "land.nbpLut.tavg-u-hxy-multi.mon.glb",
     "CMIP6 Compound Name": "Emon.nbpLut",
     "long_name": "Net Carbon Mass Flux into Land-Use Tile [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2299,7 +2299,7 @@
     "CCCma comment": ""
   },
   "nbp_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.nbp.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.nbp.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Lmon.nbp",
     "long_name": "Carbon Mass Flux out of Atmosphere Due to Net Biospheric Production on Land [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2318,7 +2318,7 @@
     "CCCma comment": "up is changed to down! CFNB*12.011E-9"
   },
   "nep_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.nep.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.nep.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.nep",
     "long_name": "Net Carbon Mass Flux out of Atmosphere Due to Net Ecosystem Productivity on Land [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2337,7 +2337,7 @@
     "CCCma comment": "CFNE*12.011E-9"
   },
   "netAtmosLandC13Flux_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.netAtmosLandC13Flux.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.netAtmosLandC13Flux.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.netAtmosLandC13Flux",
     "long_name": "Net Mass Flux of 13C Between Atmosphere and Land (Positive into Land) as a Result of All Processes [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2356,7 +2356,7 @@
     "CCCma comment": ""
   },
   "netAtmosLandC14Flux_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.netAtmosLandC14Flux.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.netAtmosLandC14Flux.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.netAtmosLandC14Flux",
     "long_name": "Net Mass Flux of 14C Between Atmosphere and Land (Positive into Land) as a Result of All Processes [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2375,7 +2375,7 @@
     "CCCma comment": ""
   },
   "nppLeaf_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.nppLeaf.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.nppLeaf.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Lmon.nppLeaf",
     "long_name": "Net Primary Production Allocated to Leaves as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2394,7 +2394,7 @@
     "CCCma comment": "CFNL*12.011E-9"
   },
   "nppLut_tavg-u-hxy-multi": {
-    "CMIP7 Compound Name": "land.nppLut.tavg-u-hxy-multi.mon.GLB",
+    "CMIP7 Compound Name": "land.nppLut.tavg-u-hxy-multi.mon.glb",
     "CMIP6 Compound Name": "Emon.nppLut",
     "long_name": "Net Primary Production on Land-Use Tile as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2413,7 +2413,7 @@
     "CCCma comment": ""
   },
   "nppOther_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.nppOther.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.nppOther.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.nppOther",
     "long_name": "Net Primary Production Allocated to Other Pools (not Leaves Stem or Roots) as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2432,7 +2432,7 @@
     "CCCma comment": ""
   },
   "nppRoot_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.nppRoot.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.nppRoot.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Lmon.nppRoot",
     "long_name": "Net Primary Production Allocated to Roots as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2451,7 +2451,7 @@
     "CCCma comment": "CFNR*12.011E-9"
   },
   "nppStem_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.nppStem.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.nppStem.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.nppStem",
     "long_name": "Net Primary Production Allocated to Stem as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2470,7 +2470,7 @@
     "CCCma comment": "(CFNS)*12.011E-09 = Kg C/m2.s"
   },
   "npp_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.npp.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.npp.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Lmon.npp",
     "long_name": "Net Primary Production on Land as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2489,7 +2489,7 @@
     "CCCma comment": "up is changed to down! CFNP*12.011E-9"
   },
   "npp_tavg-u-hxy-ng": {
-    "CMIP7 Compound Name": "land.npp.tavg-u-hxy-ng.mon.GLB",
+    "CMIP7 Compound Name": "land.npp.tavg-u-hxy-ng.mon.glb",
     "CMIP6 Compound Name": "Emon.nppGrass",
     "long_name": "Net Primary Production on Grass Tiles as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2508,7 +2508,7 @@
     "CCCma comment": ""
   },
   "npp_tavg-u-hxy-shb": {
-    "CMIP7 Compound Name": "land.npp.tavg-u-hxy-shb.mon.GLB",
+    "CMIP7 Compound Name": "land.npp.tavg-u-hxy-shb.mon.glb",
     "CMIP6 Compound Name": "Emon.nppShrub",
     "long_name": "Net Primary Production on Shrub Tiles as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2527,7 +2527,7 @@
     "CCCma comment": ""
   },
   "npp_tavg-u-hxy-tree": {
-    "CMIP7 Compound Name": "land.npp.tavg-u-hxy-tree.mon.GLB",
+    "CMIP7 Compound Name": "land.npp.tavg-u-hxy-tree.mon.glb",
     "CMIP6 Compound Name": "Emon.nppTree",
     "long_name": "Net Primary Production on Tree Tiles as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2546,7 +2546,7 @@
     "CCCma comment": ""
   },
   "pastureFracC3_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.pastureFracC3.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "land.pastureFracC3.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.pastureFracC3",
     "long_name": "C3 Pasture Area Percentage",
     "frequency": "mon",
@@ -2565,7 +2565,7 @@
     "CCCma comment": ""
   },
   "pastureFracC4_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.pastureFracC4.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "land.pastureFracC4.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.pastureFracC4",
     "long_name": "C4 Pasture Area Percentage",
     "frequency": "mon",
@@ -2584,7 +2584,7 @@
     "CCCma comment": ""
   },
   "pastureFrac_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.pastureFrac.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "land.pastureFrac.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Lmon.pastureFrac",
     "long_name": "Percentage of Land Which Is Anthropogenic Pasture",
     "frequency": "mon",
@@ -2603,7 +2603,7 @@
     "CCCma comment": "This is again not easy to provide explcitly, because the land cover scenarios may or may not include historical pasture increase. And in any case this is externally specified for generating land cover maps."
   },
   "prveg_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.prveg.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.prveg.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Lmon.prveg",
     "long_name": "Precipitation onto Canopy",
     "frequency": "mon",
@@ -2622,7 +2622,7 @@
     "CCCma comment": ""
   },
   "raLeaf_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.raLeaf.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.raLeaf.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.raLeaf",
     "long_name": "Total Respiration from Leaves as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2641,7 +2641,7 @@
     "CCCma comment": ""
   },
   "raLut_tavg-u-hxy-multi": {
-    "CMIP7 Compound Name": "land.raLut.tavg-u-hxy-multi.mon.GLB",
+    "CMIP7 Compound Name": "land.raLut.tavg-u-hxy-multi.mon.glb",
     "CMIP6 Compound Name": "Emon.raLut",
     "long_name": "Autotrophic Respiration on Land-Use Tile as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2660,7 +2660,7 @@
     "CCCma comment": ""
   },
   "raOther_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.raOther.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.raOther.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.raOther",
     "long_name": "Total Respiration from Other Pools (not Leaves Stem or Roots) as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2679,7 +2679,7 @@
     "CCCma comment": ""
   },
   "raRoot_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.raRoot.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.raRoot.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.raRoot",
     "long_name": "Total Respiration from Roots as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2698,7 +2698,7 @@
     "CCCma comment": ""
   },
   "raStem_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.raStem.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.raStem.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.raStem",
     "long_name": "Total Respiration from Stem as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2717,7 +2717,7 @@
     "CCCma comment": ""
   },
   "ra_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.ra.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.ra.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Lmon.ra",
     "long_name": "Carbon Mass Flux into Atmosphere Due to Autotrophic (Plant) Respiration on Land [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2736,7 +2736,7 @@
     "CCCma comment": "CFRV*12.011E-9"
   },
   "ra_tavg-u-hxy-ng": {
-    "CMIP7 Compound Name": "land.ra.tavg-u-hxy-ng.mon.GLB",
+    "CMIP7 Compound Name": "land.ra.tavg-u-hxy-ng.mon.glb",
     "CMIP6 Compound Name": "Emon.raGrass",
     "long_name": "Autotrophic Respiration on Grass Tiles as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2755,7 +2755,7 @@
     "CCCma comment": ""
   },
   "ra_tavg-u-hxy-shb": {
-    "CMIP7 Compound Name": "land.ra.tavg-u-hxy-shb.mon.GLB",
+    "CMIP7 Compound Name": "land.ra.tavg-u-hxy-shb.mon.glb",
     "CMIP6 Compound Name": "Emon.raShrub",
     "long_name": "Autotrophic Respiration on Shrub Tiles as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2774,7 +2774,7 @@
     "CCCma comment": ""
   },
   "ra_tavg-u-hxy-tree": {
-    "CMIP7 Compound Name": "land.ra.tavg-u-hxy-tree.mon.GLB",
+    "CMIP7 Compound Name": "land.ra.tavg-u-hxy-tree.mon.glb",
     "CMIP6 Compound Name": "Emon.raTree",
     "long_name": "Autotrophic Respiration on Tree Tiles as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2793,7 +2793,7 @@
     "CCCma comment": ""
   },
   "rac13_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.rac13.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.rac13.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.rac13",
     "long_name": "Carbon-13 Mass Flux into Atmosphere Due to Autotrophic (Plant) Respiration on Land [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2812,7 +2812,7 @@
     "CCCma comment": ""
   },
   "rac14_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.rac14.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.rac14.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.rac14",
     "long_name": "Carbon-14 Mass Flux into Atmosphere Due to Autotrophic (Plant) Respiration on Land [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2831,7 +2831,7 @@
     "CCCma comment": ""
   },
   "residualFrac_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.residualFrac.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "land.residualFrac.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Lmon.residualFrac",
     "long_name": "Percentage of Grid Cell That Is Land but neither Vegetation Covered nor Bare Soil",
     "frequency": "mon",
@@ -2850,7 +2850,7 @@
     "CCCma comment": "Lets not bother with this. In non-carbon run there is a very small fraction of land that is considered urban. See FCAN (level 5) in an AN file. There is no urban in !CanESM runs with CTEM. And, of course, we don't yet have fractional coverage of lakes or ice within a grid cell. We have grid cells that are full lakes or glacial cells, but no we don't have fractional lakes or land ice."
   },
   "rhLitter_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.rhLitter.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.rhLitter.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.rhLitter",
     "long_name": "Carbon Mass Flux into Atmosphere Due to Heterotrophic Respiration from Litter on Land",
     "frequency": "mon",
@@ -2869,7 +2869,7 @@
     "CCCma comment": ""
   },
   "rhLut_tavg-u-hxy-multi": {
-    "CMIP7 Compound Name": "land.rhLut.tavg-u-hxy-multi.mon.GLB",
+    "CMIP7 Compound Name": "land.rhLut.tavg-u-hxy-multi.mon.glb",
     "CMIP6 Compound Name": "Emon.rhLut",
     "long_name": "Heterotrophic Respiration on Land-Use Tile as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2888,7 +2888,7 @@
     "CCCma comment": ""
   },
   "rhSoil_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.rhSoil.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.rhSoil.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.rhSoil",
     "long_name": "Carbon Mass Flux into Atmosphere Due to Heterotrophic Respiration from Soil on Land",
     "frequency": "mon",
@@ -2907,7 +2907,7 @@
     "CCCma comment": ""
   },
   "rh_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.rh.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.rh.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Lmon.rh",
     "long_name": "Total Heterotrophic Respiration on Land as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2926,7 +2926,7 @@
     "CCCma comment": "(CFRH+CFRD)*12.011E-9"
   },
   "rh_tavg-u-hxy-ng": {
-    "CMIP7 Compound Name": "land.rh.tavg-u-hxy-ng.mon.GLB",
+    "CMIP7 Compound Name": "land.rh.tavg-u-hxy-ng.mon.glb",
     "CMIP6 Compound Name": "Emon.rhGrass",
     "long_name": "Heterotrophic Respiration on Grass Tiles as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2945,7 +2945,7 @@
     "CCCma comment": ""
   },
   "rh_tavg-u-hxy-shb": {
-    "CMIP7 Compound Name": "land.rh.tavg-u-hxy-shb.mon.GLB",
+    "CMIP7 Compound Name": "land.rh.tavg-u-hxy-shb.mon.glb",
     "CMIP6 Compound Name": "Emon.rhShrub",
     "long_name": "Heterotrophic Respiration on Shrub Tiles as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2964,7 +2964,7 @@
     "CCCma comment": ""
   },
   "rh_tavg-u-hxy-tree": {
-    "CMIP7 Compound Name": "land.rh.tavg-u-hxy-tree.mon.GLB",
+    "CMIP7 Compound Name": "land.rh.tavg-u-hxy-tree.mon.glb",
     "CMIP6 Compound Name": "Emon.rhTree",
     "long_name": "Heterotrophic Respiration on Tree Tiles as Carbon Mass Flux [kgC m-2 s-1]",
     "frequency": "mon",
@@ -2983,7 +2983,7 @@
     "CCCma comment": ""
   },
   "rhc13_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.rhc13.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.rhc13.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.rhc13",
     "long_name": "Carbon-13 Mass Flux into Atmosphere Due to Heterotrophic Respiration on Land [kgC m-2 s-1]",
     "frequency": "mon",
@@ -3002,7 +3002,7 @@
     "CCCma comment": ""
   },
   "rhc14_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.rhc14.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.rhc14.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.rhc14",
     "long_name": "Carbon-14 Mass Flux into Atmosphere Due to Heterotrophic Respiration on Land [kgC m-2 s-1]",
     "frequency": "mon",
@@ -3021,7 +3021,7 @@
     "CCCma comment": ""
   },
   "rsds_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.rsds.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.rsds.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.rsds",
     "long_name": "Surface Downwelling Shortwave Radiation over Land",
     "frequency": "mon",
@@ -3040,7 +3040,7 @@
     "CCCma comment": ""
   },
   "rsds_tavg-u-hxy-sn": {
-    "CMIP7 Compound Name": "land.rsds.tavg-u-hxy-sn.mon.GLB",
+    "CMIP7 Compound Name": "land.rsds.tavg-u-hxy-sn.mon.glb",
     "CMIP6 Compound Name": "Emon.rsdss",
     "long_name": "Surface Downwelling Shortwave Radiation over Snow",
     "frequency": "mon",
@@ -3059,7 +3059,7 @@
     "CCCma comment": ""
   },
   "rsus_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.rsus.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.rsus.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.rsus",
     "long_name": "Surface Upwelling Shortwave Radiation over Land",
     "frequency": "mon",
@@ -3078,7 +3078,7 @@
     "CCCma comment": ""
   },
   "rsus_tavg-u-hxy-sn": {
-    "CMIP7 Compound Name": "land.rsus.tavg-u-hxy-sn.mon.GLB",
+    "CMIP7 Compound Name": "land.rsus.tavg-u-hxy-sn.mon.glb",
     "CMIP6 Compound Name": "Emon.rsuss",
     "long_name": "Surface Upwelling Shortwave Radiation over Snow",
     "frequency": "mon",
@@ -3097,7 +3097,7 @@
     "CCCma comment": ""
   },
   "sftgif_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.sftgif.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "land.sftgif.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "LImon.sftgif",
     "long_name": "Land Ice Area Percentage",
     "frequency": "mon",
@@ -3116,7 +3116,7 @@
     "CCCma comment": ""
   },
   "shrubFrac_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.shrubFrac.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "land.shrubFrac.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Lmon.shrubFrac",
     "long_name": "Percentage Cover by Shrub",
     "frequency": "mon",
@@ -3135,7 +3135,7 @@
     "CCCma comment": "We don't have shrubs in the model."
   },
   "sweLut_tavg-u-hxy-multi": {
-    "CMIP7 Compound Name": "land.sweLut.tavg-u-hxy-multi.mon.GLB",
+    "CMIP7 Compound Name": "land.sweLut.tavg-u-hxy-multi.mon.glb",
     "CMIP6 Compound Name": "Emon.sweLut",
     "long_name": "Snow Water Equivalent on Land-Use Tile",
     "frequency": "mon",
@@ -3154,7 +3154,7 @@
     "CCCma comment": ""
   },
   "tasLut_tavg-h2m-hxy-multi": {
-    "CMIP7 Compound Name": "land.tasLut.tavg-h2m-hxy-multi.mon.GLB",
+    "CMIP7 Compound Name": "land.tasLut.tavg-h2m-hxy-multi.mon.glb",
     "CMIP6 Compound Name": "Emon.tasLut",
     "long_name": "Near-Surface Air Temperature on Land Use Tile",
     "frequency": "mon",
@@ -3173,7 +3173,7 @@
     "CCCma comment": ""
   },
   "tran_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.tran.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.tran.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Lmon.tran",
     "long_name": "Transpiration",
     "frequency": "mon",
@@ -3192,7 +3192,7 @@
     "CCCma comment": ""
   },
   "treeFracBdlDcd_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.treeFracBdlDcd.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "land.treeFracBdlDcd.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.treeFracBdlDcd",
     "long_name": "Broadleaf Deciduous Tree Area Percentage",
     "frequency": "mon",
@@ -3211,7 +3211,7 @@
     "CCCma comment": ""
   },
   "treeFracBdlEvg_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.treeFracBdlEvg.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "land.treeFracBdlEvg.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.treeFracBdlEvg",
     "long_name": "Broadleaf Evergreen Tree Area Percentage",
     "frequency": "mon",
@@ -3230,7 +3230,7 @@
     "CCCma comment": ""
   },
   "treeFracNdlDcd_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.treeFracNdlDcd.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "land.treeFracNdlDcd.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.treeFracNdlDcd",
     "long_name": "Needleleaf Deciduous Tree Area Percentage",
     "frequency": "mon",
@@ -3249,7 +3249,7 @@
     "CCCma comment": ""
   },
   "treeFracNdlEvg_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.treeFracNdlEvg.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "land.treeFracNdlEvg.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.treeFracNdlEvg",
     "long_name": "Needleleaf Evergreen Tree Area Percentage",
     "frequency": "mon",
@@ -3268,7 +3268,7 @@
     "CCCma comment": ""
   },
   "treeFrac_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.treeFrac.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "land.treeFrac.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Lmon.treeFrac",
     "long_name": "Tree Cover Percentage",
     "frequency": "mon",
@@ -3287,7 +3287,7 @@
     "CCCma comment": ""
   },
   "tsLut_tavg-u-hxy-multi": {
-    "CMIP7 Compound Name": "land.tsLut.tavg-u-hxy-multi.mon.GLB",
+    "CMIP7 Compound Name": "land.tsLut.tavg-u-hxy-multi.mon.glb",
     "CMIP6 Compound Name": "Emon.tslsiLut",
     "long_name": "Surface Temperature on Landuse Tile",
     "frequency": "mon",
@@ -3306,7 +3306,7 @@
     "CCCma comment": ""
   },
   "tsl_tavg-sl-hxy-lnd": {
-    "CMIP7 Compound Name": "land.tsl.tavg-sl-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.tsl.tavg-sl-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Lmon.tsl",
     "long_name": "Temperature of Soil",
     "frequency": "mon",
@@ -3325,7 +3325,7 @@
     "CCCma comment": ""
   },
   "vegFrac_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.vegFrac.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "land.vegFrac.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.vegFrac",
     "long_name": "Total Vegetated Percentage Cover",
     "frequency": "mon",
@@ -3344,7 +3344,7 @@
     "CCCma comment": ""
   },
   "vegHeight_tavg-u-hxy-ng": {
-    "CMIP7 Compound Name": "land.vegHeight.tavg-u-hxy-ng.mon.GLB",
+    "CMIP7 Compound Name": "land.vegHeight.tavg-u-hxy-ng.mon.glb",
     "CMIP6 Compound Name": "Emon.vegHeightGrass",
     "long_name": "Height of Grass",
     "frequency": "mon",
@@ -3363,7 +3363,7 @@
     "CCCma comment": ""
   },
   "vegHeight_tavg-u-hxy-shb": {
-    "CMIP7 Compound Name": "land.vegHeight.tavg-u-hxy-shb.mon.GLB",
+    "CMIP7 Compound Name": "land.vegHeight.tavg-u-hxy-shb.mon.glb",
     "CMIP6 Compound Name": "Emon.vegHeightShrub",
     "long_name": "Height of Shrubs",
     "frequency": "mon",
@@ -3382,7 +3382,7 @@
     "CCCma comment": ""
   },
   "vegHeight_tavg-u-hxy-tree": {
-    "CMIP7 Compound Name": "land.vegHeight.tavg-u-hxy-tree.mon.GLB",
+    "CMIP7 Compound Name": "land.vegHeight.tavg-u-hxy-tree.mon.glb",
     "CMIP6 Compound Name": "Emon.vegHeightTree",
     "long_name": "Height of Trees",
     "frequency": "mon",
@@ -3391,8 +3391,8 @@
     "units": "m",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacella",
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
+    "CCCma TS var name": "VHTR",
+    "CCCma diag file": "tp",
     "CCCma optional deck": "",
     "CCCma units": "",
     "CCCma hist file": "",
@@ -3401,7 +3401,7 @@
     "CCCma comment": ""
   },
   "vegHeight_tavg-u-hxy-veg": {
-    "CMIP7 Compound Name": "land.vegHeight.tavg-u-hxy-veg.mon.GLB",
+    "CMIP7 Compound Name": "land.vegHeight.tavg-u-hxy-veg.mon.glb",
     "CMIP6 Compound Name": "Emon.vegHeight",
     "long_name": "Height of the Vegetation Canopy",
     "frequency": "mon",
@@ -3410,8 +3410,8 @@
     "units": "m",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacella",
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
+    "CCCma TS var name": "VGHT",
+    "CCCma diag file": "tp",
     "CCCma optional deck": "",
     "CCCma units": "",
     "CCCma hist file": "",
@@ -3420,7 +3420,7 @@
     "CCCma comment": ""
   },
   "wetlandCH4_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.wetlandCH4.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.wetlandCH4.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.wetlandCH4",
     "long_name": "Grid Averaged Methane Emissions from Wetlands",
     "frequency": "mon",
@@ -3439,7 +3439,7 @@
     "CCCma comment": "This is the same as wetlandCH4prod"
   },
   "wetlandCH4cons_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.wetlandCH4cons.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.wetlandCH4cons.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.wetlandCH4cons",
     "long_name": "Grid Averaged Methane Consumption (Methanotrophy) from Wetlands",
     "frequency": "mon",
@@ -3458,7 +3458,7 @@
     "CCCma comment": ""
   },
   "wetlandCH4prod_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "land.wetlandCH4prod.tavg-u-hxy-lnd.mon.GLB",
+    "CMIP7 Compound Name": "land.wetlandCH4prod.tavg-u-hxy-lnd.mon.glb",
     "CMIP6 Compound Name": "Emon.wetlandCH4prod",
     "long_name": "Grid Averaged Methane Production (Methanogenesis) from Wetlands",
     "frequency": "mon",
@@ -3477,7 +3477,7 @@
     "CCCma comment": "(CW1D)*12.011E-09 = Kg CH4/m2.s"
   },
   "wetlandFrac_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.wetlandFrac.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "land.wetlandFrac.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.wetlandFrac",
     "long_name": "Wetland Percentage Cover",
     "frequency": "mon",
