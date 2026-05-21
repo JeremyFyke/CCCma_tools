@@ -78,7 +78,6 @@
             <DEPENDS_ON dep_name="/canesm/postproc/wrap_up_loop/netcdf_conv"
                         index="wrap_up_loop=$((LOOP_INDEX))"
                         local_index="wrap_up_loop=$((LOOP_INDEX))"/>
-            <SUBMITS sub_name="clean_run_files"/>
         </TASK>
         <TASK name="archive_data">
             <DEPENDS_ON dep_name="/canesm/postproc/wrap_up_loop/netcdf_concat"
