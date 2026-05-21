@@ -1,6 +1,6 @@
 {
   "evspsbl_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.evspsbl.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.evspsbl.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sidmassevapsubl",
     "long_name": "Sea-Ice Mass Change Through Evaporation and Sublimation",
     "frequency": "mon",
@@ -19,7 +19,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "prra_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.prra.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.prra.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sipr",
     "long_name": "Rainfall Rate over Sea Ice",
     "frequency": "mon",
@@ -38,7 +38,7 @@
     "CCCma comment": " "
   },
   "prsn_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.prsn.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.prsn.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sisndmasssnf",
     "long_name": "Snow Mass Change Through Snowfall",
     "frequency": "mon",
@@ -57,7 +57,7 @@
     "CCCma comment": ""
   },
   "rlds_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.rlds.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.rlds.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sifllwdtop",
     "long_name": "Downwelling Longwave Flux over Sea Ice",
     "frequency": "mon",
@@ -76,7 +76,7 @@
     "CCCma comment": " "
   },
   "rlus_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.rlus.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.rlus.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sifllwutop",
     "long_name": "Upwelling Longwave Flux over Sea Ice",
     "frequency": "mon",
@@ -95,7 +95,7 @@
     "CCCma comment": " "
   },
   "rsds_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.rsds.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.rsds.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.siflswdtop",
     "long_name": "Downwelling Shortwave Flux over Sea Ice",
     "frequency": "mon",
@@ -114,7 +114,7 @@
     "CCCma comment": " "
   },
   "rsus_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.rsus.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.rsus.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.siflswutop",
     "long_name": "Upwelling Shortwave Flux over Sea Ice",
     "frequency": "mon",
@@ -133,7 +133,7 @@
     "CCCma comment": " "
   },
   "sbl_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sbl.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sbl.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sisndmasssubl",
     "long_name": "Snow Mass Rate of Change Through Evaporation or Sublimation",
     "frequency": "mon",
@@ -152,7 +152,7 @@
     "CCCma comment": ""
   },
   "sfdsi_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sfdsi.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sfdsi.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.siflsaltbot",
     "long_name": "Salt Flux from Sea Ice",
     "frequency": "mon",
@@ -171,7 +171,7 @@
     "CCCma comment": ""
   },
   "siage_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siage.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.siage.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.siage",
     "long_name": "Age of Sea Ice",
     "frequency": "mon",
@@ -190,7 +190,7 @@
     "CCCma comment": "1. Updated by NL, part of the new fields defined in SI3."
   },
   "siareaacrossline_tavg-u-ht-u": {
-    "CMIP7 Compound Name": "seaIce.siareaacrossline.tavg-u-ht-u.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.siareaacrossline.tavg-u-ht-u.mon.glb",
     "CMIP6 Compound Name": "SImon.siareaacrossline",
     "long_name": "Sea-Ice Area Flux Through Straits",
     "frequency": "mon",
@@ -209,7 +209,7 @@
     "CCCma comment": " "
   },
   "sicompstren_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sicompstren.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sicompstren.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sicompstren",
     "long_name": "Compressive Sea Ice Strength",
     "frequency": "mon",
@@ -228,9 +228,9 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "siconc_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "seaIce.siconc.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.siconc.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "SImon.siconc",
-    "long_name": "Sea-Ice Area Percentage (Ocean Grid)(Ocean Grid)",
+    "long_name": "Sea-Ice Area Percentage (Ocean Grid)",
     "frequency": "mon",
     "region": "glb",
     "standard_name": "sea_ice_area_fraction",
@@ -247,7 +247,7 @@
     "CCCma comment": ""
   },
   "siconca_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "seaIce.siconca.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.siconca.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "SImon.siconca",
     "long_name": "Sea-Ice Area Percentage (Atmospheric Grid)",
     "frequency": "mon",
@@ -267,7 +267,7 @@
     "CCCma comment": "SICN*FOCN on agcm grid"
   },
   "sidconcdyn_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "seaIce.sidconcdyn.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sidconcdyn.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "SImon.sidconcdyn",
     "long_name": "Sea-Ice Area Fraction Tendency Due to Dynamics",
     "frequency": "mon",
@@ -286,7 +286,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "sidconcth_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "seaIce.sidconcth.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sidconcth.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "SImon.sidconcth",
     "long_name": "Sea-Ice Area Fraction Tendency Due to Thermodynamics",
     "frequency": "mon",
@@ -305,7 +305,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "sidivvel_tpt-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sidivvel.tpt-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sidivvel.tpt-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sidivvel",
     "long_name": "Divergence of the Sea-Ice Velocity Field",
     "frequency": "mon",
@@ -324,7 +324,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "sidmassdyn_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sidmassdyn.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sidmassdyn.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sidmassdyn",
     "long_name": "Sea-Ice Mass Change from Dynamics",
     "frequency": "mon",
@@ -343,7 +343,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "sidmassgrowthbot_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sidmassgrowthbot.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sidmassgrowthbot.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sidmassgrowthbot",
     "long_name": "Sea-Ice Mass Change Through Basal Growth",
     "frequency": "mon",
@@ -362,7 +362,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "sidmassgrowthsi_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sidmassgrowthsi.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sidmassgrowthsi.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sidmassgrowthsi",
     "long_name": "Sea-Ice Mass Change Through Snow-to-Ice Conversion",
     "frequency": "mon",
@@ -381,7 +381,7 @@
     "CCCma comment": ""
   },
   "sidmassgrowthwat_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sidmassgrowthwat.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sidmassgrowthwat.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sidmassgrowthwat",
     "long_name": "Sea-Ice Mass Change Through Growth in Supercooled Open Water (Frazil)",
     "frequency": "mon",
@@ -400,7 +400,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "sidmassmeltbot_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sidmassmeltbot.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sidmassmeltbot.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sidmassmeltbot",
     "long_name": "Sea-Ice Mass Change Through Bottom Melting",
     "frequency": "mon",
@@ -419,7 +419,7 @@
     "CCCma comment": " "
   },
   "sidmassmeltlat_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sidmassmeltlat.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sidmassmeltlat.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sidmassmeltlat",
     "long_name": "Sea-Ice Mass Change Through Lateral Melting",
     "frequency": "mon",
@@ -438,7 +438,7 @@
     "CCCma comment": ""
   },
   "sidmassmelttop_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sidmassmelttop.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sidmassmelttop.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sidmassmelttop",
     "long_name": "Sea-Ice Mass Change Through Surface Melting",
     "frequency": "mon",
@@ -457,7 +457,7 @@
     "CCCma comment": " "
   },
   "sidmassth_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sidmassth.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sidmassth.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sidmassth",
     "long_name": "Sea-Ice Mass Change from Thermodynamics",
     "frequency": "mon",
@@ -476,7 +476,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "sidmasstranx_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "seaIce.sidmasstranx.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sidmasstranx.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "SImon.sidmasstranx",
     "long_name": "X-Component of Sea-Ice Mass Transport",
     "frequency": "mon",
@@ -484,7 +484,7 @@
     "standard_name": "sea_ice_x_transport",
     "units": "kg s-1",
     "dimensions": "longitude latitude time",
-    "cell_measures": "::MODEL",
+    "cell_measures": "--MODEL",
     "CCCma TS var name": "sidmasstranx ",
     "CCCma diag file": "1m_grid_u",
     "CCCma optional deck": " ",
@@ -495,7 +495,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "sidmasstrany_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "seaIce.sidmasstrany.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sidmasstrany.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "SImon.sidmasstrany",
     "long_name": "Y-Component of Sea-Ice Mass Transport",
     "frequency": "mon",
@@ -503,7 +503,7 @@
     "standard_name": "sea_ice_y_transport",
     "units": "kg s-1",
     "dimensions": "longitude latitude time",
-    "cell_measures": "::MODEL",
+    "cell_measures": "--MODEL",
     "CCCma TS var name": "sidmasstrany ",
     "CCCma diag file": "1m_grid_v",
     "CCCma optional deck": " ",
@@ -514,7 +514,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "sidragbot_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sidragbot.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sidragbot.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sidragbot",
     "long_name": "Ocean Drag Coefficient",
     "frequency": "mon",
@@ -533,7 +533,7 @@
     "CCCma comment": " "
   },
   "sidragtop_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sidragtop.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sidragtop.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sidragtop",
     "long_name": "Atmospheric Drag Coefficient",
     "frequency": "mon",
@@ -552,7 +552,7 @@
     "CCCma comment": " "
   },
   "sieqthick_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sieqthick.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sieqthick.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sivol",
     "long_name": "Sea-Ice Volume per Area",
     "frequency": "mon",
@@ -571,7 +571,7 @@
     "CCCma comment": "1. CMIP6 requests as volume of sea ice divided by the entire grid area; icethic_cea (i.e.,iicethic) = hicif * fr_i, where hicif is ice thickness and fr_i is ice fraction. "
   },
   "sifb_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sifb.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sifb.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sifb",
     "long_name": "Sea-Ice Freeboard",
     "frequency": "mon",
@@ -590,7 +590,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "siflcondbot_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siflcondbot.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.siflcondbot.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.siflcondbot",
     "long_name": "Net Conductive Heat Flux in Sea Ice at the Base",
     "frequency": "mon",
@@ -609,7 +609,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "siflcondtop_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siflcondtop.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.siflcondtop.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.siflcondtop",
     "long_name": "Net Conductive Heat Flux in Sea Ice at the Surface",
     "frequency": "mon",
@@ -628,7 +628,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "siflfwbot_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siflfwbot.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.siflfwbot.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.siflfwbot",
     "long_name": "Freshwater Flux from Sea Ice",
     "frequency": "mon",
@@ -647,7 +647,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "siflfwdrain_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siflfwdrain.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.siflfwdrain.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.siflfwdrain",
     "long_name": "Freshwater Flux from Sea-Ice Surface",
     "frequency": "mon",
@@ -666,7 +666,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "sifllattop_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sifllattop.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sifllattop.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sifllattop",
     "long_name": "Net Latent Heat Flux over Sea Ice",
     "frequency": "mon",
@@ -685,7 +685,7 @@
     "CCCma comment": ""
   },
   "siflsensbot_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siflsensbot.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.siflsensbot.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.siflsensbot",
     "long_name": "Net Upward Sensible Heat Flux under Sea Ice",
     "frequency": "mon",
@@ -704,7 +704,7 @@
     "CCCma comment": ""
   },
   "siflsenstop_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siflsenstop.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.siflsenstop.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.siflsenstop",
     "long_name": "Net Downward Sensible Heat Flux over Sea Ice",
     "frequency": "mon",
@@ -723,7 +723,7 @@
     "CCCma comment": " "
   },
   "siflswdbot_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siflswdbot.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.siflswdbot.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.siflswdbot",
     "long_name": "Downwelling Shortwave Flux under Sea Ice",
     "frequency": "mon",
@@ -742,7 +742,7 @@
     "CCCma comment": " "
   },
   "siforcecoriolx_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siforcecoriolx.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.siforcecoriolx.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.siforcecoriolx",
     "long_name": "Coriolis Force Term in Force Balance (X-Component)",
     "frequency": "mon",
@@ -750,7 +750,7 @@
     "standard_name": "sea_ice_x_force_per_unit_area_due_to_coriolis_effect",
     "units": "N m-2",
     "dimensions": "longitude latitude time",
-    "cell_measures": "::MODEL",
+    "cell_measures": "--MODEL",
     "CCCma TS var name": "siforcecoriolx",
     "CCCma diag file": "1m_icemod",
     "CCCma optional deck": "",
@@ -761,7 +761,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "siforcecorioly_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siforcecorioly.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.siforcecorioly.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.siforcecorioly",
     "long_name": "Coriolis Force Term in Force Balance (Y-Component)",
     "frequency": "mon",
@@ -769,7 +769,7 @@
     "standard_name": "sea_ice_y_force_per_unit_area_due_to_coriolis_effect",
     "units": "N m-2",
     "dimensions": "longitude latitude time",
-    "cell_measures": "::MODEL",
+    "cell_measures": "--MODEL",
     "CCCma TS var name": "siforcecorioly",
     "CCCma diag file": "1m_icemod",
     "CCCma optional deck": "",
@@ -780,7 +780,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "siforceintstrx_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siforceintstrx.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.siforceintstrx.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.siforceintstrx",
     "long_name": "Internal Stress Term in Force Balance (X-Component)",
     "frequency": "mon",
@@ -788,7 +788,7 @@
     "standard_name": "sea_ice_x_internal_stress",
     "units": "N m-2",
     "dimensions": "longitude latitude time",
-    "cell_measures": "::MODEL",
+    "cell_measures": "--MODEL",
     "CCCma TS var name": "siforceintstrx",
     "CCCma diag file": "1m_icemod",
     "CCCma optional deck": "",
@@ -799,7 +799,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "siforceintstry_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siforceintstry.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.siforceintstry.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.siforceintstry",
     "long_name": "Internal Stress Term in Force Balance (Y-Component)",
     "frequency": "mon",
@@ -807,7 +807,7 @@
     "standard_name": "sea_ice_y_internal_stress",
     "units": "N m-2",
     "dimensions": "longitude latitude time",
-    "cell_measures": "::MODEL",
+    "cell_measures": "--MODEL",
     "CCCma TS var name": "siforceintstry",
     "CCCma diag file": "1m_icemod",
     "CCCma optional deck": "",
@@ -818,7 +818,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "siforcetiltx_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siforcetiltx.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.siforcetiltx.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.siforcetiltx",
     "long_name": "Sea-Surface Tilt Term in Force Balance (X-Component)",
     "frequency": "mon",
@@ -826,7 +826,7 @@
     "standard_name": "sea_ice_x_force_per_unit_area_due_to_sea_surface_tilt",
     "units": "N m-2",
     "dimensions": "longitude latitude time",
-    "cell_measures": "::MODEL",
+    "cell_measures": "--MODEL",
     "CCCma TS var name": "siforcetiltx",
     "CCCma diag file": "1m_icemod",
     "CCCma optional deck": "",
@@ -837,7 +837,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "siforcetilty_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siforcetilty.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.siforcetilty.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.siforcetilty",
     "long_name": "Sea-Surface Tilt Term in Force Balance (Y-Component)",
     "frequency": "mon",
@@ -845,7 +845,7 @@
     "standard_name": "sea_ice_y_force_per_unit_area_due_to_sea_surface_tilt",
     "units": "N m-2",
     "dimensions": "longitude latitude time",
-    "cell_measures": "::MODEL",
+    "cell_measures": "--MODEL",
     "CCCma TS var name": "siforcetilty",
     "CCCma diag file": "1m_icemod",
     "CCCma optional deck": "",
@@ -856,7 +856,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "sihc_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "seaIce.sihc.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sihc.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "SImon.sihc",
     "long_name": "Sea-Ice Heat Content",
     "frequency": "mon",
@@ -875,7 +875,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "siitdconc_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siitdconc.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.siitdconc.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.siitdconc",
     "long_name": "Sea-Ice Area Percentages in Ice Thickness Categories",
     "frequency": "mon",
@@ -894,7 +894,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "siitdsnconc_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siitdsnconc.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.siitdsnconc.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.siitdsnconc",
     "long_name": "Snow Area Percentages in Ice Thickness Categories",
     "frequency": "mon",
@@ -913,7 +913,7 @@
     "CCCma comment": " 1. Added by NL, part of the new fields defined in SI3."
   },
   "siitdsnthick_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siitdsnthick.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.siitdsnthick.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.siitdsnthick",
     "long_name": "Snow Thickness in Ice Thickness Categories",
     "frequency": "mon",
@@ -932,7 +932,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "siitdthick_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siitdthick.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.siitdthick.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.siitdthick",
     "long_name": "Sea-Ice Thickness in Ice Thickness Categories",
     "frequency": "mon",
@@ -951,7 +951,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "simass_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.simass.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.simass.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.simass",
     "long_name": "Sea-Ice Mass",
     "frequency": "mon",
@@ -970,7 +970,7 @@
     "CCCma comment": "1. Post-processing: (1) iicethic * rhoic where iicethic is cell averaged ice thickness & rhoic is sea ice density; rhoic=900 kg m-3 for LIM2 (917kg m-3 if CICE)."
   },
   "simassacrossline_tavg-u-ht-u": {
-    "CMIP7 Compound Name": "seaIce.simassacrossline.tavg-u-ht-u.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.simassacrossline.tavg-u-ht-u.mon.glb",
     "CMIP6 Compound Name": "SImon.simassacrossline",
     "long_name": "Sea-Ice Mass Flux Through Straits",
     "frequency": "mon",
@@ -989,7 +989,7 @@
     "CCCma comment": " "
   },
   "simpconc_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.simpconc.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.simpconc.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.simpconc",
     "long_name": "Fraction of Sea Ice Covered by Melt Pond",
     "frequency": "mon",
@@ -1008,7 +1008,7 @@
     "CCCma comment": " "
   },
   "simpeffconc_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.simpeffconc.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.simpeffconc.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.simpeffconc",
     "long_name": "Fraction of Sea Ice Covered by Effective Melt Pond",
     "frequency": "mon",
@@ -1027,7 +1027,7 @@
     "CCCma comment": ""
   },
   "simprefrozen_tavg-u-hxy-simp": {
-    "CMIP7 Compound Name": "seaIce.simprefrozen.tavg-u-hxy-simp.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.simprefrozen.tavg-u-hxy-simp.mon.glb",
     "CMIP6 Compound Name": "SImon.simprefrozen",
     "long_name": "Thickness of Refrozen Ice on Melt Pond",
     "frequency": "mon",
@@ -1046,7 +1046,7 @@
     "CCCma comment": " "
   },
   "simpthick_tavg-u-hxy-simp": {
-    "CMIP7 Compound Name": "seaIce.simpthick.tavg-u-hxy-simp.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.simpthick.tavg-u-hxy-simp.mon.glb",
     "CMIP6 Compound Name": "SImon.simpthick",
     "long_name": "Melt Pond Depth",
     "frequency": "mon",
@@ -1065,7 +1065,7 @@
     "CCCma comment": ""
   },
   "sirdgconc_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sirdgconc.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sirdgconc.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sirdgconc",
     "long_name": "Fraction of Ridged Sea Ice",
     "frequency": "mon",
@@ -1084,7 +1084,7 @@
     "CCCma comment": " "
   },
   "sisali_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sisali.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sisali.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sisali",
     "long_name": "Sea-Ice Salinity",
     "frequency": "mon",
@@ -1103,7 +1103,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "sisaltmass_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sisaltmass.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sisaltmass.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sisaltmass",
     "long_name": "Mass of Salt in Sea Ice",
     "frequency": "mon",
@@ -1122,7 +1122,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "sishearvel_tpt-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sishearvel.tpt-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sishearvel.tpt-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sishearvel",
     "long_name": "Maximum Shear of Sea-Ice Velocity Field",
     "frequency": "mon",
@@ -1141,7 +1141,7 @@
     "CCCma comment": ""
   },
   "sisndmassdyn_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sisndmassdyn.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sisndmassdyn.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sisndmassdyn",
     "long_name": "Snow Mass Rate of Change Through Advection by Sea-Ice Dynamics",
     "frequency": "mon",
@@ -1160,7 +1160,7 @@
     "CCCma comment": ""
   },
   "sisndmasssi_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sisndmasssi.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sisndmasssi.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sisndmasssi",
     "long_name": "Snow Mass Rate of Change Through Snow-to-Ice Conversion",
     "frequency": "mon",
@@ -1179,7 +1179,7 @@
     "CCCma comment": ""
   },
   "sisndmasswind_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sisndmasswind.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sisndmasswind.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sisndmasswind",
     "long_name": "Snow Mass Rate of Change Through Wind Drift of Snow",
     "frequency": "mon",
@@ -1198,7 +1198,7 @@
     "CCCma comment": ""
   },
   "sisnhc_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sisnhc.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sisnhc.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sisnhc",
     "long_name": "Snow Heat Content",
     "frequency": "mon",
@@ -1217,7 +1217,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "sisnmassacrossline_tavg-u-ht-u": {
-    "CMIP7 Compound Name": "seaIce.sisnmassacrossline.tavg-u-ht-u.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sisnmassacrossline.tavg-u-ht-u.mon.glb",
     "CMIP6 Compound Name": "SImon.sisnmassacrossline",
     "long_name": "Snow Mass Flux Through Straits",
     "frequency": "mon",
@@ -1236,7 +1236,7 @@
     "CCCma comment": ""
   },
   "sispeed_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sispeed.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sispeed.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sispeed",
     "long_name": "Sea-Ice Speed",
     "frequency": "mon",
@@ -1255,7 +1255,7 @@
     "CCCma comment": "1. Updated by NL, in field_def_nemo-ice.xml and change deck (no div)."
   },
   "sistressave_tpt-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sistressave.tpt-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sistressave.tpt-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sistressave",
     "long_name": "Average Normal Stress in Sea Ice",
     "frequency": "mon",
@@ -1274,7 +1274,7 @@
     "CCCma comment": ""
   },
   "sistressmax_tpt-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sistressmax.tpt-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sistressmax.tpt-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sistressmax",
     "long_name": "Maximum Shear Stress in Sea Ice",
     "frequency": "mon",
@@ -1293,7 +1293,7 @@
     "CCCma comment": ""
   },
   "sistrxdtop_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sistrxdtop.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sistrxdtop.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sistrxdtop",
     "long_name": "X-Component of Atmospheric Stress on Sea Ice",
     "frequency": "mon",
@@ -1301,7 +1301,7 @@
     "standard_name": "surface_downward_x_stress",
     "units": "N m-2",
     "dimensions": "longitude latitude time",
-    "cell_measures": "::MODEL",
+    "cell_measures": "--MODEL",
     "CCCma TS var name": "sistrxdtop",
     "CCCma diag file": "1m_icemod",
     "CCCma optional deck": "",
@@ -1312,7 +1312,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "sistrxubot_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sistrxubot.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sistrxubot.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sistrxubot",
     "long_name": "X-Component of Ocean Stress on Sea Ice",
     "frequency": "mon",
@@ -1331,7 +1331,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "sistrydtop_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sistrydtop.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sistrydtop.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sistrydtop",
     "long_name": "Y-Component of Atmospheric Stress on Sea Ice",
     "frequency": "mon",
@@ -1339,7 +1339,7 @@
     "standard_name": "surface_downward_y_stress",
     "units": "N m-2",
     "dimensions": "longitude latitude time",
-    "cell_measures": "::MODEL",
+    "cell_measures": "--MODEL",
     "CCCma TS var name": "sistrydtop",
     "CCCma diag file": "1m_icemod",
     "CCCma optional deck": "",
@@ -1350,7 +1350,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "sistryubot_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sistryubot.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sistryubot.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sistryubot",
     "long_name": "Y-Component of Ocean Stress on Sea Ice",
     "frequency": "mon",
@@ -1369,7 +1369,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "sitempbot_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sitempbot.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sitempbot.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sitempbot",
     "long_name": "Temperature at Ice-Ocean Interface",
     "frequency": "mon",
@@ -1388,7 +1388,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "sitempsnic_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sitempsnic.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sitempsnic.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sitempsnic",
     "long_name": "Temperature at Snow-Ice Interface",
     "frequency": "mon",
@@ -1407,7 +1407,7 @@
     "CCCma comment": "1. Added by NL, part of the new fields defined in SI3."
   },
   "sithick_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sithick.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sithick.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sithick",
     "long_name": "Sea-Ice Thickness",
     "frequency": "mon",
@@ -1426,7 +1426,7 @@
     "CCCma comment": "1. Updated by NL, in field_def_nemo-ice.xml and change deck (no div)."
   },
   "sithick_tavg-u-hxy-sir": {
-    "CMIP7 Compound Name": "seaIce.sithick.tavg-u-hxy-sir.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sithick.tavg-u-hxy-sir.mon.glb",
     "CMIP6 Compound Name": "SImon.sirdgthick",
     "long_name": "Ridged Ice Thickness",
     "frequency": "mon",
@@ -1445,7 +1445,7 @@
     "CCCma comment": " "
   },
   "sitimefrac_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "seaIce.sitimefrac.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.sitimefrac.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "SImon.sitimefrac",
     "long_name": "Fraction of Time Steps with Sea Ice",
     "frequency": "mon",
@@ -1464,7 +1464,7 @@
     "CCCma comment": ""
   },
   "siu_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siu.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.siu.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.siu",
     "long_name": "X-Component of Sea-Ice Velocity",
     "frequency": "mon",
@@ -1472,7 +1472,7 @@
     "standard_name": "sea_ice_x_velocity",
     "units": "m s-1",
     "dimensions": "longitude latitude time",
-    "cell_measures": "::MODEL",
+    "cell_measures": "--MODEL",
     "CCCma TS var name": "siu",
     "CCCma diag file": "1m_icemod",
     "CCCma optional deck": "",
@@ -1483,7 +1483,7 @@
     "CCCma comment": "1. Updated by NL, in field_def_nemo-ice.xml and change deck (no div)."
   },
   "siv_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siv.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.siv.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.siv",
     "long_name": "Y-Component of Sea-Ice Velocity",
     "frequency": "mon",
@@ -1491,7 +1491,7 @@
     "standard_name": "sea_ice_y_velocity",
     "units": "m s-1",
     "dimensions": "longitude latitude time",
-    "cell_measures": "::MODEL",
+    "cell_measures": "--MODEL",
     "CCCma TS var name": "siv",
     "CCCma diag file": "1m_icemod",
     "CCCma optional deck": "",
@@ -1502,7 +1502,7 @@
     "CCCma comment": "1. Updated by NL, in field_def_nemo-ice.xml and change deck (no div)."
   },
   "snc_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.snc.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.snc.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sisnconc",
     "long_name": "Snow Area Percentage",
     "frequency": "mon",
@@ -1521,7 +1521,7 @@
     "CCCma comment": "1. Added in nemo code by DY; Requested as area fraction of the sea-ice surface that is covered by snow. If both hsnif (snow thickness) and fr_i > 0.0, sisnconc = 1, otherwise, 0, for every time steps. So the monthly averaged values should be between 0 and 1. "
   },
   "snd_tavg-u-hxy-sn": {
-    "CMIP7 Compound Name": "seaIce.snd.tavg-u-hxy-sn.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.snd.tavg-u-hxy-sn.mon.glb",
     "CMIP6 Compound Name": "SImon.sisnthick",
     "long_name": "Snow Thickness",
     "frequency": "mon",
@@ -1540,7 +1540,7 @@
     "CCCma comment": "1. Updated by NL, in field_def_nemo-ice.xml and change deck (no div)."
   },
   "snm_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.snm.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.snm.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sisndmassmelt",
     "long_name": "Snow Mass Rate of Change Through Melt",
     "frequency": "mon",
@@ -1559,7 +1559,7 @@
     "CCCma comment": ""
   },
   "snw_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.snw.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.snw.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sisnmass",
     "long_name": "Snow Mass per Area",
     "frequency": "mon",
@@ -1578,7 +1578,7 @@
     "CCCma comment": "1. Post-processing: (1) isnowthi * rhosn where rhosn is snow density, 330 kg m-3 for LIM2. "
   },
   "ts_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.ts.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "seaIce.ts.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sitemptop",
     "long_name": "Surface Temperature of Sea Ice",
     "frequency": "mon",

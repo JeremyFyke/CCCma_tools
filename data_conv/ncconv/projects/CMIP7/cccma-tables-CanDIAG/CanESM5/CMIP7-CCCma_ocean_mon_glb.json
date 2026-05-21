@@ -1,6 +1,6 @@
 {
   "absscint_tavg-op4-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.absscint.tavg-op4-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.absscint.tavg-op4-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.absscint",
     "long_name": "Integral wrt depth of seawater absolute salinity expressed as salt mass content",
     "frequency": "mon",
@@ -19,7 +19,7 @@
     "CCCma comment": ""
   },
   "agessc_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.agessc.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.agessc.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.agessc",
     "long_name": "Sea Water Age Since Surface Contact",
     "frequency": "mon",
@@ -38,7 +38,7 @@
     "CCCma comment": "1. Added by NS (set key_top and key_my_trc)."
   },
   "bigthetao_tavg-ol-hm-sea": {
-    "CMIP7 Compound Name": "ocean.bigthetao.tavg-ol-hm-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.bigthetao.tavg-ol-hm-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.bigthetaoga",
     "long_name": "Global Average Sea Water Conservative Temperature",
     "frequency": "mon",
@@ -57,7 +57,7 @@
     "CCCma comment": " "
   },
   "bigthetao_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.bigthetao.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.bigthetao.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.bigthetao",
     "long_name": "Sea Water Conservative Temperature",
     "frequency": "mon",
@@ -76,7 +76,7 @@
     "CCCma comment": ""
   },
   "chcint_tavg-op4-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.chcint.tavg-op4-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.chcint.tavg-op4-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.chcint",
     "long_name": "Depth Integrated Seawater Conservative Temperature Expressed As Heat Content",
     "frequency": "mon",
@@ -95,7 +95,7 @@
     "CCCma comment": ""
   },
   "evspsbl_tavg-u-hxy-ifs": {
-    "CMIP7 Compound Name": "ocean.evspsbl.tavg-u-hxy-ifs.mon.GLB",
+    "CMIP7 Compound Name": "ocean.evspsbl.tavg-u-hxy-ifs.mon.glb",
     "CMIP6 Compound Name": "Omon.evs",
     "long_name": "Water Evaporation Flux Where Ice Free Ocean over Sea",
     "frequency": "mon",
@@ -114,7 +114,7 @@
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY (key_coupled + conservative method), DY. 2. Post-processing: change sign."
   },
   "ficeberg_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.ficeberg.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.ficeberg.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.ficeberg",
     "long_name": "Water Flux into Sea Water from Icebergs",
     "frequency": "mon",
@@ -133,7 +133,7 @@
     "CCCma comment": ""
   },
   "ficeberg_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.ficeberg.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.ficeberg.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.ficeberg2d",
     "long_name": "Water Flux into Sea Water from Icebergs",
     "frequency": "mon",
@@ -152,7 +152,7 @@
     "CCCma comment": ""
   },
   "flandice_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.flandice.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.flandice.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Emon.flandice",
     "long_name": "Water Flux into Sea Water from Land Ice",
     "frequency": "mon",
@@ -171,7 +171,7 @@
     "CCCma comment": ""
   },
   "friver_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.friver.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.friver.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.friver",
     "long_name": "Water Flux into Sea Water from Rivers",
     "frequency": "mon",
@@ -190,7 +190,7 @@
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY."
   },
   "hfacrossline_tavg-u-ht-sea": {
-    "CMIP7 Compound Name": "ocean.hfacrossline.tavg-u-ht-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.hfacrossline.tavg-u-ht-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.hfacrossline",
     "long_name": "Ocean Heat Transport across Lines",
     "frequency": "mon",
@@ -209,7 +209,7 @@
     "CCCma comment": ""
   },
   "hfbasin_tavg-u-hyb-sea": {
-    "CMIP7 Compound Name": "ocean.hfbasin.tavg-u-hyb-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.hfbasin.tavg-u-hyb-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.hfbasin",
     "long_name": "Northward Ocean Heat Transport",
     "frequency": "mon",
@@ -218,17 +218,17 @@
     "units": "W",
     "dimensions": "latitude basin time",
     "cell_measures": "",
-    "CCCma TS var name": "sohtatl sophtadv sophtldf",
-    "CCCma diag file": "1m_diaptr",
-    "CCCma optional deck": "compute_hfbasin.py",
-    "CCCma units": " pw ",
-    "CCCma hist file": "1m_diaptr",
+    "CCCma TS var name": "",
+    "CCCma diag file": "",
+    "CCCma optional deck": "",
+    "CCCma units": "",
+    "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Based on on-the-fly diagnostics code which is revised by DY to eliminate zonal mean fields in order to reduce file sizes (set ln_diaznl  = .false., ln_diaptr  = .true., ln_subbas  = .true., ln_ptrcomp = .true. & nn_fwri = 24). sohtatl (Atlantic-Arctic advective + bolus); sophtadv (World Ocean advective + bolus); sophtldf (World Ocean, diffusive). 2. Post-processing: (1) for Atlantic-Arctic basin: sohtatl; for Indian-Pacific basin: sophtadv - sohtatl and then set to zero south of 30S and north of 67N; for World Ocean: sophtadv + sophtldf; (2) unit conversion (*1e+15)."
+    "CCCma comment": "1. Based on on-the-fly diagnostics code which is revised by DY to eliminate zonal mean fields in order to reduce file sizes (set ln_diaznl  = .false., ln_diaptr  = .true., ln_subbas  = .true., ln_ptrcomp = .true. & nn_fwri = 24). sohtatl (Atlantic-Arctic advective + bolus); sophtadv (World Ocean advective + bolus); sophtldf (World Ocean, diffusive). 2. Post-processing: (1) for Atlantic-Arctic basin: sohtatl; for Indian-Pacific basin: sophtadv - sohtatl and then set to zero south of 30S and north of 67N; for World Ocean: sophtadv + sophtldf; (2) unit conversion (*1e+15). 2. Removed by GS, see CanESM5!1228."
   },
   "hfbasinpadv_tavg-u-hyb-sea": {
-    "CMIP7 Compound Name": "ocean.hfbasinpadv.tavg-u-hyb-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.hfbasinpadv.tavg-u-hyb-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.hfbasinpadv",
     "long_name": "Northward Ocean Heat Transport Due to Parameterized Eddy Advection",
     "frequency": "mon",
@@ -247,7 +247,7 @@
     "CCCma comment": " "
   },
   "hfbasinpmadv_tavg-u-hyb-sea": {
-    "CMIP7 Compound Name": "ocean.hfbasinpmadv.tavg-u-hyb-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.hfbasinpmadv.tavg-u-hyb-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.hfbasinpmadv",
     "long_name": "Northward Ocean Heat Transport Due to Parameterized Mesoscale Advection",
     "frequency": "mon",
@@ -256,17 +256,17 @@
     "units": "W",
     "dimensions": "latitude basin time",
     "cell_measures": "",
-    "CCCma TS var name": " sophteiv",
-    "CCCma diag file": "1m_diaptr",
-    "CCCma optional deck": "expand_basin_convert.py",
-    "CCCma units": " pw ",
-    "CCCma hist file": "1m_diaptr",
+    "CCCma TS var name": "",
+    "CCCma diag file": "",
+    "CCCma optional deck": "",
+    "CCCma units": "",
+    "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Based on on-the-fly diagnostics code which is revised by DY to eliminate zonal mean fields in order to reduce file sizes (set ln_diaznl  = .false., ln_diaptr  = .true., ln_subbas  = .true., ln_ptrcomp = .true. & nn_fwri = 24). 2. Post-processing: (1) unit conversion (*1e+15)."
+    "CCCma comment": "1. Based on on-the-fly diagnostics code which is revised by DY to eliminate zonal mean fields in order to reduce file sizes (set ln_diaznl  = .false., ln_diaptr  = .true., ln_subbas  = .true., ln_ptrcomp = .true. & nn_fwri = 24). 2. Post-processing: (1) unit conversion (*1e+15). 2. Removed by GS, see CanESM5!1228."
   },
   "hfbasinpmdiff_tavg-u-hyb-sea": {
-    "CMIP7 Compound Name": "ocean.hfbasinpmdiff.tavg-u-hyb-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.hfbasinpmdiff.tavg-u-hyb-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.hfbasinpmdiff",
     "long_name": "Northward Ocean Heat Transport Due to Parameterized Mesoscale Diffusion",
     "frequency": "mon",
@@ -275,17 +275,17 @@
     "units": "W",
     "dimensions": "latitude basin time",
     "cell_measures": "",
-    "CCCma TS var name": " sophtldf",
-    "CCCma diag file": "1m_diaptr",
-    "CCCma optional deck": "expand_basin_convert.py",
-    "CCCma units": " pw ",
-    "CCCma hist file": "1m_diaptr",
+    "CCCma TS var name": "",
+    "CCCma diag file": "",
+    "CCCma optional deck": "",
+    "CCCma units": "",
+    "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Based on on-the-fly diagnostics code which is revised by DY to eliminate zonal mean fields in order to reduce file sizes (set ln_diaznl  = .false., ln_diaptr  = .true., ln_subbas  = .true., ln_ptrcomp = .true. & nn_fwri = 24). 2. Post-processing:  (1) unit conversion (*1e+15)."
+    "CCCma comment": "1. Based on on-the-fly diagnostics code which is revised by DY to eliminate zonal mean fields in order to reduce file sizes (set ln_diaznl  = .false., ln_diaptr  = .true., ln_subbas  = .true., ln_ptrcomp = .true. & nn_fwri = 24). 2. Post-processing:  (1) unit conversion (*1e+15). 2. Removed by GS, see CanESM5!1228."
   },
   "hfbasinpsmadv_tavg-u-hyb-sea": {
-    "CMIP7 Compound Name": "ocean.hfbasinpsmadv.tavg-u-hyb-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.hfbasinpsmadv.tavg-u-hyb-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.hfbasinpsmadv",
     "long_name": "Northward Ocean Heat Transport Due to Parameterized Submesoscale Advection",
     "frequency": "mon",
@@ -304,7 +304,7 @@
     "CCCma comment": " "
   },
   "hfds_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.hfds.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.hfds.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.hfds",
     "long_name": "Downward Heat Flux at Sea Water Surface",
     "frequency": "mon",
@@ -323,7 +323,7 @@
     "CCCma comment": "1. hfrainds, hfevapds and hfrunoffds are computed separately (see nemo_book, p77 or trasbc.F90), but set to zeros as requied by the OMIP guide paper, DY. "
   },
   "hfevapds_tavg-u-hxy-ifs": {
-    "CMIP7 Compound Name": "ocean.hfevapds.tavg-u-hxy-ifs.mon.GLB",
+    "CMIP7 Compound Name": "ocean.hfevapds.tavg-u-hxy-ifs.mon.glb",
     "CMIP6 Compound Name": "Omon.hfevapds",
     "long_name": "Temperature Flux Due to Evaporation Expressed as Heat Flux out of Sea Water",
     "frequency": "mon",
@@ -332,17 +332,17 @@
     "units": "W m-2",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacello",
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
+    "CCCma TS var name": "hfevapds",
+    "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": "",
-    "CCCma units": "",
-    "CCCma hist file": "",
+    "CCCma units": "W m-2",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "key_diaar5; key_coupled; 'conservative'; (frcv(jpr_tevp)%z3(:,:,1) - frcv(jpr_ievp)%z3(:,:,1) * zicefr(:,:) ) * rcp * tsn(:,:,1,jp_tem). Would need coupled model.  "
   },
   "hfgeou_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.hfgeou.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.hfgeou.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.hfgeou",
     "long_name": "Upward Geothermal Heat Flux at Sea Floor",
     "frequency": "mon",
@@ -361,7 +361,7 @@
     "CCCma comment": "Currently zero in orca1. "
   },
   "hfibthermds_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.hfibthermds.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.hfibthermds.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.hfibthermds",
     "long_name": "Heat Flux into Sea Water Due to Iceberg Thermodynamics",
     "frequency": "mon",
@@ -380,7 +380,7 @@
     "CCCma comment": ""
   },
   "hfibthermds_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.hfibthermds.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.hfibthermds.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.hfibthermds2d",
     "long_name": "Heat Flux into Sea Water Due to Iceberg Thermodynamics",
     "frequency": "mon",
@@ -399,7 +399,7 @@
     "CCCma comment": ""
   },
   "hfrainds_tavg-u-hxy-ifs": {
-    "CMIP7 Compound Name": "ocean.hfrainds.tavg-u-hxy-ifs.mon.GLB",
+    "CMIP7 Compound Name": "ocean.hfrainds.tavg-u-hxy-ifs.mon.glb",
     "CMIP6 Compound Name": "Omon.hfrainds",
     "long_name": "Temperature Flux Due to Rainfall Expressed as Heat Flux into Sea Water",
     "frequency": "mon",
@@ -408,17 +408,17 @@
     "units": "W m-2",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacello",
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
+    "CCCma TS var name": "hflx_rain_cea",
+    "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": "",
-    "CCCma units": "",
-    "CCCma hist file": "",
+    "CCCma units": "W m-2",
+    "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "key_diaar5; key_coupled; 'conservative'; (frcv(jpr_rain)%z3(:,:,1) * rcp * tsn(:,:,1,jp_tem)). Would need coupled model (the document requires both liquid and frozen precipitation here, but the code has the frozen portion in hfsnthermds currently).  "
   },
   "hfrunoffds_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.hfrunoffds.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.hfrunoffds.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.hfrunoffds",
     "long_name": "Temperature Flux Due to Runoff Expressed as Heat Flux into Sea Water",
     "frequency": "mon",
@@ -437,7 +437,7 @@
     "CCCma comment": "key_diaar5; key_coupled; (frcv(jpr_rnf)%z3(:,:,1) * rcp * tsn(:,:,1,jp_tem)). Would need coupled model.  "
   },
   "hfrunoffds_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.hfrunoffds.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.hfrunoffds.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.hfrunoffds2d",
     "long_name": "Temperature Flux Due to Runoff Expressed as Heat Flux into Sea Water",
     "frequency": "mon",
@@ -446,17 +446,17 @@
     "units": "W m-2",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacello",
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
+    "CCCma TS var name": "hflx_rnf_cea",
+    "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": "",
-    "CCCma units": "",
-    "CCCma hist file": "",
+    "CCCma units": "W m-2",
+    "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
   "hfsnthermds_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.hfsnthermds.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.hfsnthermds.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.hfsnthermds",
     "long_name": "Heat Flux into Sea Water Due to Snow Thermodynamics",
     "frequency": "mon",
@@ -475,7 +475,7 @@
     "CCCma comment": ""
   },
   "hfsnthermds_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.hfsnthermds.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.hfsnthermds.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.hfsnthermds2d",
     "long_name": "Heat Flux into Sea Water Due to Snow Thermodynamics",
     "frequency": "mon",
@@ -484,17 +484,17 @@
     "units": "W m-2",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacello",
-    "CCCma TS var name": "lhflx_snow_cea",
-    "CCCma diag file": "1m_grid_t",
+    "CCCma TS var name": "",
+    "CCCma diag file": "",
     "CCCma optional deck": "",
-    "CCCma units": "W m-2",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma units": "",
+    "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY (set key_diaar5 & key_coupled; p_frld(:,:) * sprecip(:,:) * lfus). "
   },
   "hfx_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.hfx.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.hfx.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.hfx",
     "long_name": "3D Ocean Heat X Transport",
     "frequency": "mon",
@@ -513,7 +513,7 @@
     "CCCma comment": " Currently 2-D in nemo code. "
   },
   "hfx_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.hfx.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.hfx.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.hfxint",
     "long_name": "Vertically Integrated Ocean Heat X Transport",
     "frequency": "mon",
@@ -532,7 +532,7 @@
     "CCCma comment": ""
   },
   "hfy_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.hfy.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.hfy.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.hfy",
     "long_name": "3D Ocean Heat Y Transport",
     "frequency": "mon",
@@ -551,7 +551,7 @@
     "CCCma comment": " Currently 2-D in nemo code. "
   },
   "hfy_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.hfy.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.hfy.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.hfyint",
     "long_name": "Vertically Integrated Ocean Heat Y Transport",
     "frequency": "mon",
@@ -570,7 +570,7 @@
     "CCCma comment": ""
   },
   "htovgyre_tavg-u-hyb-sea": {
-    "CMIP7 Compound Name": "ocean.htovgyre.tavg-u-hyb-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.htovgyre.tavg-u-hyb-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.htovgyre",
     "long_name": "Northward Ocean Heat Transport Due to Gyre",
     "frequency": "mon",
@@ -589,7 +589,7 @@
     "CCCma comment": "1. Based on on-the-fly diagnostics which is revised by DY to eliminate zonal mean fields in order to reduce file sizes (set ln_diaptr  = .true., ln_diaznl  = .false., ln_subbas  = .true., ln_ptrcomp = .true. & nn_fwri = 24. 2. Post-processing: (1) sophtadv - sophtove; (2) unit conversion (*1e+15). "
   },
   "htovovrt_tavg-u-hyb-sea": {
-    "CMIP7 Compound Name": "ocean.htovovrt.tavg-u-hyb-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.htovovrt.tavg-u-hyb-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.htovovrt",
     "long_name": "Northward Ocean Heat Transport Due to Overturning",
     "frequency": "mon",
@@ -608,7 +608,7 @@
     "CCCma comment": " 1. Based on on-the-fly diagnostics code which is revised by DY to eliminate zonal mean fields in order to reduce file sizes (set ln_diaznl  = .false., ln_diaptr  = .true., ln_subbas  = .true., ln_ptrcomp = .true. & nn_fwri = 24). 2. Post-processing: (1) unit conversion (*1e+15)."
   },
   "masscello_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.masscello.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.masscello.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.masscello",
     "long_name": "Ocean Grid-Cell Mass per Area",
     "frequency": "mon",
@@ -627,7 +627,7 @@
     "CCCma comment": " "
   },
   "masso_tavg-u-hm-sea": {
-    "CMIP7 Compound Name": "ocean.masso.tavg-u-hm-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.masso.tavg-u-hm-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.masso",
     "long_name": "Sea Water Mass",
     "frequency": "mon",
@@ -639,14 +639,14 @@
     "CCCma TS var name": " volo",
     "CCCma diag file": "1m_scalar",
     "CCCma optional deck": "mltbyrhozero",
-    "CCCma units": " m3",
+    "CCCma units": "kg",
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Consistency with the codument checked by DY, i.e., for a Boussinesq model, M = sum (rhozero * dV) (see cmip6 doc p33). Note that nemo has masstot computed based on in-situ density (key_diaar5). 2. Post-processing: (1) rhozero * volo; (2) rhozero should be archived in the same file. "
   },
   "mfo_tavg-u-ht-sea": {
-    "CMIP7 Compound Name": "ocean.mfo.tavg-u-ht-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.mfo.tavg-u-ht-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.mfo",
     "long_name": "Sea Water Transport",
     "frequency": "mon",
@@ -665,7 +665,7 @@
     "CCCma comment": "1. Added by DY in offline computation routines (a mask file with 15 sections is provided by OS). 2. Post-processing: add definitions of oline."
   },
   "mlotst_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.mlotst.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.mlotst.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.mlotst",
     "long_name": "Ocean Mixed Layer Thickness Defined by Delta Sigma T of 0.03 kg m-3 referenced to the model level closest to 10 m depth",
     "frequency": "mon",
@@ -684,7 +684,7 @@
     "CCCma comment": "1. Added by DY (set key_diaar5). "
   },
   "mlotst_tmax-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.mlotst.tmax-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.mlotst.tmax-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.mlotstmax",
     "long_name": "Maximum Ocean Mixed Layer Thickness Defined by Delta Sigma T of 0.03 kg m-3 referenced to the model level closest to 10 m depth",
     "frequency": "mon",
@@ -703,7 +703,7 @@
     "CCCma comment": "1. Added by DY."
   },
   "mlotst_tmin-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.mlotst.tmin-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.mlotst.tmin-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.mlotstmin",
     "long_name": "Minimum Ocean Mixed Layer Thickness Defined by Delta Sigma T of 0.03 kg m-3 referenced to the model level closest to 10 m depth",
     "frequency": "mon",
@@ -722,7 +722,7 @@
     "CCCma comment": "1. Added by DY."
   },
   "mlotstsq_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.mlotstsq.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.mlotstsq.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.mlotstsq",
     "long_name": "Square of Ocean Mixed Layer Thickness Defined by Delta Sigma T of 0.03 kg m-3 referenced to the model level closest to 10 m depth",
     "frequency": "mon",
@@ -741,7 +741,7 @@
     "CCCma comment": " 1. Added by DY based on the document (key_diaar5)"
   },
   "mpw_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.mpw.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.mpw.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.mpw",
     "long_name": "Total Wave Mean Period",
     "frequency": "mon",
@@ -760,7 +760,7 @@
     "CCCma comment": ""
   },
   "mpwswell_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.mpwswell.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.mpwswell.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.mpwswell",
     "long_name": "Swell Wave Mean Period",
     "frequency": "mon",
@@ -779,7 +779,7 @@
     "CCCma comment": ""
   },
   "mpwwindsea_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.mpwwindsea.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.mpwwindsea.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.mpwwindsea",
     "long_name": "Wind Sea Wave Mean Period",
     "frequency": "mon",
@@ -798,7 +798,7 @@
     "CCCma comment": ""
   },
   "msftbarot_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.msftbarot.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.msftbarot.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.msftbarot",
     "long_name": "Ocean Barotropic Mass Streamfunction",
     "frequency": "mon",
@@ -817,7 +817,7 @@
     "CCCma comment": "1. Added in offline computation by DY. 2. Post-processing: (1) add a constant of 200 1.e+9 kg/s (~ 200 Sv) uniformly to all ocean points. This will be equivalent to imposing of 200 Sv as the boundary condition for this field along the coast of Antarctica. CSS the add2e11 optional deck was removed as it is only necessary for diagnostic purposes; we want to publish it without the 200 Sv addition."
   },
   "msftm_tavg-ol-hyb-sea": {
-    "CMIP7 Compound Name": "ocean.msftm.tavg-ol-hyb-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.msftm.tavg-ol-hyb-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.msftmz",
     "long_name": "Ocean Meridional Overturning Mass Streamfunction",
     "frequency": "mon",
@@ -836,7 +836,7 @@
     "CCCma comment": "1. Code is revised by DY to add an option to integrate from bottom to surface based on the document, and to eliminate zonal mean fields in order to reduce the file sizes (set ln_diaptr = .true., ln_diaznl = .false., ln_subbas = .true., ln_ptrcomp = .true., nn_fwri = 24). Also time mean from 1d to 1m is already done in the offilne computation script written by DY. 2. Post-processing: (1) unit conversion (1035 * 1e+6 for LIM; 1026 * 1e+6 for CICE)."
   },
   "msftm_tavg-rho-hyb-sea": {
-    "CMIP7 Compound Name": "ocean.msftm.tavg-rho-hyb-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.msftm.tavg-rho-hyb-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.msftmrho",
     "long_name": "Ocean Meridional Overturning Mass Streamfunction",
     "frequency": "mon",
@@ -855,7 +855,7 @@
     "CCCma comment": "Requested that the time average of the streamfunction be accumulated using each model time step (Griffies et al, Apr. 2016). "
   },
   "msftmmpa_tavg-ol-hyb-sea": {
-    "CMIP7 Compound Name": "ocean.msftmmpa.tavg-ol-hyb-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.msftmmpa.tavg-ol-hyb-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.msftmzmpa",
     "long_name": "Ocean Meridional Overturning Mass Streamfunction Due to Parameterized Mesoscale Advection",
     "frequency": "mon",
@@ -874,7 +874,7 @@
     "CCCma comment": "1. Code is revised by DY to add an option to integrate from bottom to surface, and to eliminate zonal mean fields (set ln_diaptr = .true., ln_diaznl = .false., ln_subbas = .true., ln_ptrcomp = .true., nn_fwri = 24). 2. Post-processing: (1) unit conversion (1035 * 1e+6 for LIM; 1026 * 1e+6 for CICE). "
   },
   "msftmmpa_tavg-rho-hyb-sea": {
-    "CMIP7 Compound Name": "ocean.msftmmpa.tavg-rho-hyb-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.msftmmpa.tavg-rho-hyb-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.msftmrhompa",
     "long_name": "Ocean Meridional Overturning Mass Streamfunction Due to Parameterized Mesoscale Advection",
     "frequency": "mon",
@@ -893,7 +893,7 @@
     "CCCma comment": ""
   },
   "msftmsmpa_tavg-ol-hyb-sea": {
-    "CMIP7 Compound Name": "ocean.msftmsmpa.tavg-ol-hyb-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.msftmsmpa.tavg-ol-hyb-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.msftmzsmpa",
     "long_name": "Ocean Meridional Overturning Mass Streamfunction Due to Parameterized Submesoscale Advection",
     "frequency": "mon",
@@ -912,7 +912,7 @@
     "CCCma comment": ""
   },
   "msfty_tavg-ol-ht-sea": {
-    "CMIP7 Compound Name": "ocean.msfty.tavg-ol-ht-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.msfty.tavg-ol-ht-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.msftyz",
     "long_name": "Ocean Y Overturning Mass Streamfunction",
     "frequency": "mon",
@@ -931,7 +931,7 @@
     "CCCma comment": ""
   },
   "msfty_tavg-rho-ht-sea": {
-    "CMIP7 Compound Name": "ocean.msfty.tavg-rho-ht-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.msfty.tavg-rho-ht-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.msftyrho",
     "long_name": "Ocean Y Overturning Mass Streamfunction",
     "frequency": "mon",
@@ -950,7 +950,7 @@
     "CCCma comment": " "
   },
   "msftypa_tavg-ol-ht-sea": {
-    "CMIP7 Compound Name": "ocean.msftypa.tavg-ol-ht-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.msftypa.tavg-ol-ht-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.msftyzmpa",
     "long_name": "Ocean Y Overturning Mass Streamfunction Due to Parameterized Mesoscale Advection",
     "frequency": "mon",
@@ -969,7 +969,7 @@
     "CCCma comment": ""
   },
   "msftypa_tavg-rho-ht-sea": {
-    "CMIP7 Compound Name": "ocean.msftypa.tavg-rho-ht-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.msftypa.tavg-rho-ht-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.msftyrhompa",
     "long_name": "Ocean Y Overturning Mass Streamfunction Due to Parameterized Mesoscale Advection",
     "frequency": "mon",
@@ -988,7 +988,7 @@
     "CCCma comment": ""
   },
   "obvfsq_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.obvfsq.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.obvfsq.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.obvfsq",
     "long_name": "Square of Brunt Vaisala Frequency in Sea Water",
     "frequency": "mon",
@@ -1007,7 +1007,7 @@
     "CCCma comment": "1. Added by DY (set key_diaar5); Also note that the negative values appeared have to do with the formulation, see paper by Jack and McDougall (1995) for detail, DY. "
   },
   "osaltpsmadvect_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.osaltpsmadvect.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.osaltpsmadvect.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Emon.osaltpsmadvect",
     "long_name": "Tendency of Sea Water Salinity Expressed as Salt Content Due to Parameterized Submesoscale Advection",
     "frequency": "mon",
@@ -1026,7 +1026,7 @@
     "CCCma comment": ""
   },
   "pbo_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.pbo.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.pbo.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.pbo",
     "long_name": "Sea Water Pressure at Sea Floor",
     "frequency": "mon",
@@ -1045,7 +1045,7 @@
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY. Requires adjustment (see OMIP doc, p3253); the reference for the adjustment is in p70 (229) of Griffies and Greatbatch (2012). Or make a note in meta data. 2. Post-processing: (1) unit conversion ( * 1e+4 )."
   },
   "pfscint_tavg-op4-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.pfscint.tavg-op4-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.pfscint.tavg-op4-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.pfscint",
     "long_name": "Integral wrt depth of seawater preformed salinity expressed as salt mass content",
     "frequency": "mon",
@@ -1064,7 +1064,7 @@
     "CCCma comment": ""
   },
   "phcint_tavg-op4-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.phcint.tavg-op4-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.phcint.tavg-op4-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.phcint",
     "long_name": "Integrated Ocean Heat Content from Potential Temperature",
     "frequency": "mon",
@@ -1083,7 +1083,7 @@
     "CCCma comment": ""
   },
   "pso_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.pso.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.pso.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.pso",
     "long_name": "Sea Water Pressure at Sea Water Surface",
     "frequency": "mon",
@@ -1102,7 +1102,7 @@
     "CCCma comment": "zeros"
   },
   "rsds_tavg-u-hxy-ifs": {
-    "CMIP7 Compound Name": "ocean.rsds.tavg-u-hxy-ifs.mon.GLB",
+    "CMIP7 Compound Name": "ocean.rsds.tavg-u-hxy-ifs.mon.glb",
     "CMIP6 Compound Name": "Emon.rsdsoni",
     "long_name": "Surface Downwelling Shortwave Radiation over Ocean Not Covered by Sea Ice",
     "frequency": "mon",
@@ -1121,7 +1121,7 @@
     "CCCma comment": ""
   },
   "rsus_tavg-u-hxy-ifs": {
-    "CMIP7 Compound Name": "ocean.rsus.tavg-u-hxy-ifs.mon.GLB",
+    "CMIP7 Compound Name": "ocean.rsus.tavg-u-hxy-ifs.mon.glb",
     "CMIP6 Compound Name": "Emon.rsusoni",
     "long_name": "Surface Upwelling Shortwave Radiation over Ocean Not Covered by Sea Ice",
     "frequency": "mon",
@@ -1140,7 +1140,7 @@
     "CCCma comment": ""
   },
   "scint_tavg-op4-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.scint.tavg-op4-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.scint.tavg-op4-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.scint",
     "long_name": "Integral wrt depth of seawater practical salinity expressed as salt mass content",
     "frequency": "mon",
@@ -1159,7 +1159,7 @@
     "CCCma comment": ""
   },
   "sduo_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.sduo.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.sduo.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.sduo",
     "long_name": "Eastward Surface Stokes Drift",
     "frequency": "mon",
@@ -1178,7 +1178,7 @@
     "CCCma comment": ""
   },
   "sdvo_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.sdvo.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.sdvo.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.sdvo",
     "long_name": "Northward Surface Stokes Drift",
     "frequency": "mon",
@@ -1197,7 +1197,7 @@
     "CCCma comment": ""
   },
   "sf6_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.sf6.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.sf6.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.sf6",
     "long_name": "Mole Concentration of SF6 in Sea Water",
     "frequency": "mon",
@@ -1216,7 +1216,7 @@
     "CCCma comment": " "
   },
   "sfacrossline_tavg-u-ht-sea": {
-    "CMIP7 Compound Name": "ocean.sfacrossline.tavg-u-ht-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.sfacrossline.tavg-u-ht-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.sfacrossline",
     "long_name": "Ocean Salt Mass Transport across Lines",
     "frequency": "mon",
@@ -1235,7 +1235,7 @@
     "CCCma comment": ""
   },
   "sfdsi_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.sfdsi.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.sfdsi.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.sfdsi",
     "long_name": "Downward Sea Ice Basal Salt Flux",
     "frequency": "mon",
@@ -1246,15 +1246,15 @@
     "cell_measures": "area: areacello",
     "CCCma TS var name": "fsal_real_cea",
     "CCCma diag file": "1m_grid_t",
-    "CCCma optional deck": "",
-    "CCCma units": "kg m-2 s-1",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma optional deck": "mltby1em3",
+    "CCCma units": "g m-2 s-1",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY (set key_diaar5)."
   },
   "sfriver_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.sfriver.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.sfriver.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.sfriver",
     "long_name": "Salt Flux into Sea Water from Rivers",
     "frequency": "mon",
@@ -1273,7 +1273,7 @@
     "CCCma comment": "zeros"
   },
   "sfx_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.sfx.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.sfx.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.sfx",
     "long_name": "3D Ocean Salt Mass X Transport",
     "frequency": "mon",
@@ -1292,7 +1292,7 @@
     "CCCma comment": ""
   },
   "sfx_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.sfx.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.sfx.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.sfxint",
     "long_name": "Vertically Integrated Ocean Salt Mass X Transport",
     "frequency": "mon",
@@ -1311,7 +1311,7 @@
     "CCCma comment": ""
   },
   "sfy_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.sfy.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.sfy.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.sfy",
     "long_name": "3D Ocean Salt Mass Y Transport",
     "frequency": "mon",
@@ -1330,7 +1330,7 @@
     "CCCma comment": ""
   },
   "sfy_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.sfy.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.sfy.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.sfyint",
     "long_name": "Vertically Integrated Ocean Salt Mass Y Transport",
     "frequency": "mon",
@@ -1349,7 +1349,7 @@
     "CCCma comment": ""
   },
   "siflfwbot_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.siflfwbot.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.siflfwbot.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.fsitherm",
     "long_name": "Water Flux into Sea Water Due to Sea Ice Thermodynamics",
     "frequency": "mon",
@@ -1368,7 +1368,7 @@
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY (set key_diaar5). Note that LIM2 is a levatating sea ice model, so the water flux into sea water due to sea ice thermodynamics is zero and only water flux from snow over sea ice (isnwmlt_cea) is available and reported here."
   },
   "sltbasin_tavg-u-hyb-sea": {
-    "CMIP7 Compound Name": "ocean.sltbasin.tavg-u-hyb-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.sltbasin.tavg-u-hyb-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.sltbasin",
     "long_name": "Northward Ocean Salt Transport",
     "frequency": "mon",
@@ -1387,7 +1387,7 @@
     "CCCma comment": ""
   },
   "sltovgyre_tavg-u-hyb-sea": {
-    "CMIP7 Compound Name": "ocean.sltovgyre.tavg-u-hyb-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.sltovgyre.tavg-u-hyb-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.sltovgyre",
     "long_name": "Northward Ocean Salt Transport Due to Gyre",
     "frequency": "mon",
@@ -1406,7 +1406,7 @@
     "CCCma comment": " "
   },
   "sltovovrt_tavg-u-hyb-sea": {
-    "CMIP7 Compound Name": "ocean.sltovovrt.tavg-u-hyb-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.sltovovrt.tavg-u-hyb-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.sltovovrt",
     "long_name": "Northward Ocean Salt Transport Due to Overturning",
     "frequency": "mon",
@@ -1425,7 +1425,7 @@
     "CCCma comment": " "
   },
   "so_tavg-ol-hm-sea": {
-    "CMIP7 Compound Name": "ocean.so.tavg-ol-hm-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.so.tavg-ol-hm-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.soga",
     "long_name": "Global Mean Sea Water Salinity",
     "frequency": "mon",
@@ -1444,7 +1444,7 @@
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY. "
   },
   "so_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.so.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.so.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.so",
     "long_name": "Sea Water Salinity",
     "frequency": "mon",
@@ -1463,7 +1463,7 @@
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY."
   },
   "sob_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.sob.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.sob.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.sob",
     "long_name": "Sea Water Salinity at Sea Floor",
     "frequency": "mon",
@@ -1482,7 +1482,7 @@
     "CCCma comment": "1. Added by DY (set key_diaar5)."
   },
   "sos_tavg-u-hm-sea": {
-    "CMIP7 Compound Name": "ocean.sos.tavg-u-hm-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.sos.tavg-u-hm-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.sosga",
     "long_name": "Global Average Sea Surface Salinity",
     "frequency": "mon",
@@ -1501,7 +1501,7 @@
     "CCCma comment": "1. Added by DY (set key_diaar5)."
   },
   "sos_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.sos.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.sos.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.sos",
     "long_name": "Sea Surface Salinity",
     "frequency": "mon",
@@ -1520,7 +1520,7 @@
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY. "
   },
   "sossq_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.sossq.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.sossq.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.sossq",
     "long_name": "Square of Sea Surface Salinity",
     "frequency": "mon",
@@ -1529,17 +1529,17 @@
     "units": "1E-06",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacello",
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
+    "CCCma TS var name": "sossq",
+    "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": "",
-    "CCCma units": "",
-    "CCCma hist file": "",
+    "CCCma units": "1E-06",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
   "sw17O_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.sw17O.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.sw17O.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Emon.sw17O",
     "long_name": "Isotopic Ratio of Oxygen-17 in Sea Water",
     "frequency": "mon",
@@ -1558,7 +1558,7 @@
     "CCCma comment": ""
   },
   "sw18O_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.sw18O.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.sw18O.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Emon.sw18O",
     "long_name": "Isotopic Ratio of Oxygen-18 in Sea Water",
     "frequency": "mon",
@@ -1577,7 +1577,7 @@
     "CCCma comment": ""
   },
   "sw2H_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.sw2H.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.sw2H.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Emon.sw2H",
     "long_name": "Isotopic Ratio of Deuterium in Sea Water",
     "frequency": "mon",
@@ -1596,7 +1596,7 @@
     "CCCma comment": ""
   },
   "swh_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.swh.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.swh.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.swh",
     "long_name": "Total Significant Wave Height",
     "frequency": "mon",
@@ -1615,7 +1615,7 @@
     "CCCma comment": ""
   },
   "swhmax_tmax-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.swhmax.tmax-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.swhmax.tmax-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.swhmax",
     "long_name": "Maximum Significant Wave Height",
     "frequency": "mon",
@@ -1634,7 +1634,7 @@
     "CCCma comment": ""
   },
   "swhswell_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.swhswell.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.swhswell.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.swhswell",
     "long_name": "Swell Significant Wave Height",
     "frequency": "mon",
@@ -1653,7 +1653,7 @@
     "CCCma comment": ""
   },
   "swhwindsea_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.swhwindsea.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.swhwindsea.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.swhwindsea",
     "long_name": "Wind Sea Significant Wave Height",
     "frequency": "mon",
@@ -1672,7 +1672,7 @@
     "CCCma comment": ""
   },
   "t17d_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.t17d.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.t17d.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Emon.t17d",
     "long_name": "Depth of 17 degree Celsius Isotherm",
     "frequency": "mon",
@@ -1691,7 +1691,7 @@
     "CCCma comment": ""
   },
   "t20d_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.t20d.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.t20d.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Emon.t20d",
     "long_name": "Depth of 20 degree Celsius Isotherm",
     "frequency": "mon",
@@ -1710,7 +1710,7 @@
     "CCCma comment": ""
   },
   "tauuo_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.tauuo.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.tauuo.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.tauuo",
     "long_name": "Sea Water Surface Downward X Stress",
     "frequency": "mon",
@@ -1718,7 +1718,7 @@
     "standard_name": "downward_x_stress_at_sea_water_surface",
     "units": "N m-2",
     "dimensions": "longitude latitude time",
-    "cell_measures": "::OPT",
+    "cell_measures": "area: areacello",
     "CCCma TS var name": "sozotaux",
     "CCCma diag file": "1m_grid_u",
     "CCCma optional deck": "",
@@ -1729,7 +1729,7 @@
     "CCCma comment": ""
   },
   "tauvo_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.tauvo.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.tauvo.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.tauvo",
     "long_name": "Sea Water Surface Downward Y Stress",
     "frequency": "mon",
@@ -1737,7 +1737,7 @@
     "standard_name": "downward_y_stress_at_sea_water_surface",
     "units": "N m-2",
     "dimensions": "longitude latitude time",
-    "cell_measures": "::OPT",
+    "cell_measures": "area: areacello",
     "CCCma TS var name": "sometauy",
     "CCCma diag file": "1m_grid_v",
     "CCCma optional deck": "",
@@ -1748,7 +1748,7 @@
     "CCCma comment": ""
   },
   "thetao_tavg-d2000m-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.thetao.tavg-d2000m-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.thetao.tavg-d2000m-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Emon.thetaot2000",
     "long_name": "Depth Average Potential Temperature of Upper 2000m",
     "frequency": "mon",
@@ -1767,7 +1767,7 @@
     "CCCma comment": ""
   },
   "thetao_tavg-d300m-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.thetao.tavg-d300m-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.thetao.tavg-d300m-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Emon.thetaot300",
     "long_name": "Depth Average Potential Temperature of Upper 300m",
     "frequency": "mon",
@@ -1786,7 +1786,7 @@
     "CCCma comment": ""
   },
   "thetao_tavg-d700m-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.thetao.tavg-d700m-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.thetao.tavg-d700m-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Emon.thetaot700",
     "long_name": "Depth Average Potential Temperature of Upper 700m",
     "frequency": "mon",
@@ -1805,7 +1805,7 @@
     "CCCma comment": ""
   },
   "thetao_tavg-ol-hm-sea": {
-    "CMIP7 Compound Name": "ocean.thetao.tavg-ol-hm-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.thetao.tavg-ol-hm-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.thetaoga",
     "long_name": "Global Average Sea Water Potential Temperature",
     "frequency": "mon",
@@ -1824,7 +1824,7 @@
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY. "
   },
   "thetao_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.thetao.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.thetao.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.thetao",
     "long_name": "Sea Water Potential Temperature",
     "frequency": "mon",
@@ -1843,7 +1843,7 @@
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY. "
   },
   "thetaot_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.thetaot.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.thetaot.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Emon.thetaot",
     "long_name": "Vertically Averaged Sea Water Potential Temperature",
     "frequency": "mon",
@@ -1862,7 +1862,7 @@
     "CCCma comment": ""
   },
   "thkcello_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.thkcello.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.thkcello.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.thkcello",
     "long_name": "Ocean Model Cell Thickness",
     "frequency": "mon",
@@ -1881,7 +1881,7 @@
     "CCCma comment": ""
   },
   "thkcelluo_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.thkcelluo.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.thkcelluo.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.thkcelluo",
     "long_name": "Ocean Model Cell Thickness at u-points",
     "frequency": "mon",
@@ -1900,7 +1900,7 @@
     "CCCma comment": ""
   },
   "thkcellvo_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.thkcellvo.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.thkcellvo.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.thkcellvo",
     "long_name": "Ocean Model Cell Thickness at v-points",
     "frequency": "mon",
@@ -1919,7 +1919,7 @@
     "CCCma comment": ""
   },
   "tob_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.tob.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.tob.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.tob",
     "long_name": "Sea Water Potential Temperature at Sea Floor",
     "frequency": "mon",
@@ -1938,7 +1938,7 @@
     "CCCma comment": "1. Added by DY (set key_diaar5)."
   },
   "tos_tavg-u-hm-sea": {
-    "CMIP7 Compound Name": "ocean.tos.tavg-u-hm-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.tos.tavg-u-hm-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.tosga",
     "long_name": "Global Average Sea Surface Temperature",
     "frequency": "mon",
@@ -1957,7 +1957,7 @@
     "CCCma comment": "1. Added by DY (set key_diaar5). "
   },
   "tos_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.tos.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.tos.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.tos",
     "long_name": "Sea Surface Temperature",
     "frequency": "mon",
@@ -1976,7 +1976,7 @@
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY. "
   },
   "tossq_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.tossq.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.tossq.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.tossq",
     "long_name": "Square of Sea Surface Temperature",
     "frequency": "mon",
@@ -1995,7 +1995,7 @@
     "CCCma comment": " 1. Consistency between the document and nemo code checked by DY. "
   },
   "umo_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.umo.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.umo.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.umo",
     "long_name": "Ocean Mass X Transport",
     "frequency": "mon",
@@ -2014,7 +2014,7 @@
     "CCCma comment": "1. Added the parameterized portion by DY (set key_traldf_eiv, key_diaeiv and lk_diaar5). 2. Post-processing: (1) sum of u_masstr and ueiv_masstr"
   },
   "uo_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.uo.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.uo.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.uo",
     "long_name": "Sea Water X Velocity",
     "frequency": "mon",
@@ -2033,7 +2033,7 @@
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY (un: resolved). "
   },
   "vmo_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.vmo.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.vmo.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.vmo",
     "long_name": "Ocean Mass Y Transport",
     "frequency": "mon",
@@ -2052,7 +2052,7 @@
     "CCCma comment": "1. Added the parameterized portion by DY(set key_traldf_eiv, key_diaeiv and lk_diaar5). 2. Post-processing: (1) sum of v_masstr and veiv_masstr"
   },
   "vo_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.vo.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.vo.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.vo",
     "long_name": "Sea Water Y Velocity",
     "frequency": "mon",
@@ -2071,7 +2071,7 @@
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY (vn: resolved). "
   },
   "volcello_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.volcello.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.volcello.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.volcello",
     "long_name": "Ocean Grid-Cell Volume",
     "frequency": "mon",
@@ -2090,7 +2090,7 @@
     "CCCma comment": ""
   },
   "volo_tavg-u-hm-sea": {
-    "CMIP7 Compound Name": "ocean.volo.tavg-u-hm-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.volo.tavg-u-hm-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.volo",
     "long_name": "Sea Water Volume",
     "frequency": "mon",
@@ -2109,7 +2109,7 @@
     "CCCma comment": " 1. Consistency between the document and nemo code checked by DY (set key_diaar5)."
   },
   "vsf_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.vsf.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.vsf.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.vsf",
     "long_name": "Virtual Salt Flux into Sea Water",
     "frequency": "mon",
@@ -2128,7 +2128,7 @@
     "CCCma comment": "1. Added by DY. emp_x_sss except FAFMIP experiments. 2. Post-processing: (1) unit conversion (*0.001)."
   },
   "vsfcorr_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.vsfcorr.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.vsfcorr.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.vsfcorr",
     "long_name": "Virtual Salt Flux Correction",
     "frequency": "mon",
@@ -2147,7 +2147,7 @@
     "CCCma comment": "zeros except FAFMIP."
   },
   "vsfevap_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.vsfevap.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.vsfevap.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.vsfevap",
     "long_name": "Virtual Salt Flux into Sea Water Due to Evaporation",
     "frequency": "mon",
@@ -2166,7 +2166,7 @@
     "CCCma comment": ""
   },
   "vsfpr_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.vsfpr.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.vsfpr.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.vsfpr",
     "long_name": "Virtual Salt Flux into Sea Water Due to Rainfall",
     "frequency": "mon",
@@ -2185,7 +2185,7 @@
     "CCCma comment": ""
   },
   "vsfriver_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.vsfriver.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.vsfriver.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.vsfriver",
     "long_name": "Virtual Salt Flux into Sea Water from Rivers",
     "frequency": "mon",
@@ -2204,7 +2204,7 @@
     "CCCma comment": ""
   },
   "vsfsit_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.vsfsit.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.vsfsit.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.vsfsit",
     "long_name": "Virtual Salt Flux into Sea Water Due to Sea Ice Thermodynamics",
     "frequency": "mon",
@@ -2217,13 +2217,13 @@
     "CCCma diag file": "1m_grid_t",
     "CCCma optional deck": "",
     "CCCma units": "kg m-2 s-1 ",
-    "CCCma hist file": "1m_ grid_t",
+    "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY (set key_diaar5)."
   },
   "wdir_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.wdir.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.wdir.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.wdir",
     "long_name": "Total Wave Direction",
     "frequency": "mon",
@@ -2242,7 +2242,7 @@
     "CCCma comment": ""
   },
   "wdirswell_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.wdirswell.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.wdirswell.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.wdirswell",
     "long_name": "Swell Wave Direction",
     "frequency": "mon",
@@ -2261,7 +2261,7 @@
     "CCCma comment": ""
   },
   "wdirwindsea_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.wdirwindsea.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.wdirwindsea.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.wdirwindsea",
     "long_name": "Sea Wave Direction",
     "frequency": "mon",
@@ -2280,7 +2280,7 @@
     "CCCma comment": ""
   },
   "wfcorr_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.wfcorr.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.wfcorr.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.wfcorr",
     "long_name": "Water Flux Correction",
     "frequency": "mon",
@@ -2299,7 +2299,7 @@
     "CCCma comment": "zeros except for faf-all & faf-water"
   },
   "wfo_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.wfo.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.wfo.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.wfo",
     "long_name": "Water Flux into Sea Water",
     "frequency": "mon",
@@ -2318,7 +2318,7 @@
     "CCCma comment": "1. sowaflup except for FAFMIP experiments. 2. Post-processing: (1) sum of sowaflup & wfcorr if FAFMIP experiments; (2) sign change."
   },
   "wmo_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.wmo.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.wmo.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.wmo",
     "long_name": "Upward Ocean Mass Transport",
     "frequency": "mon",
@@ -2337,7 +2337,7 @@
     "CCCma comment": " 1. Added the parameterized portion by DY (set key_traldf_eiv, key_diaeiv and lk_diaar5). 2. Post-processing: (1) sum of w_masstr and weiv_masstr."
   },
   "wo_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.wo.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.wo.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.wo",
     "long_name": "Sea Water Vertical Velocity",
     "frequency": "mon",
@@ -2356,7 +2356,7 @@
     "CCCma comment": ""
   },
   "wpdir_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.wpdir.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.wpdir.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.wpdir",
     "long_name": "Total Peak Wave Direction",
     "frequency": "mon",
@@ -2375,7 +2375,7 @@
     "CCCma comment": ""
   },
   "wpdirswell_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.wpdirswell.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.wpdirswell.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.wpdirswell",
     "long_name": "Swell Peak Wave Direction",
     "frequency": "mon",
@@ -2394,7 +2394,7 @@
     "CCCma comment": ""
   },
   "wpdirwindsea_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.wpdirwindsea.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.wpdirwindsea.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.wpdirwindsea",
     "long_name": "Wind Sea Peak Wave Direction",
     "frequency": "mon",
@@ -2413,7 +2413,7 @@
     "CCCma comment": ""
   },
   "wpp_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.wpp.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.wpp.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.wpp",
     "long_name": "Total Wave Peak Period",
     "frequency": "mon",
@@ -2432,7 +2432,7 @@
     "CCCma comment": ""
   },
   "wppswell_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.wppswell.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.wppswell.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.wppswell",
     "long_name": "Swell Wave Peak Period",
     "frequency": "mon",
@@ -2451,7 +2451,7 @@
     "CCCma comment": ""
   },
   "wppwindsea_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.wppwindsea.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.wppwindsea.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.wppwindsea",
     "long_name": "Wind Sea Wave Peak Period",
     "frequency": "mon",
@@ -2470,7 +2470,7 @@
     "CCCma comment": ""
   },
   "zos_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.zos.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.zos.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.zos",
     "long_name": "Sea Surface Height Above Geoid",
     "frequency": "mon",
@@ -2489,7 +2489,7 @@
     "CCCma comment": " 1. Consistency between the document and nemo code checked by DY (The CMIP6 requires zero global mean). 2. Post-processing: (1) sossheig - sshtot. "
   },
   "zossq_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.zossq.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.zossq.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.zossq",
     "long_name": "Square of Sea Surface Height Above Geoid",
     "frequency": "mon",
@@ -2508,7 +2508,7 @@
     "CCCma comment": "1. Added by DY based on the document as (sshn(:,:) - (zvolssh / area_tot)) ** 2. "
   },
   "zostoga_tavg-u-hm-sea": {
-    "CMIP7 Compound Name": "ocean.zostoga.tavg-u-hm-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocean.zostoga.tavg-u-hm-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.zostoga",
     "long_name": "Global Average Thermosteric Sea Level Change",
     "frequency": "mon",

@@ -1,6 +1,6 @@
 {
   "areacella_ti-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.areacella.ti-u-hxy-u.fx.GLB",
+    "CMIP7 Compound Name": "atmos.areacella.ti-u-hxy-u.fx.glb",
     "CMIP6 Compound Name": "fx.areacella",
     "long_name": "Grid-Cell Area for Atmospheric Grid Variables",
     "frequency": "fx",
@@ -19,7 +19,7 @@
     "CCCma comment": "Use =mkwght=; afrac*4*Pi*R^2"
   },
   "lat_ti-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.lat.ti-u-hs-u.fx.GLB",
+    "CMIP7 Compound Name": "atmos.lat.ti-u-hs-u.fx.glb",
     "CMIP6 Compound Name": "fx.lat",
     "long_name": "Latitude",
     "frequency": "fx",
@@ -38,7 +38,7 @@
     "CCCma comment": ""
   },
   "lon_ti-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.lon.ti-u-hs-u.fx.GLB",
+    "CMIP7 Compound Name": "atmos.lon.ti-u-hs-u.fx.glb",
     "CMIP6 Compound Name": "fx.lon",
     "long_name": "Longitude",
     "frequency": "fx",
@@ -57,7 +57,7 @@
     "CCCma comment": ""
   },
   "sftlf_ti-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.sftlf.ti-u-hxy-u.fx.GLB",
+    "CMIP7 Compound Name": "atmos.sftlf.ti-u-hxy-u.fx.glb",
     "CMIP6 Compound Name": "fx.sftlf",
     "long_name": "Percentage of the Grid Cell Occupied by Land (Including Lakes)",
     "frequency": "fx",
@@ -76,7 +76,7 @@
     "CCCma comment": "(FLND+FLKU)*100"
   },
   "zfull_ti-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.zfull.ti-al-hxy-u.fx.GLB",
+    "CMIP7 Compound Name": "atmos.zfull.ti-al-hxy-u.fx.glb",
     "CMIP6 Compound Name": "fx.zfull",
     "long_name": "Altitude of Model Full-Levels",
     "frequency": "fx",
