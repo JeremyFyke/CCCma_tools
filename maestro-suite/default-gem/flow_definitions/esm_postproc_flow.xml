@@ -88,6 +88,7 @@
                     local_index="wrap_up_loop=$((LOOP_INDEX))"/>
         <SUBMITS sub_name="netcdf_conv"/>
         <SUBMITS sub_name="cmorization"/>
+        <SUBMITS sub_name="netcdf_concat"/>
         <SUBMITS sub_name="archive_data"/>
         <SUBMITS sub_name="clean_loop_files"/>
         <TASK name="netcdf_conv"/>
