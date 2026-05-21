@@ -106,6 +106,7 @@ def get_cmor_table_info(tab_dat, cmortables_dir, cmor_table, project):
     get_params.append('modeling_realm')  # tells convert_table() which module to use to convert data (amor or nmor)
     get_params.append('dimensions')
     get_params.append('units')
+    get_params.append('positive')
 
     cmor_table_file = '{}_{}.json'.format(project, cmor_table)
     filepath = os.path.join(cmortables_dir, cmor_table_file)
@@ -430,7 +431,7 @@ def convert_table(
     # Get information from the project's cmor tables and add it to tab_dat
     # (If the CCCma tables contain any of the same parameters, they will be overriden)
     get_cmor_table_info(tab_dat, cmortables_dir, cmor_table, project)
-    
+
     # Confirm that required parameters for each variable are present
     check_cccma_table(tab_dat)
 
@@ -782,7 +783,7 @@ def convert_table(
                                                      str(tsvars[0]), # first index hard coded to deal with how optional deck operations name the variable
                                                      nemo_grid,
                                                      row,
-                                                     positive='down',
+                                                     positive=tab_dat[var]['positive'],
                                                      user_f=user_f,
                                                      cmor_logfile=cmor_logfile,
                                                      cmortables_dir=cmortables_dir,
