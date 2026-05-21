@@ -299,7 +299,7 @@
     "cell_measures": "area: areacella"
   },
   "mrsol_tavg-d10cm-hxy-lnd": {
-    "CCCma TS var name": "mrsol",
+    "CCCma TS var name": "mrsos",
     "CCCma diag file": "day",
     "CMIP7 Compound Name": "land.mrsol.tavg-d10cm-hxy-lnd.day.GLB",
     "CMIP6 Compound Name": "day.mrsos",
