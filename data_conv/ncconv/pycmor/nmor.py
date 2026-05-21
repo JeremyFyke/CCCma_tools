@@ -18,15 +18,16 @@ import warnings
 import traceback
 import json
 import cftime
+import os
 import sys
 
 # This is the mapping from the DR basin names to NEMO's history file basin indices
 basin_mapping = { 
         'global_ocean': 1,
-        'atlantic_arctic_ocean': 2, # does NEMO include arctic here?
+        'atlantic_arctic_ocean': 2,
         'indian_pacific_ocean': 5,
-        'pacific': 3, # not used in DR
-        'indian': 4
+        'pacific': 3,  # not used in DR
+        'indian': 4  # not used in DR
 }
 
 def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
@@ -252,9 +253,15 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         dr.vardata = dr.vardata.drop_sel(basin=basins_to_remove)
     if 'oline' in cmor_dims:
         line_names = [ str(name) for name in coord_tab['axis_entry']['oline']['requested'] ]
+        # check that requested line length matches the dataset
+        if not len(line_names) == len(dr.vardata.line):
+            raise Exception(f'Requested number of "oline" entries ({len(line_names)} entries) does not match the "line" dimension for {cccvar} ({len(dr.vardata.line)} entries)')
         axes.append(cmor.axis(table_entry='oline', coord_vals = line_names, units = ""))
     if 'siline' in cmor_dims:
         line_names = [ str(name) for name in coord_tab['axis_entry']['siline']['requested'] ]
+        # check that requested line length matches the dataset
+        if not len(line_names) == len(dr.vardata.line_ice):
+            raise Exception(f'Requested number of "siline" entries ({len(line_names)} entries) does not match the "line" dimension for {cccvar} ({len(dr.vardata.line)} entries)')
         axes.append(cmor.axis(table_entry='siline', coord_vals = line_names, units = ""))
         
     if ccccomment == "None": ccccomment = None # needed incase a null comment was cast to a string
@@ -263,6 +270,44 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     varid = cmor.variable(cmorvar, units, axes, positive=positive,
                           original_name=cccvar, history=ccchistory,
                           comment=ccccomment, missing_value=misval)
+
+
+    if project in ['CMIP7']:
+        # Apply attributes that are specific to a requested DR variable, as identified by its CMIP7 compound name.
+        # (The CMIP7 CMOR tables specify attributes that are specific to branded variables, which differs from a
+        # requested DR variable by not included frequency or region.)
+        
+        # Construct CMIP7 compound name of variable
+        with open(os.path.join(cmortables_dir, cmortable), 'r') as f:
+            d = json.load(f)
+        var_info = d['variable_entry'][cmorvar]
+        del d
+        realm = var_info['modeling_realm']
+        if cmorvar.count('_') != 1:
+            raise ValueError(f'Unexpected {project} branded variable name: {cmorvar}')
+        root_name, branding_suffix = cmorvar.split('_')
+        with open(user_f, 'r') as f:
+            dataset_info = json.load(f)
+        frequency = dataset_info['frequency']
+        region = dataset_info['region']
+        cmip7_compound_name = f'{realm}.{root_name}.{branding_suffix}.{frequency}.{region}'
+
+        print(f'Applying variable-specific attributes for {project} variable {cmip7_compound_name}')
+
+        # Apply cell measures
+        with open(os.path.join(cmortables_dir, f'{project}_cell_measures.json'), 'r') as f:
+            cell_measures = json.load(f)['cell_measures']
+        if cmip7_compound_name in cell_measures:
+            var_cell_measures = cell_measures[cmip7_compound_name]
+            cmor.set_variable_attribute(varid, 'cell_measures', 'c', var_cell_measures)
+
+        # Apply long_name override if there is one
+        with open(os.path.join(cmortables_dir, f'{project}_long_name_overrides.json'), 'r') as f:
+            overrides = json.load(f)['long_name_overrides']
+        if cmip7_compound_name in overrides:
+            var_long_name = overrides[cmip7_compound_name]
+            cmor.set_variable_attribute(varid, 'long_name', 'c', var_long_name)
+
 
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Do the CMOR writing
@@ -276,7 +321,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         for i in range(dr.ntime):
             vardat = dr.vardata[cccvar][i,...].values
             blist=[time_bounds[i,0], time_bounds[i,1]]
-            cmor.write(varid, vardat, 1, time_vals=dr.shifted_time[i], time_bnds=blist)
+            cmor.write(varid, vardat, ntimes_passed=1, time_vals=dr.shifted_time[i], time_bnds=blist)
     else:
         cmor.write(varid, dr.vardata[cccvar].values)
 

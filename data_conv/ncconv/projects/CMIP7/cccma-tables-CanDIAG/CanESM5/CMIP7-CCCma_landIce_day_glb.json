@@ -1,6 +1,6 @@
 {
   "hfdsn_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "landIce.hfdsn.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "landIce.hfdsn.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.hfdsn",
     "long_name": "Downward Heat Flux into Snow Where Land over Land",
     "frequency": "day",
@@ -19,7 +19,7 @@
     "CCCma comment": ""
   },
   "lwsnl_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "landIce.lwsnl.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "landIce.lwsnl.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.lwsnl",
     "long_name": "Liquid Water Content of Snow Layer",
     "frequency": "day",
@@ -38,7 +38,7 @@
     "CCCma comment": ""
   },
   "pflw_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "landIce.pflw.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "landIce.pflw.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.pflw",
     "long_name": "Liquid Water Content of Permafrost Layer",
     "frequency": "day",
@@ -57,7 +57,7 @@
     "CCCma comment": ""
   },
   "sbl_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "landIce.sbl.tavg-u-hxy-u.day.GLB",
+    "CMIP7 Compound Name": "landIce.sbl.tavg-u-hxy-u.day.glb",
     "CMIP6 Compound Name": "Eday.sbl",
     "long_name": "Surface Snow and Ice Sublimation Flux",
     "frequency": "day",
@@ -76,7 +76,7 @@
     "CCCma comment": ""
   },
   "snc_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "landIce.snc.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "landIce.snc.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "day.snc",
     "long_name": "Snow Area Percentage",
     "frequency": "day",
@@ -95,7 +95,7 @@
     "CCCma comment": "FNT(1)*FARE(1)*100, binning 4  ISGG saves  to one daily average save."
   },
   "snd_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "landIce.snd.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "landIce.snd.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.snd",
     "long_name": "Snow Depth",
     "frequency": "day",
@@ -114,7 +114,7 @@
     "CCCma comment": ""
   },
   "snm_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "landIce.snm.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "landIce.snm.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.snm",
     "long_name": "Surface Snow Melt",
     "frequency": "day",
@@ -133,7 +133,7 @@
     "CCCma comment": ""
   },
   "snw_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "landIce.snw.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "landIce.snw.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "day.snw",
     "long_name": "Surface Snow Amount",
     "frequency": "day",
@@ -152,7 +152,7 @@
     "CCCma comment": "SNOT(1), binning 4 ISGG saves to one daily save."
   },
   "tpf_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "landIce.tpf.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "landIce.tpf.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.tpf",
     "long_name": "Permafrost Layer Thickness",
     "frequency": "day",
@@ -171,7 +171,7 @@
     "CCCma comment": ""
   },
   "tsn_tavg-u-hxy-lnd": {
-    "CMIP7 Compound Name": "landIce.tsn.tavg-u-hxy-lnd.day.GLB",
+    "CMIP7 Compound Name": "landIce.tsn.tavg-u-hxy-lnd.day.glb",
     "CMIP6 Compound Name": "Eday.tsn",
     "long_name": "Snow Internal Temperature",
     "frequency": "day",
