@@ -123,6 +123,8 @@ D_MODEL[model]['resolution']['alevel'] = '''
 #   https://gitlab.science.gc.ca/CanESM/CanESM5/blob/develop_canesm/CONFIG/ESM/model_run_basefile_defaults.cfg
 #   commit: 50eab178e68443717369d7a35315a1006aea79fb
 
+D_MODEL['CanESM5-1-PAM'] = copy.deepcopy(D_MODEL['CanESM5-1'])
+
 # CanESM5.2 uses CLASSIC. Adjust soil depths
 model = 'CanESM5-2'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-1'])
@@ -132,6 +134,38 @@ D_MODEL[model]['resolution']['sdepth_bnds']=np.array([[0.,0.1],[0.1,0.2],[0.2,0.
 D_MODEL[model]['resolution']['sdepth']=np.array([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0,
                                                      1.2, 1.6, 2.2, 3.0, 4.0, 7.0, 12.0, 22.0, 42.0, 62.0]) # layer bottoms
 del model
+D_MODEL['CanESM5-2-PAM'] = copy.deepcopy(D_MODEL['CanESM5-2'])
+
+model = 'CanESM5-GEM'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5'])
+D_MODEL[model]['resolution'].update({
+    'delt'          : 1800.,  # AGCM timestep, units: seconds
+    'nlon'          : 360,   # no. of longitudes
+    'nlat'          : 180,    # no. of latitudes
+    'horizontal res'  : 'GEM_1x1_global',
+})
+
+del model
+
+# CanESM5.3 is the same as CanESM5.2 for now
+model = 'CanESM5-3'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-2'])
+D_MODEL[model]['resolution']['alevel'] = '''
+                h01="-0108"; h02="-0144"; h03="-0190"; h04="-0250"; h05="-0327";
+                h06="-0426"; h07="-0550"; h08="-0708"; h09="-0904"; h10="99115";
+                h11="99145"; h12="99182"; h13="99228"; h14="99283"; h15="   35";
+                h16="   43"; h17="99525"; h18="99637"; h19="99769"; h20="99923";
+                h21="  110"; h22="  131"; h23="  154"; h24="  181"; h25="  211";
+                h26="  245"; h27="  283"; h28="  325"; h29="  370"; h30="  420";
+                h31="  474"; h32="  531"; h33="  592"; h34="  648"; h35="  698";
+                h36="  742"; h37="  780"; h38="  813"; h39="  841"; h40="  865";
+                h41="  885"; h42="  902"; h43="  916"; h44="  930"; h45="  944";
+                h46="  958"; h47="  972"; h48="  986"; h49="  995"; h50="     ";
+            '''
+del model
+D_MODEL['CanESM5-3-PAM'] = copy.deepcopy(D_MODEL['CanESM5-3'])
+
+D_MODEL['CanESM5-3-HR'] = copy.deepcopy(D_MODEL['CanESM5-3'])
 
 model = 'CanESM5-GEM'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-2'])
@@ -188,6 +222,12 @@ D_MODEL[model]['resolution'].update({
     'nlat'          : 720,    # no. of latitudes
     'horizontal res'  : 'GEM_YYG025',
 })
+del model
+
+
+# This is to produce CMORized files for purpose of testing CMIP7 ESGF publication process (Apr 2026)
+model = 'DUMMY-MODEL'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-1'])
 del model
 
 
@@ -710,6 +750,8 @@ def get_requested_levels(d_json):
     d_coord = d_json['axis_entry']
     d_levs_req = {}
     l_lev_type = sorted([gn for gn in d_coord if d_coord[gn]['axis'] in ['Z']])
+    ignore = ['osurf']
+    l_lev_type = [gn for gn in l_lev_type if gn not in ignore]
     # Entries of l_lev_type seem to correspond to the 'label' attribute of 
     # 'grids' items in the dreq
     for gn in l_lev_type:
@@ -1010,7 +1052,7 @@ def load_ccc(
     # 5000 of picontrol to appear as year 1 in the converted netcdf file.
     # Since we agreed (Jan 2019) NOT to do this for our CMIP6 output, 
     # relabel_model_years should be False for CMIP6 production.
-    relabel_model_years = not True
+    relabel_model_years = False
 
     # Options for displaying info about the data and its conversion.
     show_ccc_file_info = True
@@ -1221,29 +1263,37 @@ def load_ccc(
     # specified here by ref_date_str, it automatically converts the monotonic
     # time grid values into a date range and uses that in the time string
     # appearing in the netcdf file name.
-    get_ref_date_from_static_table = True
-    if get_ref_date_from_static_table:
-        # get ref date from static table (the user_f file)
-        ref_date = str(d_user_f['#time_axis_origin'])
-        # ref_date should be a string of the form 'days since 1850-01-01 0:0:0.0'.
-        # parse this string to make dict d_ref giving the date
-        s0 = 'days since '
-        assert ref_date.startswith(s0)
-        ymd, hms = ref_date.strip(s0).split()
+
+    # get ref date from user table (the user_f file)
+    ref_date = str(d_user_f['#time_axis_origin'])
+    # parse this string to make dict d_ref giving the date
+    s0 = 'days since '
+    if not ref_date.startswith(s0):
+        raise ValueError(f'Invalid reference date from user table: {ref_date}')
+    # remember original ref_date so that we can validate the parsing
+    ref_date0 = ref_date
+
+    ref_date = ref_date.strip(s0).strip()
+    if ' ' in ref_date:
+        # Assume format as "1850-01-01 0:0:0.0"
+        ref_date_format = '%.4i-%.2i-%.2i %i:%i:%.1f'
+        date_order = list(mt.date_order)
+        ymd, hms = ref_date.split()
         ymd = ymd.split('-')
         ymd = [int(s) for s in ymd]
         hms = hms.split(':')
         hms = [int(s) for s in hms[:2]] + [float(s) for s in hms[2:]]
-        l = ['year', 'month', 'day', 'hour', 'minute', 'second']
-        assert l == mt.date_order
         ymdhms = ymd + hms
-        d_ref = {s : ymdhms[m] for m,s in enumerate(l)}
-        ref_date0 = ref_date
+        d_ref = {s : ymdhms[m] for m,s in enumerate(date_order)}
+        del ymdhms, ymd, hms
     else:
-        # 13 Feb 2019: it was decided the ref date will be specific in the
-        # static table. So don't allow it to be specified here.
-        raise Exception('Must get time axis origin from static table')
-        #d_ref = {'year' : 1850, 'month' : 1, 'day' : 1}
+        # Assume format as "1850-01-01"
+        ref_date_format = '%.4i-%.2i-%.2i'
+        date_order = list(mt.date_order[:3])
+        ymd = ref_date.split('-')
+        ymd = [int(s) for s in ymd]
+        d_ref = {s : ymd[m] for m,s in enumerate(date_order)}
+        del ymd
         
     # Make string indicating the reference date.
     # E.g. 'days since 1850-01-01 12:0:0.0'.
@@ -1254,15 +1304,14 @@ def load_ccc(
     #time_output = 'seconds'
     time_output = 'days'
     mt.date_check(d_ref)
-    ref_date = str('%.4i-%.2i-%.2i %i:%i:%.1f' % \
-        tuple([d_ref[s] for s in mt.date_order]))
+    ref_date = str(ref_date_format % tuple([d_ref[s] for s in date_order]))
     ref_date_str = time_output + ' since ' + ref_date
     
-    if get_ref_date_from_static_table:
-        # ensure that ref date in static table was decoded correctly by making
-        # sure we get the same string back
-        assert ref_date_str == ref_date0, 'ref date string mismatch: ' \
-            + ref_date_str + ', ' + ref_date0
+    # ensure that ref date in user table was decoded correctly by making
+    # sure we get the same string back
+    assert ref_date_str == ref_date0, 'ref date string mismatch: ' \
+        + ref_date_str + ', ' + ref_date0
+    del ref_date0
 
     msg( 'Using reference date: ' + ref_date )
     
@@ -3200,6 +3249,40 @@ def agcm_to_cmor(
     #   altered by CMOR: Converted type from \'d\' to \'f\'." ;
     # Since CanESM5 is 32-bit anyways, might as well set the precision here.
     # Not sure how to set it to 64-bit (if that were ever needed).
+
+    if project in ['CMIP7']:
+        # Apply attributes that are specific to a requested DR variable, as identified by its CMIP7 compound name.
+        # (The CMIP7 CMOR tables specify attributes that are specific to branded variables, which differs from a
+        # requested DR variable by not included frequency or region.)
+        
+        # Construct CMIP7 compound name of variable
+        var_info = d_table[cmortable]['variable_entry'][cmorvar]
+        realm = var_info['modeling_realm']
+        if cmorvar.count('_') != 1:
+            raise ValueError(f'Unexpected {project} branded variable name: {cmorvar}')
+        root_name, branding_suffix = cmorvar.split('_')
+        with open(user_f, 'r') as f:
+            dataset_info = json.load(f)
+        frequency = dataset_info['frequency']
+        region = dataset_info['region']
+        cmip7_compound_name = f'{realm}.{root_name}.{branding_suffix}.{frequency}.{region}'
+
+        print(f'Applying variable-specific attributes for {project} variable {cmip7_compound_name}')
+
+        # Apply cell measures
+        with open(os.path.join(cmortables_dir, f'{project}_cell_measures.json'), 'r') as f:
+            cell_measures = json.load(f)['cell_measures']
+        if cmip7_compound_name in cell_measures:
+            var_cell_measures = cell_measures[cmip7_compound_name]
+            cmor.set_variable_attribute(varid, 'cell_measures', 'c', var_cell_measures)
+
+        # Apply long_name override if there is one
+        with open(os.path.join(cmortables_dir, f'{project}_long_name_overrides.json'), 'r') as f:
+            overrides = json.load(f)['long_name_overrides']
+        if cmip7_compound_name in overrides:
+            var_long_name = overrides[cmip7_compound_name]
+            cmor.set_variable_attribute(varid, 'long_name', 'c', var_long_name)
+
 
     if write_ps:
         # Add surface pressure to output file (for model levels output)

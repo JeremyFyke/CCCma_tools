@@ -81,7 +81,7 @@ def config_default_resource_file(default_resource_file: Path, resource_settings:
 
     aliases = {} if aliases is None else aliases
 
-    look_behind_regex_pattern = '(?<={name})\s*=\s*.*'
+    look_behind_regex_pattern = '(?<={name})\\s*=\\s*.*'
 
     with open(default_resource_file, "r+") as opened_shell_file:
         file_contents = opened_shell_file.read()
@@ -369,10 +369,13 @@ def set_experiment_flow(module_directory: Path, defaults_directory: Path, config
         # remove ESM ocean, and OMIP nodes
         trim_nodes(".*ocean.*", module_flow_files['postproc'])
         trim_nodes(".*omip.*", module_flow_files['postproc'])
+        trim_nodes(".*dada.*", module_flow_files['model'])
     elif config_settings['config'] == "OMIP":
         # remove ESM agcm, and AMIP nodes
         trim_nodes(".*agcm.*", module_flow_files['postproc'])
         trim_nodes(".*amip.*", module_flow_files['postproc'])
+        if int(config_settings['dada_run']) != 1:
+            trim_nodes(".*dada.*", module_flow_files['model'])
     elif config_settings['config'] == "ESM":
         # remove AMIP and OMIP nodes
         trim_nodes(".*amip.*", module_flow_files['postproc'])
@@ -498,12 +501,14 @@ def trim_nodes(pattern : str, flow_file : Path):
     module_definition = flow.getroot()
 
     # define the map between tag types and their "name" attribute
-    node_tag2name_map = { "FAMILY"      : "name",
+    node_tag2name_map = { "LOOP"        : "name",
+                          "FAMILY"      : "name",
                           "TASK"        : "name",
                           "SUBMITS"     : "sub_name",
                           "DEPENDS_ON"  : "dep_name" }
 
-    nodes_to_remove = { "FAMILY"        : [],
+    nodes_to_remove = { "LOOP"          : [],
+                        "FAMILY"        : [],
                         "TASK"          : [],
                         "SUBMITS"       : [],
                         "DEPENDS_ON"    : []}
@@ -519,7 +524,7 @@ def trim_nodes(pattern : str, flow_file : Path):
 
     # remove nodes in desired order if any were found
     ordered_nodes_to_remove = nodes_to_remove["DEPENDS_ON"] + nodes_to_remove["SUBMITS"]\
-                                    + nodes_to_remove["TASK"] + nodes_to_remove["FAMILY"]
+                                    + nodes_to_remove["TASK"] + nodes_to_remove["FAMILY"] + nodes_to_remove["LOOP"]
     if ordered_nodes_to_remove:
         for node in ordered_nodes_to_remove:
             # find the parent node for the desired node

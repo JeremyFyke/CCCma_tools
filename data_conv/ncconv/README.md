@@ -1,10 +1,10 @@
-[![build status](https://gitlab.science.gc.ca/CanESM/ncconv/badges/pycmor/build.svg)](https://gitlab.science.gc.ca/CanESM/ncconv/commits/pycmor)
+[![build status](https://gitlab.science.gc.ca/CCCma/ncconv/badges/pycmor/build.svg)](https://gitlab.science.gc.ca/CCCma/ncconv/commits/pycmor)
 
 # CCCma NetCDF cmorization
 
 ## Purpose
 This repository houses or points to all scripts, programs, and dependencies 
-needed to convert raw model output from CanESM5 to the final, published form
+needed to convert raw model output from CanESM to the final, published form
 including conversion to timeseries, unit conversion, and CMOR-ization.
 
 As of December 2018, we are moving forward with a `python` implementation for
@@ -21,7 +21,7 @@ This repository contains two additional nested repositories under `cmor_tools/`
         in the data conversion
 
 Prior to 2022-10-05, these nested repos used to be contained as sub-modules but to make
-interacting with the [CanESM repository](https://gitlab.science.gc.ca/CanESM/CanESM5) easier, the
+interacting with the [CanESM repository](https://gitlab.science.gc.ca/CCCma/CanESM) easier, the
 `ncconv` repo was added as a 
 [git subtrees](https://medium.com/@porteneuve/mastering-git-subtrees-943d29a798ec).
 Which required that these nested repos _also_ be added as subtrees. As such, these

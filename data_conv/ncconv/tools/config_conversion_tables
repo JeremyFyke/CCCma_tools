@@ -106,6 +106,7 @@ function get_tables(){
     cp -r ${src_dir}/* ${dest_dir}/projects/${conv_project}
     conv_cmor_table_dir=${dest_dir}/projects/${conv_project}/cmor-tables
     conv_main_cv_file=$conv_cmor_table_dir/${conv_project}_CV.json
+    conv_source_id_file=${dest_dir}/projects/${conv_project}/${conv_project}_source_id.json
 }
 
 function add_to_tables(){
@@ -159,6 +160,7 @@ function add_to_tables(){
     # add new source ids
     if [[ -e $extra_source_id_file ]]; then
         alter_cmor_tabs add2cv --src $extra_source_id_file --CV $conv_main_cv_file
+        alter_cmor_tabs add2sif --src $extra_source_id_file --SIF $conv_source_id_file
     fi
 
     # add new experiment ids

@@ -92,7 +92,12 @@ def run_linter(yaml_file=None):
         for name in files:
             filelist.append(os.path.join(root,name))
 
-    blacklist = yaml_specs['ignore']['directories'] + yaml_specs['ignore']['files']
+    if 'ignore' in yaml_specs:
+        blacklist_dirs = yaml_specs['ignore'].get('directories',[])
+        blacklist_files = yaml_specs['ignore'].get('files',[])
+        blacklist = blacklist_dirs + blacklist_files
+    else:
+        blacklist = []
     filelist = [file for file in filelist if _should_lint(file, blacklist)]
     rules = _fill_rules(yaml_specs['rules'])
     lint(filelist, rules)
