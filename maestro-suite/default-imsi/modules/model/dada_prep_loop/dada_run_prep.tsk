@@ -69,6 +69,9 @@ for index in $(seq 1 $inner_loop_count); do
   export dada_ic_min1=$(( $dada_ic_month - 1 ))
   export dada_freq_chunks=$(echo ${model_chunk_size} |tr -d [A-Z][a-z])
   envsubst < ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm/remap_canesm.json > remap_canesm.json
+  if [[ "$EXPNAME" == *"CMOC"* ]] || [[ "$EXPNAME" == *"cmoc"* ]] ; then
+    envsubst < ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm/remap_canesm_cmocfromcmor.json > remap_canesm_cmocfromcmor.json # set file name from yaml to allow flexibility?
+  fi
 
   # TODO: environment variable names may/will have changed and may not be accessible
   # TODO: is there a better way to loop through the years instead of re-looping for each file type???
@@ -93,7 +96,49 @@ for index in $(seq 1 $inner_loop_count); do
         release dada_ic_temperature.nc  # release links in case one of the files exist
         release dada_ic_salinity.nc
         with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm/remap_canesm.py -o dada_ic_VAR.nc -y ${dada_ic_year} -t 0 -m dada_ic_template.nc > ic_status
-        release dada_ic_template.nc
+      fi
+      if [[ "$EXPNAME" == *"CMOC"* ]] || [[ "$EXPNAME" == *"cmoc"* ]] ; then
+	bgclist=("DIC" "Alkalini" "O2" "NO3" "POC" "PHY" "ZOO" "NCHL") # EO: files to check not vars to process
+	inDBBGC=1
+	for bvar in $bgclist ; do
+	  if [[ ! -L dada_ic_${bvar}_y${dada_ic_year}m01.nc ]] || [[! -e dada_ic_${bvar}_y${dada_ic_year}m01.nc ]] \
+	         	|| [[! -L dada_ic_${bvar}_y$((dada_ic_year-1))m12.nc ]] || [[! -e dada_ic_${bvar}_y$((dada_ic_year-1))m12.nc ]] ; then
+	    inDBBGC=0
+	  fi
+	done
+	echo "inDBBGC=" $inDBBGC > ic_status
+	for bvar in $bgclist ; do
+          release dada_ic_${bvar}_y${dada_ic_year}m01.nc
+	  release dada_ic_${bvar}_y$((dada_ic_year-1))m12.nc
+	done
+        if [[ $inDBBGC == 1 ]] ; then
+          # do not generate new files since they are both available
+          echo "BGC IC Already in DB" > ic_status
+        else
+          # generate new files since at least one is not available
+          # remap to a template rather than the domain because eORCA grids have an extra row in the y-direction
+          with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm/remap_canesm.py -j remap_canesm_cmocfromcmor.json -i 0 -o dada_ic_VAR_yYYYYm01.nc -y ${dada_ic_year} -t 0 -m dada_ic_template.nc > ic_status
+	  with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm/remap_canesm.py -j remap_canesm_cmocfromcmor.json -i 11 -o dada_ic_VAR_yYYYYm12.nc -y $((dada_ic_year-1)) -t 0 -m dada_ic_template.nc >> ic_status
+	  cat ic_status
+          if [[ -z "$(ls ./dada_ic_*y*m*.nc)" && -z "$(ls ./restart*.nc)" ]] ; then
+            echo "ERROR: No BGC IC files generated!"
+            exit 29
+	  fi
+	  # save newly created bgc files to database
+	  for ic_file in $(ls dada_ic_*y$( fileYear ${dada_ic_year} )m01.nc) ; do
+	    echo $ic_file
+            if [[ ! -L $ic_file ]] ; then
+	      save $ic_file ${ic_file/y$( fileYear ${dada_ic_year} )/y$( fileYear ${run_start_year} )} >> ic_status
+            fi
+          done
+	  for ic_file in $(ls dada_ic_*y$( fileYear $((dada_ic_year-1)) )m12.nc) ; do
+	    echo $ic_file
+            if [[ ! -L $ic_file ]] ; then
+	      save $ic_file ${ic_file/y$( fileYear $((dada_ic_year-1)) )/y$( fileYear $((run_start_year-1)) )} >> ic_status
+            fi
+          done
+        fi
+        release dada_ic_template.nc # EO: check why this needs to be released
       fi
     else
       # hot start; interpolate restart files from parent run
@@ -108,7 +153,7 @@ for index in $(seq 1 $inner_loop_count); do
       # save initial condition files to the local run database
       if [[ $ocean_from_initialization == "on" ]] ; then
         for ic_file in $(ls dada_ic_*.nc) ; do
-          save $ic_file $ic_file >> ic_status
+          save $ic_file $ic_file >> ic_status # EO: this will also save bgc ics with original dates...should harm nothing though
         done
       else
         for rs_file in $(ls -d mc_${runid}*nemors) ; do
@@ -117,6 +162,15 @@ for index in $(seq 1 $inner_loop_count); do
       fi
     fi
   fi
+  ## save annual forcing files to the database
+  #for year in $(seq $year1 $year2); do
+  #  # loop through each year and save with the appropriate iaf_offset & iaf_loop value in file name
+  #  for dada_file in $(ls *dada*_y$( fileYear $year ).nc) ; do
+  #    if [[ ! -L $dada_file ]] ; then
+  #      save $dada_file ${dada_file/y$( fileYear ${year} )/y$( forcingYear ${year} )}
+  #    fi
+  #  done
+  #done
     
   # boundary conditions (if a CanTODS simulation)
   if [[ $CanNEMO_CONFIG == *"CanTODS"* ]] ; then
@@ -150,6 +204,37 @@ for index in $(seq 1 $inner_loop_count); do
       echo "ERROR: No OBC files!"
       exit 10
     fi
+    if [[ "$EXPNAME" == *"CMOC"* ]] || [[ "$EXPNAME" == *"cmoc"* ]] ; then
+      DnebgcB=0
+      for year in $( seq $year1 $year2 ); do
+        # attempt to access files in database in case they already exist
+        access obc_trc_pac.nc dada_obc_trc_pac_y$( forcingYear ${year} ).nc na
+        access obc_trc_atl.nc dada_obc_trc_atl_y$( forcingYear ${year} ).nc na
+        if [[ -L obc_trc_pac.nc && -L obc_trc_atl.nc ]] && [[ -e obc_trc_pac.nc && -e obc_trc_atl.nc ]] ; then
+          # do not generate new files since they are both available
+          DnebgcB=1
+          echo "$( fileYear ${year} ) BCs Already in DB" >> bc_status
+        else
+          # generate new files since at least one is not available
+          # file not in database; proceed
+          if [[ ! -L obc_trc_pac.nc ]] && [[ ! -e obc_trc_pac.nc ]] ; then
+            # get the Pacfific boundary file for remapping
+	    with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm/remap_canesm.py -j remap_canesm_cmocfromcmor.json -y $( fileYear ${year} ) -o dada_obc_trc_pac_yYYYY.nc -t 1 -B dada_bdy_pac.nc >> bc_status
+          fi
+          if [[ ! -L obc_trc_atl.nc ]] && [[ ! -e obc_trc_atl.nc ]] ; then
+            # get the atlantic boundary file for remapping
+            with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm/remap_canesm.py -j remap_canesm_cmocfromcmor.json -y $( fileYear ${year} ) -o dada_obc_trc_atl_yYYYY.nc -t 1 -B dada_bdy_atl.nc >> bc_status
+          fi
+        fi
+        release obc_trc_pac.nc  # release any potential links
+        release obc_trc_atl.nc
+      done
+      # check if files in database or generatated
+      if [[ $DnebgcB == 0 ]] && [ -z "$(ls ./dada_obc_trc_*_y*.nc)" ] ; then
+        echo "ERROR: No OBC files!"
+        exit 10
+      fi
+    fi
   fi
 
   # atmospheric forcing if remapping from CanESM run
@@ -177,7 +262,7 @@ for index in $(seq 1 $inner_loop_count); do
       exit 92
     fi
   fi
-
+  
   # sea-surface salinity
   if [[ $nn_sssr != 0 ]]  && [[ "$EXPNAME" != *"OMIP" ]] ; then
     DneB=0  # check if any files are in the databse
