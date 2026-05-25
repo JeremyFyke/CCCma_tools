@@ -1,12 +1,6 @@
-
-# Basics 
+# Basics
 source $CCCMA_REF/config/computational_environment_ref-env
 
-load_imsi_latest ()
-{
-    echo "source $IMSI_VENV_PATH_LATEST/bin/activate";
-    source $IMSI_VENV_PATH_LATEST/bin/activate
-}
 
 load_cccma_env ()
 {
@@ -17,3 +11,145 @@ load_cccma_env ()
 }
 
 
+format_imsi_venv_paths() {
+        while IFS= read -r path; do
+            base=${path##*/}             # pyenv_*_v*_yyyy-mm-dd
+            vpart=${base#pyenv_*imsi_}   # v*_yyyy-mm-dd
+            vpart=${vpart%%_*}           # v*
+            vpart=${vpart#v}             # 0.1.2
+            printf '%-12s %s\n' "$vpart" "$path"
+        done
+}
+
+list_imsi_venvs()
+{
+    local version=""
+    local all_flag=false
+
+    local usage
+    read -r -d '' usage << 'EOF'
+Usage: list_imsi_venvs [VERSION] [--all] [--help]
+
+List the available imsi environment versions.
+
+    VERSION   Optional version number (eg. 0.7.8)
+    --all     Include all matching environment versions
+    --help    Show this message and exit
+EOF
+
+    # allow '--all' and/or with version
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            --all)
+                all_flag=true
+                shift
+                ;;
+            --help)
+                echo "$usage"
+                return 0
+                ;;
+            *)
+                if [[ -z "$version" ]]; then
+                    version="$1"
+                else
+                    echo "Unexpected argument: $1" >&2
+                    return 1
+                fi
+                shift
+                ;;
+        esac
+    done
+
+    local VENV_PATTERN
+    if [[ -n "$version" ]]; then
+        # specific
+        VENV_PATTERN="pyenv_*imsi_v${version}*_[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]"
+        format_cmd=cat
+    else
+        # all versions
+        VENV_PATTERN="pyenv_*imsi_v*_[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]"
+        format_cmd=format_imsi_venv_paths
+    fi
+
+    if [[ "$all_flag" == true ]]; then
+        find $IMSI_VENV_PATH -maxdepth 1 -type d -name $VENV_PATTERN \
+            -print | $format_cmd | sort
+    else
+        find $IMSI_VENV_PATH -maxdepth 1 -type d -name $VENV_PATTERN \
+            ! -name "*dev*" ! -name "*rc*" \
+            -print | $format_cmd | sort
+    fi
+}
+
+# convenience / original method
+load_imsi_latest ()
+{
+    echo "source $IMSI_VENV_PATH/latest/bin/activate";
+    source $IMSI_VENV_PATH/latest/bin/activate
+}
+
+load_imsi_stable ()
+{
+    local stable="$IMSI_VENV_PATH/stable/bin/activate"
+
+    if [ ! -d "$stable" ]; then
+        echo "No stable version of imsi available"
+        return 0
+    fi
+    echo "source $IMSI_VENV_PATH/stable/bin/activate";
+    source $IMSI_VENV_PATH/stable/bin/activate
+}
+
+load_imsi ()
+{
+    local version=$1
+
+    if [[ -z "$version" ]]; then
+        echo "Missing argument: version"
+        return 1
+    fi
+
+    if [[ "$version" == "--help" ]]; then
+        cat <<EOF
+Usage: load_imsi [VERSION]
+
+Activate the specified imsi version.
+
+Options:
+    VERSION   Version number to activate (eg. 0.7.8)
+    --help    Show this message and exit
+EOF
+        return 0
+    fi
+
+    local count=0
+    local -a vfound=()
+    local line
+
+    if [[ $version == "latest" ]]; then
+        load_imsi_latest
+        return 0
+    elif [[ $version == "stable" ]]; then
+        load_imsi_stable
+        return 0
+    fi
+
+    cmd=(list_imsi_venvs "$version" "--all")
+
+    while IFS= read -r line; do
+        vfound[$count]="$line"
+        ((count++))
+    done < <( "${cmd[@]}" )
+
+    if (( $count == 0 )); then
+        echo "No IMSI version found for ${version}."
+        echo "To activate the latest version, use: load_imsi_latest"
+    elif (( $count == 1 )); then
+        echo "source ${vfound[0]}/bin/activate"
+        source ${vfound[0]}/bin/activate
+    else
+        echo "More than one IMSI version available; no automatic activation."
+        echo "Do one of the following commands for ${version}:"
+        printf "source %s/bin/activate\n" ${vfound[@]}
+    fi
+}

@@ -268,7 +268,9 @@ def convert_table(
             retraction information. Defaults to ``None``.
         exptable : str **optional**
             text file containing experiment information. Defaults to
-            ``'experiments_table/experiments.txt'``.
+            ``'cmip6_experiments/cmip6_experiment.txt'``.
+        deflate : int **optional**
+            desired deflate level for netCDF file
     """
     #=================
     # General Preamble
@@ -815,6 +817,7 @@ def convert_table(
                                                      cmor_logfile=cmor_logfile,
                                                      cmortables_dir=cmortables_dir,
                                                      project=project,
+                                                     deflate=deflate
                                                     )
 
                 cmor_final_filename = cmor.get_final_filename()
