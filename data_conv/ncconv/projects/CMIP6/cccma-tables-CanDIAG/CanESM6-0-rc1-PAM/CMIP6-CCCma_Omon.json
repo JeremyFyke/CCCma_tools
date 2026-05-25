@@ -2545,7 +2545,7 @@
   }, 
   "masso": {
     "CCCma check": "NL;DY", 
-    "CCCma hist file": "1m_scalar", 
+    "CCCma hist file": "1m_scalar_ar6", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": "masso", 
@@ -2561,7 +2561,7 @@
   }, 
   "mfo": {
     "CCCma check": "AS, DY", 
-    "CCCma hist file": "1m_scalar", 
+    "CCCma hist file": "1m_scalar_ar6", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": "mfo", 
@@ -3793,7 +3793,7 @@
   }, 
   "soga": {
     "CCCma check": "NL; DY; OS", 
-    "CCCma hist file": "1m_scalar", 
+    "CCCma hist file": "1m_scalar_ar6", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": "soga", 
@@ -3825,7 +3825,7 @@
   }, 
   "sosga": {
     "CCCma check": "DY; OS", 
-    "CCCma hist file": "1m_scalar", 
+    "CCCma hist file": "1m_scalar_ar6", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": "sosga", 
@@ -4114,7 +4114,7 @@
   }, 
   "tosga": {
     "CCCma check": "DY; OS", 
-    "CCCma hist file": "1m_scalar", 
+    "CCCma hist file": "1m_scalar_ar6", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": "tosga", 
@@ -4628,7 +4628,7 @@
   }, 
   "zostoga": {
     "CCCma check": "DY; OS", 
-    "CCCma hist file": "1m_scalar", 
+    "CCCma hist file": "1m_scalar_ar6", 
     "CCCma hist var names": null, 
     "CCCma hist var frequency": null, 
     "CCCma TS var name": "zostoga", 

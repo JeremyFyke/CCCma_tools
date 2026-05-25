@@ -1495,7 +1495,7 @@
     "CCCma diag file": "1m_scalar",
     "CCCma optional deck": " ",
     "CCCma units": 0.001,
-    "CCCma hist file": "1m_scalar",
+    "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added by DY (set key_diaar5)."
@@ -2521,7 +2521,7 @@
     "CCCma diag file": "1m_scalar",
     "CCCma optional deck": "subcnst",
     "CCCma units": " m ",
-    "CCCma hist file": "1m_scalar",
+    "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": " 1. Consistency between the document and nemo code checked by DY. 2. Post-processing: relative to rc3.1-pictrl multi-year mean value over 5201-6151."

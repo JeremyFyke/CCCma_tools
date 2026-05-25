@@ -125,15 +125,9 @@
     "cell_measures": "area: areacello",
     "CCCma TS var name": "sos",
     "CCCma diag file": "1d_grid_t",
-<<<<<<< HEAD:data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP7-CCCma_ocean_day_glb.json
-    "CCCma optional deck": "",
-    "CCCma units": "1e-3",
-    "CCCma hist file": "1d_grid_t",
-=======
     "CCCma optional deck": " ",
     "CCCma units": 0.001,
     "CCCma hist file": "1d_grid_t_ar6",
->>>>>>> parent of 1b1842c5 (fix daily tos sos zos at level=0 by renaming 1d_grid_t_ar6 --> 1d_grid_t):projects/CMIP7/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP7-CCCma_ocean_day_glb.json
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": " 1. Consistency between the document and nemo code checked by DY. "
@@ -188,15 +182,9 @@
     "cell_measures": "area: areacello",
     "CCCma TS var name": "tos",
     "CCCma diag file": "1d_grid_t",
-<<<<<<< HEAD:data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP7-CCCma_ocean_day_glb.json
-    "CCCma optional deck": "",
-    "CCCma units": "degC",
-    "CCCma hist file": "1d_grid_t",
-=======
     "CCCma optional deck": " ",
     "CCCma units": " degC ",
     "CCCma hist file": "1d_grid_t_ar6",
->>>>>>> parent of 1b1842c5 (fix daily tos sos zos at level=0 by renaming 1d_grid_t_ar6 --> 1d_grid_t):projects/CMIP7/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP7-CCCma_ocean_day_glb.json
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY. "
@@ -213,15 +201,9 @@
     "cell_measures": "area: areacello",
     "CCCma TS var name": "tossq",
     "CCCma diag file": "1d_grid_t",
-<<<<<<< HEAD:data_conv/ncconv/projects/CMIP7/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP7-CCCma_ocean_day_glb.json
-    "CCCma optional deck": "",
-    "CCCma units": "degC2",
-    "CCCma hist file": "1d_grid_t",
-=======
     "CCCma optional deck": " ",
     "CCCma units": " degC2 ",
     "CCCma hist file": "1d_grid_t_ar6",
->>>>>>> parent of 1b1842c5 (fix daily tos sos zos at level=0 by renaming 1d_grid_t_ar6 --> 1d_grid_t):projects/CMIP7/cccma-tables-CanDIAG/CanESM5-NEMO4/CMIP7-CCCma_ocean_day_glb.json
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY. "
