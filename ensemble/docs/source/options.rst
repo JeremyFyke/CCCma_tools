@@ -73,7 +73,7 @@ Sharing Code Between Jobs
 *************************
 
 As of version :ref:`0.4<changelog>` the default configuration is that ``canesm-ensemble``
-will share code between ensemble members. The ``CanESM5`` repo will be cloned for the first
+will share code between ensemble members. The ``CanESM`` repo will be cloned for the first
 ensemble member, and each successive run will simply link to this code.
 If independent code is desired for each run then this option can be turned off through
 
@@ -144,7 +144,7 @@ This will create runs with ids ``test-run5``, ``test-run6``, etc.
 Setting Up an Ensemble from a Forked Repository of CanESM
 *********************************************************
 By default, the ensemble tool will set up runs from the main repo of CanESM, i.e. 
-``git@gitlab.science.gc.ca:CanESM/CanESM5.git``. However, it may be useful for a user
+``git@gitlab.science.gc.ca:CCCma/CanESM.git``. However, it may be useful for a user
 to setup/launch the ensemble from their development fork. Thus the functionality for this has been added
 to the ensemble tool, much like the ``repo`` flag for ``setup-canesm``. Specifically, all that a user needs to do is add
 
@@ -153,8 +153,8 @@ to the ensemble tool, much like the ``repo`` flag for ``setup-canesm``. Specific
     repo: git@git.fake.url:namespace/RepoName
 
 to their ``yaml`` file, where ``git@git.fake.url:namespace/RepoName`` is replaced by the url address to 
-the desired fork (i.e. ``git@gitlab.science.gc.ca:user123/CanESM5.git``, if ``user123`` created a fork
-of ``CanESM5.git`` on ``gitlab.science.gc.ca``.)
+the desired fork (i.e. ``git@gitlab.science.gc.ca:user123/CanESM.git``, if ``user123`` created a fork
+of ``CanESM.git`` on ``gitlab.science.gc.ca``.)
 
 .. _model_settings:
 

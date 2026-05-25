@@ -166,10 +166,61 @@ function set_model_variant_settings() {
   esac
 }
 
+function config_agcm_modl_dat(){
+    # make the modifications - everything beyond the above set vars should
+    #   come in through the config file (canesm.cfg)
+
+    # source canesm-shell-params.sh to aceess run start time info
+    source $WRK_DIR/config/canesm-shell-params.sh
+
+    # Redefine cf_sites, relax, and parallel_io settings as logicals
+    if [[ "${cf_sites}" == "on" ]]; then
+        cf_sites=.true.
+    else
+        cf_sites=.false.
+    fi
+    if [[ "${parallel_io}" == "on" ]]; then
+        parallel_io=.true.
+    else
+        parallel_io=.false.
+    fi
+    if [[ "${relax}" == "on" ]]; then
+        relax=.true.
+    else
+        relax=.false.
+    fi
+    if [[ "${agcm32bit}" == "on" ]]; then
+        use_canam_32bit=.true.
+    else
+        use_canam_32bit=.false.
+    fi
+
+    mod_nl modl.dat ilev            \
+                    levs            \
+                    levs1           \
+                    lmt             \
+                    lon             \
+                    iyear           \
+                    nnode_a         \
+                    delt            \
+                    ksteps          \
+                    agcm_river_routing \
+                    biogeochem         \
+                    cf_sites           \
+                    dynrhs             \
+                    isavdts            \
+                    myrssti            \
+                    parallel_io        \
+                    relax              \
+                    timers             \
+                    use_canam_32bit    \
+                    rcm >> ${mod_nl_log_file} 2>&1
+}
 
 function config_agcm_canam_settings(){
     local _canam_nl_file
     local gas_chem
+    local prognostic_ch4
     local radforce_trop_idx
 
     _canam_nl_file=$1
@@ -243,9 +294,11 @@ function config_agcm_canam_settings(){
 
 # Set the runtime model options for changed settings in the verified runmodes
     gas_chem=$gaschem
-    mod_nl $_canam_nl_file use_gem         \
+    prognostic_ch4=$with_prognostic_ch4
+    mod_nl $_canam_nl_file use_gem        \
                           with_solvar     \
                           gas_chem        \
+                          prognostic_ch4  \
                           lightning       \
                           ctem_fire       \
                           cffeps_plume    \
@@ -255,7 +308,7 @@ function config_agcm_canam_settings(){
                           pla             \
                           pam             \
                           pp_solar_const  \
-			  pp_rdm_num_pert \
+                          pp_rdm_num_pert \
                           pp_moon_layer_CO2_fac \
                           pp_moon_layer_N2O_fac \
                           pp_moon_layer_CH4_fac \
@@ -633,6 +686,7 @@ function config_nemo_namelist(){
     local ln_zdfiwm    # internal wave-driven mixing parameterization
     local ln_zdftmx    # tidal mixing schem
     local ln_leewmx    # lee wave mixing scheme
+    local nn_aei_ijk_t # Specification of space-time variations of eddy induced velocity coef.
     local nn_ahm_ijk_t # lateral diffusion on momentum (variations)
     local ln_tradmp    # tracer: T & S newtonian damping
     local nn_fwb       # FreshWater Budget method
@@ -674,6 +728,16 @@ function config_nemo_namelist(){
                         ln_tra_trd          \
              >> ${mod_nl_log_file} 2>&1
 
+    # If a DADA run with CanESM outputs as forcing
+    if [[ $dada_run == 1 ]] ; then
+      # CanESM T and RH is at 2-m, not default 10 m.
+      # Ideally, this would be changed in config-canesm, but place here to avoid a new variable in canesm.cfg?
+      if [[ $runmode != *"CanTODS"* ]] || [[ $ctds_dnscl != 0 ]] ; then
+        rn_zqt=2.
+        mod_nl namelist_cfg rn_zqt >> ${mod_nl_log_file} 2>&1
+      fi
+    fi
+    
     # Forcing consideration
     if [[ $config == "ESM" ]]; then
         nn_cats_cpl=$nemo_nn_cats_cpl;   sn_snd_temp=$nemo_sn_snd_temp;     sn_snd_alb=$nemo_sn_snd_alb
@@ -754,6 +818,9 @@ function config_nemo_namelist(){
       ln_zdfiwm=".false."
     fi
     mod_nl namelist_cfg ln_zdfiwm >> ${mod_nl_log_file} 2>&1
+
+    nn_aei_ijk_t=$nemo_nn_aei_ijk_t
+    mod_nl namelist_cfg nn_aei_ijk_t >> ${mod_nl_log_file} 2>&1
 
     nn_ahm_ijk_t=$nemo_nn_ahm_ijk_t
     mod_nl namelist_cfg nn_ahm_ijk_t >> ${mod_nl_log_file} 2>&1
@@ -889,6 +956,10 @@ function get_and_config_nemo_namelists(){
     if [[ "$namelists_to_extract" == *namelist_canoe* ]]; then
         config_nemo_namelist_canoe
     fi
+
+    # add the file and field values to config folder
+    get_and_config_nemo_xml_files $_namelist_storage_dir
+
 }
 
 function config_coupler_nl_coupler_par(){
@@ -912,6 +983,8 @@ function config_coupler_nl_coupler_par(){
     local pressure
     local tracer
     local zero_runoff_sent_to_ocean
+    local use_runoff_spreading
+    local balance_hc_watermass
     local use_routehandle_files
     local use_gem
     local yyg_correction_type
@@ -931,6 +1004,8 @@ function config_coupler_nl_coupler_par(){
     pressure=${cancpl_pressure}
     tracer=${cancpl_tracer}
     zero_runoff_sent_to_ocean=${cancpl_zero_runoff_sent_to_ocean}
+    use_runoff_spreading=${cancpl_use_runoff_spreading}
+    balance_hc_watermass=${cancpl_balance_hc_watermass}
     specified_bc_year_offset=${cancpl_specified_bc_year_offset}
     specified_bc_file=${cancpl_specified_bc_file}
     specified_bc_type=${cancpl_specified_bc_type}
@@ -965,6 +1040,8 @@ function config_coupler_nl_coupler_par(){
     # make the modifications
     mod_nl nl_coupler_par  cpl_rs_abort_if_missing_field \
                            zero_runoff_sent_to_ocean     \
+	            		   use_runoff_spreading          \
+	            		   balance_hc_watermass          \
                            use_routehandle_files         \
                            use_runoff_spreading          \
                            bulk_in_cpl                   \
@@ -1029,6 +1106,10 @@ function get_and_config_coupler_namelists(){
             bail "Failed to extract $nl_file_source_path for the COUPLER! File doesn't exist"
         else
             cp $nl_file_source_path $nl_file_target
+        fi
+
+        if [[ "$nl_file" == "nl_coupler_par_amip" ]]; then
+            mv $nl_file nl_coupler_par
         fi
     done
 

@@ -234,7 +234,7 @@
     "cell_measures": "area: areacella"
   },
   "sbl_tavg-u-hxy-is": {
-    "CCCma TS var name": "sbl",
+    "CCCma TS var name": "sblIce",
     "CCCma diag file": "mon",
     "CMIP7 Compound Name": "landIce.sbl.tavg-u-hxy-is.mon.GLB",
     "CMIP6 Compound Name": "LImon.sblIs",
@@ -247,7 +247,7 @@
     "cell_measures": "area: areacella"
   },
   "sbl_tavg-u-hxy-lnd": {
-    "CCCma TS var name": "sbl",
+    "CCCma TS var name": "sblLand",
     "CCCma diag file": "mon",
     "CMIP7 Compound Name": "landIce.sbl.tavg-u-hxy-lnd.mon.GLB",
     "CMIP6 Compound Name": "LImon.sbl",

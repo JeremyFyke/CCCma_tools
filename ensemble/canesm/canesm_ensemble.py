@@ -188,7 +188,7 @@ class CanESMensemble:
 
         # set defaults if not provided
         if not 'repo' in opt.keys():
-            opt['repo'] = 'git@gitlab.science.gc.ca:CanESM/CanESM5.git'
+            opt['repo'] = 'git@gitlab.science.gc.ca:CCCma/CanESM.git'
 
         # setup options from table if available
         if 'config_table' in opt.keys():

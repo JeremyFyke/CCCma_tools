@@ -1,6 +1,6 @@
 {
   "rlds_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.rlds.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.rlds.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.sifllwdtop",
     "long_name": "Downwelling Longwave Flux over Sea Ice",
     "frequency": "day",
@@ -19,7 +19,7 @@
     "CCCma comment": ""
   },
   "rlus_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.rlus.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.rlus.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.sifllwutop",
     "long_name": "Upwelling Longwave Flux over Sea Ice",
     "frequency": "day",
@@ -38,7 +38,7 @@
     "CCCma comment": ""
   },
   "rsds_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.rsds.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.rsds.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.siflswdtop",
     "long_name": "Downwelling Shortwave Flux over Sea Ice",
     "frequency": "day",
@@ -57,7 +57,7 @@
     "CCCma comment": ""
   },
   "rsus_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.rsus.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.rsus.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.siflswutop",
     "long_name": "Upwelling Shortwave Flux over Sea Ice",
     "frequency": "day",
@@ -76,7 +76,7 @@
     "CCCma comment": ""
   },
   "siage_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siage.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.siage.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.siage",
     "long_name": "Age of Sea Ice",
     "frequency": "day",
@@ -95,7 +95,7 @@
     "CCCma comment": ""
   },
   "siconc_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "seaIce.siconc.tavg-u-hxy-u.day.GLB",
+    "CMIP7 Compound Name": "seaIce.siconc.tavg-u-hxy-u.day.glb",
     "CMIP6 Compound Name": "SIday.siconc",
     "long_name": "Sea-Ice Area Percentage (Ocean Grid)",
     "frequency": "day",
@@ -114,7 +114,7 @@
     "CCCma comment": "1. Updated by NL, part of the field defined in XIOS."
   },
   "siconca_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "seaIce.siconca.tavg-u-hxy-u.day.GLB",
+    "CMIP7 Compound Name": "seaIce.siconca.tavg-u-hxy-u.day.glb",
     "CMIP6 Compound Name": "SIday.siconca",
     "long_name": "Sea-Ice Area Percentage (Atmospheric Grid)",
     "frequency": "day",
@@ -134,7 +134,7 @@
     "CCCma comment": ""
   },
   "sifb_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sifb.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.sifb.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.sifb",
     "long_name": "Sea-Ice Freeboard",
     "frequency": "day",
@@ -153,7 +153,7 @@
     "CCCma comment": ""
   },
   "siflcondbot_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siflcondbot.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.siflcondbot.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.siflcondbot",
     "long_name": "Net Conductive Heat Flux in Sea Ice at the Base",
     "frequency": "day",
@@ -172,7 +172,7 @@
     "CCCma comment": ""
   },
   "siflcondtop_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siflcondtop.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.siflcondtop.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.siflcondtop",
     "long_name": "Net Conductive Heat Flux in Sea Ice at the Surface",
     "frequency": "day",
@@ -191,7 +191,7 @@
     "CCCma comment": ""
   },
   "sifllattop_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sifllattop.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.sifllattop.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.sifllattop",
     "long_name": "Net Latent Heat Flux over Sea Ice",
     "frequency": "day",
@@ -210,7 +210,7 @@
     "CCCma comment": ""
   },
   "siflsensbot_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siflsensbot.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.siflsensbot.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.siflsensbot",
     "long_name": "Net Upward Sensible Heat Flux under Sea Ice",
     "frequency": "day",
@@ -229,7 +229,7 @@
     "CCCma comment": ""
   },
   "siflsenstop_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siflsenstop.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.siflsenstop.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.siflsenstop",
     "long_name": "Net Downward Sensible Heat Flux over Sea Ice",
     "frequency": "day",
@@ -248,7 +248,7 @@
     "CCCma comment": ""
   },
   "siflswdbot_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siflswdbot.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.siflswdbot.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.siflswdbot",
     "long_name": "Downwelling Shortwave Flux under Sea Ice",
     "frequency": "day",
@@ -267,7 +267,7 @@
     "CCCma comment": ""
   },
   "sihc_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "seaIce.sihc.tavg-u-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "seaIce.sihc.tavg-u-hxy-sea.day.glb",
     "CMIP6 Compound Name": "SIday.sihc",
     "long_name": "Sea-Ice Heat Content",
     "frequency": "day",
@@ -286,7 +286,7 @@
     "CCCma comment": ""
   },
   "siitdconc_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siitdconc.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.siitdconc.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.siitdconc",
     "long_name": "Sea-Ice Area Percentages in Ice Thickness Categories",
     "frequency": "day",
@@ -305,7 +305,7 @@
     "CCCma comment": ""
   },
   "siitdsnconc_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siitdsnconc.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.siitdsnconc.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.siitdsnconc",
     "long_name": "Snow Area Percentages in Ice Thickness Categories",
     "frequency": "day",
@@ -324,7 +324,7 @@
     "CCCma comment": ""
   },
   "siitdsnthick_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siitdsnthick.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.siitdsnthick.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.siitdsnthick",
     "long_name": "Snow Thickness in Ice Thickness Categories",
     "frequency": "day",
@@ -343,7 +343,7 @@
     "CCCma comment": ""
   },
   "siitdthick_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siitdthick.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.siitdthick.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.siitdthick",
     "long_name": "Sea-Ice Thickness in Ice Thickness Categories",
     "frequency": "day",
@@ -362,7 +362,7 @@
     "CCCma comment": ""
   },
   "simpconc_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.simpconc.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.simpconc.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.simpconc",
     "long_name": "Fraction of Sea Ice Covered by Melt Pond",
     "frequency": "day",
@@ -381,7 +381,7 @@
     "CCCma comment": ""
   },
   "simpeffconc_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.simpeffconc.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.simpeffconc.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.simpeffconc",
     "long_name": "Fraction of Sea Ice Covered by Effective Melt Pond",
     "frequency": "day",
@@ -400,7 +400,7 @@
     "CCCma comment": ""
   },
   "simprefrozen_tavg-u-hxy-simp": {
-    "CMIP7 Compound Name": "seaIce.simprefrozen.tavg-u-hxy-simp.day.GLB",
+    "CMIP7 Compound Name": "seaIce.simprefrozen.tavg-u-hxy-simp.day.glb",
     "CMIP6 Compound Name": "SIday.simprefrozen",
     "long_name": "Thickness of Refrozen Ice on Melt Pond",
     "frequency": "day",
@@ -419,7 +419,7 @@
     "CCCma comment": ""
   },
   "simpthick_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.simpthick.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.simpthick.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.simpthick",
     "long_name": "Melt Pond Depth",
     "frequency": "day",
@@ -438,7 +438,7 @@
     "CCCma comment": ""
   },
   "sirdgconc_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sirdgconc.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.sirdgconc.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.sirdgconc",
     "long_name": "Fraction of Ridged Sea Ice",
     "frequency": "day",
@@ -457,7 +457,7 @@
     "CCCma comment": ""
   },
   "sisali_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sisali.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.sisali.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.sisali",
     "long_name": "Sea-Ice Salinity",
     "frequency": "day",
@@ -476,7 +476,7 @@
     "CCCma comment": ""
   },
   "sisaltmass_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sisaltmass.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.sisaltmass.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.sisaltmass",
     "long_name": "Mass of Salt in Sea Ice",
     "frequency": "day",
@@ -495,7 +495,7 @@
     "CCCma comment": ""
   },
   "sisnhc_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sisnhc.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.sisnhc.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.sisnhc",
     "long_name": "Snow Heat Content",
     "frequency": "day",
@@ -514,7 +514,7 @@
     "CCCma comment": ""
   },
   "sispeed_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sispeed.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.sispeed.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.sispeed",
     "long_name": "Sea-Ice Speed",
     "frequency": "day",
@@ -533,7 +533,7 @@
     "CCCma comment": "1. Updated by NL, part of the field defined in XIOS."
   },
   "sitempbot_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sitempbot.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.sitempbot.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.sitempbot",
     "long_name": "Temperature at Ice-Ocean Interface",
     "frequency": "day",
@@ -552,7 +552,7 @@
     "CCCma comment": ""
   },
   "sitempsnic_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sitempsnic.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.sitempsnic.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.sitempsnic",
     "long_name": "Temperature at Snow-Ice Interface",
     "frequency": "day",
@@ -571,7 +571,7 @@
     "CCCma comment": ""
   },
   "sithick_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.sithick.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.sithick.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.sithick",
     "long_name": "Sea-Ice Thickness",
     "frequency": "day",
@@ -590,7 +590,7 @@
     "CCCma comment": "1. Updated by NL, part of the field defined in XIOS."
   },
   "sithick_tavg-u-hxy-sir": {
-    "CMIP7 Compound Name": "seaIce.sithick.tavg-u-hxy-sir.day.GLB",
+    "CMIP7 Compound Name": "seaIce.sithick.tavg-u-hxy-sir.day.glb",
     "CMIP6 Compound Name": "SIday.sirdgthick",
     "long_name": "Ridged Ice Thickness",
     "frequency": "day",
@@ -609,7 +609,7 @@
     "CCCma comment": ""
   },
   "sitimefrac_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "seaIce.sitimefrac.tavg-u-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "seaIce.sitimefrac.tavg-u-hxy-sea.day.glb",
     "CMIP6 Compound Name": "SIday.sitimefrac",
     "long_name": "Fraction of Time Steps with Sea Ice",
     "frequency": "day",
@@ -628,7 +628,7 @@
     "CCCma comment": "1. Updated by NL, part of the field_def_nemo-ice.xml"
   },
   "siu_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siu.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.siu.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.siu",
     "long_name": "X-Component of Sea-Ice Velocity",
     "frequency": "day",
@@ -636,7 +636,7 @@
     "standard_name": "sea_ice_x_velocity",
     "units": "m s-1",
     "dimensions": "longitude latitude time",
-    "cell_measures": "::MODEL",
+    "cell_measures": "--MODEL",
     "CCCma TS var name": "siu",
     "CCCma diag file": "1d_icemod",
     "CCCma optional deck": "",
@@ -647,7 +647,7 @@
     "CCCma comment": "1. Updated by NL, part of the field_def_nemo-ice.xml"
   },
   "siv_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.siv.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.siv.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.siv",
     "long_name": "Y-Component of Sea-Ice Velocity",
     "frequency": "day",
@@ -655,7 +655,7 @@
     "standard_name": "sea_ice_y_velocity",
     "units": "m s-1",
     "dimensions": "longitude latitude time",
-    "cell_measures": "::MODEL",
+    "cell_measures": "--MODEL",
     "CCCma TS var name": "siv",
     "CCCma diag file": "1d_icemod",
     "CCCma optional deck": "",
@@ -666,7 +666,7 @@
     "CCCma comment": "1. Updated by NL, part of the field_def_nemo-ice.xml"
   },
   "snd_tavg-u-hxy-sn": {
-    "CMIP7 Compound Name": "seaIce.snd.tavg-u-hxy-sn.day.GLB",
+    "CMIP7 Compound Name": "seaIce.snd.tavg-u-hxy-sn.day.glb",
     "CMIP6 Compound Name": "SIday.sisnthick",
     "long_name": "Snow Thickness",
     "frequency": "day",
@@ -685,7 +685,7 @@
     "CCCma comment": "1. Updated by NL, part of the field defined in XIOS."
   },
   "ts_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "seaIce.ts.tavg-u-hxy-si.day.GLB",
+    "CMIP7 Compound Name": "seaIce.ts.tavg-u-hxy-si.day.glb",
     "CMIP6 Compound Name": "SIday.sitemptop",
     "long_name": "Surface Temperature of Sea Ice",
     "frequency": "day",

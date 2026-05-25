@@ -1300,7 +1300,7 @@
     "cell_measures": "area: areacella"
   },
   "ta_tavg-850hPa-hxy-air": {
-    "CCCma TS var name": "ta",
+    "CCCma TS var name": "ta850",
     "CCCma diag file": "day",
     "CMIP7 Compound Name": "atmos.ta.tavg-850hPa-hxy-air.day.GLB",
     "CMIP6 Compound Name": "Eday.ta850",

@@ -181,6 +181,12 @@ def add_CV_entries(field_type, source_file, cv_file="cmip6-cmor-tables/Tables/CM
     except Exception:
         raise Exception("Failed to parse {}! Does it have correct json syntax?".format(source_file))
 
+    # cmip6 has sub_experiment_id while cmip7 does not
+    # so if not found, create it and add 'none' to allow cccma machinery to proceed
+    if not 'sub_experiment_id' in CV_dict['CV']:
+        CV_dict['CV']['sub_experiment_id'] = {}
+        CV_dict['CV']['sub_experiment_id']['none'] = 'none'
+
     # loop over all the entries and add them to the CV
     for entry in user_entries:
         # add entry to CV and write new file
@@ -189,6 +195,47 @@ def add_CV_entries(field_type, source_file, cv_file="cmip6-cmor-tables/Tables/CM
     # write updated CV
     with open(cv_file,'w') as f:
         json.dump(CV_dict,f,indent=4,separators=(',',':'))
+
+def add_source_id_entries(field_type, source_file, sij_file="cmip6-cmor-tables/Tables/CMIP6_source_id.json"):
+    """Takes in the provided json file and attempts to add the contained entries into
+       the cmor source_id.json file
+
+        Parameters
+        ----------
+            field_type : string
+                (required) what type of entires are contained in the source file.
+                    One of "source_id", "activity_id", "experiment_id" or "sub_experiment_id"
+            source_file : string
+                (required) the file containing the entries to add
+            sij_file : str
+                (optional) the source_id.json file to modify - defaults to "cmip6-cmor-tables/Tables/CMIP6_source_id.json"
+    """
+
+    # open/load the source_id
+    if not os.path.isfile(sij_file):
+        raise Exception("unable to find source_id file : {}".format(sij_file))
+    with open(sij_file,'r') as f:
+        sij_dict = json.load(f,object_pairs_hook=OrderedDict)
+
+    # check that the file exists
+    if not os.path.isfile(source_file):
+        raise Exception("unable to find the specified json file : {}".format(source))
+    
+    # open file and load data into dictionary
+    try:
+        with open(source_file,'r') as f:
+            user_entries = json.load(f)
+    except Exception:
+        raise Exception("Failed to parse {}! Does it have correct json syntax?".format(source_file))
+
+    # loop over all the entries and add them to the source_id file
+    for entry in user_entries:
+        # add entry to source_id file and write new file
+        sij_dict[field_type][entry] = user_entries[entry]
+
+    # write updated source_id file
+    with open(sij_file,'w') as f:
+        json.dump(sij_dict,f,indent=4,separators=(',',':'))
 
 def copy_CV_entry(new_entry, entry2copy, field_type, cv_file="cmip6-cmor-tables/Tables/CMIP6_CV.json"):
     """Copy an existing entry in the cmor CVs with a new key
@@ -325,6 +372,18 @@ def process_args(args):
         if args.cv_file:
             arg_dict['cv_file'] = args.cv_file
 
+    if args.target == "add2sif":
+        # determine the field type
+        if args.source_id:
+            arg_dict['field_type']  = "source_id"
+
+        # set source file
+        arg_dict['source_file'] = args.jsonfile
+
+        # set source_id file if given
+        if args.sij_file:
+            arg_dict['sij_file'] = args.sij_file
+
     elif args.target == "add2vartabs":
         arg_dict['varfile']     = args.varfile
         arg_dict['source_id']   = args.source_id
@@ -396,6 +455,23 @@ if __name__ == "__main__":
                                 default="projects/CMIP6/cmor-tables/CMIP6_CV.json",
                                 help=("File containing the controlled vocabulary. ")+
                                      ("defaults to projects/CMIP6/cmor-tables/CMIP6_CV.json"))
+
+     # Add to source id file subcommand
+    add2sif_parser = subparsers.add_parser('add2sif',help="Add entries to the source_id file")
+    add2sif_parser.set_defaults(target="add2sif")
+
+    # the json file containing the desired entries
+    add2sif_parser.add_argument("jsonfile", metavar="JSONFILE", type=str, 
+                                help="The json file containing the desired entries")
+    # flag to define what type of entries will be added
+    add2sif_group = add2sif_parser.add_mutually_exclusive_group(required=True)
+    add2sif_group.add_argument("--src", dest="source_id", action="store_true",
+                                help="Add Source IDs (i.e. CanESM5, CanESM5-CanOE) from the given file")
+
+    add2sif_parser.add_argument("--SIF", metavar="source_id.json FILE", type=str, dest="sij_file", 
+                                default="projects/CMIP6/CMIP6_source_id.json",
+                                help=("File containing the official source ids. ")+
+                                     ("defaults to projects/CMIP6/CMIP6_source_id.json"))
 
     #--------------------------
     # Copy CV entry subcommand
@@ -489,6 +565,8 @@ if __name__ == "__main__":
     #=============
     if args.target == "add2cv":
         add_CV_entries(**processed_args)
+    if args.target == "add2sif":
+        add_source_id_entries(**processed_args)
     elif args.target == "cpCVent":
         copy_CV_entry(**processed_args)  
     elif args.target == "add2vartabs":
