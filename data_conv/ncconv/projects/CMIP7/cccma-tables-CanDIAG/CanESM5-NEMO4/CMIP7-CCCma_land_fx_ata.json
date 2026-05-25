@@ -1,6 +1,6 @@
 {
   "areacellg_ti-u-hxy-u": {
-    "CMIP7 Compound Name": "land.areacellg.ti-u-hxy-u.fx.ATA",
+    "CMIP7 Compound Name": "land.areacellg.ti-u-hxy-u.fx.ata",
     "CMIP6 Compound Name": "IfxAnt.areacellg",
     "long_name": "Grid-Cell Area for Ice Sheet Variables",
     "frequency": "fx",
