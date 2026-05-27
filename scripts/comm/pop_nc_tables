@@ -51,7 +51,7 @@ function is_restart_db()(
     if [[ "$exptab" == *"_agcmrs" ]] || [[ "$exptab" == *"_nemors" ]] || [[ "$exptab" == *"_nemors.tar" ]] || [[ "$exptab" == *"_cplrs" ]]; then
         # exptab is named like a restarts, verify if in the database
         ${SRC_PATH}/CCCma_tools/scripts/subproc/access tmp_exptab_rs "$exptab" na >/dev/null 2>&1
-        if [[ -e tmp_exptab_rs ]]; then
+        if ls tmp_exptab_rs/experiments*.txt 1> /dev/null 2>&1; then
           rc=1 # && echo "$exptab is named like a restarts, and found in $DATAPATH_DB"  >&2
           release tmp_exptab_rs >/dev/null 2>&1
         else
@@ -71,10 +71,13 @@ function is_restart_arch()(
     rc=0
     if [[ "$exptab" == cfg_* ]] ; then
         # exptab is named like a archive, verify if in the archive
+        echo "  nc_table: Querying the archive..." >&2
         if hpcarchive -u $parent_archive_user -L -s -f $exptab -x -p $parent_archive_class 2>/dev/null | grep -q .; then
           rc=1 #  && echo "$exptab is named like a archive, and found" >&2
+          echo "  nc_table: table found, Extracting..." >&2
         else
           rc=0 # && echo  "$exptab is named like a archive, but can't find it" >&2 
+          echo "  nc_table: table not found in the archive" >&2
         fi
     else
         rc=0 # && echo "$exptab is named not like a archive"  >&2 
@@ -192,6 +195,7 @@ eval ${ncconv_env_setup_command} || bail "The command '${ncconv_env_setup_comman
 #========================
 # Create Experiment Entry
 #========================
+[[ ncconv_exptab_strict_parent -eq 1 ]] && echo "  nc_table: Looking for a valid experiment table"
 
 # define vars pertaining to the experiment table
 EXPTAB_DIR=$(dirname $ncconv_exptab)
@@ -253,7 +257,6 @@ if [ $first_pass -eq 1 ]; then
                 cp exptab_rs/experiments*.txt $ncconv_exptab ) >/dev/null 2>&1  && exists_any=1
             rm -rf exptab_rs
         elif [ $(is_restart_arch $exptab) -eq 1 ]; then # extract from archive and grab experiments.txt when is_arch
-            echo "Extracting exptab from archive..."
             (hpcarcname=$(hpcarchive -u $parent_archive_user -L -s -f $exptab -x -p $parent_archive_class | head -1 ) && \
                hpcarcname=${hpcarcname##* } && \
                hpcarchive -p $parent_archive_class -u ${parent_archive_user} -r -c ${hpcarcname} && \
@@ -261,7 +264,14 @@ if [ $first_pass -eq 1 ]; then
                >/dev/null 2>&1 && exists_any=1
              rm -rf ${hpcarcname} # remove put here to avoid keeping ${hpcarcname} if cp failed
         fi
-        [[ $exists_any -eq 1 ]] && break 
+
+        # validate the presence of the parent in the table if ncconv_exptab_strict_parent -eq 1 
+        if [[ $exists_any -eq 1 ]]; then
+            runids_list="$(awk '{print $2}' $ncconv_exptab)"
+            [[ ncconv_exptab_strict_parent -eq 1 ]] && [[ "$parent_runid" != "none" ]] && [[ "$runids_list" != *$parent_runid* ]] && \
+                ( exists_any=0 && continue ) # parent not in the table, continue to the next on the list
+            break
+        fi
 
     done
 
@@ -269,10 +279,17 @@ if [ $first_pass -eq 1 ]; then
     IFS=$OLDIFS
     
     if [[ $exists_any -eq 0 ]]; then
-        bail "🚫 None of the paths exist in ncconv_exptab_repo"
+        if [[ ncconv_exptab_strict_parent -eq 1 ]];then
+            bail "🚫 None of the items in ncconv_exptab_repo exist with the parent entry (ncconv_exptab_strict_parent==1)"
+        else
+            bail "🚫 None of the paths exist in ncconv_exptab_repo"
+        fi
     else
-        true # to avoid error in the "else" syntax
-        #echo "✅ valid experiment table found in $exptab"
+        if [[ ncconv_exptab_strict_parent -eq 1 ]];then
+            echo "  nc_table: ✅ valid experiment table found in $exptab"
+        else
+            true # to avoid error in the "else" syntax
+        fi
     fi
 fi # from [ $first_pass -eq 1 ];
 
@@ -296,14 +313,12 @@ NEW_ENTRY=$(${NCCONV_DIR}/tools/create_experiment_entry runid=$runid run_start=$
                                             subexperiment_id=${subexperiment_id} compute_system=$compute_system)
 
 #-------------------------------------------------------------------------
-# If this is a CMIP run confirm that the parent_runid is ALSO in the table
+# Get the parent_source_id
 #-------------------------------------------------------------------------
 
 runids="$(awk '{print $2}' $ncconv_exptab)"
-
 if [[ "$parent_runid" != "none" ]] && [[ "$runids" != *$parent_runid* ]]; then
-   [[ ncconv_exptab_strict_parent -eq 1 ]] && bail "ncconv_exptab_strict_parent==1: the parent runid MUST have an entry in the experiment table!"
-   # built the parent_source_id in the ${soutce_id}-${runid} format
+   # built the parent_source_id in the ${soutce_id}-${runid} format since not in the table
    parent_source_id="${source_id/$runid/$parent_runid}"
 else # get the parent_source_id from the table
     parent_source_id=$( grep -m 1 "^| *$parent_runid* |"  $ncconv_exptab | cut -d'|' -f4 | sed 's/^ *//; s/ *$//' )
