@@ -181,6 +181,18 @@ D_MODEL[model]['resolution']['alevel'] = '''
                 h41="  893"; h42="  909"; h43="  923"; h44="  937"; h45="  951";
                 h46="  965"; h47="  979"; h48="  990"; h49="  997"; h50="     ";
             '''
+D_MODEL[model]['resolution']['alevel_staggered'] = '''
+                h01="-0108"; h02="-0144"; h03="-0190"; h04="-0250"; h05="-0327";
+                h06="-0426"; h07="-0550"; h08="-0708"; h09="-0904"; h10="   12";
+                h11="   15"; h12="   18"; h13="   23"; h14="   28"; h15="   35";
+                h16="   43"; h17="   53"; h18="   64"; h19="   77"; h20="   92";
+                h21="  110"; h22="  131"; h23="  154"; h24="  181"; h25="  211";
+                h26="  245"; h27="  283"; h28="  325"; h29="  370"; h30="  420";
+                h31="  474"; h32="  531"; h33="  592"; h34="  648"; h35="  698";
+                h36="  742"; h37="  780"; h38="  813"; h39="  841"; h40="  865";
+                h41="  885"; h42="  902"; h43="  916"; h44="  930"; h45="  944";
+                h46="  958"; h47="  972"; h48="  986"; h49="  995"; h50="     ";
+            '''
 D_MODEL[model]['resolution'].update({
     'delt'          : 1800.,  # AGCM timestep, units: seconds
     'nlon'          : 360,   # no. of longitudes
@@ -1579,18 +1591,35 @@ def load_ccc(
                     # Check that model levels are as expected
                     lev_str = d_expected[dn]
                     levs0 = parse_levels_string(lev_str)
+                    if "{}_staggered".format(dn) in d_expected: 
+                        #check if there is a staggered level for this model
+                        lev_str_staggered = d_expected["{}_staggered".format(dn)]
+                        levs0_staggered = parse_levels_string(lev_str_staggered)
                     if decode_levels:
                         # decode the integers into floats
                         levs0 = np.array([decode_cccma_level(m) for m in levs0])
+                        if "{}_staggered".format(dn) in d_expected:
+                            levs0_staggered = np.array([decode_cccma_level(m) for m in levs0_staggered])
                     # levs0 is now an array containing the expected levels
                     assert len(levs0) == len(dv['level']), \
                         'Unexpected number of model levels'
                     if not np.allclose(levs0, dv['level']):
-                        msg('For model "{}", expected levels are:'.format(model))
-                        msg(str( levs0 ))
-                        msg('Levels actually found in the model output file do not match these:')
-                        msg(str( dv['level'] ))
-                        raise Exception('Unexpected values for model levels')
+                        if "{}_staggered".format(dn) in d_expected:
+                            # original grid didn't match, so see if staggered grid matches
+                            if not np.allclose(levs0_staggered, dv['level']):
+                                msg('For model "{}", expected levels are:'.format(model))
+                                msg(str( levs0 ))
+                                msg('     -- or --')
+                                msg(str( levs0_staggered ))
+                                msg('Levels actually found in the model output file do not match these:')
+                                msg(str( dv['level'] ))
+                                raise Exception('Unexpected values for model levels')
+                        else:
+                            msg('For model "{}", expected levels are:'.format(model))
+                            msg(str( levs0 ))
+                            msg('Levels actually found in the model output file do not match these:')
+                            msg(str( dv['level'] ))
+                            raise Exception('Unexpected values for model levels')
 
         #######################################################################
         # Time grid
