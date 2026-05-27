@@ -94,7 +94,7 @@ for ctab in $ctablist; do
     ##if [[ -z $varslist || " $varslist " =~ " $var " ]]; then
       vers=$(ls -1 $dir_project/$ctab/$var/gn|tail -1)
       cd $dir_project/$ctab/$var/gn/$vers
-      fnamtype=${var_pref}_${var_brand}_${ctab_frequency}_${ctab_region}_gn_*_*_*_
+      fnamtype=${var_pref}_${var_brand}_${ctab_frequency}_${ctab_region}_g*_*_*_*_
       fnamlist=$(ls )
 
       #-------------------------------------------------------------------------
