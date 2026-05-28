@@ -3,7 +3,7 @@
 # Usage: ncat.var runid ctablist varslist ncout
 #
 # The filenames must have CMIP6 standard format:
-# fnamtype=${var}_${ctab}_${modid}_${expid}_${ripid}_gn_yyyy[mmddhh]-yyyy[mmddhh].nc
+# fnamtype=${var}_${ctab}_${modid}_${expid}_${ripid}_g999_yyyy[mmddhh]-yyyy[mmddhh].nc
 #----------------------------------------------------------------
 set -x 
 
@@ -92,8 +92,8 @@ for ctab in $ctablist; do
       touch $dir_project/.concatenating_${runid}_${ctab_region}_${ctab_frequency}_${var_pref}_${var_brand}
 
     ##if [[ -z $varslist || " $varslist " =~ " $var " ]]; then
-      vers=$(ls -1 $dir_project/$ctab/$var/gn|tail -1)
-      cd $dir_project/$ctab/$var/gn/$vers
+      vers=$(ls -1 $dir_project/$ctab/$var/g999|tail -1)
+      cd $dir_project/$ctab/$var/g999/$vers
       fnamtype=${var_pref}_${var_brand}_${ctab_frequency}_${ctab_region}_g*_*_*_*_
       fnamlist=$(ls )
 
@@ -199,7 +199,7 @@ for ctab in $ctablist; do
         if [[ -n $date3 ]]; then
           if [[ $date3 -gt $date1 ]]; then
             echo ">>> ERROR: chunk ${date1}-${date3} is overlapped at: "
-            echo "$dir_project/$ctab/$var/gn/$vers "
+            echo "$dir_project/$ctab/$var/g999/$vers "
             ls -l ${fnamtype}*.nc
             rm -f $dir_project/.concatenating_${runid}_${ctab_region}_${ctab_frequency}_${var_pref}_${var_brand}
             exit
@@ -213,7 +213,7 @@ for ctab in $ctablist; do
             #sleep 3
 
             #echo ">>> ERROR: chunk ${date3}-${date1} is missing at: "
-            #echo "$dir_project/$ctab/$var/gn/$vers \n"
+            #echo "$dir_project/$ctab/$var/g999/$vers \n"
             #ls -l ${fnamtype}*.nc
             #exit
           fi
@@ -298,7 +298,7 @@ for ctab in $ctablist; do
       ###            idx=$((yr2-year1+1))
       ###            idx=$((idx*nyr))
       ###
-      ###            echo "Spliting ... $dir_project/$ctab/$var/gn/$vers/$fnam"
+      ###            echo "Spliting ... $dir_project/$ctab/$var/g999/$vers/$fnam"
       ###            fnam1=$(echo $fnam | sed "s/-${date2}/-${date3}/")
       ###            fnam2=$(echo $fnam | sed "s/_${date1}/_${date4}/")
       ###
@@ -356,7 +356,7 @@ for ctab in $ctablist; do
       
             if [[ ${date1}-${date2} != ${year1}${mdh1}-${year2}${mdh2} ]]; then
               echo ">>> ERROR: $fnam doesn't contain full year data"
-              echo "$dir_project/$ctab/$var/gn/$vers/$fname \n"
+              echo "$dir_project/$ctab/$var/g999/$vers/$fname \n"
               rm -f $dir_project/.concatenating_${runid}_${ctab_region}_${ctab_frequency}_${var_pref}_${var_brand}
               exit
             fi
@@ -364,13 +364,13 @@ for ctab in $ctablist; do
             if [[ -n $date3 ]]; then
               if [[ $date3 -gt $date1 ]]; then
                 echo ">>> ERROR: chunk ${date1}-${date3} is overlapped at: "
-                echo "$dir_project/$ctab/$var/gn/$vers \n"
+                echo "$dir_project/$ctab/$var/g999/$vers \n"
                 ls -l ${fnamtype}*.nc
                 rm -f $dir_project/.concatenating_${runid}_${ctab_region}_${ctab_frequency}_${var_pref}_${var_brand}
                 exit
               elif [[ $date3 -lt $date1 ]]; then
                 echo ">>> ERROR: chunk ${date3} is missing at: "
-                echo "$dir_project/$ctab/$var/gn/$vers \n"
+                echo "$dir_project/$ctab/$var/g999/$vers \n"
                 ls -l ${fnamtype}*.nc
                 rm -f $dir_project/.concatenating_${runid}_${ctab_region}_${ctab_frequency}_${var_pref}_${var_brand}
                 exit
@@ -392,7 +392,7 @@ for ctab in $ctablist; do
           outsize=$(ls -l ${fnamlist} |awk -F" " 'BEGIN { sum=0 } { sum+=$5 } END { printf "%d\n", sum }')
 
           if [[ $outsize -le $maxsize ]]; then #concatenate
-            echo "Concatenating ... $dir_project/$ctab/$var/gn/$vers/$outfnam"
+            echo "Concatenating ... $dir_project/$ctab/$var/g999/$vers/$outfnam"
 
             #echo  ${fnamlist} $outfnam 
             ncrcat -h ${fnamlist} $outfnam && rm -f $fnamlist
