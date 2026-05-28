@@ -1,0 +1,19 @@
+#!/bin/bash
+# This script prepare the input forcings and configuration files needed to run the canesm / canam / cannemo model.
+set -e
+
+tmp_rundir=$(pwd)/..                 # ${TASK_BASEDIR}
+prep_output_dir=${tmp_rundir}/output
+
+source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_canesm.sh
+
+# Launch main model task
+if [[ ${SEQ_XFER} != "stop" ]] ; then
+   first_index='000'
+   if [[ -n "${SEQ_CONTAINER_LOOP_ARGS}" ]]; then
+      ${SEQ_BIN}/maestro -n ${SEQ_CONTAINER}/model_run -s submit ${SEQ_CONTAINER_LOOP_ARGS},model_run=${first_index} -f ${SEQ_XFER}
+   else
+      ${SEQ_BIN}/maestro -n ${SEQ_CONTAINER}/model_run -s submit -l model_run=${first_index} -f ${SEQ_XFER}
+   fi
+fi
+
