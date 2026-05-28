@@ -2315,7 +2315,7 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " Potitive direction need to by checked (NL)"
+    "CCCma comment": ""
   },
   "wmo_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wmo.tavg-ol-hxy-sea.mon.GLB",
