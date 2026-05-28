@@ -421,6 +421,9 @@ fi
 if (( add_cccma_json == 1 )); then
     # add extra variables/source_ids/activity_ids/experiment_ids etc..
     flgs="-a ${source_repo_location}/CONFIG/COMMON/ncconv_cccma_json_files"
+
+    # check if we want to override the license, e.g. for CP4C
+    [[ -z "$ncconv_override_license" ]] || flgs=$flgs" -l $ncconv_override_license"
 fi
 
 [[ -z "$ncconv_diagnostics_pipeline" ]] || flgs=$flgs" -p $ncconv_diagnostics_pipeline"
