@@ -163,7 +163,6 @@ done
 NCCONV_DIR=${source_repo_location}/CCCma_tools/data_conv/ncconv
 
 # load config file
-echo "config file = $config_file"
 source $config_file
 source $WRK_DIR/config/shell_parameters #DATAPATH_DB, parent_archive_user and parent_archive_class are missing, to be added in the imsi cap 
 
