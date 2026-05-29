@@ -169,7 +169,7 @@ D_MODEL['CanESM5-3-HR'] = copy.deepcopy(D_MODEL['CanESM5-3'])
 
 model = 'CanESM5-GEM'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-2'])
-D_MODEL[model]['resolution']['alevel'] = '''
+D_MODEL[model]['resolution']['alevel_thermodynamic'] = '''
                 h01="-0125"; h02="-0165"; h03="-0218"; h04="-0286"; h05="-0373";
                 h06="-0484"; h07="-0624"; h08="-0800"; h09="   10"; h10="   13";
                 h11="   16"; h12="   20"; h13="   25"; h14="   31"; h15="   39";
@@ -181,7 +181,7 @@ D_MODEL[model]['resolution']['alevel'] = '''
                 h41="  893"; h42="  909"; h43="  923"; h44="  937"; h45="  951";
                 h46="  965"; h47="  979"; h48="  990"; h49="  997"; h50="     ";
             '''
-D_MODEL[model]['resolution']['alevel_staggered'] = '''
+D_MODEL[model]['resolution']['alevel_momentum'] = '''
                 h01="-0108"; h02="-0144"; h03="-0190"; h04="-0250"; h05="-0327";
                 h06="-0426"; h07="-0550"; h08="-0708"; h09="-0904"; h10="   12";
                 h11="   15"; h12="   18"; h13="   23"; h14="   28"; h15="   35";
@@ -1036,6 +1036,7 @@ def load_ccc(
         one_field_per_input_file = True,
         project         = None,
         cmortables_dir  = None,
+        model_level_stagger = None
     ):
     '''
     Load ccc file (a data file in CCCma binary format).
@@ -1586,40 +1587,25 @@ def load_ccc(
                 # convert name of specific model level (e.g. 
                 # 'alternate_hybrid_sigma') to name of requested model level
                 # (e.g. 'alevel')
-                dn = d_levs_out2req[dn] 
+                dn = d_levs_out2req[dn]
+                if model_level_stagger:
+                    dn = f'{dn}_{model_level_stagger}'
                 if dn in d_expected:
                     # Check that model levels are as expected
                     lev_str = d_expected[dn]
                     levs0 = parse_levels_string(lev_str)
-                    if "{}_staggered".format(dn) in d_expected: 
-                        #check if there is a staggered level for this model
-                        lev_str_staggered = d_expected["{}_staggered".format(dn)]
-                        levs0_staggered = parse_levels_string(lev_str_staggered)
                     if decode_levels:
                         # decode the integers into floats
                         levs0 = np.array([decode_cccma_level(m) for m in levs0])
-                        if "{}_staggered".format(dn) in d_expected:
-                            levs0_staggered = np.array([decode_cccma_level(m) for m in levs0_staggered])
                     # levs0 is now an array containing the expected levels
                     assert len(levs0) == len(dv['level']), \
                         'Unexpected number of model levels'
                     if not np.allclose(levs0, dv['level']):
-                        if "{}_staggered".format(dn) in d_expected:
-                            # original grid didn't match, so see if staggered grid matches
-                            if not np.allclose(levs0_staggered, dv['level']):
-                                msg('For model "{}", expected levels are:'.format(model))
-                                msg(str( levs0 ))
-                                msg('     -- or --')
-                                msg(str( levs0_staggered ))
-                                msg('Levels actually found in the model output file do not match these:')
-                                msg(str( dv['level'] ))
-                                raise Exception('Unexpected values for model levels')
-                        else:
-                            msg('For model "{}", expected levels are:'.format(model))
-                            msg(str( levs0 ))
-                            msg('Levels actually found in the model output file do not match these:')
-                            msg(str( dv['level'] ))
-                            raise Exception('Unexpected values for model levels')
+                        msg('For model "{}", expected levels are:'.format(model))
+                        msg(str( levs0 ))
+                        msg('Levels actually found in the model output file do not match these:')
+                        msg(str( dv['level'] ))
+                        raise Exception('Unexpected values for model levels')
 
         #######################################################################
         # Time grid
@@ -2111,6 +2097,7 @@ def agcm_to_cmor(
         cmor_logfile    = None,
 
         d_return        = None,
+        model_level_stagger = None
     ):
     '''Load ccc file (a data file in CCCma binary format) and save its data 
     as a CMOR-ized netcdf file.
@@ -2196,6 +2183,7 @@ def agcm_to_cmor(
         'one_field_per_input_file' : one_field_per_input_file,
         'project'       : project,
         'cmortables_dir' : cmortables_dir,
+        'model_level_stagger': model_level_stagger
         }
     d_var, d_table = load_ccc(**d)
 

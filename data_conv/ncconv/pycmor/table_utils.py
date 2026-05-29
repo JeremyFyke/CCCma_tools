@@ -959,6 +959,17 @@ def convert_table(
                'production'    : production,
                'cmortables_dir' : cmortables_dir,
             }
+        
+            # Special handling of GEM vertical model levels
+            if 'alevel' in row['dimensions']:
+                if 'CanESM6' in source_id or 'GEM' in source_id:
+                    if not row['CCCma target vertical grid'] == None :
+                        d['model_level_stagger'] = row['CCCma target vertical grid']
+                    else: #default to thermodynamic grid
+                        d['model_level_stagger'] = 'thermodynamic'
+                    if not d['model_level_stagger'] in ['thermodynamic', 'momentum']:
+                        raise Exception(f"Invalid 'CCCma target vertical grid' specified for variable {var}. Options are 'thermodynamic' and 'momentum'")
+
             if parallelize:
                 amor_queue = multiprocessing.Manager()
                 d_return = amor_queue.dict()
@@ -1585,7 +1596,6 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
             # CMIP6-era behaviour: variant indices are passed to CMOR without the letter ("1", etc)
             updated_user_tab[var_inf[0]] = ind
     #     updated_user_tab[var_inf[0]] = ind
-    # breakpoint()
 
     # parent experiment ID and variant label
     parent_runid = runid_dat['Parent Run ID']
