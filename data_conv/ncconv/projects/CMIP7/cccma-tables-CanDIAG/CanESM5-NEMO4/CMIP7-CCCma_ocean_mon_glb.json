@@ -808,10 +808,10 @@
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacello",
     "CCCma TS var name": "msftbarot",
-    "CCCma diag file": "1m_grid_u",
+    "CCCma diag file": "1m_grid_f",
     "CCCma optional deck": "",
     "CCCma units": "kg/s",
-    "CCCma hist file": "1m_grid_u",
+    "CCCma hist file": "1m_grid_f",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": ""
