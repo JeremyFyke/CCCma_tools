@@ -447,17 +447,21 @@ function update_gem_counters(){
     # determine the GEM startdate string
     Step_runstrt_S="${start_date//-/}.000000"
 
-    # replace in namelist file
-    mod_nl $namelist_file _char_Fcst_end_S _char_Fcst_spinphy_S _char_Step_runstrt_S phys_init_mode
-
-    # replace in the output settings file
     _isbeg=$( get_namelist_var isbeg $namelist_file )
     _isbeg_hr=$(( _isbeg / 3600 ))
     _israd=$( get_namelist_var israd $namelist_file )
     _israd_hr=$(( _israd / 3600 ))
-    _outfreq=$( get_namelist_var Out3_close_interval_S $namelist_file )
-    _outfreq=$( echo $_outfreq | tr '[:lower:]' '[:upper:]' )
-    _outfreq=${_outfreq%H}
+    _close_interval=$( get_namelist_var Out3_close_interval_S $namelist_file )
+    _close_interval=$( echo $_close_interval | tr '[:lower:]' '[:upper:]' )
+    _close_interval=${_close_interval%H}
+    # _outfreq is the minimum of the coupling interval (_isbeg_hr) and the output file close interval (Out3_close_interval_S)
+    (( _outfreq = _isbeg_hr < _close_interval ? _isbeg_hr : _close_interval ))
+
+    # replace in namelist file
+    Out3_close_interval_S="${_outfreq}h"
+    mod_nl $namelist_file _char_Fcst_end_S _char_Fcst_spinphy_S _char_Step_runstrt_S _char_Out3_close_interval_S phys_init_mode
+
+    # replace in the output settings file
     sed -i 's/laststep/'"${num_hours}"'/g' $output_settings_file
     sed -i 's/isbeg_hr/'"${_isbeg_hr}"'/g' $output_settings_file
     sed -i 's/israd_hr/'"${_israd_hr}"'/g' $output_settings_file
