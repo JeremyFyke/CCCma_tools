@@ -191,6 +191,12 @@ D_MODEL[model]['resolution'].update({
 del model
 
 
+# This is to produce CMORized files for purpose of testing CMIP7 ESGF publication process (Apr 2026)
+model = 'DUMMY-MODEL'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-1'])
+del model
+
+
 ###############################################################################
 # Stuff for error logging
 
@@ -710,6 +716,8 @@ def get_requested_levels(d_json):
     d_coord = d_json['axis_entry']
     d_levs_req = {}
     l_lev_type = sorted([gn for gn in d_coord if d_coord[gn]['axis'] in ['Z']])
+    ignore = ['osurf']
+    l_lev_type = [gn for gn in l_lev_type if gn not in ignore]
     # Entries of l_lev_type seem to correspond to the 'label' attribute of 
     # 'grids' items in the dreq
     for gn in l_lev_type:
@@ -1010,7 +1018,7 @@ def load_ccc(
     # 5000 of picontrol to appear as year 1 in the converted netcdf file.
     # Since we agreed (Jan 2019) NOT to do this for our CMIP6 output, 
     # relabel_model_years should be False for CMIP6 production.
-    relabel_model_years = not True
+    relabel_model_years = False
 
     # Options for displaying info about the data and its conversion.
     show_ccc_file_info = True
@@ -1089,7 +1097,6 @@ def load_ccc(
             if model.endswith(runid):
                 model = model.replace("-{}".format(runid),"")
             del runid
-
     # At this point, the model name must correspond to a supported model.
     assert model in D_MODEL, 'Model is not yet supported in amor.py: ' + model
 
@@ -1222,29 +1229,37 @@ def load_ccc(
     # specified here by ref_date_str, it automatically converts the monotonic
     # time grid values into a date range and uses that in the time string
     # appearing in the netcdf file name.
-    get_ref_date_from_static_table = True
-    if get_ref_date_from_static_table:
-        # get ref date from static table (the user_f file)
-        ref_date = str(d_user_f['#time_axis_origin'])
-        # ref_date should be a string of the form 'days since 1850-01-01 0:0:0.0'.
-        # parse this string to make dict d_ref giving the date
-        s0 = 'days since '
-        assert ref_date.startswith(s0)
-        ymd, hms = ref_date.strip(s0).split()
+
+    # get ref date from user table (the user_f file)
+    ref_date = str(d_user_f['#time_axis_origin'])
+    # parse this string to make dict d_ref giving the date
+    s0 = 'days since '
+    if not ref_date.startswith(s0):
+        raise ValueError(f'Invalid reference date from user table: {ref_date}')
+    # remember original ref_date so that we can validate the parsing
+    ref_date0 = ref_date
+
+    ref_date = ref_date.strip(s0).strip()
+    if ' ' in ref_date:
+        # Assume format as "1850-01-01 0:0:0.0"
+        ref_date_format = '%.4i-%.2i-%.2i %i:%i:%.1f'
+        date_order = list(mt.date_order)
+        ymd, hms = ref_date.split()
         ymd = ymd.split('-')
         ymd = [int(s) for s in ymd]
         hms = hms.split(':')
         hms = [int(s) for s in hms[:2]] + [float(s) for s in hms[2:]]
-        l = ['year', 'month', 'day', 'hour', 'minute', 'second']
-        assert l == mt.date_order
         ymdhms = ymd + hms
-        d_ref = {s : ymdhms[m] for m,s in enumerate(l)}
-        ref_date0 = ref_date
+        d_ref = {s : ymdhms[m] for m,s in enumerate(date_order)}
+        del ymdhms, ymd, hms
     else:
-        # 13 Feb 2019: it was decided the ref date will be specific in the
-        # static table. So don't allow it to be specified here.
-        raise Exception('Must get time axis origin from static table')
-        #d_ref = {'year' : 1850, 'month' : 1, 'day' : 1}
+        # Assume format as "1850-01-01"
+        ref_date_format = '%.4i-%.2i-%.2i'
+        date_order = list(mt.date_order[:3])
+        ymd = ref_date.split('-')
+        ymd = [int(s) for s in ymd]
+        d_ref = {s : ymd[m] for m,s in enumerate(date_order)}
+        del ymd
         
     # Make string indicating the reference date.
     # E.g. 'days since 1850-01-01 12:0:0.0'.
@@ -1255,15 +1270,14 @@ def load_ccc(
     #time_output = 'seconds'
     time_output = 'days'
     mt.date_check(d_ref)
-    ref_date = str('%.4i-%.2i-%.2i %i:%i:%.1f' % \
-        tuple([d_ref[s] for s in mt.date_order]))
+    ref_date = str(ref_date_format % tuple([d_ref[s] for s in date_order]))
     ref_date_str = time_output + ' since ' + ref_date
     
-    if get_ref_date_from_static_table:
-        # ensure that ref date in static table was decoded correctly by making
-        # sure we get the same string back
-        assert ref_date_str == ref_date0, 'ref date string mismatch: ' \
-            + ref_date_str + ', ' + ref_date0
+    # ensure that ref date in user table was decoded correctly by making
+    # sure we get the same string back
+    assert ref_date_str == ref_date0, 'ref date string mismatch: ' \
+        + ref_date_str + ', ' + ref_date0
+    del ref_date0
 
     msg( 'Using reference date: ' + ref_date )
     
@@ -1354,23 +1368,24 @@ def load_ccc(
         # Dimensions are always these in ccc files
         ccc_dims = ['latitude', 'longitude', 'level', 'time']
 
-        ad = np.full((nlat, nlon, nlev, ntim), np.nan, dtype=np.float32)
+        ad = v.data  # shape from ccc.load()
 
-        # Loop over times & levels to fill the array
-        for m in range(nlev):
-            for k,t in enumerate(load_times):
-                b = v.load_field(t,m) 
-                if len(b.shape) == 1:
-                    b.shape = (b.shape[0], 1)
-                if b.shape != (nlat, nlon) and b.shape == (nlon, nlat):
-                    b = b.T
-                if b.shape != (nlat, nlon):
-                    raise ValueError(f'Wrong shape for lat,lon array. Expected {(nlat, nlon)}, received {b.shape}')
-                ad[:,:,m,k] = b
+        if subset_times is not None:
+            ad = ad[:, :, :, subset_times]
 
-        if np.isnan(ad).any():
-            raise ValueError('Some NaN values remain in data array')       
-        
+        if ibuf['KIND'] in ['ZONL', 'SITE']:
+            # For zonal/site data, ccc.load() returns (1, nlat, nlev, ntim)
+            # but amor.py expects (nlat, 1, nlev, ntim) to match dims order
+            # ['latitude', 'longitude', 'level', 'time'].
+            # The old load_field() loop handled this implicitly via the
+            # b.shape = (b.shape[0], 1) + b.T logic.
+            if ad.shape[0] == 1 and ad.shape[1] > 1:
+                ad = np.swapaxes(ad, 0, 1)  # (1, nlat, nlev, ntim) -> (nlat, 1, nlev, ntim)
+            if ad.shape[1] != 1:
+                raise ValueError(
+                    f'Expected nlon=1 for {ibuf["KIND"]} data after swap, got shape {ad.shape}'
+                )
+
         dv = {'field': ad, 'ibuf': ibuf, 'level': np.array(v.levels), 'time': np.array(ccc_times), 'latitude': lat, 'longitude': lon}
         del lat, lat_bnds
 
@@ -2794,7 +2809,7 @@ def agcm_to_cmor(
                             tab_name = f'atmos_{frequency}_{region}'
                             tab_file = f"{project}-CCCma_{tab_name}.json"  #might need to revisit this!
                             cmor_ps_prefix= 'ps_'  #surface pressure names in cmip7 depend on frequency and region, so we search the cmortable
-                            cmor_ps_varname, dimensions_ps = fetch_ps_varname_from_cmortable(tab_file, source_vtabdir, cmor_ps_prefix)
+                            cmor_ps_varname, dimensions_ps = fetch_ps_varname_from_cmortable(tab_file, source_vtabdir, cmor_ps_prefix, cmorvar)
 
                         suffix   = "{}_for_AGCM_ML_{}".format(cccvar_ps.lower(),tab_name)
                         ccc_pfx  = cccts.rpartition( '_' + cccdiagfile )[0] # e.g. cccdiagfile = 'gs', 'ds', etc
@@ -3201,6 +3216,40 @@ def agcm_to_cmor(
     # Since CanESM5 is 32-bit anyways, might as well set the precision here.
     # Not sure how to set it to 64-bit (if that were ever needed).
 
+    if project in ['CMIP7']:
+        # Apply attributes that are specific to a requested DR variable, as identified by its CMIP7 compound name.
+        # (The CMIP7 CMOR tables specify attributes that are specific to branded variables, which differs from a
+        # requested DR variable by not included frequency or region.)
+        
+        # Construct CMIP7 compound name of variable
+        var_info = d_table[cmortable]['variable_entry'][cmorvar]
+        realm = var_info['modeling_realm']
+        if cmorvar.count('_') != 1:
+            raise ValueError(f'Unexpected {project} branded variable name: {cmorvar}')
+        root_name, branding_suffix = cmorvar.split('_')
+        with open(user_f, 'r') as f:
+            dataset_info = json.load(f)
+        frequency = dataset_info['frequency']
+        region = dataset_info['region']
+        cmip7_compound_name = f'{realm}.{root_name}.{branding_suffix}.{frequency}.{region}'
+
+        print(f'Applying variable-specific attributes for {project} variable {cmip7_compound_name}')
+
+        # Apply cell measures
+        with open(os.path.join(cmortables_dir, f'{project}_cell_measures.json'), 'r') as f:
+            cell_measures = json.load(f)['cell_measures']
+        if cmip7_compound_name in cell_measures:
+            var_cell_measures = cell_measures[cmip7_compound_name]
+            cmor.set_variable_attribute(varid, 'cell_measures', 'c', var_cell_measures)
+
+        # Apply long_name override if there is one
+        with open(os.path.join(cmortables_dir, f'{project}_long_name_overrides.json'), 'r') as f:
+            overrides = json.load(f)['long_name_overrides']
+        if cmip7_compound_name in overrides:
+            var_long_name = overrides[cmip7_compound_name]
+            cmor.set_variable_attribute(varid, 'long_name', 'c', var_long_name)
+
+
     if write_ps:
         # Add surface pressure to output file (for model levels output)
 
@@ -3228,8 +3277,19 @@ def agcm_to_cmor(
         
         d_cmor_zfactor['ps'] = cmor.zfactor(**d)
 
-
-    cmor.write(varid, ad)
+    # write out the data
+    if frequency in [ 'fx', ]:
+        # for 'fx' fields (any others?) we don't need to loop over time
+        # and ntimes_passed=1 results in an error
+        cmor.write(varid, ad)
+    else:
+        # this copies ad -- blowing up peak memory
+        # cmor.write(varid, ad)
+        # rather, chunk along the time dimension, accessing ad directly in small slices
+        n_times = ad.shape[dims.index('time')]
+        for t in range(n_times):
+            ad_t = np.ascontiguousarray(ad[..., t:t+1])
+            cmor.write(varid, ad_t, ntimes_passed=1)
 
     if write_ps:
         cmor.write(d_cmor_zfactor['ps'], ps, store_with=varid)
@@ -3253,19 +3313,26 @@ def agcm_to_cmor(
     })
     return True
 
-def fetch_ps_varname_from_cmortable(cmortable, source_vtabdir, surf_pres_prefix):
+def fetch_ps_varname_from_cmortable(cmortable, source_vtabdir, surf_pres_prefix, cmorvar):
     """
         Search 'cmortable' for the surface pressure variable name and return 
     """
-    #TODO: some of the shorter period variables (sub-daily) have multiple 
-    #"ps_" variables. Have to think on which are needed and how to distinguish them!
     surf_pres_table = tu.get_vartab(source_vtabdir, cmortable)
 
-    pattern_to_match = r"^{}".format(surf_pres_prefix)
+    # We need to check the time branding on cmorvar to make sure it matches
+    # This is needed for 6hr tables, e.g., where there are two ps vars
+    var_short, branding = cmorvar.split('_')  #split on underscore to separate short name and branding
+    time_brand = branding.split('-')[0]  #time brand is the first entry in hyphenated brand
+
+    surf_pres_varname = False
+    pattern_to_match = r"^{}".format(surf_pres_prefix + time_brand)
     for key in surf_pres_table.keys():
         ps_match = re.match(pattern_to_match, key)
         if ps_match:
             surf_pres_varname = key
+
+    if not surf_pres_varname:
+        raise Exception(f'Could not file surface pressure variable with prefix {surf_pres_prefix + time_brand} in table {cmortable}')
 
     surf_pres_dims = surf_pres_table[surf_pres_varname]['dimensions']
     return surf_pres_varname, surf_pres_dims

@@ -1,13 +1,13 @@
 {
-  "chl_tavg-d0m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.chl.tavg-d0m-hxy-sea.day.GLB",
+  "chl_tavg-ols-hxy-sea": {
+    "CMIP7 Compound Name": "ocnBgchem.chl.tavg-ols-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.chlos",
     "long_name": "Surface Mass Concentration of Total Phytoplankton Expressed as Chlorophyll in Sea Water",
     "frequency": "day",
     "region": "glb",
     "standard_name": "mass_concentration_of_phytoplankton_expressed_as_chlorophyll_in_sea_water",
     "units": "kg m-3",
-    "dimensions": "longitude latitude time depth0m",
+    "dimensions": "longitude latitude time osurf",
     "cell_measures": "area: areacello",
     "CCCma TS var name": null,
     "CCCma diag file": null,
@@ -19,7 +19,7 @@
     "CCCma comment": ""
   },
   "chl_tavg-op20bar-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.chl.tavg-op20bar-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.chl.tavg-op20bar-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.chl200",
     "long_name": "Mass Concentration of Total Phytoplankton Expressed as Chlorophyll in Sea Water at 200 meters",
     "frequency": "day",
@@ -37,15 +37,15 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
-  "co3_tavg-d0m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.co3.tavg-d0m-hxy-sea.day.GLB",
+  "co3_tavg-ols-hxy-sea": {
+    "CMIP7 Compound Name": "ocnBgchem.co3.tavg-ols-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.co3os",
     "long_name": "Surface Carbonate Ion Concentration",
     "frequency": "day",
     "region": "glb",
     "standard_name": "mole_concentration_of_carbonate_expressed_as_carbon_in_sea_water",
     "units": "mol m-3",
-    "dimensions": "longitude latitude time depth0m",
+    "dimensions": "longitude latitude time osurf",
     "cell_measures": "area: areacello",
     "CCCma TS var name": "",
     "CCCma diag file": "",
@@ -57,7 +57,7 @@
     "CCCma comment": ""
   },
   "co3_tavg-op20bar-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.co3.tavg-op20bar-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.co3.tavg-op20bar-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.co3200",
     "long_name": "Carbonate Ion Concentration",
     "frequency": "day",
@@ -75,15 +75,15 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
-  "co3satarag_tavg-d0m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.co3satarag.tavg-d0m-hxy-sea.day.GLB",
+  "co3satarag_tavg-ols-hxy-sea": {
+    "CMIP7 Compound Name": "ocnBgchem.co3satarag.tavg-ols-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.co3sataragos",
     "long_name": "Surface Mole Concentration of Carbonate Ion in Equilibrium with Pure Aragonite in Sea Water",
     "frequency": "day",
     "region": "glb",
     "standard_name": "mole_concentration_of_carbonate_expressed_as_carbon_at_equilibrium_with_pure_aragonite_in_sea_water",
     "units": "mol m-3",
-    "dimensions": "longitude latitude time depth0m",
+    "dimensions": "longitude latitude time osurf",
     "cell_measures": "area: areacello",
     "CCCma TS var name": "",
     "CCCma diag file": "",
@@ -95,7 +95,7 @@
     "CCCma comment": ""
   },
   "co3satarag_tavg-op20bar-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.co3satarag.tavg-op20bar-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.co3satarag.tavg-op20bar-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.co3satarag200",
     "long_name": "Mole Concentration of Carbonate Ion in Equilibrium with Pure Aragonite in Sea Water",
     "frequency": "day",
@@ -114,7 +114,7 @@
     "CCCma comment": ""
   },
   "detoc_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.detoc.tavg-ol-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.detoc.tavg-ol-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.detoc",
     "long_name": "Detrital Organic Carbon Concentration",
     "frequency": "day",
@@ -133,7 +133,7 @@
     "CCCma comment": ""
   },
   "dissoc_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.dissoc.tavg-ol-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.dissoc.tavg-ol-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.dissoc",
     "long_name": "Dissolved Organic Carbon Concentration",
     "frequency": "day",
@@ -152,7 +152,7 @@
     "CCCma comment": ""
   },
   "expcob_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.expcob.tavg-u-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.expcob.tavg-u-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.expcob",
     "long_name": "Sinking Flux of Particulate Organic Carbon Reaching the Ocean Bottom",
     "frequency": "day",
@@ -171,7 +171,7 @@
     "CCCma comment": ""
   },
   "intpoc_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.intpoc.tavg-u-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.intpoc.tavg-u-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.intpoc",
     "long_name": "Particulate Organic Carbon Content",
     "frequency": "day",
@@ -190,7 +190,7 @@
     "CCCma comment": ""
   },
   "intpp_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.intpp.tavg-u-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.intpp.tavg-u-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.intpp",
     "long_name": "Primary Organic Carbon Production by All Types of Phytoplankton",
     "frequency": "day",
@@ -208,15 +208,15 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
-  "o2_tavg-d0m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.o2.tavg-d0m-hxy-sea.day.GLB",
+  "o2_tavg-ols-hxy-sea": {
+    "CMIP7 Compound Name": "ocnBgchem.o2.tavg-ols-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.o2os",
     "long_name": "Surface Dissolved Oxygen Concentration",
     "frequency": "day",
     "region": "glb",
     "standard_name": "mole_concentration_of_dissolved_molecular_oxygen_in_sea_water",
     "units": "mol m-3",
-    "dimensions": "longitude latitude time depth0m",
+    "dimensions": "longitude latitude time osurf",
     "cell_measures": "area: areacello",
     "CCCma TS var name": "",
     "CCCma diag file": "",
@@ -228,7 +228,7 @@
     "CCCma comment": ""
   },
   "o2_tavg-op20bar-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.o2.tavg-op20bar-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.o2.tavg-op20bar-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.o2200",
     "long_name": "Dissolved Oxygen Concentration at 200 meters",
     "frequency": "day",
@@ -247,7 +247,7 @@
     "CCCma comment": ""
   },
   "o2min_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.o2min.tavg-u-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.o2min.tavg-u-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.o2min",
     "long_name": "Oxygen Minimum Concentration",
     "frequency": "day",
@@ -265,15 +265,15 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
-  "ph_tavg-d0m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.ph.tavg-d0m-hxy-sea.day.GLB",
+  "ph_tavg-ols-hxy-sea": {
+    "CMIP7 Compound Name": "ocnBgchem.ph.tavg-ols-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.phos",
     "long_name": "Surface pH",
     "frequency": "day",
     "region": "glb",
     "standard_name": "sea_water_ph_reported_on_total_scale",
     "units": "1",
-    "dimensions": "longitude latitude time depth0m",
+    "dimensions": "longitude latitude time osurf",
     "cell_measures": "area: areacello",
     "CCCma TS var name": "",
     "CCCma diag file": "",
@@ -285,7 +285,7 @@
     "CCCma comment": ""
   },
   "ph_tavg-op20bar-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.ph.tavg-op20bar-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.ph.tavg-op20bar-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.ph200",
     "long_name": "pH",
     "frequency": "day",
@@ -303,15 +303,15 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
-  "phyc_tavg-d0m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.phyc.tavg-d0m-hxy-sea.day.GLB",
+  "phyc_tavg-ols-hxy-sea": {
+    "CMIP7 Compound Name": "ocnBgchem.phyc.tavg-ols-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.phycos",
     "long_name": "Sea Surface Phytoplankton Carbon Concentration",
     "frequency": "day",
     "region": "glb",
     "standard_name": "mole_concentration_of_phytoplankton_expressed_as_carbon_in_sea_water",
     "units": "mol m-3",
-    "dimensions": "longitude latitude time depth0m",
+    "dimensions": "longitude latitude time osurf",
     "cell_measures": "area: areacello",
     "CCCma TS var name": null,
     "CCCma diag file": null,
@@ -323,7 +323,7 @@
     "CCCma comment": ""
   },
   "phyc_tavg-op20bar-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.phyc.tavg-op20bar-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.phyc.tavg-op20bar-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.phyc200",
     "long_name": "Phytoplankton Carbon Concentration",
     "frequency": "day",
@@ -342,7 +342,7 @@
     "CCCma comment": ""
   },
   "phycalc_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.phycalc.tavg-ol-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.phycalc.tavg-ol-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.phycalc",
     "long_name": "Mole Concentration of Calcareous Phytoplankton Expressed as Carbon in Sea Water",
     "frequency": "day",
@@ -360,15 +360,15 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
-  "phydiat_tavg-d0m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.phydiat.tavg-d0m-hxy-sea.day.GLB",
+  "phydiat_tavg-ols-hxy-sea": {
+    "CMIP7 Compound Name": "ocnBgchem.phydiat.tavg-ols-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.phydiatos",
-    "long_name": "Surface concentration of diatoms",
+    "long_name": "Surface Mole Concentration of Diatoms Expressed as Carbon in Sea Water",
     "frequency": "day",
     "region": "glb",
     "standard_name": "mole_concentration_of_diatoms_expressed_as_carbon_in_sea_water",
     "units": "mol m-3",
-    "dimensions": "longitude latitude time depth0m",
+    "dimensions": "longitude latitude time osurf",
     "cell_measures": "area: areacello",
     "CCCma TS var name": "",
     "CCCma diag file": "",
@@ -379,15 +379,15 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
-  "phydiaz_tavg-d0m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.phydiaz.tavg-d0m-hxy-sea.day.GLB",
+  "phydiaz_tavg-ols-hxy-sea": {
+    "CMIP7 Compound Name": "ocnBgchem.phydiaz.tavg-ols-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.phydiazos",
-    "long_name": "Surface concentration of diazotrophs",
+    "long_name": "Surface Mole Concentration of Diazotrophs Expressed as Carbon in Sea Water",
     "frequency": "day",
     "region": "glb",
     "standard_name": "mole_concentration_of_diazotrophic_phytoplankton_expressed_as_carbon_in_sea_water",
     "units": "mol m-3",
-    "dimensions": "longitude latitude time depth0m",
+    "dimensions": "longitude latitude time osurf",
     "cell_measures": "area: areacello",
     "CCCma TS var name": "",
     "CCCma diag file": "",
@@ -398,15 +398,15 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
-  "phymisc_tavg-d0m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.phymisc.tavg-d0m-hxy-sea.day.GLB",
+  "phymisc_tavg-ols-hxy-sea": {
+    "CMIP7 Compound Name": "ocnBgchem.phymisc.tavg-ols-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.phymiscos",
-    "long_name": "Surface concentration of miscellaneous phytoplankton",
+    "long_name": "Surface Mole Concentration of Miscellaneous Phytoplankton Expressed as Carbon in Sea Water",
     "frequency": "day",
     "region": "glb",
     "standard_name": "mole_concentration_of_miscellaneous_phytoplankton_expressed_as_carbon_in_sea_water",
     "units": "mol m-3",
-    "dimensions": "longitude latitude time depth0m",
+    "dimensions": "longitude latitude time osurf",
     "cell_measures": "area: areacello",
     "CCCma TS var name": "",
     "CCCma diag file": "",
@@ -418,7 +418,7 @@
     "CCCma comment": ""
   },
   "phynano_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.phynano.tavg-u-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.phynano.tavg-u-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.phynano",
     "long_name": "Mole Concentration of Nanophytoplankton Expressed as Carbon in Sea Water",
     "frequency": "day",
@@ -437,9 +437,9 @@
     "CCCma comment": ""
   },
   "phypico_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.phypico.tavg-ol-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.phypico.tavg-ol-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.phypico",
-    "long_name": "Carbon concentration of picophytoplankton",
+    "long_name": "Mole Concentration of Picophytoplankton Expressed as Carbon in Sea Water",
     "frequency": "day",
     "region": "glb",
     "standard_name": "mole_concentration_of_picophytoplankton_expressed_as_carbon_in_sea_water",
@@ -456,7 +456,7 @@
     "CCCma comment": ""
   },
   "zmeso_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.zmeso.tavg-ol-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.zmeso.tavg-ol-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.zmeso",
     "long_name": "Mole Concentration of Mesozooplankton Expressed as Carbon in Sea Water",
     "frequency": "day",
@@ -475,9 +475,9 @@
     "CCCma comment": ""
   },
   "zmicro_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.zmicro.tavg-ol-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.zmicro.tavg-ol-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.zmicro",
-    "long_name": "Mole Concentration of microzooplankton Expressed as Carbon in Sea Water",
+    "long_name": "Mole Concentration of Microzooplankton Expressed as Carbon in Sea Water",
     "frequency": "day",
     "region": "glb",
     "standard_name": "mole_concentration_of_microzooplankton_expressed_as_carbon_in_sea_water",
@@ -494,7 +494,7 @@
     "CCCma comment": ""
   },
   "zooc_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.zooc.tavg-ol-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.zooc.tavg-ol-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.zooc",
     "long_name": "Zooplankton Carbon Concentration",
     "frequency": "day",
