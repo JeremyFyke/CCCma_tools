@@ -1,5 +1,5 @@
 # Where to run
-SEQ_DEFAULT_MACHINE=ppp6
+SEQ_DEFAULT_MACHINE=ppp8
 
 # Prefix to job/file names
 SEQ_JOBNAME_PREFIX=
