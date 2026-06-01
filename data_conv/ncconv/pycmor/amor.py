@@ -35,29 +35,10 @@ except :
 ###############################################################################
 
 
-USE_T63_CCCMA_PY_LATS = not True  # only for testing, to reproduce lat grids in previous netcdf files EXACTLY, remove later
+USE_T63_CCCMA_PY_LATS = False  # only for testing, to reproduce lat grids in previous netcdf files EXACTLY, remove later
 
 # Load module that reads CCCma binary format.
-CCC_METHOD = 'cccma_py'  # does not work in py3
-CCC_METHOD = 'ccc'
-if CCC_METHOD == 'cccma_py':
-    # Use the cccma_py module created by Bill Bird as part of cview. 
-    # This module was made available on ppp (science network) by simply copying 
-    # the binary from my (James's) laptop to ppp. Source code:
-    #   https://gitlab.science.gc.ca/rja001/cccma_py
-    LIB_DIR = os.environ['PYCMOR_DEPS']
-    assert isinstance(LIB_DIR, str)
-    assert os.path.isdir(LIB_DIR), 'Need to specify location of cccma_py module'
-    if LIB_DIR not in sys.path:
-        sys.path.append(LIB_DIR)
-    import cccma_py
-    # Ensure it was imported from the expected dir (sys.path is a long list)
-    assert os.path.split(cccma_py.__file__)[0] == LIB_DIR, \
-        'cccma_py module should be imported from {}'.format(LIB_DIR)
-elif CCC_METHOD == 'ccc':
-    import ccc
-else:
-    raise Exception('Unknown ccc reader: ' + CCC_METHOD)
+import ccc
 
 # Identify the names of requested model level grids in the data request.
 # These are how the data requests asks for data on AGCM model levels without
@@ -184,6 +165,32 @@ del model
 model = 'CanESM6-0-rc1-PAM'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
 del model
+
+model = 'CanESM6-0-HR050'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
+D_MODEL[model]['resolution'].update({
+    'delt'          : 1200.,  # AGCM timestep, units: seconds
+    'nlon'          : 720,   # no. of longitudes
+    'nlat'          : 360,    # no. of latitudes
+    'horizontal res'  : 'GEM_YYG050',
+})
+del model
+model = 'CanESM6-0-HR025'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
+D_MODEL[model]['resolution'].update({
+    'delt'          : 600.,  # AGCM timestep, units: seconds
+    'nlon'          : 1440,   # no. of longitudes
+    'nlat'          : 720,    # no. of latitudes
+    'horizontal res'  : 'GEM_YYG025',
+})
+del model
+
+
+# This is to produce CMORized files for purpose of testing CMIP7 ESGF publication process (Apr 2026)
+model = 'DUMMY-MODEL'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-1'])
+del model
+
 
 ###############################################################################
 # Stuff for error logging
@@ -670,6 +677,8 @@ def get_requested_levels(d_json):
     d_coord = d_json['axis_entry']
     d_levs_req = {}
     l_lev_type = sorted([gn for gn in d_coord if d_coord[gn]['axis'] in ['Z']])
+    ignore = ['osurf']
+    l_lev_type = [gn for gn in l_lev_type if gn not in ignore]
     # Entries of l_lev_type seem to correspond to the 'label' attribute of 
     # 'grids' items in the dreq
     for gn in l_lev_type:
@@ -970,7 +979,7 @@ def load_ccc(
     # 5000 of picontrol to appear as year 1 in the converted netcdf file.
     # Since we agreed (Jan 2019) NOT to do this for our CMIP6 output, 
     # relabel_model_years should be False for CMIP6 production.
-    relabel_model_years = not True
+    relabel_model_years = False
 
     # Options for displaying info about the data and its conversion.
     show_ccc_file_info = True
@@ -1075,47 +1084,6 @@ def load_ccc(
     filepath = os.path.join(dirpath, filename)
 
 
-    if CCC_METHOD == 'cccma_py':
-
-        ###########################################################################
-        # Copied from /usr/local/cview2015/cccma/filereader.py:
-
-        #09/20/2010 - This variable controls whether superlabels should always override the regular field name.
-        #          It is passed on to the binary file reader when the file is opened.
-        #          When disabled, the original heuristics (from the 2008 IDL ccidv) are used.
-        #          This MUST be left disabled in the CCCma_FileReader case for backward compatibility.
-        #          If there's a need to enable it, create a subclass (see CCCma_FileReaderSuperlabels below)
-        always_use_superlabels = False
-        
-        #10/30/2012 - The sort_vars property governs whether the set of records is sorted before
-        #             being exposed to the python interface. With this enabled, the set of
-        #             records with the same variable name is conglomerated and sorted by level and
-        #             timestep. This is generally desirable behavior, but we provide the option
-        #             to turn it off if the authors of individual files use the record order to
-        #             store out of band information.
-        sort_vars = True
-        ###########################################################################
-
-        assert cccma_py, 'Need to import cccma_py module to load CCCma-format binary files'
-        msg('Using cccma_py version: ' + cccma_py.__file__)
-
-        # For some variables we don't want sort_vars=True.
-        #
-        # * Note for future development * (19 Aug 2019)
-        # Possibly we could set sort_vars=False for all variables. This might be
-        # simpler. The initial reason to use sort_vars=True was that for ccc files
-        # with multiple variables it produced simpler output. However pycmor
-        # currently only handles cases of a single variable per ccc file (we
-        # always have one_field_per_input_file=True), so this doesn't matter.
-        # It would also mean we don't have to rearrange any mis-sorted levels (see
-        # comments below), simplifying the code. With sort_vars=False all the time,
-        # there'd be no need for logic here to identify variables for which
-        # sort_vars=True, so that all this logic could be at one place, below,
-        # where dimensions & grids are altered if needed (expand_dim & set_grid).
-
-    elif CCC_METHOD == 'ccc':
-        pass
-
     lb = []
     lb.append(      dimensions  == 'longitude latitude plev7c tau time' \
                 and optdeck     == 'cospmask_prestau_v2' )
@@ -1136,23 +1104,9 @@ def load_ccc(
     #lb.append(      dimensions  == '' \
     #            and optdeck     == '' )
 
-    if CCC_METHOD == 'cccma_py':
-        # Open ccc file ("ccc" = CCCma binary format)
-        msg('\n * Using cccma_py.open() to open ccc file * \n')
-        f = cccma_py.open(filepath, always_use_superlabels, sort_vars)
-        if f is None:
-            msg('Failed to open ccc time series file: ' + filepath, excep=True)
-        lv = f.getvarlist()
-        del f
-    elif CCC_METHOD == 'ccc':
-        msg('\n * Using ccc.read() to open ccc file * \n')
-        lr = ccc.read(filepath)
-        lv = ccc.variables(lr)
-        del lr
-        lv = [ccc.cccvar(v) for v in lv]
 
-    else:
-        raise Exception('Unknown method for reading ccc binary files: ' + CCC_METHOD)
+    msg('\n * Using ccc.read() to open ccc file * \n')
+    lv = ccc.load(filepath)
     msg('Opened file: ' + filepath + '  (' + file_size_str(filepath) + ')')
     
     ###########################################################################
@@ -1237,29 +1191,37 @@ def load_ccc(
     # specified here by ref_date_str, it automatically converts the monotonic
     # time grid values into a date range and uses that in the time string
     # appearing in the netcdf file name.
-    get_ref_date_from_static_table = True
-    if get_ref_date_from_static_table:
-        # get ref date from static table (the user_f file)
-        ref_date = str(d_user_f['#time_axis_origin'])
-        # ref_date should be a string of the form 'days since 1850-01-01 0:0:0.0'.
-        # parse this string to make dict d_ref giving the date
-        s0 = 'days since '
-        assert ref_date.startswith(s0)
-        ymd, hms = ref_date.strip(s0).split()
+
+    # get ref date from user table (the user_f file)
+    ref_date = str(d_user_f['#time_axis_origin'])
+    # parse this string to make dict d_ref giving the date
+    s0 = 'days since '
+    if not ref_date.startswith(s0):
+        raise ValueError(f'Invalid reference date from user table: {ref_date}')
+    # remember original ref_date so that we can validate the parsing
+    ref_date0 = ref_date
+
+    ref_date = ref_date.strip(s0).strip()
+    if ' ' in ref_date:
+        # Assume format as "1850-01-01 0:0:0.0"
+        ref_date_format = '%.4i-%.2i-%.2i %i:%i:%.1f'
+        date_order = list(mt.date_order)
+        ymd, hms = ref_date.split()
         ymd = ymd.split('-')
         ymd = [int(s) for s in ymd]
         hms = hms.split(':')
         hms = [int(s) for s in hms[:2]] + [float(s) for s in hms[2:]]
-        l = ['year', 'month', 'day', 'hour', 'minute', 'second']
-        assert l == mt.date_order
         ymdhms = ymd + hms
-        d_ref = {s : ymdhms[m] for m,s in enumerate(l)}
-        ref_date0 = ref_date
+        d_ref = {s : ymdhms[m] for m,s in enumerate(date_order)}
+        del ymdhms, ymd, hms
     else:
-        # 13 Feb 2019: it was decided the ref date will be specific in the
-        # static table. So don't allow it to be specified here.
-        raise Exception('Must get time axis origin from static table')
-        #d_ref = {'year' : 1850, 'month' : 1, 'day' : 1}
+        # Assume format as "1850-01-01"
+        ref_date_format = '%.4i-%.2i-%.2i'
+        date_order = list(mt.date_order[:3])
+        ymd = ref_date.split('-')
+        ymd = [int(s) for s in ymd]
+        d_ref = {s : ymd[m] for m,s in enumerate(date_order)}
+        del ymd
         
     # Make string indicating the reference date.
     # E.g. 'days since 1850-01-01 12:0:0.0'.
@@ -1270,15 +1232,14 @@ def load_ccc(
     #time_output = 'seconds'
     time_output = 'days'
     mt.date_check(d_ref)
-    ref_date = str('%.4i-%.2i-%.2i %i:%i:%.1f' % \
-        tuple([d_ref[s] for s in mt.date_order]))
+    ref_date = str(ref_date_format % tuple([d_ref[s] for s in date_order]))
     ref_date_str = time_output + ' since ' + ref_date
     
-    if get_ref_date_from_static_table:
-        # ensure that ref date in static table was decoded correctly by making
-        # sure we get the same string back
-        assert ref_date_str == ref_date0, 'ref date string mismatch: ' \
-            + ref_date_str + ', ' + ref_date0
+    # ensure that ref date in user table was decoded correctly by making
+    # sure we get the same string back
+    assert ref_date_str == ref_date0, 'ref date string mismatch: ' \
+        + ref_date_str + ', ' + ref_date0
+    del ref_date0
 
     msg( 'Using reference date: ' + ref_date )
     
@@ -1663,47 +1624,6 @@ def load_ccc(
                 # but Jason and Mike modified things so that this is no
                 # longer true. It can't be relied on.
                 raise Exception('Invalid method for determining sampled vs. accumulated')
-                ###########################################################
-                
-                # Assume that a sampled field will be available at hours
-                # starting with 00Z (midnight). If the first time is not
-                # 00Z but instead is the sampling period, e.g. 03Z (3 AM)
-                # then assume the field is accumulated. This is because
-                # accumulated fields are output with the timestep
-                # indicating the end of the accumulation period.
-                # For example: if the sampling period is 3 hours, then
-                # sampled output should be available at these times of day:
-                #   00, 03, 06, 09, 12, 15, 18, 21
-                # whereas accumulated output should be available at these
-                # times of day:
-                #   03, 06, 09, 12, 15, 18, 21, 24
-                # As long as the file contains at least one full day, and
-                # starts at the beginning of that day (this is normally
-                # the case) then we can look at the first timestep in the
-                # file and see whether it's at 0Z or not.
-                assert tdms1 - tdms0 >= 1, 'Input ccc file must contain at least one whole day'
-                assert np.mod(spd, delt) == 0, 'Model timestep ({} s) must divide evenly into a day ({} s)'\
-                    .format(delt, spd)
-                # tv[0] = first timestep in the ccc input file
-                # tspd = number of timesteps per model day
-                accumulated = np.mod(tv[0], tspd) != 0
-                
-                # The above determines if the variable in the ccc input
-                # file is accumulated.
-                # Next question: should it be accumulated? Check what is
-                # requested by looking at the info from the json table.
-                if 'time: point' in cell_methods:
-                    # Variable should be sampled
-                    assert not accumulated, 'Variable {} (table: {}) should be sampled, not accumulated'\
-                        .format(cmorvar, cmortable)
-                elif 'time: mean' in cell_methods:
-                    # Variable should be accumulated
-                    assert accumulated, 'Variable {} (table: {}) should be accumulated, not sampled'\
-                        .format(cmorvar, cmortable)
-                else:
-                    # Ambiguous. Need to decide what to do.
-                    raise Exception('Unknown case: cell_methods={}'.format(cell_methods))
-       
             elif how_determine_accumulated == 'data request':
                 # Just assume that the variable in the ccc file is correct.
                 if 'time: point' in cell_methods:
@@ -2469,7 +2389,6 @@ def agcm_to_cmor(
 
     #print(dimensions, optdeck)
 
-
     if expand_dim is not None:
         for dn in expand_dim:
             new_dims = expand_dim[dn]
@@ -3171,7 +3090,7 @@ def agcm_to_cmor(
             ,   'coord_vals'        : g
             ,   'cell_bounds'       : b
             }
-            
+
             d_cmor_axis[dn] = cmor.axis(**d)
             axis_ids += [ d_cmor_axis[dn] ]
          
@@ -3251,6 +3170,40 @@ def agcm_to_cmor(
     #   altered by CMOR: Converted type from \'d\' to \'f\'." ;
     # Since CanESM5 is 32-bit anyways, might as well set the precision here.
     # Not sure how to set it to 64-bit (if that were ever needed).
+
+    if project in ['CMIP7']:
+        # Apply attributes that are specific to a requested DR variable, as identified by its CMIP7 compound name.
+        # (The CMIP7 CMOR tables specify attributes that are specific to branded variables, which differs from a
+        # requested DR variable by not included frequency or region.)
+        
+        # Construct CMIP7 compound name of variable
+        var_info = d_table[cmortable]['variable_entry'][cmorvar]
+        realm = var_info['modeling_realm']
+        if cmorvar.count('_') != 1:
+            raise ValueError(f'Unexpected {project} branded variable name: {cmorvar}')
+        root_name, branding_suffix = cmorvar.split('_')
+        with open(user_f, 'r') as f:
+            dataset_info = json.load(f)
+        frequency = dataset_info['frequency']
+        region = dataset_info['region']
+        cmip7_compound_name = f'{realm}.{root_name}.{branding_suffix}.{frequency}.{region}'
+
+        print(f'Applying variable-specific attributes for {project} variable {cmip7_compound_name}')
+
+        # Apply cell measures
+        with open(os.path.join(cmortables_dir, f'{project}_cell_measures.json'), 'r') as f:
+            cell_measures = json.load(f)['cell_measures']
+        if cmip7_compound_name in cell_measures:
+            var_cell_measures = cell_measures[cmip7_compound_name]
+            cmor.set_variable_attribute(varid, 'cell_measures', 'c', var_cell_measures)
+
+        # Apply long_name override if there is one
+        with open(os.path.join(cmortables_dir, f'{project}_long_name_overrides.json'), 'r') as f:
+            overrides = json.load(f)['long_name_overrides']
+        if cmip7_compound_name in overrides:
+            var_long_name = overrides[cmip7_compound_name]
+            cmor.set_variable_attribute(varid, 'long_name', 'c', var_long_name)
+
 
     if write_ps:
         # Add surface pressure to output file (for model levels output)

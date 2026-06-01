@@ -30,6 +30,8 @@ parser.add_argument("-d", "--diagnostics", type=str, default='CanDIAG',
                         help="Diagnostics pipeline that produced the time series input files used by pycmor")
 parser.add_argument("-m", "--nemo_mesh_file", type=str,
                         help="NEMO mesh mask file - defaults to sc_{runid}_{chunk}_mesh_mask.nc")
+parser.add_argument(      "--nemo_cfg_file", type=str,
+                        help="NEMO domain configuration file - defaults to sc_{runid}_{chunk}_domain_cfg.nc")
 
 # The following arguments give project-specific information about the data that is being CMORized.
 # Three flavours of this information are required:
@@ -152,7 +154,8 @@ for cccmatable in cccmatables_list:
             region=region, 
             model_hash=model_hash,
             nemo_mesh_mask_file=args.nemo_mesh_file,
-            use_cmorvar_logfile=args.use_cmorvar_logs, 
+            nemo_cfg_file=args.nemo_cfg_file,
+            use_cmorvar_logfile=args.use_cmorvar_logs,
             check_deltas=args.check_deltas,
             test_compliance=args.test_compliance,
             production=args.prod,

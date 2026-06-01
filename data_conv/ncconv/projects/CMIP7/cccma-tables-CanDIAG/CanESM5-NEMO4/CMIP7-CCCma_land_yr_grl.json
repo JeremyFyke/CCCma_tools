@@ -1,6 +1,6 @@
 {
   "orog_tavg-u-hxy-is": {
-    "CMIP7 Compound Name": "land.orog.tavg-u-hxy-is.yr.GRL",
+    "CMIP7 Compound Name": "land.orog.tavg-u-hxy-is.yr.grl",
     "CMIP6 Compound Name": "IyrGre.orog",
     "long_name": "Surface Altitude",
     "frequency": "yr",
@@ -19,7 +19,7 @@
     "CCCma comment": ""
   },
   "sftgif_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "land.sftgif.tavg-u-hxy-u.yr.GRL",
+    "CMIP7 Compound Name": "land.sftgif.tavg-u-hxy-u.yr.grl",
     "CMIP6 Compound Name": "IyrGre.sftgif",
     "long_name": "Land Ice Area Percentage",
     "frequency": "yr",

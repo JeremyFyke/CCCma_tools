@@ -1,6 +1,6 @@
 {
   "bldep_tpt-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.bldep.tpt-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.bldep.tpt-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "3hrPt.bldep",
     "long_name": "Boundary Layer Depth",
     "frequency": "3hr",
@@ -19,7 +19,7 @@
     "CCCma comment": ""
   },
   "clic_tpt-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.clic.tpt-al-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.clic.tpt-al-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "CF3hr.clic",
     "long_name": "Mass Fraction of Convective Cloud Ice",
     "frequency": "3hr",
@@ -38,7 +38,7 @@
     "CCCma comment": ""
   },
   "clis_tpt-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.clis.tpt-al-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.clis.tpt-al-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "CF3hr.clis",
     "long_name": "Mass Fraction of Stratiform Cloud Ice",
     "frequency": "3hr",
@@ -57,7 +57,7 @@
     "CCCma comment": ""
   },
   "clivi_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.clivi.tavg-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.clivi.tavg-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "E3hr.clivi",
     "long_name": "Ice Water Path",
     "frequency": "3hr",
@@ -76,7 +76,7 @@
     "CCCma comment": ""
   },
   "clivi_tpt-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.clivi.tpt-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.clivi.tpt-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "CF3hr.clivi",
     "long_name": "Ice Water Path",
     "frequency": "3hr",
@@ -95,7 +95,7 @@
     "CCCma comment": ""
   },
   "clt_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.clt.tavg-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.clt.tavg-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "3hr.clt",
     "long_name": "Total Cloud Cover Percentage",
     "frequency": "3hr",
@@ -114,7 +114,7 @@
     "CCCma comment": "accumulated"
   },
   "clt_tpt-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.clt.tpt-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.clt.tpt-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "CF3hr.clt",
     "long_name": "Total Cloud Cover Percentage",
     "frequency": "3hr",
@@ -133,7 +133,7 @@
     "CCCma comment": ""
   },
   "cltcalipso_tpt-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.cltcalipso.tpt-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.cltcalipso.tpt-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "E3hrPt.cltcalipso",
     "long_name": "CALIPSO Total Cloud Cover Percentage",
     "frequency": "3hr",
@@ -152,7 +152,7 @@
     "CCCma comment": ""
   },
   "clwc_tpt-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.clwc.tpt-al-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.clwc.tpt-al-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "CF3hr.clwc",
     "long_name": "Mass Fraction of Convective Cloud Liquid Water",
     "frequency": "3hr",
@@ -171,7 +171,7 @@
     "CCCma comment": ""
   },
   "clws_tpt-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.clws.tpt-al-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.clws.tpt-al-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "CF3hr.clws",
     "long_name": "Mass Fraction of Stratiform Cloud Liquid Water",
     "frequency": "3hr",
@@ -190,7 +190,7 @@
     "CCCma comment": ""
   },
   "clwvi_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.clwvi.tavg-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.clwvi.tavg-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "E3hr.clwvi",
     "long_name": "Condensed Water Path",
     "frequency": "3hr",
@@ -209,7 +209,7 @@
     "CCCma comment": ""
   },
   "clwvi_tpt-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.clwvi.tpt-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.clwvi.tpt-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "CF3hr.clwvi",
     "long_name": "Condensed Water Path",
     "frequency": "3hr",
@@ -228,7 +228,7 @@
     "CCCma comment": ""
   },
   "dtauc_tpt-al-hxy-ccl": {
-    "CMIP7 Compound Name": "atmos.dtauc.tpt-al-hxy-ccl.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.dtauc.tpt-al-hxy-ccl.3hr.glb",
     "CMIP6 Compound Name": "CF3hr.dtauc",
     "long_name": "Convective Cloud Optical Depth",
     "frequency": "3hr",
@@ -247,7 +247,7 @@
     "CCCma comment": ""
   },
   "dtaus_tpt-al-hxy-scl": {
-    "CMIP7 Compound Name": "atmos.dtaus.tpt-al-hxy-scl.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.dtaus.tpt-al-hxy-scl.3hr.glb",
     "CMIP6 Compound Name": "CF3hr.dtaus",
     "long_name": "Stratiform Cloud Optical Depth",
     "frequency": "3hr",
@@ -266,7 +266,7 @@
     "CCCma comment": ""
   },
   "hfls_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.hfls.tavg-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.hfls.tavg-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "3hr.hfls",
     "long_name": "Surface Upward Latent Heat Flux",
     "frequency": "3hr",
@@ -285,7 +285,7 @@
     "CCCma comment": "accumulated"
   },
   "hfss_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.hfss.tavg-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.hfss.tavg-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "3hr.hfss",
     "long_name": "Surface Upward Sensible Heat Flux",
     "frequency": "3hr",
@@ -304,7 +304,7 @@
     "CCCma comment": "accumulated"
   },
   "hurs_tpt-h2m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.hurs.tpt-h2m-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.hurs.tpt-h2m-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "CF3hr.hurs",
     "long_name": "Near-Surface Relative Humidity",
     "frequency": "3hr",
@@ -323,7 +323,7 @@
     "CCCma comment": ""
   },
   "hus_tpt-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.hus.tpt-al-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.hus.tpt-al-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "E3hrPt.hus",
     "long_name": "Specific Humidity",
     "frequency": "3hr",
@@ -342,7 +342,7 @@
     "CCCma comment": ""
   },
   "hus_tpt-p6-hxy-air": {
-    "CMIP7 Compound Name": "atmos.hus.tpt-p6-hxy-air.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.hus.tpt-p6-hxy-air.3hr.glb",
     "CMIP6 Compound Name": "E3hrPt.hus6",
     "long_name": "Specific humidity",
     "frequency": "3hr",
@@ -361,7 +361,7 @@
     "CCCma comment": ""
   },
   "huss_tpt-h2m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.huss.tpt-h2m-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.huss.tpt-h2m-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "3hr.huss",
     "long_name": "Near-Surface Specific Humidity",
     "frequency": "3hr",
@@ -380,7 +380,7 @@
     "CCCma comment": ""
   },
   "pfull_tpt-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.pfull.tpt-al-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.pfull.tpt-al-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "CF3hr.pfull",
     "long_name": "Pressure at Model Full-Levels",
     "frequency": "3hr",
@@ -399,7 +399,7 @@
     "CCCma comment": ""
   },
   "pr_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.pr.tavg-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.pr.tavg-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "3hr.pr",
     "long_name": "Precipitation",
     "frequency": "3hr",
@@ -418,7 +418,7 @@
     "CCCma comment": "accumulated"
   },
   "pr_tpt-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.pr.tpt-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.pr.tpt-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "CF3hr.pr",
     "long_name": "Precipitation",
     "frequency": "3hr",
@@ -437,7 +437,7 @@
     "CCCma comment": ""
   },
   "prsn_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.prsn.tavg-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.prsn.tavg-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "3hr.prsn",
     "long_name": "Snowfall Flux",
     "frequency": "3hr",
@@ -456,7 +456,7 @@
     "CCCma comment": "accumulated"
   },
   "prw_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.prw.tavg-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.prw.tavg-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "E3hr.prw",
     "long_name": "Water Vapor Path",
     "frequency": "3hr",
@@ -475,7 +475,7 @@
     "CCCma comment": ""
   },
   "prw_tpt-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.prw.tpt-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.prw.tpt-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "CF3hr.prw",
     "long_name": "Water Vapor Path",
     "frequency": "3hr",
@@ -494,7 +494,7 @@
     "CCCma comment": ""
   },
   "ps_tpt-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.ps.tpt-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.ps.tpt-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "3hr.ps",
     "long_name": "Surface Air Pressure",
     "frequency": "3hr",
@@ -513,7 +513,7 @@
     "CCCma comment": "Sampled"
   },
   "reffclic_tpt-al-hxy-ccl": {
-    "CMIP7 Compound Name": "atmos.reffclic.tpt-al-hxy-ccl.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.reffclic.tpt-al-hxy-ccl.3hr.glb",
     "CMIP6 Compound Name": "CF3hr.reffclic",
     "long_name": "Hydrometeor Effective Radius of Convective Cloud Ice",
     "frequency": "3hr",
@@ -532,7 +532,7 @@
     "CCCma comment": ""
   },
   "reffclis_tpt-al-hxy-scl": {
-    "CMIP7 Compound Name": "atmos.reffclis.tpt-al-hxy-scl.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.reffclis.tpt-al-hxy-scl.3hr.glb",
     "CMIP6 Compound Name": "CF3hr.reffclis",
     "long_name": "Hydrometeor Effective Radius of Stratiform Cloud Ice",
     "frequency": "3hr",
@@ -551,7 +551,7 @@
     "CCCma comment": ""
   },
   "reffclwc_tpt-al-hxy-ccl": {
-    "CMIP7 Compound Name": "atmos.reffclwc.tpt-al-hxy-ccl.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.reffclwc.tpt-al-hxy-ccl.3hr.glb",
     "CMIP6 Compound Name": "CF3hr.reffclwc",
     "long_name": "Convective Cloud Liquid Droplet Effective Radius",
     "frequency": "3hr",
@@ -570,7 +570,7 @@
     "CCCma comment": ""
   },
   "reffclws_tpt-al-hxy-scl": {
-    "CMIP7 Compound Name": "atmos.reffclws.tpt-al-hxy-scl.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.reffclws.tpt-al-hxy-scl.3hr.glb",
     "CMIP6 Compound Name": "CF3hr.reffclws",
     "long_name": "Stratiform Cloud Liquid Droplet Effective Radius",
     "frequency": "3hr",
@@ -589,7 +589,7 @@
     "CCCma comment": ""
   },
   "rlds_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rlds.tavg-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.rlds.tavg-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "3hr.rlds",
     "long_name": "Surface Downwelling Longwave Radiation",
     "frequency": "3hr",
@@ -608,7 +608,7 @@
     "CCCma comment": "accumulated"
   },
   "rlds_tpt-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rlds.tpt-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.rlds.tpt-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "CF3hr.rlds",
     "long_name": "Surface Downwelling Longwave Radiation",
     "frequency": "3hr",
@@ -627,7 +627,7 @@
     "CCCma comment": ""
   },
   "rldscs_tpt-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rldscs.tpt-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.rldscs.tpt-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "CF3hr.rldscs",
     "long_name": "Surface Downwelling Clear-Sky Longwave Radiation",
     "frequency": "3hr",
@@ -646,7 +646,7 @@
     "CCCma comment": ""
   },
   "rlus_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rlus.tavg-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.rlus.tavg-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "3hr.rlus",
     "long_name": "Surface Upwelling Longwave Radiation",
     "frequency": "3hr",
@@ -665,7 +665,7 @@
     "CCCma comment": "accumulated"
   },
   "rlut_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rlut.tavg-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.rlut.tavg-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "E3hr.rlut",
     "long_name": "TOA Outgoing Longwave Radiation",
     "frequency": "3hr",
@@ -684,7 +684,7 @@
     "CCCma comment": ""
   },
   "rlut_tpt-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rlut.tpt-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.rlut.tpt-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "CF3hr.rlut",
     "long_name": "TOA Outgoing Longwave Radiation",
     "frequency": "3hr",
@@ -703,7 +703,7 @@
     "CCCma comment": ""
   },
   "rlutcs_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rlutcs.tavg-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.rlutcs.tavg-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "E3hr.rlutcs",
     "long_name": "TOA Outgoing Clear-Sky Longwave Radiation",
     "frequency": "3hr",
@@ -722,7 +722,7 @@
     "CCCma comment": ""
   },
   "rlutcs_tpt-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rlutcs.tpt-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.rlutcs.tpt-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "CF3hr.rlutcs",
     "long_name": "TOA Outgoing Clear-Sky Longwave Radiation",
     "frequency": "3hr",
@@ -741,7 +741,7 @@
     "CCCma comment": ""
   },
   "rsds_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsds.tavg-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.rsds.tavg-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "3hr.rsds",
     "long_name": "Surface Downwelling Shortwave Radiation",
     "frequency": "3hr",
@@ -760,7 +760,7 @@
     "CCCma comment": "accumulated"
   },
   "rsds_tpt-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsds.tpt-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.rsds.tpt-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "CF3hr.rsds",
     "long_name": "Surface Downwelling Shortwave Radiation",
     "frequency": "3hr",
@@ -779,7 +779,7 @@
     "CCCma comment": ""
   },
   "rsdscs_tpt-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsdscs.tpt-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.rsdscs.tpt-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "CF3hr.rsdscs",
     "long_name": "Surface Downwelling Clear-Sky Shortwave Radiation",
     "frequency": "3hr",
@@ -798,7 +798,7 @@
     "CCCma comment": ""
   },
   "rsus_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsus.tavg-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.rsus.tavg-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "3hr.rsus",
     "long_name": "Surface Upwelling Shortwave Radiation",
     "frequency": "3hr",
@@ -817,7 +817,7 @@
     "CCCma comment": "accumulated"
   },
   "rsut_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsut.tavg-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.rsut.tavg-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "E3hr.rsut",
     "long_name": "TOA Outgoing Shortwave Radiation",
     "frequency": "3hr",
@@ -836,7 +836,7 @@
     "CCCma comment": ""
   },
   "rsut_tpt-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsut.tpt-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.rsut.tpt-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "CF3hr.rsut",
     "long_name": "TOA Outgoing Shortwave Radiation",
     "frequency": "3hr",
@@ -855,7 +855,7 @@
     "CCCma comment": ""
   },
   "rsutcs_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsutcs.tavg-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.rsutcs.tavg-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "E3hr.rsutcs",
     "long_name": "TOA Outgoing Clear-Sky Shortwave Radiation",
     "frequency": "3hr",
@@ -874,7 +874,7 @@
     "CCCma comment": ""
   },
   "rsutcs_tpt-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsutcs.tpt-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.rsutcs.tpt-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "CF3hr.rsutcs",
     "long_name": "TOA Outgoing Clear-Sky Shortwave Radiation",
     "frequency": "3hr",
@@ -893,7 +893,7 @@
     "CCCma comment": ""
   },
   "sfcWind_tavg-h10m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.sfcWind.tavg-h10m-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.sfcWind.tavg-h10m-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "E3hr.sfcWind",
     "long_name": "Near-Surface Wind Speed",
     "frequency": "3hr",
@@ -912,7 +912,7 @@
     "CCCma comment": ""
   },
   "ta_tpt-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.ta.tpt-al-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.ta.tpt-al-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "CF3hr.ta",
     "long_name": "Air Temperature",
     "frequency": "3hr",
@@ -931,7 +931,7 @@
     "CCCma comment": ""
   },
   "ta_tpt-p6-hxy-air": {
-    "CMIP7 Compound Name": "atmos.ta.tpt-p6-hxy-air.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.ta.tpt-p6-hxy-air.3hr.glb",
     "CMIP6 Compound Name": "E3hrPt.ta6",
     "long_name": "Air temperature",
     "frequency": "3hr",
@@ -950,7 +950,7 @@
     "CCCma comment": ""
   },
   "tas_tpt-h2m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tas.tpt-h2m-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.tas.tpt-h2m-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "3hr.tas",
     "long_name": "Near-Surface Air Temperature",
     "frequency": "3hr",
@@ -969,7 +969,7 @@
     "CCCma comment": "sampled"
   },
   "ts_tpt-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.ts.tpt-u-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.ts.tpt-u-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "CF3hr.ts",
     "long_name": "Surface Temperature",
     "frequency": "3hr",
@@ -988,7 +988,7 @@
     "CCCma comment": ""
   },
   "ua_tavg-h100m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.ua.tavg-h100m-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.ua.tavg-h100m-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "3hr.ua100m",
     "long_name": "3-hourly u-wind at 100m",
     "frequency": "3hr",
@@ -1007,7 +1007,7 @@
     "CCCma comment": ""
   },
   "ua_tpt-p6-hxy-air": {
-    "CMIP7 Compound Name": "atmos.ua.tpt-p6-hxy-air.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.ua.tpt-p6-hxy-air.3hr.glb",
     "CMIP6 Compound Name": "E3hrPt.ua6",
     "long_name": "Eastward wind",
     "frequency": "3hr",
@@ -1026,7 +1026,7 @@
     "CCCma comment": ""
   },
   "uas_tpt-h10m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.uas.tpt-h10m-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.uas.tpt-h10m-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "3hrPt.uas",
     "long_name": "Eastward Near-Surface Wind",
     "frequency": "3hr",
@@ -1045,7 +1045,7 @@
     "CCCma comment": "sampled"
   },
   "va_tavg-h100m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.va.tavg-h100m-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.va.tavg-h100m-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "3hr.va100m",
     "long_name": "3-hourly v-wind at 100m",
     "frequency": "3hr",
@@ -1064,7 +1064,7 @@
     "CCCma comment": ""
   },
   "va_tpt-p6-hxy-air": {
-    "CMIP7 Compound Name": "atmos.va.tpt-p6-hxy-air.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.va.tpt-p6-hxy-air.3hr.glb",
     "CMIP6 Compound Name": "E3hrPt.va6",
     "long_name": "Northward Wind",
     "frequency": "3hr",
@@ -1083,7 +1083,7 @@
     "CCCma comment": ""
   },
   "vas_tpt-h10m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.vas.tpt-h10m-hxy-u.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.vas.tpt-h10m-hxy-u.3hr.glb",
     "CMIP6 Compound Name": "3hrPt.vas",
     "long_name": "Northward Near-Surface Wind",
     "frequency": "3hr",
@@ -1102,7 +1102,7 @@
     "CCCma comment": "sampled"
   },
   "wap_tpt-p6-hxy-air": {
-    "CMIP7 Compound Name": "atmos.wap.tpt-p6-hxy-air.3hr.GLB",
+    "CMIP7 Compound Name": "atmos.wap.tpt-p6-hxy-air.3hr.glb",
     "CMIP6 Compound Name": "E3hrPt.wap6",
     "long_name": "Omega (=dp/dt)",
     "frequency": "3hr",

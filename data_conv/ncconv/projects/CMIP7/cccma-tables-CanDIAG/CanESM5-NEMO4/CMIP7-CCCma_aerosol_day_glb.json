@@ -1,6 +1,6 @@
 {
   "ccldncl_tavg-u-hxy-ccl": {
-    "CMIP7 Compound Name": "aerosol.ccldncl.tavg-u-hxy-ccl.day.GLB",
+    "CMIP7 Compound Name": "aerosol.ccldncl.tavg-u-hxy-ccl.day.glb",
     "CMIP6 Compound Name": "Eday.ccldncl",
     "long_name": "Cloud Droplet Number Concentration of Convective Cloud Tops",
     "frequency": "day",
@@ -19,9 +19,9 @@
     "CCCma comment": "Needs xtrals cpp defined for output"
   },
   "co_tavg-h2m-hxy-u": {
-    "CMIP7 Compound Name": "aerosol.co.tavg-h2m-hxy-u.day.GLB",
+    "CMIP7 Compound Name": "aerosol.co.tavg-h2m-hxy-u.day.glb",
     "CMIP6 Compound Name": "AERday.co",
-    "long_name": "Daily mean surface CO",
+    "long_name": "Daily mean near-surface CO",
     "frequency": "day",
     "region": "glb",
     "standard_name": "mole_fraction_of_carbon_monoxide_in_air",
@@ -38,7 +38,7 @@
     "CCCma comment": ""
   },
   "cod_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "aerosol.cod.tavg-u-hxy-u.day.GLB",
+    "CMIP7 Compound Name": "aerosol.cod.tavg-u-hxy-u.day.glb",
     "CMIP6 Compound Name": "AERday.cod",
     "long_name": "Cloud Optical Depth",
     "frequency": "day",
@@ -57,9 +57,9 @@
     "CCCma comment": ""
   },
   "mmraerh2o_tavg-h2m-hxy-u": {
-    "CMIP7 Compound Name": "aerosol.mmraerh2o.tavg-h2m-hxy-u.day.GLB",
+    "CMIP7 Compound Name": "aerosol.mmraerh2o.tavg-h2m-hxy-u.day.glb",
     "CMIP6 Compound Name": "AERday.mmraerh2o",
-    "long_name": "Daily mean surface Aerosol water mass mixing ratio in lowest model layer",
+    "long_name": "Daily mean near-surface Aerosol water mass mixing ratio",
     "frequency": "day",
     "region": "glb",
     "standard_name": "mass_fraction_of_water_in_ambient_aerosol_particles_in_air",
@@ -76,9 +76,9 @@
     "CCCma comment": ""
   },
   "mmrbc_tavg-h2m-hxy-u": {
-    "CMIP7 Compound Name": "aerosol.mmrbc.tavg-h2m-hxy-u.day.GLB",
+    "CMIP7 Compound Name": "aerosol.mmrbc.tavg-h2m-hxy-u.day.glb",
     "CMIP6 Compound Name": "AERday.mmrbc",
-    "long_name": "Daily mean surface BC",
+    "long_name": "Daily mean near-surface BC",
     "frequency": "day",
     "region": "glb",
     "standard_name": "mass_fraction_of_elemental_carbon_dry_aerosol_particles_in_air",
@@ -95,9 +95,9 @@
     "CCCma comment": ""
   },
   "mmrdust_tavg-h2m-hxy-u": {
-    "CMIP7 Compound Name": "aerosol.mmrdust.tavg-h2m-hxy-u.day.GLB",
+    "CMIP7 Compound Name": "aerosol.mmrdust.tavg-h2m-hxy-u.day.glb",
     "CMIP6 Compound Name": "AERday.mmrdust",
-    "long_name": "Daily mean surface dust aerosol",
+    "long_name": "Daily mean near-surface dust aerosol",
     "frequency": "day",
     "region": "glb",
     "standard_name": "mass_fraction_of_dust_dry_aerosol_particles_in_air",
@@ -114,9 +114,9 @@
     "CCCma comment": ""
   },
   "mmrnh4_tavg-h2m-hxy-u": {
-    "CMIP7 Compound Name": "aerosol.mmrnh4.tavg-h2m-hxy-u.day.GLB",
+    "CMIP7 Compound Name": "aerosol.mmrnh4.tavg-h2m-hxy-u.day.glb",
     "CMIP6 Compound Name": "AERday.mmrnh4",
-    "long_name": "Daily mean surface NH4",
+    "long_name": "Daily mean near-surface NH4",
     "frequency": "day",
     "region": "glb",
     "standard_name": "mass_fraction_of_ammonium_dry_aerosol_particles_in_air",
@@ -133,9 +133,9 @@
     "CCCma comment": ""
   },
   "mmrno3_tavg-h2m-hxy-u": {
-    "CMIP7 Compound Name": "aerosol.mmrno3.tavg-h2m-hxy-u.day.GLB",
+    "CMIP7 Compound Name": "aerosol.mmrno3.tavg-h2m-hxy-u.day.glb",
     "CMIP6 Compound Name": "AERday.mmrno3",
-    "long_name": "Daily mean surface NO3 aerosol",
+    "long_name": "Daily mean near-surface NO3 aerosol",
     "frequency": "day",
     "region": "glb",
     "standard_name": "mass_fraction_of_nitrate_dry_aerosol_particles_in_air",
@@ -152,9 +152,9 @@
     "CCCma comment": ""
   },
   "mmroa_tavg-h2m-hxy-u": {
-    "CMIP7 Compound Name": "aerosol.mmroa.tavg-h2m-hxy-u.day.GLB",
+    "CMIP7 Compound Name": "aerosol.mmroa.tavg-h2m-hxy-u.day.glb",
     "CMIP6 Compound Name": "AERday.mmroa",
-    "long_name": "Total surface organic aerosol",
+    "long_name": "Total near-surface organic aerosol",
     "frequency": "day",
     "region": "glb",
     "standard_name": "mass_fraction_of_particulate_organic_matter_dry_aerosol_particles_in_air",
@@ -171,9 +171,9 @@
     "CCCma comment": ""
   },
   "mmrso4_tavg-h2m-hxy-u": {
-    "CMIP7 Compound Name": "aerosol.mmrso4.tavg-h2m-hxy-u.day.GLB",
+    "CMIP7 Compound Name": "aerosol.mmrso4.tavg-h2m-hxy-u.day.glb",
     "CMIP6 Compound Name": "AERday.mmrso4",
-    "long_name": "Daily mean surface sulfate aerosol",
+    "long_name": "Daily mean near-surface sulfate aerosol",
     "frequency": "day",
     "region": "glb",
     "standard_name": "mass_fraction_of_sulfate_dry_aerosol_particles_in_air",
@@ -190,9 +190,9 @@
     "CCCma comment": ""
   },
   "mmrsoa_tavg-h2m-hxy-u": {
-    "CMIP7 Compound Name": "aerosol.mmrsoa.tavg-h2m-hxy-u.day.GLB",
+    "CMIP7 Compound Name": "aerosol.mmrsoa.tavg-h2m-hxy-u.day.glb",
     "CMIP6 Compound Name": "AERday.mmrsoa",
-    "long_name": "Daily mean surface SOA",
+    "long_name": "Daily mean near-surface SOA",
     "frequency": "day",
     "region": "glb",
     "standard_name": "mass_fraction_of_secondary_particulate_organic_matter_dry_aerosol_particles_in_air",
@@ -209,9 +209,9 @@
     "CCCma comment": ""
   },
   "mmrss_tavg-h2m-hxy-u": {
-    "CMIP7 Compound Name": "aerosol.mmrss.tavg-h2m-hxy-u.day.GLB",
+    "CMIP7 Compound Name": "aerosol.mmrss.tavg-h2m-hxy-u.day.glb",
     "CMIP6 Compound Name": "AERday.mmrss",
-    "long_name": "Daily mean surface Sea Salt",
+    "long_name": "Daily mean near-surface Sea Salt",
     "frequency": "day",
     "region": "glb",
     "standard_name": "mass_fraction_of_sea_salt_dry_aerosol_particles_in_air",
@@ -228,9 +228,9 @@
     "CCCma comment": ""
   },
   "o3_tmax-h2m-hxy-u": {
-    "CMIP7 Compound Name": "aerosol.o3.tmax-h2m-hxy-u.day.GLB",
+    "CMIP7 Compound Name": "aerosol.o3.tmax-h2m-hxy-u.day.glb",
     "CMIP6 Compound Name": "AERday.sfo3max",
-    "long_name": "Daily Maximum O3 Volume Mixing Ratio in Lowest Model Layer",
+    "long_name": "Daily Maximum O3 Volume Mixing Ratio near-surface",
     "frequency": "day",
     "region": "glb",
     "standard_name": "mole_fraction_of_ozone_in_air",
@@ -247,7 +247,7 @@
     "CCCma comment": ""
   },
   "od550aer_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "aerosol.od550aer.tavg-u-hxy-u.day.GLB",
+    "CMIP7 Compound Name": "aerosol.od550aer.tavg-u-hxy-u.day.glb",
     "CMIP6 Compound Name": "AERday.od550aer",
     "long_name": "Ambient Aerosol Optical Thickness at 550nm",
     "frequency": "day",
@@ -266,9 +266,9 @@
     "CCCma comment": ""
   },
   "sfpm10_tavg-h2m-hxy-u": {
-    "CMIP7 Compound Name": "aerosol.sfpm10.tavg-h2m-hxy-u.day.GLB",
+    "CMIP7 Compound Name": "aerosol.sfpm10.tavg-h2m-hxy-u.day.glb",
     "CMIP6 Compound Name": "AERday.sfpm10",
-    "long_name": "Daily mean surface PM10",
+    "long_name": "Near-surface PM10 Mixing Ratio",
     "frequency": "day",
     "region": "glb",
     "standard_name": "mass_fraction_of_pm10_ambient_aerosol_particles_in_air",
@@ -285,9 +285,9 @@
     "CCCma comment": ""
   },
   "sfpm1_tavg-h2m-hxy-u": {
-    "CMIP7 Compound Name": "aerosol.sfpm1.tavg-h2m-hxy-u.day.GLB",
+    "CMIP7 Compound Name": "aerosol.sfpm1.tavg-h2m-hxy-u.day.glb",
     "CMIP6 Compound Name": "AERday.sfpm1",
-    "long_name": "Surface daily mean PM1.0",
+    "long_name": "Near-surface PM1.0 Mixing Ratio",
     "frequency": "day",
     "region": "glb",
     "standard_name": "mass_fraction_of_pm1_ambient_aerosol_particles_in_air",
@@ -304,9 +304,9 @@
     "CCCma comment": ""
   },
   "sfpm25_tavg-h2m-hxy-u": {
-    "CMIP7 Compound Name": "aerosol.sfpm25.tavg-h2m-hxy-u.day.GLB",
+    "CMIP7 Compound Name": "aerosol.sfpm25.tavg-h2m-hxy-u.day.glb",
     "CMIP6 Compound Name": "AERday.sfpm25",
-    "long_name": "Daily mean surface PM2.5",
+    "long_name": "Near-surface PM2.5 Mixing Ratio",
     "frequency": "day",
     "region": "glb",
     "standard_name": "mass_fraction_of_pm2p5_ambient_aerosol_particles_in_air",
@@ -323,9 +323,9 @@
     "CCCma comment": ""
   },
   "so2_tavg-h2m-hxy-u": {
-    "CMIP7 Compound Name": "aerosol.so2.tavg-h2m-hxy-u.day.GLB",
+    "CMIP7 Compound Name": "aerosol.so2.tavg-h2m-hxy-u.day.glb",
     "CMIP6 Compound Name": "AERday.so2",
-    "long_name": "Surface daily mean SO2",
+    "long_name": "Near-surface daily mean SO2",
     "frequency": "day",
     "region": "glb",
     "standard_name": "mole_fraction_of_sulfur_dioxide_in_air",
@@ -342,7 +342,7 @@
     "CCCma comment": ""
   },
   "toz_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "aerosol.toz.tavg-u-hxy-u.day.GLB",
+    "CMIP7 Compound Name": "aerosol.toz.tavg-u-hxy-u.day.glb",
     "CMIP6 Compound Name": "AERday.toz",
     "long_name": "Total Column Ozone",
     "frequency": "day",
@@ -361,7 +361,7 @@
     "CCCma comment": ""
   },
   "ua_tavg-10hPa-hxy-air": {
-    "CMIP7 Compound Name": "aerosol.ua.tavg-10hPa-hxy-air.day.GLB",
+    "CMIP7 Compound Name": "aerosol.ua.tavg-10hPa-hxy-air.day.glb",
     "CMIP6 Compound Name": "AERday.ua10",
     "long_name": "Eastward Wind at 10hPa",
     "frequency": "day",
@@ -380,7 +380,7 @@
     "CCCma comment": ""
   },
   "zg_tavg-10hPa-hxy-air": {
-    "CMIP7 Compound Name": "aerosol.zg.tavg-10hPa-hxy-air.day.GLB",
+    "CMIP7 Compound Name": "aerosol.zg.tavg-10hPa-hxy-air.day.glb",
     "CMIP6 Compound Name": "AERday.zg10",
     "long_name": "Geopotential Height at 10hPa",
     "frequency": "day",

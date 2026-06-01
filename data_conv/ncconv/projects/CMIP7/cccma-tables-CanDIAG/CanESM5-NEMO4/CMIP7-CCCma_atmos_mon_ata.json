@@ -1,8 +1,8 @@
 {
   "hfls_tavg-u-hxy-is": {
-    "CMIP7 Compound Name": "atmos.hfls.tavg-u-hxy-is.mon.ATA",
+    "CMIP7 Compound Name": "atmos.hfls.tavg-u-hxy-is.mon.ata",
     "CMIP6 Compound Name": "ImonAnt.hfls",
-    "long_name": "Surface Upward Latent Heat Flux",
+    "long_name": "Ice Sheet Surface Upward Latent Heat Flux",
     "frequency": "mon",
     "region": "ata",
     "standard_name": "surface_upward_latent_heat_flux",
@@ -19,9 +19,9 @@
     "CCCma comment": ""
   },
   "hfss_tavg-u-hxy-is": {
-    "CMIP7 Compound Name": "atmos.hfss.tavg-u-hxy-is.mon.ATA",
+    "CMIP7 Compound Name": "atmos.hfss.tavg-u-hxy-is.mon.ata",
     "CMIP6 Compound Name": "ImonAnt.hfss",
-    "long_name": "Surface Upward Sensible Heat Flux",
+    "long_name": "Ice Sheet Surface Upward Sensible Heat Flux",
     "frequency": "mon",
     "region": "ata",
     "standard_name": "surface_upward_sensible_heat_flux",
@@ -38,9 +38,9 @@
     "CCCma comment": ""
   },
   "prra_tavg-u-hxy-is": {
-    "CMIP7 Compound Name": "atmos.prra.tavg-u-hxy-is.mon.ATA",
+    "CMIP7 Compound Name": "atmos.prra.tavg-u-hxy-is.mon.ata",
     "CMIP6 Compound Name": "ImonAnt.prra",
-    "long_name": "Rainfall Flux over Land Ice",
+    "long_name": "Ice Sheet Rainfall Flux",
     "frequency": "mon",
     "region": "ata",
     "standard_name": "rainfall_flux",
@@ -57,9 +57,9 @@
     "CCCma comment": ""
   },
   "prsn_tavg-u-hxy-is": {
-    "CMIP7 Compound Name": "atmos.prsn.tavg-u-hxy-is.mon.ATA",
+    "CMIP7 Compound Name": "atmos.prsn.tavg-u-hxy-is.mon.ata",
     "CMIP6 Compound Name": "ImonAnt.prsn",
-    "long_name": "Snowfall Flux",
+    "long_name": "Ice Sheet Snowfall Flux",
     "frequency": "mon",
     "region": "ata",
     "standard_name": "snowfall_flux",
@@ -76,9 +76,9 @@
     "CCCma comment": ""
   },
   "rlds_tavg-u-hxy-is": {
-    "CMIP7 Compound Name": "atmos.rlds.tavg-u-hxy-is.mon.ATA",
+    "CMIP7 Compound Name": "atmos.rlds.tavg-u-hxy-is.mon.ata",
     "CMIP6 Compound Name": "ImonAnt.rlds",
-    "long_name": "Surface Downwelling Longwave Radiation",
+    "long_name": "Ice Sheet Surface Downwelling Longwave Radiation",
     "frequency": "mon",
     "region": "ata",
     "standard_name": "surface_downwelling_longwave_flux_in_air",
@@ -95,9 +95,9 @@
     "CCCma comment": ""
   },
   "rlus_tavg-u-hxy-is": {
-    "CMIP7 Compound Name": "atmos.rlus.tavg-u-hxy-is.mon.ATA",
+    "CMIP7 Compound Name": "atmos.rlus.tavg-u-hxy-is.mon.ata",
     "CMIP6 Compound Name": "ImonAnt.rlus",
-    "long_name": "Surface Upwelling Longwave Radiation",
+    "long_name": "Ice Sheet Surface Upwelling Longwave Radiation",
     "frequency": "mon",
     "region": "ata",
     "standard_name": "surface_upwelling_longwave_flux_in_air",
@@ -114,9 +114,9 @@
     "CCCma comment": ""
   },
   "rsds_tavg-u-hxy-is": {
-    "CMIP7 Compound Name": "atmos.rsds.tavg-u-hxy-is.mon.ATA",
+    "CMIP7 Compound Name": "atmos.rsds.tavg-u-hxy-is.mon.ata",
     "CMIP6 Compound Name": "ImonAnt.rsds",
-    "long_name": "Surface Downwelling Shortwave Radiation",
+    "long_name": "Ice Sheet Surface Downwelling Shortwave Radiation",
     "frequency": "mon",
     "region": "ata",
     "standard_name": "surface_downwelling_shortwave_flux_in_air",
@@ -133,9 +133,9 @@
     "CCCma comment": ""
   },
   "rsus_tavg-u-hxy-is": {
-    "CMIP7 Compound Name": "atmos.rsus.tavg-u-hxy-is.mon.ATA",
+    "CMIP7 Compound Name": "atmos.rsus.tavg-u-hxy-is.mon.ata",
     "CMIP6 Compound Name": "ImonAnt.rsus",
-    "long_name": "Surface Upwelling Shortwave Radiation",
+    "long_name": "Ice Sheet Surface Upwelling Shortwave Radiation",
     "frequency": "mon",
     "region": "ata",
     "standard_name": "surface_upwelling_shortwave_flux_in_air",
@@ -152,7 +152,7 @@
     "CCCma comment": ""
   },
   "tas_tavg-h2m-hm-is": {
-    "CMIP7 Compound Name": "atmos.tas.tavg-h2m-hm-is.mon.ATA",
+    "CMIP7 Compound Name": "atmos.tas.tavg-h2m-hm-is.mon.ata",
     "CMIP6 Compound Name": "ImonAnt.tas",
     "long_name": "Near-Surface Air Temperature",
     "frequency": "mon",
@@ -171,9 +171,9 @@
     "CCCma comment": ""
   },
   "ts_tavg-u-hxy-is": {
-    "CMIP7 Compound Name": "atmos.ts.tavg-u-hxy-is.mon.ATA",
+    "CMIP7 Compound Name": "atmos.ts.tavg-u-hxy-is.mon.ata",
     "CMIP6 Compound Name": "ImonAnt.ts",
-    "long_name": "Surface Temperature",
+    "long_name": "Ice Sheet Surface Temperature",
     "frequency": "mon",
     "region": "ata",
     "standard_name": "surface_temperature",

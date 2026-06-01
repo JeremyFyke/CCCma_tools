@@ -1,6 +1,6 @@
 {
   "ccb_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.ccb.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.ccb.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.ccb",
     "long_name": "Air Pressure at Convective Cloud Base",
     "frequency": "subhr",
@@ -19,7 +19,7 @@
     "CCCma comment": ""
   },
   "cct_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.cct.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.cct.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.cct",
     "long_name": "Air Pressure at Convective Cloud Top",
     "frequency": "subhr",
@@ -38,7 +38,7 @@
     "CCCma comment": ""
   },
   "ci_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.ci.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.ci.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.ci",
     "long_name": "Fraction of Time Convection Occurs in Cell",
     "frequency": "subhr",
@@ -57,7 +57,7 @@
     "CCCma comment": ""
   },
   "cl_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.cl.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.cl.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.cl",
     "long_name": "Percentage Cloud Cover",
     "frequency": "subhr",
@@ -76,7 +76,7 @@
     "CCCma comment": ""
   },
   "cli_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.cli.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.cli.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.cli",
     "long_name": "Mass Fraction of Cloud Ice",
     "frequency": "subhr",
@@ -95,7 +95,7 @@
     "CCCma comment": ""
   },
   "clivi_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.clivi.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.clivi.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.clivi",
     "long_name": "Ice Water Path",
     "frequency": "subhr",
@@ -114,7 +114,7 @@
     "CCCma comment": ""
   },
   "clt_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.clt.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.clt.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.clt",
     "long_name": "Total Cloud Cover Percentage",
     "frequency": "subhr",
@@ -133,7 +133,7 @@
     "CCCma comment": ""
   },
   "clw_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.clw.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.clw.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.clw",
     "long_name": "Mass Fraction of Cloud Liquid Water",
     "frequency": "subhr",
@@ -152,7 +152,7 @@
     "CCCma comment": ""
   },
   "clwvi_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.clwvi.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.clwvi.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.clwvi",
     "long_name": "Condensed Water Path",
     "frequency": "subhr",
@@ -171,7 +171,7 @@
     "CCCma comment": ""
   },
   "edt_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.edt.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.edt.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.edt",
     "long_name": "Eddy Diffusivity Coefficient for Temperature",
     "frequency": "subhr",
@@ -190,7 +190,7 @@
     "CCCma comment": ""
   },
   "evspsbl_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.evspsbl.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.evspsbl.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.evspsbl",
     "long_name": "Evaporation Including Sublimation and Transpiration",
     "frequency": "subhr",
@@ -209,7 +209,7 @@
     "CCCma comment": ""
   },
   "evu_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.evu.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.evu.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.evu",
     "long_name": "Eddy Viscosity Coefficient for Momentum",
     "frequency": "subhr",
@@ -228,7 +228,7 @@
     "CCCma comment": ""
   },
   "fco2antt_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.fco2antt.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.fco2antt.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.fco2antt",
     "long_name": "Carbon Mass Flux into Atmosphere Due to All Anthropogenic Emissions of CO2 [kgC m-2 s-1]",
     "frequency": "subhr",
@@ -247,7 +247,7 @@
     "CCCma comment": ""
   },
   "fco2fos_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.fco2fos.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.fco2fos.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.fco2fos",
     "long_name": "Carbon Mass Flux into Atmosphere Due to Fossil Fuel Emissions of CO2 [kgC m-2 s-1]",
     "frequency": "subhr",
@@ -266,7 +266,7 @@
     "CCCma comment": ""
   },
   "fco2nat_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.fco2nat.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.fco2nat.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.fco2nat",
     "long_name": "Surface Carbon Mass Flux into the Atmosphere Due to Natural Sources [kgC m-2 s-1]",
     "frequency": "subhr",
@@ -285,7 +285,7 @@
     "CCCma comment": ""
   },
   "hfls_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.hfls.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.hfls.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.hfls",
     "long_name": "Surface Upward Latent Heat Flux",
     "frequency": "subhr",
@@ -304,7 +304,7 @@
     "CCCma comment": ""
   },
   "hfss_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.hfss.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.hfss.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.hfss",
     "long_name": "Surface Upward Sensible Heat Flux",
     "frequency": "subhr",
@@ -323,7 +323,7 @@
     "CCCma comment": ""
   },
   "hur_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.hur.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.hur.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.hur",
     "long_name": "Relative Humidity",
     "frequency": "subhr",
@@ -342,7 +342,7 @@
     "CCCma comment": ""
   },
   "hurs_tpt-h2m-hs-u": {
-    "CMIP7 Compound Name": "atmos.hurs.tpt-h2m-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.hurs.tpt-h2m-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.hurs",
     "long_name": "Near-Surface Relative Humidity",
     "frequency": "subhr",
@@ -361,7 +361,7 @@
     "CCCma comment": ""
   },
   "hus_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.hus.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.hus.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.hus",
     "long_name": "Specific Humidity",
     "frequency": "subhr",
@@ -380,7 +380,7 @@
     "CCCma comment": ""
   },
   "huss_tpt-h2m-hs-u": {
-    "CMIP7 Compound Name": "atmos.huss.tpt-h2m-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.huss.tpt-h2m-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.huss",
     "long_name": "Near-Surface Specific Humidity",
     "frequency": "subhr",
@@ -399,7 +399,7 @@
     "CCCma comment": ""
   },
   "mc_tpt-alh-hs-u": {
-    "CMIP7 Compound Name": "atmos.mc.tpt-alh-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.mc.tpt-alh-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.mc",
     "long_name": "Convective Mass Flux",
     "frequency": "subhr",
@@ -418,7 +418,7 @@
     "CCCma comment": ""
   },
   "pfull_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.pfull.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.pfull.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.pfull",
     "long_name": "Pressure at Model Full-Levels",
     "frequency": "subhr",
@@ -437,7 +437,7 @@
     "CCCma comment": ""
   },
   "phalf_tpt-alh-hs-u": {
-    "CMIP7 Compound Name": "atmos.phalf.tpt-alh-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.phalf.tpt-alh-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.phalf",
     "long_name": "Pressure on Model Half-Levels",
     "frequency": "subhr",
@@ -456,7 +456,7 @@
     "CCCma comment": ""
   },
   "pr_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.pr.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.pr.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.pr",
     "long_name": "Precipitation",
     "frequency": "subhr",
@@ -475,7 +475,7 @@
     "CCCma comment": ""
   },
   "prc_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.prc.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.prc.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.prc",
     "long_name": "Convective Precipitation",
     "frequency": "subhr",
@@ -494,7 +494,7 @@
     "CCCma comment": ""
   },
   "prsn_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.prsn.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.prsn.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.prsn",
     "long_name": "Snowfall Flux",
     "frequency": "subhr",
@@ -513,7 +513,7 @@
     "CCCma comment": ""
   },
   "prw_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.prw.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.prw.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.prw",
     "long_name": "Water Vapor Path",
     "frequency": "subhr",
@@ -532,7 +532,7 @@
     "CCCma comment": ""
   },
   "ps_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.ps.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.ps.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.ps",
     "long_name": "Surface Air Pressure",
     "frequency": "subhr",
@@ -551,7 +551,7 @@
     "CCCma comment": ""
   },
   "psl_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.psl.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.psl.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.psl",
     "long_name": "Sea Level Pressure",
     "frequency": "subhr",
@@ -570,7 +570,7 @@
     "CCCma comment": ""
   },
   "reffclic_tpt-al-hs-ccl": {
-    "CMIP7 Compound Name": "atmos.reffclic.tpt-al-hs-ccl.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.reffclic.tpt-al-hs-ccl.subhr.glb",
     "CMIP6 Compound Name": "Esubhr.reffclic",
     "long_name": "Hydrometeor Effective Radius of Convective Cloud Ice",
     "frequency": "subhr",
@@ -589,7 +589,7 @@
     "CCCma comment": ""
   },
   "reffclis_tpt-al-hs-scl": {
-    "CMIP7 Compound Name": "atmos.reffclis.tpt-al-hs-scl.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.reffclis.tpt-al-hs-scl.subhr.glb",
     "CMIP6 Compound Name": "Esubhr.reffclis",
     "long_name": "Hydrometeor Effective Radius of Stratiform Cloud Ice",
     "frequency": "subhr",
@@ -608,7 +608,7 @@
     "CCCma comment": ""
   },
   "reffclwc_tpt-al-hs-ccl": {
-    "CMIP7 Compound Name": "atmos.reffclwc.tpt-al-hs-ccl.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.reffclwc.tpt-al-hs-ccl.subhr.glb",
     "CMIP6 Compound Name": "Esubhr.reffclwc",
     "long_name": "Convective Cloud Liquid Droplet Effective Radius",
     "frequency": "subhr",
@@ -627,7 +627,7 @@
     "CCCma comment": ""
   },
   "reffclws_tpt-al-hs-scl": {
-    "CMIP7 Compound Name": "atmos.reffclws.tpt-al-hs-scl.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.reffclws.tpt-al-hs-scl.subhr.glb",
     "CMIP6 Compound Name": "Esubhr.reffclws",
     "long_name": "Stratiform Cloud Liquid Droplet Effective Radius",
     "frequency": "subhr",
@@ -646,7 +646,7 @@
     "CCCma comment": ""
   },
   "rld_tpt-alh-hs-u": {
-    "CMIP7 Compound Name": "atmos.rld.tpt-alh-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.rld.tpt-alh-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.rld",
     "long_name": "Downwelling Longwave Radiation",
     "frequency": "subhr",
@@ -665,7 +665,7 @@
     "CCCma comment": ""
   },
   "rldcs_tpt-alh-hs-u": {
-    "CMIP7 Compound Name": "atmos.rldcs.tpt-alh-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.rldcs.tpt-alh-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.rldcs",
     "long_name": "Downwelling Clear-Sky Longwave Radiation",
     "frequency": "subhr",
@@ -684,7 +684,7 @@
     "CCCma comment": ""
   },
   "rlds_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.rlds.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.rlds.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.rlds",
     "long_name": "Surface Downwelling Longwave Radiation",
     "frequency": "subhr",
@@ -703,7 +703,7 @@
     "CCCma comment": ""
   },
   "rldscs_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.rldscs.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.rldscs.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.rldscs",
     "long_name": "Surface Downwelling Clear-Sky Longwave Radiation",
     "frequency": "subhr",
@@ -722,7 +722,7 @@
     "CCCma comment": ""
   },
   "rlu_tpt-alh-hs-u": {
-    "CMIP7 Compound Name": "atmos.rlu.tpt-alh-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.rlu.tpt-alh-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.rlu",
     "long_name": "Upwelling Longwave Radiation",
     "frequency": "subhr",
@@ -741,7 +741,7 @@
     "CCCma comment": ""
   },
   "rlucs_tpt-alh-hs-u": {
-    "CMIP7 Compound Name": "atmos.rlucs.tpt-alh-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.rlucs.tpt-alh-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.rlucs",
     "long_name": "Upwelling Clear-Sky Longwave Radiation",
     "frequency": "subhr",
@@ -760,7 +760,7 @@
     "CCCma comment": ""
   },
   "rlus_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.rlus.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.rlus.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.rlus",
     "long_name": "Surface Upwelling Longwave Radiation",
     "frequency": "subhr",
@@ -779,7 +779,7 @@
     "CCCma comment": ""
   },
   "rlut_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.rlut.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.rlut.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.rlut",
     "long_name": "TOA Outgoing Longwave Radiation",
     "frequency": "subhr",
@@ -798,7 +798,7 @@
     "CCCma comment": ""
   },
   "rlutcs_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.rlutcs.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.rlutcs.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.rlutcs",
     "long_name": "TOA Outgoing Clear-Sky Longwave Radiation",
     "frequency": "subhr",
@@ -817,7 +817,7 @@
     "CCCma comment": ""
   },
   "rsd_tpt-alh-hs-u": {
-    "CMIP7 Compound Name": "atmos.rsd.tpt-alh-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.rsd.tpt-alh-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.rsd",
     "long_name": "Downwelling Shortwave Radiation",
     "frequency": "subhr",
@@ -836,7 +836,7 @@
     "CCCma comment": ""
   },
   "rsdcs_tpt-alh-hs-u": {
-    "CMIP7 Compound Name": "atmos.rsdcs.tpt-alh-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.rsdcs.tpt-alh-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.rsdcs",
     "long_name": "Downwelling Clear-Sky Shortwave Radiation",
     "frequency": "subhr",
@@ -855,7 +855,7 @@
     "CCCma comment": ""
   },
   "rsds_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.rsds.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.rsds.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.rsds",
     "long_name": "Surface Downwelling Shortwave Radiation",
     "frequency": "subhr",
@@ -874,7 +874,7 @@
     "CCCma comment": ""
   },
   "rsdscs_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.rsdscs.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.rsdscs.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.rsdscs",
     "long_name": "Surface Downwelling Clear-Sky Shortwave Radiation",
     "frequency": "subhr",
@@ -893,7 +893,7 @@
     "CCCma comment": ""
   },
   "rsdt_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.rsdt.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.rsdt.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.rsdt",
     "long_name": "TOA Incident Shortwave Radiation",
     "frequency": "subhr",
@@ -912,7 +912,7 @@
     "CCCma comment": ""
   },
   "rsu_tpt-alh-hs-u": {
-    "CMIP7 Compound Name": "atmos.rsu.tpt-alh-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.rsu.tpt-alh-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.rsu",
     "long_name": "Upwelling Shortwave Radiation",
     "frequency": "subhr",
@@ -931,7 +931,7 @@
     "CCCma comment": ""
   },
   "rsucs_tpt-alh-hs-u": {
-    "CMIP7 Compound Name": "atmos.rsucs.tpt-alh-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.rsucs.tpt-alh-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.rsucs",
     "long_name": "Upwelling Clear-Sky Shortwave Radiation",
     "frequency": "subhr",
@@ -950,7 +950,7 @@
     "CCCma comment": ""
   },
   "rsus_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.rsus.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.rsus.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.rsus",
     "long_name": "Surface Upwelling Shortwave Radiation",
     "frequency": "subhr",
@@ -969,7 +969,7 @@
     "CCCma comment": ""
   },
   "rsuscs_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.rsuscs.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.rsuscs.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.rsuscs",
     "long_name": "Surface Upwelling Clear-Sky Shortwave Radiation",
     "frequency": "subhr",
@@ -988,7 +988,7 @@
     "CCCma comment": ""
   },
   "rsut_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.rsut.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.rsut.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.rsut",
     "long_name": "TOA Outgoing Shortwave Radiation",
     "frequency": "subhr",
@@ -1007,7 +1007,7 @@
     "CCCma comment": ""
   },
   "rsutcs_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.rsutcs.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.rsutcs.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.rsutcs",
     "long_name": "TOA Outgoing Clear-Sky Shortwave Radiation",
     "frequency": "subhr",
@@ -1026,7 +1026,7 @@
     "CCCma comment": ""
   },
   "rtmt_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.rtmt.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.rtmt.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.rtmt",
     "long_name": "Net Downward Radiative Flux at Top of Model",
     "frequency": "subhr",
@@ -1045,7 +1045,7 @@
     "CCCma comment": ""
   },
   "sci_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.sci.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.sci.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.sci",
     "long_name": "Fraction of Time Shallow Convection Occurs",
     "frequency": "subhr",
@@ -1064,7 +1064,7 @@
     "CCCma comment": ""
   },
   "sfcWind_tpt-h10m-hs-u": {
-    "CMIP7 Compound Name": "atmos.sfcWind.tpt-h10m-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.sfcWind.tpt-h10m-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.sfcWind",
     "long_name": "Near-Surface Wind Speed",
     "frequency": "subhr",
@@ -1083,7 +1083,7 @@
     "CCCma comment": ""
   },
   "ta_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.ta.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.ta.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.ta",
     "long_name": "Air Temperature",
     "frequency": "subhr",
@@ -1102,7 +1102,7 @@
     "CCCma comment": ""
   },
   "tas_tpt-h2m-hs-u": {
-    "CMIP7 Compound Name": "atmos.tas.tpt-h2m-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.tas.tpt-h2m-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.tas",
     "long_name": "Near-Surface Air Temperature",
     "frequency": "subhr",
@@ -1121,7 +1121,7 @@
     "CCCma comment": ""
   },
   "tauu_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.tauu.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.tauu.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.tauu",
     "long_name": "Surface Downward Eastward Wind Stress",
     "frequency": "subhr",
@@ -1140,7 +1140,7 @@
     "CCCma comment": ""
   },
   "tauv_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.tauv.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.tauv.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.tauv",
     "long_name": "Surface Downward Northward Wind Stress",
     "frequency": "subhr",
@@ -1159,7 +1159,7 @@
     "CCCma comment": ""
   },
   "tnhus_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.tnhus.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.tnhus.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.tnhus",
     "long_name": "Tendency of Specific Humidity",
     "frequency": "subhr",
@@ -1178,7 +1178,7 @@
     "CCCma comment": ""
   },
   "tnhusa_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.tnhusa.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.tnhusa.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.tnhusa",
     "long_name": "Tendency of Specific Humidity Due to Advection",
     "frequency": "subhr",
@@ -1197,7 +1197,7 @@
     "CCCma comment": ""
   },
   "tnhusc_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.tnhusc.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.tnhusc.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.tnhusc",
     "long_name": "Tendency of Specific Humidity Due to Convection",
     "frequency": "subhr",
@@ -1216,7 +1216,7 @@
     "CCCma comment": ""
   },
   "tnhusd_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.tnhusd.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.tnhusd.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.tnhusd",
     "long_name": "Tendency of Specific Humidity Due to Numerical Diffusion",
     "frequency": "subhr",
@@ -1235,7 +1235,7 @@
     "CCCma comment": ""
   },
   "tnhusmp_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.tnhusmp.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.tnhusmp.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.tnhusmp",
     "long_name": "Tendency of Specific Humidity Due to Model Physics",
     "frequency": "subhr",
@@ -1254,7 +1254,7 @@
     "CCCma comment": ""
   },
   "tnhuspbl_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.tnhuspbl.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.tnhuspbl.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "Esubhr.tnhuspbl",
     "long_name": "Tendency of Specific Humidity Due to Boundary Layer Mixing",
     "frequency": "subhr",
@@ -1273,7 +1273,7 @@
     "CCCma comment": ""
   },
   "tnhusscp_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.tnhusscp.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.tnhusscp.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "Esubhr.tnhusscp",
     "long_name": "Tendency of Specific Humidity Due to Stratiform Clouds and Precipitation",
     "frequency": "subhr",
@@ -1292,7 +1292,7 @@
     "CCCma comment": ""
   },
   "tnhusscpbl_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.tnhusscpbl.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.tnhusscpbl.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.tnhusscpbl",
     "long_name": "Tendency of Specific Humidity Due to Stratiform Cloud and Precipitation and Boundary Layer Mixing",
     "frequency": "subhr",
@@ -1311,7 +1311,7 @@
     "CCCma comment": ""
   },
   "tnt_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.tnt.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.tnt.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.tnt",
     "long_name": "Tendency of Air Temperature",
     "frequency": "subhr",
@@ -1330,7 +1330,7 @@
     "CCCma comment": ""
   },
   "tnta_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.tnta.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.tnta.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.tnta",
     "long_name": "Tendency of Air Temperature Due to Advection",
     "frequency": "subhr",
@@ -1349,7 +1349,7 @@
     "CCCma comment": ""
   },
   "tntc_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.tntc.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.tntc.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.tntc",
     "long_name": "Tendency of Air Temperature Due to Convection",
     "frequency": "subhr",
@@ -1368,7 +1368,7 @@
     "CCCma comment": ""
   },
   "tntd_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.tntd.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.tntd.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "Esubhr.tntd",
     "long_name": "Tendency of Air Temperature Due to Numerical Diffusion",
     "frequency": "subhr",
@@ -1387,7 +1387,7 @@
     "CCCma comment": ""
   },
   "tntmp_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.tntmp.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.tntmp.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.tntmp",
     "long_name": "Tendency of Air Temperature Due to Model Physics",
     "frequency": "subhr",
@@ -1406,7 +1406,7 @@
     "CCCma comment": ""
   },
   "tntpbl_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.tntpbl.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.tntpbl.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "Esubhr.tntpbl",
     "long_name": "Tendency of Air Temperature Due to Boundary Layer Mixing",
     "frequency": "subhr",
@@ -1425,7 +1425,7 @@
     "CCCma comment": ""
   },
   "tntr_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.tntr.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.tntr.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.tntr",
     "long_name": "Tendency of Air Temperature Due to Radiative Heating",
     "frequency": "subhr",
@@ -1444,7 +1444,7 @@
     "CCCma comment": ""
   },
   "tntrl_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.tntrl.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.tntrl.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "Esubhr.tntrl",
     "long_name": "Tendency of Air Temperature Due to Longwave Radiative Heating",
     "frequency": "subhr",
@@ -1463,7 +1463,7 @@
     "CCCma comment": ""
   },
   "tntrlcs_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.tntrlcs.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.tntrlcs.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "Esubhr.tntrlcs",
     "long_name": "Tendency of Air Temperature Due to Clear Sky Longwave Radiative Heating",
     "frequency": "subhr",
@@ -1482,7 +1482,7 @@
     "CCCma comment": ""
   },
   "tntrs_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.tntrs.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.tntrs.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "Esubhr.tntrs",
     "long_name": "Tendency of Air Temperature Due to Shortwave Radiative Heating",
     "frequency": "subhr",
@@ -1501,7 +1501,7 @@
     "CCCma comment": ""
   },
   "tntrscs_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.tntrscs.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.tntrscs.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "Esubhr.tntrscs",
     "long_name": "Tendency of Air Temperature Due to Clear Sky Shortwave Radiative Heating",
     "frequency": "subhr",
@@ -1520,7 +1520,7 @@
     "CCCma comment": ""
   },
   "tntscp_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.tntscp.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.tntscp.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "Esubhr.tntscp",
     "long_name": "Tendency of Air Temperature Due to Stratiform Clouds and Precipitation",
     "frequency": "subhr",
@@ -1539,7 +1539,7 @@
     "CCCma comment": ""
   },
   "tntscpbl_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.tntscpbl.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.tntscpbl.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.tntscpbl",
     "long_name": "Tendency of Air Temperature Due to Stratiform Cloud and Precipitation and Boundary Layer Mixing",
     "frequency": "subhr",
@@ -1558,7 +1558,7 @@
     "CCCma comment": ""
   },
   "ts_tpt-u-hs-u": {
-    "CMIP7 Compound Name": "atmos.ts.tpt-u-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.ts.tpt-u-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.ts",
     "long_name": "Surface Temperature",
     "frequency": "subhr",
@@ -1577,7 +1577,7 @@
     "CCCma comment": ""
   },
   "ua_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.ua.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.ua.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.ua",
     "long_name": "Eastward Wind",
     "frequency": "subhr",
@@ -1596,7 +1596,7 @@
     "CCCma comment": ""
   },
   "uas_tpt-h10m-hs-u": {
-    "CMIP7 Compound Name": "atmos.uas.tpt-h10m-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.uas.tpt-h10m-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.uas",
     "long_name": "Eastward Near-Surface Wind",
     "frequency": "subhr",
@@ -1615,7 +1615,7 @@
     "CCCma comment": ""
   },
   "va_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.va.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.va.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.va",
     "long_name": "Northward Wind",
     "frequency": "subhr",
@@ -1634,7 +1634,7 @@
     "CCCma comment": ""
   },
   "vas_tpt-h10m-hs-u": {
-    "CMIP7 Compound Name": "atmos.vas.tpt-h10m-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.vas.tpt-h10m-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.vas",
     "long_name": "Northward Near-Surface Wind",
     "frequency": "subhr",
@@ -1653,7 +1653,7 @@
     "CCCma comment": ""
   },
   "wap_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.wap.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.wap.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.wap",
     "long_name": "Omega (=dp/dt)",
     "frequency": "subhr",
@@ -1672,7 +1672,7 @@
     "CCCma comment": ""
   },
   "zg_tpt-al-hs-u": {
-    "CMIP7 Compound Name": "atmos.zg.tpt-al-hs-u.subhr.GLB",
+    "CMIP7 Compound Name": "atmos.zg.tpt-al-hs-u.subhr.glb",
     "CMIP6 Compound Name": "CFsubhr.zg",
     "long_name": "Geopotential Height",
     "frequency": "subhr",

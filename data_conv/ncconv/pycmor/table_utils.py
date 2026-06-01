@@ -178,6 +178,7 @@ def convert_table(
         frequency=None,
         region=None,
         nemo_mesh_mask_file=None,
+        nemo_cfg_file=None,
         use_cmorvar_logfile=False,
         check_deltas=False,
         test_compliance=False,
@@ -229,6 +230,9 @@ def convert_table(
         nemo_mesh_mask_file : str **optional**
             The name of a saved nemo mesh mask file to use. Defaults to
             ``sc_{runid}_{chunk}_mesh_mask.nc``.
+        nemo_cfg_file : str **optional**
+            The name of a saved nemo domain file to use. If provided, the file
+            will be used to patch gaps in the mesh mask. 
         use_cmorvar_logfile : bool **optional**
             if set to ``True``, stores individual ``CMOR`` logs in
             ``./cmor_logs/${cmor_table}/`` directory, else the ``CMOR`` output
@@ -658,7 +662,15 @@ def convert_table(
                     exc_str = "Failed to access {}! Are you sure this file was saved?".format(nemo_mesh_mask_file)
                     exc_str += " If not, specify a known mask via the -m flag in the pycmor call!"
                     raise Exception(exc_str)
-
+      
+            if nemo_cfg_file:
+                if not os.path.exists(nemo_cfg_file):
+                    result = access_file(nemo_cfg_file, pycmor_logfile)
+                    if result == 1:
+                        exc_str = "Failed to access {}! Are you sure this file was saved?".format(nemo_cfg_file)
+                        exc_str += " If not, specify a known domain/coordinates file via the --nemo_cfg_file flag in the pycmor call!"
+                        raise Exception(exc_str)
+            
         # -- initiate CMOR log file
         if use_cmorvar_logfile:
             # define variable specific log file
@@ -735,7 +747,7 @@ def convert_table(
                                         frequency=frequency, region=region)
         pycmor_logfile.write(setusertab_err)
 
-        # -- Convert imsi  Realms
+        # -- Convert ocean  Realms
         if conv_realm == 'ocean':
 
             # open the nemo_mesh_mask file (accessed about and potentially used by optional decks)
@@ -753,6 +765,17 @@ def convert_table(
             #TODO: adapt the above to work with different versions of CanESM
             # We could branch on the source_id (which requires some hardcoding)
             # or devise a way to configure whether x and y need to be stripped in tables
+
+            if nemo_cfg_file:
+                # Land tiles are sometimes removed from mesh_mask, so we need the domain_cfg file to fill
+                # in missing data. Unfortunately, there are still items that only appear in mesh_mask, 
+                # so we cannot use *only* domain_cfg. On v5.1_maint (NEMO3), we'll need to use coordinates.nc
+                nemo_cfg = xr.open_dataset(nemo_cfg_file)
+                nemo_cfg = nmor.strip_extra_row_cols(nemo_cfg, has_x = True, has_y = True, has_z = False,
+                                        xidx = [], 
+                                        yidx = [])
+                nmor.patch_nemo_grid(nemo_grid, nemo_cfg)
+                nemo_cfg.close()
 
             try:
                 # Read the dataset
@@ -1336,7 +1359,8 @@ def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_templat
     source_id_f = os.path.join(CV_dir,"{project}_source_id.json".format(project=project))
 
     user_tab, setexp_err = set_exp_info(user_tab, runid, realm, model_hash=model_hash, 
-                                        expdict=expdict, source_id_f=source_id_f, production=production)
+                                        expdict=expdict, source_id_f=source_id_f, production=production,
+                                        project=project)
     err_log += setexp_err
 
     # set pycmor hash to n/a for inline conversions as the version is controlled by the CanESM version
@@ -1359,12 +1383,33 @@ def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_templat
     #         print(k, v, type(v))
     # stop
 
-    # If a project requires frequency and realm (because these are not specified by the CMOR tables),
-    # add them here to the user table so that they show up in the output netcdf file's global attributes.
     if project in ['CMIP7']:
+        # Since frequency and realm are not specified by the CMIP7 CMOR tables, add them here to the
+        # user table so that they show up in the output netcdf file's global attributes.
         user_tab.update({
             'frequency': frequency,
             'region': region,
+        })
+
+        # Include the optional CMIP7 global attribute cmip6_compound_name, if available
+        if 'CMIP6 Compound Name' in vardat:
+            user_tab.update({
+                'cmip6_compound_name': vardat['CMIP6 Compound Name']
+            })
+
+        # Add CMIP7 CMOR tables version as global attribute, if available.
+        # The CMOR tables version string includes the Data Request version that was used to build the
+        # CMOR tables, so add this too.
+        # These are not an official CMIP7 global attributes, but can be useful in tracking data provenance.
+        filepath = os.path.join('projects', project, 'cmor-tables', 'cmor_tables_version_log.json')
+        if os.path.exists(filepath):
+            with open(filepath, 'r') as f:
+                cmor_tables_version = json.load(f)['version']
+        # Example CMIP7 CMOR tables version: "DR-1.2.2.3-v1.0.6"
+        dreq_version = 'v' + cmor_tables_version.split('-')[1]
+        user_tab.update({
+            'cmip7_cmor_tables_version': cmor_tables_version,
+            'cmip7_data_request_version': dreq_version
         })
 
     # write new file
@@ -1375,7 +1420,7 @@ def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_templat
     return user_f_output, err_log
 
 def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exptable='experiments_table/experiments.txt',
-                    source_id_f=None, production=False):
+                    source_id_f=None, production=False, project=None):
     """
         Take in an existing user table and replace values with information defined in experiment table
 
@@ -1435,6 +1480,8 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
                         ('initialization_index','i'),
                         ('physics_index','p'),
                         ('forcing_index','f') ]
+    if project is None:
+        raise ValueError('Project must be defined in order to set variant indices correctly')
 
     # init error log and updated user table
     err_log = ""
@@ -1474,7 +1521,17 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
         # regex looks for variant index id and matches the index number after it
         reg_pat = "(?<={})\\d+".format(var_inf[1])
         ind     = re.search(reg_pat,expvariant).group(0)
-        updated_user_tab[var_inf[0]] = ind
+        if project in ['CMIP7']:
+            # For CMIP7, variant indice is passed to CMOR with the letter included ("r1", etc).
+            # variant_index_label is the letter preceding the index value ("r" for realization_index, etc).
+            # Note, this requires "_cmip7_option": 1 in the user table (tested in CMOR 3.14.0).
+            variant_index_label = var_inf[0][0]
+            updated_user_tab[var_inf[0]] = variant_index_label + ind
+        else:
+            # CMIP6-era behaviour: variant indices are passed to CMOR without the letter ("1", etc)
+            updated_user_tab[var_inf[0]] = ind
+    #     updated_user_tab[var_inf[0]] = ind
+    # breakpoint()
 
     # parent experiment ID and variant label
     parent_runid = runid_dat['Parent Run ID']

@@ -66,6 +66,8 @@ case $(hostname) in                 # determine hall number
     hpcr4-* | *ppp4* | cs4be* ) HALLN=4 ;;
     hpcr5-* | *ppp5* | cs5be* ) HALLN=5 ;;
     hpcr6-* | *ppp6* | cs6be* ) HALLN=6 ;;
+    hpcr7-* | *ppp7* | cs7be* ) HALLN=7 ;;
+    hpcr8-* | *ppp8* | cs8be* ) HALLN=8 ;;
     * ) 
         echo "pycmor must be ran on an eccc ppp machine"
         exit 1 ;;
