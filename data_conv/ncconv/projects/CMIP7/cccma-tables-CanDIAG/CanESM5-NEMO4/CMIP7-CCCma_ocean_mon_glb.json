@@ -657,7 +657,7 @@
     "cell_measures": "",
     "CCCma TS var name": "mfo",
     "CCCma diag file": "1m_scalar",
-    "CCCma optional deck": "",
+    "CCCma optional deck": "mfo_reorder.py",
     "CCCma units": "kg/s",
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",

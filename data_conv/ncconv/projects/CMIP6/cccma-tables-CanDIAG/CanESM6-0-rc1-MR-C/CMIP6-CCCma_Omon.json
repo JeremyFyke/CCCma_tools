@@ -2571,7 +2571,7 @@
     "CCCma TS var name": "mfo",
     "CCCma diag file": "1m_scalar",
     "CCCma units": " kg s-1",
-    "CCCma optional deck": null,
+    "CCCma optional deck": "mfo_reorder.py",
     "CCCma comment": "1. Added by DY in offline computation routines (a mask file with 15 sections is provided by OS). 2. Post-processing: add definitions of oline.",
     "CCCma NetCDF comment": "Strait of Gibraltar is set to 0.",
     "CCCma target vertical grid": null,
