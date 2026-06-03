@@ -1,25 +1,6 @@
 {
-  "arag_tavg-d0m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.arag.tavg-d0m-hxy-sea.mon.GLB",
-    "CMIP6 Compound Name": "Omon.aragos",
-    "long_name": "Surface Aragonite Concentration",
-    "frequency": "mon",
-    "region": "glb",
-    "standard_name": "mole_concentration_of_aragonite_expressed_as_carbon_in_sea_water",
-    "units": "mol m-3",
-    "dimensions": "longitude latitude time depth0m",
-    "cell_measures": "area: areacello",
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma optional deck": "",
-    "CCCma units": "",
-    "CCCma hist file": "N/A",
-    "CCCma hist var names": "",
-    "CCCma hist var frequency": "",
-    "CCCma comment": ""
-  },
   "arag_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.arag.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.arag.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.arag",
     "long_name": "Aragonite Concentration",
     "frequency": "mon",
@@ -37,15 +18,15 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
-  "calc_tavg-d0m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.calc.tavg-d0m-hxy-sea.mon.GLB",
-    "CMIP6 Compound Name": "Omon.calcos",
-    "long_name": "Surface Calcite Concentration",
+  "arag_tavg-ols-hxy-sea": {
+    "CMIP7 Compound Name": "ocnBgchem.arag.tavg-ols-hxy-sea.mon.glb",
+    "CMIP6 Compound Name": "Omon.aragos",
+    "long_name": "Surface Aragonite Concentration",
     "frequency": "mon",
     "region": "glb",
-    "standard_name": "mole_concentration_of_calcite_expressed_as_carbon_in_sea_water",
+    "standard_name": "mole_concentration_of_aragonite_expressed_as_carbon_in_sea_water",
     "units": "mol m-3",
-    "dimensions": "longitude latitude time depth0m",
+    "dimensions": "longitude latitude time osurf",
     "cell_measures": "area: areacello",
     "CCCma TS var name": "calcos",
     "CCCma diag file": "1m_btrc_t",
@@ -57,7 +38,7 @@
     "CCCma comment": ""
   },
   "calc_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.calc.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.calc.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.calc",
     "long_name": "Calcite Concentration",
     "frequency": "mon",
@@ -75,27 +56,27 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
-  "chl_tavg-d0m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.chl.tavg-d0m-hxy-sea.mon.GLB",
-    "CMIP6 Compound Name": "Omon.chlos",
-    "long_name": "Surface Mass Concentration of Total Phytoplankton Expressed as Chlorophyll in Sea Water",
+  "calc_tavg-ols-hxy-sea": {
+    "CMIP7 Compound Name": "ocnBgchem.calc.tavg-ols-hxy-sea.mon.glb",
+    "CMIP6 Compound Name": "Omon.calcos",
+    "long_name": "Surface Calcite Concentration",
     "frequency": "mon",
     "region": "glb",
-    "standard_name": "mass_concentration_of_phytoplankton_expressed_as_chlorophyll_in_sea_water",
-    "units": "kg m-3",
-    "dimensions": "longitude latitude time depth0m",
+    "standard_name": "mole_concentration_of_calcite_expressed_as_carbon_in_sea_water",
+    "units": "mol m-3",
+    "dimensions": "longitude latitude time osurf",
     "cell_measures": "area: areacello",
-    "CCCma TS var name": "chlos",
+    "CCCma TS var name": "calcos",
     "CCCma diag file": "1m_btrc_t",
     "CCCma optional deck": "",
-    "CCCma units": "kg m-3",
+    "CCCma units": "mol m-3",
     "CCCma hist file": "1m_btrc_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "L1*1e-6"
+    "CCCma comment": ""
   },
   "chl_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.chl.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.chl.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.chl",
     "long_name": "Mass Concentration of Total Phytoplankton Expressed as Chlorophyll in Sea Water",
     "frequency": "mon",
@@ -113,8 +94,27 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "*1.e-6"
   },
+  "chl_tavg-ols-hxy-sea": {
+    "CMIP7 Compound Name": "ocnBgchem.chl.tavg-ols-hxy-sea.mon.glb",
+    "CMIP6 Compound Name": "Omon.chlos",
+    "long_name": "Surface Mass Concentration of Total Phytoplankton Expressed as Chlorophyll in Sea Water",
+    "frequency": "mon",
+    "region": "glb",
+    "standard_name": "mass_concentration_of_phytoplankton_expressed_as_chlorophyll_in_sea_water",
+    "units": "kg m-3",
+    "dimensions": "longitude latitude time osurf",
+    "cell_measures": "area: areacello",
+    "CCCma TS var name": "chlos",
+    "CCCma diag file": "1m_btrc_t",
+    "CCCma optional deck": "",
+    "CCCma units": "kg m-3",
+    "CCCma hist file": "1m_btrc_t",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma comment": "L1*1e-6"
+  },
   "chlcalc_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.chlcalc.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.chlcalc.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.chlcalc",
     "long_name": "Mass Concentration of Calcareous Phytoplankton Expressed as Chlorophyll in Sea Water",
     "frequency": "mon",
@@ -133,7 +133,7 @@
     "CCCma comment": ""
   },
   "chldiat_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.chldiat.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.chldiat.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.chldiat",
     "long_name": "Mass Concentration of Diatoms Expressed as Chlorophyll in Sea Water",
     "frequency": "mon",
@@ -152,7 +152,7 @@
     "CCCma comment": ""
   },
   "chldiaz_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.chldiaz.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.chldiaz.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.chldiaz",
     "long_name": "Mass Concentration of Diazotrophs Expressed as Chlorophyll in Sea Water",
     "frequency": "mon",
@@ -171,7 +171,7 @@
     "CCCma comment": ""
   },
   "chlmisc_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.chlmisc.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.chlmisc.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.chlmisc",
     "long_name": "Mass Concentration of Other Phytoplankton Expressed as Chlorophyll in Sea Water",
     "frequency": "mon",
@@ -190,7 +190,7 @@
     "CCCma comment": ""
   },
   "chlpico_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.chlpico.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.chlpico.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.chlpico",
     "long_name": "Mass Concentration of Picophytoplankton Expressed as Chlorophyll in Sea Water",
     "frequency": "mon",
@@ -209,7 +209,7 @@
     "CCCma comment": ""
   },
   "detoc_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.detoc.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.detoc.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.detoc",
     "long_name": "Detrital Organic Carbon Concentration",
     "frequency": "mon",
@@ -227,27 +227,8 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "*0.006625"
   },
-  "dfe_tavg-d0m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.dfe.tavg-d0m-hxy-sea.mon.GLB",
-    "CMIP6 Compound Name": "Omon.dfeos",
-    "long_name": "Surface Dissolved Iron Concentration",
-    "frequency": "mon",
-    "region": "glb",
-    "standard_name": "mole_concentration_of_dissolved_iron_in_sea_water",
-    "units": "mol m-3",
-    "dimensions": "longitude latitude time depth0m",
-    "cell_measures": "area: areacello",
-    "CCCma TS var name": "dfeos",
-    "CCCma diag file": "1m_btrc_t",
-    "CCCma optional deck": "",
-    "CCCma units": "mol m-3",
-    "CCCma hist file": "1m_btrc_t",
-    "CCCma hist var names": "",
-    "CCCma hist var frequency": "",
-    "CCCma comment": ""
-  },
   "dfe_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.dfe.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.dfe.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.dfe",
     "long_name": "Dissolved Iron Concentration",
     "frequency": "mon",
@@ -265,27 +246,27 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
-  "dissi13c_tavg-d0m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.dissi13c.tavg-d0m-hxy-sea.mon.GLB",
-    "CMIP6 Compound Name": "Omon.dissi13cos",
-    "long_name": "Surface Dissolved Inorganic Carbon-13 Concentration",
+  "dfe_tavg-ols-hxy-sea": {
+    "CMIP7 Compound Name": "ocnBgchem.dfe.tavg-ols-hxy-sea.mon.glb",
+    "CMIP6 Compound Name": "Omon.dfeos",
+    "long_name": "Surface Dissolved Iron Concentration",
     "frequency": "mon",
     "region": "glb",
-    "standard_name": "mole_concentration_of_dissolved_inorganic_13C_in_sea_water",
+    "standard_name": "mole_concentration_of_dissolved_iron_in_sea_water",
     "units": "mol m-3",
-    "dimensions": "longitude latitude time depth0m",
+    "dimensions": "longitude latitude time osurf",
     "cell_measures": "area: areacello",
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
+    "CCCma TS var name": "dfeos",
+    "CCCma diag file": "1m_btrc_t",
     "CCCma optional deck": "",
-    "CCCma units": "",
-    "CCCma hist file": "N/A",
+    "CCCma units": "mol m-3",
+    "CCCma hist file": "1m_btrc_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
   "dissi13c_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.dissi13c.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.dissi13c.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.dissi13c",
     "long_name": "Dissolved Inorganic Carbon-13 Concentration",
     "frequency": "mon",
@@ -303,8 +284,27 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
+  "dissi13c_tavg-ols-hxy-sea": {
+    "CMIP7 Compound Name": "ocnBgchem.dissi13c.tavg-ols-hxy-sea.mon.glb",
+    "CMIP6 Compound Name": "Omon.dissi13cos",
+    "long_name": "Surface Dissolved Inorganic Carbon-13 Concentration",
+    "frequency": "mon",
+    "region": "glb",
+    "standard_name": "mole_concentration_of_dissolved_inorganic_13C_in_sea_water",
+    "units": "mol m-3",
+    "dimensions": "longitude latitude time osurf",
+    "cell_measures": "area: areacello",
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma optional deck": "",
+    "CCCma units": "",
+    "CCCma hist file": "N/A",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma comment": ""
+  },
   "dissi14c_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.dissi14c.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.dissi14c.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Emon.dissi14c",
     "long_name": "Dissolved Inorganic Carbon-14 Concentration",
     "frequency": "mon",
@@ -322,27 +322,8 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
-  "dissi14cabio_tavg-d0m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.dissi14cabio.tavg-d0m-hxy-sea.mon.GLB",
-    "CMIP6 Compound Name": "Omon.dissi14cabioos",
-    "long_name": "Surface Abiotic Dissolved Inorganic Carbon-14 Concentration",
-    "frequency": "mon",
-    "region": "glb",
-    "standard_name": "mole_concentration_of_dissolved_inorganic_14C_in_sea_water",
-    "units": "mol m-3",
-    "dimensions": "longitude latitude time depth0m",
-    "cell_measures": "area: areacello",
-    "CCCma TS var name": "dissi14cabioos",
-    "CCCma diag file": "1m_btrc_t",
-    "CCCma optional deck": "",
-    "CCCma units": "mmol m-3",
-    "CCCma hist file": "1m_btrc_t",
-    "CCCma hist var names": "",
-    "CCCma hist var frequency": "",
-    "CCCma comment": "JS: commented in XIOS"
-  },
   "dissi14cabio_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.dissi14cabio.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.dissi14cabio.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.dissi14cabio",
     "long_name": "Abiotic Dissolved Inorganic Carbon-14 Concentration",
     "frequency": "mon",
@@ -360,8 +341,27 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "JS: commented in XIOS"
   },
+  "dissi14cabio_tavg-ols-hxy-sea": {
+    "CMIP7 Compound Name": "ocnBgchem.dissi14cabio.tavg-ols-hxy-sea.mon.glb",
+    "CMIP6 Compound Name": "Omon.dissi14cabioos",
+    "long_name": "Surface Abiotic Dissolved Inorganic Carbon-14 Concentration",
+    "frequency": "mon",
+    "region": "glb",
+    "standard_name": "mole_concentration_of_dissolved_inorganic_14C_in_sea_water",
+    "units": "mol m-3",
+    "dimensions": "longitude latitude time osurf",
+    "cell_measures": "area: areacello",
+    "CCCma TS var name": "dissi14cabioos",
+    "CCCma diag file": "1m_btrc_t",
+    "CCCma optional deck": "",
+    "CCCma units": "mmol m-3",
+    "CCCma hist file": "1m_btrc_t",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma comment": "JS: commented in XIOS"
+  },
   "dissic_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.dissic.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.dissic.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.dissic",
     "long_name": "Dissolved Inorganic Carbon Concentration",
     "frequency": "mon",
@@ -380,7 +380,7 @@
     "CCCma comment": "*1e-3"
   },
   "dissoc_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.dissoc.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.dissoc.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.dissoc",
     "long_name": "Dissolved Organic Carbon Concentration",
     "frequency": "mon",
@@ -398,27 +398,8 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
-  "dmso_tavg-d0m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.dmso.tavg-d0m-hxy-sea.mon.GLB",
-    "CMIP6 Compound Name": "Omon.dmsos",
-    "long_name": "Surface Mole Concentration of Dimethyl Sulphide in Sea Water",
-    "frequency": "mon",
-    "region": "glb",
-    "standard_name": "mole_concentration_of_dimethyl_sulfide_in_sea_water",
-    "units": "mol m-3",
-    "dimensions": "longitude latitude time depth0m",
-    "cell_measures": "area: areacello",
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma optional deck": "",
-    "CCCma units": "",
-    "CCCma hist file": "N/A",
-    "CCCma hist var names": "",
-    "CCCma hist var frequency": "",
-    "CCCma comment": ""
-  },
   "dmso_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.dmso.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.dmso.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.dmso",
     "long_name": "Mole Concentration of Dimethyl Sulphide in Sea Water",
     "frequency": "mon",
@@ -436,8 +417,27 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
+  "dmso_tavg-ols-hxy-sea": {
+    "CMIP7 Compound Name": "ocnBgchem.dmso.tavg-ols-hxy-sea.mon.glb",
+    "CMIP6 Compound Name": "Omon.dmsos",
+    "long_name": "Surface Mole Concentration of Dimethyl Sulphide in Sea Water",
+    "frequency": "mon",
+    "region": "glb",
+    "standard_name": "mole_concentration_of_dimethyl_sulfide_in_sea_water",
+    "units": "mol m-3",
+    "dimensions": "longitude latitude time osurf",
+    "cell_measures": "area: areacello",
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma optional deck": "",
+    "CCCma units": "",
+    "CCCma hist file": "N/A",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma comment": ""
+  },
   "dpco2_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.dpco2.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.dpco2.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.dpco2",
     "long_name": "Delta CO2 Partial Pressure",
     "frequency": "mon",
@@ -456,7 +456,7 @@
     "CCCma comment": " *0.101325"
   },
   "dpo2_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.dpo2.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.dpo2.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.dpo2",
     "long_name": "Delta O2 Partial Pressure",
     "frequency": "mon",
@@ -475,7 +475,7 @@
     "CCCma comment": "  "
   },
   "epn_tavg-d100m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.epn.tavg-d100m-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.epn.tavg-d100m-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.epn100",
     "long_name": "Downward Flux of Particulate Nitrogen",
     "frequency": "mon",
@@ -494,7 +494,7 @@
     "CCCma comment": "*16./106.=0.150943"
   },
   "epp_tavg-d100m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.epp.tavg-d100m-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.epp.tavg-d100m-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.epp100",
     "long_name": "Downward Flux of Particulate Phosphorus",
     "frequency": "mon",
@@ -513,7 +513,7 @@
     "CCCma comment": ""
   },
   "epsi_tavg-d100m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.epsi.tavg-d100m-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.epsi.tavg-d100m-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.epsi100",
     "long_name": "Downward Flux of Particulate Silicon",
     "frequency": "mon",
@@ -532,7 +532,7 @@
     "CCCma comment": "  "
   },
   "exparagob_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.exparagob.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.exparagob.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.exparagob",
     "long_name": "Sinking Flux of Aragonite Reaching the Ocean Bottom",
     "frequency": "mon",
@@ -551,7 +551,7 @@
     "CCCma comment": ""
   },
   "expc_tavg-d1000m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.expc.tavg-d1000m-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.expc.tavg-d1000m-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.epc1000",
     "long_name": "Downward Flux of Particulate Organic Carbon at 1000m",
     "frequency": "mon",
@@ -570,7 +570,7 @@
     "CCCma comment": ""
   },
   "expc_tavg-d100m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.expc.tavg-d100m-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.expc.tavg-d100m-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.epc100",
     "long_name": "Downward Flux of Particulate Organic Carbon",
     "frequency": "mon",
@@ -589,7 +589,7 @@
     "CCCma comment": "none"
   },
   "expc_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.expc.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.expc.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.expc",
     "long_name": "Downward Flux of Particulate Organic Carbon",
     "frequency": "mon",
@@ -608,7 +608,7 @@
     "CCCma comment": ""
   },
   "expcalc_tavg-d1000m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.expcalc.tavg-d1000m-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.expcalc.tavg-d1000m-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.epcalc1000",
     "long_name": "Downward Flux of Calcite at 1000m",
     "frequency": "mon",
@@ -627,7 +627,7 @@
     "CCCma comment": ""
   },
   "expcalc_tavg-d100m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.expcalc.tavg-d100m-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.expcalc.tavg-d100m-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.epcalc100",
     "long_name": "Downward Flux of Calcite",
     "frequency": "mon",
@@ -646,7 +646,7 @@
     "CCCma comment": "none"
   },
   "expcalc_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.expcalc.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.expcalc.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Emon.expcalc",
     "long_name": "Downward Flux of Calcite",
     "frequency": "mon",
@@ -665,7 +665,7 @@
     "CCCma comment": ""
   },
   "expcalcob_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.expcalcob.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.expcalcob.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.expcalcob",
     "long_name": "Sinking Flux of Calcite Reaching the Ocean Bottom",
     "frequency": "mon",
@@ -684,7 +684,7 @@
     "CCCma comment": ""
   },
   "expcob_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.expcob.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.expcob.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.expcob",
     "long_name": "Sinking Flux of Particulate Organic Carbon Reaching the Ocean Bottom",
     "frequency": "mon",
@@ -703,7 +703,7 @@
     "CCCma comment": ""
   },
   "expfeob_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.expfeob.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.expfeob.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.expfeob",
     "long_name": "Sinking Flux of Particulate Iron Reaching the Ocean Bottom",
     "frequency": "mon",
@@ -722,7 +722,7 @@
     "CCCma comment": ""
   },
   "expnob_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.expnob.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.expnob.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.expnob",
     "long_name": "Sinking Flux of Particulate Organic Nitrogen Reaching the Ocean Bottom",
     "frequency": "mon",
@@ -741,7 +741,7 @@
     "CCCma comment": ""
   },
   "exppob_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.exppob.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.exppob.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.exppob",
     "long_name": "Sinking Flux of Particulate Organic Phosphorus Reaching the Ocean Bottom",
     "frequency": "mon",
@@ -760,7 +760,7 @@
     "CCCma comment": ""
   },
   "expsiob_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.expsiob.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.expsiob.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.expsiob",
     "long_name": "Sinking Flux of Particulate Silicon Reaching the Ocean Bottom",
     "frequency": "mon",
@@ -779,7 +779,7 @@
     "CCCma comment": ""
   },
   "fg13co2_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.fg13co2.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.fg13co2.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.fg13co2",
     "long_name": "Surface Downward Mass Flux of Carbon-13 as 13CO2 [kgC m-2 s-1]",
     "frequency": "mon",
@@ -798,7 +798,7 @@
     "CCCma comment": ""
   },
   "fg14co2abio_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.fg14co2abio.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.fg14co2abio.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.fg14co2abio",
     "long_name": "Surface Downward Mass Flux of Carbon-14 as Abiotic 14CO2 [kgC m-2 s-1]",
     "frequency": "mon",
@@ -817,7 +817,7 @@
     "CCCma comment": "JS: commented in XIOS"
   },
   "fgco2_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.fgco2.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.fgco2.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.fgco2",
     "long_name": "Surface Downward Mass Flux of Carbon as CO2 [kgC m-2 s-1]",
     "frequency": "mon",
@@ -836,7 +836,7 @@
     "CCCma comment": "*0.012"
   },
   "fgdms_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.fgdms.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.fgdms.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.fgdms",
     "long_name": "Surface Upward Flux of DMS",
     "frequency": "mon",
@@ -855,7 +855,7 @@
     "CCCma comment": "  "
   },
   "frfe_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.frfe.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.frfe.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.frfe",
     "long_name": "Iron Loss to Sediments",
     "frequency": "mon",
@@ -874,7 +874,7 @@
     "CCCma comment": "  "
   },
   "fric_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.fric.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.fric.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.fric",
     "long_name": "Downward Inorganic Carbon Flux at Ocean Bottom",
     "frequency": "mon",
@@ -893,7 +893,7 @@
     "CCCma comment": ""
   },
   "frn_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.frn.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.frn.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.frn",
     "long_name": "Nitrogen Loss to Sediments and Through Denitrification",
     "frequency": "mon",
@@ -912,7 +912,7 @@
     "CCCma comment": "  "
   },
   "froc_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.froc.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.froc.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.froc",
     "long_name": "Downward Organic Carbon Flux at Ocean Bottom",
     "frequency": "mon",
@@ -931,7 +931,7 @@
     "CCCma comment": ""
   },
   "fsfe_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.fsfe.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.fsfe.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.fsfe",
     "long_name": "Surface Downward Net Flux of Iron",
     "frequency": "mon",
@@ -950,7 +950,7 @@
     "CCCma comment": "  "
   },
   "fsn_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.fsn.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.fsn.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.fsn",
     "long_name": "Surface Downward Net Flux of Nitrogen",
     "frequency": "mon",
@@ -969,7 +969,7 @@
     "CCCma comment": "  "
   },
   "graz_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.graz.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.graz.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.graz",
     "long_name": "Total Grazing of Phytoplankton by Zooplankton",
     "frequency": "mon",
@@ -988,7 +988,7 @@
     "CCCma comment": ""
   },
   "icfriver_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.icfriver.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.icfriver.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.icfriver",
     "long_name": "Flux of Inorganic Carbon into Ocean Surface by Runoff",
     "frequency": "mon",
@@ -1007,7 +1007,7 @@
     "CCCma comment": ""
   },
   "intpp_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.intpp.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.intpp.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.intpp",
     "long_name": "Primary Organic Carbon Production by All Types of Phytoplankton",
     "frequency": "mon",
@@ -1016,17 +1016,17 @@
     "units": "mol m-2 s-1",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacello",
-    "CCCma TS var name": "PPPHY",
+    "CCCma TS var name": "intpp",
     "CCCma diag file": "1m_diad_t",
-    "CCCma optional deck": "vertical_integral_ocean",
-    "CCCma units": "mol m-3 s-1",
+    "CCCma optional deck": "",
+    "CCCma units": "mol m-2 s-1",
     "CCCma hist file": "1m_diad_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "integrate layers 1-10"
   },
   "intppcalc_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.intppcalc.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.intppcalc.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.intppcalc",
     "long_name": "Net Primary Mole Productivity of Carbon by Calcareous Phytoplankton",
     "frequency": "mon",
@@ -1045,7 +1045,7 @@
     "CCCma comment": ""
   },
   "intppdiat_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.intppdiat.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.intppdiat.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.intppdiat",
     "long_name": "Net Primary Organic Carbon Production by Diatoms",
     "frequency": "mon",
@@ -1064,7 +1064,7 @@
     "CCCma comment": ""
   },
   "intppdiaz_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.intppdiaz.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.intppdiaz.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.intppdiaz",
     "long_name": "Net Primary Mole Productivity of Carbon by Diazotrophs",
     "frequency": "mon",
@@ -1083,7 +1083,7 @@
     "CCCma comment": ""
   },
   "intppmisc_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.intppmisc.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.intppmisc.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.intppmisc",
     "long_name": "Net Primary Organic Carbon Production by Other Phytoplankton",
     "frequency": "mon",
@@ -1102,7 +1102,7 @@
     "CCCma comment": ""
   },
   "intppnano_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.intppnano.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.intppnano.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.intppnano",
     "long_name": "Net Primary Organic Carbon Production by Nanophytoplankton",
     "frequency": "mon",
@@ -1121,7 +1121,7 @@
     "CCCma comment": ""
   },
   "intppnitrate_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.intppnitrate.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.intppnitrate.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.intppnitrate",
     "long_name": "Primary Organic Carbon Production by Phytoplankton Based on Nitrate Uptake Alone",
     "frequency": "mon",
@@ -1140,7 +1140,7 @@
     "CCCma comment": "currently saved in N units"
   },
   "intpppico_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.intpppico.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.intpppico.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.intpppico",
     "long_name": "Net Primary Mole Productivity of Carbon by Picophytoplankton",
     "frequency": "mon",
@@ -1159,7 +1159,7 @@
     "CCCma comment": ""
   },
   "limfecalc_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.limfecalc.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.limfecalc.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.limfecalc",
     "long_name": "Iron Limitation of Calcareous Phytoplankton",
     "frequency": "mon",
@@ -1178,7 +1178,7 @@
     "CCCma comment": ""
   },
   "limfediat_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.limfediat.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.limfediat.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.limfediat",
     "long_name": "Iron Limitation of Diatoms",
     "frequency": "mon",
@@ -1197,7 +1197,7 @@
     "CCCma comment": ""
   },
   "limfediaz_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.limfediaz.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.limfediaz.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.limfediaz",
     "long_name": "Iron Limitation of Diazotrophs",
     "frequency": "mon",
@@ -1216,7 +1216,7 @@
     "CCCma comment": ""
   },
   "limfemisc_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.limfemisc.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.limfemisc.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.limfemisc",
     "long_name": "Iron Limitation of Other Phytoplankton",
     "frequency": "mon",
@@ -1235,7 +1235,7 @@
     "CCCma comment": ""
   },
   "limfepico_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.limfepico.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.limfepico.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.limfepico",
     "long_name": "Iron Limitation of Picophytoplankton",
     "frequency": "mon",
@@ -1254,7 +1254,7 @@
     "CCCma comment": ""
   },
   "limirrcalc_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.limirrcalc.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.limirrcalc.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.limirrcalc",
     "long_name": "Irradiance Limitation of Calcareous Phytoplankton",
     "frequency": "mon",
@@ -1273,7 +1273,7 @@
     "CCCma comment": ""
   },
   "limirrdiat_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.limirrdiat.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.limirrdiat.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.limirrdiat",
     "long_name": "Irradiance Limitation of Diatoms",
     "frequency": "mon",
@@ -1292,7 +1292,7 @@
     "CCCma comment": ""
   },
   "limirrdiaz_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.limirrdiaz.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.limirrdiaz.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.limirrdiaz",
     "long_name": "Irradiance Limitation of Diazotrophs",
     "frequency": "mon",
@@ -1311,7 +1311,7 @@
     "CCCma comment": ""
   },
   "limirrmisc_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.limirrmisc.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.limirrmisc.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.limirrmisc",
     "long_name": "Irradiance Limitation of Other Phytoplankton",
     "frequency": "mon",
@@ -1330,7 +1330,7 @@
     "CCCma comment": "L1"
   },
   "limirrpico_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.limirrpico.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.limirrpico.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.limirrpico",
     "long_name": "Irradiance Limitation of Picophytoplankton",
     "frequency": "mon",
@@ -1349,7 +1349,7 @@
     "CCCma comment": ""
   },
   "limncalc_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.limncalc.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.limncalc.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.limncalc",
     "long_name": "Nitrogen Limitation of Calcareous Phytoplankton",
     "frequency": "mon",
@@ -1368,7 +1368,7 @@
     "CCCma comment": ""
   },
   "limndiat_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.limndiat.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.limndiat.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.limndiat",
     "long_name": "Nitrogen Limitation of Diatoms",
     "frequency": "mon",
@@ -1387,7 +1387,7 @@
     "CCCma comment": ""
   },
   "limndiaz_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.limndiaz.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.limndiaz.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.limndiaz",
     "long_name": "Nitrogen Limitation of Diazotrophs",
     "frequency": "mon",
@@ -1406,7 +1406,7 @@
     "CCCma comment": ""
   },
   "limnmisc_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.limnmisc.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.limnmisc.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.limnmisc",
     "long_name": "Nitrogen Limitation of Other Phytoplankton",
     "frequency": "mon",
@@ -1425,7 +1425,7 @@
     "CCCma comment": "L1"
   },
   "limnpico_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.limnpico.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.limnpico.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.limnpico",
     "long_name": "Nitrogen Limitation of Picophytoplankton",
     "frequency": "mon",
@@ -1444,7 +1444,7 @@
     "CCCma comment": ""
   },
   "nh4_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.nh4.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.nh4.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.nh4",
     "long_name": "Dissolved Ammonium Concentration",
     "frequency": "mon",
@@ -1462,27 +1462,8 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
-  "no3_tavg-d0m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.no3.tavg-d0m-hxy-sea.mon.GLB",
-    "CMIP6 Compound Name": "Omon.no3os",
-    "long_name": "Surface Dissolved Nitrate Concentration",
-    "frequency": "mon",
-    "region": "glb",
-    "standard_name": "mole_concentration_of_nitrate_in_sea_water",
-    "units": "mol m-3",
-    "dimensions": "longitude latitude time depth0m",
-    "cell_measures": "area: areacello",
-    "CCCma TS var name": "no3os",
-    "CCCma diag file": "1m_btrc_t",
-    "CCCma optional deck": "",
-    "CCCma units": "mol m-3",
-    "CCCma hist file": "1m_btrc_t",
-    "CCCma hist var names": "",
-    "CCCma hist var frequency": "",
-    "CCCma comment": "L1*1e-3"
-  },
   "no3_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.no3.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.no3.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.no3",
     "long_name": "Dissolved Nitrate Concentration",
     "frequency": "mon",
@@ -1500,17 +1481,17 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "*1e-3"
   },
-  "o2_tavg-d0m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.o2.tavg-d0m-hxy-sea.mon.GLB",
-    "CMIP6 Compound Name": "Omon.o2os",
-    "long_name": "Surface Dissolved Oxygen Concentration",
+  "no3_tavg-ols-hxy-sea": {
+    "CMIP7 Compound Name": "ocnBgchem.no3.tavg-ols-hxy-sea.mon.glb",
+    "CMIP6 Compound Name": "Omon.no3os",
+    "long_name": "Surface Dissolved Nitrate Concentration",
     "frequency": "mon",
     "region": "glb",
-    "standard_name": "mole_concentration_of_dissolved_molecular_oxygen_in_sea_water",
+    "standard_name": "mole_concentration_of_nitrate_in_sea_water",
     "units": "mol m-3",
-    "dimensions": "longitude latitude time depth0m",
+    "dimensions": "longitude latitude time osurf",
     "cell_measures": "area: areacello",
-    "CCCma TS var name": "o2os",
+    "CCCma TS var name": "no3os",
     "CCCma diag file": "1m_btrc_t",
     "CCCma optional deck": "",
     "CCCma units": "mol m-3",
@@ -1520,7 +1501,7 @@
     "CCCma comment": "L1*1e-3"
   },
   "o2_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.o2.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.o2.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.o2",
     "long_name": "Dissolved Oxygen Concentration",
     "frequency": "mon",
@@ -1538,8 +1519,27 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "*1e-3"
   },
+  "o2_tavg-ols-hxy-sea": {
+    "CMIP7 Compound Name": "ocnBgchem.o2.tavg-ols-hxy-sea.mon.glb",
+    "CMIP6 Compound Name": "Omon.o2os",
+    "long_name": "Surface Dissolved Oxygen Concentration",
+    "frequency": "mon",
+    "region": "glb",
+    "standard_name": "mole_concentration_of_dissolved_molecular_oxygen_in_sea_water",
+    "units": "mol m-3",
+    "dimensions": "longitude latitude time osurf",
+    "cell_measures": "area: areacello",
+    "CCCma TS var name": "o2os",
+    "CCCma diag file": "1m_btrc_t",
+    "CCCma optional deck": "",
+    "CCCma units": "mol m-3",
+    "CCCma hist file": "1m_btrc_t",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma comment": "L1*1e-3"
+  },
   "o2sat_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.o2sat.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.o2sat.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.o2sat",
     "long_name": "Dissolved Oxygen Concentration at Saturation",
     "frequency": "mon",
@@ -1558,7 +1558,7 @@
     "CCCma comment": "calculated offline"
   },
   "ocfriver_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.ocfriver.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.ocfriver.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.ocfriver",
     "long_name": "Flux of Organic Carbon into Ocean Surface by Runoff",
     "frequency": "mon",
@@ -1577,7 +1577,7 @@
     "CCCma comment": ""
   },
   "ph_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.ph.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.ph.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.ph",
     "long_name": "pH",
     "frequency": "mon",
@@ -1595,27 +1595,8 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "calculated offline for subsurface layers"
   },
-  "phyc_tavg-d0m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.phyc.tavg-d0m-hxy-sea.mon.GLB",
-    "CMIP6 Compound Name": "Omon.phycos",
-    "long_name": "Sea Surface Phytoplankton Carbon Concentration",
-    "frequency": "mon",
-    "region": "glb",
-    "standard_name": "mole_concentration_of_phytoplankton_expressed_as_carbon_in_sea_water",
-    "units": "mol m-3",
-    "dimensions": "longitude latitude time depth0m",
-    "cell_measures": "area: areacello",
-    "CCCma TS var name": "phycos",
-    "CCCma diag file": "1m_btrc_t",
-    "CCCma optional deck": "",
-    "CCCma units": "mol m-3",
-    "CCCma hist file": "1m_btrc_t",
-    "CCCma hist var names": "",
-    "CCCma hist var frequency": "",
-    "CCCma comment": "L1*0.006625"
-  },
   "phyc_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.phyc.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.phyc.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.phyc",
     "long_name": "Phytoplankton Carbon Concentration",
     "frequency": "mon",
@@ -1633,8 +1614,27 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "*0.006625"
   },
+  "phyc_tavg-ols-hxy-sea": {
+    "CMIP7 Compound Name": "ocnBgchem.phyc.tavg-ols-hxy-sea.mon.glb",
+    "CMIP6 Compound Name": "Omon.phycos",
+    "long_name": "Sea Surface Phytoplankton Carbon Concentration",
+    "frequency": "mon",
+    "region": "glb",
+    "standard_name": "mole_concentration_of_phytoplankton_expressed_as_carbon_in_sea_water",
+    "units": "mol m-3",
+    "dimensions": "longitude latitude time osurf",
+    "cell_measures": "area: areacello",
+    "CCCma TS var name": "phycos",
+    "CCCma diag file": "1m_btrc_t",
+    "CCCma optional deck": "",
+    "CCCma units": "mol m-3",
+    "CCCma hist file": "1m_btrc_t",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma comment": "L1*0.006625"
+  },
   "phycalc_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.phycalc.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.phycalc.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.phycalc",
     "long_name": "Mole Concentration of Calcareous Phytoplankton Expressed as Carbon in Sea Water",
     "frequency": "mon",
@@ -1653,7 +1653,7 @@
     "CCCma comment": ""
   },
   "phydiat_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.phydiat.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.phydiat.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.phydiat",
     "long_name": "Mole Concentration of Diatoms Expressed as Carbon in Sea Water",
     "frequency": "mon",
@@ -1672,7 +1672,7 @@
     "CCCma comment": ""
   },
   "phydiaz_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.phydiaz.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.phydiaz.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.phydiaz",
     "long_name": "Mole Concentration of Diazotrophs Expressed as Carbon in Sea Water",
     "frequency": "mon",
@@ -1691,7 +1691,7 @@
     "CCCma comment": ""
   },
   "phymisc_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.phymisc.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.phymisc.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.phymisc",
     "long_name": "Mole Concentration of Miscellaneous Phytoplankton Expressed as Carbon in Sea Water",
     "frequency": "mon",
@@ -1710,7 +1710,7 @@
     "CCCma comment": ""
   },
   "phypico_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.phypico.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.phypico.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.phypico",
     "long_name": "Mole Concentration of Picophytoplankton Expressed as Carbon in Sea Water",
     "frequency": "mon",
@@ -1729,7 +1729,7 @@
     "CCCma comment": ""
   },
   "po4_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.po4.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.po4.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.po4",
     "long_name": "Total Dissolved Inorganic Phosphorus Concentration",
     "frequency": "mon",
@@ -1747,27 +1747,8 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
-  "pp_tavg-d0m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.pp.tavg-d0m-hxy-sea.mon.GLB",
-    "CMIP6 Compound Name": "Omon.ppos",
-    "long_name": "Primary Carbon Production by Phytoplankton",
-    "frequency": "mon",
-    "region": "glb",
-    "standard_name": "tendency_of_mole_concentration_of_particulate_organic_matter_expressed_as_carbon_in_sea_water_due_to_net_primary_production",
-    "units": "mol m-3 s-1",
-    "dimensions": "longitude latitude time depth0m",
-    "cell_measures": "area: areacello",
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma optional deck": "",
-    "CCCma units": "",
-    "CCCma hist file": "N/A",
-    "CCCma hist var names": "",
-    "CCCma hist var frequency": "",
-    "CCCma comment": "variable description ambiguous or redundant; does not appear in Orr et al"
-  },
   "pp_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.pp.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.pp.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.pp",
     "long_name": "Primary Carbon Production by Phytoplankton",
     "frequency": "mon",
@@ -1785,15 +1766,15 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "variable description ambiguous or redundant; does not appear in Orr et al"
   },
-  "si_tavg-d0m-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.si.tavg-d0m-hxy-sea.mon.GLB",
-    "CMIP6 Compound Name": "Omon.sios",
-    "long_name": "Surface Total Dissolved Inorganic Silicon Concentration",
+  "pp_tavg-ols-hxy-sea": {
+    "CMIP7 Compound Name": "ocnBgchem.pp.tavg-ols-hxy-sea.mon.glb",
+    "CMIP6 Compound Name": "Omon.ppos",
+    "long_name": "Primary Carbon Production by Phytoplankton",
     "frequency": "mon",
     "region": "glb",
-    "standard_name": "mole_concentration_of_dissolved_inorganic_silicon_in_sea_water",
-    "units": "mol m-3",
-    "dimensions": "longitude latitude time depth0m",
+    "standard_name": "tendency_of_mole_concentration_of_particulate_organic_matter_expressed_as_carbon_in_sea_water_due_to_net_primary_production",
+    "units": "mol m-3 s-1",
+    "dimensions": "longitude latitude time osurf",
     "cell_measures": "area: areacello",
     "CCCma TS var name": null,
     "CCCma diag file": null,
@@ -1802,10 +1783,10 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "variable description ambiguous or redundant; does not appear in Orr et al"
   },
   "si_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.si.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.si.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.si",
     "long_name": "Total Dissolved Inorganic Silicon Concentration",
     "frequency": "mon",
@@ -1823,8 +1804,27 @@
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
+  "si_tavg-ols-hxy-sea": {
+    "CMIP7 Compound Name": "ocnBgchem.si.tavg-ols-hxy-sea.mon.glb",
+    "CMIP6 Compound Name": "Omon.sios",
+    "long_name": "Surface Total Dissolved Inorganic Silicon Concentration",
+    "frequency": "mon",
+    "region": "glb",
+    "standard_name": "mole_concentration_of_dissolved_inorganic_silicon_in_sea_water",
+    "units": "mol m-3",
+    "dimensions": "longitude latitude time osurf",
+    "cell_measures": "area: areacello",
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma optional deck": "",
+    "CCCma units": "",
+    "CCCma hist file": "N/A",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma comment": ""
+  },
   "sialgc_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "ocnBgchem.sialgc.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.sialgc.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sialgc",
     "long_name": "Total Ice Algal Carbon Amount in Sea Ice",
     "frequency": "mon",
@@ -1843,7 +1843,7 @@
     "CCCma comment": ""
   },
   "sichl_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "ocnBgchem.sichl.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.sichl.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sichl",
     "long_name": "Amount of Total Ice Algae Expressed as Chlorophyll in Sea Ice",
     "frequency": "mon",
@@ -1862,7 +1862,7 @@
     "CCCma comment": ""
   },
   "sigpp_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "ocnBgchem.sigpp.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.sigpp.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sigpp",
     "long_name": "Gross Primary Productivity in Sea Ice as Carbon Amount Flux",
     "frequency": "mon",
@@ -1881,7 +1881,7 @@
     "CCCma comment": ""
   },
   "sino3_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "ocnBgchem.sino3.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.sino3.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sino3",
     "long_name": "Dissolved Nitrate Amount in Sea Ice",
     "frequency": "mon",
@@ -1900,7 +1900,7 @@
     "CCCma comment": ""
   },
   "sisi_tavg-u-hxy-si": {
-    "CMIP7 Compound Name": "ocnBgchem.sisi.tavg-u-hxy-si.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.sisi.tavg-u-hxy-si.mon.glb",
     "CMIP6 Compound Name": "SImon.sisi",
     "long_name": "Dissolved Silicon Amount in Sea Ice",
     "frequency": "mon",
@@ -1919,7 +1919,7 @@
     "CCCma comment": ""
   },
   "spco2_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.spco2.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.spco2.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.spco2",
     "long_name": "Surface Aqueous Partial Pressure of CO2",
     "frequency": "mon",
@@ -1938,7 +1938,7 @@
     "CCCma comment": "*0.101325"
   },
   "talk_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.talk.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.talk.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.talk",
     "long_name": "Total Alkalinity",
     "frequency": "mon",
@@ -1957,7 +1957,7 @@
     "CCCma comment": "*1e-3"
   },
   "zmeso_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.zmeso.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.zmeso.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.zmeso",
     "long_name": "Mole Concentration of Mesozooplankton Expressed as Carbon in Sea Water",
     "frequency": "mon",
@@ -1976,7 +1976,7 @@
     "CCCma comment": ""
   },
   "zmicro_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.zmicro.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.zmicro.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.zmicro",
     "long_name": "Mole Concentration of Microzooplankton Expressed as Carbon in Sea Water",
     "frequency": "mon",
@@ -1995,7 +1995,7 @@
     "CCCma comment": ""
   },
   "zmisc_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.zmisc.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.zmisc.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.zmisc",
     "long_name": "Mole Concentration of Other Zooplankton Expressed as Carbon in Sea Water",
     "frequency": "mon",
@@ -2014,7 +2014,7 @@
     "CCCma comment": ""
   },
   "zooc_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocnBgchem.zooc.tavg-ol-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "ocnBgchem.zooc.tavg-ol-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Omon.zooc",
     "long_name": "Zooplankton Carbon Concentration",
     "frequency": "mon",
