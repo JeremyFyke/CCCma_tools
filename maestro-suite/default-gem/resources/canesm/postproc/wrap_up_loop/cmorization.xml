@@ -3,9 +3,9 @@
     <BATCH
         catchup="9"
         machine="${FRONTEND}"
-        memory="6G"
+        memory="30G"
         queue="${FRONTEND_DEFAULT_Q}"
-        cpu="2"
+        cpu="4"
         wallclock="30"
         soumet_args="-shell bash"
     />
