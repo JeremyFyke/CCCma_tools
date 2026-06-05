@@ -16,7 +16,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "siconc_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "seaIce.siconc.tavg-u-hxy-u.mon.30S-90S",
@@ -35,7 +36,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "sithick_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.sithick.tavg-u-hxy-si.mon.30S-90S",
@@ -54,7 +56,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "sitimefrac_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "seaIce.sitimefrac.tavg-u-hxy-sea.mon.30S-90S",
@@ -73,7 +76,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "siu_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.siu.tavg-u-hxy-si.mon.30S-90S",
@@ -92,7 +96,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "siv_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.siv.tavg-u-hxy-si.mon.30S-90S",
@@ -111,7 +116,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "snd_tavg-u-hxy-sn": {
     "CMIP7 Compound Name": "seaIce.snd.tavg-u-hxy-sn.mon.30S-90S",
@@ -130,7 +136,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "ts_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.ts.tavg-u-hxy-si.mon.30S-90S",
@@ -149,6 +156,7 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   }
 }

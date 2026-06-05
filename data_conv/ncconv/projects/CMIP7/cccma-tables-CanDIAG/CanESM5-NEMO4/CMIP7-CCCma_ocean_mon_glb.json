@@ -16,7 +16,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "GS: We provide Omon.pfscint instead."
+    "CCCma comment": "",
+    "CCCma internal comment": "GS: We provide Omon.pfscint instead."
   },
   "agessc_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.agessc.tavg-ol-hxy-sea.mon.GLB",
@@ -35,7 +36,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added by NS (set key_top and key_my_trc)."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Added by NS (set key_top and key_my_trc)."
   },
   "bigthetao_tavg-ol-hm-sea": {
     "CMIP7 Compound Name": "ocean.bigthetao.tavg-ol-hm-sea.mon.GLB",
@@ -54,7 +56,8 @@
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "Provided as a time-series; the dimensions given by the CMIP7 Data Request, '(olevel, time)', are in error."
+    "CCCma comment": "",
+    "CCCma internal comment": "Provided as a time-series; the dimensions given by the CMIP7 Data Request, '(olevel, time)', are in error."
   },
   "bigthetao_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.bigthetao.tavg-ol-hxy-sea.mon.GLB",
@@ -73,7 +76,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "chcint_tavg-op4-hxy-sea": {
     "CMIP7 Compound Name": "ocean.chcint.tavg-op4-hxy-sea.mon.GLB",
@@ -92,7 +96,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "evspsbl_tavg-u-hxy-ifs": {
     "CMIP7 Compound Name": "ocean.evspsbl.tavg-u-hxy-ifs.mon.GLB",
@@ -111,7 +116,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Consistency between the document and nemo code checked by DY (key_coupled + conservative method), DY. 2. Post-processing: change sign."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Consistency between the document and nemo code checked by DY (key_coupled + conservative method), DY. 2. Post-processing: change sign."
   },
   "ficeberg_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.ficeberg.tavg-ol-hxy-sea.mon.GLB",
@@ -130,7 +136,8 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "ficeberg_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.ficeberg.tavg-u-hxy-sea.mon.GLB",
@@ -149,7 +156,8 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "flandice_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.flandice.tavg-u-hxy-sea.mon.GLB",
@@ -168,7 +176,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "friver_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.friver.tavg-u-hxy-sea.mon.GLB",
@@ -187,7 +196,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Consistency between the document and nemo code checked by DY."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Consistency between the document and nemo code checked by DY."
   },
   "hfacrossline_tavg-u-ht-sea": {
     "CMIP7 Compound Name": "ocean.hfacrossline.tavg-u-ht-sea.mon.GLB",
@@ -206,7 +216,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "hfbasin_tavg-u-hyb-sea": {
     "CMIP7 Compound Name": "ocean.hfbasin.tavg-u-hyb-sea.mon.GLB",
@@ -225,7 +236,8 @@
     "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS. GS: added as sophtadv + sophtldf"
+    "CCCma comment": "",
+    "CCCma internal comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS. GS: added as sophtadv + sophtldf"
   },
   "hfbasinpadv_tavg-u-hyb-sea": {
     "CMIP7 Compound Name": "ocean.hfbasinpadv.tavg-u-hyb-sea.mon.GLB",
@@ -244,7 +256,8 @@
     "CCCma hist file": "N/A ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " "
+    "CCCma comment": "",
+    "CCCma internal comment": " "
   },
   "hfbasinpmadv_tavg-u-hyb-sea": {
     "CMIP7 Compound Name": "ocean.hfbasinpmadv.tavg-u-hyb-sea.mon.GLB",
@@ -263,7 +276,8 @@
     "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS."
+    "CCCma comment": "",
+    "CCCma internal comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS."
   },
   "hfbasinpmdiff_tavg-u-hyb-sea": {
     "CMIP7 Compound Name": "ocean.hfbasinpmdiff.tavg-u-hyb-sea.mon.GLB",
@@ -282,7 +296,8 @@
     "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS."
+    "CCCma comment": "",
+    "CCCma internal comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS."
   },
   "hfbasinpsmadv_tavg-u-hyb-sea": {
     "CMIP7 Compound Name": "ocean.hfbasinpsmadv.tavg-u-hyb-sea.mon.GLB",
@@ -301,7 +316,8 @@
     "CCCma hist file": "N/A ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " "
+    "CCCma comment": "",
+    "CCCma internal comment": " "
   },
   "hfds_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.hfds.tavg-u-hxy-sea.mon.GLB",
@@ -320,7 +336,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. hfrainds, hfevapds and hfrunoffds are computed separately (see nemo_book, p77 or trasbc.F90), but set to zeros as requied by the OMIP guide paper, DY. "
+    "CCCma comment": "",
+    "CCCma internal comment": "1. hfrainds, hfevapds and hfrunoffds are computed separately (see nemo_book, p77 or trasbc.F90), but set to zeros as requied by the OMIP guide paper, DY. "
   },
   "hfevapds_tavg-u-hxy-ifs": {
     "CMIP7 Compound Name": "ocean.hfevapds.tavg-u-hxy-ifs.mon.GLB",
@@ -339,7 +356,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " Added by NL directly from XIOS."
+    "CCCma comment": "",
+    "CCCma internal comment": " Added by NL directly from XIOS."
   },
   "hfgeou_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.hfgeou.tavg-u-hxy-sea.mon.GLB",
@@ -358,7 +376,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "Currently zero in orca1. "
+    "CCCma comment": "",
+    "CCCma internal comment": "Currently zero in orca1. "
   },
   "hfibthermds_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.hfibthermds.tavg-ol-hxy-sea.mon.GLB",
@@ -377,7 +396,8 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "hfibthermds_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.hfibthermds.tavg-u-hxy-sea.mon.GLB",
@@ -396,7 +416,8 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "hfrainds_tavg-u-hxy-ifs": {
     "CMIP7 Compound Name": "ocean.hfrainds.tavg-u-hxy-ifs.mon.GLB",
@@ -415,7 +436,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "key_diaar5; key_coupled; 'conservative'; (frcv(jpr_rain)%z3(:,:,1) * rcp * tsn(:,:,1,jp_tem)). Would need coupled model (the document requires both liquid and frozen precipitation here, but the code has the frozen portion in hfsnthermds currently).  "
+    "CCCma comment": "",
+    "CCCma internal comment": "key_diaar5; key_coupled; 'conservative'; (frcv(jpr_rain)%z3(:,:,1) * rcp * tsn(:,:,1,jp_tem)). Would need coupled model (the document requires both liquid and frozen precipitation here, but the code has the frozen portion in hfsnthermds currently).  "
   },
   "hfrunoffds_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.hfrunoffds.tavg-ol-hxy-sea.mon.GLB",
@@ -434,7 +456,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "hfrunoffds_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.hfrunoffds.tavg-u-hxy-sea.mon.GLB",
@@ -453,7 +476,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "Added by NL directly from XIOS."
+    "CCCma comment": "",
+    "CCCma internal comment": "Added by NL directly from XIOS."
   },
   "hfsnthermds_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.hfsnthermds.tavg-ol-hxy-sea.mon.GLB",
@@ -472,7 +496,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "hfsnthermds_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.hfsnthermds.tavg-u-hxy-sea.mon.GLB",
@@ -491,7 +516,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "hfx_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.hfx.tavg-ol-hxy-sea.mon.GLB",
@@ -510,7 +536,8 @@
     "CCCma hist file": "1m_grid_u",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "hfx_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.hfx.tavg-u-hxy-sea.mon.GLB",
@@ -529,7 +556,8 @@
     "CCCma hist file": "1m_grid_u",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "hfy_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.hfy.tavg-ol-hxy-sea.mon.GLB",
@@ -548,7 +576,8 @@
     "CCCma hist file": "1m_grid_v",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "hfy_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.hfy.tavg-u-hxy-sea.mon.GLB",
@@ -567,7 +596,8 @@
     "CCCma hist file": "1m_grid_v",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "htovgyre_tavg-u-hyb-sea": {
     "CMIP7 Compound Name": "ocean.htovgyre.tavg-u-hyb-sea.mon.GLB",
@@ -586,7 +616,8 @@
     "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS."
+    "CCCma comment": "",
+    "CCCma internal comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS."
   },
   "htovovrt_tavg-u-hyb-sea": {
     "CMIP7 Compound Name": "ocean.htovovrt.tavg-u-hyb-sea.mon.GLB",
@@ -605,7 +636,8 @@
     "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS."
+    "CCCma comment": "",
+    "CCCma internal comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS."
   },
   "masscello_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.masscello.tavg-ol-hxy-sea.mon.GLB",
@@ -624,7 +656,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "The Boussinesq reference density rhozero is 1026.0 kg m-3"
+    "CCCma comment": "",
+    "CCCma internal comment": "The Boussinesq reference density rhozero is 1026.0 kg m-3"
   },
   "masso_tavg-u-hm-sea": {
     "CMIP7 Compound Name": "ocean.masso.tavg-u-hm-sea.mon.GLB",
@@ -643,7 +676,8 @@
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "The Boussinesq reference density rhozero is 1026.0 kg m-3"
+    "CCCma comment": "",
+    "CCCma internal comment": "The Boussinesq reference density rhozero is 1026.0 kg m-3"
   },
   "mfo_tavg-u-ht-sea": {
     "CMIP7 Compound Name": "ocean.mfo.tavg-u-ht-sea.mon.GLB",
@@ -662,7 +696,8 @@
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added by DY in offline computation routines (a mask file with 15 sections is provided by OS). 2. Post-processing: add definitions of oline."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Added by DY in offline computation routines (a mask file with 15 sections is provided by OS). 2. Post-processing: add definitions of oline."
   },
   "mlotst_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.mlotst.tavg-u-hxy-sea.mon.GLB",
@@ -681,7 +716,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added by DY"
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Added by DY"
   },
   "mlotst_tmax-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.mlotst.tmax-u-hxy-sea.mon.GLB",
@@ -700,7 +736,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added by DY."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Added by DY."
   },
   "mlotst_tmin-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.mlotst.tmin-u-hxy-sea.mon.GLB",
@@ -719,7 +756,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added by DY."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Added by DY."
   },
   "mlotstsq_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.mlotstsq.tavg-u-hxy-sea.mon.GLB",
@@ -738,7 +776,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " 1. Added by DY based on the document"
+    "CCCma comment": "",
+    "CCCma internal comment": " 1. Added by DY based on the document"
   },
   "mpw_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.mpw.tavg-u-hxy-sea.mon.GLB",
@@ -757,7 +796,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "mpwswell_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.mpwswell.tavg-u-hxy-sea.mon.GLB",
@@ -776,7 +816,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "mpwwindsea_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.mpwwindsea.tavg-u-hxy-sea.mon.GLB",
@@ -795,7 +836,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "msftbarot_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.msftbarot.tavg-u-hxy-sea.mon.GLB",
@@ -814,7 +856,8 @@
     "CCCma hist file": "1m_grid_u",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "msftm_tavg-ol-hyb-sea": {
     "CMIP7 Compound Name": "ocean.msftm.tavg-ol-hyb-sea.mon.GLB",
@@ -833,7 +876,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Removed by GJS; we provide msftyz."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Removed by GJS; we provide msftyz."
   },
   "msftm_tavg-rho-hyb-sea": {
     "CMIP7 Compound Name": "ocean.msftm.tavg-rho-hyb-sea.mon.GLB",
@@ -852,7 +896,8 @@
     "CCCma hist file": " ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "Requested that the time average of the streamfunction be accumulated using each model time step (Griffies et al, Apr. 2016). "
+    "CCCma comment": "",
+    "CCCma internal comment": "Requested that the time average of the streamfunction be accumulated using each model time step (Griffies et al, Apr. 2016). "
   },
   "msftmmpa_tavg-ol-hyb-sea": {
     "CMIP7 Compound Name": "ocean.msftmmpa.tavg-ol-hyb-sea.mon.GLB",
@@ -871,7 +916,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "msftmmpa_tavg-rho-hyb-sea": {
     "CMIP7 Compound Name": "ocean.msftmmpa.tavg-rho-hyb-sea.mon.GLB",
@@ -890,7 +936,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "msftmsmpa_tavg-ol-hyb-sea": {
     "CMIP7 Compound Name": "ocean.msftmsmpa.tavg-ol-hyb-sea.mon.GLB",
@@ -909,7 +956,8 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "msfty_tavg-ol-ht-sea": {
     "CMIP7 Compound Name": "ocean.msfty.tavg-ol-ht-sea.mon.GLB",
@@ -928,7 +976,8 @@
     "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1.Added by NL, part of the fields defined in XIOS (TODO, validate)."
+    "CCCma comment": "",
+    "CCCma internal comment": "1.Added by NL, part of the fields defined in XIOS (TODO, validate)."
   },
   "msfty_tavg-rho-ht-sea": {
     "CMIP7 Compound Name": "ocean.msfty.tavg-rho-ht-sea.mon.GLB",
@@ -947,7 +996,8 @@
     "CCCma hist file": " ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " "
+    "CCCma comment": "",
+    "CCCma internal comment": " "
   },
   "msftypa_tavg-ol-ht-sea": {
     "CMIP7 Compound Name": "ocean.msftypa.tavg-ol-ht-sea.mon.GLB",
@@ -966,7 +1016,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "msftypa_tavg-rho-ht-sea": {
     "CMIP7 Compound Name": "ocean.msftypa.tavg-rho-ht-sea.mon.GLB",
@@ -985,7 +1036,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "obvfsq_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.obvfsq.tavg-ol-hxy-sea.mon.GLB",
@@ -1004,7 +1056,8 @@
     "CCCma hist file": "1m_grid_w",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added by DY (set key_diaar5); Also note that the negative values appeared have to do with the formulation, see paper by Jack and McDougall (1995) for detail, DY. "
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Added by DY (set key_diaar5); Also note that the negative values appeared have to do with the formulation, see paper by Jack and McDougall (1995) for detail, DY. "
   },
   "osaltpsmadvect_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.osaltpsmadvect.tavg-ol-hxy-sea.mon.GLB",
@@ -1023,7 +1076,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "pbo_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.pbo.tavg-u-hxy-sea.mon.GLB",
@@ -1042,7 +1096,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Consistency between the document and nemo code checked by DY. Requires adjustment (see OMIP doc, p3253); the reference for the adjustment is in p70 (229) of Griffies and Greatbatch (2012). Or make a note in meta data. 2. Post-processing: (1) unit conversion ( * 1e+4 )."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Consistency between the document and nemo code checked by DY. Requires adjustment (see OMIP doc, p3253); the reference for the adjustment is in p70 (229) of Griffies and Greatbatch (2012). Or make a note in meta data. 2. Post-processing: (1) unit conversion ( * 1e+4 )."
   },
   "pfscint_tavg-op4-hxy-sea": {
     "CMIP7 Compound Name": "ocean.pfscint.tavg-op4-hxy-sea.mon.GLB",
@@ -1061,7 +1116,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "phcint_tavg-op4-hxy-sea": {
     "CMIP7 Compound Name": "ocean.phcint.tavg-op4-hxy-sea.mon.GLB",
@@ -1080,7 +1136,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "pso_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.pso.tavg-u-hxy-sea.mon.GLB",
@@ -1099,7 +1156,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "rsds_tavg-u-hxy-ifs": {
     "CMIP7 Compound Name": "ocean.rsds.tavg-u-hxy-ifs.mon.GLB",
@@ -1118,7 +1176,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "rsus_tavg-u-hxy-ifs": {
     "CMIP7 Compound Name": "ocean.rsus.tavg-u-hxy-ifs.mon.GLB",
@@ -1137,7 +1196,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "scint_tavg-op4-hxy-sea": {
     "CMIP7 Compound Name": "ocean.scint.tavg-op4-hxy-sea.mon.GLB",
@@ -1156,7 +1216,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "GS: We provide Omon.pfscint instead."
+    "CCCma comment": "",
+    "CCCma internal comment": "GS: We provide Omon.pfscint instead."
   },
   "sduo_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.sduo.tavg-u-hxy-sea.mon.GLB",
@@ -1175,7 +1236,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "sdvo_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.sdvo.tavg-u-hxy-sea.mon.GLB",
@@ -1194,7 +1256,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "sf6_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.sf6.tavg-ol-hxy-sea.mon.GLB",
@@ -1213,7 +1276,8 @@
     "CCCma hist file": "1m_btrc_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " "
+    "CCCma comment": "",
+    "CCCma internal comment": " "
   },
   "sfacrossline_tavg-u-ht-sea": {
     "CMIP7 Compound Name": "ocean.sfacrossline.tavg-u-ht-sea.mon.GLB",
@@ -1232,7 +1296,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "sfdsi_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.sfdsi.tavg-u-hxy-sea.mon.GLB",
@@ -1251,7 +1316,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Consistency between the document and nemo code checked by DY (set key_diaar5)."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Consistency between the document and nemo code checked by DY (set key_diaar5)."
   },
   "sfriver_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.sfriver.tavg-u-hxy-sea.mon.GLB",
@@ -1270,7 +1336,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "zeros"
+    "CCCma comment": "",
+    "CCCma internal comment": "zeros"
   },
   "sfx_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.sfx.tavg-ol-hxy-sea.mon.GLB",
@@ -1289,7 +1356,8 @@
     "CCCma hist file": "1m_grid_u",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "sfx_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.sfx.tavg-u-hxy-sea.mon.GLB",
@@ -1308,7 +1376,8 @@
     "CCCma hist file": "1m_grid_u",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "sfy_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.sfy.tavg-ol-hxy-sea.mon.GLB",
@@ -1327,7 +1396,8 @@
     "CCCma hist file": "1m_grid_v",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "sfy_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.sfy.tavg-u-hxy-sea.mon.GLB",
@@ -1346,7 +1416,8 @@
     "CCCma hist file": "1m_grid_v",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "siflfwbot_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.siflfwbot.tavg-u-hxy-sea.mon.GLB",
@@ -1365,7 +1436,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "Added by GS as -fmmflx in iceupdate.F90."
+    "CCCma comment": "",
+    "CCCma internal comment": "Added by GS as -fmmflx in iceupdate.F90."
   },
   "sltbasin_tavg-u-hyb-sea": {
     "CMIP7 Compound Name": "ocean.sltbasin.tavg-u-hyb-sea.mon.GLB",
@@ -1384,7 +1456,8 @@
     "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "sltovgyre_tavg-u-hyb-sea": {
     "CMIP7 Compound Name": "ocean.sltovgyre.tavg-u-hyb-sea.mon.GLB",
@@ -1403,7 +1476,8 @@
     "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS."
+    "CCCma comment": "",
+    "CCCma internal comment": "NL: Remove the operation in pycmor because it is now taken directly from the output of XIOS."
   },
   "sltovovrt_tavg-u-hyb-sea": {
     "CMIP7 Compound Name": "ocean.sltovovrt.tavg-u-hyb-sea.mon.GLB",
@@ -1422,7 +1496,8 @@
     "CCCma hist file": "1m_diaptr",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1.Added by NL, part of the fields defined in XIOS."
+    "CCCma comment": "",
+    "CCCma internal comment": "1.Added by NL, part of the fields defined in XIOS."
   },
   "so_tavg-ol-hm-sea": {
     "CMIP7 Compound Name": "ocean.so.tavg-ol-hm-sea.mon.GLB",
@@ -1441,7 +1516,8 @@
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "Provided as a time-series; the dimensions given by the CMIP7 Data Request, '(olevel, time)', are in error."
+    "CCCma comment": "",
+    "CCCma internal comment": "Provided as a time-series; the dimensions given by the CMIP7 Data Request, '(olevel, time)', are in error."
   },
   "so_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.so.tavg-ol-hxy-sea.mon.GLB",
@@ -1460,7 +1536,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Consistency between the document and nemo code checked by DY."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Consistency between the document and nemo code checked by DY."
   },
   "sob_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.sob.tavg-u-hxy-sea.mon.GLB",
@@ -1479,7 +1556,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added by DY (set key_diaar5)."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Added by DY (set key_diaar5)."
   },
   "sos_tavg-u-hm-sea": {
     "CMIP7 Compound Name": "ocean.sos.tavg-u-hm-sea.mon.GLB",
@@ -1498,7 +1576,8 @@
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added by DY (set key_diaar5)."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Added by DY (set key_diaar5)."
   },
   "sos_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.sos.tavg-u-hxy-sea.mon.GLB",
@@ -1517,7 +1596,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Consistency between the document and nemo code checked by DY. "
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Consistency between the document and nemo code checked by DY. "
   },
   "sossq_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.sossq.tavg-u-hxy-sea.mon.GLB",
@@ -1536,7 +1616,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "Added by NL directly from NEMO4."
+    "CCCma comment": "",
+    "CCCma internal comment": "Added by NL directly from NEMO4."
   },
   "sw17O_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.sw17O.tavg-ol-hxy-sea.mon.GLB",
@@ -1555,7 +1636,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "sw18O_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.sw18O.tavg-ol-hxy-sea.mon.GLB",
@@ -1574,7 +1656,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "sw2H_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.sw2H.tavg-ol-hxy-sea.mon.GLB",
@@ -1593,7 +1676,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "swh_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.swh.tavg-u-hxy-sea.mon.GLB",
@@ -1612,7 +1696,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "swhmax_tmax-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.swhmax.tmax-u-hxy-sea.mon.GLB",
@@ -1631,7 +1716,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "swhswell_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.swhswell.tavg-u-hxy-sea.mon.GLB",
@@ -1650,7 +1736,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "swhwindsea_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.swhwindsea.tavg-u-hxy-sea.mon.GLB",
@@ -1669,7 +1756,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "t17d_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.t17d.tavg-u-hxy-sea.mon.GLB",
@@ -1688,7 +1776,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "t20d_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.t20d.tavg-u-hxy-sea.mon.GLB",
@@ -1707,7 +1796,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "tauuo_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.tauuo.tavg-u-hxy-sea.mon.GLB",
@@ -1726,7 +1816,8 @@
     "CCCma hist file": "1m_grid_u",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "tauvo_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.tauvo.tavg-u-hxy-sea.mon.GLB",
@@ -1745,7 +1836,8 @@
     "CCCma hist file": "1m_grid_v",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "thetao_tavg-d2000m-hxy-sea": {
     "CMIP7 Compound Name": "ocean.thetao.tavg-d2000m-hxy-sea.mon.GLB",
@@ -1764,7 +1856,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "thetao_tavg-d300m-hxy-sea": {
     "CMIP7 Compound Name": "ocean.thetao.tavg-d300m-hxy-sea.mon.GLB",
@@ -1783,7 +1876,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "thetao_tavg-d700m-hxy-sea": {
     "CMIP7 Compound Name": "ocean.thetao.tavg-d700m-hxy-sea.mon.GLB",
@@ -1802,7 +1896,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "thetao_tavg-ol-hm-sea": {
     "CMIP7 Compound Name": "ocean.thetao.tavg-ol-hm-sea.mon.GLB",
@@ -1821,7 +1916,8 @@
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "Provided as a time-series; the dimensions given by the CMIP7 Data Request, '(olevel, time)', are in error."
+    "CCCma comment": "",
+    "CCCma internal comment": "Provided as a time-series; the dimensions given by the CMIP7 Data Request, '(olevel, time)', are in error."
   },
   "thetao_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.thetao.tavg-ol-hxy-sea.mon.GLB",
@@ -1840,7 +1936,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Consistency between the document and nemo code checked by DY. "
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Consistency between the document and nemo code checked by DY. "
   },
   "thetaot_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.thetaot.tavg-u-hxy-sea.mon.GLB",
@@ -1859,7 +1956,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "thkcello_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.thkcello.tavg-ol-hxy-sea.mon.GLB",
@@ -1878,7 +1976,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added by NL directly from XIOS."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Added by NL directly from XIOS."
   },
   "thkcelluo_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.thkcelluo.tavg-ol-hxy-sea.mon.GLB",
@@ -1897,7 +1996,8 @@
     "CCCma hist file": "1m_grid_u",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "thkcellvo_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.thkcellvo.tavg-ol-hxy-sea.mon.GLB",
@@ -1916,7 +2016,8 @@
     "CCCma hist file": "1m_grid_v",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "tob_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.tob.tavg-u-hxy-sea.mon.GLB",
@@ -1935,7 +2036,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added by NL directly from XIOS. 2. Coded by GS as potential temperature in NEMO's diaar5.F90."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Added by NL directly from XIOS. 2. Coded by GS as potential temperature in NEMO's diaar5.F90."
   },
   "tos_tavg-u-hm-sea": {
     "CMIP7 Compound Name": "ocean.tos.tavg-u-hm-sea.mon.GLB",
@@ -1954,7 +2056,8 @@
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added by DY (NL: no need for key_diaar5 in NEMO4). "
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Added by DY (NL: no need for key_diaar5 in NEMO4). "
   },
   "tos_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.tos.tavg-u-hxy-sea.mon.GLB",
@@ -1973,7 +2076,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Consistency between the document and nemo code checked by DY. "
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Consistency between the document and nemo code checked by DY. "
   },
   "tossq_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.tossq.tavg-u-hxy-sea.mon.GLB",
@@ -1992,7 +2096,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " 1. Consistency between the document and nemo code checked by DY. "
+    "CCCma comment": "",
+    "CCCma internal comment": " 1. Consistency between the document and nemo code checked by DY. "
   },
   "umo_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.umo.tavg-ol-hxy-sea.mon.GLB",
@@ -2011,7 +2116,8 @@
     "CCCma hist file": "1m_grid_u",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Updated by NL direclty from XIOS"
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Updated by NL direclty from XIOS"
   },
   "uo_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.uo.tavg-ol-hxy-sea.mon.GLB",
@@ -2030,7 +2136,8 @@
     "CCCma hist file": "1m_grid_u",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Consistency between the document and nemo code checked by DY (un: resolved). "
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Consistency between the document and nemo code checked by DY (un: resolved). "
   },
   "vmo_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.vmo.tavg-ol-hxy-sea.mon.GLB",
@@ -2049,7 +2156,8 @@
     "CCCma hist file": "1m_grid_v",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Updated by NL.(sum remove, needed?)"
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Updated by NL.(sum remove, needed?)"
   },
   "vo_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.vo.tavg-ol-hxy-sea.mon.GLB",
@@ -2068,7 +2176,8 @@
     "CCCma hist file": "1m_grid_v",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Consistency between the document and nemo code checked by DY (vn: resolved). "
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Consistency between the document and nemo code checked by DY (vn: resolved). "
   },
   "volcello_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.volcello.tavg-ol-hxy-sea.mon.GLB",
@@ -2087,7 +2196,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Updated by NL"
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Updated by NL"
   },
   "volo_tavg-u-hm-sea": {
     "CMIP7 Compound Name": "ocean.volo.tavg-u-hm-sea.mon.GLB",
@@ -2106,7 +2216,8 @@
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " 1. Consistency between the document and nemo code checked by DY (set key_diaar5)."
+    "CCCma comment": "",
+    "CCCma internal comment": " 1. Consistency between the document and nemo code checked by DY (set key_diaar5)."
   },
   "vsf_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.vsf.tavg-u-hxy-sea.mon.GLB",
@@ -2125,7 +2236,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added by DY. emp_x_sss except FAFMIP experiments. 2. Post-processing: (1) unit conversion (*0.001)."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Added by DY. emp_x_sss except FAFMIP experiments. 2. Post-processing: (1) unit conversion (*0.001)."
   },
   "vsfcorr_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.vsfcorr.tavg-u-hxy-sea.mon.GLB",
@@ -2144,7 +2256,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "zeros except FAFMIP."
+    "CCCma comment": "",
+    "CCCma internal comment": "zeros except FAFMIP."
   },
   "vsfevap_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.vsfevap.tavg-u-hxy-sea.mon.GLB",
@@ -2163,7 +2276,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "vsfpr_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.vsfpr.tavg-u-hxy-sea.mon.GLB",
@@ -2182,7 +2296,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "vsfriver_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.vsfriver.tavg-u-hxy-sea.mon.GLB",
@@ -2201,7 +2316,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "vsfsit_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.vsfsit.tavg-u-hxy-sea.mon.GLB",
@@ -2220,7 +2336,8 @@
     "CCCma hist file": "1m_ grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Consistency between the document and nemo code checked by DY (set key_diaar5)."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Consistency between the document and nemo code checked by DY (set key_diaar5)."
   },
   "wdir_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wdir.tavg-u-hxy-sea.mon.GLB",
@@ -2239,7 +2356,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "wdirswell_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wdirswell.tavg-u-hxy-sea.mon.GLB",
@@ -2258,7 +2376,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "wdirwindsea_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wdirwindsea.tavg-u-hxy-sea.mon.GLB",
@@ -2277,7 +2396,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "wfcorr_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wfcorr.tavg-u-hxy-sea.mon.GLB",
@@ -2296,7 +2416,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "zeros except for faf-all & faf-water"
+    "CCCma comment": "",
+    "CCCma internal comment": "zeros except for faf-all & faf-water"
   },
   "wfo_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wfo.tavg-u-hxy-sea.mon.GLB",
@@ -2315,7 +2436,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "wmo_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wmo.tavg-ol-hxy-sea.mon.GLB",
@@ -2334,7 +2456,8 @@
     "CCCma hist file": "1m_grid_w",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " 1. Updated by NL.(sum remove, needed?)"
+    "CCCma comment": "",
+    "CCCma internal comment": " 1. Updated by NL.(sum remove, needed?)"
   },
   "wo_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wo.tavg-ol-hxy-sea.mon.GLB",
@@ -2353,7 +2476,8 @@
     "CCCma hist file": "1m_grid_w",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "wpdir_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wpdir.tavg-u-hxy-sea.mon.GLB",
@@ -2372,7 +2496,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "wpdirswell_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wpdirswell.tavg-u-hxy-sea.mon.GLB",
@@ -2391,7 +2516,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "wpdirwindsea_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wpdirwindsea.tavg-u-hxy-sea.mon.GLB",
@@ -2410,7 +2536,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "wpp_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wpp.tavg-u-hxy-sea.mon.GLB",
@@ -2429,7 +2556,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "wppswell_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wppswell.tavg-u-hxy-sea.mon.GLB",
@@ -2448,7 +2576,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "wppwindsea_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wppwindsea.tavg-u-hxy-sea.mon.GLB",
@@ -2467,7 +2596,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "zos_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.zos.tavg-u-hxy-sea.mon.GLB",
@@ -2486,7 +2616,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "zossq_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.zossq.tavg-u-hxy-sea.mon.GLB",
@@ -2505,7 +2636,8 @@
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added by DY based on the document as (sshn(:,:) - (zvolssh / area_tot)) ** 2. "
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Added by DY based on the document as (sshn(:,:) - (zvolssh / area_tot)) ** 2. "
   },
   "zostoga_tavg-u-hm-sea": {
     "CMIP7 Compound Name": "ocean.zostoga.tavg-u-hm-sea.mon.GLB",
@@ -2524,6 +2656,7 @@
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " 1. Consistency between the document and nemo code checked by DY. 2. Post-processing: relative to rc3.1-pictrl multi-year mean value over 5201-6151."
+    "CCCma comment": "",
+    "CCCma internal comment": " 1. Consistency between the document and nemo code checked by DY. 2. Post-processing: relative to rc3.1-pictrl multi-year mean value over 5201-6151."
   }
 }

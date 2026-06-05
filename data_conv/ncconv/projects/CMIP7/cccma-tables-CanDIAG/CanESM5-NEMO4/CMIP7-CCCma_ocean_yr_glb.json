@@ -16,7 +16,8 @@
     "CCCma hist file": " N/A for orca1 ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " "
+    "CCCma comment": "",
+    "CCCma internal comment": " "
   },
   "difmxylo_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.difmxylo.tavg-ol-hxy-sea.yr.GLB",
@@ -35,7 +36,8 @@
     "CCCma hist file": " ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " "
+    "CCCma comment": "",
+    "CCCma internal comment": " "
   },
   "diftrblo_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.diftrblo.tavg-ol-hxy-sea.yr.GLB",
@@ -54,7 +56,8 @@
     "CCCma hist file": "1m_grid_w ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. key_traldf_eiv and key_traldf_c2d. 2. Post-processing: (1) 1m->1y; (2) 2D->3D."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. key_traldf_eiv and key_traldf_c2d. 2. Post-processing: (1) 1m->1y; (2) 2D->3D."
   },
   "diftrelo_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.diftrelo.tavg-ol-hxy-sea.yr.GLB",
@@ -73,7 +76,8 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " see ln_traldf_iso? "
+    "CCCma comment": "",
+    "CCCma internal comment": " see ln_traldf_iso? "
   },
   "difvho_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.difvho.tavg-ol-hxy-sea.yr.GLB",
@@ -92,7 +96,8 @@
     "CCCma hist file": "1m_grid_w ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Post-processing: 1m -> 1y "
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Post-processing: 1m -> 1y "
   },
   "difvso_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.difvso.tavg-ol-hxy-sea.yr.GLB",
@@ -111,7 +116,8 @@
     "CCCma hist file": "1m_grid_w",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Post-processing: 1m -> 1y "
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Post-processing: 1m -> 1y "
   },
   "dispkexyfo_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.dispkexyfo.tavg-u-hxy-sea.yr.GLB",
@@ -130,7 +136,8 @@
     "CCCma hist file": " ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " "
+    "CCCma comment": "",
+    "CCCma internal comment": " "
   },
   "ocontempdiff_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.ocontempdiff.tavg-ol-hxy-sea.yr.GLB",
@@ -149,7 +156,8 @@
     "CCCma hist file": " N/A ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " "
+    "CCCma comment": "",
+    "CCCma internal comment": " "
   },
   "ocontempmint_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.ocontempmint.tavg-u-hxy-sea.yr.GLB",
@@ -168,7 +176,8 @@
     "CCCma hist file": "1y_grid_T",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "GS: We provide Omon.chcint and the Boussinesq reference density of 1026 kg/m3."
+    "CCCma comment": "",
+    "CCCma internal comment": "GS: We provide Omon.chcint and the Boussinesq reference density of 1026 kg/m3."
   },
   "ocontemppadvect_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.ocontemppadvect.tavg-ol-hxy-sea.yr.GLB",
@@ -187,7 +196,8 @@
     "CCCma hist file": " N/A ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " "
+    "CCCma comment": "",
+    "CCCma internal comment": " "
   },
   "ocontemppmdiff_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.ocontemppmdiff.tavg-ol-hxy-sea.yr.GLB",
@@ -206,7 +216,8 @@
     "CCCma hist file": " N/A ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " "
+    "CCCma comment": "",
+    "CCCma internal comment": " "
   },
   "ocontemppsmadvect_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.ocontemppsmadvect.tavg-ol-hxy-sea.yr.GLB",
@@ -225,7 +236,8 @@
     "CCCma hist file": " N/A ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " "
+    "CCCma comment": "",
+    "CCCma internal comment": " "
   },
   "ocontemprmadvect_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.ocontemprmadvect.tavg-ol-hxy-sea.yr.GLB",
@@ -244,7 +256,8 @@
     "CCCma hist file": "N/A",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "ocontemptend_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.ocontemptend.tavg-ol-hxy-sea.yr.GLB",
@@ -263,7 +276,8 @@
     "CCCma hist file": " N/A ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " "
+    "CCCma comment": "",
+    "CCCma internal comment": " "
   },
   "opottempdiff_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.opottempdiff.tavg-ol-hxy-sea.yr.GLB",
@@ -282,7 +296,8 @@
     "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) unit conversion ( * (rhozero * cpocean * e3t ) ); (2) archive rhozero & cpocean in the same file."
+    "CCCma comment": "",
+    "CCCma internal comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) unit conversion ( * (rhozero * cpocean * e3t ) ); (2) archive rhozero & cpocean in the same file."
   },
   "opottempmint_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.opottempmint.tavg-u-hxy-sea.yr.GLB",
@@ -301,7 +316,8 @@
     "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "NL: Remove the mean 1m => 1y"
+    "CCCma comment": "",
+    "CCCma internal comment": "NL: Remove the mean 1m => 1y"
   },
   "opottemppadvect_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.opottemppadvect.tavg-ol-hxy-sea.yr.GLB",
@@ -320,7 +336,8 @@
     "CCCma hist file": "1y_grid_t ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (unit conversion ( * (rhozero * cpocean * e3t ) ); (2) archive rhozero & cpocean in the same file."
+    "CCCma comment": "",
+    "CCCma internal comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (unit conversion ( * (rhozero * cpocean * e3t ) ); (2) archive rhozero & cpocean in the same file."
   },
   "opottemppmdiff_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.opottemppmdiff.tavg-ol-hxy-sea.yr.GLB",
@@ -339,7 +356,8 @@
     "CCCma hist file": "1y_grid_t ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) ttrd_ldf + ttrd_zdf - ttrd_zdfp; (2) unit conversion ( * (rhozero * cpocean * e3t ) ); (3) archive rhozero & cpocean in the same file."
+    "CCCma comment": "",
+    "CCCma internal comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) ttrd_ldf + ttrd_zdf - ttrd_zdfp; (2) unit conversion ( * (rhozero * cpocean * e3t ) ); (3) archive rhozero & cpocean in the same file."
   },
   "opottemppsmadvect_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.opottemppsmadvect.tavg-ol-hxy-sea.yr.GLB",
@@ -358,7 +376,8 @@
     "CCCma hist file": "N/A ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "opottemprmadvect_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.opottemprmadvect.tavg-ol-hxy-sea.yr.GLB",
@@ -377,7 +396,8 @@
     "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) ttrd_xad + ttrd_yad + ttrd_zad; (2) unit conversion ( * (rhozero * cpocean * e3t ) ); (3) archive rhozero & cpocean in the same file."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) ttrd_xad + ttrd_yad + ttrd_zad; (2) unit conversion ( * (rhozero * cpocean * e3t ) ); (3) archive rhozero & cpocean in the same file."
   },
   "opottemptend_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.opottemptend.tavg-ol-hxy-sea.yr.GLB",
@@ -396,7 +416,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added by DY in offline computation routines for CanESM5; Implemented by DY in xnemo for nemo-only. 2. Post-processing: archive rhozero & cpocean in the same file. 3. Removed by GS since use of monthly averaged e3t with time-step T,S is incorrect with VVL."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Added by DY in offline computation routines for CanESM5; Implemented by DY in xnemo for nemo-only. 2. Post-processing: archive rhozero & cpocean in the same file. 3. Removed by GS since use of monthly averaged e3t with time-step T,S is incorrect with VVL."
   },
   "osaltdiff_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.osaltdiff.tavg-ol-hxy-sea.yr.GLB",
@@ -415,7 +436,8 @@
     "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) unit conversion ( 1.e-3 * rhozero * e3t ); (2) archive rhozero in the same file."
+    "CCCma comment": "",
+    "CCCma internal comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) unit conversion ( 1.e-3 * rhozero * e3t ); (2) archive rhozero in the same file."
   },
   "osaltpadvect_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.osaltpadvect.tavg-ol-hxy-sea.yr.GLB",
@@ -434,7 +456,8 @@
     "CCCma hist file": "1y_grid_t ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) unit conversion ( 1.e-3 * rhozero * e3t ); (2) archive rhozero in the same file."
+    "CCCma comment": "",
+    "CCCma internal comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) unit conversion ( 1.e-3 * rhozero * e3t ); (2) archive rhozero in the same file."
   },
   "osaltpmdiff_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.osaltpmdiff.tavg-ol-hxy-sea.yr.GLB",
@@ -453,7 +476,8 @@
     "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) strd_ldf + strd_zdf - osaltdiff; (2) unit conversion ( * 1.e-3 * rhozero * e3t ); (3) archive rhozero in the same file."
+    "CCCma comment": "",
+    "CCCma internal comment": " 1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) strd_ldf + strd_zdf - osaltdiff; (2) unit conversion ( * 1.e-3 * rhozero * e3t ); (3) archive rhozero in the same file."
   },
   "osaltpsmadvect_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.osaltpsmadvect.tavg-ol-hxy-sea.yr.GLB",
@@ -472,7 +496,8 @@
     "CCCma hist file": "N/A ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " "
+    "CCCma comment": "",
+    "CCCma internal comment": " "
   },
   "osaltrmadvect_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.osaltrmadvect.tavg-ol-hxy-sea.yr.GLB",
@@ -491,7 +516,8 @@
     "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) strd_xad + strd_yad + strd_zad; (2) unit conversion ( * 1.e-3 * rhozero * e3t ); (3) archive rhozero in the same file."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Added by DY (set key_trdtra & key_diaar5). 2. Post-processing: (1) strd_xad + strd_yad + strd_zad; (2) unit conversion ( * 1.e-3 * rhozero * e3t ); (3) archive rhozero in the same file."
   },
   "osalttend_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.osalttend.tavg-ol-hxy-sea.yr.GLB",
@@ -510,7 +536,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added by DY in offline computation routines for CanESM5; Implemented by DY in xnemo for nemo-only. 2. Post-processing; (1) archive rhozero in the same file. 3. Removed by GS since use of monthly averaged e3t with time-step T,S is incorrect with VVL."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Added by DY in offline computation routines for CanESM5; Implemented by DY in xnemo for nemo-only. 2. Post-processing; (1) archive rhozero in the same file. 3. Removed by GS since use of monthly averaged e3t with time-step T,S is incorrect with VVL."
   },
   "rsdoabsorb_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.rsdoabsorb.tavg-ol-hxy-sea.yr.GLB",
@@ -529,7 +556,8 @@
     "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added by DY."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Added by DY."
   },
   "somint_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.somint.tavg-u-hxy-sea.yr.GLB",
@@ -548,7 +576,8 @@
     "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "NL: Remove the mean 1m => 1y. GS: We provide Omon.pfscint and the Boussinesq reference density of 1026 kg/m3."
+    "CCCma comment": "",
+    "CCCma internal comment": "NL: Remove the mean 1m => 1y. GS: We provide Omon.pfscint and the Boussinesq reference density of 1026 kg/m3."
   },
   "tnkebto_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.tnkebto.tavg-u-hxy-sea.yr.GLB",
@@ -567,7 +596,8 @@
     "CCCma hist file": " ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " "
+    "CCCma comment": "",
+    "CCCma internal comment": " "
   },
   "tnpeo_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.tnpeo.tavg-u-hxy-sea.yr.GLB",
@@ -586,7 +616,8 @@
     "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1.Added by NL, part of the fields defined in XIOS (TODO, convert the units and validate)."
+    "CCCma comment": "",
+    "CCCma internal comment": "1.Added by NL, part of the fields defined in XIOS (TODO, convert the units and validate)."
   },
   "volcello_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.volcello.tavg-ol-hxy-sea.yr.GLB",
@@ -605,7 +636,8 @@
     "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Updated by NL"
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Updated by NL"
   },
   "zfullo_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.zfullo.tavg-ol-hxy-sea.yr.GLB",
@@ -624,6 +656,7 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   }
 }
