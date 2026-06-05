@@ -25,6 +25,7 @@ import getpass
 import datetime
 import cftime
 import canproc_amor
+import numpy as np
 import xarray as xr
 import cmor
 import compliance_checks as cc
@@ -34,9 +35,6 @@ import pycmor_to_deprecate
 import multiprocessing
 from pathlib import Path
 
-
-# STR_TYPES = (str,)
-# if sys.version_info.major == 2: STR_TYPES += (unicode,)
 
 # specific deployment specific locations
 _source_location_template = "/home/ords/crd/ccrn/{user}/{runid}/code/CanESM"        # gets overwritten if CCRNSRC is populated
@@ -271,6 +269,8 @@ def convert_table(
         exptable : str **optional**
             text file containing experiment information. Defaults to
             ``'experiments_table/experiments.txt'``.
+        deflate : int **optional**
+            desired deflate level for netCDF file
     """
     #=================
     # General Preamble
@@ -313,6 +313,7 @@ def convert_table(
 
     #-- parse experiment table
     expdict = parse_exptable(exptable)
+
     if production: 
         # given runid must have an entry in the experiment table
         if runid not in expdict:
@@ -500,6 +501,17 @@ def convert_table(
         if head != cwd and not os.path.exists(tail):
             os.symlink(path, tail)
 
+    # Access if CanPROC diagnostic output
+    if diagnostics == "CanPROC":
+        canproc_input_dir = f"canproc_diag_{chunk}"
+        out_path = Path.cwd() / "input"
+        print("trying to access canproc_diag_{}".format(chunk))
+        subprocess.call(['access', 'canproc_input', canproc_input_dir, 'na'], cwd=out_path)
+
+        if not Path(Path.cwd(), 'input', 'canproc_input').exists():
+            err_str =  "CanPROC diagnostics input directory not found."
+            raise Exception(err_str)
+
     # -- if given, limit the table data to variables in cmorvars (that exist in this table),
     #       else consider entire table
     if cmorvars:
@@ -593,29 +605,6 @@ def convert_table(
         #   - could maybe be moved to the get_ggle_ss.py script
         row['CMOR table'] = cmor_table
 
-        #--- Check for presence of diagfile
-        #       - skip conversion attempt if not present
-        diagfile=row['CCCma diag file']
-
-        if diagfile:
-            diagfile = diagfile.strip().lower()
-        elif diagnostics == "CanDIAG":
-            # check if there is a value for 'CCCma check'
-            #   - check for None type, empty string, or '?'
-            if not row['CCCma check'] or not row['CCCma check'].strip() or row['CCCma check'].strip() == '?':
-                logtxt          =  "Diag file not defined for {} (Priority {:.0f}) and no confirmation text in 'CCCma Check'\n".format(var,row['priority'])
-                logtxt         += "\tAre we providing this variable?\n"
-                ndiag_ncheck   += 1
-                ndiag_ncheck_vars.append(var)
-            else:
-                logtxt = "Diag file not defined for {} (Priority {:.0f}). 'CCCma Check': {}\n".format(var,row['priority'],row['CCCma check'])
-
-            # update stats and skip
-            pycmor_logfile.write("{}\n".format(logtxt))
-            diagf_ndef  += 1
-            attpt_conv  -= 1
-            continue
-
         #--- Check for CCCma time series name
         #       - skip conversion if not present
         if row['CCCma TS var name'] and row['CCCma TS var name'].strip():
@@ -650,6 +639,29 @@ def convert_table(
             print(logtxt)
             cccma_tbl_def_err_vars, cccma_tbl_def_err = log_err(logtxt,cccma_tbl_def_err,
                                                             var,cccma_tbl_def_err_vars,pycmor_logfile)
+            continue
+
+        #--- Check for presence of diagfile
+        #       - skip conversion attempt if not present
+        diagfile=row['CCCma diag file']
+
+        if diagfile:
+            diagfile = diagfile.strip().lower()
+        elif diagnostics == "CanDIAG" or (conv_realm == 'ocean' and diagnostics == 'CanPROC'):
+            # check if there is a value for 'CCCma check'
+            #   - check for None type, empty string, or '?'
+            if not row['CCCma check'] or not row['CCCma check'].strip() or row['CCCma check'].strip() == '?':
+                logtxt          =  "Diag file not defined for {} (Priority {:.0f}) and no confirmation text in 'CCCma Check'\n".format(var,row['priority'])
+                logtxt         += "\tAre we providing this variable?\n"
+                ndiag_ncheck   += 1
+                ndiag_ncheck_vars.append(var)
+            else:
+                logtxt = "Diag file not defined for {} (Priority {:.0f}). 'CCCma Check': {}\n".format(var,row['priority'],row['CCCma check'])
+
+            # update stats and skip
+            pycmor_logfile.write("{}\n".format(logtxt))
+            diagf_ndef  += 1
+            attpt_conv  -= 1
             continue
 
         #-- access nemo mesh mask if its an ocean realm
@@ -730,6 +742,25 @@ def convert_table(
                 notfound_vars.append(var)
                 continue
         
+        elif conv_realm == 'ocean' and diagnostics == 'CanPROC':
+            # -- set CMOR input file and access it
+            pfx += "_{diagfile}".format(diagfile=diagfile)
+            file4cmor = "{}_{}".format(pfx,tsvars_L[0])
+            # Only for CMIP7
+            #file4cmor += ".nc"
+            # for CMIP6;
+            file4cmor = pycmor_to_deprecate.detect_nc_or_not(file4cmor)
+
+            result = access_file(file4cmor)
+            if result == 1:
+                # The file was not accessed successfully.
+                logtxt = 'failed to access input file {} for var {} (Priority {:.0f})\n'.format(file4cmor,var,row['priority'])
+                pycmor_logfile.write(logtxt)
+                print(logtxt)
+                notfound += 1
+                notfound_vars.append(var)
+                continue
+
         #===============
         # Run conversion
         #===============
@@ -794,6 +825,7 @@ def convert_table(
                                                      cmor_logfile=cmor_logfile,
                                                      cmortables_dir=cmortables_dir,
                                                      project=project,
+                                                     deflate=deflate
                                                     )
 
                 cmor_final_filename = cmor.get_final_filename()
@@ -814,6 +846,104 @@ def convert_table(
             finally:
                 vardata.close()
                 nemo_grid.close()
+                nemo_cfg.close()
+
+        elif conv_realm == 'atmos' and diagnostics == 'CanPROC':
+
+            cmor_ps_varname = 'ps'  #surface pressure name in CMIP
+            if project == 'CMIP6':
+                unique_filename = f"{var}_{cmor_table}_{chunk}.nc"
+                ps_filename = f"{cmor_ps_varname}_{cmor_table}_{chunk}.nc"
+            elif project == 'CMIP7':
+                diagvar = str(row['CCCma TS var name'])
+                diagfile, _, _ = str(row['CMIP6 Compound Name']).partition('.')
+                unique_filename = f"{diagvar}_{diagfile}.nc"
+                # This is kludggy, but works
+                mon_tables = ["Amon", "AERmon", "CFmon", "Emon"]
+                if diagfile in mon_tables:
+                    ps_filename = f"{cmor_ps_varname}_Amon.nc"
+                else:
+                    ps_filename = f"{cmor_ps_varname}_{diagfile}.nc"
+            # get table information
+            # amor_queue = multiprocessing.Manager()
+            # d_return = amor_queue.dict()
+
+            try:
+                # Load user input JSON once per variable
+                with open(user_f, "r") as f:
+                    user_input = json.load(f)
+
+                cmor_setup_config = {
+                    "inpath": str(cmortables_dir),
+                    "netcdf_file_action": cmor.CMOR_REPLACE_4,
+                }
+
+                cmor.setup(**cmor_setup_config)
+                cmor.dataset_json(str(user_f))
+                user_input = canproc_amor.load_user_input(user_f)
+                file_dir = find_canproc_file(unique_filename, pycmor_logfile)
+
+                if file_dir == None:
+                    handle_access_failure(
+                        unique_filename,
+                        var,
+                        row["priority"],
+                        pycmor_logfile,
+                        notfound_vars,
+                    )
+                    notfound += 1
+                    continue
+
+                #shot in the dark for obtaining ps data for processing 3D fields on model levels
+                file_dir_ps = find_canproc_file(ps_filename, pycmor_logfile)
+                ps_file = Path(file_dir_ps) if file_dir_ps is not None else None
+
+
+                # Run conversion directly (no multiprocessing for now)
+                canproc_amor_agcm_to_cmor_kwargs = {
+                    "project": project,
+                    "cmortable": Path(cmortables_dir) / f"{project}_{cmor_table}.json",
+                    "cmorvar": str(var),
+                    "cccts_file": Path(file_dir),
+                    "cccvar": str(tsvars[0]),
+                    "user_input": user_input,
+                    "ps_file": ps_file,
+                    "deflate": deflate,
+                }
+                canproc_amor.agcm_to_cmor(**canproc_amor_agcm_to_cmor_kwargs)
+                # amor_conversion_process = multiprocessing.Process(
+                #     target=canproc_amor.agcm_to_cmor,
+                #     kwargs=canproc_amor_agcm_to_cmor_kwargs,
+                # )
+                # amor_conversion_process.start()
+                # amor_conversion_process.join()
+
+                # if amor_conversion_process.exitcode != 0:
+                #     # multiprocess doesn't reliably throw exceptions for all
+                #     #   failures (specific example is OOM killers from the system)
+                #     raise Exception(f"agcm_to_cmor failed for {var} - exit code {amor_conversion_process.exitcode}")
+
+                successful_conv = True  #d_return.get("success", False)
+
+                # Capture final filename from CMOR
+                cmor_final_filename = cmor.get_final_filename()
+
+            except Exception as exc:
+                errtxt = "{}\n{}\n".format(exc, traceback.format_exc())
+                if isinstance(exc, cmor.CMORError):
+                    logtxt = "CMOR exception on {} (Priority {:.0f})\n".format(var, row["priority"])
+                    cmorfail_vars, cmorfail = log_err(
+                        logtxt, cmorfail, var, cmorfail_vars, pycmor_logfile, errtxt
+                    )
+                else:
+                    logtxt = "pycmor exception on {} (Priority {:.0f})\n".format(var, row["priority"])
+                    pycmorfail_vars, pycmorfail = log_err(
+                        logtxt, pycmorfail, var, pycmorfail_vars, pycmor_logfile, errtxt
+                    )
+                successful_conv = False
+                cmor_final_filename = ""
+                print(logtxt)
+                print(errtxt)
 
         elif conv_realm == 'atmos' and diagnostics == 'CanPROC':
 
@@ -926,6 +1056,17 @@ def convert_table(
                'production'    : production,
                'cmortables_dir' : cmortables_dir,
             }
+        
+            # Special handling of GEM vertical model levels
+            if 'alevel' in row['dimensions']:
+                if 'CanESM6' in source_id or 'GEM' in source_id:
+                    if not row['CCCma target vertical grid'] == None :
+                        d['model_level_stagger'] = row['CCCma target vertical grid']
+                    else: #default to thermodynamic grid
+                        d['model_level_stagger'] = 'thermodynamic'
+                    if not d['model_level_stagger'] in ['thermodynamic', 'momentum']:
+                        raise Exception(f"Invalid 'CCCma target vertical grid' specified for variable {var}. Options are 'thermodynamic' and 'momentum'")
+
             if parallelize:
                 amor_queue = multiprocessing.Manager()
                 d_return = amor_queue.dict()
@@ -1286,6 +1427,23 @@ def access_file(fn, logfile=None, out_path=Path.cwd()):
         return 0
 
 
+def find_canproc_file(fn, logfile=None):
+    """ Tries to find CanPROC diagnostic input file fn, and writes errors to logfile,
+        returning None if the file is not found
+        Parameters
+        ----------
+            fn : str
+                unique file to file within the canproc_input subdirectory
+            logfile : str **optional**
+                log file to write error output to. Defaults to ``None``.
+    """
+    for path in Path("input/canproc_input").rglob(fn):
+        if logfile:
+            print("find file in {}".format(path))
+        return str(path.absolute())
+
+    return None
+
 def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_template='cccma_user_input.json', CV_dir=None,
                         expdict=None, outpath='output', version='version', production=False, project=None,
                         frequency=None, region=None):
@@ -1474,6 +1632,9 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
         'run_variant'       : 'Variant Info',
         'comment'           : 'Comment',
                     }
+    
+    if project in [ 'CMIP7' ]:
+        replace_dict.pop('sub_experiment_id')
 
     # define variant info tuple
     variant_indices = [ ('realization_index','r'),
@@ -1531,7 +1692,6 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
             # CMIP6-era behaviour: variant indices are passed to CMOR without the letter ("1", etc)
             updated_user_tab[var_inf[0]] = ind
     #     updated_user_tab[var_inf[0]] = ind
-    # breakpoint()
 
     # parent experiment ID and variant label
     parent_runid = runid_dat['Parent Run ID']
@@ -1799,6 +1959,7 @@ def get_model_hash(runid, source_location=None, run_user=None, events_database=N
         else:
             print("\tCanESM hash set to 'Unknown'")
             model_hash = "Unknown"
+
     return model_hash
 
 def parse_exptable(exptable):
@@ -1964,11 +2125,11 @@ def deduce_conversion_realm(var_dat):
     orealms = ['ocean', 'seaIce', 'ocnBgchem', 'ocean seaIce',
                 'seaIce ocean']
 
-    arealms = ['atmos', 'land', 'atmos land', 'landIce',
+    arealms = ['atmos', 'land', 'atmos land', 'atmos land landIce', 'landIce',
                 'land landIce', 'landIce land', 'aerosol',
                 'atmos atmosChem', 'atmosChem', 'atmos aerosol land',
                 'atmosChem aerosol', 'atmos aerosol', 'aerosol atmos atmosChem',
-                'aerosol atmosChem', 'atmos atmosChem aerosol' ]
+                'aerosol atmosChem', 'atmos atmosChem aerosol', 'land ocean' ]
 
     #=====================
     # get target grid text

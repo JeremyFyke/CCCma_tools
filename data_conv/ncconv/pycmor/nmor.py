@@ -26,13 +26,13 @@ basin_mapping = {
         'global_ocean': 1,
         'atlantic_arctic_ocean': 2, # does NEMO include arctic here?
         'indian_pacific_ocean': 5,
-        'pacific': 3, # not used in DR
-        'indian': 4
+        'pacific': 3,  # not used in DR
+        'indian': 4  # not used in DR
 }
 
 def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
                  positive='down', user_f='cccma_user_input.json', cmor_logfile=None,
-                 cmortables_dir='cmip6-cmor-tables/Tables', project=None):
+                 cmortables_dir='cmip6-cmor-tables/Tables', project=None,deflate=1):
     """Read a CCCma timeseries, define grids, and pass to CMOR
 
        Inputs:
@@ -49,6 +49,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
           positive   (str)          : 'up' or 'down' for fluxes
           user_f     (str)          : filename (or fullpath) of the user json file to be used by cmor
           project (str)             : Name of project that has defined the CMOR tables, e.g. "CMIP6".
+          deflate (int)             : Deflate level for output file. (default 1; not recommended to do more than 2)
 
       Outputs:
           CMOR output is written to stdout/stderr
@@ -130,7 +131,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     cmor.set_table(tables['cmortable']) # the actual CMOR table being used, e.g. Omon
 
     if dr.has_x and dr.has_y:
-        # Take the lon/lat grid from the nemo_grid file instead of the timeseries file
+        # Take the lon/lat grid from the nemo_cdf file instead of the timeseries file
         latvar = 'gphi'+dr.hor_stagger
         lonvar = 'glam'+dr.hor_stagger
 
@@ -271,10 +272,10 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         
     if ccccomment == "None": ccccomment = None # needed incase a null comment was cast to a string
     if ccchistory == "None": ccchistory = None
+
     varid = cmor.variable(cmorvar, units, axes, positive=positive,
                           original_name=cccvar, history=ccchistory,
                           comment=ccccomment, missing_value=misval)
-
 
     if project in ['CMIP7']:
         # Apply attributes that are specific to a requested DR variable, as identified by its CMIP7 compound name.
@@ -311,7 +312,9 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         if cmip7_compound_name in overrides:
             var_long_name = overrides[cmip7_compound_name]
             cmor.set_variable_attribute(varid, 'long_name', 'c', var_long_name)
-
+    
+    # Capped at 2 for CMORization (cannot exceed 2 per CMIP guidelines)
+    if deflate > 0: cmor.set_deflate(varid, True, True, min([deflate,2]))
 
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Do the CMOR writing
@@ -365,6 +368,7 @@ def strip_extra_row_cols( data, has_x, has_y, has_z, xvar = 'x', yvar = 'y', zva
     if has_z:
         if -1 in zidx: zidx[zidx.index(-1)] = len(data[zvar]) - 1
         retain_idx[zvar] = [ z for z in range(0,len(data[zvar])) if z not in zidx ]
+
 
     return data.isel(**retain_idx).copy()
 
