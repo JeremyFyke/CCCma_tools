@@ -24,7 +24,7 @@ import sys
 # This is the mapping from the DR basin names to NEMO's history file basin indices
 basin_mapping = { 
         'global_ocean': 1,
-        'atlantic_arctic_ocean': 2,
+        'atlantic_arctic_ocean': 2, # does NEMO include arctic here?
         'indian_pacific_ocean': 5,
         'pacific': 3,  # not used in DR
         'indian': 4  # not used in DR

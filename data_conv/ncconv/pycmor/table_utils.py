@@ -268,7 +268,7 @@ def convert_table(
             retraction information. Defaults to ``None``.
         exptable : str **optional**
             text file containing experiment information. Defaults to
-            ``'cmip6_experiments/cmip6_experiment.txt'``.
+            ``'experiments_table/experiments.txt'``.
         deflate : int **optional**
             desired deflate level for netCDF file
     """
@@ -290,13 +290,13 @@ def convert_table(
     cmorlogtab_dir      = os.path.join(cmorlog_dir,runid,log_suffix)    # runid/table specific cmor logs
     complogtab_dir      = os.path.join(complog_dir,runid,log_suffix)    # runid/table specific compliacne logs
     default_source_id   = 'CanESM5'                                     # default source id -> could maybe be a function arg
-
+    
     #-- setup files that will be used to list outputs by realm
     successful_output_log_dir = 'successful_outputs_by_realm'
     if not os.path.exists(successful_output_log_dir):
         mkclean_dir(successful_output_log_dir)
     successful_output_logfile = os.path.join(successful_output_log_dir, cmor_table)
-
+    
     if not nemo_mesh_mask_file:                                         # if the user didn't provide a nemo mesh mask file
         mask_pfx = 'sc_{runid}_{chunk}'.format(runid=runid,chunk=chunk)
         nemo_mesh_mask_file = "{}_mesh_mask.nc".format(mask_pfx)
@@ -669,6 +669,7 @@ def convert_table(
             print("Using {} as the nemo mask file!".format(nemo_mesh_mask_file))
             if not os.path.exists(nemo_mesh_mask_file):
                 result = access_file(nemo_mesh_mask_file, pycmor_logfile)
+
                 if result == 1:
                     exc_str = "Failed to access {}! Are you sure this file was saved?".format(nemo_mesh_mask_file)
                     exc_str += " If not, specify a known mask via the -m flag in the pycmor call!"
@@ -802,7 +803,7 @@ def convert_table(
 
             try:
                 # Read the dataset
-                vardata = xr.open_dataset(file4cmor, decode_times = False, mask_and_scale=False)
+                vardata = xr.open_dataset(file4cmor, decode_times = False, mask_and_scale = False)
 
                 # call nemo_to_cmor with args from the variable table
                 successful_conv = nmor.nemo_to_cmor('{}_{}.json'.format(project,cmor_table),
@@ -822,7 +823,7 @@ def convert_table(
 
                 cmor_final_filename = cmor.get_final_filename()
 
-            # Handle exceptions
+            # Handle ejxceptions
             except Exception as exc:
                 errtxt = "{}\n{}\n".format(exc,traceback.format_exc())
                 if type(exc) == cmor.CMORError:
@@ -900,6 +901,95 @@ def convert_table(
                     "cccvar": str(tsvars[0]),
                     "user_input": user_input,
                     "ps_file": ps_file,
+                    "deflate": deflate,
+                }
+                canproc_amor.agcm_to_cmor(**canproc_amor_agcm_to_cmor_kwargs)
+                # amor_conversion_process = multiprocessing.Process(
+                #     target=canproc_amor.agcm_to_cmor,
+                #     kwargs=canproc_amor_agcm_to_cmor_kwargs,
+                # )
+                # amor_conversion_process.start()
+                # amor_conversion_process.join()
+
+                # if amor_conversion_process.exitcode != 0:
+                #     # multiprocess doesn't reliably throw exceptions for all
+                #     #   failures (specific example is OOM killers from the system)
+                #     raise Exception(f"agcm_to_cmor failed for {var} - exit code {amor_conversion_process.exitcode}")
+
+                successful_conv = True  #d_return.get("success", False)
+
+                # Capture final filename from CMOR
+                cmor_final_filename = cmor.get_final_filename()
+
+            except Exception as exc:
+                errtxt = "{}\n{}\n".format(exc, traceback.format_exc())
+                if isinstance(exc, cmor.CMORError):
+                    logtxt = "CMOR exception on {} (Priority {:.0f})\n".format(var, row["priority"])
+                    cmorfail_vars, cmorfail = log_err(
+                        logtxt, cmorfail, var, cmorfail_vars, pycmor_logfile, errtxt
+                    )
+                else:
+                    logtxt = "pycmor exception on {} (Priority {:.0f})\n".format(var, row["priority"])
+                    pycmorfail_vars, pycmorfail = log_err(
+                        logtxt, pycmorfail, var, pycmorfail_vars, pycmor_logfile, errtxt
+                    )
+                successful_conv = False
+                cmor_final_filename = ""
+                print(logtxt)
+                print(errtxt)
+
+        elif conv_realm == 'atmos' and diagnostics == 'CanPROC':
+
+            cccvar = str(row['CCCma TS var name'])
+            diagfile = str(row['CCCma diag file'])
+            # (diagfile was set above, but reset here because some values are case senstive, e.g. for frequency "monC")
+
+            # Set input filename
+            unique_filename = f"{cccvar}_{diagfile}.nc"
+
+            # get table information
+            # amor_queue = multiprocessing.Manager()
+            # d_return = amor_queue.dict()
+
+            try:
+                # Load user input JSON once per variable
+                with open(user_f, "r") as f:
+                    user_input = json.load(f)
+
+                cmor_setup_config = {
+                    "inpath": str(cmortables_dir),
+                    "netcdf_file_action": cmor.CMOR_REPLACE_4,
+                }
+
+                cmor.setup(**cmor_setup_config)
+                cmor.dataset_json(str(user_f))
+                user_input = canproc_amor.load_user_input(user_f)
+
+                result = access_file(
+                    unique_filename, pycmor_logfile, out_path="input"
+                )  # check that file exists
+                file_dir = Path.cwd() / "input" / unique_filename
+
+                if result == 1:
+                    handle_access_failure(
+                        file_dir,
+                        var,
+                        row["priority"],
+                        pycmor_logfile,
+                        notfound_vars,
+                    )
+                    notfound += 1
+                    continue
+
+
+                # Run conversion directly (no multiprocessing for now)
+                canproc_amor_agcm_to_cmor_kwargs = {
+                    "project": project,
+                    "cmortable": Path(cmortables_dir) / f"{project}_{cmor_table}.json",
+                    "cmorvar": str(var),
+                    "cccts_file": Path(file_dir),
+                    "cccvar": cccvar,
+                    "user_input": user_input,
                     "deflate": deflate,
                 }
                 canproc_amor.agcm_to_cmor(**canproc_amor_agcm_to_cmor_kwargs)
@@ -1321,7 +1411,6 @@ def access_file(fn, logfile=None, out_path=Path.cwd()):
     """
     print("trying to access {}".format(fn))
     subprocess.call(['access', fn, fn], cwd=out_path)
-
     if not Path(out_path, fn).exists():
     # verify the output file was created
         if logfile:

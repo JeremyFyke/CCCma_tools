@@ -161,7 +161,7 @@ def load(filepath):
     # Pass 1: discover shape from headers only
     name     = None
     nlat = nlon = None
-    levels, times = [], []
+    levels, times, hems = [], [], []
 
     for rec in read(filepath):
         ibuf = rec['ibuf']
@@ -173,10 +173,15 @@ def load(filepath):
             levels.append(ibuf['LEVEL'])
         if ibuf['TIME'] not in times:
             times.append(ibuf['TIME'])
+        if ibuf['KHEM'] not in hems:
+            hems.append(ibuf['KHEM'])
         del rec['data']  # discard data in pass 1
 
+    #stack the KHEM dimension into levels dimension
+    nlevels = len(levels)*len(hems)
+
     # Allocate once
-    ad       = np.empty((nlat, nlon, len(levels), len(times)), dtype=np.float32)
+    ad       = np.empty((nlat, nlon, nlevels, len(times)), dtype=np.float32)
     ibuf_map = {}
 
     # Pass 2: fill
@@ -184,20 +189,26 @@ def load(filepath):
         ibuf = rec['ibuf']
         level_index = {v: i for i, v in enumerate(levels)}
         time_index  = {v: i for i, v in enumerate(times)}
+        hem_index   = {v: i for i, v in enumerate(hems)}
         m = level_index[ibuf['LEVEL']]
         t = time_index[ibuf['TIME']]
+        k = hem_index[ibuf['KHEM']]
         rec['data'].shape = (nlat, nlon)
-        ad[:, :, m, t] = rec['data']
-        ibuf_map[(m, t)] = ibuf
+        ad[:, :, len(levels)*k + m, t] = rec['data']
+        ibuf_map[(len(levels)*k + m, t)] = ibuf
         del rec['data']
 
+    #stack khem dimension into levels dim
+    levels_tmp = []
+    for ihem in hems:
+        levels_tmp += levels
     return [cccvar(
         varname   = name,
         data      = ad,
         dims      = ['latitude', 'longitude', 'level', 'time'],
         ibuf      = ibuf_map,
         timesteps = np.array(times),
-        levels    = np.array(levels),
+        levels    = np.array(levels_tmp),
     )]
 
 @dataclass
