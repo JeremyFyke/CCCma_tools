@@ -15,14 +15,18 @@ if (( with_rbld_nemo == 1 )); then
     cd tmp_ocean_rebuild_${job_start_MM}_${job_start_YYYY};     \
     source $CANESM_SRC_ROOT/CanNEMO/lib/nemo_rebuild.sh
 
-    if  [ $with_merge_1y_nemo == 1 ]; then
+    if  [ $with_merge_chunk_nemo == 1 ]; then
       #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-      # Merge sub-yearly files in a full 1y file
+      # Merge chunk files in a full file
       #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-       source $CANESM_SRC_ROOT/CanNEMO/lib/nemo_merge_1y.sh
+       source $CANESM_SRC_ROOT/CanNEMO/lib/nemo_merge_chunk.sh
     else
-       echo "Skipping ocean merge sub-yearly files as with_merge_1y_nemo != 1"
+       echo "Skipping ocean merge sub-yearly files as with_merge_chunk_nemo != 1"
     fi
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    # unpack the NEMO output bundle and save individual file
+    #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    source $CANESM_SRC_ROOT/CanNEMO/lib/nemo_unpack_output.sh
 else
     echo "Skipping ocean rebuilding as with_rbld_nemo != 1"
 fi
