@@ -389,14 +389,14 @@
     "units": "W m-2",
     "dimensions": "longitude latitude olevel time",
     "cell_measures": "area: areacello volume: volcello",
-    "CCCma TS var name": "opottemptend",
-    "CCCma diag file": "1y_grid_t",
+    "CCCma TS var name": "",
+    "CCCma diag file": "",
     "CCCma optional deck": "",
-    "CCCma units": "W m-2",
-    "CCCma hist file": "1y_grid_t",
+    "CCCma units": "",
+    "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added by DY in offline computation routines for CanESM5; Implemented by DY in xnemo for nemo-only. 2. Post-processing: archive rhozero & cpocean in the same file."
+    "CCCma comment": "1. Added by DY in offline computation routines for CanESM5; Implemented by DY in xnemo for nemo-only. 2. Post-processing: archive rhozero & cpocean in the same file. 3. Removed by GS since use of monthly averaged e3t with time-step T,S is incorrect with VVL."
   },
   "osaltdiff_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.osaltdiff.tavg-ol-hxy-sea.yr.glb",
@@ -503,14 +503,14 @@
     "units": "kg m-2 s-1",
     "dimensions": "longitude latitude olevel time",
     "cell_measures": "area: areacello volume: volcello",
-    "CCCma TS var name": "osalttend",
-    "CCCma diag file": "1y_grid_t",
+    "CCCma TS var name": "",
+    "CCCma diag file": "",
     "CCCma optional deck": "",
-    "CCCma units": "kg m-2 s-1",
-    "CCCma hist file": "1y_grid_t",
+    "CCCma units": "",
+    "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added by DY in offline computation routines for CanESM5; Implemented by DY in xnemo for nemo-only. 2. Post-processing; (1) archive rhozero in the same file."
+    "CCCma comment": "1. Added by DY in offline computation routines for CanESM5; Implemented by DY in xnemo for nemo-only. 2. Post-processing; (1) archive rhozero in the same file. 3. Removed by GS since use of monthly averaged e3t with time-step T,S is incorrect with VVL."
   },
   "rsdoabsorb_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.rsdoabsorb.tavg-ol-hxy-sea.yr.glb",

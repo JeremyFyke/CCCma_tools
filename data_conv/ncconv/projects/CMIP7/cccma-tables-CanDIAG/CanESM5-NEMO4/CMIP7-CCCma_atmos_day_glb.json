@@ -2372,6 +2372,7 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "P C",
     "CCCma hist var frequency": "ISSP",
+    "CCCma target vertical grid": "momentum",
     "CCCma comment": ""
   },
   "ua_tavg-p19-hxy-air": {
@@ -2581,6 +2582,7 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "P C",
     "CCCma hist var frequency": "ISSP",
+    "CCCma target vertical grid": "momentum",
     "CCCma comment": ""
   },
   "va_tavg-p19-hxy-air": {
