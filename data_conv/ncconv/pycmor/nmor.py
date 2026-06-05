@@ -57,7 +57,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
 
     # Create convenience variables from spreadsheet information
     ccchistory = str(rowvar['CCCma optional deck'])
-    ccccomment = str(rowvar['CCCma NetCDF comment'])
+    ccccomment = str(rowvar['CCCma comment'])
     # The check below is necessary because some cmor tables give dimensions as a single string, some as a list
     # We should consider converting one to the other
     if not isinstance(rowvar['dimensions'], list):  
