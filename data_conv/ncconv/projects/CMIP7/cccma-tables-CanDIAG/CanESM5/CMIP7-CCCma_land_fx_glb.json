@@ -54,7 +54,7 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "sum(DZ*PORG) PORG is actualy PORF which is new CMIP7 field capacity"
+    "CCCma comment": ""
   },
   "mrsofc_ti-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.mrsofc.ti-u-hxy-lnd.fx.glb",
