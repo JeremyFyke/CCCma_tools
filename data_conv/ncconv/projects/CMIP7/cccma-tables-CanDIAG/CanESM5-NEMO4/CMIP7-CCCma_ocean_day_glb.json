@@ -1,6 +1,6 @@
 {
   "bigthetao_tavg-op20bar-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.bigthetao.tavg-op20bar-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocean.bigthetao.tavg-op20bar-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.bigthetao200",
     "long_name": "Sea Water Conservative Temperature at 200 meters",
     "frequency": "day",
@@ -20,7 +20,7 @@
     "CCCma internal comment": ""
   },
   "hfx_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.hfx.tavg-u-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocean.hfx.tavg-u-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.hfxint",
     "long_name": "Vertically Integrated Ocean Heat X Transport",
     "frequency": "day",
@@ -40,7 +40,7 @@
     "CCCma internal comment": ""
   },
   "hfy_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.hfy.tavg-u-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocean.hfy.tavg-u-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.hfyint",
     "long_name": "Vertically Integrated Ocean Heat Y Transport",
     "frequency": "day",
@@ -60,7 +60,7 @@
     "CCCma internal comment": ""
   },
   "mlotst_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.mlotst.tavg-u-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocean.mlotst.tavg-u-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Eday.mlotst",
     "long_name": "Ocean Mixed Layer Thickness Defined by Delta Sigma T of 0.03 kg m-3 referenced to the model level closest to 10 m depth",
     "frequency": "day",
@@ -80,7 +80,7 @@
     "CCCma internal comment": ""
   },
   "rsdo_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.rsdo.tavg-ol-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocean.rsdo.tavg-ol-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.rsdo",
     "long_name": "Downwelling Shortwave Radiation in Sea Water",
     "frequency": "day",
@@ -100,9 +100,9 @@
     "CCCma internal comment": ""
   },
   "so_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.so.tavg-ol-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocean.so.tavg-ol-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.so",
-    "long_name": "Sea water salinity",
+    "long_name": "Sea Water Salinity",
     "frequency": "day",
     "region": "glb",
     "standard_name": "sea_water_salinity",
@@ -120,7 +120,7 @@
     "CCCma internal comment": ""
   },
   "sos_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.sos.tavg-u-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocean.sos.tavg-u-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.sos",
     "long_name": "Sea Surface Salinity",
     "frequency": "day",
@@ -140,7 +140,7 @@
     "CCCma internal comment": " 1. Consistency between the document and nemo code checked by DY. "
   },
   "t20d_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.t20d.tavg-u-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocean.t20d.tavg-u-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Eday.t20d",
     "long_name": "Depth of 20 degree Celsius Isotherm",
     "frequency": "day",
@@ -160,7 +160,7 @@
     "CCCma internal comment": ""
   },
   "thetao_tavg-op20bar-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.thetao.tavg-op20bar-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocean.thetao.tavg-op20bar-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.thetao200",
     "long_name": "Sea Water Potential Temperature at 200 meters",
     "frequency": "day",
@@ -180,7 +180,7 @@
     "CCCma internal comment": ""
   },
   "tos_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.tos.tavg-u-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocean.tos.tavg-u-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.tos",
     "long_name": "Sea Surface Temperature",
     "frequency": "day",
@@ -200,7 +200,7 @@
     "CCCma internal comment": "1. Consistency between the document and nemo code checked by DY. "
   },
   "tossq_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.tossq.tavg-u-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocean.tossq.tavg-u-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.tossq",
     "long_name": "Square of Sea Surface Temperature",
     "frequency": "day",
@@ -220,7 +220,7 @@
     "CCCma internal comment": "1. Consistency between the document and nemo code checked by DY. "
   },
   "uos_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.uos.tavg-u-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocean.uos.tavg-u-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.uos",
     "long_name": "Daily Surface Sea Water X Velocity",
     "frequency": "day",
@@ -240,7 +240,7 @@
     "CCCma internal comment": ""
   },
   "vos_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.vos.tavg-u-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocean.vos.tavg-u-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.vos",
     "long_name": "Daily Surface Sea Water Y Velocity",
     "frequency": "day",
@@ -260,7 +260,7 @@
     "CCCma internal comment": ""
   },
   "wo_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.wo.tavg-ol-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocean.wo.tavg-ol-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.wo",
     "long_name": "Sea Water Vertical Velocity",
     "frequency": "day",
@@ -280,9 +280,9 @@
     "CCCma internal comment": ""
   },
   "zos_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.zos.tavg-u-hxy-sea.day.GLB",
+    "CMIP7 Compound Name": "ocean.zos.tavg-u-hxy-sea.day.glb",
     "CMIP6 Compound Name": "Oday.zos",
-    "long_name": "Sea Surface Height above Geoid",
+    "long_name": "Sea Surface Height Above Geoid",
     "frequency": "day",
     "region": "glb",
     "standard_name": "sea_surface_height_above_geoid",
@@ -300,9 +300,9 @@
     "CCCma internal comment": ""
   },
   "zostoga_tavg-u-hm-sea": {
-    "CMIP7 Compound Name": "ocean.zostoga.tavg-u-hm-sea.day.GLB",
+    "CMIP7 Compound Name": "ocean.zostoga.tavg-u-hm-sea.day.glb",
     "CMIP6 Compound Name": "Oday.zostoga",
-    "long_name": "global_average_thermosteric_sea_level_change",
+    "long_name": "Global Average Thermosteric Sea Level Change",
     "frequency": "day",
     "region": "glb",
     "standard_name": "global_average_thermosteric_sea_level_change",

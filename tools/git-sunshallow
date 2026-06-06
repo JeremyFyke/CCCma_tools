@@ -1,0 +1,45 @@
+#!/bin/bash
+
+# note: does NOT assume you are in the superrepo (so this command can work
+# for individual submodules too)
+
+SCRIPT_NAME="$(basename "$0")"
+DEFAULT_REMOTE_NAME=origin
+
+print_usage() {
+  cat <<EOF
+Usage: $SCRIPT_NAME [remote_name]
+
+Optional arguments:
+  remote_name   Name of the remote to use (default: origin)
+  -h            Show this help message and exit
+
+Examples:
+  $SCRIPT_NAME
+  $SCRIPT_NAME $DEFAULT_REMOTE_NAME      # equivalent
+  $SCRIPT_NAME my_remote
+EOF
+}
+
+# help
+if [[ "$1" == "-h" ]]; then
+  print_usage
+  exit 0
+fi
+
+# args
+remote_name="${1:-$DEFAULT_REMOTE_NAME}"
+
+# check that remote is valid (current repo only)
+if ! git remote get-url "$remote_name" >/dev/null 2>&1; then
+  git remote get-url "$remote_name"   # the actual error
+fi
+
+# restore tracking branches first
+# (for checkout after unshallowing; --single-branch is retained even after unshallow)
+git remote set-branches $remote_name '*'
+git submodule foreach --recursive "git remote set-branches $remote_name '*'"
+
+
+git fetch $remote_name --unshallow
+git submodule foreach --recursive "git fetch $remote_name --unshallow"

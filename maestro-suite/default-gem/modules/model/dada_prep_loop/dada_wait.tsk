@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# to prevent the pre-processing from getting too far ahead of the model
+# and saving a lot of files on disk, simply wait until the model run directory
+# of the previous loop is created
+
+if (( dada_prep_loop > 1 )) ; then
+  # Do not wait if loop 1, otherwise wait until previous model loop completed
+  while [[ ! -d ../../../model_loop/model_run+$((dada_prep_loop-1)) ]] ; do
+    sleep 1m
+  done
+fi

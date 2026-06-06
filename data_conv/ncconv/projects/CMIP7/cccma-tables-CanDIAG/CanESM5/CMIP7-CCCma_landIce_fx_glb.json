@@ -1,6 +1,6 @@
 {
   "lithk_ti-u-hxy-u": {
-    "CMIP7 Compound Name": "landIce.lithk.ti-u-hxy-u.fx.GLB",
+    "CMIP7 Compound Name": "landIce.lithk.ti-u-hxy-u.fx.glb",
     "CMIP6 Compound Name": "fx.lithk",
     "long_name": "Ice sheet thickness",
     "frequency": "fx",
@@ -19,7 +19,7 @@
     "CCCma comment": ""
   },
   "sftflf_ti-u-hxy-u": {
-    "CMIP7 Compound Name": "landIce.sftflf.ti-u-hxy-u.fx.GLB",
+    "CMIP7 Compound Name": "landIce.sftflf.ti-u-hxy-u.fx.glb",
     "CMIP6 Compound Name": "Efx.sftflf",
     "long_name": "Floating Ice Shelf Area Percentage",
     "frequency": "fx",
@@ -38,7 +38,7 @@
     "CCCma comment": ""
   },
   "sftgrf_ti-u-hxy-u": {
-    "CMIP7 Compound Name": "landIce.sftgrf.ti-u-hxy-u.fx.GLB",
+    "CMIP7 Compound Name": "landIce.sftgrf.ti-u-hxy-u.fx.glb",
     "CMIP6 Compound Name": "Efx.sftgrf",
     "long_name": "Grounded Ice Sheet Area Percentage",
     "frequency": "fx",
