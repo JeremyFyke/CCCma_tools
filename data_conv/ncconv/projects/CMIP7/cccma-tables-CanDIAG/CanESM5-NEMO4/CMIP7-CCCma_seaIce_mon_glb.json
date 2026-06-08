@@ -967,7 +967,7 @@
     "CCCma hist file": "1m_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Post-processing: (1) iicethic * rhoic where iicethic is cell averaged ice thickness & rhoic is sea ice density; rhoic=900 kg m-3 for LIM2 (917kg m-3 if CICE)."
+    "CCCma comment": "Density of sea ice is rhoi = 917.0 kg m-3"
   },
   "simassacrossline_tavg-u-ht-u": {
     "CMIP7 Compound Name": "seaIce.simassacrossline.tavg-u-ht-u.mon.glb",
@@ -1575,7 +1575,7 @@
     "CCCma hist file": "1m_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Post-processing: (1) isnowthi * rhosn where rhosn is snow density, 330 kg m-3 for LIM2. "
+    "CCCma comment": "Density of snow is rhos = 330.0 kg m-3"
   },
   "ts_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.ts.tavg-u-hxy-si.mon.glb",
