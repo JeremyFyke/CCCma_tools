@@ -72,10 +72,10 @@ EOF
     fi
 
     if [[ "$all_flag" == true ]]; then
-        find $IMSI_VENV_PATH -maxdepth 1 -type d -name $VENV_PATTERN \
+        find $IMSI_VENV_PATH -maxdepth 1 -type d -name "$VENV_PATTERN" \
             -print | $format_cmd | sort
     else
-        find $IMSI_VENV_PATH -maxdepth 1 -type d -name $VENV_PATTERN \
+        find $IMSI_VENV_PATH -maxdepth 1 -type d -name "$VENV_PATTERN" \
             ! -name "*dev*" ! -name "*rc*" \
             -print | $format_cmd | sort
     fi
