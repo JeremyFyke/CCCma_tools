@@ -90,9 +90,8 @@ load_imsi_latest ()
 
 load_imsi_stable ()
 {
-    local stable="$IMSI_VENV_PATH/stable/bin/activate"
 
-    if [ ! -d "$stable" ]; then
+    if [ ! -L "$IMSI_VENV_PATH/stable" ]; then
         echo "No stable version of imsi available"
         return 0
     fi
