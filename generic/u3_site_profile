@@ -121,9 +121,8 @@ EOF
         return 0
     fi
 
-    local count=0
-    local -a vfound=()
-    local line
+    local check_all=0
+    local rc=0
 
     if [[ $version == "latest" ]]; then
         load_imsi_latest
@@ -133,22 +132,49 @@ EOF
         return 0
     fi
 
-    cmd=(list_imsi_venvs "$version" "--all")
+    do_activation() {
+        local cmd=("$@")
+        local line
+        local vcount=0
+        local -a vfound=()
 
-    while IFS= read -r line; do
-        vfound[$count]="$line"
-        ((count++))
-    done < <( "${cmd[@]}" )
+        while IFS= read -r line; do
+            vfound[$vcount]="$line"
+            ((vcount++))
+        done < <( "${cmd[@]}" )
 
-    if (( $count == 0 )); then
-        echo "No IMSI version found for ${version}."
-        echo "To activate the latest version, use: load_imsi_latest"
-    elif (( $count == 1 )); then
-        echo "source ${vfound[0]}/bin/activate"
-        source ${vfound[0]}/bin/activate
-    else
-        echo "More than one IMSI version available; no automatic activation."
-        echo "Do one of the following commands for ${version}:"
-        printf "source %s/bin/activate\n" ${vfound[@]}
+        if [[ ${#vfound[@]} == 0 ]]; then
+            # none found
+            return 1
+        fi
+
+        if (( $vcount == 1 )); then
+            echo "source ${vfound[0]}/bin/activate"
+            source ${vfound[0]}/bin/activate
+        elif (( $vcount > 1 )); then
+            echo "More than one IMSI version available; no automatic activation."
+            echo "Do one of the following commands for ${version}:"
+            printf "source %s/bin/activate\n" ${vfound[@]}
+        fi
+
+        return 0
+    }
+
+    if (( $check_all == 0 )); then
+        cmd=(list_imsi_venvs "$version")
+        do_activation "${cmd[@]}" || rc=$?
+        if (( $rc == 1 )); then
+            # This means there was no "official" version available - fallback check for dev/rc
+            check_all=1
+        fi
+    fi
+
+    if (( $check_all == 1)); then
+        cmd=(list_imsi_venvs "$version" "--all")
+        do_activation "${cmd[@]}" || rc=$?
+        if (( $rc == 1 )); then
+            echo "No IMSI version found for ${version}."
+            echo "To activate the latest version, use: load_imsi_latest"
+        fi
     fi
 }
