@@ -130,6 +130,8 @@ EOF
     elif [[ $version == "stable" ]]; then
         load_imsi_stable
         return 0
+    elif [[ $version =~ (dev|rc) ]]; then
+        check_all=1
     fi
 
     do_activation() {
