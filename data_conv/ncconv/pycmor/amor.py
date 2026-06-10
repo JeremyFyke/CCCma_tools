@@ -169,6 +169,82 @@ D_MODEL['CanESM5-3-HR'] = copy.deepcopy(D_MODEL['CanESM5-3'])
 
 model = 'CanESM5-GEM'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-2'])
+D_MODEL[model]['resolution']['alevel_thermodynamic'] = '''
+                h01="-0125"; h02="-0165"; h03="-0218"; h04="-0286"; h05="-0373";
+                h06="-0484"; h07="-0624"; h08="-0800"; h09="   10"; h10="   13";
+                h11="   16"; h12="   20"; h13="   25"; h14="   31"; h15="   39";
+                h16="   48"; h17="   58"; h18="   70"; h19="   84"; h20="  101";
+                h21="  120"; h22="  142"; h23="  167"; h24="  195"; h25="  227";
+                h26="  263"; h27="  303"; h28="  347"; h29="  394"; h30="  446";
+                h31="  502"; h32="  561"; h33="  619"; h34="  673"; h35="  720";
+                h36="  761"; h37="  796"; h38="  827"; h39="  853"; h40="  875";
+                h41="  893"; h42="  909"; h43="  923"; h44="  937"; h45="  951";
+                h46="  965"; h47="  979"; h48="  990"; h49="  997"; h50="     ";
+            '''
+D_MODEL[model]['resolution']['alevel_momentum'] = '''
+                h01="-0108"; h02="-0144"; h03="-0190"; h04="-0250"; h05="-0327";
+                h06="-0426"; h07="-0550"; h08="-0708"; h09="-0904"; h10="   12";
+                h11="   15"; h12="   18"; h13="   23"; h14="   28"; h15="   35";
+                h16="   43"; h17="   53"; h18="   64"; h19="   77"; h20="   92";
+                h21="  110"; h22="  131"; h23="  154"; h24="  181"; h25="  211";
+                h26="  245"; h27="  283"; h28="  325"; h29="  370"; h30="  420";
+                h31="  474"; h32="  531"; h33="  592"; h34="  648"; h35="  698";
+                h36="  742"; h37="  780"; h38="  813"; h39="  841"; h40="  865";
+                h41="  885"; h42="  902"; h43="  916"; h44="  930"; h45="  944";
+                h46="  958"; h47="  972"; h48="  986"; h49="  995"; h50="     ";
+            '''
+D_MODEL[model]['resolution'].update({
+    'delt'          : 1800.,  # AGCM timestep, units: seconds
+    'nlon'          : 360,   # no. of longitudes
+    'nlat'          : 180,    # no. of latitudes
+    'horizontal res'  : 'GEM_1x1_global',
+})
+del model
+
+model = 'CanESM6-0-rc1-MR'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-GEM'])
+del model
+
+model = 'CanESM6-0-rc1-MR-C'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
+del model
+
+model = 'CanESM6-0-rc1-HR'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
+del model
+
+model = 'CanESM6-0-rc1-PAM'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
+del model
+
+model = 'CanESM6-0-HR050'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
+D_MODEL[model]['resolution'].update({
+    'delt'          : 1200.,  # AGCM timestep, units: seconds
+    'nlon'          : 720,   # no. of longitudes
+    'nlat'          : 360,    # no. of latitudes
+    'horizontal res'  : 'GEM_YYG050',
+})
+del model
+model = 'CanESM6-0-HR025'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
+D_MODEL[model]['resolution'].update({
+    'delt'          : 600.,  # AGCM timestep, units: seconds
+    'nlon'          : 1440,   # no. of longitudes
+    'nlat'          : 720,    # no. of latitudes
+    'horizontal res'  : 'GEM_YYG025',
+})
+del model
+
+
+# This is to produce CMORized files for purpose of testing CMIP7 ESGF publication process (Apr 2026)
+model = 'DUMMY-MODEL'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-1'])
+del model
+
+
+model = 'CanESM5-GEM'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-2'])
 D_MODEL[model]['resolution']['alevel'] = '''
                 h01="-0125"; h02="-0165"; h03="-0218"; h04="-0286"; h05="-0373";
                 h06="-0484"; h07="-0624"; h08="-0800"; h09="   10"; h10="   13";
@@ -194,10 +270,6 @@ D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-GEM'])
 del model
 
 model = 'CanESM6-0-rc1-MR-C'
-D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
-del model
-
-model = 'CanESM6-0-rc1-HR'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
 del model
 
@@ -1024,6 +1096,7 @@ def load_ccc(
         one_field_per_input_file = True,
         project         = None,
         cmortables_dir  = None,
+        model_level_stagger = None
     ):
     '''
     Load ccc file (a data file in CCCma binary format).
@@ -1574,7 +1647,9 @@ def load_ccc(
                 # convert name of specific model level (e.g. 
                 # 'alternate_hybrid_sigma') to name of requested model level
                 # (e.g. 'alevel')
-                dn = d_levs_out2req[dn] 
+                dn = d_levs_out2req[dn]
+                if model_level_stagger:
+                    dn = f'{dn}_{model_level_stagger}'
                 if dn in d_expected:
                     # Check that model levels are as expected
                     lev_str = d_expected[dn]
@@ -1634,7 +1709,7 @@ def load_ccc(
                 else:
                     time_input = 'model timestep'
             elif frequency in [ '1hr', '1hrPt', '1hrCM', 'subhrPt']:
-                time_input = 'model timestep'
+                time_input = 'YYYYMMDDHH'
             else:
                 msg('Unknown frequency: ' + frequency, excep=True)
 
@@ -1842,18 +1917,8 @@ def load_ccc(
                         td_gap = np.ones(ntim)/(hpd/6.)
                     elif frequency in ['3hr', '3hrPt']: 
                         td_gap = np.ones(ntim)/(hpd/3.)
-                        # I think we never end up here because model output
-                        # at frequency higher than 6 hrs has model timestep
-                        # as the time grid in the ccc file.
-                        # raise Exception('does frequency={} ever go here?'\
-                        #     .format(frequency))
                     elif frequency in ['1hr', '1hrPt', '1hrCM']: 
                         td_gap = np.ones(ntim)/hpd
-                        # I think we never end up here because model output
-                        # at frequency higher than 6 hrs has model timestep
-                        # as the time grid in the ccc file.
-                        raise Exception('does frequency={} ever go here?'\
-                            .format(frequency))
                     else:
                         raise Exception('Unknown frequency: {}'.format(frequency))
                 
@@ -2082,6 +2147,7 @@ def agcm_to_cmor(
         cmor_logfile    = None,
 
         d_return        = None,
+        model_level_stagger = None
     ):
     '''Load ccc file (a data file in CCCma binary format) and save its data 
     as a CMOR-ized netcdf file.
@@ -2167,6 +2233,7 @@ def agcm_to_cmor(
         'one_field_per_input_file' : one_field_per_input_file,
         'project'       : project,
         'cmortables_dir' : cmortables_dir,
+        'model_level_stagger': model_level_stagger
         }
     d_var, d_table = load_ccc(**d)
 
@@ -2464,9 +2531,6 @@ def agcm_to_cmor(
         dn = 'site'
         replace_dim = {'latitude' : dn}
         d_axis_dims.update({dn : d_coord[dn]['axis']})
-
-    #print(dimensions, optdeck)
-
 
     if expand_dim is not None:
         for dn in expand_dim:

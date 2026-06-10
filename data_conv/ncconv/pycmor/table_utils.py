@@ -269,7 +269,7 @@ def convert_table(
             retraction information. Defaults to ``None``.
         exptable : str **optional**
             text file containing experiment information. Defaults to
-            ``'cmip6_experiments/cmip6_experiment.txt'``.
+            ``'experiments_table/experiments.txt'``.
         deflate : int **optional**
             desired deflate level for netCDF file
     """
@@ -291,13 +291,13 @@ def convert_table(
     cmorlogtab_dir      = os.path.join(cmorlog_dir,runid,log_suffix)    # runid/table specific cmor logs
     complogtab_dir      = os.path.join(complog_dir,runid,log_suffix)    # runid/table specific compliacne logs
     default_source_id   = 'CanESM5'                                     # default source id -> could maybe be a function arg
-
+    
     #-- setup files that will be used to list outputs by realm
     successful_output_log_dir = 'successful_outputs_by_realm'
     if not os.path.exists(successful_output_log_dir):
         mkclean_dir(successful_output_log_dir)
     successful_output_logfile = os.path.join(successful_output_log_dir, cmor_table)
-
+    
     if not nemo_mesh_mask_file:                                         # if the user didn't provide a nemo mesh mask file
         mask_pfx = 'sc_{runid}_{chunk}'.format(runid=runid,chunk=chunk)
         nemo_mesh_mask_file = "{}_mesh_mask.nc".format(mask_pfx)
@@ -670,6 +670,7 @@ def convert_table(
             print("Using {} as the nemo mask file!".format(nemo_mesh_mask_file))
             if not os.path.exists(nemo_mesh_mask_file):
                 result = access_file(nemo_mesh_mask_file, pycmor_logfile)
+
                 if result == 1:
                     exc_str = "Failed to access {}! Are you sure this file was saved?".format(nemo_mesh_mask_file)
                     exc_str += " If not, specify a known mask via the -m flag in the pycmor call!"
@@ -803,7 +804,7 @@ def convert_table(
 
             try:
                 # Read the dataset
-                vardata = xr.open_dataset(file4cmor, decode_times = False, mask_and_scale=False)
+                vardata = xr.open_dataset(file4cmor, decode_times = False, mask_and_scale = False)
 
                 # call nemo_to_cmor with args from the variable table
                 successful_conv = nmor.nemo_to_cmor('{}_{}.json'.format(project,cmor_table),
@@ -823,7 +824,7 @@ def convert_table(
 
                 cmor_final_filename = cmor.get_final_filename()
 
-            # Handle exceptions
+            # Handle ejxceptions
             except Exception as exc:
                 errtxt = "{}\n{}\n".format(exc,traceback.format_exc())
                 if type(exc) == cmor.CMORError:
@@ -960,6 +961,17 @@ def convert_table(
                'production'    : production,
                'cmortables_dir' : cmortables_dir,
             }
+        
+            # Special handling of GEM vertical model levels
+            if 'alevel' in row['dimensions']:
+                if 'CanESM6' in source_id or 'GEM' in source_id:
+                    if not row['CCCma target vertical grid'] == None :
+                        d['model_level_stagger'] = row['CCCma target vertical grid']
+                    else: #default to thermodynamic grid
+                        d['model_level_stagger'] = 'thermodynamic'
+                    if not d['model_level_stagger'] in ['thermodynamic', 'momentum']:
+                        raise Exception(f"Invalid 'CCCma target vertical grid' specified for variable {var}. Options are 'thermodynamic' and 'momentum'")
+
             if parallelize:
                 amor_queue = multiprocessing.Manager()
                 d_return = amor_queue.dict()
@@ -1311,7 +1323,6 @@ def access_file(fn, logfile=None, out_path=Path.cwd()):
     """
     print("trying to access {}".format(fn))
     subprocess.call(['access', fn, fn], cwd=out_path)
-
     if not Path(out_path, fn).exists():
     # verify the output file was created
         if logfile:
@@ -1586,7 +1597,6 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
             # CMIP6-era behaviour: variant indices are passed to CMOR without the letter ("1", etc)
             updated_user_tab[var_inf[0]] = ind
     #     updated_user_tab[var_inf[0]] = ind
-    # breakpoint()
 
     # parent experiment ID and variant label
     parent_runid = runid_dat['Parent Run ID']
