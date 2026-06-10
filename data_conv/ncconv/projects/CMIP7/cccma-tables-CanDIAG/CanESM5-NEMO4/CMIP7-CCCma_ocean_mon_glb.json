@@ -106,7 +106,7 @@
     "cell_measures": "area: areacello",
     "CCCma TS var name": " evs ",
     "CCCma diag file": "1m_grid_t",
-    "CCCma optional deck": " mltbym1",
+    "CCCma optional deck": null,
     "CCCma units": "kg m-2 s-1 ",
     "CCCma hist file": "1m_grid_t",
     "CCCma hist var names": "",
@@ -657,7 +657,7 @@
     "cell_measures": "",
     "CCCma TS var name": "mfo",
     "CCCma diag file": "1m_scalar",
-    "CCCma optional deck": "",
+    "CCCma optional deck": "mfo_reorder.py",
     "CCCma units": "kg/s",
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
@@ -808,10 +808,10 @@
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacello",
     "CCCma TS var name": "msftbarot",
-    "CCCma diag file": "1m_grid_u",
+    "CCCma diag file": "1m_grid_f",
     "CCCma optional deck": "",
     "CCCma units": "kg/s",
-    "CCCma hist file": "1m_grid_u",
+    "CCCma hist file": "1m_grid_f",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": ""
@@ -2118,14 +2118,14 @@
     "units": "kg m-2 s-1",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacello",
-    "CCCma TS var name": "vsf",
-    "CCCma diag file": "1m_grid_t",
-    "CCCma optional deck": "mltby1em3",
-    "CCCma units": "kg*1e-3 m-2 s-1",
-    "CCCma hist file": "1m_grid_t",
+    "CCCma TS var name": "",
+    "CCCma diag file": "",
+    "CCCma optional deck": "",
+    "CCCma units": "",
+    "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added by DY. emp_x_sss except FAFMIP experiments. 2. Post-processing: (1) unit conversion (*0.001)."
+    "CCCma comment": "JS: not produced"
   },
   "vsfcorr_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.vsfcorr.tavg-u-hxy-sea.mon.glb",
@@ -2519,11 +2519,11 @@
     "cell_measures": "",
     "CCCma TS var name": "zostoga",
     "CCCma diag file": "1m_scalar",
-    "CCCma optional deck": "subcnst",
+    "CCCma optional deck": null,
     "CCCma units": " m ",
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " 1. Consistency between the document and nemo code checked by DY. 2. Post-processing: relative to rc3.1-pictrl multi-year mean value over 5201-6151."
+    "CCCma comment": ""
   }
 }
