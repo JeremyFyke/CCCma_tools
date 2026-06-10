@@ -169,7 +169,7 @@ D_MODEL['CanESM5-3-HR'] = copy.deepcopy(D_MODEL['CanESM5-3'])
 
 model = 'CanESM5-GEM'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-2'])
-D_MODEL[model]['resolution']['alevel'] = '''
+D_MODEL[model]['resolution']['alevel_thermodynamic'] = '''
                 h01="-0125"; h02="-0165"; h03="-0218"; h04="-0286"; h05="-0373";
                 h06="-0484"; h07="-0624"; h08="-0800"; h09="   10"; h10="   13";
                 h11="   16"; h12="   20"; h13="   25"; h14="   31"; h15="   39";
@@ -180,6 +180,18 @@ D_MODEL[model]['resolution']['alevel'] = '''
                 h36="  761"; h37="  796"; h38="  827"; h39="  853"; h40="  875";
                 h41="  893"; h42="  909"; h43="  923"; h44="  937"; h45="  951";
                 h46="  965"; h47="  979"; h48="  990"; h49="  997"; h50="     ";
+            '''
+D_MODEL[model]['resolution']['alevel_momentum'] = '''
+                h01="-0108"; h02="-0144"; h03="-0190"; h04="-0250"; h05="-0327";
+                h06="-0426"; h07="-0550"; h08="-0708"; h09="-0904"; h10="   12";
+                h11="   15"; h12="   18"; h13="   23"; h14="   28"; h15="   35";
+                h16="   43"; h17="   53"; h18="   64"; h19="   77"; h20="   92";
+                h21="  110"; h22="  131"; h23="  154"; h24="  181"; h25="  211";
+                h26="  245"; h27="  283"; h28="  325"; h29="  370"; h30="  420";
+                h31="  474"; h32="  531"; h33="  592"; h34="  648"; h35="  698";
+                h36="  742"; h37="  780"; h38="  813"; h39="  841"; h40="  865";
+                h41="  885"; h42="  902"; h43="  916"; h44="  930"; h45="  944";
+                h46="  958"; h47="  972"; h48="  986"; h49="  995"; h50="     ";
             '''
 D_MODEL[model]['resolution'].update({
     'delt'          : 1800.,  # AGCM timestep, units: seconds
@@ -1024,6 +1036,7 @@ def load_ccc(
         one_field_per_input_file = True,
         project         = None,
         cmortables_dir  = None,
+        model_level_stagger = None
     ):
     '''
     Load ccc file (a data file in CCCma binary format).
@@ -1574,7 +1587,9 @@ def load_ccc(
                 # convert name of specific model level (e.g. 
                 # 'alternate_hybrid_sigma') to name of requested model level
                 # (e.g. 'alevel')
-                dn = d_levs_out2req[dn] 
+                dn = d_levs_out2req[dn]
+                if model_level_stagger:
+                    dn = f'{dn}_{model_level_stagger}'
                 if dn in d_expected:
                     # Check that model levels are as expected
                     lev_str = d_expected[dn]
@@ -2082,6 +2097,7 @@ def agcm_to_cmor(
         cmor_logfile    = None,
 
         d_return        = None,
+        model_level_stagger = None
     ):
     '''Load ccc file (a data file in CCCma binary format) and save its data 
     as a CMOR-ized netcdf file.
@@ -2167,6 +2183,7 @@ def agcm_to_cmor(
         'one_field_per_input_file' : one_field_per_input_file,
         'project'       : project,
         'cmortables_dir' : cmortables_dir,
+        'model_level_stagger': model_level_stagger
         }
     d_var, d_table = load_ccc(**d)
 
