@@ -133,7 +133,7 @@ function add_to_tables(){
     fi
 
     # define paths to the supplemental json files
-    extra_var_file="${path2extra_json_files}/${file_prefix}vars.json"
+    extra_var_file="${path2extra_json_files}/${file_prefix}${conv_project}_vars.json"
     extra_activity_id_file="${path2extra_json_files}/${file_prefix}activity_ids.json"
     extra_source_id_file="${path2extra_json_files}/${file_prefix}source_ids.json"
     extra_exp_id_file="${path2extra_json_files}/${file_prefix}experiment_ids.json"
@@ -148,7 +148,7 @@ function add_to_tables(){
     # add new variables
     if [[ "$add_cccma_vars" == "1" ]]; then
         if [[ -e $extra_var_file ]]; then
-            alter_cmor_tabs add2vartabs $extra_var_file $vartab_source_id -c $conv_variable_table_dir -C $conv_cmor_table_dir
+            alter_cmor_tabs add2vartabs_${conv_project} $extra_var_file $vartab_source_id -c $conv_variable_table_dir -C $conv_cmor_table_dir
         fi
     fi
 
