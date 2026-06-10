@@ -314,7 +314,7 @@
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacella",
     "CCCma TS var name": "CLAI",
-    "CCCma diag file": "dd",
+    "CCCma diag file": null,
     "CCCma optional deck": "",
     "CCCma units": "",
     "CCCma hist file": "",
