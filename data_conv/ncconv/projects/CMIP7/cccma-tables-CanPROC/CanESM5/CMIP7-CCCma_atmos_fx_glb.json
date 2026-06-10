@@ -1,8 +1,6 @@
 {
   "areacella_ti-u-hxy-u": {
-    "CCCma TS var name": "areacella",
-    "CCCma diag file": "fx",
-    "CMIP7 Compound Name": "atmos.areacella.ti-u-hxy-u.fx.GLB",
+    "CMIP7 Compound Name": "atmos.areacella.ti-u-hxy-u.fx.glb",
     "CMIP6 Compound Name": "fx.areacella",
     "long_name": "Grid-Cell Area for Atmospheric Grid Variables",
     "frequency": "fx",
@@ -10,12 +8,17 @@
     "standard_name": "cell_area",
     "units": "m2",
     "dimensions": "longitude latitude",
-    "cell_measures": ""
+    "cell_measures": "",
+    "CCCma TS var name": "areacella",
+    "CCCma diag file": "fx",
+    "CCCma units": "",
+    "CCCma hist file": "",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma comment": ""
   },
   "lat_ti-u-hs-u": {
-    "CCCma TS var name": "lat",
-    "CCCma diag file": "fx",
-    "CMIP7 Compound Name": "atmos.lat.ti-u-hs-u.fx.GLB",
+    "CMIP7 Compound Name": "atmos.lat.ti-u-hs-u.fx.glb",
     "CMIP6 Compound Name": "fx.lat",
     "long_name": "Latitude",
     "frequency": "fx",
@@ -23,12 +26,17 @@
     "standard_name": "latitude",
     "units": "degrees_north",
     "dimensions": "site",
-    "cell_measures": ""
+    "cell_measures": "",
+    "CCCma TS var name": "lat",
+    "CCCma diag file": "fx",
+    "CCCma units": "",
+    "CCCma hist file": "",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma comment": ""
   },
   "lon_ti-u-hs-u": {
-    "CCCma TS var name": "lon",
-    "CCCma diag file": "fx",
-    "CMIP7 Compound Name": "atmos.lon.ti-u-hs-u.fx.GLB",
+    "CMIP7 Compound Name": "atmos.lon.ti-u-hs-u.fx.glb",
     "CMIP6 Compound Name": "fx.lon",
     "long_name": "Longitude",
     "frequency": "fx",
@@ -36,12 +44,17 @@
     "standard_name": "longitude",
     "units": "degrees_east",
     "dimensions": "site",
-    "cell_measures": ""
+    "cell_measures": "",
+    "CCCma TS var name": "lon",
+    "CCCma diag file": "fx",
+    "CCCma units": "",
+    "CCCma hist file": "",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma comment": ""
   },
   "sftlf_ti-u-hxy-u": {
-    "CCCma TS var name": "sftlf",
-    "CCCma diag file": "fx",
-    "CMIP7 Compound Name": "atmos.sftlf.ti-u-hxy-u.fx.GLB",
+    "CMIP7 Compound Name": "atmos.sftlf.ti-u-hxy-u.fx.glb",
     "CMIP6 Compound Name": "fx.sftlf",
     "long_name": "Percentage of the Grid Cell Occupied by Land (Including Lakes)",
     "frequency": "fx",
@@ -49,12 +62,17 @@
     "standard_name": "land_area_fraction",
     "units": "%",
     "dimensions": "longitude latitude",
-    "cell_measures": "area: areacella"
+    "cell_measures": "area: areacella",
+    "CCCma TS var name": "sftlf",
+    "CCCma diag file": "fx",
+    "CCCma units": "",
+    "CCCma hist file": "",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma comment": ""
   },
   "zfull_ti-al-hxy-u": {
-    "CCCma TS var name": "zfull",
-    "CCCma diag file": "fx",
-    "CMIP7 Compound Name": "atmos.zfull.ti-al-hxy-u.fx.GLB",
+    "CMIP7 Compound Name": "atmos.zfull.ti-al-hxy-u.fx.glb",
     "CMIP6 Compound Name": "fx.zfull",
     "long_name": "Altitude of Model Full-Levels",
     "frequency": "fx",
@@ -62,6 +80,13 @@
     "standard_name": "height_above_reference_ellipsoid",
     "units": "m",
     "dimensions": "longitude latitude alevel",
-    "cell_measures": "area: areacella"
+    "cell_measures": "area: areacella",
+    "CCCma TS var name": "zfull",
+    "CCCma diag file": "fx",
+    "CCCma units": "",
+    "CCCma hist file": "",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma comment": ""
   }
 }

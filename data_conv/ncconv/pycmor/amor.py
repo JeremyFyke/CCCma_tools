@@ -1649,7 +1649,7 @@ def load_ccc(
                 else:
                     time_input = 'model timestep'
             elif frequency in [ '1hr', '1hrPt', '1hrCM', 'subhrPt']:
-                time_input = 'model timestep'
+                time_input = 'YYYYMMDDHH'
             else:
                 msg('Unknown frequency: ' + frequency, excep=True)
 
@@ -1857,18 +1857,8 @@ def load_ccc(
                         td_gap = np.ones(ntim)/(hpd/6.)
                     elif frequency in ['3hr', '3hrPt']: 
                         td_gap = np.ones(ntim)/(hpd/3.)
-                        # I think we never end up here because model output
-                        # at frequency higher than 6 hrs has model timestep
-                        # as the time grid in the ccc file.
-                        # raise Exception('does frequency={} ever go here?'\
-                        #     .format(frequency))
                     elif frequency in ['1hr', '1hrPt', '1hrCM']: 
                         td_gap = np.ones(ntim)/hpd
-                        # I think we never end up here because model output
-                        # at frequency higher than 6 hrs has model timestep
-                        # as the time grid in the ccc file.
-                        raise Exception('does frequency={} ever go here?'\
-                            .format(frequency))
                     else:
                         raise Exception('Unknown frequency: {}'.format(frequency))
                 
