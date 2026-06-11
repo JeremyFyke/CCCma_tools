@@ -34,7 +34,12 @@ import pandas as pd
 import pycmor_to_deprecate
 import multiprocessing
 from pathlib import Path
+import importlib.metadata
 
+try:
+    CMOR_VERSION = importlib.metadata.version('cmor')
+except:
+    CMOR_VERSION = None
 
 # specific deployment specific locations
 _source_location_template = "/home/ords/crd/ccrn/{user}/{runid}/code/CanESM"        # gets overwritten if CCRNSRC is populated
@@ -1598,7 +1603,11 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
 
     # parent experiment ID and variant label
     parent_runid = runid_dat['Parent Run ID']
-    if not parent_runid == 'none':
+    if parent_runid.lower() in ['', 'none', 'no parent']:
+        parent_defined = False
+    else:
+        parent_defined = True
+    if parent_defined:
         try:
             parent_srcID    = expdict[parent_runid]['Source ID']
             parent_expID    = expdict[parent_runid]['Experiment ID']
@@ -1622,7 +1631,7 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
             parent_actvID   = expdict[runid]['Activity ID']
             parent_varlbl   = expdict[runid]['Variant Label']
             exptbl_brncht_prnt = runid_dat['Branch Time in Parent']
-    else: # case when parent_runid == 'none'
+    else:
         parent_runid    = "no parent"
         parent_srcID    = expdict[runid]['Source ID']
         parent_expID    = "no parent"
@@ -1684,9 +1693,21 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
     updated_user_tab['CCCma_runid']         = runid
     updated_user_tab['CCCma_parent_runid']  = parent_runid
 
-    # readable strings for the branch time
-    updated_user_tab['YMDH_branch_time_in_parent'] = exptbl_brncht_prnt
-    updated_user_tab['YMDH_branch_time_in_child']  = exptbl_brncht_chld
+    if parent_defined:
+        # readable strings for the branch time
+        updated_user_tab['YMDH_branch_time_in_parent'] = exptbl_brncht_prnt
+        updated_user_tab['YMDH_branch_time_in_child']  = exptbl_brncht_chld
+    else:
+        if CMOR_VERSION and CMOR_VERSION > '3.14.2':
+            # Since CMOR 3.14.2 parent info is not written to the output file if there is no parent.
+            # https://github.com/PCMDI/cmor/releases/tag/3.14.2
+            # An error is thrown if parent_experiment_id is present when the run has no parent (the
+            # release notes neglect to mention that, but the issue does: https://github.com/PCMDI/cmor/pull/940).
+            # If parent_experiment_id is absent, CMOR will automatically remove other parent-related attributes.
+            # So it's sufficient here to just remove parent_experiment_id.
+            del updated_user_tab['parent_experiment_id']
+
+
 
     return updated_user_tab, err_log
 
