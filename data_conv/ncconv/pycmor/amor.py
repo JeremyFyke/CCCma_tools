@@ -265,6 +265,14 @@ D_MODEL[model]['resolution'].update({
 })
 del model
 
+model = 'CanESM6-0-MR'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-GEM'])
+D_MODEL[model]['resolution']['d_levs_req2out'].update({
+    'alevel'        : 'hybrid_sigma_ln_pressure',
+    'alevhalf'      : 'hybrid_sigma_ln_pressure_half'
+})
+del model
+
 model = 'CanESM6-0-rc1-MR'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-GEM'])
 del model
