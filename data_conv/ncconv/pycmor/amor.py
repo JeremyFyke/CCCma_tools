@@ -2245,7 +2245,25 @@ def agcm_to_cmor(
         }
     d_var, d_table = load_ccc(**d)
 
+    # Load user table (specifies global attributes for the output file)
+    with open(user_f, 'r') as f:
+        dataset_info = json.load(f)
 
+    # Get grid label from EMD, if applicable (introduced for CMIP7)
+    source_id = dataset_info['source_id']
+    grid_labels = tu.get_emd_grid_label(source_id, 'atmos', project)
+    if grid_labels:
+        # Update user table with the grid label.
+        # Dict grid_labels specifies the eligible grib labels for this source_id.
+        if len(grid_labels) == 1:
+            # Only one choice of grid label for this model
+            grid_label = next(iter(grid_labels.keys()))
+            dataset_info['grid_label'] = grid_label
+        else:
+            raise Exception(f'More than one grid label is available for {source_id}, need to specify which to use')
+        with open(user_f, 'w') as f:
+            json.dump(dataset_info, f, indent=4, sort_keys=True) # indenting and sorting make the json file readable by humans
+            print(f'Updated {user_f} with grid_label={grid_label}')
 
     ###########################################################################
     ###########################################################################
@@ -3333,8 +3351,6 @@ def agcm_to_cmor(
         if cmorvar.count('_') != 1:
             raise ValueError(f'Unexpected {project} branded variable name: {cmorvar}')
         root_name, branding_suffix = cmorvar.split('_')
-        with open(user_f, 'r') as f:
-            dataset_info = json.load(f)
         frequency = dataset_info['frequency']
         region = dataset_info['region']
         cmip7_compound_name = f'{realm}.{root_name}.{branding_suffix}.{frequency}.{region}'

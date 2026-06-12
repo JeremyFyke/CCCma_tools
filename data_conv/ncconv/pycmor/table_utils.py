@@ -2432,3 +2432,41 @@ def run_optional_deck(optdeck, tsvars_L, diagfiles, pfx, conv_realm,
         os.chdir(cwd)
         shutil.rmtree(wrk_dir)
     return success, outfile, logtxt
+
+def get_emd_grid_label(source_id: str, conv_realm: str, project: str) -> dict:
+    '''
+    Get grid label from EMD as appropriate for a source id.
+    '''
+    emd_dir = os.path.join('projects', project, 'emd_info')
+    if not os.path.exists(emd_dir):
+        print(f'{emd_dir} not found - grid label will not be set from EMD')
+        return None
+    get_attrs = [
+        # Attributes of horizontal grid cells to get (used for grid verification)
+        'n_cells',
+        'southernmost_latitude',
+        'westernmost_longitude',
+        'region'
+    ]
+    mapping = {
+        # Eligible output grids for each source id
+        'CanESM5-1': {
+            'atmos': ['g120'],
+            'ocean': ['g127', 'g119', 'g128']
+        },
+        'CanESM6-0-MR': {
+            'atmos': ['g150'],
+            'ocean': ['g147', 'g148', 'g149']
+        }
+    }
+    if source_id not in mapping:
+        raise ValueError(f'Unknown source_id for EMD grid label: {source_id}')
+    grid_labels = {}
+    get_labels = mapping[source_id][conv_realm]
+    for label in get_labels:
+        filepath = os.path.join(emd_dir, 'horizontal_grid_cell', f'{label}.json')
+        with open(filepath) as f:
+            d = json.load(f)
+        grid_labels[label] = {attr:d[attr] for attr in get_attrs}
+        del d
+    return grid_labels
