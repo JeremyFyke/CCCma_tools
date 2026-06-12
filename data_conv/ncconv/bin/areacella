@@ -14,7 +14,17 @@ out=$3
 release inp
 access  inp  ${pfx}_${inp}
 
-echo "C*MKWGHT     64    1  128    1   640 1  0" | ccc mkwght wght
+nlat=$(ggstat inp |grep GRID|head -1|awk '{print $7}')
+
+if [[ $nlat -eq 180 ]]; then
+  echo "C*MKWGHT    180    1  360    1  1800 0 0    2" | ccc mkwght wght
+elif [[ $nlat -eq 360 ]]; then
+  echo "C*MKWGHT    360    1  720    1  3600 0 0    2" | ccc mkwght wght
+elif [[ $nlat -eq 720 ]]; then
+  echo "C*MKWGHT    720    1  1440   1  7200 0 0    2" | ccc mkwght wght
+else
+  echo "C*MKWGHT     64    1  128    1   640 1  0    " | ccc mkwght wght
+fi
 echo "C*XLIN    5100996991" | ccc xlin wght wght1
 echo "C*XLIN          1.E5" | ccc xlin wght1 ${pfx}_${out}
 release inp wght wght1

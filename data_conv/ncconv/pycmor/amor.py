@@ -101,6 +101,7 @@ D_MODEL = {
         'model_start'   : {'year' : 1, 'month' : 1, 'day' : 1},
     }
 }
+
 # CanOE variant uses identical agcm params
 D_MODEL['CanESM5-CanOE'] = D_MODEL['CanESM5']
 
@@ -122,6 +123,8 @@ D_MODEL[model]['resolution']['alevel'] = '''
 #   https://gitlab.science.gc.ca/CanESM/CanESM5/blob/develop_canesm/CONFIG/ESM/model_run_basefile_defaults.cfg
 #   commit: 50eab178e68443717369d7a35315a1006aea79fb
 
+D_MODEL['CanESM5-1-PAM'] = copy.deepcopy(D_MODEL['CanESM5-1'])
+
 # CanESM5.2 uses CLASSIC. Adjust soil depths
 model = 'CanESM5-2'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-1'])
@@ -131,6 +134,114 @@ D_MODEL[model]['resolution']['sdepth_bnds']=np.array([[0.,0.1],[0.1,0.2],[0.2,0.
 D_MODEL[model]['resolution']['sdepth']=np.array([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0,
                                                      1.2, 1.6, 2.2, 3.0, 4.0, 7.0, 12.0, 22.0, 42.0, 62.0]) # layer bottoms
 del model
+D_MODEL['CanESM5-2-PAM'] = copy.deepcopy(D_MODEL['CanESM5-2'])
+
+model = 'CanESM5-GEM'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5'])
+D_MODEL[model]['resolution'].update({
+    'delt'          : 1800.,  # AGCM timestep, units: seconds
+    'nlon'          : 360,   # no. of longitudes
+    'nlat'          : 180,    # no. of latitudes
+    'horizontal res'  : 'GEM_1x1_global',
+})
+
+del model
+
+# CanESM5.3 is the same as CanESM5.2 for now
+model = 'CanESM5-3'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-2'])
+D_MODEL[model]['resolution']['alevel'] = '''
+                h01="-0108"; h02="-0144"; h03="-0190"; h04="-0250"; h05="-0327";
+                h06="-0426"; h07="-0550"; h08="-0708"; h09="-0904"; h10="99115";
+                h11="99145"; h12="99182"; h13="99228"; h14="99283"; h15="   35";
+                h16="   43"; h17="99525"; h18="99637"; h19="99769"; h20="99923";
+                h21="  110"; h22="  131"; h23="  154"; h24="  181"; h25="  211";
+                h26="  245"; h27="  283"; h28="  325"; h29="  370"; h30="  420";
+                h31="  474"; h32="  531"; h33="  592"; h34="  648"; h35="  698";
+                h36="  742"; h37="  780"; h38="  813"; h39="  841"; h40="  865";
+                h41="  885"; h42="  902"; h43="  916"; h44="  930"; h45="  944";
+                h46="  958"; h47="  972"; h48="  986"; h49="  995"; h50="     ";
+            '''
+del model
+D_MODEL['CanESM5-3-PAM'] = copy.deepcopy(D_MODEL['CanESM5-3'])
+
+D_MODEL['CanESM5-3-HR'] = copy.deepcopy(D_MODEL['CanESM5-3'])
+
+model = 'CanESM5-GEM'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-2'])
+D_MODEL[model]['resolution']['alevel_thermodynamic'] = '''
+                h01="-0125"; h02="-0165"; h03="-0218"; h04="-0286"; h05="-0373";
+                h06="-0484"; h07="-0624"; h08="-0800"; h09="   10"; h10="   13";
+                h11="   16"; h12="   20"; h13="   25"; h14="   31"; h15="   39";
+                h16="   48"; h17="   58"; h18="   70"; h19="   84"; h20="  101";
+                h21="  120"; h22="  142"; h23="  167"; h24="  195"; h25="  227";
+                h26="  263"; h27="  303"; h28="  347"; h29="  394"; h30="  446";
+                h31="  502"; h32="  561"; h33="  619"; h34="  673"; h35="  720";
+                h36="  761"; h37="  796"; h38="  827"; h39="  853"; h40="  875";
+                h41="  893"; h42="  909"; h43="  923"; h44="  937"; h45="  951";
+                h46="  965"; h47="  979"; h48="  990"; h49="  997"; h50="     ";
+            '''
+D_MODEL[model]['resolution']['alevel_momentum'] = '''
+                h01="-0108"; h02="-0144"; h03="-0190"; h04="-0250"; h05="-0327";
+                h06="-0426"; h07="-0550"; h08="-0708"; h09="-0904"; h10="   12";
+                h11="   15"; h12="   18"; h13="   23"; h14="   28"; h15="   35";
+                h16="   43"; h17="   53"; h18="   64"; h19="   77"; h20="   92";
+                h21="  110"; h22="  131"; h23="  154"; h24="  181"; h25="  211";
+                h26="  245"; h27="  283"; h28="  325"; h29="  370"; h30="  420";
+                h31="  474"; h32="  531"; h33="  592"; h34="  648"; h35="  698";
+                h36="  742"; h37="  780"; h38="  813"; h39="  841"; h40="  865";
+                h41="  885"; h42="  902"; h43="  916"; h44="  930"; h45="  944";
+                h46="  958"; h47="  972"; h48="  986"; h49="  995"; h50="     ";
+            '''
+D_MODEL[model]['resolution'].update({
+    'delt'          : 1800.,  # AGCM timestep, units: seconds
+    'nlon'          : 360,   # no. of longitudes
+    'nlat'          : 180,    # no. of latitudes
+    'horizontal res'  : 'GEM_1x1_global',
+})
+del model
+
+model = 'CanESM6-0-rc1-MR'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-GEM'])
+del model
+
+model = 'CanESM6-0-rc1-MR-C'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
+del model
+
+model = 'CanESM6-0-rc1-HR'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
+del model
+
+model = 'CanESM6-0-rc1-PAM'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
+del model
+
+model = 'CanESM6-0-HR050'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
+D_MODEL[model]['resolution'].update({
+    'delt'          : 1200.,  # AGCM timestep, units: seconds
+    'nlon'          : 720,   # no. of longitudes
+    'nlat'          : 360,    # no. of latitudes
+    'horizontal res'  : 'GEM_YYG050',
+})
+del model
+model = 'CanESM6-0-HR025'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
+D_MODEL[model]['resolution'].update({
+    'delt'          : 600.,  # AGCM timestep, units: seconds
+    'nlon'          : 1440,   # no. of longitudes
+    'nlat'          : 720,    # no. of latitudes
+    'horizontal res'  : 'GEM_YYG025',
+})
+del model
+
+
+# This is to produce CMORized files for purpose of testing CMIP7 ESGF publication process (Apr 2026)
+model = 'DUMMY-MODEL'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-1'])
+del model
+
 
 model = 'CanESM5-GEM'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-2'])
@@ -333,6 +444,40 @@ def get_hor_grid(model):
 
         # longitude grid
         lon_spacing = 1.
+        lon_min = 0.
+        lon_max = 360 - lon_spacing
+        n = 1 + (lon_max - lon_min)/lon_spacing
+        lon = np.linspace(lon_min, lon_max, int(n))
+        lon_bnds = get_bounds(lon)
+
+    elif horizontal_res == 'GEM_YYG050':
+        # latitude grid
+        lat_spacing = 0.5
+        lat_min = -90 + lat_spacing/2
+        lat_max = 90 - lat_spacing/2
+        n = 1 + (lat_max - lat_min)/lat_spacing
+        lat = np.linspace(lat_min, lat_max, int(n))
+        lat_bnds = get_bounds(lat, -90, 90)
+
+        # longitude grid
+        lon_spacing = 0.5
+        lon_min = 0.
+        lon_max = 360 - lon_spacing
+        n = 1 + (lon_max - lon_min)/lon_spacing
+        lon = np.linspace(lon_min, lon_max, int(n))
+        lon_bnds = get_bounds(lon)
+
+    elif horizontal_res == 'GEM_YYG025':
+        # latitude grid
+        lat_spacing = 0.25
+        lat_min = -90 + lat_spacing/2
+        lat_max = 90 - lat_spacing/2
+        n = 1 + (lat_max - lat_min)/lat_spacing
+        lat = np.linspace(lat_min, lat_max, int(n))
+        lat_bnds = get_bounds(lat, -90, 90)
+
+        # longitude grid
+        lon_spacing = 0.5
         lon_min = 0.
         lon_max = 360 - lon_spacing
         n = 1 + (lon_max - lon_min)/lon_spacing
@@ -951,6 +1096,7 @@ def load_ccc(
         one_field_per_input_file = True,
         project         = None,
         cmortables_dir  = None,
+        model_level_stagger = None
     ):
     '''
     Load ccc file (a data file in CCCma binary format).
@@ -1058,7 +1204,6 @@ def load_ccc(
             if model.endswith(runid):
                 model = model.replace("-{}".format(runid),"")
             del runid
-
     # At this point, the model name must correspond to a supported model.
     assert model in D_MODEL, 'Model is not yet supported in amor.py: ' + model
 
@@ -1330,23 +1475,24 @@ def load_ccc(
         # Dimensions are always these in ccc files
         ccc_dims = ['latitude', 'longitude', 'level', 'time']
 
-        ad = np.full((nlat, nlon, nlev, ntim), np.nan, dtype=np.float32)
+        ad = v.data  # shape from ccc.load()
 
-        # Loop over times & levels to fill the array
-        for m in range(nlev):
-            for k,t in enumerate(load_times):
-                b = v.load_field(t,m) 
-                if len(b.shape) == 1:
-                    b.shape = (b.shape[0], 1)
-                if b.shape != (nlat, nlon) and b.shape == (nlon, nlat):
-                    b = b.T
-                if b.shape != (nlat, nlon):
-                    raise ValueError(f'Wrong shape for lat,lon array. Expected {(nlat, nlon)}, received {b.shape}')
-                ad[:,:,m,k] = b
+        if subset_times is not None:
+            ad = ad[:, :, :, subset_times]
 
-        if np.isnan(ad).any():
-            raise ValueError('Some NaN values remain in data array')       
-        
+        if ibuf['KIND'] in ['ZONL', 'SITE']:
+            # For zonal/site data, ccc.load() returns (1, nlat, nlev, ntim)
+            # but amor.py expects (nlat, 1, nlev, ntim) to match dims order
+            # ['latitude', 'longitude', 'level', 'time'].
+            # The old load_field() loop handled this implicitly via the
+            # b.shape = (b.shape[0], 1) + b.T logic.
+            if ad.shape[0] == 1 and ad.shape[1] > 1:
+                ad = np.swapaxes(ad, 0, 1)  # (1, nlat, nlev, ntim) -> (nlat, 1, nlev, ntim)
+            if ad.shape[1] != 1:
+                raise ValueError(
+                    f'Expected nlon=1 for {ibuf["KIND"]} data after swap, got shape {ad.shape}'
+                )
+
         dv = {'field': ad, 'ibuf': ibuf, 'level': np.array(v.levels), 'time': np.array(ccc_times), 'latitude': lat, 'longitude': lon}
         del lat, lat_bnds
 
@@ -1501,7 +1647,9 @@ def load_ccc(
                 # convert name of specific model level (e.g. 
                 # 'alternate_hybrid_sigma') to name of requested model level
                 # (e.g. 'alevel')
-                dn = d_levs_out2req[dn] 
+                dn = d_levs_out2req[dn]
+                if model_level_stagger:
+                    dn = f'{dn}_{model_level_stagger}'
                 if dn in d_expected:
                     # Check that model levels are as expected
                     lev_str = d_expected[dn]
@@ -1611,7 +1759,6 @@ def load_ccc(
             tspd = spd/float(delt) # no. of model timesteps per day
             ts0 = tdms0*tspd
             ts1 = tdms1*tspd
-
 
             # Is the field accumulated?
             #how_determine_accumulated = 'time of day'
@@ -2004,6 +2151,7 @@ def agcm_to_cmor(
         cmor_logfile    = None,
 
         d_return        = None,
+        model_level_stagger = None
     ):
     '''Load ccc file (a data file in CCCma binary format) and save its data 
     as a CMOR-ized netcdf file.
@@ -2089,6 +2237,7 @@ def agcm_to_cmor(
         'one_field_per_input_file' : one_field_per_input_file,
         'project'       : project,
         'cmortables_dir' : cmortables_dir,
+        'model_level_stagger': model_level_stagger
         }
     d_var, d_table = load_ccc(**d)
 
@@ -2386,8 +2535,6 @@ def agcm_to_cmor(
         dn = 'site'
         replace_dim = {'latitude' : dn}
         d_axis_dims.update({dn : d_coord[dn]['axis']})
-
-    #print(dimensions, optdeck)
 
     if expand_dim is not None:
         for dn in expand_dim:
@@ -2764,7 +2911,7 @@ def agcm_to_cmor(
                             tab_name = f'atmos_{frequency}_{region}'
                             tab_file = f"{project}-CCCma_{tab_name}.json"  #might need to revisit this!
                             cmor_ps_prefix= 'ps_'  #surface pressure names in cmip7 depend on frequency and region, so we search the cmortable
-                            cmor_ps_varname, dimensions_ps = fetch_ps_varname_from_cmortable(tab_file, source_vtabdir, cmor_ps_prefix)
+                            cmor_ps_varname, dimensions_ps = fetch_ps_varname_from_cmortable(tab_file, source_vtabdir, cmor_ps_prefix, cmorvar)
 
                         suffix   = "{}_for_AGCM_ML_{}".format(cccvar_ps.lower(),tab_name)
                         ccc_pfx  = cccts.rpartition( '_' + cccdiagfile )[0] # e.g. cccdiagfile = 'gs', 'ds', etc
@@ -3232,8 +3379,19 @@ def agcm_to_cmor(
         
         d_cmor_zfactor['ps'] = cmor.zfactor(**d)
 
-
-    cmor.write(varid, ad)
+    # write out the data
+    if frequency in [ 'fx', ]:
+        # for 'fx' fields (any others?) we don't need to loop over time
+        # and ntimes_passed=1 results in an error
+        cmor.write(varid, ad)
+    else:
+        # this copies ad -- blowing up peak memory
+        # cmor.write(varid, ad)
+        # rather, chunk along the time dimension, accessing ad directly in small slices
+        n_times = ad.shape[dims.index('time')]
+        for t in range(n_times):
+            ad_t = np.ascontiguousarray(ad[..., t:t+1])
+            cmor.write(varid, ad_t, ntimes_passed=1)
 
     if write_ps:
         cmor.write(d_cmor_zfactor['ps'], ps, store_with=varid)
@@ -3257,19 +3415,26 @@ def agcm_to_cmor(
     })
     return True
 
-def fetch_ps_varname_from_cmortable(cmortable, source_vtabdir, surf_pres_prefix):
+def fetch_ps_varname_from_cmortable(cmortable, source_vtabdir, surf_pres_prefix, cmorvar):
     """
         Search 'cmortable' for the surface pressure variable name and return 
     """
-    #TODO: some of the shorter period variables (sub-daily) have multiple 
-    #"ps_" variables. Have to think on which are needed and how to distinguish them!
     surf_pres_table = tu.get_vartab(source_vtabdir, cmortable)
 
-    pattern_to_match = r"^{}".format(surf_pres_prefix)
+    # We need to check the time branding on cmorvar to make sure it matches
+    # This is needed for 6hr tables, e.g., where there are two ps vars
+    var_short, branding = cmorvar.split('_')  #split on underscore to separate short name and branding
+    time_brand = branding.split('-')[0]  #time brand is the first entry in hyphenated brand
+
+    surf_pres_varname = False
+    pattern_to_match = r"^{}".format(surf_pres_prefix + time_brand)
     for key in surf_pres_table.keys():
         ps_match = re.match(pattern_to_match, key)
         if ps_match:
             surf_pres_varname = key
+
+    if not surf_pres_varname:
+        raise Exception(f'Could not file surface pressure variable with prefix {surf_pres_prefix + time_brand} in table {cmortable}')
 
     surf_pres_dims = surf_pres_table[surf_pres_varname]['dimensions']
     return surf_pres_varname, surf_pres_dims

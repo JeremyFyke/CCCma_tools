@@ -1,0 +1,57 @@
+#!/bin/sh
+set -e
+# mask with first layer of PORG > 0, then multiply by 12.011E-9
+
+# test this by commeting line 20 and 24 i.e. the access lines and uncommenting the "ln -sf" lines below
+# and calling it as follows e.g.
+# ./mltby12em9_masknonland some_canesm6_prefix boo cffv
+
+
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+inp=$2
+out=$3
+
+release inp desc porg porg1 
+
+access  inp ${pfx}_${inp}
+#ln -sf /fs/site7/eccc/crd/cccma/users/rsc001/canesm_runs/sc-can6-cm7-t4/data/2659/sc_sc-can6-cm7-t4_265901_265912_tp_cffv.001 inp
+
+# access data_description file for PORG
+pfxgp=`echo ${pfx} | sed -e "s/_dd/_gp/" | sed -e "s/_tp/_gp/"`
+access desc ${pfxgp}_data_description
+#ln -sf /fs/site7/eccc/crd/cccma/users/rsc001/canesm_runs/sc-can6-cm7-t4/data/2659/sc_sc-can6-cm7-t4_265901_265912_gp_data_description.001 desc
+
+
+# Figure out how many soil layers there using DZG (mirroring your soil logic)
+
+no_of_layers=`ggstat desc | grep DZG | wc -l`
+
+if [ $no_of_layers -gt 10 ]; then
+   use_no_of_layers=$no_of_layers
+else
+   use_no_of_layers=" $no_of_layers"
+fi
+
+# Select PORG field for all layers
+echo "C*SELECT.  STEP         0 999999999    1         1   $use_no_of_layers NAME PORG" | ccc select desc porg
+
+# Select first layer of PORG
+echo "C*SELLEV      1    1" | ccc sellev porg porg1
+
+# Multiply inp by 12.011E-9
+echo "           12.011E-9" | ccc xlin inp inp_multiplied 
+
+# Masking should always be the last step
+# Mask: only keep where PORG1 > 0, set to missing (1.E38) elsewhere
+echo "C*FMSKPLT         -1 NEXT   GT      0.00    1     1.E38    1    1" | ccc fmskplt inp_multiplied ${pfx}_${out} porg1
+
+#ggstat inp
+#ggstat inp_multiplied
+#ggstat ${pfx}_${out} 
+
+release inp desc porg porg1 inp_multiplied .ccc_cards

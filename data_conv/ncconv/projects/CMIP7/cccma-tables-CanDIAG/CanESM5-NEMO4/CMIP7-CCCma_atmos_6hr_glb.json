@@ -624,6 +624,7 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "VORT,DIV",
     "CCCma hist var frequency": "ISSP",
+    "CCCma target vertical grid": "momentum",
     "CCCma comment": ""
   },
   "ua_tpt-p3-hxy-air": {
@@ -757,6 +758,7 @@
     "CCCma hist file": "ss",
     "CCCma hist var names": "VORT,DIV",
     "CCCma hist var frequency": "ISSP",
+    "CCCma target vertical grid": "momentum",
     "CCCma comment": ""
   },
   "va_tpt-p3-hxy-air": {

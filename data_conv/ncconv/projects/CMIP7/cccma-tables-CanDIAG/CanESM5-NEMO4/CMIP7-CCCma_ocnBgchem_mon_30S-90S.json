@@ -180,14 +180,14 @@
     "units": "mol m-3",
     "dimensions": "longitude latitude time osurf",
     "cell_measures": "area: areacello",
-    "CCCma TS var name": "DIC",
+    "CCCma TS var name": "dissicos",
     "CCCma diag file": "1m_btrc_t",
-    "CCCma optional deck": "deptht_l1_mltby1em3",
+    "CCCma optional deck": "",
     "CCCma units": "mmol m-3",
     "CCCma hist file": "1m_btrc_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "L1*1e-3"
+    "CCCma comment": ""
   },
   "dmso_tavg-ols-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.dmso.tavg-ols-hxy-sea.mon.30S-90S",
@@ -237,14 +237,14 @@
     "units": "kg m-2",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacello",
-    "CCCma TS var name": "DIC",
+    "CCCma TS var name": "intdic",
     "CCCma diag file": "1m_btrc_t",
-    "CCCma optional deck": "vertical_integral_times12em6",
+    "CCCma optional deck": "",
     "CCCma units": "mmol m-3",
     "CCCma hist file": "1m_btrc_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "vertical integral "
+    "CCCma comment": ""
   },
   "intdoc_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.intdoc.tavg-u-hxy-sea.mon.30S-90S",
@@ -389,7 +389,7 @@
     "units": "mol m-2 s-1",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacello",
-    "CCCma TS var name": "Nfix",
+    "CCCma TS var name": "intpn2",
     "CCCma diag file": "1m_diad_t",
     "CCCma optional deck": "",
     "CCCma units": "mol m-2 s-1 ",
@@ -408,14 +408,14 @@
     "units": "kg m-2",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacello",
-    "CCCma TS var name": "POC",
+    "CCCma TS var name": "intpoc",
     "CCCma diag file": "1m_btrc_t",
-    "CCCma optional deck": "vertical_integral_times12em6",
+    "CCCma optional deck": "",
     "CCCma units": "mmol m-3",
     "CCCma hist file": "1m_btrc_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "vertical integral"
+    "CCCma comment": ""
   },
   "intpp_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.intpp.tavg-u-hxy-sea.mon.30S-90S",
@@ -598,14 +598,14 @@
     "units": "1",
     "dimensions": "longitude latitude time osurf",
     "cell_measures": "area: areacello",
-    "CCCma TS var name": "ph",
+    "CCCma TS var name": "phos",
     "CCCma diag file": "1m_diad_t",
-    "CCCma optional deck": "deptht_l1",
+    "CCCma optional deck": "",
     "CCCma units": "1",
     "CCCma hist file": "1m_diad_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "L1"
+    "CCCma comment": ""
   },
   "phyc_tavg-ols-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.phyc.tavg-ols-hxy-sea.mon.30S-90S",
@@ -826,13 +826,13 @@
     "units": "mol m-3",
     "dimensions": "longitude latitude time osurf",
     "cell_measures": "area: areacello",
-    "CCCma TS var name": "ZOO",
+    "CCCma TS var name": "zoocos",
     "CCCma diag file": "1m_btrc_t",
-    "CCCma optional deck": "deptht_l1_mltby0.006625",
+    "CCCma optional deck": "",
     "CCCma units": "mmolN m-3",
     "CCCma hist file": "1m_btrc_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "L1*0.006625"
+    "CCCma comment": ""
   }
 }
