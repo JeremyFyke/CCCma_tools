@@ -1,0 +1,27 @@
+#!/bin/sh
+set -e
+# compute the net flux at the top of the atmospheric model
+
+if [ $# -ne 5 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+inp1=$2
+inp2=$3
+inp3=$4
+out=$5
+
+access inp1 ${pfx}_${inp1}
+access inp2 ${pfx}_${inp2}
+access inp3 ${pfx}_${inp3}
+
+# Compute the total absorption in the "moon layer"
+add inp2 inp3 absorption_moon_layer
+
+# Subtract total absorption in the "moon layer" from net flux at top of atmosphere to
+# get the net flux at the top of the model
+sub inp1 absorption_moon_layer  ${pfx}_${out}
+
+release inp1 inp2 inp3 absorption_moon_layer

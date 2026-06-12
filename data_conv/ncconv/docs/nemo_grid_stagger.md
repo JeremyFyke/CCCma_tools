@@ -75,3 +75,6 @@ Example at i = 146, j = 181 (note this is 0-based indexing)
 | Bottom-right  | -0.333328         | -106.             |
 | Bottom-left   | -0.333328         | -107.             |
 | Top-left      | 0.                | -107.             |
+
+# F-cell vertices
+The T-point of the grids are the vertices of the grid cell.

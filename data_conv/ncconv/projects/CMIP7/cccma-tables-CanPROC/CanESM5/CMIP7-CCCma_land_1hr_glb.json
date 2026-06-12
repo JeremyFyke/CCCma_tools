@@ -1,15 +1,20 @@
 {
-  "tas_tavg-u-hxy-u": {
-    "CCCma TS var name": "tas",
-    "CCCma diag file": "1hr",
-    "CMIP7 Compound Name": "land.tas.tavg-u-hxy-u.1hr.GLB",
+  "tas_tavg-h2m-hxy-u": {
+    "CMIP7 Compound Name": "land.tas.tavg-h2m-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "E1hr.tas",
-    "long_name": "Hourly Temperature at Surface",
+    "long_name": "Near-Surface Air Temperature",
     "frequency": "1hr",
     "region": "glb",
     "standard_name": "air_temperature",
     "units": "K",
-    "dimensions": "longitude latitude time",
-    "cell_measures": "area: areacella"
+    "dimensions": "longitude latitude time height2m",
+    "cell_measures": "area: areacella",
+    "CCCma TS var name": "tas",
+    "CCCma diag file": "1hr",
+    "CCCma units": "",
+    "CCCma hist file": "",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma comment": ""
   }
 }

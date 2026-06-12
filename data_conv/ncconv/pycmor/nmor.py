@@ -24,7 +24,7 @@ import sys
 # This is the mapping from the DR basin names to NEMO's history file basin indices
 basin_mapping = { 
         'global_ocean': 1,
-        'atlantic_arctic_ocean': 2,
+        'atlantic_arctic_ocean': 2, # does NEMO include arctic here?
         'indian_pacific_ocean': 5,
         'pacific': 3,  # not used in DR
         'indian': 4  # not used in DR
@@ -59,7 +59,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
 
     # Create convenience variables from spreadsheet information
     ccchistory = str(rowvar['CCCma optional deck'])
-    ccccomment = str(rowvar['CCCma NetCDF comment'])
+    ccccomment = str(rowvar['CCCma comment'])
     # The check below is necessary because some cmor tables give dimensions as a single string, some as a list
     # We should consider converting one to the other
     if not isinstance(rowvar['dimensions'], list):  

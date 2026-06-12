@@ -16,7 +16,8 @@
     "CCCma hist file": "1d_diad_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "chl_tavg-op20bar-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.chl.tavg-op20bar-hxy-sea.day.glb",
@@ -35,7 +36,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "co3_tavg-ols-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.co3.tavg-ols-hxy-sea.day.glb",
@@ -54,7 +56,8 @@
     "CCCma hist file": "1d_diad_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "co3_tavg-op20bar-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.co3.tavg-op20bar-hxy-sea.day.glb",
@@ -73,7 +76,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "co3satarag_tavg-ols-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.co3satarag.tavg-ols-hxy-sea.day.glb",
@@ -92,7 +96,8 @@
     "CCCma hist file": "1d_diad_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "co3satarag_tavg-op20bar-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.co3satarag.tavg-op20bar-hxy-sea.day.glb",
@@ -111,7 +116,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "detoc_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.detoc.tavg-ol-hxy-sea.day.glb",
@@ -130,7 +136,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "dissoc_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.dissoc.tavg-ol-hxy-sea.day.glb",
@@ -149,7 +156,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "expcob_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.expcob.tavg-u-hxy-sea.day.glb",
@@ -168,7 +176,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "intpoc_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.intpoc.tavg-u-hxy-sea.day.glb",
@@ -187,7 +196,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "intpp_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.intpp.tavg-u-hxy-sea.day.glb",
@@ -206,7 +216,8 @@
     "CCCma hist file": "1d_diad_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "o2_tavg-ols-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.o2.tavg-ols-hxy-sea.day.glb",
@@ -225,7 +236,8 @@
     "CCCma hist file": "1d_diad_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "o2_tavg-op20bar-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.o2.tavg-op20bar-hxy-sea.day.glb",
@@ -244,7 +256,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "o2min_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.o2min.tavg-u-hxy-sea.day.glb",
@@ -263,7 +276,8 @@
     "CCCma hist file": "1d_diad_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "ph_tavg-ols-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.ph.tavg-ols-hxy-sea.day.glb",
@@ -282,7 +296,8 @@
     "CCCma hist file": "1d_diad_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "ph_tavg-op20bar-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.ph.tavg-op20bar-hxy-sea.day.glb",
@@ -301,7 +316,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "phyc_tavg-ols-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.phyc.tavg-ols-hxy-sea.day.glb",
@@ -320,7 +336,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "phyc_tavg-op20bar-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.phyc.tavg-op20bar-hxy-sea.day.glb",
@@ -339,7 +356,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "phycalc_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.phycalc.tavg-ol-hxy-sea.day.glb",
@@ -358,7 +376,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "phydiat_tavg-ols-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.phydiat.tavg-ols-hxy-sea.day.glb",
@@ -377,7 +396,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "phydiaz_tavg-ols-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.phydiaz.tavg-ols-hxy-sea.day.glb",
@@ -396,7 +416,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "phymisc_tavg-ols-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.phymisc.tavg-ols-hxy-sea.day.glb",
@@ -415,7 +436,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "phynano_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.phynano.tavg-u-hxy-sea.day.glb",
@@ -434,7 +456,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "phypico_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.phypico.tavg-ol-hxy-sea.day.glb",
@@ -453,7 +476,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "zmeso_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.zmeso.tavg-ol-hxy-sea.day.glb",
@@ -472,7 +496,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "zmicro_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.zmicro.tavg-ol-hxy-sea.day.glb",
@@ -491,7 +516,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "zooc_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.zooc.tavg-ol-hxy-sea.day.glb",
@@ -510,6 +536,7 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   }
 }
