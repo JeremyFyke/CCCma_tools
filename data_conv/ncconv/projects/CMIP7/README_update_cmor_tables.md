@@ -5,6 +5,10 @@ This README documents how to do that.
 
 ⚠️ The workflow for updating *only* the CVs json file differs - see the relevant section below.
 
+Updating the EMD info (related to the CVs json file) is also explained below.
+
+---
+
 ### Provenance of CMOR tables
 
 CMOR tables specifying the metadata of requested variables are stored in a project's `cmor-tables` dir.
@@ -18,6 +22,7 @@ Using CMIP7 as the example, this is the origin of CMOR table files:
 | ncconv/projects/CMIP7/cmor-tables/ | cmip7-cmor-tables/tables/*.json |
 | ncconv/projects/CMIP7/cmor-tables/CMIP7_CV.json | cmip7-cmor-tables/tables-cvs/cmor-cvs.json |
 
+---
 
 ### Workflow for updating CMOR tables to a new official release (tagged) version
 
@@ -75,6 +80,7 @@ overwriting the previous `cmor-tables` dir, and commit the changes.
 
 6. Update `CHANGELOG_CMIP7.md`.
 
+---
 
 ### Workflow for updating only the CVs json file (not the variable tables)
 
@@ -93,3 +99,19 @@ The CVs file has routine updates that mostly are of no consequence (e.g., grid l
 3. Commit the change in ncconv (after a sanity check of the git diff).
 
 ⚠️ Don't update the `cmor-tables/cmor_tables_version_log.json` file. The header of this file indicates the offical CMOR tables release, and ncconv uses it to add the data request version as a global attribute in netcdf files. It is updated when the variable tables are updated.
+
+---
+
+### Workflow for updating the EMD info
+
+The info is stored in the `emd_info` dir and used by `ncconv` to assign grid labels.
+Once EMD info is registered it normally shouldn't change, so this is unlikely to need updating.
+But if it does, workflow is similar to above:
+```sh
+./get_emd_info.py
+```
+The file `emd_files.yaml` tells it what content is needed (for CCCma models) from the EMD repo.
+A dir with a name like `emd_info_06619ff9` is created in the current directory, containing the requested EMD info from the latest EMD repo commit (a commit can be given as optional input argument if for some reason a specific commit is needed).
+A logfile is also created, `emd_version_log.json`, indicating the EMD repo commit ("version"), url, etc.
+Assuming it all looks fine, rename the dir to `emd_info` and commit the changes.
+
