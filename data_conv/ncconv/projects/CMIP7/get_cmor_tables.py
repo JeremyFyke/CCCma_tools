@@ -42,8 +42,8 @@ def parse_args():
     parser.add_argument('project', type=str,
                         help='project, example: "CMIP7"')
     parser.add_argument('version', type=str,
-                        help='version of CMOR tables repo (tag or commit)')
-    
+                        help='version of CMOR tables repo (tag, commit, or "latest")')
+
     # Optional arguments
     parser.add_argument('-c', '--clobber', action='store_true', default=False,
                         help='if cmor-tables-{version} dir exists, overwrite files in it')
@@ -61,6 +61,11 @@ if __name__ == '__main__':
     project = args.project
     version = args.version
 
+    if version.lower() == 'latest':
+        # This means checkout the tables repo at whatever is the latest commit on the default main branch.
+        # The version string will be set to the commit hash for this, below.
+        version = None
+
     # Specify source of CMOR tables to clone, by project
     config_repo = {
         'CMIP7': {
@@ -77,8 +82,9 @@ if __name__ == '__main__':
     else:
         raise ValueError(f'Unknown project: {project}')
 
-    if project == 'CMIP7' and version < 'DR-1.2.2.3-v1.0.0':
-        cv_file = 'test/CMIP7-CV_for-cmor.json'
+    if project == 'CMIP7':
+        if version and version < 'DR-1.2.2.3-v1.0.0':
+            cv_file = 'test/CMIP7-CV_for-cmor.json'
 
     # Clone CMOR tables repo
     tmp_dir = args.tmp_dir
@@ -89,11 +95,12 @@ if __name__ == '__main__':
     else:
         os.system(f'git clone {repo} {tmp_dir}')
 
-    # Check out desired version
-    cwd = os.getcwd()
-    os.chdir(tmp_dir)
-    os.system(f'git checkout {version}')
-    os.chdir(cwd)
+    if version:
+        # Check out desired version
+        cwd = os.getcwd()
+        os.chdir(tmp_dir)
+        os.system(f'git checkout {version}')
+        os.chdir(cwd)
 
     # Find out what commit the repo is at
     cwd = os.getcwd()
@@ -109,12 +116,17 @@ if __name__ == '__main__':
     os.chdir(cwd)
     print()
 
-    # Check if we got the desired version, abort if not
-    if (version == commit) or (version == tag):
-        print(f'Desired version was checked out: {version}')
+    if version:
+        # Check if we got the desired version, abort if not
+        if (version == commit) or (version == tag):
+            print(f'Desired version was checked out: {version}')
+        else:
+            print(f'Could not checkout desired version: {version}\nAborting CMOR tables update')
+            sys.exit()
     else:
-        print(f'Could not checkout desired version: {version}\nAborting CMOR tables update')
-        sys.exit()
+        # If version was not specified as a commit or tag, it was version='latest'.
+        # The version string is used to label the output dir Set it here to the latest commmit hash.
+        version = commit
 
     # Set dir to which CMOR tables will be copied
     cmor_tables_dir = f'cmor-tables_{version}'
