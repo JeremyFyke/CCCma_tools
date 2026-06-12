@@ -2893,6 +2893,11 @@ def agcm_to_cmor(
 
                 lev = g/1e3 # get eta values from ccc file levels
                 del g
+
+                # Confirm levels grid is monotonic
+                lev_diff = np.diff(lev)
+                assert np.all(np.sign(lev_diff) == np.sign(lev_diff[0])), 'non-monotonic model levels'
+
                 d = D_MODEL[model]['resolution']
                 lev_bnds = get_lev_bnds(lev, d['lay'], d['plid'], d['pref'])
                     
@@ -2909,8 +2914,9 @@ def agcm_to_cmor(
                 d_cmor_axis[dn] = cmor.axis(**d)
                 axis_ids += [ d_cmor_axis[dn] ]
                 
-                if level_set in ['alternate_hybrid_sigma', \
-                                 'alternate_hybrid_sigma_half']:
+                if level_set in ['alternate_hybrid_sigma', 'alternate_hybrid_sigma_half',
+                                 'hybrid_sigma_ln_pressure', 'hybrid_sigma_ln_pressure_half']:
+
                     # Get surface pressure
                     dim = dims.index(dn)
                     shp = list(ad.shape)
@@ -3008,12 +3014,17 @@ def agcm_to_cmor(
                     # Surface pressure also needs to be written to the netcdf file,
                     # but this is done further below (the write_ps flag controls this).
 
+                else:
+                    raise Exception('Unknown type of model level: ' + level_set)
+
+                # Deal with level coefficients
+                if level_set in ['alternate_hybrid_sigma', 'alternate_hybrid_sigma_half']:
                     # Get A,B level coefficients for the model levels ('lev') as
                     # well as their bounds ('lev_bnds').
                     d = D_MODEL[model]['resolution']
                     ap, b           = coordab(lev,      d['coord'], d['plid'], d['pref'])
 
-                    # This might be better placed or handled, but we need to set these differently depending 
+                    # This might be better placed or handled, but we need to set these differently depending
                     # on whether 'must_have_bounds' is set for this coordinate
                     if d_coord[level_set]['must_have_bounds'] == 'yes':
                         ap_bnds, b_bnds = coordab(lev_bnds, d['coord'], d['plid'], d['pref'])
@@ -3021,8 +3032,8 @@ def agcm_to_cmor(
                         ap_bnds = None
                         b_bnds = None
 
-                    # the names of zfactors must match up with those defined in CMIP*_formula_terms 
-                    # for the respective coordinate 
+                    # the names of zfactors must match up with those defined in CMIP*_formula_terms
+                    # for the respective coordinate
                     if 'half' in level_set:
                         ap_name = 'ap_half'
                         b_name = 'b_half'
@@ -3046,6 +3057,56 @@ def agcm_to_cmor(
                         'zfactor_name'      : b_name,
                         'zfactor_values'    : b,
                         'zfactor_bounds'    : b_bnds,
+                    }
+                    cmor.zfactor(**d)
+
+                elif level_set in ['hybrid_sigma_ln_pressure', 'hybrid_sigma_ln_pressure_half']:
+                    # Get A,B level coefficients for the model levels ('lev') as
+                    # well as their bounds ('lev_bnds').
+                    d = D_MODEL[model]['resolution']
+                    a, b           = coordab(lev,      d['coord'], d['plid'], d['pref'])
+
+                    # This might be better placed or handled, but we need to set these differently depending 
+                    # on whether 'must_have_bounds' is set for this coordinate
+                    if d_coord[level_set]['must_have_bounds'] == 'yes':
+                        a_bnds, b_bnds = coordab(lev_bnds, d['coord'], d['plid'], d['pref'])
+                    else:
+                        a_bnds = None
+                        b_bnds = None
+
+                    # the names of zfactors must match up with those defined in CMIP*_formula_terms 
+                    # for the respective coordinate 
+                    if 'half' in level_set:
+                        a_name = 'a_half'
+                        b_name = 'b_half'
+                    else:
+                        a_name = 'a'
+                        b_name = 'b'
+
+                    # Create CMOR zfactors corresponding to the A,B coefficients.
+                    d = {
+                        'zaxis_id'          : d_cmor_axis[dn],
+                        'axis_ids'          : [d_cmor_axis[dn],],
+                        'zfactor_name'      : a_name,
+                        'zfactor_values'    : a,
+                        'zfactor_bounds'    : a_bnds,
+                    }
+                    cmor.zfactor(**d)
+                    d = {
+                        'zaxis_id'          : d_cmor_axis[dn],
+                        'axis_ids'          : [d_cmor_axis[dn],],
+                        'zfactor_name'      : b_name,
+                        'zfactor_values'    : b,
+                        'zfactor_bounds'    : b_bnds,
+                    }
+                    cmor.zfactor(**d)
+
+                    p0 = 1e5  # TODO: source this value properly
+                    d = {
+                        'zaxis_id'          : d_cmor_axis[dn],
+                        'zfactor_name'      : 'p0',
+                        'units'             : 'Pa',
+                        'zfactor_values'    : p0,
                     }
                     cmor.zfactor(**d)
 
