@@ -24,7 +24,7 @@ import sys
 # This is the mapping from the DR basin names to NEMO's history file basin indices
 basin_mapping = { 
         'global_ocean': 1,
-        'atlantic_arctic_ocean': 2,
+        'atlantic_arctic_ocean': 2, # does NEMO include arctic here?
         'indian_pacific_ocean': 5,
         'pacific': 3,  # not used in DR
         'indian': 4  # not used in DR
@@ -49,7 +49,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
           positive   (str)          : 'up' or 'down' for fluxes
           user_f     (str)          : filename (or fullpath) of the user json file to be used by cmor
           project (str)             : Name of project that has defined the CMOR tables, e.g. "CMIP6".
-          deflate (int)             : Deflate level for output file.
+          deflate (int)             : Deflate level for output file. (default 1; not recommended to do more than 2)
 
       Outputs:
           CMOR output is written to stdout/stderr
@@ -59,7 +59,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
 
     # Create convenience variables from spreadsheet information
     ccchistory = str(rowvar['CCCma optional deck'])
-    ccccomment = str(rowvar['CCCma NetCDF comment'])
+    ccccomment = str(rowvar['CCCma comment'])
     # The check below is necessary because some cmor tables give dimensions as a single string, some as a list
     # We should consider converting one to the other
     if not isinstance(rowvar['dimensions'], list):  
@@ -272,7 +272,6 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
                           original_name=cccvar, history=ccchistory,
                           comment=ccccomment, missing_value=misval)
 
-
     if project in ['CMIP7']:
         # Apply attributes that are specific to a requested DR variable, as identified by its CMIP7 compound name.
         # (The CMIP7 CMOR tables specify attributes that are specific to branded variables, which differs from a
@@ -308,7 +307,9 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         if cmip7_compound_name in overrides:
             var_long_name = overrides[cmip7_compound_name]
             cmor.set_variable_attribute(varid, 'long_name', 'c', var_long_name)
-
+    
+    # Capped at 2 for CMORization (cannot exceed 2 per CMIP guidelines)
+    if deflate > 0: cmor.set_deflate(varid, True, True, min([deflate,2]))
 
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Do the CMOR writing

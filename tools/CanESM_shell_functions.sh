@@ -1,6 +1,6 @@
 # library of useful shell functions to be used in the CanESM sequencing
 function bail(){
-    >&2 echo " *** ERROR *** " 
+    >&2 echo " *** ERROR *** "
     >&2 echo "  Calling script: $(basename ${BASH_SOURCE[-1]})"
     >&2 echo "  Function call stack: ${FUNCNAME[@]}"
     >&2 echo "  Error occurred in: ${FUNCNAME[1]}"
@@ -28,7 +28,7 @@ function is_defined(){
     var=$1
     if [[ -z "$var" ]]; then
         exit_status=1
-    else 
+    else
         exit_status=0
     fi
     return $exit_status
@@ -85,7 +85,7 @@ function date_precedes(){
     #   where the return status is:
     #        0 if date1  < date2 (meaning date1 DOES precede date2)
     #       -1 if date1  > date2 (meaning date1 is after date2)
-    #       -2 if date1 == date2 
+    #       -2 if date1 == date2
     #
     #   Additional error status:
     #       -3 -> incorrect inputs
@@ -118,17 +118,17 @@ function date_precedes(){
         # date1 does precede date2
         return 0
     elif (( date1_year > date2_year )); then
-        # date1 does NOT precede date2 
+        # date1 does NOT precede date2
         return -1
     elif (( date1_year == date2_year )); then
         # need to check day of year
-        date1_dayofyear=$(conv_month_day_to_day_of_year $date1_month $date1_day) 
+        date1_dayofyear=$(conv_month_day_to_day_of_year $date1_month $date1_day)
         date2_dayofyear=$(conv_month_day_to_day_of_year $date2_month $date2_day)
         if (( date1_dayofyear < date2_dayofyear )); then
             # date1 does precede date2
             return 0
         elif (( date1_dayofyear > date2_dayofyear )); then
-            # date1 does NOT precede date2 
+            # date1 does NOT precede date2
             return -1
         elif (( date1_dayofyear == date2_dayofyear )); then
             # dates are equal
@@ -144,7 +144,7 @@ function strip_leading_zeros(){
     local number_to_output
     number_to_strip=$1
     number_to_output=$(echo $number_to_strip | sed 's/^0*//')
-    
+
     # if all numbers were removed, then an all zero number was given, return the last 0
     [[ -z $number_to_output ]] && number_to_output=0
     echo $number_to_output
@@ -192,7 +192,7 @@ function is_in_namelist(){
 }
 
 function is_in_shellvar_file(){
-    # boolean check to see if a variable definition is present in a 
+    # boolean check to see if a variable definition is present in a
     # shell variable file or not
     set -e
     local var
@@ -242,7 +242,7 @@ function get_namelist_var(){
 
     # remove trailing comma if present and send output
     var_value=$( echo $var_value | sed 's/,$//g' )
-    echo $var_value 
+    echo $var_value
 }
 
 function get_shellvar_file_var(){
@@ -258,7 +258,7 @@ function get_shellvar_file_var(){
     if ! is_in_shellvar_file $var $shellvar_file; then
         bail "$var is not present in $shellvar_file!"
     fi
-    
+
     # extract value
     var_value=$(grep -oP --color=never "(?<=${var}=)\S+" $shellvar_file)
     echo $var_value
@@ -266,7 +266,7 @@ function get_shellvar_file_var(){
 
 function set_shellvar_file_var(){
     # set value of shell variable in given shell variable file
-    set -e 
+    set -e
     local var
     local var_value
     local shellvar_file
@@ -448,17 +448,21 @@ function update_gem_counters(){
     # determine the GEM startdate string
     Step_runstrt_S="${start_date//-/}.000000"
 
-    # replace in namelist file
-    mod_nl $namelist_file _char_Fcst_end_S _char_Fcst_spinphy_S _char_Step_runstrt_S phys_init_mode
-
-    # replace in the output settings file
     _isbeg=$( get_namelist_var isbeg $namelist_file )
     _isbeg_hr=$(( _isbeg / 3600 ))
     _israd=$( get_namelist_var israd $namelist_file )
     _israd_hr=$(( _israd / 3600 ))
-    _outfreq=$( get_namelist_var Out3_close_interval_S $namelist_file )
-    _outfreq=$( echo $_outfreq | tr '[:lower:]' '[:upper:]' )
-    _outfreq=${_outfreq%H}
+    _close_interval=$( get_namelist_var Out3_close_interval_S $namelist_file )
+    _close_interval=$( echo $_close_interval | tr '[:lower:]' '[:upper:]' )
+    _close_interval=${_close_interval%H}
+    # _outfreq is the minimum of the coupling interval (_isbeg_hr) and the output file close interval (Out3_close_interval_S)
+    (( _outfreq = _isbeg_hr < _close_interval ? _isbeg_hr : _close_interval ))
+
+    # replace in namelist file
+    Out3_close_interval_S="${_outfreq}h"
+    mod_nl $namelist_file _char_Fcst_end_S _char_Fcst_spinphy_S _char_Step_runstrt_S _char_Out3_close_interval_S phys_init_mode
+
+    # replace in the output settings file
     sed -i 's/laststep/'"${num_hours}"'/g' $output_settings_file
     sed -i 's/isbeg_hr/'"${_isbeg_hr}"'/g' $output_settings_file
     sed -i 's/israd_hr/'"${_israd_hr}"'/g' $output_settings_file
@@ -470,7 +474,7 @@ function update_nemo_counters(){
     # Update nemo counters for the given start/stop dates, where the start/stop dates are
     #   input in YYYY-MM-DD
     #
-    #   Assumptions: 
+    #   Assumptions:
     #       - time-steps divide evenly into a day
     #       - for the given days, start date refers to the beginning of the day, while stop date refers to the end of the day
 
@@ -487,7 +491,7 @@ function update_nemo_counters(){
     local start_date
     local stop_date
     local ref_date
-    local nemo_timestep 
+    local nemo_timestep
     local namelist_file
     local job_no
     local restart_freq
@@ -521,8 +525,8 @@ function update_nemo_counters(){
         esac
     done
     # check required vars
-    is_defined $start_date      || bail "start_date variable is empty" 
-    is_defined $stop_date       || bail "stop_date variable is empty" 
+    is_defined $start_date      || bail "start_date variable is empty"
+    is_defined $stop_date       || bail "stop_date variable is empty"
     is_defined $nemo_timestep   || bail "nemo_timestep variable is empty!"
     is_defined $namelist_file   || bail "namelist_file variable is empty!"
 
@@ -550,7 +554,7 @@ function update_nemo_counters(){
         timesteps_between_ref_start=0
         nn_rstctl=0
     else
-        # increment start_date by negative one to get a stop date that can be used to determing the 
+        # increment start_date by negative one to get a stop date that can be used to determing the
         #   reference counter (this is necessary as stop dates are assumed to include the final day)
         ref_stop_date=$( increment_day $start_date -1 )
         timesteps_between_ref_start=$( calc_steps_between $ref_date $ref_stop_date $nemo_timestep )
@@ -574,8 +578,8 @@ function update_nemo_counters(){
     fi
     #-- get nemo start date by converting YYYY-MM-DD to YYYYMMDD
     nn_date0=$(echo $ref_date | sed "s/-//g")
-    
-    # make namelist mods 
+
+    # make namelist mods
     mod_nl $namelist_file nn_no nn_it000 nn_itend nn_stock nn_write nn_date0 nn_rstctl
 
 }
@@ -596,9 +600,9 @@ function update_coupler_counters(){
     local sim_stop_min
 
     # Note: these _also_ get updated in the namelist, but we should
-    #   evaluate the need for them - they are redundant combinations of 
+    #   evaluate the need for them - they are redundant combinations of
     #   env_runid, env_start_* and env_stop_*
-    local env_model 
+    local env_model
     local env_start
 
     # input params
@@ -629,8 +633,8 @@ function update_coupler_counters(){
               *) bail "Invalid command line arg --> $arg <--" ;;
         esac
     done
-    is_defined $start_date      || bail "start_date is empty" 
-    is_defined $stop_date       || bail "stop_date is empty" 
+    is_defined $start_date      || bail "start_date is empty"
+    is_defined $stop_date       || bail "stop_date is empty"
     is_defined $namelist_file   || bail "namelist_file is empty!"
     is_defined $runid           || bail "runid is empty!"
 
@@ -671,10 +675,10 @@ function update_coupler_counters(){
 
 function update_agcm_counters(){
     set -e
-    # Update agcm counters for the given start/stop dates, where the start/dates are 
+    # Update agcm counters for the given start/stop dates, where the start/dates are
     #   input in YYYY-MM-DD format.
     #
-    #   Assumptions: 
+    #   Assumptions:
     #       - time-steps divide evenly into a day
     #       - for the given dates, that the stop date refers to the END of the day, while
     #         the start day refers to the start date
@@ -688,7 +692,7 @@ function update_agcm_counters(){
     local start_date
     local stop_date
     local ref_date
-    local agcm_timestep 
+    local agcm_timestep
     local namelist_file
 
     # worker vars
@@ -716,8 +720,8 @@ function update_agcm_counters(){
         esac
     done
     # check required vars
-    is_defined $start_date      || bail "start_date is empty" 
-    is_defined $stop_date       || bail "stop_date is empty" 
+    is_defined $start_date      || bail "start_date is empty"
+    is_defined $stop_date       || bail "stop_date is empty"
     is_defined $agcm_timestep   || bail "agcm_timestep is empty!"
     is_defined $namelist_file   || bail "namelist_file is empty!"
 
@@ -744,7 +748,7 @@ function update_agcm_counters(){
     if [[ $ref_date == $start_date ]]; then
         timesteps_between_ref_start=0
     else
-        # increment start_date by negative one to get a stop date that can be used to determing the 
+        # increment start_date by negative one to get a stop date that can be used to determing the
         #   reference counter (this is necessary as stop dates are assumed to include the final day)
         ref_stop_date=$( increment_day $start_date -1 )
         timesteps_between_ref_start=$( calc_steps_between $ref_date $ref_stop_date $agcm_timestep )
@@ -765,7 +769,7 @@ function increment_day(){
     # take in a given date string in YYYY-MM-DD format and increment by the given amount of days
     local date_string
     local day_increment
-    local date_array 
+    local date_array
     local initial_year initial_month initial_day initial_day_of_year
     local new_day_of_year new_month_day new_year
     local year_increment
@@ -777,10 +781,10 @@ function increment_day(){
         bail "requires an input date string and day increment argument!"
     fi
 
-    # make sure the right format of args were provided (YYYY-MM-DD for date_string and a negative/positive integer for 
+    # make sure the right format of args were provided (YYYY-MM-DD for date_string and a negative/positive integer for
     #   day_increment (where the first number can't be a 0)
     if ! [[ $date_string =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || ! [[ $day_increment =~ ^[-+]?[1-9]+[0-9]?$ ]]; then
-        bail "the given date must be given in the following format YYYY-MM-DD and the day increment must be an integer without leading zeros!"    
+        bail "the given date must be given in the following format YYYY-MM-DD and the day increment must be an integer without leading zeros!"
     fi
 
     # split date string on '-'
@@ -788,7 +792,7 @@ function increment_day(){
     initial_year=$( strip_leading_zeros ${date_array[0]} )
     initial_month=$( strip_leading_zeros ${date_array[1]} )
     initial_day=$( strip_leading_zeros ${date_array[2]} )
-    
+
     # convert initial month/day to day of year
     initial_day_of_year=$( conv_month_day_to_day_of_year $initial_month $initial_day )
 
@@ -800,10 +804,10 @@ function increment_day(){
 
         if (( new_day_of_year < 1 )); then
             # went back a year - determine how many
-            year_increment=$(( new_day_of_year/365 - 1 )) 
+            year_increment=$(( new_day_of_year/365 - 1 ))
         elif (( new_day_of_year > 365 )); then
             # went forward a year - determine how many
-            year_increment=$(( new_day_of_year/365 )) 
+            year_increment=$(( new_day_of_year/365 ))
         fi
 
         # increment and update day
@@ -822,7 +826,7 @@ function increment_day(){
 
 function calc_steps_between(){
     set -e
-    # given 
+    # given
     #   $1 -> start_date
     #   $2 -> end_date
     #   $3 -> timestep (seconds)
@@ -857,7 +861,7 @@ function calc_steps_between(){
 
     # determine total timesteps between dates and return
     steps_between_dates=$(( days_between_dates * timesteps_per_day ))
-    echo $steps_between_dates 
+    echo $steps_between_dates
 }
 
 function conv_month_day_to_day_of_year(){
@@ -878,7 +882,7 @@ function conv_month_day_to_day_of_year(){
     fi
 
     # determine day of year by counting for each month
-    dayofyear=$day 
+    dayofyear=$day
     if ! (( month == 1 )); then
         # need to loop through all months prior to the given one to get contribution
         for m in $(seq 1 $(( month - 1 ))); do
@@ -983,7 +987,7 @@ function days_between(){
     fi
     # make sure we have the right format -> YYYY-MM-DD
     if ! [[ $start_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || ! [[ $stop_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
-        bail "the given dates must be given in the following format YYYY-MM-DD"    
+        bail "the given dates must be given in the following format YYYY-MM-DD"
     fi
 
     # parse dates by splitting on '-' and pulling necessary fields
@@ -998,8 +1002,8 @@ function days_between(){
     stop_day=$( strip_leading_zeros ${stop_date_array[2]} )
 
     # make sure stop_date > start_date
-    if (( start_year > stop_year )) || 
-       (( start_year == stop_year && start_month > stop_month )) || 
+    if (( start_year > stop_year )) ||
+       (( start_year == stop_year && start_month > stop_month )) ||
        (( start_year == stop_year && start_month == stop_month && start_day > stop_day )) ; then
         bail "the given start_date, $start_date, is after the given stop_date, $stop_date!"
     fi
@@ -1013,7 +1017,7 @@ function days_between(){
         bail "invalid date!"
     fi
 
-    # convert the given month/day combos into day of year (i.e. December 30 = day 364 ) 
+    # convert the given month/day combos into day of year (i.e. December 30 = day 364 )
     start_day_of_year=$( conv_month_day_to_day_of_year $start_month $start_day )
     stop_day_of_year=$( conv_month_day_to_day_of_year $stop_month $stop_day )
 
@@ -1024,13 +1028,13 @@ function days_between(){
 
 function calc_chunk_stop_date(){
     set -e
-    # take in a given start date (YYYY-MM-DD) and add the given chunk time and 
+    # take in a given start date (YYYY-MM-DD) and add the given chunk time and
     #   create a stop day string of the same format.
     #
     #   TEMPORARY ASSUMPTIONS:
     #       - start at the beginning of month
     #       - end at the end of month
-    # 
+    #
     #   In the future, it would be great if we can remove the above assumptions
     local start_date
     local chunk_size
@@ -1039,13 +1043,13 @@ function calc_chunk_stop_date(){
     local full_years extra_months
     start_date=$1
     chunk_size=$2
-    
+
     # consistency checks
     if ! is_defined $start_date || ! is_defined $chunk_size; then
         bail "needs both a start date and chunk size"
     fi
     if ! [[ $start_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
-        bail "the given start_date must be given YYYY-MM-DD format"    
+        bail "the given start_date must be given YYYY-MM-DD format"
     fi
 
     # currently we assume that chunk_size is in months, make sure its a integer
@@ -1065,15 +1069,15 @@ function calc_chunk_stop_date(){
         bail "invalid start date: $start_date"
     fi
 
-    # currently our infrastructure only allows first of the month start dates, so put in 
+    # currently our infrastructure only allows first of the month start dates, so put in
     #   temporary bail condition for that until we adjust
     if (( start_day != 1 )); then
         bail "arbitrary start dates are currently unsupported and run must start at beginning of month!"
     fi
 
-    # determine chunk stop time 
+    # determine chunk stop time
     #   - minus 1 is used to account for one month just incrementing from beginning of month to end of month
-    full_years=$((   ( chunk_size - 1 ) / 12 )) 
+    full_years=$((   ( chunk_size - 1 ) / 12 ))
     extra_months=$(( ( chunk_size - 1 ) % 12 ))
     end_year=$(( start_year + full_years ))
     end_month=$(( start_month + extra_months ))
@@ -1092,16 +1096,16 @@ function csf_mv_files_to_dir(){
     # This function moves all files matching a pattern ($1) into a directory ($2)
     # and if $3=verify, it will ensure that there is at least one
     # match.
-    if [ -z "$1" ]; then 
-        echo "ERROR: no files provided to files_to_dir" ; 
-        #exit 1 
-    else 
-        file_pattern=$1 
+    if [ -z "$1" ]; then
+        echo "ERROR: no files provided to files_to_dir" ;
+        #exit 1
+    else
+        file_pattern=$1
     fi
 
-    if [ -z "$2" ]; then 
-         echo "ERROR: no directory provided to files_to_dir" ; exit 1 
-    else 
+    if [ -z "$2" ]; then
+         echo "ERROR: no directory provided to files_to_dir" ; exit 1
+    else
          target_dir=$2
          #exit 1
     fi
@@ -1115,8 +1119,8 @@ function csf_mv_files_to_dir(){
                 echo "ERROR: No files found matching $file_pattern in file_to_dir"
                 DOMV=0
             fi
-        else 
-            echo "ERROR: invalid argurment $3 provided to files_to_dir" 
+        else
+            echo "ERROR: invalid argurment $3 provided to files_to_dir"
           #  exit 1
         fi
     fi
@@ -1126,7 +1130,7 @@ function csf_mv_files_to_dir(){
     fi
 }
 function calc_chunk_start_date(){
-    set -e 
+    set -e
     # take in a given stop date (YYYY-MM-DD) and and chunk time (in months) and
     #   back calculate the start date in the same format.
     #
@@ -1148,7 +1152,7 @@ function calc_chunk_start_date(){
         bail "needs both a start date and chunk size"
     fi
     if ! [[ $stop_date =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
-        bail "the given start_date must be given YYYY-MM-DD format"    
+        bail "the given start_date must be given YYYY-MM-DD format"
     fi
 
     # currently we assume that chunk_size is in months, make sure its a integer
@@ -1168,7 +1172,7 @@ function calc_chunk_start_date(){
         bail "invalid stop date: $stop_date"
     fi
 
-    # currently our infrastructure only allows end of month stop dates, so put in 
+    # currently our infrastructure only allows end of month stop dates, so put in
     #   temporary bail condition for that until we adjust
     if (( stop_day != $( days_in_month $stop_month ) )); then
         bail "arbitrary stop dates are currently unsupported and run must stop at the end of the month!"
@@ -1190,8 +1194,8 @@ function calc_chunk_start_date(){
             start_month=$(( 12 + start_month ))
         fi
     fi
-    
-    # return    
+
+    # return
     printf "%04d-%02d-%02d" $start_year $start_month 1 # always start and beginning of the month
 }
 
@@ -1302,12 +1306,12 @@ function get_number_of_chunks(){
     fi
 
     # get the number of chunks and return
-    num_chunks=$(( total_months / chunk_size )) 
+    num_chunks=$(( total_months / chunk_size ))
     echo $num_chunks
 }
 
 function determine_job_dates(){
-    # Given the simulation start date, the duration of each simulation job, and the number of 
+    # Given the simulation start date, the duration of each simulation job, and the number of
     #   chunks already ran, determine the job simulation dates
     #
     #   Assumes:
@@ -1405,7 +1409,7 @@ function delete_database_files(){
     #
     # and delete them from the file database.
     #
-    #   ex: 
+    #   ex:
     #       delete_database_files -f filelist.txt
     #
     # Note:
@@ -1441,7 +1445,7 @@ function delete_database_files(){
             # only put in the list when the file exist
             fdb exists $f && echo $f >> $filelist_file ||
                echo "$f does not exist.. will not attempt to delete.."
-              
+
         done
     fi
 
@@ -1556,7 +1560,7 @@ function get_list_of_cmorized_netcdf_files(){
 # These are new functions, for use with imsi and improved timer support,
 # including second precision, no assumption of monthly chunking, and flexible calendars
 # It also includes some conceptual things from branch of @rcs001 called "generalized-dates"
-# which has never been merged. 
+# which has never been merged.
 # Some functions are near duplications of those above - necessary to carry the two
 # systems in parallel. The older ones should be retired once possible.
 #NCS July 2024
@@ -1577,13 +1581,13 @@ function get_start_stop_times_from_file_by_index() {
 
   local file=$1
   local index=$2
-  
+
   # Read the file into an array
   readarray -t START_STOP_DATES < "$file"
-  
+
   # Get the specific start-stop date based on the index
   local THIS_START_STOP_DATE=${START_STOP_DATES[$index]}
-  
+
   # This is not doing anything. May as well just reutrn THIS_START_STOP_DATE (NCS note to fix)
   IFS=,  read -r START_TIME STOP_TIME <<< "$THIS_START_STOP_DATE"
 
@@ -1614,7 +1618,7 @@ function split_date(){
         echo "split_date expects dates as YYYY-MM-DD HH:MM:SS" >&2
         return 1
     fi
-    
+
     IFS='-: ' read -r year month day hour minute second <<< "$input_date"
     echo "$year $month $day $hour $minute $second"
 }
@@ -1812,4 +1816,88 @@ function is_file_or_valid_link() {
         exit_status=1
     fi
     return $exit_status
+}
+
+reformat_imsi_logfile_for_runlog() {
+    # Reformat the imsi log metadata file so that the .imsi/states
+    # hash contains the msg and log_datetime inside of that key level.
+    # If ".imsi/states" is missing entirely, creates the key and empty value.
+    # Additionally append:
+    #    - state has into metdata
+    #    - job datetime into state
+
+    local input="$1"
+    local output="$2"
+
+    jq '
+    if has(".imsi/states") then
+        .run_tracker.metadata.user as $u   # FIXME/TODO
+        | .[".imsi/states"] as $top
+        | ($top
+        | to_entries
+        | map(select(.key != "msg" and .key != "log_datetime"))
+        | .[0].key) as $state_key
+
+        # special handling for run_storage_dir
+        # FIXME/TODO remove once available: https://gitlab.science.gc.ca/CanESM/imsi/-/merge_requests/129
+        | .run_tracker.metadata.location.run_storage_dir |= gsub("\\$\\{USER\\}"; $u)
+
+        # copy msg/date to level down
+        | .[".imsi/states"][$state_key].msg  = .[".imsi/states"].msg
+        | .[".imsi/states"][$state_key].log_datetime = .[".imsi/states"].log_datetime
+
+        # copy run date into level down
+        | .[".imsi/states"][$state_key].job_start_date = .run_tracker.metadata.model_run_sequence.current_job_start
+
+        # copy state key into metadata
+        | .run_tracker.metadata.model_run_sequence.current_imsi_state_hash = $state_key
+
+        # delete top‑level msg/date
+        | del(.[".imsi/states"].msg, .[".imsi/states"].log_datetime)
+
+        # enforce order: msg, date, then the rest
+        | .[".imsi/states"][$state_key] |= (
+            to_entries
+            | (map(select(.key == "job_start_date"))
+            + map(select(.key == "msg"))
+            + map(select(.key == "log_datetime"))
+            + map(select(.key != "job_start_date" and .key != "msg" and .key != "log_datetime")))
+            | map({(.key): .value}) | add
+        )
+    else
+        # if states were missing, add empty
+        .["imsi/states"] = {}
+    end
+    ' ${input} > ${output}
+}
+
+# for Run Tracker
+merge_runlog_for_tracking() {
+    # merge the imsi log metadata files together, such that:
+    #   metadata taken from the newest file (from update)
+    #      except init_systime (from previous)
+    #   .imsi/states information is merged
+
+    local update="$1"
+    local previous="$2"
+    local output="${3:-$2}"
+
+    local tmpfile=$(mktemp)
+
+    jq -n \
+        --argfile u "$update" \
+        --argfile p "$previous" '
+        {
+        run_tracker: {
+            metadata: (
+            $p.run_tracker.metadata
+            + ($u.run_tracker.metadata
+                | {tracking_systime}
+                | with_entries(select(.value != null))
+                )
+            )
+        },
+        ".imsi/states": ($p[".imsi/states"] * $u[".imsi/states"])
+        }
+    ' > "$tmpfile" && mv "$tmpfile" "$output"
 }

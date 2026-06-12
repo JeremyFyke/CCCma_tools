@@ -11,8 +11,8 @@ import os
 import glob
 from collections import OrderedDict
 
-def add_vartab_entries(varfile, cccmatabdir, cmortabdir="project/CMIP6/cmor-tables", source_id="CanESM5"):
-    """Take in the variable information from the specified vartab, and add it to the relevant cccma variable 
+def add_vartab_entries_CMIP6(varfile, cccmatabdir, cmortabdir="project/CMIP6/cmor-tables", source_id="CanESM5"):
+    """Take in the CMIP6 variable information from the specified vartab, and add it to the relevant cccma variable 
        tables, along with the cmor variable table
        
        Parameters
@@ -137,6 +137,129 @@ def add_vartab_entries(varfile, cccmatabdir, cmortabdir="project/CMIP6/cmor-tabl
         with open(cmor_vartab_file,'w') as f:
             json.dump(cmor_vartab,f,indent=4,separators=(', ',': '))
 
+def add_vartab_entries_CMIP7(varfile, cccmatabdir, cmortabdir="project/CMIP7/cmor-tables", source_id="CanESM6-MR"):
+    """Take in the CMIP7 variable information from the specified vartab, and add it to the relevant cccma variable 
+       tables, along with the cmor variable table
+       
+       Parameters
+       ----------
+            varfile : string
+                (required) the json file containing the user's variable information
+            cccmatabdir : string
+                (required) the path to the CCCma variable table directory, with subdirectories
+                            for each supported source ID
+            cmortabdir : string
+                (optional) the path to the cmor table directory. Defaults to "project/CMIP7/cmor-tables"
+            source_id : string
+                (optional) specifies what set of cccma variable tables to modify. Defaults to "CanESM5"
+    """
+    # define required/optional fields in the user entry
+    #-- fields that the user has to define
+    required_cccma_user_fields = [  "CCCma TS var name",
+                                    "CCCma diag file"]
+
+    required_cmor_user_fields = [  "cell_measures",
+                                   "cell_methods",
+                                   "comment",
+                                   "dimensions",
+                                   "long_name",
+                                   "modeling_realm",
+                                   "out_name",
+                                   "positive",
+                                   "standard_name"]
+
+    #-- fields that the user can supply, but if not, defaults will be set
+    optional_cccma_user_fields = [  ("CCCma check", getpass.getuser()),
+                                    ("CCCma optional deck", None),
+                                    ("CCCma comment", None),
+                                    ("priority", 0),
+                                    ("CMIP7 Compound Name", ""),
+                                    ("CMIP6 Compound Name", "")]
+
+    # load user file if it exists
+    if not os.path.isfile(varfile):
+        raise Exception("alter_cmor_tabs-vartab : unable to locate {}".format(varfile))
+    else:
+        try:
+            with open(varfile,'r') as f:
+                user_vardict = json.load(f,object_pairs_hook=OrderedDict)
+        except Exception:
+            raise Exception("Failed to parse {}! Does it have correct json syntax?".format(varfile))
+
+    # confirm that the given cmor/cccma table directories exist
+    if not os.path.isdir(cccmatabdir):
+        raise Exception("unable to locate the given CCCma variable table directory!\n{}".format(cccmatabdir))
+    if not os.path.isdir(cmortabdir):
+        raise Exception("unable to locate the given CMOR variable table directory!\n{}".format(cmortabdir))
+
+    # confirm that the given source id actually has a sub directory in the CCCma directory
+    source_vartab_dir = os.path.join(cccmatabdir,source_id)
+    if not os.path.isdir(source_vartab_dir):
+        excep_str = "unable to find a '{}' dir in '{}!".format(source_id,cccmatabdir)
+        excep_str += " Is source_id set correctly?"
+        raise Exception(excep_str)
+
+    # loop over all variable entries in the user file, and add them to the necessary variable files
+    for var in user_vardict:
+
+        # extract the desired modeling_realm
+        if not "modeling_realm" in user_vardict[var]:
+            excep_str = "modeling realm not found in {} entry in {}".format(var,varfile)
+            raise Exception(excep_str)
+        realm = user_vardict[var]["modeling_realm"]
+
+        # extract the desired cmor table, and delete the key
+        if not "CMOR table" in user_vardict[var]:
+            excep_str = "CMOR table not found in {} entry in {}".format(var,varfile)
+            raise Exception(excep_str)
+        CMOR_table = user_vardict[var]["CMOR table"]
+        del user_vardict[var]["CMOR table"]
+
+        # confirm that the required fields are present
+        for field in required_cccma_user_fields: 
+            if not field in user_vardict[var]:
+                raise Exception("unable to find the required cccma field '{}' in the user variable entry for '{}'".format(field,var))
+        for field in required_cmor_user_fields:
+            if not field in user_vardict[var]:
+                raise Exception("unable to find the required cmor field '{}' in the user variable entry for '{}'".format(field,var))
+
+        # create a separate dictionary for both the cccma and cmor tables
+        cccma_var_entry = user_vardict[var].copy()
+        cmor_var_entry  = user_vardict[var].copy()
+
+        # if necessary, add cccma specific fields to the cccma_vardict, and delete from cmor_vardict
+        for field in required_cccma_user_fields:
+            del cmor_var_entry[field]
+        for field,default in optional_cccma_user_fields:
+            if field in user_vardict[var]:
+                # field is present -> delete from cmor dictionary
+                del cmor_var_entry[field]
+            else:
+                # field isn't present -> add to cccma dictionary
+                cccma_var_entry[field] = default
+
+        # add 'CMOR Name' to cccma entry to be consistent with how our var tables are written
+        cccma_var_entry['CMOR Name'] = var
+
+        # open the cccma/cmor variable tables
+        cccma_vartab_file = get_table_path(source_vartab_dir, "{}.json".format(CMOR_table))
+        cmor_vartab_file  = get_table_path(cmortabdir, "{}.json".format(realm))
+        with open(cccma_vartab_file,'r') as f:
+            cccma_vartab = json.load(f,object_pairs_hook=OrderedDict)
+        with open(cmor_vartab_file,'r') as f:
+            cmor_vartab = json.load(f,object_pairs_hook=OrderedDict)
+
+        # add entries to the relevant table 
+        cccma_vartab[var] = cccma_var_entry
+        cmor_vartab['variable_entry'][var] = cmor_var_entry
+        
+        # write the new variable table files
+        #   - Note the different indent levels are required to match how the files were originally written
+        with open(cccma_vartab_file,'w') as f:
+            json.dump(cccma_vartab,f,indent=2,separators=(', ',': '))
+        with open(cmor_vartab_file,'w') as f:
+            json.dump(cmor_vartab,f,indent=4,separators=(', ',': '))
+
 def get_table_path(table_dir, suffix):
     """
         Within the given table directory, find a file with the matching suffix,
@@ -181,12 +304,6 @@ def add_CV_entries(field_type, source_file, cv_file="cmip6-cmor-tables/Tables/CM
     except Exception:
         raise Exception("Failed to parse {}! Does it have correct json syntax?".format(source_file))
 
-    # cmip6 has sub_experiment_id while cmip7 does not
-    # so if not found, create it and add 'none' to allow cccma machinery to proceed
-    if not 'sub_experiment_id' in CV_dict['CV']:
-        CV_dict['CV']['sub_experiment_id'] = {}
-        CV_dict['CV']['sub_experiment_id']['none'] = 'none'
-
     # loop over all the entries and add them to the CV
     for entry in user_entries:
         # add entry to CV and write new file
@@ -195,6 +312,47 @@ def add_CV_entries(field_type, source_file, cv_file="cmip6-cmor-tables/Tables/CM
     # write updated CV
     with open(cv_file,'w') as f:
         json.dump(CV_dict,f,indent=4,separators=(',',':'))
+
+def add_source_id_entries(field_type, source_file, sij_file="cmip6-cmor-tables/Tables/CMIP6_source_id.json"):
+    """Takes in the provided json file and attempts to add the contained entries into
+       the cmor source_id.json file
+
+        Parameters
+        ----------
+            field_type : string
+                (required) what type of entires are contained in the source file.
+                    One of "source_id", "activity_id", "experiment_id" or "sub_experiment_id"
+            source_file : string
+                (required) the file containing the entries to add
+            sij_file : str
+                (optional) the source_id.json file to modify - defaults to "cmip6-cmor-tables/Tables/CMIP6_source_id.json"
+    """
+
+    # open/load the source_id
+    if not os.path.isfile(sij_file):
+        raise Exception("unable to find source_id file : {}".format(sij_file))
+    with open(sij_file,'r') as f:
+        sij_dict = json.load(f,object_pairs_hook=OrderedDict)
+
+    # check that the file exists
+    if not os.path.isfile(source_file):
+        raise Exception("unable to find the specified json file : {}".format(source))
+    
+    # open file and load data into dictionary
+    try:
+        with open(source_file,'r') as f:
+            user_entries = json.load(f)
+    except Exception:
+        raise Exception("Failed to parse {}! Does it have correct json syntax?".format(source_file))
+
+    # loop over all the entries and add them to the source_id file
+    for entry in user_entries:
+        # add entry to source_id file and write new file
+        sij_dict[field_type][entry] = user_entries[entry]
+
+    # write updated source_id file
+    with open(sij_file,'w') as f:
+        json.dump(sij_dict,f,indent=4,separators=(',',':'))
 
 def copy_CV_entry(new_entry, entry2copy, field_type, cv_file="cmip6-cmor-tables/Tables/CMIP6_CV.json"):
     """Copy an existing entry in the cmor CVs with a new key
@@ -331,7 +489,25 @@ def process_args(args):
         if args.cv_file:
             arg_dict['cv_file'] = args.cv_file
 
-    elif args.target == "add2vartabs":
+    if args.target == "add2sif":
+        # determine the field type
+        if args.source_id:
+            arg_dict['field_type']  = "source_id"
+
+        # set source file
+        arg_dict['source_file'] = args.jsonfile
+
+        # set source_id file if given
+        if args.sij_file:
+            arg_dict['sij_file'] = args.sij_file
+
+    elif args.target == "add2vartabs_CMIP6":
+        arg_dict['varfile']     = args.varfile
+        arg_dict['source_id']   = args.source_id
+        arg_dict['cmortabdir']  = args.cmortabdir
+        arg_dict['cccmatabdir'] = args.cccmatabdir
+
+    elif args.target == "add2vartabs_CMIP7":
         arg_dict['varfile']     = args.varfile
         arg_dict['source_id']   = args.source_id
         arg_dict['cmortabdir']  = args.cmortabdir
@@ -403,6 +579,23 @@ if __name__ == "__main__":
                                 help=("File containing the controlled vocabulary. ")+
                                      ("defaults to projects/CMIP6/cmor-tables/CMIP6_CV.json"))
 
+     # Add to source id file subcommand
+    add2sif_parser = subparsers.add_parser('add2sif',help="Add entries to the source_id file")
+    add2sif_parser.set_defaults(target="add2sif")
+
+    # the json file containing the desired entries
+    add2sif_parser.add_argument("jsonfile", metavar="JSONFILE", type=str, 
+                                help="The json file containing the desired entries")
+    # flag to define what type of entries will be added
+    add2sif_group = add2sif_parser.add_mutually_exclusive_group(required=True)
+    add2sif_group.add_argument("--src", dest="source_id", action="store_true",
+                                help="Add Source IDs (i.e. CanESM5, CanESM5-CanOE) from the given file")
+
+    add2sif_parser.add_argument("--SIF", metavar="source_id.json FILE", type=str, dest="sij_file", 
+                                default="projects/CMIP6/CMIP6_source_id.json",
+                                help=("File containing the official source ids. ")+
+                                     ("defaults to projects/CMIP6/CMIP6_source_id.json"))
+
     #--------------------------
     # Copy CV entry subcommand
     cpCVent_parser = subparsers.add_parser('cpCVent',help="Copy existing CV entry with new key")
@@ -432,23 +625,44 @@ if __name__ == "__main__":
                                      ("defaults to projects/CMIP6/cmor-tables/CMIP6_CV.json"))
 
     #----------------------------------
-    # Add to variable tables subcommand
-    add2vartabs_parser = subparsers.add_parser('add2vartabs',
-                                help="Add variable information to the cmor variable tables, and equivalent CCCma tables")
-    add2vartabs_parser.set_defaults(target="add2vartabs")
+    # Add to CMIP6 variable tables subcommand
+    add2vartabs_CMIP6_parser = subparsers.add_parser('add2vartabs_CMIP6',
+                                help="Add CMIP6 variable information to the cmor variable tables, and equivalent CCCma tables")
+    add2vartabs_CMIP6_parser.set_defaults(target="add2vartabs_CMIP6")
 
     # required args
-    add2vartabs_parser.add_argument("varfile", type=str, 
+    add2vartabs_CMIP6_parser.add_argument("varfile", type=str, 
                                 help="json file containing the additional variable info")
-    add2vartabs_parser.add_argument("source_id", type=str,
+    add2vartabs_CMIP6_parser.add_argument("source_id", type=str,
                                 help="relevant source ID, which is used to determine the relevant CCCma variable tables")
 
     # optional args that define where the CMOR/CCCma tables are contained
-    add2vartabs_parser.add_argument("-C", "--cmortabdir", metavar="CMOR TAB DIR", type=str, dest="cmortabdir",
+    add2vartabs_CMIP6_parser.add_argument("-C", "--cmortabdir", metavar="CMOR TAB DIR", type=str, dest="cmortabdir",
                                 default="projects/CMIP6/cmor-tables", 
                                 help="path to the cmor table directory. Defaults to 'projects/CMIP6/cmor-tables'")
-    add2vartabs_parser.add_argument("-c", "--cccmatabdir", metavar="CCCMA TAB DIR", type=str, dest="cccmatabdir", required=True,
+    add2vartabs_CMIP6_parser.add_argument("-c", "--cccmatabdir", metavar="CCCMA TAB DIR", type=str, dest="cccmatabdir", required=True,
                                 help="path to the cccma table directory")
+
+    #----------------------------------
+    # Add to CMIP7 variable tables subcommand
+    # NOTE: Keep arguments in sync with CMIP7 version unless intentional
+    add2vartabs_CMIP7_parser = subparsers.add_parser('add2vartabs_CMIP7',
+                                help="Add CMIP7 variable information to the cmor variable tables, and equivalent CCCma tables")
+    add2vartabs_CMIP7_parser.set_defaults(target="add2vartabs_CMIP7")
+
+    # required args
+    add2vartabs_CMIP7_parser.add_argument("varfile", type=str, 
+                                help="json file containing the additional variable info")
+    add2vartabs_CMIP7_parser.add_argument("source_id", type=str,
+                                help="relevant source ID, which is used to determine the relevant CCCma variable tables")
+
+    # optional args that define where the CMOR/CCCma tables are contained
+    add2vartabs_CMIP7_parser.add_argument("-C", "--cmortabdir", metavar="CMOR TAB DIR", type=str, dest="cmortabdir",
+                                default="projects/CMIP7/cmor-tables", 
+                                help="path to the cmor table directory. Defaults to 'projects/CMIP7/cmor-tables'")
+    add2vartabs_CMIP7_parser.add_argument("-c", "--cccmatabdir", metavar="CCCMA TAB DIR", type=str, dest="cccmatabdir", required=True,
+                                help="path to the cccma table directory")
+
 
     #-------------------------
     # Propagate activity id
@@ -495,10 +709,14 @@ if __name__ == "__main__":
     #=============
     if args.target == "add2cv":
         add_CV_entries(**processed_args)
+    if args.target == "add2sif":
+        add_source_id_entries(**processed_args)
     elif args.target == "cpCVent":
         copy_CV_entry(**processed_args)  
-    elif args.target == "add2vartabs":
-        add_vartab_entries(**processed_args)
+    elif args.target == "add2vartabs_CMIP6":
+        add_vartab_entries_CMIP6(**processed_args)
+    elif args.target == "add2vartabs_CMIP7":
+        add_vartab_entries_CMIP7(**processed_args)
     elif args.target == "prop_actv_ID":
         propagate_activity_id(**processed_args)
     elif args.target == "set_license_req":
