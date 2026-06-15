@@ -618,7 +618,7 @@
     "CCCma diag file": "gp",
     "CCCma hist file": "gs",
     "CCCma hist var_names": "VSSW",
-    "CCCma optional deck": "ccc_mltbym1",
+    "CCCma optional deck": "minus",
     "CCCma check": "Knut/Ruth"
   },
   "ztp": {

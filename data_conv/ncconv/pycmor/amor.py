@@ -140,6 +140,7 @@ D_MODEL[model]['resolution']['alevel'] = '''
 # CanESM5.1 levels were obtained from
 #   https://gitlab.science.gc.ca/CanESM/CanESM5/blob/develop_canesm/CONFIG/ESM/model_run_basefile_defaults.cfg
 #   commit: 50eab178e68443717369d7a35315a1006aea79fb
+D_MODEL['CanESM5-1-PAM'] = copy.deepcopy(D_MODEL['CanESM5-1'])
 
 # CanESM5.2 uses CLASSIC. Adjust soil depths
 model = 'CanESM5-2'
