@@ -1,8 +1,8 @@
 {
   "bldep_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.bldep.tavg-u-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.bldep.tavg-u-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "E1hr.bldep",
-    "long_name": "Boundary layer depth",
+    "long_name": "Boundary Layer Depth",
     "frequency": "1hr",
     "region": "glb",
     "standard_name": "atmosphere_boundary_layer_thickness",
@@ -19,9 +19,9 @@
     "CCCma comment": ""
   },
   "hfls_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.hfls.tavg-u-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.hfls.tavg-u-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "E1hr.hfls",
-    "long_name": "Surface upward latent heat flux",
+    "long_name": "Surface Upward Latent Heat Flux",
     "frequency": "1hr",
     "region": "glb",
     "standard_name": "surface_upward_latent_heat_flux",
@@ -38,9 +38,9 @@
     "CCCma comment": ""
   },
   "hfss_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.hfss.tavg-u-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.hfss.tavg-u-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "E1hr.hfss",
-    "long_name": "Surface upward sensible heat flux",
+    "long_name": "Surface Upward Sensible Heat Flux",
     "frequency": "1hr",
     "region": "glb",
     "standard_name": "surface_upward_sensible_heat_flux",
@@ -57,9 +57,9 @@
     "CCCma comment": ""
   },
   "hurs_tavg-h2m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.hurs.tavg-h2m-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.hurs.tavg-h2m-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "E1hr.hurs",
-    "long_name": "Hourly relative humidity at the surface",
+    "long_name": "Near-Surface Relative Humidity",
     "frequency": "1hr",
     "region": "glb",
     "standard_name": "relative_humidity",
@@ -76,7 +76,7 @@
     "CCCma comment": ""
   },
   "huss_tpt-h2m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.huss.tpt-h2m-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.huss.tpt-h2m-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "E1hr.huss",
     "long_name": "Near-Surface Specific Humidity",
     "frequency": "1hr",
@@ -95,7 +95,7 @@
     "CCCma comment": ""
   },
   "pr_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.pr.tavg-u-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.pr.tavg-u-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "E1hr.pr",
     "long_name": "Precipitation",
     "frequency": "1hr",
@@ -114,7 +114,7 @@
     "CCCma comment": "1H01+1H02+1H03, daily_cmip6.sh"
   },
   "ps_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.ps.tavg-u-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.ps.tavg-u-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "AERhr.ps",
     "long_name": "Surface Air Pressure",
     "frequency": "1hr",
@@ -133,7 +133,7 @@
     "CCCma comment": "ML to add PSHR  in Pa similar to our other HF fields."
   },
   "ps_tpt-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.ps.tpt-u-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.ps.tpt-u-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "E1hr.ps",
     "long_name": "Surface Air Pressure",
     "frequency": "1hr",
@@ -152,7 +152,7 @@
     "CCCma comment": ""
   },
   "psl_tpt-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.psl.tpt-u-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.psl.tpt-u-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "E1hr.psl",
     "long_name": "Sea Level Pressure",
     "frequency": "1hr",
@@ -171,7 +171,7 @@
     "CCCma comment": ""
   },
   "rlds_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rlds.tavg-u-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.rlds.tavg-u-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "E1hr.rlds",
     "long_name": "Surface Downwelling Longwave Radiation",
     "frequency": "1hr",
@@ -190,9 +190,9 @@
     "CCCma comment": ""
   },
   "rlus_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rlus.tavg-u-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.rlus.tavg-u-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "E1hr.rlus",
-    "long_name": "Surface upwelling shortwave radiation",
+    "long_name": "Surface Upwelling Longwave Radiation",
     "frequency": "1hr",
     "region": "glb",
     "standard_name": "surface_upwelling_longwave_flux_in_air",
@@ -209,7 +209,7 @@
     "CCCma comment": ""
   },
   "rlut_tclmdc-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rlut.tclmdc-u-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.rlut.tclmdc-u-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "E1hrClimMon.rlut",
     "long_name": "TOA Outgoing Longwave Radiation",
     "frequency": "1hr",
@@ -228,7 +228,7 @@
     "CCCma comment": ""
   },
   "rlutcs_tclmdc-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rlutcs.tclmdc-u-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.rlutcs.tclmdc-u-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "E1hrClimMon.rlutcs",
     "long_name": "TOA Outgoing Clear-Sky Longwave Radiation",
     "frequency": "1hr",
@@ -247,9 +247,9 @@
     "CCCma comment": ""
   },
   "rsds_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsds.tavg-u-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.rsds.tavg-u-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "E1hr.rsds",
-    "long_name": "Hourly downward solar radiation flux at the surface",
+    "long_name": "Surface Downwelling Shortwave Radiation",
     "frequency": "1hr",
     "region": "glb",
     "standard_name": "surface_downwelling_shortwave_flux_in_air",
@@ -266,7 +266,7 @@
     "CCCma comment": ""
   },
   "rsdsdiff_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsdsdiff.tavg-u-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.rsdsdiff.tavg-u-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "E1hr.rsdsdiff",
     "long_name": "Surface Diffuse Downwelling Shortwave Radiation",
     "frequency": "1hr",
@@ -285,7 +285,7 @@
     "CCCma comment": "1H10 (FSS) - 1H12 (FSD) (total - direct = diffuse)"
   },
   "rsdt_tclmdc-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsdt.tclmdc-u-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.rsdt.tclmdc-u-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "E1hrClimMon.rsdt",
     "long_name": "TOA Incident Shortwave Radiation",
     "frequency": "1hr",
@@ -304,9 +304,9 @@
     "CCCma comment": ""
   },
   "rsus_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsus.tavg-u-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.rsus.tavg-u-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "E1hr.rsus",
-    "long_name": "Surface upwelling shortwave radiation",
+    "long_name": "Surface Upwelling Shortwave Radiation",
     "frequency": "1hr",
     "region": "glb",
     "standard_name": "surface_upwelling_shortwave_flux_in_air",
@@ -323,7 +323,7 @@
     "CCCma comment": "1H10 (FSS) - 1H11 (FSG) (down - net = up)"
   },
   "rsut_tclmdc-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsut.tclmdc-u-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.rsut.tclmdc-u-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "E1hrClimMon.rsut",
     "long_name": "TOA Outgoing Shortwave Radiation",
     "frequency": "1hr",
@@ -342,7 +342,7 @@
     "CCCma comment": ""
   },
   "rsutcs_tclmdc-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsutcs.tclmdc-u-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.rsutcs.tclmdc-u-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "E1hrClimMon.rsutcs",
     "long_name": "TOA Outgoing Clear-Sky Shortwave Radiation",
     "frequency": "1hr",
@@ -361,9 +361,9 @@
     "CCCma comment": ""
   },
   "sfcWind_tavg-h10m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.sfcWind.tavg-h10m-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.sfcWind.tavg-h10m-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "E1hr.sfcWind",
-    "long_name": "Hourly surface wind speed",
+    "long_name": "Near-Surface Wind Speed",
     "frequency": "1hr",
     "region": "glb",
     "standard_name": "wind_speed",
@@ -380,7 +380,7 @@
     "CCCma comment": ""
   },
   "tas_tavg-h2m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tas.tavg-h2m-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.tas.tavg-h2m-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "AERhr.tas",
     "long_name": "Near-Surface Air Temperature",
     "frequency": "1hr",
@@ -399,7 +399,7 @@
     "CCCma comment": ""
   },
   "ts_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.ts.tavg-u-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.ts.tavg-u-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "E1hr.ts",
     "long_name": "Surface Temperature",
     "frequency": "1hr",
@@ -418,7 +418,7 @@
     "CCCma comment": ""
   },
   "ua_tpt-h100m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.ua.tpt-h100m-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.ua.tpt-h100m-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "E1hr.ua100m",
     "long_name": "Eastward Wind at 100m",
     "frequency": "1hr",
@@ -437,9 +437,9 @@
     "CCCma comment": ""
   },
   "uas_tpt-h10m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.uas.tpt-h10m-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.uas.tpt-h10m-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "E1hr.uas",
-    "long_name": "Surface wind speed Eastward Components",
+    "long_name": "Eastward Near-Surface Wind",
     "frequency": "1hr",
     "region": "glb",
     "standard_name": "eastward_wind",
@@ -456,7 +456,7 @@
     "CCCma comment": ""
   },
   "va_tpt-h100m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.va.tpt-h100m-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.va.tpt-h100m-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "E1hr.va100m",
     "long_name": "Northward Wind at 100m",
     "frequency": "1hr",
@@ -475,9 +475,9 @@
     "CCCma comment": ""
   },
   "vas_tpt-h10m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.vas.tpt-h10m-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.vas.tpt-h10m-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "E1hr.vas",
-    "long_name": "Surface wind speed Northward Component",
+    "long_name": "Northward Near-Surface Wind",
     "frequency": "1hr",
     "region": "glb",
     "standard_name": "northward_wind",
@@ -494,7 +494,7 @@
     "CCCma comment": ""
   },
   "wsg_tmax-h100m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.wsg.tmax-h100m-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.wsg.tmax-h100m-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "E1hr.wsgmax100m",
     "long_name": "Maximum Wind Speed of Gust at 100m",
     "frequency": "1hr",
@@ -513,9 +513,9 @@
     "CCCma comment": ""
   },
   "wsg_tmax-h10m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.wsg.tmax-h10m-hxy-u.1hr.GLB",
+    "CMIP7 Compound Name": "atmos.wsg.tmax-h10m-hxy-u.1hr.glb",
     "CMIP6 Compound Name": "E1hr.wsgmax10m",
-    "long_name": "Maximum Speed of Wind Gust at 10m",
+    "long_name": "Maximum Wind Speed of Gust at 10m",
     "frequency": "1hr",
     "region": "glb",
     "standard_name": "wind_speed_of_gust",

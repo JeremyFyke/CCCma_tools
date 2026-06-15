@@ -22,7 +22,6 @@ import sys
 import table_utils as tu
 from subprocess import PIPE
 
-
 class CMORtableError(Exception):
     """
         Error class that will be raised when inconsistencies are found between 

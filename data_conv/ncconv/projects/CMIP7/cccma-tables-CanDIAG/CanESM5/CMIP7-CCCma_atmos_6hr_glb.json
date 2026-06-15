@@ -1,6 +1,6 @@
 {
   "hur_tpt-100hPa-hxy-u": {
-    "CMIP7 Compound Name": "atmos.hur.tpt-100hPa-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.hur.tpt-100hPa-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.hur100",
     "long_name": "hur100",
     "frequency": "6hr",
@@ -19,7 +19,7 @@
     "CCCma comment": ""
   },
   "hur_tpt-500hPa-hxy-air": {
-    "CMIP7 Compound Name": "atmos.hur.tpt-500hPa-hxy-air.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.hur.tpt-500hPa-hxy-air.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.hur500",
     "long_name": "hu500",
     "frequency": "6hr",
@@ -38,7 +38,7 @@
     "CCCma comment": ""
   },
   "hur_tpt-850hPa-hxy-air": {
-    "CMIP7 Compound Name": "atmos.hur.tpt-850hPa-hxy-air.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.hur.tpt-850hPa-hxy-air.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.hur850",
     "long_name": "hur850",
     "frequency": "6hr",
@@ -57,7 +57,7 @@
     "CCCma comment": ""
   },
   "hurs_tavg-h2m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.hurs.tavg-h2m-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.hurs.tavg-h2m-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlev.hurs",
     "long_name": "Near-Surface Relative Humidity",
     "frequency": "6hr",
@@ -76,7 +76,7 @@
     "CCCma comment": ""
   },
   "hus_tpt-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.hus.tpt-al-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.hus.tpt-al-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrLev.hus",
     "long_name": "Specific Humidity",
     "frequency": "6hr",
@@ -95,7 +95,7 @@
     "CCCma comment": ""
   },
   "hus_tpt-p7h-hxy-air": {
-    "CMIP7 Compound Name": "atmos.hus.tpt-p7h-hxy-air.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.hus.tpt-p7h-hxy-air.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.hus7h",
     "long_name": "Specific Humidity",
     "frequency": "6hr",
@@ -114,7 +114,7 @@
     "CCCma comment": ""
   },
   "huss_tavg-h2m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.huss.tavg-h2m-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.huss.tavg-h2m-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlev.huss",
     "long_name": "Near-Surface Specific Humidity",
     "frequency": "6hr",
@@ -133,7 +133,7 @@
     "CCCma comment": ""
   },
   "intuaw_tpt-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.intuaw.tpt-u-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.intuaw.tpt-u-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.intuaw",
     "long_name": "6 hourly instantaneous vertical integral of zonal water vapor flux",
     "frequency": "6hr",
@@ -152,7 +152,7 @@
     "CCCma comment": ""
   },
   "intvaw_tpt-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.intvaw.tpt-u-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.intvaw.tpt-u-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.intvaw",
     "long_name": "6 hourly instantaneous integral of meridional moisture flux",
     "frequency": "6hr",
@@ -171,7 +171,7 @@
     "CCCma comment": ""
   },
   "pr_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.pr.tavg-u-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.pr.tavg-u-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlev.pr",
     "long_name": "Precipitation",
     "frequency": "6hr",
@@ -190,7 +190,7 @@
     "CCCma comment": ""
   },
   "pr_tmax-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.pr.tmax-u-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.pr.tmax-u-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlev.prhmax",
     "long_name": "Maximum Hourly Precipitation Rate",
     "frequency": "6hr",
@@ -209,9 +209,9 @@
     "CCCma comment": ""
   },
   "pr_tpt-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.pr.tpt-u-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.pr.tpt-u-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.pr",
-    "long_name": "surface precipitation",
+    "long_name": "Precipitation",
     "frequency": "6hr",
     "region": "glb",
     "standard_name": "precipitation_flux",
@@ -228,7 +228,7 @@
     "CCCma comment": ""
   },
   "prra_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.prra.tavg-u-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.prra.tavg-u-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlev.prra",
     "long_name": "Rainfall Flux",
     "frequency": "6hr",
@@ -247,9 +247,9 @@
     "CCCma comment": ""
   },
   "prsn_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.prsn.tavg-u-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.prsn.tavg-u-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlev.prsn",
-    "long_name": "Snowfall Rate",
+    "long_name": "Snowfall Flux",
     "frequency": "6hr",
     "region": "glb",
     "standard_name": "snowfall_flux",
@@ -266,7 +266,7 @@
     "CCCma comment": ""
   },
   "prw_tpt-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.prw.tpt-u-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.prw.tpt-u-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.prw",
     "long_name": "Water Vapor Path",
     "frequency": "6hr",
@@ -285,7 +285,7 @@
     "CCCma comment": ""
   },
   "ps_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.ps.tavg-u-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.ps.tavg-u-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlev.ps",
     "long_name": "Surface Air Pressure",
     "frequency": "6hr",
@@ -304,7 +304,7 @@
     "CCCma comment": ""
   },
   "ps_tpt-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.ps.tpt-u-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.ps.tpt-u-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrLev.ps",
     "long_name": "Surface Air Pressure",
     "frequency": "6hr",
@@ -323,7 +323,7 @@
     "CCCma comment": "PS*100"
   },
   "psl_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.psl.tavg-u-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.psl.tavg-u-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlev.psl",
     "long_name": "Sea Level Pressure",
     "frequency": "6hr",
@@ -342,7 +342,7 @@
     "CCCma comment": "PMSL*100"
   },
   "psl_tpt-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.psl.tpt-u-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.psl.tpt-u-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.psl",
     "long_name": "Sea Level Pressure",
     "frequency": "6hr",
@@ -361,7 +361,7 @@
     "CCCma comment": "PMSL*100"
   },
   "rlds_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rlds.tavg-u-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.rlds.tavg-u-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlev.rlds",
     "long_name": "Surface Downwelling Longwave Radiation",
     "frequency": "6hr",
@@ -380,7 +380,7 @@
     "CCCma comment": ""
   },
   "rsds_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsds.tavg-u-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.rsds.tavg-u-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlev.rsds",
     "long_name": "Surface Downwelling Shortwave Radiation",
     "frequency": "6hr",
@@ -399,7 +399,7 @@
     "CCCma comment": ""
   },
   "rv850_tavg-850hPa-hxy-air": {
-    "CMIP7 Compound Name": "atmos.rv850.tavg-850hPa-hxy-air.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.rv850.tavg-850hPa-hxy-air.6hr.glb",
     "CMIP6 Compound Name": "6hrPlev.rv850",
     "long_name": "Relative Vorticity at 850hPa",
     "frequency": "6hr",
@@ -418,7 +418,7 @@
     "CCCma comment": ""
   },
   "rv850_tpt-850hPa-hxy-air": {
-    "CMIP7 Compound Name": "atmos.rv850.tpt-850hPa-hxy-air.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.rv850.tpt-850hPa-hxy-air.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.rv850",
     "long_name": "Relative Vorticity at 850hPa",
     "frequency": "6hr",
@@ -437,7 +437,7 @@
     "CCCma comment": ""
   },
   "sfcWind_tavg-h10m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.sfcWind.tavg-h10m-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.sfcWind.tavg-h10m-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlev.sfcWind",
     "long_name": "Near-Surface Wind Speed",
     "frequency": "6hr",
@@ -456,7 +456,7 @@
     "CCCma comment": ""
   },
   "ta_tpt-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.ta.tpt-al-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.ta.tpt-al-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrLev.ta",
     "long_name": "Air Temperature",
     "frequency": "6hr",
@@ -475,7 +475,7 @@
     "CCCma comment": ""
   },
   "ta_tpt-p3-hxy-air": {
-    "CMIP7 Compound Name": "atmos.ta.tpt-p3-hxy-air.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.ta.tpt-p3-hxy-air.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.ta",
     "long_name": "Air Temperature",
     "frequency": "6hr",
@@ -494,7 +494,7 @@
     "CCCma comment": ""
   },
   "ta_tpt-p5u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.ta.tpt-p5u-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.ta.tpt-p5u-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.taUTLS",
     "long_name": "6 hourly instantaneous temperature in the UTLS region",
     "frequency": "6hr",
@@ -513,7 +513,7 @@
     "CCCma comment": ""
   },
   "ta_tpt-p7h-hxy-air": {
-    "CMIP7 Compound Name": "atmos.ta.tpt-p7h-hxy-air.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.ta.tpt-p7h-hxy-air.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.ta7h",
     "long_name": "Air Temperature",
     "frequency": "6hr",
@@ -532,7 +532,7 @@
     "CCCma comment": ""
   },
   "tas_tavg-h2m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tas.tavg-h2m-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.tas.tavg-h2m-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlev.tas",
     "long_name": "Near-Surface Air Temperature",
     "frequency": "6hr",
@@ -551,9 +551,9 @@
     "CCCma comment": ""
   },
   "ts_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.ts.tavg-u-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.ts.tavg-u-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlev.ts",
-    "long_name": "Surface temperature",
+    "long_name": "Surface Temperature",
     "frequency": "6hr",
     "region": "glb",
     "standard_name": "surface_temperature",
@@ -570,7 +570,7 @@
     "CCCma comment": ""
   },
   "ts_tpt-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.ts.tpt-u-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.ts.tpt-u-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.ts",
     "long_name": "Surface Temperature",
     "frequency": "6hr",
@@ -589,7 +589,7 @@
     "CCCma comment": ""
   },
   "ua_tpt-200hPa-hxy-u": {
-    "CMIP7 Compound Name": "atmos.ua.tpt-200hPa-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.ua.tpt-200hPa-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.ua200",
     "long_name": "ua200",
     "frequency": "6hr",
@@ -608,7 +608,7 @@
     "CCCma comment": ""
   },
   "ua_tpt-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.ua.tpt-al-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.ua.tpt-al-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrLev.ua",
     "long_name": "Eastward Wind",
     "frequency": "6hr",
@@ -627,7 +627,7 @@
     "CCCma comment": ""
   },
   "ua_tpt-p3-hxy-air": {
-    "CMIP7 Compound Name": "atmos.ua.tpt-p3-hxy-air.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.ua.tpt-p3-hxy-air.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.ua",
     "long_name": "Eastward Wind",
     "frequency": "6hr",
@@ -646,7 +646,7 @@
     "CCCma comment": ""
   },
   "ua_tpt-p5u-hxy-air": {
-    "CMIP7 Compound Name": "atmos.ua.tpt-p5u-hxy-air.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.ua.tpt-p5u-hxy-air.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.uaUTLS",
     "long_name": "6 hourly instantaneous eastward wind in the UTLS region",
     "frequency": "6hr",
@@ -665,7 +665,7 @@
     "CCCma comment": ""
   },
   "ua_tpt-p7h-hxy-air": {
-    "CMIP7 Compound Name": "atmos.ua.tpt-p7h-hxy-air.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.ua.tpt-p7h-hxy-air.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.ua7h",
     "long_name": "Eastward Wind",
     "frequency": "6hr",
@@ -684,7 +684,7 @@
     "CCCma comment": ""
   },
   "uas_tavg-h10m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.uas.tavg-h10m-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.uas.tavg-h10m-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlev.uas",
     "long_name": "Eastward Near-Surface Wind",
     "frequency": "6hr",
@@ -703,7 +703,7 @@
     "CCCma comment": ""
   },
   "uas_tpt-h10m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.uas.tpt-h10m-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.uas.tpt-h10m-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.uas",
     "long_name": "Eastward Near-Surface Wind",
     "frequency": "6hr",
@@ -722,7 +722,7 @@
     "CCCma comment": ""
   },
   "va_tpt-200hPa-hxy-u": {
-    "CMIP7 Compound Name": "atmos.va.tpt-200hPa-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.va.tpt-200hPa-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.va200",
     "long_name": "va200",
     "frequency": "6hr",
@@ -741,7 +741,7 @@
     "CCCma comment": ""
   },
   "va_tpt-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.va.tpt-al-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.va.tpt-al-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrLev.va",
     "long_name": "Northward Wind",
     "frequency": "6hr",
@@ -760,7 +760,7 @@
     "CCCma comment": ""
   },
   "va_tpt-p3-hxy-air": {
-    "CMIP7 Compound Name": "atmos.va.tpt-p3-hxy-air.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.va.tpt-p3-hxy-air.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.va",
     "long_name": "Northward Wind",
     "frequency": "6hr",
@@ -779,7 +779,7 @@
     "CCCma comment": ""
   },
   "va_tpt-p5u-hxy-air": {
-    "CMIP7 Compound Name": "atmos.va.tpt-p5u-hxy-air.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.va.tpt-p5u-hxy-air.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.vaUTLS",
     "long_name": "6 hourly instantaneous northward wind in the UTLS region",
     "frequency": "6hr",
@@ -798,7 +798,7 @@
     "CCCma comment": ""
   },
   "va_tpt-p7h-hxy-air": {
-    "CMIP7 Compound Name": "atmos.va.tpt-p7h-hxy-air.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.va.tpt-p7h-hxy-air.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.va7h",
     "long_name": "Northward Wind",
     "frequency": "6hr",
@@ -817,7 +817,7 @@
     "CCCma comment": ""
   },
   "vas_tavg-h10m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.vas.tavg-h10m-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.vas.tavg-h10m-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlev.vas",
     "long_name": "Northward Near-Surface Wind",
     "frequency": "6hr",
@@ -836,7 +836,7 @@
     "CCCma comment": ""
   },
   "vas_tpt-h10m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.vas.tpt-h10m-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.vas.tpt-h10m-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.vas",
     "long_name": "Northward Near-Surface Wind",
     "frequency": "6hr",
@@ -855,7 +855,7 @@
     "CCCma comment": ""
   },
   "zg_tavg-1000hPa-hxy-air": {
-    "CMIP7 Compound Name": "atmos.zg.tavg-1000hPa-hxy-air.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.zg.tavg-1000hPa-hxy-air.6hr.glb",
     "CMIP6 Compound Name": "6hrPlev.zg1000",
     "long_name": "Geopotential Height at 1000hPa",
     "frequency": "6hr",
@@ -874,7 +874,7 @@
     "CCCma comment": ""
   },
   "zg_tpt-500hPa-hxy-air": {
-    "CMIP7 Compound Name": "atmos.zg.tpt-500hPa-hxy-air.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.zg.tpt-500hPa-hxy-air.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.zg500",
     "long_name": "Geopotential Height at 500hPa",
     "frequency": "6hr",
@@ -893,7 +893,7 @@
     "CCCma comment": ""
   },
   "zg_tpt-700hPa-hxy-u": {
-    "CMIP7 Compound Name": "atmos.zg.tpt-700hPa-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.zg.tpt-700hPa-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.zg700",
     "long_name": "zg700",
     "frequency": "6hr",
@@ -912,7 +912,7 @@
     "CCCma comment": ""
   },
   "zg_tpt-925hPa-hxy-u": {
-    "CMIP7 Compound Name": "atmos.zg.tpt-925hPa-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.zg.tpt-925hPa-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.zg925",
     "long_name": "zg925",
     "frequency": "6hr",
@@ -931,7 +931,7 @@
     "CCCma comment": ""
   },
   "zg_tpt-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.zg.tpt-al-hxy-u.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.zg.tpt-al-hxy-u.6hr.glb",
     "CMIP6 Compound Name": "6hrLev.zg",
     "long_name": "Geopotential height",
     "frequency": "6hr",
@@ -950,7 +950,7 @@
     "CCCma comment": ""
   },
   "zg_tpt-p3-hxy-air": {
-    "CMIP7 Compound Name": "atmos.zg.tpt-p3-hxy-air.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.zg.tpt-p3-hxy-air.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.zg",
     "long_name": "Geopotential Height",
     "frequency": "6hr",
@@ -969,7 +969,7 @@
     "CCCma comment": ""
   },
   "zg_tpt-p7h-hxy-air": {
-    "CMIP7 Compound Name": "atmos.zg.tpt-p7h-hxy-air.6hr.GLB",
+    "CMIP7 Compound Name": "atmos.zg.tpt-p7h-hxy-air.6hr.glb",
     "CMIP6 Compound Name": "6hrPlevPt.zg7h",
     "long_name": "Geopotential Height",
     "frequency": "6hr",

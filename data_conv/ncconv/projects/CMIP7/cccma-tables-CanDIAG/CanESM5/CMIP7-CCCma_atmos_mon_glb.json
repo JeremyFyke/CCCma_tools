@@ -1,6 +1,6 @@
 {
   "albisccp_tavg-u-hxy-cl": {
-    "CMIP7 Compound Name": "atmos.albisccp.tavg-u-hxy-cl.mon.GLB",
+    "CMIP7 Compound Name": "atmos.albisccp.tavg-u-hxy-cl.mon.glb",
     "CMIP6 Compound Name": "CFmon.albisccp",
     "long_name": "ISCCP Mean Cloud Albedo",
     "frequency": "mon",
@@ -19,7 +19,7 @@
     "CCCma comment": "Need to turn on use_cosp and adjust namelist."
   },
   "aod550volso4_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.aod550volso4.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.aod550volso4.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.aod550volso4",
     "long_name": "Monthly Aerosol Optical Depth at 550nm Due to Stratospheric Volcanic Aerosols",
     "frequency": "mon",
@@ -38,7 +38,7 @@
     "CCCma comment": ""
   },
   "bldep_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.bldep.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.bldep.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.bldep",
     "long_name": "Boundary Layer Depth",
     "frequency": "mon",
@@ -57,7 +57,7 @@
     "CCCma comment": ""
   },
   "ccb_tavg-u-hxy-ccl": {
-    "CMIP7 Compound Name": "atmos.ccb.tavg-u-hxy-ccl.mon.GLB",
+    "CMIP7 Compound Name": "atmos.ccb.tavg-u-hxy-ccl.mon.glb",
     "CMIP6 Compound Name": "Amon.ccb",
     "long_name": "Air Pressure at Convective Cloud Base",
     "frequency": "mon",
@@ -76,7 +76,7 @@
     "CCCma comment": "%df xtraconv, maskout TCDCB<=0"
   },
   "cct_tavg-u-hxy-ccl": {
-    "CMIP7 Compound Name": "atmos.cct.tavg-u-hxy-ccl.mon.GLB",
+    "CMIP7 Compound Name": "atmos.cct.tavg-u-hxy-ccl.mon.glb",
     "CMIP6 Compound Name": "Amon.cct",
     "long_name": "Air Pressure at Convective Cloud Top",
     "frequency": "mon",
@@ -95,7 +95,7 @@
     "CCCma comment": "%df xtraconv, maskout TCDCB<=0"
   },
   "cfadDbze94_tavg-h40-hxy-air": {
-    "CMIP7 Compound Name": "atmos.cfadDbze94.tavg-h40-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.cfadDbze94.tavg-h40-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Emon.cfadDbze94",
     "long_name": "CloudSat Radar Reflectivity CFAD",
     "frequency": "mon",
@@ -114,7 +114,7 @@
     "CCCma comment": ""
   },
   "cfadLidarsr532_tavg-h40-hxy-air": {
-    "CMIP7 Compound Name": "atmos.cfadLidarsr532.tavg-h40-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.cfadLidarsr532.tavg-h40-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Emon.cfadLidarsr532",
     "long_name": "CALIPSO Scattering Ratio CFAD",
     "frequency": "mon",
@@ -133,7 +133,7 @@
     "CCCma comment": ""
   },
   "ci_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.ci.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.ci.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.ci",
     "long_name": "Fraction of Time Convection Occurs in Cell",
     "frequency": "mon",
@@ -152,7 +152,7 @@
     "CCCma comment": "%df xtraconv"
   },
   "cl_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.cl.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.cl.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.cl",
     "long_name": "Percentage Cloud Cover",
     "frequency": "mon",
@@ -171,7 +171,7 @@
     "CCCma comment": "SCLD*100"
   },
   "clc_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.clc.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.clc.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.clc",
     "long_name": "Convective Cloud Area Percentage",
     "frequency": "mon",
@@ -190,7 +190,7 @@
     "CCCma comment": ""
   },
   "clcalipso_tavg-220hPa-hxy-air": {
-    "CMIP7 Compound Name": "atmos.clcalipso.tavg-220hPa-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.clcalipso.tavg-220hPa-hxy-air.mon.glb",
     "CMIP6 Compound Name": "CFmon.clhcalipso",
     "long_name": "CALIPSO High Level Cloud Area Percentage",
     "frequency": "mon",
@@ -209,7 +209,7 @@
     "CCCma comment": "Need to turn on use_cosp and adjust namelist."
   },
   "clcalipso_tavg-560hPa-hxy-air": {
-    "CMIP7 Compound Name": "atmos.clcalipso.tavg-560hPa-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.clcalipso.tavg-560hPa-hxy-air.mon.glb",
     "CMIP6 Compound Name": "CFmon.clmcalipso",
     "long_name": "CALIPSO Mid Level Cloud Cover Percentage",
     "frequency": "mon",
@@ -228,7 +228,7 @@
     "CCCma comment": "Need to turn on use_cosp and adjust namelist."
   },
   "clcalipso_tavg-840hPa-hxy-air": {
-    "CMIP7 Compound Name": "atmos.clcalipso.tavg-840hPa-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.clcalipso.tavg-840hPa-hxy-air.mon.glb",
     "CMIP6 Compound Name": "CFmon.cllcalipso",
     "long_name": "CALIPSO Low Level Cloud Cover Percentage",
     "frequency": "mon",
@@ -247,7 +247,7 @@
     "CCCma comment": "Need to turn on use_cosp and adjust namelist."
   },
   "clcalipso_tavg-h40-hxy-air": {
-    "CMIP7 Compound Name": "atmos.clcalipso.tavg-h40-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.clcalipso.tavg-h40-hxy-air.mon.glb",
     "CMIP6 Compound Name": "CFmon.clcalipso",
     "long_name": "CALIPSO Percentage Cloud Cover",
     "frequency": "mon",
@@ -266,7 +266,7 @@
     "CCCma comment": "Need to turn on use_cosp and adjust namelist."
   },
   "clcalipsoice_tavg-h40-hxy-air": {
-    "CMIP7 Compound Name": "atmos.clcalipsoice.tavg-h40-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.clcalipsoice.tavg-h40-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Emon.clcalipsoice",
     "long_name": "CALIPSO Ice Cloud Percentage",
     "frequency": "mon",
@@ -285,7 +285,7 @@
     "CCCma comment": ""
   },
   "clcalipsoliq_tavg-h40-hxy-air": {
-    "CMIP7 Compound Name": "atmos.clcalipsoliq.tavg-h40-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.clcalipsoliq.tavg-h40-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Emon.clcalipsoliq",
     "long_name": "CALIPSO Liquid Cloud Percentage",
     "frequency": "mon",
@@ -304,7 +304,7 @@
     "CCCma comment": ""
   },
   "cldnci_tavg-u-hxy-cl": {
-    "CMIP7 Compound Name": "atmos.cldnci.tavg-u-hxy-cl.mon.GLB",
+    "CMIP7 Compound Name": "atmos.cldnci.tavg-u-hxy-cl.mon.glb",
     "CMIP6 Compound Name": "Emon.cldnci",
     "long_name": "Ice Crystal Number Concentration of Cloud Tops",
     "frequency": "mon",
@@ -323,7 +323,7 @@
     "CCCma comment": ""
   },
   "cldncl_tavg-u-hxy-cl": {
-    "CMIP7 Compound Name": "atmos.cldncl.tavg-u-hxy-cl.mon.GLB",
+    "CMIP7 Compound Name": "atmos.cldncl.tavg-u-hxy-cl.mon.glb",
     "CMIP6 Compound Name": "Emon.cldncl",
     "long_name": "Cloud Droplet Number Concentration of Cloud Tops",
     "frequency": "mon",
@@ -342,7 +342,7 @@
     "CCCma comment": "Needs xtrals cpp defined for output"
   },
   "cldnvi_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.cldnvi.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.cldnvi.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.cldnvi",
     "long_name": "Column Integrated Cloud Droplet Number",
     "frequency": "mon",
@@ -361,7 +361,7 @@
     "CCCma comment": "Needs xtrals cpp defined for output"
   },
   "cli_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.cli.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.cli.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.cli",
     "long_name": "Mass Fraction of Cloud Ice",
     "frequency": "mon",
@@ -380,7 +380,7 @@
     "CCCma comment": ""
   },
   "clic_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.clic.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.clic.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.clic",
     "long_name": "Mass Fraction of Convective Cloud Ice",
     "frequency": "mon",
@@ -399,7 +399,7 @@
     "CCCma comment": ""
   },
   "climodis_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.climodis.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.climodis.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.climodis",
     "long_name": "MODIS Ice Cloud Area Percentage",
     "frequency": "mon",
@@ -418,7 +418,7 @@
     "CCCma comment": ""
   },
   "clis_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.clis.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.clis.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.clis",
     "long_name": "Mass Fraction of Stratiform Cloud Ice",
     "frequency": "mon",
@@ -437,7 +437,7 @@
     "CCCma comment": ""
   },
   "clisccp_tavg-p7c-hxy-air": {
-    "CMIP7 Compound Name": "atmos.clisccp.tavg-p7c-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.clisccp.tavg-p7c-hxy-air.mon.glb",
     "CMIP6 Compound Name": "CFmon.clisccp",
     "long_name": "ISCCP Cloud Area Percentage",
     "frequency": "mon",
@@ -456,7 +456,7 @@
     "CCCma comment": "Need to turn on use_cosp and adjust namelist."
   },
   "clivi_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.clivi.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.clivi.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.clivi",
     "long_name": "Ice Water Path",
     "frequency": "mon",
@@ -475,7 +475,7 @@
     "CCCma comment": ""
   },
   "clivimodis_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.clivimodis.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.clivimodis.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.clivimodis",
     "long_name": "MODIS Ice Water Path",
     "frequency": "mon",
@@ -494,7 +494,7 @@
     "CCCma comment": "Need to turn on use_cosp and adjust namelist"
   },
   "clmisr_tavg-h16-hxy-air": {
-    "CMIP7 Compound Name": "atmos.clmisr.tavg-h16-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.clmisr.tavg-h16-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Emon.clmisr",
     "long_name": "Percentage Cloud Cover as Calculated by the MISR Simulator (Including Error Flag)",
     "frequency": "mon",
@@ -513,7 +513,7 @@
     "CCCma comment": ""
   },
   "clmodis_tavg-p7c-hxy-air": {
-    "CMIP7 Compound Name": "atmos.clmodis.tavg-p7c-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.clmodis.tavg-p7c-hxy-air.mon.glb",
     "CMIP6 Compound Name": "CFmon.clmodis",
     "long_name": "MODIS Cloud Area Percentage",
     "frequency": "mon",
@@ -532,7 +532,7 @@
     "CCCma comment": ""
   },
   "clmodisiceReff_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.clmodisiceReff.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.clmodisiceReff.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.clmodisiceReff",
     "long_name": "MODIS Ice Topped Cloud Area Percentage",
     "frequency": "mon",
@@ -551,7 +551,7 @@
     "CCCma comment": ""
   },
   "clmodisice_tavg-p7c-hxy-air": {
-    "CMIP7 Compound Name": "atmos.clmodisice.tavg-p7c-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.clmodisice.tavg-p7c-hxy-air.mon.glb",
     "CMIP6 Compound Name": "CFmon.clmodisice",
     "long_name": "MODIS Ice Topped Cloud Area Percentage",
     "frequency": "mon",
@@ -570,7 +570,7 @@
     "CCCma comment": ""
   },
   "clmodisliquidReff_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.clmodisliquidReff.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.clmodisliquidReff.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.clmodisliquidReff",
     "long_name": "MODIS Liquid Topped Cloud Area Percentage",
     "frequency": "mon",
@@ -589,7 +589,7 @@
     "CCCma comment": ""
   },
   "clmodisliquid_tavg-p7c-hxy-air": {
-    "CMIP7 Compound Name": "atmos.clmodisliquid.tavg-p7c-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.clmodisliquid.tavg-p7c-hxy-air.mon.glb",
     "CMIP6 Compound Name": "CFmon.clmodisliquid",
     "long_name": "MODIS Liquid Topped Cloud Area Percentage",
     "frequency": "mon",
@@ -608,7 +608,7 @@
     "CCCma comment": ""
   },
   "cls_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.cls.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.cls.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.cls",
     "long_name": "Percentage Cover of Stratiform Cloud",
     "frequency": "mon",
@@ -627,7 +627,7 @@
     "CCCma comment": ""
   },
   "clt_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.clt.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.clt.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.clt",
     "long_name": "Total Cloud Cover Percentage",
     "frequency": "mon",
@@ -646,7 +646,7 @@
     "CCCma comment": ""
   },
   "cltc_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.cltc.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.cltc.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.cltc",
     "long_name": "Convective Cloud Cover Percentage",
     "frequency": "mon",
@@ -665,7 +665,7 @@
     "CCCma comment": ""
   },
   "cltcalipso_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.cltcalipso.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.cltcalipso.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.cltcalipso",
     "long_name": "CALIPSO Total Cloud Cover Percentage",
     "frequency": "mon",
@@ -684,7 +684,7 @@
     "CCCma comment": "Need to turn on use_cosp and adjust namelist."
   },
   "cltisccp_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.cltisccp.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.cltisccp.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.cltisccp",
     "long_name": "ISCCP Total Cloud Cover Percentage",
     "frequency": "mon",
@@ -703,9 +703,9 @@
     "CCCma comment": "Need to turn on use_cosp and adjust namelist."
   },
   "cltmodis_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.cltmodis.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.cltmodis.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.cltmodis",
-    "long_name": "MODIS Total Cloud Cover Percentage",
+    "long_name": "MODIS Total Cloud Area Percentage",
     "frequency": "mon",
     "region": "glb",
     "standard_name": "modis_cloud_area_fraction",
@@ -722,7 +722,7 @@
     "CCCma comment": ""
   },
   "clw_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.clw.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.clw.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.clw",
     "long_name": "Mass Fraction of Cloud Liquid Water",
     "frequency": "mon",
@@ -741,7 +741,7 @@
     "CCCma comment": ""
   },
   "clwc_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.clwc.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.clwc.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.clwc",
     "long_name": "Mass Fraction of Convective Cloud Liquid Water",
     "frequency": "mon",
@@ -760,7 +760,7 @@
     "CCCma comment": ""
   },
   "clwmodis_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.clwmodis.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.clwmodis.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.clwmodis",
     "long_name": "MODIS Liquid Cloud Percentage",
     "frequency": "mon",
@@ -779,7 +779,7 @@
     "CCCma comment": ""
   },
   "clws_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.clws.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.clws.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.clws",
     "long_name": "Mass Fraction of Stratiform Cloud Liquid Water",
     "frequency": "mon",
@@ -798,7 +798,7 @@
     "CCCma comment": ""
   },
   "clwvi_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.clwvi.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.clwvi.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.clwvi",
     "long_name": "Condensed Water Path",
     "frequency": "mon",
@@ -817,7 +817,7 @@
     "CCCma comment": ""
   },
   "clwvimodis_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.clwvimodis.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.clwvimodis.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.clwvimodis",
     "long_name": "MODIS Condensed Water Path",
     "frequency": "mon",
@@ -836,7 +836,7 @@
     "CCCma comment": "Need to turn on use_cosp and adjust namelist."
   },
   "co23D_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.co23D.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.co23D.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.co23D",
     "long_name": "3D-Field of Transported CO2",
     "frequency": "mon",
@@ -855,7 +855,7 @@
     "CCCma comment": ""
   },
   "co2_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.co2.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.co2.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.co2",
     "long_name": "Mole Fraction of CO2",
     "frequency": "mon",
@@ -874,9 +874,9 @@
     "CCCma comment": "CO2*28.970/44.011*1E6, may need revision in xstats5.dk, mass concentration, MMR*RHO, needed conversion to right units, ML, Charles,Knut"
   },
   "co2_tavg-h2m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.co2.tavg-h2m-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.co2.tavg-h2m-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.co2s",
-    "long_name": "Atmosphere CO2",
+    "long_name": "Near-surface atmosphere CO2",
     "frequency": "mon",
     "region": "glb",
     "standard_name": "mole_fraction_of_carbon_dioxide_in_air",
@@ -893,7 +893,7 @@
     "CCCma comment": ""
   },
   "co2_tavg-p19-hxy-air": {
-    "CMIP7 Compound Name": "atmos.co2.tavg-p19-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.co2.tavg-p19-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Amon.co2",
     "long_name": "Mole Fraction of CO2",
     "frequency": "mon",
@@ -912,7 +912,7 @@
     "CCCma comment": "CO2*28.970/44.011*1E6, may need revision in xstats5.dk, mass concentration, MMR*RHO, needed conversion to right units, ML, Charles,Knut"
   },
   "co2_tclm-p19-hxy-air": {
-    "CMIP7 Compound Name": "atmos.co2.tclm-p19-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.co2.tclm-p19-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Amon.co2Clim",
     "long_name": "Mole Fraction of CO2",
     "frequency": "mon",
@@ -931,7 +931,7 @@
     "CCCma comment": "always report the above quantity, even for PI control runs"
   },
   "co2_tclm-u-hm-u": {
-    "CMIP7 Compound Name": "atmos.co2.tclm-u-hm-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.co2.tclm-u-hm-u.mon.glb",
     "CMIP6 Compound Name": "Amon.co2massClim",
     "long_name": "Total Atmospheric Mass of CO2",
     "frequency": "mon",
@@ -950,7 +950,7 @@
     "CCCma comment": "always report the above quantity, even for PI control runs"
   },
   "co2mass_tavg-u-hm-u": {
-    "CMIP7 Compound Name": "atmos.co2mass.tavg-u-hm-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.co2mass.tavg-u-hm-u.mon.glb",
     "CMIP6 Compound Name": "Amon.co2mass",
     "long_name": "Total Atmospheric Mass of CO2",
     "frequency": "mon",
@@ -969,7 +969,7 @@
     "CCCma comment": "VI16*510099699E06, should be ~610E12kg for 288ppm"
   },
   "dmc_tavg-alh-hxy-u": {
-    "CMIP7 Compound Name": "atmos.dmc.tavg-alh-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.dmc.tavg-alh-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.dmc",
     "long_name": "Deep Convective Mass Flux",
     "frequency": "mon",
@@ -988,7 +988,7 @@
     "CCCma comment": "cpp   xtraconv"
   },
   "edt_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.edt.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.edt.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.edt",
     "long_name": "Eddy Diffusivity Coefficient for Temperature",
     "frequency": "mon",
@@ -1007,7 +1007,7 @@
     "CCCma comment": ""
   },
   "epfy_tavg-p39-hy-air": {
-    "CMIP7 Compound Name": "atmos.epfy.tavg-p39-hy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.epfy.tavg-p39-hy-air.mon.glb",
     "CMIP6 Compound Name": "EmonZ.epfy",
     "long_name": "Northward Component of the Eliassen-Palm Flux",
     "frequency": "mon",
@@ -1026,7 +1026,7 @@
     "CCCma comment": ""
   },
   "epfz_tavg-p39-hy-air": {
-    "CMIP7 Compound Name": "atmos.epfz.tavg-p39-hy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.epfz.tavg-p39-hy-air.mon.glb",
     "CMIP6 Compound Name": "EmonZ.epfz",
     "long_name": "Upward Component of the Eliassen-Palm Flux",
     "frequency": "mon",
@@ -1045,7 +1045,7 @@
     "CCCma comment": ""
   },
   "evspsbl_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.evspsbl.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.evspsbl.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.evspsbl",
     "long_name": "Evaporation Including Sublimation and Transpiration",
     "frequency": "mon",
@@ -1064,7 +1064,7 @@
     "CCCma comment": ""
   },
   "evu_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.evu.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.evu.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.evu",
     "long_name": "Eddy Viscosity Coefficient for Momentum",
     "frequency": "mon",
@@ -1083,7 +1083,7 @@
     "CCCma comment": ""
   },
   "fco2antt_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.fco2antt.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.fco2antt.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.fco2antt",
     "long_name": "Carbon Mass Flux into Atmosphere Due to All Anthropogenic Emissions of CO2 [kgC m-2 s-1]",
     "frequency": "mon",
@@ -1102,7 +1102,7 @@
     "CCCma comment": "Vivek says don't do this. See note in column C."
   },
   "fco2fos_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.fco2fos.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.fco2fos.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.fco2fos",
     "long_name": "Carbon Mass Flux into Atmosphere Due to Fossil Fuel Emissions of CO2 [kgC m-2 s-1]",
     "frequency": "mon",
@@ -1121,7 +1121,7 @@
     "CCCma comment": "ECO2*12.011/44.011 check formula. Yes this seems right. Vivek."
   },
   "fco2nat_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.fco2nat.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.fco2nat.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.fco2nat",
     "long_name": "Surface Carbon Mass Flux into the Atmosphere Due to Natural Sources [kgC m-2 s-1]",
     "frequency": "mon",
@@ -1140,7 +1140,7 @@
     "CCCma comment": "(XS16-ECO2)*12.011/44.011, Vivek A.,check formula. Yes this seems correct. Vivek."
   },
   "hfls_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.hfls.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.hfls.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.hfls",
     "long_name": "Surface Upward Latent Heat Flux",
     "frequency": "mon",
@@ -1159,7 +1159,7 @@
     "CCCma comment": ""
   },
   "hfss_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.hfss.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.hfss.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.hfss",
     "long_name": "Surface Upward Sensible Heat Flux",
     "frequency": "mon",
@@ -1178,7 +1178,7 @@
     "CCCma comment": ""
   },
   "hur_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.hur.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.hur.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.hur",
     "long_name": "Relative Humidity",
     "frequency": "mon",
@@ -1197,7 +1197,7 @@
     "CCCma comment": "need rhs_cmip6.dk, gssave=on"
   },
   "hur_tavg-p19-hxy-air": {
-    "CMIP7 Compound Name": "atmos.hur.tavg-p19-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.hur.tavg-p19-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Amon.hur",
     "long_name": "Relative Humidity",
     "frequency": "mon",
@@ -1216,7 +1216,7 @@
     "CCCma comment": ""
   },
   "hurs_tavg-h2m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.hurs.tavg-h2m-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.hurs.tavg-h2m-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.hurs",
     "long_name": "Near-Surface Relative Humidity",
     "frequency": "mon",
@@ -1235,7 +1235,7 @@
     "CCCma comment": "SRH*100"
   },
   "hus_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.hus.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.hus.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.hus",
     "long_name": "Specific Humidity",
     "frequency": "mon",
@@ -1254,7 +1254,7 @@
     "CCCma comment": "need rhs_cmip6.dk, gssave=on"
   },
   "hus_tavg-p19-hxy-u": {
-    "CMIP7 Compound Name": "atmos.hus.tavg-p19-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.hus.tavg-p19-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.hus",
     "long_name": "Specific Humidity",
     "frequency": "mon",
@@ -1273,7 +1273,7 @@
     "CCCma comment": ""
   },
   "huss_tavg-h2m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.huss.tavg-h2m-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.huss.tavg-h2m-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.huss",
     "long_name": "Near-Surface Specific Humidity",
     "frequency": "mon",
@@ -1292,7 +1292,7 @@
     "CCCma comment": ""
   },
   "intuadse_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.intuadse.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.intuadse.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.intuadse",
     "long_name": "Vertically Integrated Eastward Dry Static Energy Transport",
     "frequency": "mon",
@@ -1311,7 +1311,7 @@
     "CCCma comment": ""
   },
   "intuaw_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.intuaw.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.intuaw.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.intuaw",
     "long_name": "Vertically Integrated Eastward Moisture Transport",
     "frequency": "mon",
@@ -1330,7 +1330,7 @@
     "CCCma comment": ""
   },
   "intvadse_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.intvadse.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.intvadse.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.intvadse",
     "long_name": "Vertically Integrated Northward Dry Static Energy Transport",
     "frequency": "mon",
@@ -1349,7 +1349,7 @@
     "CCCma comment": ""
   },
   "intvaw_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.intvaw.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.intvaw.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.intvaw",
     "long_name": "Vertically Integrated Northward Moisture Transport",
     "frequency": "mon",
@@ -1368,7 +1368,7 @@
     "CCCma comment": ""
   },
   "jpdftaureicemodis_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.jpdftaureicemodis.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.jpdftaureicemodis.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.jpdftaureicemodis",
     "long_name": "MODIS Joint Distribution of Optical Thickness and Particle Size, Ice",
     "frequency": "mon",
@@ -1387,7 +1387,7 @@
     "CCCma comment": ""
   },
   "jpdftaureliqmodis_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.jpdftaureliqmodis.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.jpdftaureliqmodis.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.jpdftaureliqmodis",
     "long_name": "MODIS Optical Thickness-Particle Size Joint Distribution, Liquid",
     "frequency": "mon",
@@ -1406,7 +1406,7 @@
     "CCCma comment": ""
   },
   "loadso4_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.loadso4.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.loadso4.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.loadso4",
     "long_name": "Load of SO4",
     "frequency": "mon",
@@ -1425,7 +1425,7 @@
     "CCCma comment": ""
   },
   "mc_tavg-alh-hxy-u": {
-    "CMIP7 Compound Name": "atmos.mc.tavg-alh-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.mc.tavg-alh-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.mc",
     "long_name": "Convective Mass Flux",
     "frequency": "mon",
@@ -1444,7 +1444,7 @@
     "CCCma comment": "TDMCU+TDMCD %df xtraconv,"
   },
   "mcd_tavg-alh-hxy-u": {
-    "CMIP7 Compound Name": "atmos.mcd.tavg-alh-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.mcd.tavg-alh-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.mcd",
     "long_name": "Downdraft Convective Mass Flux",
     "frequency": "mon",
@@ -1463,7 +1463,7 @@
     "CCCma comment": "cpp   xtraconv"
   },
   "mcu_tavg-alh-hxy-u": {
-    "CMIP7 Compound Name": "atmos.mcu.tavg-alh-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.mcu.tavg-alh-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.mcu",
     "long_name": "Convective Updraft Mass Flux",
     "frequency": "mon",
@@ -1482,7 +1482,7 @@
     "CCCma comment": "cpp xtraconv"
   },
   "parasolRefl_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "atmos.parasolRefl.tavg-u-hxy-sea.mon.GLB",
+    "CMIP7 Compound Name": "atmos.parasolRefl.tavg-u-hxy-sea.mon.glb",
     "CMIP6 Compound Name": "Emon.parasolRefl",
     "long_name": "PARASOL Reflectance",
     "frequency": "mon",
@@ -1501,7 +1501,7 @@
     "CCCma comment": "Need to turn on use_cosp and adjust namelist."
   },
   "pctisccp_tavg-u-hxy-cl": {
-    "CMIP7 Compound Name": "atmos.pctisccp.tavg-u-hxy-cl.mon.GLB",
+    "CMIP7 Compound Name": "atmos.pctisccp.tavg-u-hxy-cl.mon.glb",
     "CMIP6 Compound Name": "CFmon.pctisccp",
     "long_name": "ISCCP Mean Cloud Top Pressure",
     "frequency": "mon",
@@ -1520,7 +1520,7 @@
     "CCCma comment": "Need to turn on use_cosp and adjust namelist."
   },
   "pfull_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.pfull.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.pfull.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.pfull",
     "long_name": "Pressure at Model Full-Levels",
     "frequency": "mon",
@@ -1539,7 +1539,7 @@
     "CCCma comment": ""
   },
   "pfull_tclm-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.pfull.tclm-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.pfull.tclm-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.pfull",
     "long_name": "Pressure at Model Full-Levels",
     "frequency": "mon",
@@ -1558,7 +1558,7 @@
     "CCCma comment": ""
   },
   "phalf_tavg-alh-hxy-u": {
-    "CMIP7 Compound Name": "atmos.phalf.tavg-alh-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.phalf.tavg-alh-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.phalf",
     "long_name": "Pressure on Model Half-Levels",
     "frequency": "mon",
@@ -1577,7 +1577,7 @@
     "CCCma comment": ""
   },
   "phalf_tclm-alh-hxy-u": {
-    "CMIP7 Compound Name": "atmos.phalf.tclm-alh-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.phalf.tclm-alh-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.phalf",
     "long_name": "Pressure on Model Half-Levels",
     "frequency": "mon",
@@ -1596,7 +1596,7 @@
     "CCCma comment": ""
   },
   "pr17O_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.pr17O.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.pr17O.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.pr17O",
     "long_name": "Precipitation Flux of Water Containing Oxygen-17 (H2 17O)",
     "frequency": "mon",
@@ -1615,7 +1615,7 @@
     "CCCma comment": ""
   },
   "pr18O_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.pr18O.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.pr18O.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.pr18O",
     "long_name": "Precipitation Flux of Water Containing Oxygen-18 (H2 18O)",
     "frequency": "mon",
@@ -1634,7 +1634,7 @@
     "CCCma comment": ""
   },
   "pr2h_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.pr2h.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.pr2h.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.pr2h",
     "long_name": "Precipitation Flux of Water Containing Deuterium (1H 2H O)",
     "frequency": "mon",
@@ -1653,7 +1653,7 @@
     "CCCma comment": ""
   },
   "pr_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.pr.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.pr.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.pr",
     "long_name": "Precipitation",
     "frequency": "mon",
@@ -1672,7 +1672,7 @@
     "CCCma comment": ""
   },
   "pr_tmax-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.pr.tmax-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.pr.tmax-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.prhmax",
     "long_name": "Maximum Hourly Precipitation Rate",
     "frequency": "mon",
@@ -1691,7 +1691,7 @@
     "CCCma comment": ""
   },
   "prc_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.prc.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.prc.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.prc",
     "long_name": "Convective Precipitation",
     "frequency": "mon",
@@ -1710,7 +1710,7 @@
     "CCCma comment": "this inlcudes shallow conv. precip."
   },
   "prra_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.prra.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.prra.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.prra",
     "long_name": "Rainfall Flux",
     "frequency": "mon",
@@ -1729,7 +1729,7 @@
     "CCCma comment": "PCP-PCPN (all precipitation minus snowfall)"
   },
   "prsn18O_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.prsn18O.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.prsn18O.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.prsn18O",
     "long_name": "Precipitation Flux of Snow and Ice Containing Oxygen-18 (H2 18O)",
     "frequency": "mon",
@@ -1748,7 +1748,7 @@
     "CCCma comment": ""
   },
   "prsn2h_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.prsn2h.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.prsn2h.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.prsn2h",
     "long_name": "Precipitation Flux of Snow and Ice Containing Deuterium (1H 2H O)",
     "frequency": "mon",
@@ -1767,7 +1767,7 @@
     "CCCma comment": ""
   },
   "prsn_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.prsn.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.prsn.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.prsn",
     "long_name": "Snowfall Flux",
     "frequency": "mon",
@@ -1786,7 +1786,7 @@
     "CCCma comment": ""
   },
   "prw_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.prw.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.prw.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.prw",
     "long_name": "Water Vapor Path",
     "frequency": "mon",
@@ -1805,7 +1805,7 @@
     "CCCma comment": ""
   },
   "ps_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.ps.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.ps.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.ps",
     "long_name": "Surface Air Pressure",
     "frequency": "mon",
@@ -1824,7 +1824,7 @@
     "CCCma comment": "PS*100"
   },
   "psl_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.psl.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.psl.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.psl",
     "long_name": "Sea Level Pressure",
     "frequency": "mon",
@@ -1843,7 +1843,7 @@
     "CCCma comment": "PMSL*100"
   },
   "ptp_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.ptp.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.ptp.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.ptp",
     "long_name": "Tropopause Air Pressure",
     "frequency": "mon",
@@ -1862,7 +1862,7 @@
     "CCCma comment": ""
   },
   "reffcclwtop_tavg-u-hxy-ccl": {
-    "CMIP7 Compound Name": "atmos.reffcclwtop.tavg-u-hxy-ccl.mon.GLB",
+    "CMIP7 Compound Name": "atmos.reffcclwtop.tavg-u-hxy-ccl.mon.glb",
     "CMIP6 Compound Name": "Emon.reffcclwtop",
     "long_name": "Cloud-Top Effective Droplet Radius in Convective Cloud",
     "frequency": "mon",
@@ -1881,7 +1881,7 @@
     "CCCma comment": ""
   },
   "reffclic_tavg-al-hxy-ccl": {
-    "CMIP7 Compound Name": "atmos.reffclic.tavg-al-hxy-ccl.mon.GLB",
+    "CMIP7 Compound Name": "atmos.reffclic.tavg-al-hxy-ccl.mon.glb",
     "CMIP6 Compound Name": "Emon.reffclic",
     "long_name": "Hydrometeor Effective Radius of Convective Cloud Ice",
     "frequency": "mon",
@@ -1900,7 +1900,7 @@
     "CCCma comment": ""
   },
   "reffclis_tavg-al-hxy-scl": {
-    "CMIP7 Compound Name": "atmos.reffclis.tavg-al-hxy-scl.mon.GLB",
+    "CMIP7 Compound Name": "atmos.reffclis.tavg-al-hxy-scl.mon.glb",
     "CMIP6 Compound Name": "Emon.reffclis",
     "long_name": "Hydrometeor Effective Radius of Stratiform Cloud Ice",
     "frequency": "mon",
@@ -1919,7 +1919,7 @@
     "CCCma comment": "cpp -> xtrals, cldmic2.dk for diagnostics"
   },
   "reffclwc_tavg-al-hxy-ccl": {
-    "CMIP7 Compound Name": "atmos.reffclwc.tavg-al-hxy-ccl.mon.GLB",
+    "CMIP7 Compound Name": "atmos.reffclwc.tavg-al-hxy-ccl.mon.glb",
     "CMIP6 Compound Name": "Emon.reffclwc",
     "long_name": "Convective Cloud Liquid Droplet Effective Radius",
     "frequency": "mon",
@@ -1938,7 +1938,7 @@
     "CCCma comment": ""
   },
   "reffclws_tavg-al-hxy-scl": {
-    "CMIP7 Compound Name": "atmos.reffclws.tavg-al-hxy-scl.mon.GLB",
+    "CMIP7 Compound Name": "atmos.reffclws.tavg-al-hxy-scl.mon.glb",
     "CMIP6 Compound Name": "Emon.reffclws",
     "long_name": "Stratiform Cloud Liquid Droplet Effective Radius",
     "frequency": "mon",
@@ -1957,7 +1957,7 @@
     "CCCma comment": "cpp -> xtrals, cldmic2.dk for diagnostics"
   },
   "reffsclwtop_tavg-u-hxy-scl": {
-    "CMIP7 Compound Name": "atmos.reffsclwtop.tavg-u-hxy-scl.mon.GLB",
+    "CMIP7 Compound Name": "atmos.reffsclwtop.tavg-u-hxy-scl.mon.glb",
     "CMIP6 Compound Name": "Emon.reffsclwtop",
     "long_name": "Cloud-Top Effective Droplet Radius in Stratiform Cloud",
     "frequency": "mon",
@@ -1976,7 +1976,7 @@
     "CCCma comment": "RELL/CLDL, note that this is weighted so RELL is mean of RELL*CLDL, xtrals to true and cosp_mic2.sh diagnostics"
   },
   "rld4co2_tavg-alh-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rld4co2.tavg-alh-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rld4co2.tavg-alh-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.rld4co2",
     "long_name": "Downwelling Longwave Radiation 4XCO2 Atmosphere",
     "frequency": "mon",
@@ -1995,7 +1995,7 @@
     "CCCma comment": "cpp   radforce,radprof_radforce_cmip6.dk"
   },
   "rld_tavg-alh-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rld.tavg-alh-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rld.tavg-alh-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.rld",
     "long_name": "Downwelling Longwave Radiation",
     "frequency": "mon",
@@ -2014,7 +2014,7 @@
     "CCCma comment": "cpp   rad_flux_profs, radprof_radforce_cmip6.dk"
   },
   "rldcs4co2_tavg-alh-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rldcs4co2.tavg-alh-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rldcs4co2.tavg-alh-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.rldcs4co2",
     "long_name": "Downwelling Clear-Sky Longwave Radiation 4XCO2 Atmosphere",
     "frequency": "mon",
@@ -2033,7 +2033,7 @@
     "CCCma comment": "cpp   radforce,radprof_radforce_cmip6.dk"
   },
   "rldcs_tavg-alh-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rldcs.tavg-alh-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rldcs.tavg-alh-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.rldcs",
     "long_name": "Downwelling Clear-Sky Longwave Radiation",
     "frequency": "mon",
@@ -2052,7 +2052,7 @@
     "CCCma comment": "cpp   rad_flux_profs, radprof_radforce_cmip6.dk"
   },
   "rlds_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rlds.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rlds.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.rlds",
     "long_name": "Surface Downwelling Longwave Radiation",
     "frequency": "mon",
@@ -2071,7 +2071,7 @@
     "CCCma comment": ""
   },
   "rldscs_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rldscs.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rldscs.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.rldscs",
     "long_name": "Surface Downwelling Clear-Sky Longwave Radiation",
     "frequency": "mon",
@@ -2090,7 +2090,7 @@
     "CCCma comment": "FDLC=FLGC+FDL-FLG in gsstats2.dk but FDLC from gs in gsstats3.dk"
   },
   "rls_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rls.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rls.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.rls",
     "long_name": "Net Longwave Surface Radiation",
     "frequency": "mon",
@@ -2109,7 +2109,7 @@
     "CCCma comment": ""
   },
   "rlu4co2_tavg-alh-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rlu4co2.tavg-alh-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rlu4co2.tavg-alh-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.rlu4co2",
     "long_name": "Upwelling Longwave Radiation 4XCO2 Atmosphere",
     "frequency": "mon",
@@ -2128,7 +2128,7 @@
     "CCCma comment": "cpp   radforce,radprof_radforce_cmip6.dk"
   },
   "rlu_tavg-alh-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rlu.tavg-alh-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rlu.tavg-alh-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.rlu",
     "long_name": "Upwelling Longwave Radiation",
     "frequency": "mon",
@@ -2147,7 +2147,7 @@
     "CCCma comment": "cpp   rad_flux_profs, radprof_radforce_cmip6.dk"
   },
   "rlucs4co2_tavg-alh-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rlucs4co2.tavg-alh-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rlucs4co2.tavg-alh-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.rlucs4co2",
     "long_name": "Upwelling Clear-Sky Longwave Radiation 4XCO2 Atmosphere",
     "frequency": "mon",
@@ -2166,7 +2166,7 @@
     "CCCma comment": "cpp   radforce,radprof_radforce_cmip6.dk"
   },
   "rlucs_tavg-alh-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rlucs.tavg-alh-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rlucs.tavg-alh-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.rlucs",
     "long_name": "Upwelling Clear-Sky Longwave Radiation",
     "frequency": "mon",
@@ -2185,7 +2185,7 @@
     "CCCma comment": "cpp   rad_flux_profs, radprof_radforce_cmip6.dk"
   },
   "rlus_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rlus.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rlus.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.rlus",
     "long_name": "Surface Upwelling Longwave Radiation",
     "frequency": "mon",
@@ -2204,7 +2204,7 @@
     "CCCma comment": "FDL-FLG"
   },
   "rluscs_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rluscs.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rluscs.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.rluscs",
     "long_name": "Surface Upwelling Clear-Sky Longwave Radiation",
     "frequency": "mon",
@@ -2223,7 +2223,7 @@
     "CCCma comment": "FDLC-FLGC"
   },
   "rlut4co2_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rlut4co2.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rlut4co2.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.rlut4co2",
     "long_name": "TOA Outgoing Longwave Radiation 4XCO2 Atmosphere",
     "frequency": "mon",
@@ -2242,7 +2242,7 @@
     "CCCma comment": "cpp   radforce,radprof_radforce_cmip6.dk"
   },
   "rlut_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rlut.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rlut.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.rlut",
     "long_name": "TOA Outgoing Longwave Radiation",
     "frequency": "mon",
@@ -2261,7 +2261,7 @@
     "CCCma comment": ""
   },
   "rlutcs4co2_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rlutcs4co2.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rlutcs4co2.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.rlutcs4co2",
     "long_name": "TOA Outgoing Clear-Sky Longwave Radiation 4XCO2 Atmosphere",
     "frequency": "mon",
@@ -2280,7 +2280,7 @@
     "CCCma comment": "cpp   radforce,radprof_radforce_cmip6.dk"
   },
   "rlutcs_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rlutcs.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rlutcs.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.rlutcs",
     "long_name": "TOA Outgoing Clear-Sky Longwave Radiation",
     "frequency": "mon",
@@ -2299,7 +2299,7 @@
     "CCCma comment": ""
   },
   "rsd4co2_tavg-alh-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsd4co2.tavg-alh-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rsd4co2.tavg-alh-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.rsd4co2",
     "long_name": "Downwelling Shortwave Radiation 4XCO2 Atmosphere",
     "frequency": "mon",
@@ -2318,7 +2318,7 @@
     "CCCma comment": "cpp   radforce,radprof_radforce_cmip6.dk"
   },
   "rsd_tavg-alh-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsd.tavg-alh-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rsd.tavg-alh-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.rsd",
     "long_name": "Downwelling Shortwave Radiation",
     "frequency": "mon",
@@ -2337,7 +2337,7 @@
     "CCCma comment": "cpp   rad_flux_profs, radprof_radforce_cmip6.dk"
   },
   "rsdcs4co2_tavg-alh-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsdcs4co2.tavg-alh-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rsdcs4co2.tavg-alh-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.rsdcs4co2",
     "long_name": "Downwelling Clear-Sky Shortwave Radiation 4XCO2 Atmosphere",
     "frequency": "mon",
@@ -2356,7 +2356,7 @@
     "CCCma comment": "cpp   radforce,radprof_radforce_cmip6.dk"
   },
   "rsdcs_tavg-alh-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsdcs.tavg-alh-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rsdcs.tavg-alh-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.rsdcs",
     "long_name": "Downwelling Clear-Sky Shortwave Radiation",
     "frequency": "mon",
@@ -2375,7 +2375,7 @@
     "CCCma comment": "cpp   rad_flux_profs, radprof_radforce_cmip6.dk"
   },
   "rsds_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsds.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rsds.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.rsds",
     "long_name": "Surface Downwelling Shortwave Radiation",
     "frequency": "mon",
@@ -2394,7 +2394,7 @@
     "CCCma comment": ""
   },
   "rsdscs_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsdscs.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rsdscs.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.rsdscs",
     "long_name": "Surface Downwelling Clear-Sky Shortwave Radiation",
     "frequency": "mon",
@@ -2413,7 +2413,7 @@
     "CCCma comment": ""
   },
   "rsdt_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsdt.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rsdt.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.rsdt",
     "long_name": "TOA Incident Shortwave Radiation",
     "frequency": "mon",
@@ -2432,7 +2432,7 @@
     "CCCma comment": ""
   },
   "rss_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rss.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rss.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.rss",
     "long_name": "Net Shortwave Surface Radiation",
     "frequency": "mon",
@@ -2451,7 +2451,7 @@
     "CCCma comment": ""
   },
   "rsu4co2_tavg-alh-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsu4co2.tavg-alh-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rsu4co2.tavg-alh-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.rsu4co2",
     "long_name": "Upwelling Shortwave Radiation 4XCO2 Atmosphere",
     "frequency": "mon",
@@ -2470,7 +2470,7 @@
     "CCCma comment": "cpp   radforce,radprof_radforce_cmip6.dk"
   },
   "rsu_tavg-alh-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsu.tavg-alh-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rsu.tavg-alh-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.rsu",
     "long_name": "Upwelling Shortwave Radiation",
     "frequency": "mon",
@@ -2489,7 +2489,7 @@
     "CCCma comment": "cpp   rad_flux_profs, radprof_radforce_cmip6.dk"
   },
   "rsucs4co2_tavg-alh-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsucs4co2.tavg-alh-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rsucs4co2.tavg-alh-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.rsucs4co2",
     "long_name": "Upwelling Clear-Sky Shortwave Radiation 4XCO2 Atmosphere",
     "frequency": "mon",
@@ -2508,7 +2508,7 @@
     "CCCma comment": "cpp   radforce,radprof_radforce_cmip6.dk"
   },
   "rsucs_tavg-alh-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsucs.tavg-alh-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rsucs.tavg-alh-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.rsucs",
     "long_name": "Upwelling Clear-Sky Shortwave Radiation",
     "frequency": "mon",
@@ -2527,7 +2527,7 @@
     "CCCma comment": "cpp   rad_flux_profs, radprof_radforce_cmip6.dk"
   },
   "rsus_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsus.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rsus.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.rsus",
     "long_name": "Surface Upwelling Shortwave Radiation",
     "frequency": "mon",
@@ -2546,7 +2546,7 @@
     "CCCma comment": "FSS-FSG"
   },
   "rsuscs_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsuscs.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rsuscs.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.rsuscs",
     "long_name": "Surface Upwelling Clear-Sky Shortwave Radiation",
     "frequency": "mon",
@@ -2565,7 +2565,7 @@
     "CCCma comment": "FSSC-FSGC"
   },
   "rsut4co2_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsut4co2.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rsut4co2.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.rsut4co2",
     "long_name": "TOA Outgoing Shortwave Radiation in 4XCO2 Atmosphere",
     "frequency": "mon",
@@ -2584,7 +2584,7 @@
     "CCCma comment": "cpp   radforce,radprof_radforce_cmip6.dk"
   },
   "rsut_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsut.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rsut.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.rsut",
     "long_name": "TOA Outgoing Shortwave Radiation",
     "frequency": "mon",
@@ -2603,7 +2603,7 @@
     "CCCma comment": ""
   },
   "rsutcs4co2_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsutcs4co2.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rsutcs4co2.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.rsutcs4co2",
     "long_name": "TOA Outgoing Clear-Sky Shortwave Radiation 4XCO2 Atmosphere",
     "frequency": "mon",
@@ -2622,7 +2622,7 @@
     "CCCma comment": "cpp   radforce,radprof_radforce_cmip6.dk"
   },
   "rsutcs_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rsutcs.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rsutcs.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.rsutcs",
     "long_name": "TOA Outgoing Clear-Sky Shortwave Radiation",
     "frequency": "mon",
@@ -2641,7 +2641,7 @@
     "CCCma comment": ""
   },
   "rtmt_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.rtmt.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.rtmt.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.rtmt",
     "long_name": "Net Downward Radiative Flux at Top of Model",
     "frequency": "mon",
@@ -2660,7 +2660,7 @@
     "CCCma comment": ""
   },
   "sci_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.sci.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.sci.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.sci",
     "long_name": "Fraction of Time Shallow Convection Occurs",
     "frequency": "mon",
@@ -2679,7 +2679,7 @@
     "CCCma comment": "%df xtraconv"
   },
   "scldncl_tavg-u-hxy-scl": {
-    "CMIP7 Compound Name": "atmos.scldncl.tavg-u-hxy-scl.mon.GLB",
+    "CMIP7 Compound Name": "atmos.scldncl.tavg-u-hxy-scl.mon.glb",
     "CMIP6 Compound Name": "Emon.scldncl",
     "long_name": "Cloud Droplet Number Concentration of Stratiform Cloud Tops",
     "frequency": "mon",
@@ -2698,7 +2698,7 @@
     "CCCma comment": "xtrals switch to true and cldmic2.sh diagnostics"
   },
   "sfcWind_tavg-h10m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.sfcWind.tavg-h10m-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.sfcWind.tavg-h10m-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.sfcWind",
     "long_name": "Near-Surface Wind Speed",
     "frequency": "mon",
@@ -2717,7 +2717,7 @@
     "CCCma comment": ""
   },
   "sfcWind_tmaxavg-h10m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.sfcWind.tmaxavg-h10m-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.sfcWind.tmaxavg-h10m-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.sfcWindmax",
     "long_name": "Daily Maximum Near-Surface Wind Speed",
     "frequency": "mon",
@@ -2736,7 +2736,7 @@
     "CCCma comment": ""
   },
   "smc_tavg-alh-hxy-u": {
-    "CMIP7 Compound Name": "atmos.smc.tavg-alh-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.smc.tavg-alh-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.smc",
     "long_name": "Shallow Convective Mass Flux",
     "frequency": "mon",
@@ -2755,7 +2755,7 @@
     "CCCma comment": "cpp   xtraconv"
   },
   "ta_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.ta.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.ta.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.ta",
     "long_name": "Air Temperature",
     "frequency": "mon",
@@ -2774,7 +2774,7 @@
     "CCCma comment": "radprof_radforce_cmip6.dk"
   },
   "ta_tavg-p19-hxy-air": {
-    "CMIP7 Compound Name": "atmos.ta.tavg-p19-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.ta.tavg-p19-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Amon.ta",
     "long_name": "Air Temperature",
     "frequency": "mon",
@@ -2793,9 +2793,9 @@
     "CCCma comment": ""
   },
   "ta_tavg-p39-hy-air": {
-    "CMIP7 Compound Name": "atmos.ta.tavg-p39-hy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.ta.tavg-p39-hy-air.mon.glb",
     "CMIP6 Compound Name": "AERmonZ.ta",
-    "long_name": "Air Temperature",
+    "long_name": "Zonal Mean Air Temperature",
     "frequency": "mon",
     "region": "glb",
     "standard_name": "air_temperature",
@@ -2812,7 +2812,7 @@
     "CCCma comment": ""
   },
   "tas_tavg-h2m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tas.tavg-h2m-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tas.tavg-h2m-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.tas",
     "long_name": "Near-Surface Air Temperature",
     "frequency": "mon",
@@ -2831,7 +2831,7 @@
     "CCCma comment": "ST+273.16"
   },
   "tas_tmaxavg-h2m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tas.tmaxavg-h2m-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tas.tmaxavg-h2m-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.tasmax",
     "long_name": "Daily Maximum Near-Surface Air Temperature",
     "frequency": "mon",
@@ -2850,7 +2850,7 @@
     "CCCma comment": "STMX+273.16"
   },
   "tas_tminavg-h2m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tas.tminavg-h2m-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tas.tminavg-h2m-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.tasmin",
     "long_name": "Daily Minimum Near-Surface Air Temperature",
     "frequency": "mon",
@@ -2869,7 +2869,7 @@
     "CCCma comment": "STMN+273.16"
   },
   "tauu_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tauu.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tauu.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.tauu",
     "long_name": "Surface Downward Eastward Wind Stress",
     "frequency": "mon",
@@ -2888,7 +2888,7 @@
     "CCCma comment": ""
   },
   "tauunoegw_tavg-p19-hxy-air": {
-    "CMIP7 Compound Name": "atmos.tauunoegw.tavg-p19-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tauunoegw.tavg-p19-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Emon.tauunoegw",
     "long_name": "Eastward Reynolds stress from non-orographic eastward gravity wave parameterization",
     "frequency": "mon",
@@ -2907,7 +2907,7 @@
     "CCCma comment": ""
   },
   "tauunowgw_tavg-p19-hxy-air": {
-    "CMIP7 Compound Name": "atmos.tauunowgw.tavg-p19-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tauunowgw.tavg-p19-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Emon.tauunowgw",
     "long_name": "Eastward Reynolds stress from non-orographic westward gravity wave parameterization",
     "frequency": "mon",
@@ -2926,7 +2926,7 @@
     "CCCma comment": ""
   },
   "tauuogw_tavg-p19-hxy-air": {
-    "CMIP7 Compound Name": "atmos.tauuogw.tavg-p19-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tauuogw.tavg-p19-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Emon.tauuogw",
     "long_name": "Eastward Reynolds stress from orographic gravity wave parameterization",
     "frequency": "mon",
@@ -2945,7 +2945,7 @@
     "CCCma comment": ""
   },
   "tauv_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tauv.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tauv.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.tauv",
     "long_name": "Surface Downward Northward Wind Stress",
     "frequency": "mon",
@@ -2964,7 +2964,7 @@
     "CCCma comment": ""
   },
   "tauvnogw_tavg-p19-hxy-air": {
-    "CMIP7 Compound Name": "atmos.tauvnogw.tavg-p19-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tauvnogw.tavg-p19-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Emon.tauvnogw",
     "long_name": "Northward Reynolds stress from non-orographic gravity wave parameterization",
     "frequency": "mon",
@@ -2983,7 +2983,7 @@
     "CCCma comment": ""
   },
   "tauvogw_tavg-p19-hxy-air": {
-    "CMIP7 Compound Name": "atmos.tauvogw.tavg-p19-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tauvogw.tavg-p19-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Emon.tauvogw",
     "long_name": "Northward Reynolds stress from orographic gravity wave parameterization",
     "frequency": "mon",
@@ -3002,7 +3002,7 @@
     "CCCma comment": ""
   },
   "tdps_tavg-h2m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tdps.tavg-h2m-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tdps.tavg-h2m-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.tdps",
     "long_name": "2m Dewpoint Temperature",
     "frequency": "mon",
@@ -3021,7 +3021,7 @@
     "CCCma comment": ""
   },
   "tnhus_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tnhus.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tnhus.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.tnhus",
     "long_name": "Tendency of Specific Humidity",
     "frequency": "mon",
@@ -3040,7 +3040,7 @@
     "CCCma comment": "rhs_cmip6.dk"
   },
   "tnhusa_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tnhusa.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tnhusa.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.tnhusa",
     "long_name": "Tendency of Specific Humidity Due to Advection",
     "frequency": "mon",
@@ -3059,7 +3059,7 @@
     "CCCma comment": "cpp   dynrhs, rhs_cmip6.dk"
   },
   "tnhusc_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tnhusc.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tnhusc.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.tnhusc",
     "long_name": "Tendency of Specific Humidity Due to Convection",
     "frequency": "mon",
@@ -3078,7 +3078,7 @@
     "CCCma comment": "cpp   qprhsc, rhs_cmip6.dk, add together"
   },
   "tnhusd_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tnhusd.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tnhusd.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.tnhusd",
     "long_name": "Tendency of Specific Humidity Due to Numerical Diffusion",
     "frequency": "mon",
@@ -3097,7 +3097,7 @@
     "CCCma comment": ""
   },
   "tnhusmp_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tnhusmp.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tnhusmp.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.tnhusmp",
     "long_name": "Tendency of Specific Humidity Due to Model Physics",
     "frequency": "mon",
@@ -3116,7 +3116,7 @@
     "CCCma comment": "cpp   qprhs, rhs_cmip6.dk"
   },
   "tnhuspbl_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tnhuspbl.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tnhuspbl.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.tnhuspbl",
     "long_name": "Tendency of Specific Humidity Due to Boundary Layer Mixing",
     "frequency": "mon",
@@ -3135,7 +3135,7 @@
     "CCCma comment": ""
   },
   "tnhusscp_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tnhusscp.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tnhusscp.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.tnhusscp",
     "long_name": "Tendency of Specific Humidity Due to Stratiform Clouds and Precipitation",
     "frequency": "mon",
@@ -3154,7 +3154,7 @@
     "CCCma comment": ""
   },
   "tnhusscpbl_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tnhusscpbl.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tnhusscpbl.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.tnhusscpbl",
     "long_name": "Tendency of Specific Humidity Due to Stratiform Cloud and Precipitation and Boundary Layer Mixing",
     "frequency": "mon",
@@ -3173,7 +3173,7 @@
     "CCCma comment": "cpp   qprhsc, rhs_cmip6.dk"
   },
   "tnt_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tnt.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tnt.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.tnt",
     "long_name": "Tendency of Air Temperature",
     "frequency": "mon",
@@ -3192,7 +3192,7 @@
     "CCCma comment": "rhs_cmip6.dk"
   },
   "tnta_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tnta.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tnta.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.tnta",
     "long_name": "Tendency of Air Temperature Due to Advection",
     "frequency": "mon",
@@ -3211,7 +3211,7 @@
     "CCCma comment": "cpp   dynrhs, rhs_cmip6.dk"
   },
   "tntc_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tntc.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tntc.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.tntc",
     "long_name": "Tendency of Air Temperature Due to Convection",
     "frequency": "mon",
@@ -3230,7 +3230,7 @@
     "CCCma comment": "cpp   tprhsc, rhs_cmip6.dk, add together"
   },
   "tntc_tavg-p39-hy-air": {
-    "CMIP7 Compound Name": "atmos.tntc.tavg-p39-hy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tntc.tavg-p39-hy-air.mon.glb",
     "CMIP6 Compound Name": "EmonZ.tntc",
     "long_name": "Tendency of Air Temperature Due to Convection",
     "frequency": "mon",
@@ -3249,7 +3249,7 @@
     "CCCma comment": "cpp   tprhsc, rhs_cmip6.dk, add together"
   },
   "tntd_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tntd.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tntd.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.tntd",
     "long_name": "Tendency of Air Temperature Due to Numerical Diffusion",
     "frequency": "mon",
@@ -3268,7 +3268,7 @@
     "CCCma comment": ""
   },
   "tntmp_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tntmp.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tntmp.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.tntmp",
     "long_name": "Tendency of Air Temperature Due to Model Physics",
     "frequency": "mon",
@@ -3287,9 +3287,9 @@
     "CCCma comment": "cpp   tprhs, rhs_cmip6.dk"
   },
   "tntmp_tavg-p39-hy-air": {
-    "CMIP7 Compound Name": "atmos.tntmp.tavg-p39-hy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tntmp.tavg-p39-hy-air.mon.glb",
     "CMIP6 Compound Name": "EmonZ.tntmp",
-    "long_name": "Tendency of Air Temperature Due to Model Physics",
+    "long_name": "Zonal Mean Tendency of Air Temperature Due to Model Physics",
     "frequency": "mon",
     "region": "glb",
     "standard_name": "tendency_of_air_temperature_due_to_model_physics",
@@ -3306,7 +3306,7 @@
     "CCCma comment": "cpp   tprhsc, rhs_cmip6.dk, add together"
   },
   "tntnogw_tavg-p39-hy-air": {
-    "CMIP7 Compound Name": "atmos.tntnogw.tavg-p39-hy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tntnogw.tavg-p39-hy-air.mon.glb",
     "CMIP6 Compound Name": "EmonZ.tntnogw",
     "long_name": "Temperature Tendency Due to Non-Orographic Gravity Wave Dissipation",
     "frequency": "mon",
@@ -3325,7 +3325,7 @@
     "CCCma comment": ""
   },
   "tntogw_tavg-p39-hy-air": {
-    "CMIP7 Compound Name": "atmos.tntogw.tavg-p39-hy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tntogw.tavg-p39-hy-air.mon.glb",
     "CMIP6 Compound Name": "EmonZ.tntogw",
     "long_name": "Temperature Tendency Due to Orographic Gravity Wave Dissipation",
     "frequency": "mon",
@@ -3344,7 +3344,7 @@
     "CCCma comment": ""
   },
   "tntpbl_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tntpbl.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tntpbl.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.tntpbl",
     "long_name": "Tendency of Air Temperature Due to Boundary Layer Mixing",
     "frequency": "mon",
@@ -3363,7 +3363,7 @@
     "CCCma comment": ""
   },
   "tntr_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tntr.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tntr.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.tntr",
     "long_name": "Tendency of Air Temperature Due to Radiative Heating",
     "frequency": "mon",
@@ -3382,7 +3382,7 @@
     "CCCma comment": ""
   },
   "tntrl_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tntrl.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tntrl.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.tntrl",
     "long_name": "Tendency of Air Temperature Due to Longwave Radiative Heating",
     "frequency": "mon",
@@ -3401,9 +3401,9 @@
     "CCCma comment": ""
   },
   "tntrl_tavg-p39-hy-air": {
-    "CMIP7 Compound Name": "atmos.tntrl.tavg-p39-hy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tntrl.tavg-p39-hy-air.mon.glb",
     "CMIP6 Compound Name": "EmonZ.tntrl",
-    "long_name": "Tendency of Air Temperature Due to Longwave Radiative Heating",
+    "long_name": "Zonal Mean Tendency of Air Temperature Due to Longwave Radiative Heating",
     "frequency": "mon",
     "region": "glb",
     "standard_name": "tendency_of_air_temperature_due_to_longwave_heating",
@@ -3420,7 +3420,7 @@
     "CCCma comment": ""
   },
   "tntrlcs_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tntrlcs.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tntrlcs.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.tntrlcs",
     "long_name": "Tendency of Air Temperature Due to Clear Sky Longwave Radiative Heating",
     "frequency": "mon",
@@ -3439,7 +3439,7 @@
     "CCCma comment": ""
   },
   "tntrlcs_tavg-p39-hy-air": {
-    "CMIP7 Compound Name": "atmos.tntrlcs.tavg-p39-hy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tntrlcs.tavg-p39-hy-air.mon.glb",
     "CMIP6 Compound Name": "EmonZ.tntrlcs",
     "long_name": "Tendency of Air Temperature Due to Clear Sky Longwave Radiative Heating",
     "frequency": "mon",
@@ -3458,7 +3458,7 @@
     "CCCma comment": ""
   },
   "tntrs_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tntrs.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tntrs.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.tntrs",
     "long_name": "Tendency of Air Temperature Due to Shortwave Radiative Heating",
     "frequency": "mon",
@@ -3477,9 +3477,9 @@
     "CCCma comment": ""
   },
   "tntrs_tavg-p39-hy-air": {
-    "CMIP7 Compound Name": "atmos.tntrs.tavg-p39-hy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tntrs.tavg-p39-hy-air.mon.glb",
     "CMIP6 Compound Name": "EmonZ.tntrs",
-    "long_name": "Tendency of Air Temperature Due to Shortwave Radiative Heating",
+    "long_name": "Zonal Mean Tendency of Air Temperature Due to Shortwave Radiative Heating",
     "frequency": "mon",
     "region": "glb",
     "standard_name": "tendency_of_air_temperature_due_to_shortwave_heating",
@@ -3496,7 +3496,7 @@
     "CCCma comment": ""
   },
   "tntrscs_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tntrscs.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tntrscs.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.tntrscs",
     "long_name": "Tendency of Air Temperature Due to Clear Sky Shortwave Radiative Heating",
     "frequency": "mon",
@@ -3515,7 +3515,7 @@
     "CCCma comment": ""
   },
   "tntrscs_tavg-p39-hy-air": {
-    "CMIP7 Compound Name": "atmos.tntrscs.tavg-p39-hy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tntrscs.tavg-p39-hy-air.mon.glb",
     "CMIP6 Compound Name": "EmonZ.tntrscs",
     "long_name": "Tendency of Air Temperature Due to Clear Sky Shortwave Radiative Heating",
     "frequency": "mon",
@@ -3534,7 +3534,7 @@
     "CCCma comment": ""
   },
   "tntscp_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tntscp.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tntscp.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.tntscp",
     "long_name": "Tendency of Air Temperature Due to Stratiform Clouds and Precipitation",
     "frequency": "mon",
@@ -3553,7 +3553,7 @@
     "CCCma comment": ""
   },
   "tntscp_tavg-p39-hy-air": {
-    "CMIP7 Compound Name": "atmos.tntscp.tavg-p39-hy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tntscp.tavg-p39-hy-air.mon.glb",
     "CMIP6 Compound Name": "EmonZ.tntscp",
     "long_name": "Tendency of Air Temperature Due to Stratiform Clouds and Precipitation",
     "frequency": "mon",
@@ -3572,7 +3572,7 @@
     "CCCma comment": ""
   },
   "tntscpbl_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.tntscpbl.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.tntscpbl.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.tntscpbl",
     "long_name": "Tendency of Air Temperature Due to Stratiform Cloud and Precipitation and Boundary Layer Mixing",
     "frequency": "mon",
@@ -3591,7 +3591,7 @@
     "CCCma comment": "cpp   tprhsc, rhs_cmip6.dk"
   },
   "ts_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.ts.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.ts.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.ts",
     "long_name": "Surface Temperature",
     "frequency": "mon",
@@ -3610,7 +3610,7 @@
     "CCCma comment": "GT+273.16"
   },
   "ua_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.ua.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.ua.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.ua",
     "long_name": "Eastward Wind",
     "frequency": "mon",
@@ -3629,7 +3629,7 @@
     "CCCma comment": ""
   },
   "ua_tavg-p19-hxy-air": {
-    "CMIP7 Compound Name": "atmos.ua.tavg-p19-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.ua.tavg-p19-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Amon.ua",
     "long_name": "Eastward Wind",
     "frequency": "mon",
@@ -3648,7 +3648,7 @@
     "CCCma comment": ""
   },
   "ua_tavg-p39-hy-air": {
-    "CMIP7 Compound Name": "atmos.ua.tavg-p39-hy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.ua.tavg-p39-hy-air.mon.glb",
     "CMIP6 Compound Name": "AERmonZ.ua",
     "long_name": "Eastward Wind",
     "frequency": "mon",
@@ -3667,7 +3667,7 @@
     "CCCma comment": ""
   },
   "uas_tavg-h10m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.uas.tavg-h10m-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.uas.tavg-h10m-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.uas",
     "long_name": "Eastward Near-Surface Wind",
     "frequency": "mon",
@@ -3686,7 +3686,7 @@
     "CCCma comment": ""
   },
   "utendepfd_tavg-p39-hy-air": {
-    "CMIP7 Compound Name": "atmos.utendepfd.tavg-p39-hy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.utendepfd.tavg-p39-hy-air.mon.glb",
     "CMIP6 Compound Name": "EmonZ.utendepfd",
     "long_name": "Tendency of Eastward Wind Due to Eliassen-Palm Flux Divergence",
     "frequency": "mon",
@@ -3705,9 +3705,9 @@
     "CCCma comment": ""
   },
   "utendnogw_tavg-p19-hxy-air": {
-    "CMIP7 Compound Name": "atmos.utendnogw.tavg-p19-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.utendnogw.tavg-p19-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Emon.utendnogw",
-    "long_name": "Eastward Acceleration Due to Non-Orographic Gravity Wave Drag",
+    "long_name": "Tendency of eastward wind due to non-orographic gravity waves",
     "frequency": "mon",
     "region": "glb",
     "standard_name": "tendency_of_eastward_wind_due_to_nonorographic_gravity_wave_drag",
@@ -3724,7 +3724,7 @@
     "CCCma comment": ""
   },
   "utendnogw_tavg-p39-hy-air": {
-    "CMIP7 Compound Name": "atmos.utendnogw.tavg-p39-hy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.utendnogw.tavg-p39-hy-air.mon.glb",
     "CMIP6 Compound Name": "EmonZ.utendnogw",
     "long_name": "Eastward Acceleration Due to Non-Orographic Gravity Wave Drag",
     "frequency": "mon",
@@ -3743,9 +3743,9 @@
     "CCCma comment": ""
   },
   "utendogw_tavg-p19-hxy-air": {
-    "CMIP7 Compound Name": "atmos.utendogw.tavg-p19-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.utendogw.tavg-p19-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Emon.utendogw",
-    "long_name": "Eastward Acceleration Due to Orographic Gravity Wave Drag",
+    "long_name": "Tendency of eastward wind due to orographic gravity waves",
     "frequency": "mon",
     "region": "glb",
     "standard_name": "tendency_of_eastward_wind_due_to_orographic_gravity_wave_drag",
@@ -3762,7 +3762,7 @@
     "CCCma comment": ""
   },
   "utendogw_tavg-p39-hy-air": {
-    "CMIP7 Compound Name": "atmos.utendogw.tavg-p39-hy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.utendogw.tavg-p39-hy-air.mon.glb",
     "CMIP6 Compound Name": "EmonZ.utendogw",
     "long_name": "Eastward Acceleration Due to Orographic Gravity Wave Drag",
     "frequency": "mon",
@@ -3781,7 +3781,7 @@
     "CCCma comment": ""
   },
   "va_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.va.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.va.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.va",
     "long_name": "Northward Wind",
     "frequency": "mon",
@@ -3800,7 +3800,7 @@
     "CCCma comment": ""
   },
   "va_tavg-p19-hxy-air": {
-    "CMIP7 Compound Name": "atmos.va.tavg-p19-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.va.tavg-p19-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Amon.va",
     "long_name": "Northward Wind",
     "frequency": "mon",
@@ -3819,7 +3819,7 @@
     "CCCma comment": ""
   },
   "va_tavg-p39-hy-air": {
-    "CMIP7 Compound Name": "atmos.va.tavg-p39-hy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.va.tavg-p39-hy-air.mon.glb",
     "CMIP6 Compound Name": "AERmonZ.va",
     "long_name": "Northward Wind",
     "frequency": "mon",
@@ -3838,7 +3838,7 @@
     "CCCma comment": ""
   },
   "vas_tavg-h10m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.vas.tavg-h10m-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.vas.tavg-h10m-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Amon.vas",
     "long_name": "Northward Near-Surface Wind",
     "frequency": "mon",
@@ -3857,7 +3857,7 @@
     "CCCma comment": ""
   },
   "vtem_tavg-p39-hy-air": {
-    "CMIP7 Compound Name": "atmos.vtem.tavg-p39-hy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.vtem.tavg-p39-hy-air.mon.glb",
     "CMIP6 Compound Name": "EmonZ.vtem",
     "long_name": "Transformed Eulerian Mean Northward Wind",
     "frequency": "mon",
@@ -3876,9 +3876,9 @@
     "CCCma comment": ""
   },
   "vtendnogw_tavg-p19-hxy-air": {
-    "CMIP7 Compound Name": "atmos.vtendnogw.tavg-p19-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.vtendnogw.tavg-p19-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Emon.vtendnogw",
-    "long_name": "Northward Acceleration Due to Non-Orographic Gravity Wave Drag",
+    "long_name": "Tendency of northward wind due to non-orographic gravity waves",
     "frequency": "mon",
     "region": "glb",
     "standard_name": "tendency_of_northward_wind_due_to_nonorographic_gravity_wave_drag",
@@ -3895,9 +3895,9 @@
     "CCCma comment": ""
   },
   "vtendogw_tavg-p19-hxy-air": {
-    "CMIP7 Compound Name": "atmos.vtendogw.tavg-p19-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.vtendogw.tavg-p19-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Emon.vtendogw",
-    "long_name": "Northward Acceleration Due to Orographic Gravity Wave Drag",
+    "long_name": "Tendency of northward wind due to orographic gravity waves",
     "frequency": "mon",
     "region": "glb",
     "standard_name": "tendency_of_northward_wind_due_to_orographic_gravity_wave_drag",
@@ -3914,7 +3914,7 @@
     "CCCma comment": ""
   },
   "wap_tavg-p19-hxy-air": {
-    "CMIP7 Compound Name": "atmos.wap.tavg-p19-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.wap.tavg-p19-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Amon.wap",
     "long_name": "Omega (=dp/dt)",
     "frequency": "mon",
@@ -3933,7 +3933,7 @@
     "CCCma comment": ""
   },
   "wsg_tmax-h100m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.wsg.tmax-h100m-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.wsg.tmax-h100m-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.wsgmax100m",
     "long_name": "Maximum Wind Speed of Gust at 100m",
     "frequency": "mon",
@@ -3952,7 +3952,7 @@
     "CCCma comment": ""
   },
   "wsg_tmax-h10m-hxy-u": {
-    "CMIP7 Compound Name": "atmos.wsg.tmax-h10m-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.wsg.tmax-h10m-hxy-u.mon.glb",
     "CMIP6 Compound Name": "Emon.wsgmax10m",
     "long_name": "Maximum Wind Speed of Gust at 10m",
     "frequency": "mon",
@@ -3971,7 +3971,7 @@
     "CCCma comment": ""
   },
   "wtem_tavg-p39-hy-air": {
-    "CMIP7 Compound Name": "atmos.wtem.tavg-p39-hy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.wtem.tavg-p39-hy-air.mon.glb",
     "CMIP6 Compound Name": "EmonZ.wtem",
     "long_name": "Transformed Eulerian Mean Upward Wind",
     "frequency": "mon",
@@ -3990,7 +3990,7 @@
     "CCCma comment": ""
   },
   "zg_tavg-al-hxy-u": {
-    "CMIP7 Compound Name": "atmos.zg.tavg-al-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.zg.tavg-al-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.zg",
     "long_name": "Geopotential Height",
     "frequency": "mon",
@@ -4009,7 +4009,7 @@
     "CCCma comment": ""
   },
   "zg_tavg-p19-hxy-air": {
-    "CMIP7 Compound Name": "atmos.zg.tavg-p19-hxy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.zg.tavg-p19-hxy-air.mon.glb",
     "CMIP6 Compound Name": "Amon.zg",
     "long_name": "Geopotential Height",
     "frequency": "mon",
@@ -4028,7 +4028,7 @@
     "CCCma comment": ""
   },
   "zg_tavg-p39-hy-air": {
-    "CMIP7 Compound Name": "atmos.zg.tavg-p39-hy-air.mon.GLB",
+    "CMIP7 Compound Name": "atmos.zg.tavg-p39-hy-air.mon.glb",
     "CMIP6 Compound Name": "AERmonZ.zg",
     "long_name": "Geopotential Height",
     "frequency": "mon",
@@ -4047,7 +4047,7 @@
     "CCCma comment": "PHI/9.80616"
   },
   "ztp_tavg-u-hxy-u": {
-    "CMIP7 Compound Name": "atmos.ztp.tavg-u-hxy-u.mon.GLB",
+    "CMIP7 Compound Name": "atmos.ztp.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "AERmon.ztp",
     "long_name": "Tropopause Altitude Above Geoid",
     "frequency": "mon",

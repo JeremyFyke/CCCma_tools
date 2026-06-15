@@ -1,6 +1,6 @@
 {
   "orog_tavg-u-hxy-is": {
-    "CMIP7 Compound Name": "land.orog.tavg-u-hxy-is.mon.ATA",
+    "CMIP7 Compound Name": "land.orog.tavg-u-hxy-is.mon.ata",
     "CMIP6 Compound Name": "ImonAnt.orog",
     "long_name": "Surface Altitude",
     "frequency": "mon",

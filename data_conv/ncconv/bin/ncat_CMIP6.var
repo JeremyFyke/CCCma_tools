@@ -176,13 +176,13 @@ for ctab in $ctablist; do
 
         #check the continuity 
         if [[ -n $date3 ]]; then
-          if [[ $date3 -gt $date1 ]]; then
+          if [[ $((10#$date3)) -gt $((10#$date1)) ]]; then
             echo ">>> ERROR: chunk ${date1}-${date3} is overlapped at: "
             echo "$dir_project/$ctab/$var/gn/$vers "
             ls -l ${fnamtype}*.nc
             rm -f $dir_project/.concatenating_${runid}_${ctab}_${var}
             exit
-          elif [[ $date3 -lt $date1 ]]; then
+          elif [[ $((10#$date3)) -lt $((10#$date1)) ]]; then
             year3=$(echo $date3|cut -c1-4)
             #while [[ $year3 -lt $year1 ]]; do
             #  echo "Patching ... $runid $year3 $ctab $var"
@@ -198,11 +198,12 @@ for ctab in $ctablist; do
           fi
         fi
         # date3 is next file should have
+        # we need to pad date3 with leading zeros to match date1
         if [[ ${mdh2} == *01010000 || $start_month -ne 01 ]]; then
-          date3=$((year2+0))${mdh1} 
+          date3=$(printf "%04d" $((10#$year2 + 0 )))${mdh1} 
           #todo: this shifts stop_year to next year
         else 
-          date3=$((year2+1))${mdh1}
+          date3=$(printf "%04d" $((10#$year2 + 1 )))${mdh1} 
         fi
       done
 
@@ -210,17 +211,17 @@ for ctab in $ctablist; do
 
       yrbeg=$(ls -1 ${fnamtype}*.nc|head -1|cut -d_ -f7|cut -d\- -f1|cut -c1-4)
       if [[ $yrbeg -le $start_year ]]; then
-        ### in case of a run extended, a new range of start_time:stpo_time has been specified in the cmip6_experiment.txt
+        ### in case of a run extended, a new range of start_time:stop_time has been specified in the cmip6_experiment.txt
         ### user asked to concatenate the new chunk of data only
         yrbeg=$start_year
       fi
       yrend=$(ls -1 ${fnamtype}*.nc|tail -1|cut -d_ -f7|cut -d\- -f2|cut -c1-4)
       if [[ ${mdh2} == *01010000 ]]; then
-        yrend=$((yrend-1)) 
+        yrend=$((10#$yrend-1)) 
       fi
-      yrtot=$((yrend-yrbeg+1)) 
+      yrtot=$((10#$yrend-10#$yrbeg+1)) 
 
-      if [[ $yrbeg -gt $start_year || $yrend -ne $stop_year ]]; then
+      if (( 10#$yrbeg < 10#$start_year || 10#$yrend > 10#$stop_year )); then
         echo " ******** Some file is missing from $start_year to $stop_year:"
         ls -l ${fnamtype}*.nc
         rm -f $dir_project/.concatenating_${runid}_${ctab}_${var}
@@ -294,18 +295,18 @@ for ctab in $ctablist; do
 
       #concatenate files
       yr1=$yrbeg
-      while [[ $yr1 -le $yrend ]]; do
+      while (( 10#$yr1 < 10#$yrend )); do
         fnamlist=""
         if [[ $maxfold == "yes" ]]; then
-          remyear=$((yr1%maxyear))
-          yr2=$((yr1+maxyear-remyear))
+          remyear=$((10#$yr1%10#$maxyear))
+          yr2=$((10#$yr1+10#$maxyear-10#$remyear))
         else
-          yr2=$((yr1+maxyear-1))
+          yr2=$((10#$yr1+10#$maxyear-1))
         fi
-        if [[ ${yr2} -ge $yrend ]]; then yr2=$yrend; fi
+        if (( 10#$yr2 >= 10#$yrend )); then yr2=$yrend; fi
 
         #time stamps of the chunk
-        yr3=$((yr2+1))   #to ensure it has 4 digits. Don't touch!
+        yr3=$(printf "%04d" $((10#$yr2+1)))   #to ensure it has 4 digits. Don't touch!
         if [[ ${mdh2} == *01010000 || $start_month -ne 01 ]]; then
           date3=${yr1}${mdh1} 
           date4=${yr3}${mdh2}
@@ -318,7 +319,7 @@ for ctab in $ctablist; do
         for fnam in $(ls ${fnamtype}*.nc); do
           date1=$(basename $fnam .nc|cut -d_ -f7|cut -d\- -f1)
           date2=$(basename $fnam .nc|cut -d_ -f7|cut -d\- -f2)
-          if [[ $date1 -ge $date3 && $date2 -le $date4 ]]; then
+          if (( 10#$date1 >= 10#$date3 && 10#$date2 <= 10#$date4 )); then
             fnamlist="$fnamlist $fnam"
           fi
         done
@@ -341,13 +342,13 @@ for ctab in $ctablist; do
             fi
 
             if [[ -n $date3 ]]; then
-              if [[ $date3 -gt $date1 ]]; then
+              if (( 10#$date3 > 10#$date1 )); then
                 echo ">>> ERROR: chunk ${date1}-${date3} is overlapped at: "
                 echo "$dir_project/$ctab/$var/gn/$vers \n"
                 ls -l ${fnamtype}*.nc
                 rm -f $dir_project/.concatenating_${runid}_${ctab}_${var}
                 exit
-              elif [[ $date3 -lt $date1 ]]; then
+              elif (( 10#$date3 < 10#$date1 )); then
                 echo ">>> ERROR: chunk ${date3} is missing at: "
                 echo "$dir_project/$ctab/$var/gn/$vers \n"
                 ls -l ${fnamtype}*.nc
@@ -356,10 +357,11 @@ for ctab in $ctablist; do
               fi
             fi
 
+            # we need to pad date3 with leading zeros to match date1
             if [[ ${mdh2} == *01010000 || $start_month -ne 01 ]]; then
-              date3=$((year2+0))${mdh1} 
+              date3=$(printf "%04d" $((10#$year2 + 0 )))${mdh1} 
             else 
-            date3=$((year2+1))${mdh1}
+              date3=$(printf "%04d" $((10#$year2 + 1 )))${mdh1}
             fi
           done
  
@@ -383,7 +385,7 @@ for ctab in $ctablist; do
           fi
         fi
 
-        yr1=$((yr2+1))
+        yr1=$(printf "%04d" $((10#$yr2 + 1 )))
       done
     ##fi
     #remove the flag

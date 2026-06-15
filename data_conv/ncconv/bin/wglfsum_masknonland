@@ -1,0 +1,77 @@
+#!/bin/sh
+set -e
+# add two files, compute sum of N soil layers, mask where first layer PORG <= 0
+
+# test this by commeting lines 23, 26, 30 i.e. the access lines and uncommenting the "ln -sf" lines below
+# and calling it as follows e.g.
+# ./wglfsum_masknonland some_canem6_prefix boo1 boo2 mrso
+
+
+if [ $# -ne 4 ] ; then
+  echo "Usage: $0 <prefix> <infile1> <infile2> <outfile>"
+  exit 1
+fi
+
+pfx=$1
+inp1=$2
+inp2=$3
+out=$4
+
+# Access inputs
+release inp1
+access inp1 ${pfx}_${inp1}
+#ln -sf /fs/site7/eccc/crd/cccma/users/rsc001/canesm_runs/sc-can6-cm7-t4/data/2659/sc_sc-can6-cm7-t4_265901_265912_gp_wgf.001 inp1
+
+release inp2
+access inp2 ${pfx}_${inp2}
+#ln -sf /fs/site7/eccc/crd/cccma/users/rsc001/canesm_runs/sc-can6-cm7-t4/data/2659/sc_sc-can6-cm7-t4_265901_265912_gp_wgl.001 inp2
+
+# access data desp file
+release desc
+pfxgp=`echo ${pfx} | sed -e "s/_dd/_gp/"`
+access desc ${pfxgp}_data_description
+#ln -sf /fs/site7/eccc/crd/cccma/users/rsc001/canesm_runs/sc-can6-cm7-t4/data/2659/sc_sc-can6-cm7-t4_265901_265912_gp_data_description.001 desc
+
+# Add fields
+add inp1 inp2 inp12
+
+
+# Figure out how many soil layers there using DZG (mirroring your soil logic)
+
+no_of_layers=`ggstat desc | grep DZG | wc -l`
+N=$no_of_layers
+
+if [ $no_of_layers -gt 10 ]; then
+   use_no_of_layers=$no_of_layers
+else
+   use_no_of_layers=" $no_of_layers"
+fi
+echo "Number of soil layers = $no_of_layers"
+
+# all the two added files over all soil layers
+
+echo "          $N" | ccc bins inp12 inp12bin
+echo "          $N" | ccc xlin inp12bin inp12bin_summed_over_layers
+
+
+# Now mask over non land
+
+# Select all layers of PORG
+echo "C*SELECT.  STEP         0 999999999    1         1   $use_no_of_layers NAME PORG" | ccc select desc porg
+# Select first layer of PORG as the mask
+echo "C*SELLEV      1    1" | ccc sellev porg porg1
+
+# Masking should be the last step
+# Mask: only keep where first layer PORG > 0, set to missing (1.E38) elsewhere
+echo "C*FMSKPLT         -1 NEXT   GT      0.00    1     1.E38    1    1" | ccc fmskplt inp12bin_summed_over_layers ${pfx}_${out} porg1
+
+
+#ggstat inp1
+#ggstat inp2
+#ggstat inp12
+#ggstat inp12bin
+#ggstat inp12bin_summed_over_layers
+#ggstat ${pfx}_${out}
+
+release inp1 inp2 inp12 inp12bin inp12bin_summed_over_layers
+release desc porg porg1 .ccc_cards

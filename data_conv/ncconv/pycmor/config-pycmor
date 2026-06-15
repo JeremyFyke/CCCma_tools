@@ -66,6 +66,8 @@ case $(hostname) in                 # determine hall number
     hpcr4-* | *ppp4* | cs4be* ) HALLN=4 ;;
     hpcr5-* | *ppp5* | cs5be* ) HALLN=5 ;;
     hpcr6-* | *ppp6* | cs6be* ) HALLN=6 ;;
+    hpcr7-* | *ppp7* | cs7be* ) HALLN=7 ;;
+    hpcr8-* | *ppp8* | cs8be* ) HALLN=8 ;;
     * ) 
         echo "pycmor must be ran on an eccc ppp machine"
         exit 1 ;;
@@ -121,7 +123,7 @@ EOF
 echo "You should now:"
 echo "  cd $WRK_DIR"
 echo "  source path_export.sh"
-echo "  source activate py2_cmor_v1"
+echo "  source activate py3_cmor_v1"
 echo "and then edit callcp.sh as needed and execute."
 echo "For for further info, see the full documentation:"
 echo "  https://goc-dx.science.gc.ca/~scrd104/documentation/pycmor/"
