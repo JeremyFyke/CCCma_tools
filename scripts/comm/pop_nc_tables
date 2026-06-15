@@ -39,7 +39,7 @@ set -e
 # Function to bail intelligently
 bail_prefix="$(basename $0) ERROR:"
 function bail(){
-	echo "${bail_prefix}: $*"
+	echo "${bail_prefix}: $*"  >&2
 	exit 1
 }
 
@@ -99,7 +99,8 @@ function is_restart_arch()(
           echo "  nc_table: table found, Extracting..." >&2
         else
           rc=0 # && echo  "$exptab is named like a archive, but can't find it" >&2 
-          echo "  nc_table: table not found in the archive" >&2
+          echo "  nc_table: table not found in the archive." >&2
+          echo "            Do you have the right parent_archive_class & parent_archive_user?" >&2
         fi
     else
         rc=0 # && echo "$exptab is named not like a archive"  >&2 
@@ -262,10 +263,26 @@ if [ $first_pass -eq 1 ]; then
         [[ -z "$exptab" ]] && continue
 
         # have the il/elif in the order from the quickest to the longest to not do the longest test if other succeeded
-        if [ -f $exptab ]; then # is a file, copy the template file to to dst
+        if [[ -f "$exptab" && "$exptab" == *.txt ]]; then # is a txt file, copy the template file to to dst
             cp $exptab $ncconv_exptab && exists_any=1
-        elif [ -d $exptab ]; then # is a directory, copy all CONTENTS of src dir to dst
+        elif [[ -d $exptab ]]; then # is a directory, copy all CONTENTS of src dir to dst
             cp -r $exptab/* $EXPTAB_DIR && exists_any=1
+        elif [[ "$exptab" == *runlog_* ]]; then # is a runlog json file, fetch the data and built the exptab
+            # get the last file
+            (last_file=$(ls -t ${exptab}_*.json 2>/dev/null | head -n 1) 
+            # print the header 
+            echo "| Run ID   | Activity ID | Source ID   | Experiment ID  | sub Experiment ID | Variant Label | Variant Info "\
+                 "| Parent Run ID   | Branch Time in Parent "\
+                 "| Branch Time in Child | NC start:stop year "\
+                 "| user   | hall | Vars to exclude | Comment |" > $ncconv_exptab
+            # jq quiry that will get the metadata from the json file
+            # WARNING: it need to the made for the run log system (e.i. .imsi/runlogging/)
+            jq -r '.run_tracker.metadata as $m | [
+                   $m.runid, $m.project.activity_id, $m.project.source_id, $m.project.experiment_id, "-", $m.project.variant_id, "-",
+                   $m.runinfo.parent_runid, ($m.runinfo.parent_branch_time | split("_")[0] + ":01:01:00"), 
+                   ($m.model_run_sequence.start_date + ":01:01:00"), ($m.model_run_sequence.start_date + ":" + $m.model_run_sequence.stop_date),
+                   $m.user, "-", "-", "-"] | "| " + join(" | ") + " |" ' "$last_file" >> "$ncconv_exptab" ) >/dev/null 2>&1 && \
+            exists_any=1
         elif [ $( is_url_link $exptab ) -eq 1 ]; then # get the experiment.txt with wget when is_url
             wget -O $ncconv_exptab $exptab >/dev/null 2>&1 &&  exists_any=1
         elif [ $( is_git_repo $exptab ) -eq 1 ]; then # clone the repo when it is_git
