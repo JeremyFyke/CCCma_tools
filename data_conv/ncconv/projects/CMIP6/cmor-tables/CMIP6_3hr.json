@@ -103,7 +103,25 @@
             "valid_max": "", 
             "ok_min_mean_abs": "", 
             "ok_max_mean_abs": ""
-        }, 
+        },
+        "mrros": {
+            "frequency": "3hr",
+            "modeling_realm": "land",
+            "standard_name": "surface_runoff_flux",
+            "units": "kg m-2 s-1",
+            "cell_methods": "area: mean where land time: mean",
+            "cell_measures": "area: areacella",
+            "long_name": "Surface Runoff",
+            "comment": "The total surface run off leaving the land portion of the grid cell (excluding drainage through the base of the soil model).",
+            "dimensions": "longitude latitude time",
+            "out_name": "mrros",
+            "type": "real",
+            "positive": "",
+            "valid_min": "",
+            "valid_max": "",
+            "ok_min_mean_abs": "",
+            "ok_max_mean_abs": ""
+        },	
         "mrsos": {
             "frequency": "3hrPt", 
             "modeling_realm": "land", 

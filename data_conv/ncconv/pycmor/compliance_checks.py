@@ -22,7 +22,6 @@ import sys
 import table_utils as tu
 from subprocess import PIPE
 
-
 class CMORtableError(Exception):
     """
         Error class that will be raised when inconsistencies are found between 
@@ -49,11 +48,12 @@ def verify_CMORtab(tab_dat, CMOR_table, project, cmortab_dir='cmip6-cmor-tables/
     """
     
     # get true table values
-    true_CMOR_tab        = tu.get_vartab(cmortab_dir,CMOR_table,project,filename_template='{project}_{table}')
+    cmortable_filename = f'{project}_{CMOR_table}.json'
+    true_CMOR_tab        = tu.get_vartab(cmortab_dir, cmortable_filename)
     true_CMOR_tab_dat    = true_CMOR_tab['variable_entry']
 
     # loop through tab_dat and compare values against true_CMOR_tab_dat
-    for var,row in tab_dat.iteritems():
+    for var,row in tab_dat.items():
         assert var == row['CMOR Name']
 
         # get "true" variable data
@@ -64,7 +64,7 @@ def verify_CMORtab(tab_dat, CMOR_table, project, cmortab_dir='cmip6-cmor-tables/
 
         # if desired check that all fields match
         if full_check:
-            for key,true_CMOR_val in true_CMOR_tab_var.iteritems():
+            for key,true_CMOR_val in true_CMOR_tab_var.items():
                 try:
                     if not row[key] == true_CMOR_val:
                         err_txt = "{}: CCCma attribute {} does not match the value in the {} {} table!".format(var,key,project,CMOR_table)

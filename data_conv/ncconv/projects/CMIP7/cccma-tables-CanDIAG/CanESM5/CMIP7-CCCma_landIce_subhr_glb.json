@@ -1,0 +1,21 @@
+{
+  "sbl_tpt-u-hs-u": {
+    "CMIP7 Compound Name": "landIce.sbl.tpt-u-hs-u.subhr.glb",
+    "CMIP6 Compound Name": "CFsubhr.sbl",
+    "long_name": "Surface Snow and Ice Sublimation Flux",
+    "frequency": "subhr",
+    "region": "glb",
+    "standard_name": "tendency_of_atmosphere_mass_content_of_water_vapor_due_to_sublimation_of_surface_snow_and_ice",
+    "units": "kg m-2 s-1",
+    "dimensions": "site time1",
+    "cell_measures": "",
+    "CCCma TS var name": "QFN QFVF",
+    "CCCma diag file": "site",
+    "CCCma optional deck": "addtwo",
+    "CCCma units": "",
+    "CCCma hist file": "site",
+    "CCCma hist var names": "QFN QFVF",
+    "CCCma hist var frequency": "",
+    "CCCma comment": ""
+  }
+}

@@ -1,7 +1,8 @@
 #!/bin/bash
 set -e
 function usage(){
-    echo "$(basename $0): [ -a EXTRA_JSON_FILES_TO_ADD ] [ -l LICENSE_PATT ] ncconv_dir=NCCONV_DIR dest_dir=DEST_DIR"
+    echo "$(basename $0): [ -a EXTRA_JSON_FILES_TO_ADD ] [ -l LICENSE_PATT ] [ -p DIAG_PIPELINE ]"
+    echo "                  ncconv_dir=NCCONV_DIR dest_dir=DEST_DIR"
     echo "                  runid=RUNID conv_project=CONV_PROJECT source_id=SOURCE_ID exp_id=EXPERIMENT_ID"
     echo "                  activity_id=ACTIVITY_ID [subexp_id=SUBEXPERIMENT_ID]"
     echo ""
@@ -15,6 +16,7 @@ function usage(){
     echo "      -l LICENSE_PATT:            (optional) override the user license requirements with the specified REGEX pattern."
     echo "                                          This pattern will be compared against the user specified license at"
     echo "                                          conversion time, by CMOR."
+    echo "      -p DIAG_PIPELINE:           (optional) Specify the diagnostics pipeline pycmor will interface with: CanDIAG|CanPROC"
     echo ""
     echo "  Arguments:"
     echo "      ncconv_dir:     directory containing the netcdf conversion repo"
@@ -37,10 +39,11 @@ function parse_args(){
     override_license_reqs=0     # by default the license reqs specified by the conversion project should be respected
 
     # Parse flags
-    while getopts a:l:h flag; do
+    while getopts a:l:p:h flag; do
         case $flag in
             a) path2extra_json_files="$OPTARG"; add_extra_json_files=1 ;;
             l) license_patt="$OPTARG"; override_license_reqs=1 ;;
+            p) diag_pipeline="$OPTARG"; add_diag_pipeline=1 ;;
             h) usage; exit 0 ;;
         esac
     done
@@ -62,9 +65,11 @@ function parse_args(){
                          exp_id) exp_id=$val ;;
                     activity_id) activity_id=$val ;;
                       subexp_id) subexp_id=$val ;;
-                              *) >&2 echo "Invalid command line arg --> $arg <--"; exit 1 ;;
+               parent_source_id) parent_source_id=$val ;;
+                   parent_runid) parent_runid=$val ;;
+                              *) >&2 echo "Invalid command line1 arg --> $arg <--"; exit 1 ;;
                 esac ;;
-              *) >&2 echo "Invalid command line arg --> $arg <--"; exit 1 ;;
+              *) >&2 echo "Invalid command line2 arg --> $arg <--"; exit 1 ;;
         esac
     done
 
@@ -99,6 +104,9 @@ function get_tables(){
     mkdir -p ${dest_dir}/projects/${conv_project}
 
     cp -r ${src_dir}/* ${dest_dir}/projects/${conv_project}
+    conv_cmor_table_dir=${dest_dir}/projects/${conv_project}/cmor-tables
+    conv_main_cv_file=$conv_cmor_table_dir/${conv_project}_CV.json
+    conv_source_id_file=${dest_dir}/projects/${conv_project}/${conv_project}_source_id.json
 }
 
 function add_to_tables(){
@@ -113,9 +121,11 @@ function add_to_tables(){
     #
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     file_prefix="cccma_" # currently we assume this static prefix.. but this could be mod'd in the future
-    conv_cmor_table_dir=${dest_dir}/projects/${conv_project}/cmor-tables
-    conv_variable_table_dir=${dest_dir}/projects/${conv_project}/cccma-tables
-    conv_main_cv_file=$conv_cmor_table_dir/${conv_project}_CV.json
+    if [[ "$add_diag_pipeline" == "1" ]]; then
+        conv_variable_table_dir=${dest_dir}/projects/${conv_project}/cccma-tables-${diag_pipeline}
+    else
+        conv_variable_table_dir=${dest_dir}/projects/${conv_project}/cccma-tables
+    fi 
 
     if [[ ! -d "${path2extra_json_files}" ]]; then
         >&2 echo "$path2extra_json_files doesnt exist!"
@@ -133,10 +143,13 @@ function add_to_tables(){
     # define true source id, as some runs will have the runid stored in the source id
     #   This "true" source id defines the variable tables to use and is used throughout the CV files
     vartab_source_id=${source_id%-${runid}}
+    parent_vartab_source_id=${parent_source_id%-${parent_runid}}
 
     # add new variables
-    if [[ -e $extra_var_file ]]; then
-        alter_cmor_tabs add2vartabs $extra_var_file $vartab_source_id -c $conv_variable_table_dir -C $conv_cmor_table_dir
+    if [[ "$add_cccma_vars" == "1" ]]; then
+        if [[ -e $extra_var_file ]]; then
+            alter_cmor_tabs add2vartabs $extra_var_file $vartab_source_id -c $conv_variable_table_dir -C $conv_cmor_table_dir
+        fi
     fi
 
     # add new activity ids
@@ -147,6 +160,7 @@ function add_to_tables(){
     # add new source ids
     if [[ -e $extra_source_id_file ]]; then
         alter_cmor_tabs add2cv --src $extra_source_id_file --CV $conv_main_cv_file
+        alter_cmor_tabs add2sif --src $extra_source_id_file --SIF $conv_source_id_file
     fi
 
     # add new experiment ids
@@ -155,7 +169,7 @@ function add_to_tables(){
     fi
 
     # add new subexperiment ids
-    if [[ -e $extra_subexp_id_file ]]; then
+    if [[ -e $extra_subexp_id_file && $conv_main_cv_file != *"CMIP7"* ]]; then #exclude these in CMIP7
         alter_cmor_tabs add2cv --subexp $extra_subexp_id_file --CV $conv_main_cv_file
     fi
 
@@ -170,6 +184,9 @@ function add_to_tables(){
     if [[ "$vartab_source_id" != "$source_id" ]]; then
         check_CVs -q --src $vartab_source_id --CV $conv_main_cv_file && alter_cmor_tabs cpCVent -s $source_id $vartab_source_id --CV $conv_main_cv_file
     fi
+    if [[ "$parent_vartab_source_id" != "$parent_source_id" ]]; then
+        check_CVs -q --src $parent_vartab_source_id --CV $conv_main_cv_file && alter_cmor_tabs cpCVent -s $parent_source_id $parent_vartab_source_id --CV $conv_main_cv_file
+    fi
     return 0
 }
 
@@ -183,7 +200,9 @@ function check_tables(){
 
     check_CVs -q --src $source_id --CV $conv_main_cv_file       || source_id_present=0
     check_CVs -q --exp $exp_id --CV $conv_main_cv_file          || experiment_id_present=0
-    check_CVs -q --subexp $subexp_id --CV $conv_main_cv_file    || subexperiment_id_present=0
+    if [[ $conv_main_cv_file != *"CMIP7"*  ]]; then  # we don't need subexperiment_id in cmip7
+        check_CVs -q --subexp $subexp_id --CV $conv_main_cv_file    || subexperiment_id_present=0
+    fi
     check_CVs -q --act $activity_id --CV $conv_main_cv_file     || activity_id_present=0
     if (( source_id_present != 1 )) || (( activity_id_present != 1 )) ||
        (( experiment_id_present != 1 )) || (( subexperiment_id_present != 1 )); then

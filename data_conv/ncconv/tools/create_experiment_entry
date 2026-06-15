@@ -6,7 +6,10 @@ set -e
 # Function def
 #~~~~~~~~~~~~~~
 function usage(){
-    echo "$(basename $0): runid=RUNID run_start=RUN_START run_stop=RUN_STOP variant_label=VARIANT_LABEL"
+    echo "$(basename $0): runid=RUNID run_start_year=RUN_START_YEAR run_start_month=RUN_START_MONTH "
+    echo "                  run_start_day=RUN_START_DAY run_start_hour=RUN_START_HOUR "
+    echo "                  run_stop_year=RUN_STOP_YEAR run_stop_month=RUN_STOP_MONTH run_stop_day=RUN_STOP_DAY "
+    echo "                  run_stop_hour=RUN_STOP_HOUR variant_label=VARIANT_LABEL"
     echo "                  parent_runid=PARENT_RUNID parent_branch_time=PARENT_BRANCH_TIME"
     echo "                  source_id=SOURCE_ID experiment_id=EXPERIMENT_ID activity_id=ACTIVITY_ID"
     echo "                  [subexperiment_id=SUBEXPERIMENT_ID] [compute_system=COMPUTE_SYSTEM]"
@@ -35,8 +38,12 @@ function parse_args(){
                 val=$(echo $arg | awk -F\= '{printf "%s",$2}')
                 case $var in
                                  runid) runid="$val" ;;
-                             run_start) run_start="$val" ;;
-                              run_stop) run_stop="$val" ;;
+                        run_start_year) run_start_year="$val" ;;
+                       run_start_month) run_start_month="$val" ;;
+                         run_start_day) run_start_day="$val" ;;
+                         run_stop_year) run_stop_year="$val" ;;
+                        run_stop_month) run_stop_month="$val" ;;
+                          run_stop_day) run_stop_day="$val" ;;
                          variant_label) variant_label="$val" ;;
                           parent_runid) parent_runid="$val" ;;
                     parent_branch_time) parent_branch_time="$val" ;;
@@ -52,7 +59,7 @@ function parse_args(){
     done
 
     # check for required vars
-    required_vars="runid run_start run_stop variant_label parent_runid parent_branch_time source_id experiment_id"
+    required_vars="runid run_start_year run_start_month run_start_day run_stop_year run_stop_month run_stop_day variant_label parent_runid parent_branch_time source_id experiment_id"
     required_vars="${required_vars} activity_id"
     for varname in $required_vars; do
         [[ -z ${!varname} ]] && { err_echo "$(basename $0): $varname must be given at the command line!"; usage ; exit 1; }
@@ -89,14 +96,23 @@ function days_in_month(){
 function create_experiment_entry(){
 
     # process start/stop dates
-    run_start_array=( ${run_start//:/ } )
-    [[ -z ${run_start_array[1]} ]] && run_start_array[1]=01 # assume jan start
-    [[ -z ${run_start_array[2]} ]] && run_start_array[2]=01 # assume first day of the month
-    [[ -z ${run_start_array[3]} ]] && run_start_array[3]=00 # assume start at midnight
-    run_stop_array=( ${run_stop//:/ } )
-    [[ -z ${run_stop_array[1]} ]] && run_stop_array[1]=12 # assume dec stop
-    [[ -z ${run_stop_array[2]} ]] && run_stop_array[2]=$(days_in_month ${run_stop_array[1]})
-    [[ -z ${run_stop_array[3]} ]] && run_stop_array[3]=23 # assume the final hour is from 23-24
+    # if hour is unset, set defaults
+    [[ -z $run_start_hour ]] && run_start_hour=00 # assume start at midnight
+    [[ -z $run_stop_hour ]] && run_stop_hour=23 # assume the final hour is from 23-24
+
+    # add zero padding to all time vars
+    run_start_year=$(printf "%04d\n" $run_start_year) 
+    run_start_month=$(printf "%02d\n" $run_start_month)
+    run_start_day=$(printf "%02d\n" $run_start_day)
+    run_start_hour=$(printf "%02d\n" $run_start_hour)
+    run_stop_year=$(printf "%04d\n" $run_stop_year)
+    run_stop_month=$(printf "%02d\n" $run_stop_month)
+    run_stop_day=$(printf "%02d\n" $run_stop_day)
+    run_stop_hour=$(printf "%02d\n" $run_stop_hour)
+
+    # build start/stop arrays
+    run_start_array=( "$run_start_year" "$run_start_month" "$run_start_day" "$run_start_hour" )
+    run_stop_array=( "$run_stop_year" "$run_stop_month" "$run_stop_day" "$run_stop_hour" )
    
     # get formatted branch time in parent
     BTIP_year=$(echo ${parent_branch_time%_*} | sed 's/^0*//') # strip leading zeros

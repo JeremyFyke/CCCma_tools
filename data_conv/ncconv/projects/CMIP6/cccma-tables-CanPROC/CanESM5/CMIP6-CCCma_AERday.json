@@ -1,0 +1,46 @@
+{
+  "cod": {
+    "CCCma TS var name": "cod",
+    "CCCma diag file": "day"
+  },
+  "maxpblz": {
+    "CCCma TS var name": "maxpblz",
+    "CCCma diag file": "day"
+  },
+  "minpblz": {
+    "CCCma TS var name": "minpblz",
+    "CCCma diag file": "day"
+  },
+  "od550aer": {
+    "CCCma TS var name": "od550aer",
+    "CCCma diag file": "day"
+  },
+  "sfo3max": {
+    "CCCma TS var name": "sfo3max",
+    "CCCma diag file": "day"
+  },
+  "toz": {
+    "CCCma TS var name": "toz",
+    "CCCma diag file": "day"
+  },
+  "ua10": {
+    "CCCma TS var name": "ua10",
+    "CCCma diag file": "day"
+  },
+  "zg10": {
+    "CCCma TS var name": "zg10",
+    "CCCma diag file": "day"
+  },
+  "zg100": {
+    "CCCma TS var name": "zg100",
+    "CCCma diag file": "day"
+  },
+  "zg1000": {
+    "CCCma TS var name": "zg1000",
+    "CCCma diag file": "day"
+  },
+  "zg500": {
+    "CCCma TS var name": "zg500",
+    "CCCma diag file": "day"
+  }
+}

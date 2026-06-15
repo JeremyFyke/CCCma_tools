@@ -1,0 +1,21 @@
+{
+  "aoanh_tavg-al-hxy-u": {
+    "CMIP7 Compound Name": "aerosol.aoanh.tavg-al-hxy-u.mon.nh",
+    "CMIP6 Compound Name": "AERmon.aoanh",
+    "long_name": "Northern Hemisphere Tracer Lifetime",
+    "frequency": "mon",
+    "region": "nh",
+    "standard_name": "tracer_lifetime",
+    "units": "yr",
+    "dimensions": "longitude latitude alevel time",
+    "cell_measures": "area: areacella",
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma optional deck": "",
+    "CCCma units": "",
+    "CCCma hist file": "",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma comment": ""
+  }
+}

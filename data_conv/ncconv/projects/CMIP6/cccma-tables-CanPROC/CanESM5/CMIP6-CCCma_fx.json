@@ -1,0 +1,34 @@
+{
+  "areacella": {
+    "CCCma TS var name": "areacella",
+    "CCCma diag file": "fx"
+  },
+  "areacellr": {
+    "CCCma TS var name": "areacellr",
+    "CCCma diag file": "fx"
+  },
+  "mrsofc": {
+    "CCCma TS var name": "mrsofc",
+    "CCCma diag file": "fx"
+  },
+  "orog": {
+    "CCCma TS var name": "orog",
+    "CCCma diag file": "fx"
+  },
+  "rootd": {
+    "CCCma TS var name": "rootd",
+    "CCCma diag file": "fx"
+  },
+  "sftgif": {
+    "CCCma TS var name": "sftgif",
+    "CCCma diag file": "fx"
+  },
+  "sftlf": {
+    "CCCma TS var name": "sftlf",
+    "CCCma diag file": "fx"
+  },
+  "zfull": {
+    "CCCma TS var name": "zfull",
+    "CCCma diag file": "fx"
+  }
+}

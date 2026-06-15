@@ -1,0 +1,21 @@
+{
+  "orog_tavg-u-hxy-is": {
+    "CMIP7 Compound Name": "land.orog.tavg-u-hxy-is.mon.ata",
+    "CMIP6 Compound Name": "ImonAnt.orog",
+    "long_name": "Surface Altitude",
+    "frequency": "mon",
+    "region": "ata",
+    "standard_name": "surface_altitude",
+    "units": "m",
+    "dimensions": "longitude latitude time",
+    "cell_measures": "area: areacellg",
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma optional deck": "",
+    "CCCma units": "",
+    "CCCma hist file": "",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma comment": ""
+  }
+}

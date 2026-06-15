@@ -1,0 +1,110 @@
+{
+  "acabf": {
+    "CCCma TS var name": "acabf",
+    "CCCma diag file": "mon"
+  },
+  "hfls": {
+    "CCCma TS var name": "hfls",
+    "CCCma diag file": "mon"
+  },
+  "hfss": {
+    "CCCma TS var name": "hfss",
+    "CCCma diag file": "mon"
+  },
+  "icem": {
+    "CCCma TS var name": "icem",
+    "CCCma diag file": "mon"
+  },
+  "libmassbffl": {
+    "CCCma TS var name": "libmassbffl",
+    "CCCma diag file": "mon"
+  },
+  "libmassbfgr": {
+    "CCCma TS var name": "libmassbfgr",
+    "CCCma diag file": "mon"
+  },
+  "licalvf": {
+    "CCCma TS var name": "licalvf",
+    "CCCma diag file": "mon"
+  },
+  "lifmassbf": {
+    "CCCma TS var name": "lifmassbf",
+    "CCCma diag file": "mon"
+  },
+  "litempbotfl": {
+    "CCCma TS var name": "litempbotfl",
+    "CCCma diag file": "mon"
+  },
+  "litempbotgr": {
+    "CCCma TS var name": "litempbotgr",
+    "CCCma diag file": "mon"
+  },
+  "litemptop": {
+    "CCCma TS var name": "litemptop",
+    "CCCma diag file": "mon"
+  },
+  "mrroLi": {
+    "CCCma TS var name": "mrroLi",
+    "CCCma diag file": "mon"
+  },
+  "orog": {
+    "CCCma TS var name": "orog",
+    "CCCma diag file": "mon"
+  },
+  "prra": {
+    "CCCma TS var name": "prra",
+    "CCCma diag file": "mon"
+  },
+  "prsn": {
+    "CCCma TS var name": "prsn",
+    "CCCma diag file": "mon"
+  },
+  "rlds": {
+    "CCCma TS var name": "rlds",
+    "CCCma diag file": "mon"
+  },
+  "rlus": {
+    "CCCma TS var name": "rlus",
+    "CCCma diag file": "mon"
+  },
+  "rsds": {
+    "CCCma TS var name": "rsds",
+    "CCCma diag file": "mon"
+  },
+  "rsus": {
+    "CCCma TS var name": "rsus",
+    "CCCma diag file": "mon"
+  },
+  "sbl": {
+    "CCCma TS var name": "sbl",
+    "CCCma diag file": "mon"
+  },
+  "snc": {
+    "CCCma TS var name": "snc",
+    "CCCma diag file": "mon"
+  },
+  "snicefreez": {
+    "CCCma TS var name": "snicefreez",
+    "CCCma diag file": "mon"
+  },
+  "snicem": {
+    "CCCma TS var name": "snicem",
+    "CCCma diag file": "mon"
+  },
+  "snm": {
+    "CCCma TS var name": "snm",
+    "CCCma diag file": "mon"
+  },
+  "tas": {
+    "CCCma TS var name": "tas",
+    "CCCma diag file": "mon"
+  },
+  "ts": {
+    "CCCma TS var name": "ts",
+    "CCCma diag file": "mon"
+  },
+  "tsn": {
+    "CCCma TS var name": "tsn",
+    "CCCma diag file": "mon"
+  }
+}

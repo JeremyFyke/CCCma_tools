@@ -1,0 +1,62 @@
+{
+  "epfy": {
+    "CCCma TS var name": "epfy",
+    "CCCma diag file": "day"
+  },
+  "epfz": {
+    "CCCma TS var name": "epfz",
+    "CCCma diag file": "day"
+  },
+  "hus": {
+    "CCCma TS var name": "hus",
+    "CCCma diag file": "day"
+  },
+  "psitem": {
+    "CCCma TS var name": "psitem",
+    "CCCma diag file": "day"
+  },
+  "ta": {
+    "CCCma TS var name": "ta",
+    "CCCma diag file": "day"
+  },
+  "ua": {
+    "CCCma TS var name": "ua",
+    "CCCma diag file": "day"
+  },
+  "utendepfd": {
+    "CCCma TS var name": "utendepfd",
+    "CCCma diag file": "day"
+  },
+  "utendnogw": {
+    "CCCma TS var name": "utendnogw",
+    "CCCma diag file": "day"
+  },
+  "utendogw": {
+    "CCCma TS var name": "utendogw",
+    "CCCma diag file": "day"
+  },
+  "utendvtem": {
+    "CCCma TS var name": "utendvtem",
+    "CCCma diag file": "day"
+  },
+  "utendwtem": {
+    "CCCma TS var name": "utendwtem",
+    "CCCma diag file": "day"
+  },
+  "va": {
+    "CCCma TS var name": "va",
+    "CCCma diag file": "day"
+  },
+  "vtem": {
+    "CCCma TS var name": "vtem",
+    "CCCma diag file": "day"
+  },
+  "wtem": {
+    "CCCma TS var name": "wtem",
+    "CCCma diag file": "day"
+  },
+  "zg": {
+    "CCCma TS var name": "zg",
+    "CCCma diag file": "day"
+  }
+}
