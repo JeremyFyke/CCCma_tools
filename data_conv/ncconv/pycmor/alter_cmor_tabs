@@ -181,6 +181,12 @@ def add_CV_entries(field_type, source_file, cv_file="cmip6-cmor-tables/Tables/CM
     except Exception:
         raise Exception("Failed to parse {}! Does it have correct json syntax?".format(source_file))
 
+    # cmip6 has sub_experiment_id while cmip7 does not
+    # so if not found, create it and add 'none' to allow cccma machinery to proceed
+    if not 'sub_experiment_id' in CV_dict['CV']:
+        CV_dict['CV']['sub_experiment_id'] = {}
+        CV_dict['CV']['sub_experiment_id']['none'] = 'none'
+
     # loop over all the entries and add them to the CV
     for entry in user_entries:
         # add entry to CV and write new file
@@ -370,14 +376,14 @@ def process_args(args):
         # determine the field type
         if args.source_id:
             arg_dict['field_type']  = "source_id"
- 
+
         # set source file
         arg_dict['source_file'] = args.jsonfile
- 
+
         # set source_id file if given
         if args.sij_file:
             arg_dict['sij_file'] = args.sij_file
- 
+
     elif args.target == "add2vartabs":
         arg_dict['varfile']     = args.varfile
         arg_dict['source_id']   = args.source_id
@@ -449,8 +455,8 @@ if __name__ == "__main__":
                                 default="projects/CMIP6/cmor-tables/CMIP6_CV.json",
                                 help=("File containing the controlled vocabulary. ")+
                                      ("defaults to projects/CMIP6/cmor-tables/CMIP6_CV.json"))
-    
-    # Add to source id file subcommand
+
+     # Add to source id file subcommand
     add2sif_parser = subparsers.add_parser('add2sif',help="Add entries to the source_id file")
     add2sif_parser.set_defaults(target="add2sif")
 
@@ -466,7 +472,7 @@ if __name__ == "__main__":
                                 default="projects/CMIP6/CMIP6_source_id.json",
                                 help=("File containing the official source ids. ")+
                                      ("defaults to projects/CMIP6/CMIP6_source_id.json"))
-    
+
     #--------------------------
     # Copy CV entry subcommand
     cpCVent_parser = subparsers.add_parser('cpCVent',help="Copy existing CV entry with new key")
@@ -569,4 +575,5 @@ if __name__ == "__main__":
         propagate_activity_id(**processed_args)
     elif args.target == "set_license_req":
         set_license_req(**processed_args)
+
 
