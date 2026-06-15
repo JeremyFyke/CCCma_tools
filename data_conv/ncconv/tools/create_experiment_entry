@@ -115,17 +115,30 @@ function create_experiment_entry(){
     run_stop_array=( "$run_stop_year" "$run_stop_month" "$run_stop_day" "$run_stop_hour" )
    
     # get formatted branch time in parent
-    BTIP_year=$(echo ${parent_branch_time%_*} | sed 's/^0*//') # strip leading zeros
-    BTIP_mnth=$(echo ${parent_branch_time#*_m}| sed 's/^0*//')
-    if (( BTIP_mnth == 12 )); then 
-        tmp_yr=$((BTIP_year+1))
-        tmp_yr=$(printf '%04d' "$tmp_yr") # pad to four digits
-        branch_time_in_parent=${tmp_yr}:01:01:00
+    if ! [[ ${parent_branch_time} =~ "_m" ]] ; then #new restart datetime/name of the form YYYYMMDD
+       BTIP_date=$(echo ${parent_branch_time%_*}
+       BTIP_date=$(printf '%08d' "${BTIP_date}") # pad to 8-digits of the form YYYYMMDD
+       tmp_date=$(date -d "${BTIP_date} + 1 day" +%Y%m%d)
+       # check for leap year
+       tmp_mmdd="${tmp_date:4:4}"
+       if [[ "${tmp_mmdd}" == "0229" ]] ; then
+          tmp_date="${tmp_date:0:4}""0301"
+       fi
+       branch_time_in_parent=$(date -d "${tmp_date}" +%Y:%m:%d)":00"
     else
-        tmp_yr=$(printf '%04d' "$BTIP_yr") # pad to four digits
-        tmp_mnth=$((BTIP_mnth+1))
-        tmp_mnth=$(printf '%02d' "$tmp_mnth") # pad to two digits
-        branch_time_in_parent=${tmp_yr}:${tmp_mnth}:01:00
+       # older parent_branch_time of the form YYYY_mMM
+       BTIP_year=$(echo ${parent_branch_time%_*} | sed 's/^0*//') # strip leading zeros
+       BTIP_mnth=$(echo ${parent_branch_time#*_m}| sed 's/^0*//')
+       if (( BTIP_mnth == 12 )); then
+           tmp_yr=$((BTIP_year+1))
+           tmp_yr=$(printf '%04d' "$tmp_yr") # pad to four digits
+           branch_time_in_parent=${tmp_yr}:01:01:00
+       else
+           tmp_yr=$(printf '%04d' "$BTIP_year") # pad to four digits
+           tmp_mnth=$((BTIP_mnth+1))
+           tmp_mnth=$(printf '%02d' "$tmp_mnth") # pad to two digits
+           branch_time_in_parent=${tmp_yr}:${tmp_mnth}:01:00
+       fi
     fi
 
     # get formatted branch time in child
