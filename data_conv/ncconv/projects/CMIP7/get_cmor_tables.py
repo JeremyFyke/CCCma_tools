@@ -92,6 +92,14 @@ if __name__ == '__main__':
         print(f'CMOR tables repo dir already exists: {tmp_dir}')
         if not os.path.exists(os.path.join(tmp_dir, '.git')):
             raise Exception(f'{tmp_dir} already exists but is not a git repo')
+        response = input(f'Update the repo in {tmp_dir}? (y for yes, anything else for no) ')
+        if response.lower() == 'y':
+            cwd = os.getcwd()
+            os.chdir(tmp_dir)
+            os.system(f'git fetch')
+            os.system(f'git pull')
+            os.system(f'git checkout main')
+            os.chdir(cwd)
     else:
         os.system(f'git clone {repo} {tmp_dir}')
 
