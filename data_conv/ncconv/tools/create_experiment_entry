@@ -116,7 +116,7 @@ function create_experiment_entry(){
    
     # get formatted branch time in parent
     if ! [[ ${parent_branch_time} =~ "_m" ]] ; then #new restart datetime/name of the form YYYYMMDD
-       BTIP_date=$(echo ${parent_branch_time%_*}
+       BTIP_date=$(echo ${parent_branch_time%_*})
        BTIP_date=$(printf '%08d' "${BTIP_date}") # pad to 8-digits of the form YYYYMMDD
        tmp_date=$(date -d "${BTIP_date} + 1 day" +%Y%m%d)
        # check for leap year
