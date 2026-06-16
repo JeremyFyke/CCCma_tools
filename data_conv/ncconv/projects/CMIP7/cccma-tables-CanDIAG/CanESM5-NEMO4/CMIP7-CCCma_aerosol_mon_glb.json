@@ -1951,8 +1951,8 @@
     "CCCma diag file": null,
     "CCCma optional deck": "",
     "CCCma units": "",
-    "CCCma hist file": "gs",
-    "CCCma hist var names": "ODST",
+    "CCCma hist file": "",
+    "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": ""
   },
