@@ -1423,7 +1423,14 @@ def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_templat
         user_tab['DISCLAIMER'] = Disclaimer
 
     # replace with pertinent experiment info
-    source_id_f = os.path.join(CV_dir,"{project}_source_id.json".format(project=project))
+    if project in ['CMIP7']:
+        # For CMIP7, this file with info about the model is not an officially provided CVs file.
+        source_id_f = f'{project}-CCCma_source_id.json'
+    else:
+        # In CMIP6 (or similar projects) CMIP6_source_id.json is an officially provided CVs file
+        # with info about models.
+        source_id_f = f'{project}_source_id.json'
+    source_id_f = os.path.join(CV_dir, source_id_f)
 
     user_tab, setexp_err = set_exp_info(user_tab, runid, realm, model_hash=model_hash, 
                                         expdict=expdict, source_id_f=source_id_f, production=production,
@@ -1663,6 +1670,7 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
     # model grid information
     #   -- get source id info from pertinent CV file
     source_id = runid_dat['Source ID']
+
     with open(source_id_f,'r') as f:
         source_id_dct    = json.load(f)
 
@@ -1680,8 +1688,14 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
     #   -- extract component information
     source_comp_info = source_id_dct['source_id'][source_id]['model_component'][realm]
 
-    # -- extract grid info (this regex searches for text between parentheses)
-    grid = re.search('(?<=\\().*(?=\\))',source_comp_info['description']).group(0)
+    if project in ['CMIP7']:
+        # 'grid' is an optional attribute in CMIP7.
+        # Note that the realm determined source_comp_info (above) is either 'atmos' or 'ocean',
+        # as set in deduce_conversion_realm().
+        grid = source_comp_info['grid']
+    else:
+        # -- extract grid info (this regex searches for text between parentheses)
+        grid = re.search('(?<=\\().*(?=\\))',source_comp_info['description']).group(0)
 
     # -- set grid and nominal resolution
     updated_user_tab['grid']                = grid
@@ -1707,8 +1721,6 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
             # If parent_experiment_id is absent, CMOR will automatically remove other parent-related attributes.
             # So it's sufficient here to just remove parent_experiment_id.
             del updated_user_tab['parent_experiment_id']
-
-
 
     return updated_user_tab, err_log
 
