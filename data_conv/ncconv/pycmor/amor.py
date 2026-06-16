@@ -2238,7 +2238,8 @@ def agcm_to_cmor(
         cmor_logfile    = None,
 
         d_return        = None,
-        model_level_stagger = None
+        model_level_stagger = None,
+        deflate         = 1
     ):
     '''Load ccc file (a data file in CCCma binary format) and save its data 
     as a CMOR-ized netcdf file.
@@ -3551,6 +3552,13 @@ def agcm_to_cmor(
         }
         
         d_cmor_zfactor['ps'] = cmor.zfactor(**d)
+
+
+    if deflate > 0:
+        # CMIP guidelines recommend deflate not higher than 2
+        deflate_level = min(deflate, 2)
+        cmor.set_deflate(varid, shuffle=True, deflate=True, deflate_level=deflate_level)
+        # Docs: https://cmor.llnl.gov/mydoc_cmor3_api/#cmor_set_deflate
 
     # write out the data
     if frequency in [ 'fx', ]:

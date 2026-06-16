@@ -965,6 +965,7 @@ def convert_table(
                'cmor_logfile'  : cmor_logfile,
                'production'    : production,
                'cmortables_dir' : cmortables_dir,
+               'deflate'        : deflate
             }
         
             # Special handling of GEM vertical model levels
