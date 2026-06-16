@@ -92,6 +92,9 @@ if __name__ == '__main__':
         print(f'CMOR tables repo dir already exists: {tmp_dir}')
         if not os.path.exists(os.path.join(tmp_dir, '.git')):
             raise Exception(f'{tmp_dir} already exists but is not a git repo')
+        # If the repo already exists, it may not be in sync with the latest on the remote.
+        # Prompt user to check if they want to update the local clone.
+        # (Equivalently, the user could delete the local clone and re-run this script to re-clone it.)
         response = input(f'Update the repo in {tmp_dir}? (y for yes, anything else for no) ')
         if response.lower() == 'y':
             cwd = os.getcwd()

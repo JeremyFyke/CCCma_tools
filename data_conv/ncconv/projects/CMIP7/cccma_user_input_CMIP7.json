@@ -1,6 +1,8 @@
 {
 
            "_controlled_vocabulary_file": "CMIP7_CV.json",
+           "_controlled_vocabulary_file": "../CMIP7_CV_testing.json",
+
            "_AXIS_ENTRY_FILE":         "CMIP7_coordinate.json",
            "_FORMULA_VAR_FILE":        "CMIP7_formula_terms.json",
            "_cmip7_option": 1,

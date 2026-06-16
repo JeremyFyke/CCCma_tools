@@ -844,7 +844,8 @@ def convert_table(
             finally:
                 vardata.close()
                 nemo_grid.close()
-                nemo_cfg.close()
+                if nemo_cfg_file:
+                    nemo_cfg.close()
 
         elif conv_realm == 'atmos' and diagnostics == 'CanPROC':
 
@@ -2435,14 +2436,21 @@ def run_optional_deck(optdeck, tsvars_L, diagfiles, pfx, conv_realm,
 
 def get_emd_grid_label(source_id: str, conv_realm: str, project: str) -> dict:
     '''
-    Get grid label from EMD as appropriate for a source id.
+    Get grid label from EMD if needed for a given project and source id.
+    The project dir is checked to see if there's an EMD info dir.
+    If there is, it should contain info about the grid labels (in json files).
+    The info is returned it in a dict indexed by the grid label.
     '''
+    # Check for EMD info dir
     emd_dir = os.path.join('projects', project, 'emd_info')
     if not os.path.exists(emd_dir):
+        # If there's no EMD info dir, assume this project doesn't require a grid label from EMD
+        # (e.g., CMIP6 didn't use this but CMIP7 does).
         print(f'{emd_dir} not found - grid label will not be set from EMD')
         return None
     get_attrs = [
-        # Attributes of horizontal grid cells to get (used for grid verification)
+        # Attributes of horizontal grid cells to get, in case they're needed for grid verification.
+        # Definitions of these terms are given in the EMD spec: https://doi.org/10.5281/zenodo.15439551
         'n_cells',
         'southernmost_latitude',
         'westernmost_longitude',
