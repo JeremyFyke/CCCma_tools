@@ -1644,7 +1644,7 @@
                 "source_id": "CNRM-ESM2-1e"
             },
             "CanESM5-1": {
-                "source": "CanESM5-1: ",
+                "source": "CanESM5-1: aerosol: interactive; atmos: CanAM5.1; atmosChem: specified oxidants for aerosols; land_surface: CLASS3.6/CTEM1.2; landIce: specified ice sheets; ocean: NEMO3.4.1; ocean_biogeochemistry: Canadian Model of Ocean Carbon (CMOC), NPZD ecosystem with OMIP prescribed carbonate chemistry; sea_ice: LIM2",
                 "source_id": "CanESM5-1"
             },
             "DUMMY-MODEL": {
