@@ -102,6 +102,13 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     # apply the ocean mask (basins and sftof will be skipped)
     dr.apply_mask(nemo_grid, misval)
 
+    #we need some special considerations for vars with grid undetermined, but set in cccma-tables
+    #this can also be used to override the automatically determined grid, if necessary
+    if rowvar['CCCma target horizontal grid']:
+        if 'ocean_native_' in rowvar['CCCma target horizontal grid']:
+            dr.hor_stagger = rowvar['CCCma target horizontal grid'].replace("{}".format('ocean_native_'),"")
+            print(f"Overriding automatically determined ocean grid with '{dr.hor_stagger}' as defined by 'CCCma target horizontal grid'.")
+
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Load & setup CMOR tables
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
