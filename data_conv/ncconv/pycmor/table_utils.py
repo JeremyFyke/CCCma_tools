@@ -387,7 +387,6 @@ def convert_table(
             err_text += " Halting conversion..."
             pycmor_logfile.write(err_text)
             raise Exception(err_text)
-
         # check if the runid is attached to the source id and use the source id minus the runid if so
         #   i.e. if source id = CanESM5-runid, look for variable tables for CanESM5
         if source_id.endswith(runid):
@@ -1677,6 +1676,10 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
     # model grid information
     #   -- get source id info from pertinent CV file
     source_id = runid_dat['Source ID']
+    
+     # check if the runid is attached to the source id and use the source id minus the runid if so
+    if source_id.endswith(runid):
+        source_id = source_id.replace("-{}".format(runid),"")
 
     with open(source_id_f,'r') as f:
         source_id_dct    = json.load(f)

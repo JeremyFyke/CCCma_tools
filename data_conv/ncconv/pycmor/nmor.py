@@ -95,9 +95,9 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     dr = nmor_var(vardata, cccts, cccvar, cmor_dims)
 
     dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var, 
-                                      xidx = [], yidx = [], zidx = [-1])
-    #dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var, 
-                                      #xidx = [0,-1], yidx = [-1], zidx = [-1])
+                                     xidx = [], yidx = [], zidx = [-1])
+    # dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var, 
+    #                                   xidx = [0,-1], yidx = [-1], zidx = [-1])
         
     # apply the ocean mask (basins and sftof will be skipped)
     dr.apply_mask(nemo_grid, misval)
@@ -127,7 +127,14 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
 
     # Get grid label from EMD, if applicable (introduced for CMIP7)
     source_id = user_tab['source_id']
-    grid_labels = tu.get_emd_grid_label(source_id, 'ocean', project)
+
+    # check for runid in source_id and remove it to find correct grid info
+    if source_id.endswith(user_tab['CCCma_runid']):
+        tmp_source_id = source_id.replace("-{}".format(user_tab['CCCma_runid']),"")
+    else:
+        tmp_source_id = source_id
+
+    grid_labels = tu.get_emd_grid_label(tmp_source_id, 'ocean', project)
     if grid_labels:
         # Update user table with the grid label.
         # Dict grid_labels specifies the eligible grib labels for this source_id.
@@ -138,11 +145,11 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         else:
             # Assign grid label based on which horizontal staggered grid the field is on.
             stagger = dr.hor_stagger
-            if source_id not in map_stagger_to_grid_label:
-                raise ValueError(f'Must specify ocean grid labels for source_id={source_id}')
-            grid_label = map_stagger_to_grid_label[source_id][stagger]
+            if tmp_source_id not in map_stagger_to_grid_label:
+                raise ValueError(f'Must specify ocean grid labels for source_id={tmp_source_id}')
+            grid_label = map_stagger_to_grid_label[tmp_source_id][stagger]
             if grid_label not in grid_labels:
-                raise ValueError(f'grid_label={grid_label} not defined in EMD for source_id={source_id}')
+                raise ValueError(f'grid_label={grid_label} not defined in EMD for source_id={tmp_source_id}')
             user_tab['grid_label'] = grid_label
         with open(user_f, 'w') as f:
             json.dump(user_tab, f, indent=4, sort_keys=True) # indenting and sorting make the json file readable by humans
