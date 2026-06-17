@@ -966,7 +966,11 @@ def convert_table(
             if 'alevel' in row['dimensions']:
                 if 'CanESM6' in source_id or 'GEM' in source_id:
                     if not row['CCCma target vertical grid'] == None :
-                        d['model_level_stagger'] = row['CCCma target vertical grid']
+                        if row['CCCma target vertical grid'] == 'ILEV':
+                            #special case, old (and, as far as I can tell, unused) ILEV definition
+                            d['model_level_stagger'] = 'thermodynamic'
+                        else:
+                            d['model_level_stagger'] = row['CCCma target vertical grid']
                     else: #default to thermodynamic grid
                         d['model_level_stagger'] = 'thermodynamic'
                     if not d['model_level_stagger'] in ['thermodynamic', 'momentum']:
