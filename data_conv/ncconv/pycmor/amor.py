@@ -2339,7 +2339,14 @@ def agcm_to_cmor(
 
     # Get grid label from EMD, if applicable (introduced for CMIP7)
     source_id = dataset_info['source_id']
-    grid_labels = tu.get_emd_grid_label(source_id, 'atmos', project)
+
+    # check for runid in source_id and remove it to find correct grid info
+    if source_id.endswith(dataset_info['CCCma_runid']):
+        tmp_source_id = source_id.replace("-{}".format(dataset_info['CCCma_runid']),"")
+    else:
+        tmp_source_id = source_id
+
+    grid_labels = tu.get_emd_grid_label(tmp_source_id, 'atmos', project)
     if grid_labels:
         # Update user table with the grid label.
         # Dict grid_labels specifies the eligible grib labels for this source_id.
