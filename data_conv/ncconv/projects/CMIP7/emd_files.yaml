@@ -1,0 +1,26 @@
+# This config file specifies the info to grab from the Essential Model Documentation (EMD)
+# repo needed for CMIP7 CMORization. At minimum this is grid labels and source id's. If
+# other EMD content is useful it can be added to this file.
+#
+# This content should come from the the src-data branch of the EMD repository:
+# https://github.com/WCRP-CMIP/Essential-Model-Documentation/tree/src-data
+#
+# Structure is:
+#   directory [this is the type of info]
+#       element [e.g., one grid label]
+
+horizontal_grid_cell:
+    # CanESM5-1
+    - g120  # T63 Gaussian grid
+    - g127  # ORCA1 T-grid
+    - g119  # ORCA1 u-grid
+    - g128  # ORCA1 v-grid
+    # CanESM6-0-MR
+    - g150  # 1x1 global lat-lon grid, longitudes starting at 0 deg
+    - g147  # eORCA1 T-grid
+    - g148  # eORCA1 u-grid
+    - g149  # eORCA1 v-grid
+
+model:
+    - CanESM5-1
+    - CanESM6-0-MR

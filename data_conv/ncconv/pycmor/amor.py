@@ -265,6 +265,14 @@ D_MODEL[model]['resolution'].update({
 })
 del model
 
+model = 'CanESM6-0-MR'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-GEM'])
+D_MODEL[model]['resolution']['d_levs_req2out'].update({
+    'alevel'        : 'hybrid_sigma_ln_pressure',
+    'alevhalf'      : 'hybrid_sigma_ln_pressure_half'
+})
+del model
+
 model = 'CanESM6-0-rc1-MR'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-GEM'])
 del model
@@ -868,6 +876,9 @@ def get_requested_levels(d_json):
 
     return d_levs_req  
 
+###############################################################################
+# Functions dealing with spectral AGCM model levels (CanESM5, CanESM5-1)
+
 def coordab(lev, coord, plid, pref):
     '''
     Calculate A,B level coefficients as done in CanAM (AGCM component of CanESM).
@@ -1045,6 +1056,86 @@ def get_lev_bnds(lev, lay, plid, pref, levb=None):
     lev_bnds[:,1] = b[1:]
     assert not np.any(np.isnan(lev_bnds)), 'Unset values in lev_bnds' # ensure all values were explicity set
     return lev_bnds
+
+###############################################################################
+# Functions dealing with GEM model levels (CanESM6)
+
+def gem_model_level_AB(eta, rmin, rmax, p_ref):
+    '''
+    Compute the GEM model levels "A" and "B" parameters that are needed to compute pressure on model levels:
+        lnp = A + B*np.log(ps/p_ref)
+    where lnp = log(pressure) with pressure in Pa.
+
+    The coordinate is described in Girard et al. 2014 MWR (DOI: 10.1175/MWR-D-13-00255.1).
+    The details are also given in the document GEM4.4.pdf, p. 8.
+    Or equivalently, p. 36 of that doc, which states it more clearly.
+    And p. 76 also summarizes definitions of the various quantities involved.
+
+    On p. 8 near the bottom, GEM4.4.pdf says: 
+        p_top / p_ref < eta < 1 is a label characterizing model zeta-levels
+    hence eta is in the range [0,1].
+    Girard et al. 2014 use "eta" to denote the vertical coordinate of the previous GEM
+    version (GEM3) - see their Sec. 3, just after Eq. 17.
+
+    According to p. 8 of GEM4.4, the "A" level coefficient is set to zeta (defined below).
+    The "B" level coefficient is lambda^r, where lambda and r are both functions of zeta, as defined below.
+    These are also defined in Girard et al. 2014, Eq. 23 and 24.
+
+    Parameters
+    ----------
+    eta : array of floats
+        Model levels, dimensionless. Each level is a number between 0 and 1.
+    rmin, rmin : floats
+        Coefficients used to define the "B" levels parameter.
+        GEM4.4.pdf, p. 36, indicates rmin=3, rmax=15.
+    p_ref : float
+        Reference pressure, in Pa
+
+    Returns
+    -------
+    A, B : arrays of floats
+        A,B level parameters needed to compute pressure on model levels.
+    '''
+    # Define zeta parameter at surface (p_ref)
+    zeta_s = np.log(p_ref)
+    # Define array of zeta values
+    zeta = zeta_s + np.log(eta)
+
+    # Set the "A" level coefficient (GEM4.4.pdf p. 8)
+    A = zeta
+
+    # Set zeta_U to the zeta value at the model top
+    # Note, this is equivalent to zeta_U = zeta_s + np.log(eta[0])
+    zeta_U = zeta.min()
+
+    # Top-level pressure parameter (Pa), used to define zeta_T
+    # GEM4.4.pdf p. 10 (Sec. 6: boundary conditions) defines T as referring to the model top.
+    # p_T = pressure at the top, assumed to be constant.
+    # This parameter isn't needed to compute the A,B coefficients, so we can ignore it here.
+    # If it is defined (where?), then the following condition should be satisfied by zeta_U, according to the GEM doc:
+    # zeta_T = np.log(p_T)
+    # assert zeta_T < zeta_U
+
+    # Set lambda parameter, which is a function of zeta, and never less than zero (GEM4.4.pdf p. 8)
+    lambd = ( zeta - zeta_U )/( zeta_s - zeta_U )
+    ind = np.where(lambd < 0)[0]
+    if len(ind) > 0:
+        # Replace any negative values with zero
+        lambd[ind] = 0
+
+    # Set "r", the exponent of lambda in the "B" level parameter (this is also a function of zeta)
+    r = rmax - (rmax - rmin)*lambd
+    # Check "r" against the constraint given on p.8 of GEM4.4.pdf
+    assert np.all(r > 0)
+    assert np.all(r < 50)
+
+    # Finally, derive the "B" level parameter
+    # 0 <= B <= 1  (GEM4.4.pdf p. 34)
+    B = lambd**r
+    assert np.all(B >= 0)
+    assert np.all(B <= 1)
+
+    return A,B
 
 ###############################################################################
 # Functions for displaying info
@@ -2147,7 +2238,8 @@ def agcm_to_cmor(
         cmor_logfile    = None,
 
         d_return        = None,
-        model_level_stagger = None
+        model_level_stagger = None,
+        deflate         = 1
     ):
     '''Load ccc file (a data file in CCCma binary format) and save its data 
     as a CMOR-ized netcdf file.
@@ -2237,7 +2329,25 @@ def agcm_to_cmor(
         }
     d_var, d_table = load_ccc(**d)
 
+    # Load user table (specifies global attributes for the output file)
+    with open(user_f, 'r') as f:
+        dataset_info = json.load(f)
 
+    # Get grid label from EMD, if applicable (introduced for CMIP7)
+    source_id = dataset_info['source_id']
+    grid_labels = tu.get_emd_grid_label(source_id, 'atmos', project)
+    if grid_labels:
+        # Update user table with the grid label.
+        # Dict grid_labels specifies the eligible grib labels for this source_id.
+        if len(grid_labels) == 1:
+            # Only one choice of grid label for this model
+            grid_label = next(iter(grid_labels.keys()))
+            dataset_info['grid_label'] = grid_label
+        else:
+            raise Exception(f'More than one grid label is available for {source_id}, need to specify which to use')
+        with open(user_f, 'w') as f:
+            json.dump(dataset_info, f, indent=4, sort_keys=True) # indenting and sorting make the json file readable by humans
+            print(f'Updated {user_f} with grid_label={grid_label}')
 
     ###########################################################################
     ###########################################################################
@@ -2858,11 +2968,16 @@ def agcm_to_cmor(
                 # the vertical coordinate value, a number between 0 and 1.
                 # The surface is 1.
                 #
-                # For more info on how the AGCM levels work, see docstrings
+                # For more info on how the spectral AGCM levels work, see docstrings
                 # in the coordab() and get_lev_bnds() functions.
 
                 lev = g/1e3 # get eta values from ccc file levels
                 del g
+
+                # Confirm levels grid is monotonic
+                lev_diff = np.diff(lev)
+                assert np.all(np.sign(lev_diff) == np.sign(lev_diff[0])), 'non-monotonic model levels'
+
                 d = D_MODEL[model]['resolution']
                 lev_bnds = get_lev_bnds(lev, d['lay'], d['plid'], d['pref'])
                     
@@ -2879,8 +2994,9 @@ def agcm_to_cmor(
                 d_cmor_axis[dn] = cmor.axis(**d)
                 axis_ids += [ d_cmor_axis[dn] ]
                 
-                if level_set in ['alternate_hybrid_sigma', \
-                                 'alternate_hybrid_sigma_half']:
+                if level_set in ['alternate_hybrid_sigma', 'alternate_hybrid_sigma_half',
+                                 'hybrid_sigma_ln_pressure', 'hybrid_sigma_ln_pressure_half']:
+
                     # Get surface pressure
                     dim = dims.index(dn)
                     shp = list(ad.shape)
@@ -2978,12 +3094,17 @@ def agcm_to_cmor(
                     # Surface pressure also needs to be written to the netcdf file,
                     # but this is done further below (the write_ps flag controls this).
 
+                else:
+                    raise Exception('Unknown type of model level: ' + level_set)
+
+                # Deal with level coefficients
+                if level_set in ['alternate_hybrid_sigma', 'alternate_hybrid_sigma_half']:
                     # Get A,B level coefficients for the model levels ('lev') as
                     # well as their bounds ('lev_bnds').
                     d = D_MODEL[model]['resolution']
                     ap, b           = coordab(lev,      d['coord'], d['plid'], d['pref'])
 
-                    # This might be better placed or handled, but we need to set these differently depending 
+                    # This might be better placed or handled, but we need to set these differently depending
                     # on whether 'must_have_bounds' is set for this coordinate
                     if d_coord[level_set]['must_have_bounds'] == 'yes':
                         ap_bnds, b_bnds = coordab(lev_bnds, d['coord'], d['plid'], d['pref'])
@@ -2991,8 +3112,8 @@ def agcm_to_cmor(
                         ap_bnds = None
                         b_bnds = None
 
-                    # the names of zfactors must match up with those defined in CMIP*_formula_terms 
-                    # for the respective coordinate 
+                    # the names of zfactors must match up with those defined in CMIP*_formula_terms
+                    # for the respective coordinate
                     if 'half' in level_set:
                         ap_name = 'ap_half'
                         b_name = 'b_half'
@@ -3016,6 +3137,65 @@ def agcm_to_cmor(
                         'zfactor_name'      : b_name,
                         'zfactor_values'    : b,
                         'zfactor_bounds'    : b_bnds,
+                    }
+                    cmor.zfactor(**d)
+
+                elif level_set in ['hybrid_sigma_ln_pressure', 'hybrid_sigma_ln_pressure_half']:
+                    # Get A,B level coefficients for the model levels ('lev') as
+                    # well as their bounds ('lev_bnds').
+                    d = D_MODEL[model]['resolution']
+
+                    # a, b           = coordab(lev,      d['coord'], d['plid'], d['pref'])
+                    # TODO: source these values properly from D_MODEL
+                    p0 = 1e5
+                    rmin, rmax = 3., 15.
+                    a, b = gem_model_level_AB(lev, rmin, rmax, p0)
+
+                    # This might be better placed or handled, but we need to set these differently depending 
+                    # on whether 'must_have_bounds' is set for this coordinate
+                    if d_coord[level_set]['must_have_bounds'] == 'yes':
+                        # a_bnds, b_bnds = coordab(lev_bnds, d['coord'], d['plid'], d['pref'])
+
+                        # TODO: is this correct for GEM?
+                        # lev_bnds is defined above by get_lev_bnds, which seems to be for spectral AGCM - check if makes sense to use for GEM too
+                        a_bnds, b_bnds = gem_model_level_AB(lev_bnds, rmin, rmax, p0)
+
+                    else:
+                        a_bnds = None
+                        b_bnds = None
+
+                    # the names of zfactors must match up with those defined in CMIP*_formula_terms 
+                    # for the respective coordinate 
+                    if 'half' in level_set:
+                        a_name = 'a_half'
+                        b_name = 'b_half'
+                    else:
+                        a_name = 'a'
+                        b_name = 'b'
+
+                    # Create CMOR zfactors corresponding to the A,B coefficients.
+                    d = {
+                        'zaxis_id'          : d_cmor_axis[dn],
+                        'axis_ids'          : [d_cmor_axis[dn],],
+                        'zfactor_name'      : a_name,
+                        'zfactor_values'    : a,
+                        'zfactor_bounds'    : a_bnds,
+                    }
+                    cmor.zfactor(**d)
+                    d = {
+                        'zaxis_id'          : d_cmor_axis[dn],
+                        'axis_ids'          : [d_cmor_axis[dn],],
+                        'zfactor_name'      : b_name,
+                        'zfactor_values'    : b,
+                        'zfactor_bounds'    : b_bnds,
+                    }
+                    cmor.zfactor(**d)
+
+                    d = {
+                        'zaxis_id'          : d_cmor_axis[dn],
+                        'zfactor_name'      : 'p0',
+                        'units'             : 'Pa',
+                        'zfactor_values'    : p0,
                     }
                     cmor.zfactor(**d)
 
@@ -3325,8 +3505,6 @@ def agcm_to_cmor(
         if cmorvar.count('_') != 1:
             raise ValueError(f'Unexpected {project} branded variable name: {cmorvar}')
         root_name, branding_suffix = cmorvar.split('_')
-        with open(user_f, 'r') as f:
-            dataset_info = json.load(f)
         frequency = dataset_info['frequency']
         region = dataset_info['region']
         cmip7_compound_name = f'{realm}.{root_name}.{branding_suffix}.{frequency}.{region}'
@@ -3374,6 +3552,13 @@ def agcm_to_cmor(
         }
         
         d_cmor_zfactor['ps'] = cmor.zfactor(**d)
+
+
+    if deflate > 0:
+        # CMIP guidelines recommend deflate not higher than 2
+        deflate_level = min(deflate, 2)
+        cmor.set_deflate(varid, shuffle=True, deflate=True, deflate_level=deflate_level)
+        # Docs: https://cmor.llnl.gov/mydoc_cmor3_api/#cmor_set_deflate
 
     # write out the data
     if frequency in [ 'fx', ]:
