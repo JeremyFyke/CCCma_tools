@@ -663,7 +663,7 @@
     "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma target horizontal grid": "ocean_native_v",
+    "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "1. Added by DY in offline computation routines (a mask file with 15 sections is provided by OS). 2. Post-processing: add definitions of oline."
   },
   "mlotst_tavg-u-hxy-sea": {
