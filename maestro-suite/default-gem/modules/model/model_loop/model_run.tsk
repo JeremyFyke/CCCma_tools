@@ -64,7 +64,7 @@ if [[ $log_state_model_run -eq 1 ]]; then
 
 
     # additional metadata
-    README="${WRK_DIR}/README_${runid}.md"
+    README="${WRK_DIR}/README.md"
     readme_txt=$( [[ -f $README ]] && sed '1{/^#./d;}' $README || printf 'null' )
     canesm_src_setup_hash="$( with_venv "$IMSI_VENV" imsi show state-init-src -p "${WRK_DIR}" 2>/dev/null || echo 'null')"
     init_imsi_state="$( with_venv "$IMSI_VENV" imsi show state-init-hash -p "${WRK_DIR}" 2>/dev/null || echo 'null')"
