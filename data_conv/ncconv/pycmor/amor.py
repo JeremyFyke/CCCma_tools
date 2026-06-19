@@ -201,24 +201,24 @@ D_MODEL[model]['resolution'].update({
 })
 del model
 
-model = 'CanESM6-0-rc1-MR'
+model = 'CanESM6-0-MR'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-GEM'])
 del model
 
-model = 'CanESM6-0-rc1-MR-C'
-D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
+model = 'CanESM6-0-MR-C'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-MR'])
 del model
 
-model = 'CanESM6-0-rc1-HR'
-D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
+model = 'CanESM6-0-HR'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-MR'])
 del model
 
-model = 'CanESM6-0-rc1-PAM'
-D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
+model = 'CanESM6-0-PAM'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-MR'])
 del model
 
 model = 'CanESM6-0-HR050'
-D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-MR'])
 D_MODEL[model]['resolution'].update({
     'delt'          : 1200.,  # AGCM timestep, units: seconds
     'nlon'          : 720,   # no. of longitudes
@@ -227,7 +227,7 @@ D_MODEL[model]['resolution'].update({
 })
 del model
 model = 'CanESM6-0-HR025'
-D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-MR'])
 D_MODEL[model]['resolution'].update({
     'delt'          : 600.,  # AGCM timestep, units: seconds
     'nlon'          : 1440,   # no. of longitudes
@@ -273,20 +273,16 @@ D_MODEL[model]['resolution']['d_levs_req2out'].update({
 })
 del model
 
-model = 'CanESM6-0-rc1-MR'
-D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-GEM'])
+model = 'CanESM6-0-MR-C'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-MR'])
 del model
 
-model = 'CanESM6-0-rc1-MR-C'
-D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
-del model
-
-model = 'CanESM6-0-rc1-PAM'
-D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
+model = 'CanESM6-0-PAM'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-MR'])
 del model
 
 model = 'CanESM6-0-HR050'
-D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-MR'])
 D_MODEL[model]['resolution'].update({
     'delt'          : 1200.,  # AGCM timestep, units: seconds
     'nlon'          : 720,   # no. of longitudes
@@ -295,7 +291,7 @@ D_MODEL[model]['resolution'].update({
 })
 del model
 model = 'CanESM6-0-HR025'
-D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-rc1-MR'])
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-MR'])
 D_MODEL[model]['resolution'].update({
     'delt'          : 600.,  # AGCM timestep, units: seconds
     'nlon'          : 1440,   # no. of longitudes
