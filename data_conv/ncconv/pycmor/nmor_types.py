@@ -83,11 +83,11 @@ class nmor_var( object ):
         # and/or latitudinal extent
         self.has_x = 'x' in self.vardata.dims
         if self.has_x: # Need to additionally check that the coordinate is more than 1 entry
-            if self.vardata.dims['x'] < 2:
+            if self.vardata.sizes['x'] < 2:
                 self.has_x = False
         self.has_y = 'y' in self.vardata.dims
         if self.has_y: # Need to additionally check that the coordinate is more than 1 entry
-            if self.vardata.dims['y'] < 2:
+            if self.vardata.sizes['y'] < 2:
                 self.has_y = False
 
         # Check CMOR-dims to see if this variable should have a time dimension

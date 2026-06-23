@@ -1,8 +1,6 @@
 {
   "orog_tavg-u-hxy-is": {
-    "CCCma TS var name": "orog",
-    "CCCma diag file": "mon",
-    "CMIP7 Compound Name": "land.orog.tavg-u-hxy-is.mon.GRL",
+    "CMIP7 Compound Name": "land.orog.tavg-u-hxy-is.mon.grl",
     "CMIP6 Compound Name": "ImonGre.orog",
     "long_name": "Surface Altitude",
     "frequency": "mon",
@@ -10,6 +8,13 @@
     "standard_name": "surface_altitude",
     "units": "m",
     "dimensions": "longitude latitude time",
-    "cell_measures": "area: areacellg"
+    "cell_measures": "area: areacellg",
+    "CCCma TS var name": "orog",
+    "CCCma diag file": "mon",
+    "CCCma units": "",
+    "CCCma hist file": "",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma comment": ""
   }
 }

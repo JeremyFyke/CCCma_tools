@@ -1,0 +1,23 @@
+#!/bin/sh
+set -e
+# Add together two COSP variables and then masked locations where the mask variable is zero
+
+if [ $# -ne 5 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+pfx=$1
+inp1=$2 # First variable
+inp2=$3 # Second variable
+inp3=$4 # Variable to use for mask
+out=$5
+
+access inp1 ${pfx}_${inp1}
+access inp2 ${pfx}_${inp2}
+access inp3 ${pfx}_${inp2}
+
+add inp1 inp2 temp
+echo "C* FMSKPLT        -1 NEXT   GT      0.00    1     1.E38    1" | ccc fmskplt temp ${pfx}_${out} inp3
+
+release inp1 inp2 inp3 
+rm -f temp

@@ -1,6 +1,6 @@
 {
   "ficeberg_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.ficeberg.tavg-ol-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.ficeberg.tavg-ol-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hr.ficeberg",
     "long_name": "Water Flux into Sea Water from Icebergs",
     "frequency": "3hr",
@@ -19,7 +19,7 @@
     "CCCma comment": ""
   },
   "flandice_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.flandice.tavg-u-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.flandice.tavg-u-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hr.flandice",
     "long_name": "Water Flux into Sea Water from Land Ice",
     "frequency": "3hr",
@@ -38,7 +38,7 @@
     "CCCma comment": ""
   },
   "friver_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.friver.tavg-u-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.friver.tavg-u-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hr.friver",
     "long_name": "Water Flux into Sea Water from Rivers",
     "frequency": "3hr",
@@ -57,7 +57,7 @@
     "CCCma comment": ""
   },
   "hfds_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.hfds.tavg-u-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.hfds.tavg-u-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hr.hfds",
     "long_name": "Downward Heat Flux at Sea Water Surface",
     "frequency": "3hr",
@@ -76,7 +76,7 @@
     "CCCma comment": ""
   },
   "hfrunoffds_tavg-ol-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.hfrunoffds.tavg-ol-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.hfrunoffds.tavg-ol-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hr.hfrunoffds",
     "long_name": "Temperature Flux Due to Runoff Expressed as Heat Flux into Sea Water",
     "frequency": "3hr",
@@ -95,7 +95,7 @@
     "CCCma comment": ""
   },
   "mpw_tpt-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.mpw.tpt-u-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.mpw.tpt-u-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hrPt.mpw",
     "long_name": "Total Wave Mean Period",
     "frequency": "3hr",
@@ -114,7 +114,7 @@
     "CCCma comment": ""
   },
   "mpwswell_tpt-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.mpwswell.tpt-u-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.mpwswell.tpt-u-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hrPt.mpwswell",
     "long_name": "Swell Wave Mean Period",
     "frequency": "3hr",
@@ -133,7 +133,7 @@
     "CCCma comment": ""
   },
   "mpwwindsea_tpt-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.mpwwindsea.tpt-u-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.mpwwindsea.tpt-u-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hrPt.mpwwindsea",
     "long_name": "Wind Sea Wave Mean Period",
     "frequency": "3hr",
@@ -152,7 +152,7 @@
     "CCCma comment": ""
   },
   "rsntds_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.rsntds.tavg-u-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.rsntds.tavg-u-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hr.rsntds",
     "long_name": "Net Downward Shortwave Radiation at Sea Water Surface",
     "frequency": "3hr",
@@ -171,7 +171,7 @@
     "CCCma comment": ""
   },
   "sduo_tpt-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.sduo.tpt-u-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.sduo.tpt-u-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hrPt.sduo",
     "long_name": "Eastward Surface Stokes Drift",
     "frequency": "3hr",
@@ -190,7 +190,7 @@
     "CCCma comment": ""
   },
   "sdvo_tpt-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.sdvo.tpt-u-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.sdvo.tpt-u-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hrPt.sdvo",
     "long_name": "Northward Surface Stokes Drift",
     "frequency": "3hr",
@@ -209,7 +209,7 @@
     "CCCma comment": ""
   },
   "sfdsi_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.sfdsi.tavg-u-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.sfdsi.tavg-u-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hr.sfdsi",
     "long_name": "Downward Sea Ice Basal Salt Flux",
     "frequency": "3hr",
@@ -228,7 +228,7 @@
     "CCCma comment": ""
   },
   "swh_tpt-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.swh.tpt-u-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.swh.tpt-u-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hrPt.swh",
     "long_name": "Total Significant Wave Height",
     "frequency": "3hr",
@@ -247,7 +247,7 @@
     "CCCma comment": ""
   },
   "swhmax_tpt-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.swhmax.tpt-u-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.swhmax.tpt-u-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hrPt.swhmax",
     "long_name": "Maximum Significant Wave Height",
     "frequency": "3hr",
@@ -266,7 +266,7 @@
     "CCCma comment": ""
   },
   "swhswell_tpt-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.swhswell.tpt-u-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.swhswell.tpt-u-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hrPt.swhswell",
     "long_name": "Swell Significant Wave Height",
     "frequency": "3hr",
@@ -285,7 +285,7 @@
     "CCCma comment": ""
   },
   "swhwindsea_tpt-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.swhwindsea.tpt-u-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.swhwindsea.tpt-u-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hrPt.swhwindsea",
     "long_name": "Wind Sea Significant Wave Height",
     "frequency": "3hr",
@@ -304,7 +304,7 @@
     "CCCma comment": ""
   },
   "tauuo_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.tauuo.tavg-u-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.tauuo.tavg-u-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hr.tauuo",
     "long_name": "Sea Water Surface Downward X Stress",
     "frequency": "3hr",
@@ -312,7 +312,7 @@
     "standard_name": "downward_x_stress_at_sea_water_surface",
     "units": "N m-2",
     "dimensions": "longitude latitude time",
-    "cell_measures": "::OPT",
+    "cell_measures": "area: areacello",
     "CCCma TS var name": "tauuo",
     "CCCma diag file": "3h_grid_u",
     "CCCma optional deck": "",
@@ -323,7 +323,7 @@
     "CCCma comment": ""
   },
   "tauvo_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.tauvo.tavg-u-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.tauvo.tavg-u-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hr.tauvo",
     "long_name": "Sea Water Surface Downward Y Stress",
     "frequency": "3hr",
@@ -331,7 +331,7 @@
     "standard_name": "downward_y_stress_at_sea_water_surface",
     "units": "N m-2",
     "dimensions": "longitude latitude time",
-    "cell_measures": "::OPT",
+    "cell_measures": "area: areacello",
     "CCCma TS var name": "tauvo",
     "CCCma diag file": "3h_grid_v",
     "CCCma optional deck": "",
@@ -342,7 +342,7 @@
     "CCCma comment": ""
   },
   "tos_tpt-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.tos.tpt-u-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.tos.tpt-u-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hr.tos",
     "long_name": "Sea Surface Temperature",
     "frequency": "3hr",
@@ -361,7 +361,7 @@
     "CCCma comment": ""
   },
   "wdir_tpt-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.wdir.tpt-u-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.wdir.tpt-u-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hrPt.wdir",
     "long_name": "Total Wave Direction",
     "frequency": "3hr",
@@ -380,7 +380,7 @@
     "CCCma comment": ""
   },
   "wdirswell_tpt-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.wdirswell.tpt-u-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.wdirswell.tpt-u-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hrPt.wdirswell",
     "long_name": "Swell Wave Direction",
     "frequency": "3hr",
@@ -399,7 +399,7 @@
     "CCCma comment": ""
   },
   "wdirwindsea_tpt-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.wdirwindsea.tpt-u-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.wdirwindsea.tpt-u-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hrPt.wdirwindsea",
     "long_name": "Sea Wave Direction",
     "frequency": "3hr",
@@ -418,7 +418,7 @@
     "CCCma comment": ""
   },
   "wfo_tavg-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.wfo.tavg-u-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.wfo.tavg-u-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hr.wfo",
     "long_name": "Water Flux into Sea Water",
     "frequency": "3hr",
@@ -437,7 +437,7 @@
     "CCCma comment": ""
   },
   "wpdir_tpt-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.wpdir.tpt-u-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.wpdir.tpt-u-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hrPt.wpdir",
     "long_name": "Total Peak Wave Direction",
     "frequency": "3hr",
@@ -456,7 +456,7 @@
     "CCCma comment": ""
   },
   "wpdirswell_tpt-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.wpdirswell.tpt-u-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.wpdirswell.tpt-u-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hrPt.wpdirswell",
     "long_name": "Swell Peak Wave Direction",
     "frequency": "3hr",
@@ -475,7 +475,7 @@
     "CCCma comment": ""
   },
   "wpdirwindsea_tpt-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.wpdirwindsea.tpt-u-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.wpdirwindsea.tpt-u-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hrPt.wpdirwindsea",
     "long_name": "Wind Sea Peak Wave Direction",
     "frequency": "3hr",
@@ -494,7 +494,7 @@
     "CCCma comment": ""
   },
   "wpp_tpt-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.wpp.tpt-u-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.wpp.tpt-u-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hrPt.wpp",
     "long_name": "Total Wave Peak Period",
     "frequency": "3hr",
@@ -513,7 +513,7 @@
     "CCCma comment": ""
   },
   "wppswell_tpt-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.wppswell.tpt-u-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.wppswell.tpt-u-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hrPt.wppswell",
     "long_name": "Swell Wave Peak Period",
     "frequency": "3hr",
@@ -532,7 +532,7 @@
     "CCCma comment": ""
   },
   "wppwindsea_tpt-u-hxy-sea": {
-    "CMIP7 Compound Name": "ocean.wppwindsea.tpt-u-hxy-sea.3hr.GLB",
+    "CMIP7 Compound Name": "ocean.wppwindsea.tpt-u-hxy-sea.3hr.glb",
     "CMIP6 Compound Name": "3hrPt.wppwindsea",
     "long_name": "Wind Sea Wave Peak Period",
     "frequency": "3hr",
