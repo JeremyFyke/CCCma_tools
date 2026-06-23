@@ -852,10 +852,13 @@ def convert_table(
                 diagvar = str(row['CCCma TS var name'])
                 diagfile, _, _ = str(row['CMIP6 Compound Name']).partition('.')
                 unique_filename = f"{diagvar}_{diagfile}.nc"
-                # This is kludggy, but works
-                mon_tables = ["Amon", "AERmon", "CFmon", "Emon"]
-                if diagfile in mon_tables:
+                # Obtain surface pressure data to go with alevel's zfactor
+                if frequency == 'mon':
                     ps_filename = f"{cmor_ps_varname}_Amon.nc"
+                elif frequency == 'day':
+                    ps_filename = f"{cmor_ps_varname}_CFday.nc"
+                elif frequency == '6hr':
+                    ps_filename = f"{cmor_ps_varname}_6hrLev.nc"
                 else:
                     ps_filename = f"{cmor_ps_varname}_{diagfile}.nc"
             # get table information
@@ -888,9 +891,23 @@ def convert_table(
                     notfound += 1
                     continue
 
-                #shot in the dark for obtaining ps data for processing 3D fields on model levels
-                file_dir_ps = find_canproc_file(ps_filename, pycmor_logfile)
-                ps_file = Path(file_dir_ps) if file_dir_ps is not None else None
+                #if 'alevel' in row['dimensions'] or 'alevhalf' in row['dimensions']:
+                if 'alevel' in row['dimensions']:
+                    file_dir_ps = find_canproc_file(ps_filename, pycmor_logfile)
+                    ps_file = Path(file_dir_ps) if file_dir_ps is not None else None
+                elif 'alevhalf' in row['dimensions']:
+                    #pretend variable is not found, and move on
+                    handle_access_failure(
+                        unique_filename,
+                        var,
+                        row["priority"],
+                        pycmor_logfile,
+                        notfound_vars,
+                    )
+                    notfound += 1
+                    continue
+                else:
+                    ps_file = None
 
 
                 # Run conversion directly (no multiprocessing for now)
