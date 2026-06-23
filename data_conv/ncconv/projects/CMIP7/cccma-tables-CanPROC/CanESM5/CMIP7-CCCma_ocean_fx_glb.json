@@ -35,7 +35,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Generated in-house by GJS."
+    "CCCma comment": "Index 11 represents the Caspian Sea.",
+    "CCCma internal comment": "1. Generated in-house by GJS."
   },
   "deptho_ti-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.deptho.ti-u-hxy-sea.fx.glb",
