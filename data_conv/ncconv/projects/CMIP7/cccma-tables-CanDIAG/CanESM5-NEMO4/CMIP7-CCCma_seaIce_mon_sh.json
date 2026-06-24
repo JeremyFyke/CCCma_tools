@@ -16,6 +16,7 @@
     "CCCma hist file": "1m_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
+    "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "",
     "CCCma internal comment": "1. Added by NL, part of the new fields defined in SI3."
   },
@@ -36,6 +37,7 @@
     "CCCma hist file": "1m_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
+    "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "",
     "CCCma internal comment": "1. Added by NL, part of the new fields defined in SI3."
   },
@@ -56,6 +58,7 @@
     "CCCma hist file": "1m_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
+    "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "",
     "CCCma internal comment": ""
   },
@@ -76,6 +79,7 @@
     "CCCma hist file": "1m_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
+    "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "",
     "CCCma internal comment": "1. Added by NL, part of the new fields defined in SI3."
   }

@@ -34,7 +34,12 @@ import pandas as pd
 import pycmor_to_deprecate
 import multiprocessing
 from pathlib import Path
+import importlib.metadata
 
+try:
+    CMOR_VERSION = importlib.metadata.version('cmor')
+except:
+    CMOR_VERSION = None
 
 # specific deployment specific locations
 _source_location_template = "/home/ords/crd/ccrn/{user}/{runid}/code/CanESM"        # gets overwritten if CCRNSRC is populated
@@ -382,7 +387,6 @@ def convert_table(
             err_text += " Halting conversion..."
             pycmor_logfile.write(err_text)
             raise Exception(err_text)
-
         # check if the runid is attached to the source id and use the source id minus the runid if so
         #   i.e. if source id = CanESM5-runid, look for variable tables for CanESM5
         if source_id.endswith(runid):
@@ -840,7 +844,8 @@ def convert_table(
             finally:
                 vardata.close()
                 nemo_grid.close()
-                nemo_cfg.close()
+                if nemo_cfg_file:
+                    nemo_cfg.close()
 
         elif conv_realm == 'atmos' and diagnostics == 'CanPROC':
 
@@ -960,13 +965,18 @@ def convert_table(
                'cmor_logfile'  : cmor_logfile,
                'production'    : production,
                'cmortables_dir' : cmortables_dir,
+               'deflate'        : deflate
             }
         
             # Special handling of GEM vertical model levels
             if 'alevel' in row['dimensions']:
                 if 'CanESM6' in source_id or 'GEM' in source_id:
                     if not row['CCCma target vertical grid'] == None :
-                        d['model_level_stagger'] = row['CCCma target vertical grid']
+                        if row['CCCma target vertical grid'] == 'ILEV':
+                            #special case, old (and, as far as I can tell, unused) ILEV definition
+                            d['model_level_stagger'] = 'thermodynamic'
+                        else:
+                            d['model_level_stagger'] = row['CCCma target vertical grid']
                     else: #default to thermodynamic grid
                         d['model_level_stagger'] = 'thermodynamic'
                     if not d['model_level_stagger'] in ['thermodynamic', 'momentum']:
@@ -1419,7 +1429,14 @@ def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_templat
         user_tab['DISCLAIMER'] = Disclaimer
 
     # replace with pertinent experiment info
-    source_id_f = os.path.join(CV_dir,"{project}_source_id.json".format(project=project))
+    if project in ['CMIP7']:
+        # For CMIP7, this file with info about the model is not an officially provided CVs file.
+        source_id_f = f'{project}-CCCma_source_id.json'
+    else:
+        # In CMIP6 (or similar projects) CMIP6_source_id.json is an officially provided CVs file
+        # with info about models.
+        source_id_f = f'{project}_source_id.json'
+    source_id_f = os.path.join(CV_dir, source_id_f)
 
     user_tab, setexp_err = set_exp_info(user_tab, runid, realm, model_hash=model_hash, 
                                         expdict=expdict, source_id_f=source_id_f, production=production,
@@ -1600,7 +1617,11 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
 
     # parent experiment ID and variant label
     parent_runid = runid_dat['Parent Run ID']
-    if not parent_runid == 'none':
+    if parent_runid.lower() in ['', 'none', 'no parent']:
+        parent_defined = False
+    else:
+        parent_defined = True
+    if parent_defined:
         try:
             parent_srcID    = expdict[parent_runid]['Source ID']
             parent_expID    = expdict[parent_runid]['Experiment ID']
@@ -1624,7 +1645,7 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
             parent_actvID   = expdict[runid]['Activity ID']
             parent_varlbl   = expdict[runid]['Variant Label']
             exptbl_brncht_prnt = runid_dat['Branch Time in Parent']
-    else: # case when parent_runid == 'none'
+    else:
         parent_runid    = "no parent"
         parent_srcID    = expdict[runid]['Source ID']
         parent_expID    = "no parent"
@@ -1655,6 +1676,11 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
     # model grid information
     #   -- get source id info from pertinent CV file
     source_id = runid_dat['Source ID']
+    
+     # check if the runid is attached to the source id and use the source id minus the runid if so
+    if source_id.endswith(runid):
+        source_id = source_id.replace("-{}".format(runid),"")
+
     with open(source_id_f,'r') as f:
         source_id_dct    = json.load(f)
 
@@ -1672,8 +1698,14 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
     #   -- extract component information
     source_comp_info = source_id_dct['source_id'][source_id]['model_component'][realm]
 
-    # -- extract grid info (this regex searches for text between parentheses)
-    grid = re.search('(?<=\\().*(?=\\))',source_comp_info['description']).group(0)
+    if project in ['CMIP7']:
+        # 'grid' is an optional attribute in CMIP7.
+        # Note that the realm determined source_comp_info (above) is either 'atmos' or 'ocean',
+        # as set in deduce_conversion_realm().
+        grid = source_comp_info['grid']
+    else:
+        # -- extract grid info (this regex searches for text between parentheses)
+        grid = re.search('(?<=\\().*(?=\\))',source_comp_info['description']).group(0)
 
     # -- set grid and nominal resolution
     updated_user_tab['grid']                = grid
@@ -1686,9 +1718,19 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
     updated_user_tab['CCCma_runid']         = runid
     updated_user_tab['CCCma_parent_runid']  = parent_runid
 
-    # readable strings for the branch time
-    updated_user_tab['YMDH_branch_time_in_parent'] = exptbl_brncht_prnt
-    updated_user_tab['YMDH_branch_time_in_child']  = exptbl_brncht_chld
+    if parent_defined:
+        # readable strings for the branch time
+        updated_user_tab['YMDH_branch_time_in_parent'] = exptbl_brncht_prnt
+        updated_user_tab['YMDH_branch_time_in_child']  = exptbl_brncht_chld
+    else:
+        if CMOR_VERSION and CMOR_VERSION > '3.14.2':
+            # Since CMOR 3.14.2 parent info is not written to the output file if there is no parent.
+            # https://github.com/PCMDI/cmor/releases/tag/3.14.2
+            # An error is thrown if parent_experiment_id is present when the run has no parent (the
+            # release notes neglect to mention that, but the issue does: https://github.com/PCMDI/cmor/pull/940).
+            # If parent_experiment_id is absent, CMOR will automatically remove other parent-related attributes.
+            # So it's sufficient here to just remove parent_experiment_id.
+            del updated_user_tab['parent_experiment_id']
 
     return updated_user_tab, err_log
 
@@ -2412,3 +2454,48 @@ def run_optional_deck(optdeck, tsvars_L, diagfiles, pfx, conv_realm,
         os.chdir(cwd)
         shutil.rmtree(wrk_dir)
     return success, outfile, logtxt
+
+def get_emd_grid_label(source_id: str, conv_realm: str, project: str) -> dict:
+    '''
+    Get grid label from EMD if needed for a given project and source id.
+    The project dir is checked to see if there's an EMD info dir.
+    If there is, it should contain info about the grid labels (in json files).
+    The info is returned it in a dict indexed by the grid label.
+    '''
+    # Check for EMD info dir
+    emd_dir = os.path.join('projects', project, 'emd_info')
+    if not os.path.exists(emd_dir):
+        # If there's no EMD info dir, assume this project doesn't require a grid label from EMD
+        # (e.g., CMIP6 didn't use this but CMIP7 does).
+        print(f'{emd_dir} not found - grid label will not be set from EMD')
+        return None
+    get_attrs = [
+        # Attributes of horizontal grid cells to get, in case they're needed for grid verification.
+        # Definitions of these terms are given in the EMD spec: https://doi.org/10.5281/zenodo.15439551
+        'n_cells',
+        'southernmost_latitude',
+        'westernmost_longitude',
+        'region'
+    ]
+    mapping = {
+        # Eligible output grids for each source id
+        'CanESM5-1': {
+            'atmos': ['g120'],
+            'ocean': ['g127', 'g119', 'g128']
+        },
+        'CanESM6-0-MR': {
+            'atmos': ['g150'],
+            'ocean': ['g147', 'g148', 'g149']
+        }
+    }
+    if source_id not in mapping:
+        raise ValueError(f'Unknown source_id for EMD grid label: {source_id}')
+    grid_labels = {}
+    get_labels = mapping[source_id][conv_realm]
+    for label in get_labels:
+        filepath = os.path.join(emd_dir, 'horizontal_grid_cell', f'{label}.json')
+        with open(filepath) as f:
+            d = json.load(f)
+        grid_labels[label] = {attr:d[attr] for attr in get_attrs}
+        del d
+    return grid_labels

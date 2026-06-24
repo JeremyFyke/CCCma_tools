@@ -216,6 +216,7 @@
     "CCCma hist file": " ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
+    "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "",
     "CCCma internal comment": " "
   },
@@ -1037,6 +1038,7 @@
     "CCCma hist file": " ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
+    "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "",
     "CCCma internal comment": " "
   },
