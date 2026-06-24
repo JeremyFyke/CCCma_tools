@@ -56,6 +56,7 @@
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
+    "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "",
     "CCCma internal comment": "Provided as a time-series; the dimensions given by the CMIP7 Data Request, '(olevel, time)', are in error."
   },
@@ -676,6 +677,7 @@
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
+    "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "The Boussinesq reference density rhozero is 1026.0 kg m-3",
     "CCCma internal comment": ""
   },
@@ -696,6 +698,7 @@
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
+    "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "",
     "CCCma internal comment": "1. Added by DY in offline computation routines (a mask file with 15 sections is provided by OS). 2. Post-processing: add definitions of oline."
   },
@@ -1516,6 +1519,7 @@
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
+    "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "",
     "CCCma internal comment": "Provided as a time-series; the dimensions given by the CMIP7 Data Request, '(olevel, time)', are in error."
   },
@@ -1576,6 +1580,7 @@
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
+    "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "",
     "CCCma internal comment": "1. Added by DY (set key_diaar5)."
   },
@@ -1916,6 +1921,7 @@
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
+    "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "",
     "CCCma internal comment": "Provided as a time-series; the dimensions given by the CMIP7 Data Request, '(olevel, time)', are in error."
   },
@@ -2056,6 +2062,7 @@
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
+    "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "",
     "CCCma internal comment": "1. Added by DY (NL: no need for key_diaar5 in NEMO4). "
   },
@@ -2216,6 +2223,7 @@
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
+    "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "",
     "CCCma internal comment": " 1. Consistency between the document and nemo code checked by DY (set key_diaar5)."
   },
@@ -2656,6 +2664,7 @@
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
+    "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "",
     "CCCma internal comment": ""
   }
