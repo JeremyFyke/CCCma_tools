@@ -10,16 +10,18 @@
       - Implement addition "grid types", including "basin" and "oline" dimensions
 """
 import cmor
-import nmor_types
+# import nmor_types
 from nmor_types import nmor_var
 import xarray as xr
 import numpy as np
-import warnings
-import traceback
+# import warnings
+# import traceback
 import json
 import cftime
 import os
 import sys
+import table_utils as tu
+
 
 # This is the mapping from the DR basin names to NEMO's history file basin indices
 basin_mapping = { 
@@ -29,6 +31,23 @@ basin_mapping = {
         'pacific': 3,  # not used in DR
         'indian': 4  # not used in DR
 }
+
+# This is the mapping from source_id to the appropriate CMIP7 grid label for NEMO horizontal staggered grids
+map_stagger_to_grid_label = {
+    'CanESM5-1': {
+        't': 'g127', # ORCA1 T-grid
+        'f': 'g127', # ORCA1 T-grid (half-levels data that horizontally are on the t-grid)
+        'u': 'g119', # ORCA1 u-grid
+        'v': 'g128', # ORCA1 v-grid
+    },
+    'CanESM6-0-MR': {
+        't': 'g147', # eORCA1 T-grid
+        'f': 'g147', # eORCA1 T-grid T-grid (half-levels data that horizontally are on the t-grid)
+        'u': 'g148', # eORCA1 u-grid
+        'v': 'g149', # eORCA1 v-grid
+    },
+}
+
 
 def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
                  positive='down', user_f='cccma_user_input.json', cmor_logfile=None,
@@ -69,6 +88,28 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     units = str(rowvar['units'])
 
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+    # Open NEMO file and parse grid dimensions
+    #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+    # Load the variable into the 'nmor_var' class which contains the xarray dataset and additional
+    # grid information
+    dr = nmor_var(vardata, cccts, cccvar, cmor_dims)
+
+    dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var, 
+                                     xidx = [], yidx = [], zidx = [-1])
+    # dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var, 
+    #                                   xidx = [0,-1], yidx = [-1], zidx = [-1])
+        
+    # apply the ocean mask (basins and sftof will be skipped)
+    dr.apply_mask(nemo_grid, misval)
+
+    #we need some special considerations for vars with grid undetermined, but set in cccma-tables
+    #this can also be used to override the automatically determined grid, if necessary
+    if rowvar['CCCma target horizontal grid']:
+        if 'ocean_native_' in rowvar['CCCma target horizontal grid']:
+            dr.hor_stagger = rowvar['CCCma target horizontal grid'].replace("{}".format('ocean_native_'),"")
+            print(f"Overriding automatically determined ocean grid with '{dr.hor_stagger}' as defined by 'CCCma target horizontal grid'.")
+
+    #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Load & setup CMOR tables
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
@@ -87,10 +128,43 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
 
     cmor.setup(**d)
 
-    # Define user json file
-    cmor.dataset_json(user_f)
+    # Load user json file
     with open(user_f,'r') as f:
         user_tab = json.load(f)
+
+    # Get grid label from EMD, if applicable (introduced for CMIP7)
+    source_id = user_tab['source_id']
+
+    # check for runid in source_id and remove it to find correct grid info
+    if source_id.endswith(user_tab['CCCma_runid']):
+        tmp_source_id = source_id.replace("-{}".format(user_tab['CCCma_runid']),"")
+    else:
+        tmp_source_id = source_id
+
+    grid_labels = tu.get_emd_grid_label(tmp_source_id, 'ocean', project)
+    if grid_labels:
+        # Update user table with the grid label.
+        # Dict grid_labels specifies the eligible grib labels for this source_id.
+        if len(grid_labels) == 1:
+            # Only one choice of grid label for this model
+            grid_label = next(iter(grid_labels.keys()))
+            user_tab['grid_label'] = grid_label
+        else:
+            # Assign grid label based on which horizontal staggered grid the field is on.
+            stagger = dr.hor_stagger
+            if tmp_source_id not in map_stagger_to_grid_label:
+                raise ValueError(f'Must specify ocean grid labels for source_id={tmp_source_id}')
+            grid_label = map_stagger_to_grid_label[tmp_source_id][stagger]
+            if grid_label not in grid_labels:
+                raise ValueError(f'grid_label={grid_label} not defined in EMD for source_id={tmp_source_id}')
+            user_tab['grid_label'] = grid_label
+        with open(user_f, 'w') as f:
+            json.dump(user_tab, f, indent=4, sort_keys=True) # indenting and sorting make the json file readable by humans
+            print(f'Updated {user_f} with grid_label={grid_label}')
+
+    # Pass user json file info to cmor
+    cmor.dataset_json(user_f)
+
     # Also load the coordinates table for some special dimensions
     with open(d['inpath']+'/{}_coordinate.json'.format(project),'r') as f:
         coord_tab = json.load(f)
@@ -99,20 +173,6 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     # Load all needed tables and assign shorthand ids
     tables['grids']      = cmor.load_table("{}_grids.json".format(project))
     tables['cmortable']  = cmor.load_table(cmortable)
-
-    #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-    # Open NEMO file and parse grid dimensions
-    #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-    # Load the variable into the 'nmor_var' class which contains the xarray dataset and additional
-    # grid information
-    dr = nmor_var(vardata, cccts, cccvar, cmor_dims)
-    dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var, 
-                                      xidx = [], yidx = [], zidx = [-1])
-    #dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var, 
-                                      #xidx = [0,-1], yidx = [-1], zidx = [-1])
-        
-    # apply the ocean mask (basins and sftof will be skipped)
-    dr.apply_mask(nemo_grid, misval)
 
     #+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     # Define grid & variable using CMOR table properties
@@ -286,10 +346,8 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         if cmorvar.count('_') != 1:
             raise ValueError(f'Unexpected {project} branded variable name: {cmorvar}')
         root_name, branding_suffix = cmorvar.split('_')
-        with open(user_f, 'r') as f:
-            dataset_info = json.load(f)
-        frequency = dataset_info['frequency']
-        region = dataset_info['region']
+        frequency = user_tab['frequency']
+        region = user_tab['region']
         cmip7_compound_name = f'{realm}.{root_name}.{branding_suffix}.{frequency}.{region}'
 
         print(f'Applying variable-specific attributes for {project} variable {cmip7_compound_name}')
