@@ -120,7 +120,7 @@ def define_axes(data, bounds, dimension_str: str, user_input: dict) -> tuple[lis
         if alev_dim == "alevel":
             alev_table_entry = data.alevel.attrs.get("CMIP7_coordinate", None)
         elif alev_dim == "alevhalf":
-            alev_table_entry = "alternate_hybrid_sigma_half"
+            alev_table_entry = "hybrid_sigma_ln_pressure_half"
         if alev_table_entry:
             alevel_bnds = bounds.get("alevel_bnds")
             if alevel_bnds is None:
