@@ -865,7 +865,7 @@
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacella",
     "CCCma TS var name": "FSRC",
-    "CCCma diag file": null,
+    "CCCma diag file": "3h",
     "CCCma optional deck": "",
     "CCCma units": "",
     "CCCma hist file": "3hr",
