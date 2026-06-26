@@ -226,9 +226,9 @@ class nmor_var( object ):
             misval             (real)        : Missing value to use for masked fields
         """
         # First check to see if we should return immediately, then proceed to other types
-        if  self.field_type in ['timeseries', 'basin']:
+        if  self.field_type in ['timeseries', 'basin'] or self.cccvar == "basin":
             return self
-        elif self.cccvar == "sftof": # put zros in the "mask" for sftof
+        elif self.cccvar == "sftof": # put zeros in the "mask" for sftof
             mask = nemo_grid['tmask'][0,0,...]
             self.vardata[self.cccvar] = self.vardata[self.cccvar].where( mask.values, 0. )
             return self
