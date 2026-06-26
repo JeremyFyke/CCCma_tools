@@ -250,7 +250,6 @@
             "requested_bounds": "",
             "standard_name": "atmosphere_hybrid_sigma_pressure_coordinate",
             "stored_direction": "decreasing",
-            "stored_direction": "increasing",
             "tolerance": "",
             "type": "",
             "units": "1",
