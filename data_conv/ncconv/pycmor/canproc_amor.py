@@ -212,7 +212,6 @@ def agcm_to_cmor(
     deflate: int = 1,
 ) -> bool:
     """
-    Minimal CMORization for 2D gridded data.
     Assumes incoming data already has lat/lon/time with no preprocessing needed.
 
     For variables with a hybrid vertical coordinate (alevel dimension), ps_file
@@ -301,15 +300,14 @@ def agcm_to_cmor(
         b_bnds = sanitize_nonfinite(b_bnds)
 
         if 'half' in data.dims:
-            ap_name = 'ap_half'
+            ap_name = 'a_half'
             b_name = 'b_half'
         else:
-            ap_name = 'ap'
+            ap_name = 'a'
             b_name = 'b'
         cmor.zfactor(
             zaxis_id=ialev,
             zfactor_name=ap_name,
-            units='Pa',
             axis_ids=[ialev],
             zfactor_values=ap,
             zfactor_bounds=ap_bnds,
@@ -318,10 +316,16 @@ def agcm_to_cmor(
         cmor.zfactor(
             zaxis_id=ialev,
             zfactor_name=b_name,
-            units='',
             axis_ids=[ialev],
             zfactor_values=b,
             zfactor_bounds=b_bnds,
+        )
+
+        cmor.zfactor(
+            zaxis_id=ialev,
+            zfactor_name='p0',
+            units='Pa',
+            zfactor_values=1e5,
         )
 
         zfactor_time_map = {"time": "ps", "time1": "ps1", "time2": "ps2"}

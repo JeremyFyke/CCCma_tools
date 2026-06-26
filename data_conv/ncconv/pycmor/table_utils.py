@@ -783,6 +783,45 @@ def convert_table(
                                         frequency=frequency, region=region)
         pycmor_logfile.write(setusertab_err)
 
+        if conv_realm == 'atmos':
+            # Load user input JSON once per variable
+            with open(user_f, "r") as f:
+                user_input = json.load(f)
+
+            # CMOR tables location and setup
+            cmor_setup_config = {
+                "inpath": str(cmortables_dir),
+                "netcdf_file_action": cmor.CMOR_REPLACE_4,
+            }
+
+            if cmor_logfile and isinstance(cmor_logfile, str):
+                cmor_setup_config.update({'logfile' : cmor_logfile})
+            cmor.setup(**cmor_setup_config)
+
+            # Get grid label from EMD, if applicable (introduced for CMIP7)
+            source_id = user_input['source_id']
+            # check for runid in source_id and remove it to find correct grid info
+            if source_id.endswith(user_input['CCCma_runid']):
+                tmp_source_id = source_id.replace("-{}".format(user_input['CCCma_runid']),"")
+            else:
+                tmp_source_id = source_id
+
+            grid_labels = get_emd_grid_label(tmp_source_id, 'atmos', project)
+            if grid_labels:
+                # Update user table with the grid label.
+                # Dict grid_labels specifies the eligible grib labels for this source_id.
+                if len(grid_labels) == 1:
+                    # Only one choice of grid label for this model
+                    grid_label = next(iter(grid_labels.keys()))
+                    user_input['grid_label'] = grid_label
+                else:
+                    raise Exception(f'More than one grid label is available for {source_id}, need to specify which to use')
+                with open(user_f, 'w') as f:
+                    json.dump(user_input, f, indent=4, sort_keys=True) # indenting and sorting make the json file readable by humans
+                    print(f'Updated {user_f} with grid_label={grid_label}')
+
+            cmor.dataset_json(str(user_f))
+
         # -- Convert ocean  Realms
         if conv_realm == 'ocean':
 
@@ -871,18 +910,7 @@ def convert_table(
             # d_return = amor_queue.dict()
 
             try:
-                # Load user input JSON once per variable
-                with open(user_f, "r") as f:
-                    user_input = json.load(f)
 
-                cmor_setup_config = {
-                    "inpath": str(cmortables_dir),
-                    "netcdf_file_action": cmor.CMOR_REPLACE_4,
-                }
-
-                cmor.setup(**cmor_setup_config)
-                cmor.dataset_json(str(user_f))
-                user_input = canproc_amor.load_user_input(user_f)
                 file_dir = find_canproc_file(unique_filename, pycmor_logfile)
 
                 if file_dir == None:

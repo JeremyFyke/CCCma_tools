@@ -2329,29 +2329,6 @@ def agcm_to_cmor(
     with open(user_f, 'r') as f:
         dataset_info = json.load(f)
 
-    # Get grid label from EMD, if applicable (introduced for CMIP7)
-    source_id = dataset_info['source_id']
-
-    # check for runid in source_id and remove it to find correct grid info
-    if source_id.endswith(dataset_info['CCCma_runid']):
-        tmp_source_id = source_id.replace("-{}".format(dataset_info['CCCma_runid']),"")
-    else:
-        tmp_source_id = source_id
-
-    grid_labels = tu.get_emd_grid_label(tmp_source_id, 'atmos', project)
-    if grid_labels:
-        # Update user table with the grid label.
-        # Dict grid_labels specifies the eligible grib labels for this source_id.
-        if len(grid_labels) == 1:
-            # Only one choice of grid label for this model
-            grid_label = next(iter(grid_labels.keys()))
-            dataset_info['grid_label'] = grid_label
-        else:
-            raise Exception(f'More than one grid label is available for {source_id}, need to specify which to use')
-        with open(user_f, 'w') as f:
-            json.dump(dataset_info, f, indent=4, sort_keys=True) # indenting and sorting make the json file readable by humans
-            print(f'Updated {user_f} with grid_label={grid_label}')
-
     ###########################################################################
     ###########################################################################
     test_netcdf = False
@@ -2467,20 +2444,6 @@ def agcm_to_cmor(
     dimensions      = dv['dimensions']
     frequency       = dv['frequency']
 
-    
-    # CMOR tables location and setup
-    # 'netcdf_file_action' sets the output netcdf file type. Valid options:
-    #   cmor.CMOR_REPLACE_4     netCDF-4 classic model
-    d = {
-        'inpath'                : cmortables_dir,
-        'netcdf_file_action'    : cmor.CMOR_REPLACE_4,
-    }
-    if cmor_logfile and isinstance(cmor_logfile, str): 
-        d.update({'logfile' : cmor_logfile})
-    cmor.setup(**d)
-
-    # Define user json file
-    cmor.dataset_json(user_f)
     
     # Load CMOR table for the variable.
     cmor.load_table('{}_{}.json'.format(project,cmortable))
