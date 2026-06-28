@@ -1299,6 +1299,7 @@
     "CCCma hist file": "1m_scalar",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
+    "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "Density of snow is rhos = 330.0 kg m-3",
     "CCCma internal comment": ""
   },
