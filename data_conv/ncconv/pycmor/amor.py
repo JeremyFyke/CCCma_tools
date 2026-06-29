@@ -44,6 +44,7 @@ import ccc
 # These are how the data requests asks for data on AGCM model levels without
 # specifying the exact type of vertical coordinate used in a model.
 MODEL_LEVELS_REQ = ['alevel', 'alevhalf']
+DECODE_LEVELS = True
 
 # Info on model characteristics needed by agcm_to_cmor().
 # At some point would be good to import this info from some other location, 
@@ -106,6 +107,7 @@ D_MODEL = {
 D_MODEL['CanESM5-CanOE'] = D_MODEL['CanESM5']
 
 model = 'CanESM5-1' # CanESM5.1 registered source_id (dots aren't allowed)
+assert model not in D_MODEL, f'{model} is already defined in D_MODEL'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5'])
 D_MODEL[model]['resolution']['alevel'] = '''
                 h01="-0108"; h02="-0144"; h03="-0190"; h04="-0250"; h05="-0327";
@@ -127,6 +129,7 @@ D_MODEL['CanESM5-1-PAM'] = copy.deepcopy(D_MODEL['CanESM5-1'])
 
 # CanESM5.2 uses CLASSIC. Adjust soil depths
 model = 'CanESM5-2'
+assert model not in D_MODEL, f'{model} is already defined in D_MODEL'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-1'])
 D_MODEL[model]['resolution']['sdepth_bnds']=np.array([[0.,0.1],[0.1,0.2],[0.2,0.3],[0.3,0.4],[0.4,0.5],
        [0.5,0.6],[0.6,0.7],[0.7,0.8],[0.8,0.9],[0.9,1.0],[1.0,1.2],[1.2,1.6],[1.6,2.2],[2.2,3.0],[3.0,4.0],
@@ -136,19 +139,9 @@ D_MODEL[model]['resolution']['sdepth']=np.array([0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0
 del model
 D_MODEL['CanESM5-2-PAM'] = copy.deepcopy(D_MODEL['CanESM5-2'])
 
-model = 'CanESM5-GEM'
-D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5'])
-D_MODEL[model]['resolution'].update({
-    'delt'          : 1800.,  # AGCM timestep, units: seconds
-    'nlon'          : 360,   # no. of longitudes
-    'nlat'          : 180,    # no. of latitudes
-    'horizontal res'  : 'GEM_1x1_global',
-})
-
-del model
-
 # CanESM5.3 is the same as CanESM5.2 for now
 model = 'CanESM5-3'
+assert model not in D_MODEL, f'{model} is already defined in D_MODEL'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-2'])
 D_MODEL[model]['resolution']['alevel'] = '''
                 h01="-0108"; h02="-0144"; h03="-0190"; h04="-0250"; h05="-0327";
@@ -167,8 +160,16 @@ D_MODEL['CanESM5-3-PAM'] = copy.deepcopy(D_MODEL['CanESM5-3'])
 
 D_MODEL['CanESM5-3-HR'] = copy.deepcopy(D_MODEL['CanESM5-3'])
 
+
+
+###############################
+# GEM-based AGCM configurations
+###############################
+
 model = 'CanESM5-GEM'
+assert model not in D_MODEL, f'{model} is already defined in D_MODEL'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-2'])
+D_MODEL[model]['resolution'].pop('alevel')
 D_MODEL[model]['resolution']['alevel_thermodynamic'] = '''
                 h01="-0125"; h02="-0165"; h03="-0218"; h04="-0286"; h05="-0373";
                 h06="-0484"; h07="-0624"; h08="-0800"; h09="   10"; h10="   13";
@@ -193,95 +194,40 @@ D_MODEL[model]['resolution']['alevel_momentum'] = '''
                 h41="  885"; h42="  902"; h43="  916"; h44="  930"; h45="  944";
                 h46="  958"; h47="  972"; h48="  986"; h49="  995"; h50="     ";
             '''
-D_MODEL[model]['resolution'].update({
-    'delt'          : 1800.,  # AGCM timestep, units: seconds
-    'nlon'          : 360,   # no. of longitudes
-    'nlat'          : 180,    # no. of latitudes
-    'horizontal res'  : 'GEM_1x1_global',
-})
-del model
-
-model = 'CanESM6-0-MR'
-D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-GEM'])
-del model
-
-model = 'CanESM6-0-MR-C'
-D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-MR'])
-del model
-
-model = 'CanESM6-0-HR'
-D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-MR'])
-del model
-
-model = 'CanESM6-0-PAM'
-D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-MR'])
-del model
-
-model = 'CanESM6-0-HR050'
-D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-MR'])
-D_MODEL[model]['resolution'].update({
-    'delt'          : 1200.,  # AGCM timestep, units: seconds
-    'nlon'          : 720,   # no. of longitudes
-    'nlat'          : 360,    # no. of latitudes
-    'horizontal res'  : 'GEM_YYG050',
-})
-del model
-model = 'CanESM6-0-HR025'
-D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-MR'])
-D_MODEL[model]['resolution'].update({
-    'delt'          : 600.,  # AGCM timestep, units: seconds
-    'nlon'          : 1440,   # no. of longitudes
-    'nlat'          : 720,    # no. of latitudes
-    'horizontal res'  : 'GEM_YYG025',
-})
-del model
-
-
-# This is to produce CMORized files for purpose of testing CMIP7 ESGF publication process (Apr 2026)
-model = 'DUMMY-MODEL'
-D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-1'])
-del model
-
-
-model = 'CanESM5-GEM'
-D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-2'])
-D_MODEL[model]['resolution']['alevel'] = '''
-                h01="-0125"; h02="-0165"; h03="-0218"; h04="-0286"; h05="-0373";
-                h06="-0484"; h07="-0624"; h08="-0800"; h09="   10"; h10="   13";
-                h11="   16"; h12="   20"; h13="   25"; h14="   31"; h15="   39";
-                h16="   48"; h17="   58"; h18="   70"; h19="   84"; h20="  101";
-                h21="  120"; h22="  142"; h23="  167"; h24="  195"; h25="  227";
-                h26="  263"; h27="  303"; h28="  347"; h29="  394"; h30="  446";
-                h31="  502"; h32="  561"; h33="  619"; h34="  673"; h35="  720";
-                h36="  761"; h37="  796"; h38="  827"; h39="  853"; h40="  875";
-                h41="  893"; h42="  909"; h43="  923"; h44="  937"; h45="  951";
-                h46="  965"; h47="  979"; h48="  990"; h49="  997"; h50="     ";
-            '''
-D_MODEL[model]['resolution'].update({
-    'delt'          : 1800.,  # AGCM timestep, units: seconds
-    'nlon'          : 360,   # no. of longitudes
-    'nlat'          : 180,    # no. of latitudes
-    'horizontal res'  : 'GEM_1x1_global',
-})
-del model
-
-model = 'CanESM6-0-MR'
-D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-GEM'])
 D_MODEL[model]['resolution']['d_levs_req2out'].update({
     'alevel'        : 'hybrid_sigma_ln_pressure',
     'alevhalf'      : 'hybrid_sigma_ln_pressure_half'
 })
+D_MODEL[model]['resolution'].update({
+    'delt'          : 1800.,  # AGCM timestep, units: seconds
+    'nlon'          : 360,   # no. of longitudes
+    'nlat'          : 180,    # no. of latitudes
+    'horizontal res'  : 'GEM_1x1_global',
+})
+del model
+
+model = 'CanESM6-0-MR'
+assert model not in D_MODEL, f'{model} is already defined in D_MODEL'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-GEM'])
 del model
 
 model = 'CanESM6-0-MR-C'
+assert model not in D_MODEL, f'{model} is already defined in D_MODEL'
+D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-MR'])
+del model
+
+model = 'CanESM6-0-HR'
+assert model not in D_MODEL, f'{model} is already defined in D_MODEL'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-MR'])
 del model
 
 model = 'CanESM6-0-PAM'
+assert model not in D_MODEL, f'{model} is already defined in D_MODEL'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-MR'])
 del model
 
 model = 'CanESM6-0-HR050'
+assert model not in D_MODEL, f'{model} is already defined in D_MODEL'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-MR'])
 D_MODEL[model]['resolution'].update({
     'delt'          : 1200.,  # AGCM timestep, units: seconds
@@ -290,7 +236,9 @@ D_MODEL[model]['resolution'].update({
     'horizontal res'  : 'GEM_YYG050',
 })
 del model
+
 model = 'CanESM6-0-HR025'
+assert model not in D_MODEL, f'{model} is already defined in D_MODEL'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-MR'])
 D_MODEL[model]['resolution'].update({
     'delt'          : 600.,  # AGCM timestep, units: seconds
@@ -300,11 +248,6 @@ D_MODEL[model]['resolution'].update({
 })
 del model
 
-
-# This is to produce CMORized files for purpose of testing CMIP7 ESGF publication process (Apr 2026)
-model = 'DUMMY-MODEL'
-D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM5-1'])
-del model
 
 
 ###############################################################################
@@ -1604,7 +1547,6 @@ def load_ccc(
         #######################################################################
         # Vertical levels
         set_level_units = True
-        decode_levels = True
         
         if set_level_units:
             # Find what is the requested vertical dimension and use it to
@@ -1644,7 +1586,7 @@ def load_ccc(
                     + ', '.join(l))
             dv.update({'level_units' : level_units, 'level_type' : level_type})
 
-        if decode_levels:
+        if DECODE_LEVELS:
             # Assume that any negative values in the 'level' array are CCCma
             # level encoding for pressure levels above 10 hPa. 
             # The v.levels array from cccma_py seems to be in the wrong order
@@ -1741,7 +1683,7 @@ def load_ccc(
                     # Check that model levels are as expected
                     lev_str = d_expected[dn]
                     levs0 = parse_levels_string(lev_str)
-                    if decode_levels:
+                    if DECODE_LEVELS:
                         # decode the integers into floats
                         levs0 = np.array([decode_cccma_level(m) for m in levs0])
                     # levs0 is now an array containing the expected levels
@@ -2981,8 +2923,40 @@ def agcm_to_cmor(
                 lev_diff = np.diff(lev)
                 assert np.all(np.sign(lev_diff) == np.sign(lev_diff[0])), 'non-monotonic model levels'
 
-                d = D_MODEL[model]['resolution']
-                lev_bnds = get_lev_bnds(lev, d['lay'], d['plid'], d['pref'])
+                dmr = D_MODEL[model]['resolution']
+                lev_bnds = None
+                if level_set in ['alternate_hybrid_sigma', 'alternate_hybrid_sigma_half']:
+                    lev_bnds = get_lev_bnds(lev, dmr['lay'], dmr['plid'], dmr['pref'])
+ 
+                elif level_set in ['hybrid_sigma_ln_pressure', 'hybrid_sigma_ln_pressure_half']:
+                    if model_level_stagger:
+                        # If levels are the thermodynamic ones, use momentum levels as the bounds.
+                        # If levels are the momentum ones, don't include bounds.
+
+                        lev_str_m = dmr['alevel_momentum']
+                        lev_m = parse_levels_string(lev_str_m)
+                        if DECODE_LEVELS:
+                            # decode the integers into floats
+                            lev_m = np.array([decode_cccma_level(m) for m in lev_m])/1e3
+
+                        lev_str_t = dmr['alevel_thermodynamic']
+                        lev_t = parse_levels_string(lev_str_t)
+                        if DECODE_LEVELS:
+                            # decode the integers into floats
+                            lev_t = np.array([decode_cccma_level(m) for m in lev_t])/1e3
+
+                        if np.all(lev == lev_t):
+                            # levels are the thermodynamic ones
+                            lev_bnds = np.ones((len(lev),2))
+                            lev_bnds[:,0] = lev_m
+                            lev_bnds[:-1,1] = lev_m[1:]
+                            lev_bnds[-1,1] = 1
+                        else:
+                            lev_bnds = None
+                    else:
+                        raise Exception(f'How should {model} model level bounds be computed for {level_set} levels?')
+
+                del dmr
                     
                 model_level_units = D_MODEL[model]['resolution'][dn_req + ' units']
                 assert dv['level_units'] == model_level_units, \
@@ -2992,9 +2966,13 @@ def agcm_to_cmor(
                     'table_entry'   : level_set,
                     'units'         : dv['level_units'],
                     'coord_vals'    : lev,
-                    'cell_bounds'   : lev_bnds,
                 }
+                if lev_bnds is not None:
+                    d.update({
+                        'cell_bounds'   : lev_bnds
+                    })
                 d_cmor_axis[dn] = cmor.axis(**d)
+                del d
                 axis_ids += [ d_cmor_axis[dn] ]
                 
                 if level_set in ['alternate_hybrid_sigma', 'alternate_hybrid_sigma_half',
