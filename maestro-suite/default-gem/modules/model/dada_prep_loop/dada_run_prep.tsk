@@ -289,19 +289,21 @@ for index in $(seq 1 $inner_loop_count); do
   # river forcing
   # TODO: rivers will need to be remapped properly
   if [[ ${ln_rnf} != ".false." ]]  && [[ "$EXPNAME" != *"OMIP"* ]] ; then
+  for year in $(seq $year1 $year2); do
     # attempt to access file in database in case it already exists
-    access rvr_dada.nc rvr_dada.nc na
-    if [[ -L rvr_dada.nc ]] && [[ -e rvr_dada.nc ]] ; then
+    access tmp_y${year}.nc rvr_dada_y$( forcingYear ${year} ).nc na
+    if [[ -L tmp_y${year}.nc ]] && [[ -e tmp_y${year}.nc ]] ; then
       # file exists in DB; do not generate
       inDB=1
       echo "$( fileYear ${year} ) in database." >> rvr_status
-      release rvr_dada.nc
+      release tmp_${year}.nc
     else
+      release tmp_${year}.nc
       inDB=0
       # file not in database; proceed
       if [[ -z "${dada_river_remap}" ]] ; then
         # don't remap/rescale rivers; simply copy river file
-        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm/remap_canesm.py -o rvr_dada -y $( fileYear ${year} ) -t 3 >> rvr_status
+        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm/remap_canesm.py -o rvr_dada_yYYYY -y $( fileYear ${year} ) -t 3 >> rvr_status
       else
         # remap/rescale rivers; need to get files for that
         y1=$(echo ${inner_loop_start_year} | awk  '{printf "%04d",$1}')
@@ -310,22 +312,23 @@ for index in $(seq 1 $inner_loop_count); do
         access $remapFile $dada_river_remap
         access dpg.nc $dada_parent_grid || ln -s $dada_parent_grid dpg.nc # get parent grid for remapping
         # rescale
-        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm/remap_canesm.py -o rvr_dada -y $( fileYear ${year} ) -t 3 -v $remapFile -g dpg.nc >> rvr_status
+        with_venv "$DADA_VENV" python3 ${CANESM_SRC_ROOT}/CanNEMO/lib/remap_canesm/remap_canesm.py -o rvr_dada_scaled_yYYYY -y $( fileYear ${year} ) -t 3 -v $remapFile -g dpg.nc >> rvr_status
         # remove temporary files
         release -f $remapFile
         release -f dpg.nc
       fi
     fi
     # check if files in database or generatated
-    if [[ $inDB == 0 ]] && [ -z "$(ls ./rvr_dada.nc)" ] ; then
+    if [[ $inDB == 0 ]] && [ -z "$(ls ./rvr_dada_y*.nc)" ] ; then
       echo "ERROR: No river files!"
       exit 28
     elif [[ $inDB == 0 ]]; then
       # save files
-      for rvr in $(ls rvr_dada.*nc) ; do
-        save $rvr $rvr
+      for rvr in $(ls rvr_dada_y*.*nc) ; do
+        save $rvr ${rvr/y$( fileYear ${year} )/y$( forcingYear ${year} )}
       done
     fi
+  done
   fi
 
 done  # End Internal Loop
