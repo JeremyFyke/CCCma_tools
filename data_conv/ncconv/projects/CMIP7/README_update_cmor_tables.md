@@ -1,8 +1,13 @@
 ## Updating CMOR tables in ncconv
 
-As of Apr 2026 there are still semi-frequent updates to CMIP7 CMOR tables, so it's useful to have a systematic way to update and keep track of what version we have. 
+As of Apr 2026 there are still semi-frequent updates to CMIP7 CMOR variable tables, so it's useful to have a systematic way to update and keep track of what version is being used.
 This README documents how to do that.
 
+⚠️ The workflow for updating *only* the CVs json file differs - see the relevant section below.
+
+Updating the EMD info (related to the CVs json file) is also explained below.
+
+---
 
 ### Provenance of CMOR tables
 
@@ -17,10 +22,12 @@ Using CMIP7 as the example, this is the origin of CMOR table files:
 | ncconv/projects/CMIP7/cmor-tables/ | cmip7-cmor-tables/tables/*.json |
 | ncconv/projects/CMIP7/cmor-tables/CMIP7_CV.json | cmip7-cmor-tables/tables-cvs/cmor-cvs.json |
 
+---
 
-### Workflow for updating CMOR tables
+### Workflow for updating CMOR tables to a new official release (tagged) version
 
-Here is a workflow for updating CMIP7 CMOR tables in `ncconv` while keeping track of which version we're using.
+Here is a workflow for updating CMIP7 CMOR tables in `ncconv` while keeping track of which version is used.
+This should be done to update to a new release/tag of the variable tables.
 
 1. In `ncconv` go to `projects/CMIP7` and look at `cmor-tables/cmor_tables_version_log.json`, which should have a header like
 
@@ -72,4 +79,39 @@ overwriting the previous `cmor-tables` dir, and commit the changes.
 ⚠️ The `cmor_tables_version_log.json` file should not be manually edited!
 
 6. Update `CHANGELOG_CMIP7.md`.
+
+---
+
+### Workflow for updating only the CVs json file (not the variable tables)
+
+If *only* the CVs json file is being updated, this will probably not be a new release/tag in the CMOR tables repo, since releases are generally done only when the variable tables (CMIP7_ocean.json, etc) are updated.
+The CVs file has routine updates that mostly are of no consequence (e.g., grid labels used by other modelling centres) hence these changes aren not identified by versioned releases.
+
+1.  In `ncconv` go to `projects/CMIP7` and run
+
+```sh
+./get_cmor_tables.py CMIP7 latest
+```
+(assuming the latest version of the CVs file is wanted, otherwise specify a commit in the CMOR tables repo). This creates a dir with a name like `cmor-tables_1a37f64` in the current dir (the hash in the dir name is the latest CMOR tables commit).
+
+2. Replace the `CMIP7_CV.json` in `cmor-tables` with the one from the new dir (`cmor-tables_1a37f64` in this example).
+
+3. Commit the change in ncconv (after a sanity check of the git diff).
+
+⚠️ Don't update the `cmor-tables/cmor_tables_version_log.json` file. The header of this file indicates the offical CMOR tables release, and ncconv uses it to add the data request version as a global attribute in netcdf files. It is updated when the variable tables are updated.
+
+---
+
+### Workflow for updating the EMD info
+
+The info is stored in the `emd_info` dir and used by `ncconv` to assign grid labels.
+Once EMD info is registered it normally shouldn't change, so this is unlikely to need updating.
+But if it does, workflow is similar to above:
+```sh
+./get_emd_info.py
+```
+The file `emd_files.yaml` tells it what content is needed (for CCCma models) from the EMD repo.
+A dir with a name like `emd_info_06619ff9` is created in the current directory, containing the requested EMD info from the latest EMD repo commit (a commit can be given as optional input argument if for some reason a specific commit is needed).
+A logfile is also created, `emd_version_log.json`, indicating the EMD repo commit ("version"), url, etc.
+Assuming it all looks fine, rename the dir to `emd_info` and commit the changes.
 

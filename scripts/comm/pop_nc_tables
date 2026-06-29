@@ -94,7 +94,7 @@ function is_restart_arch()(
     if [[ "$exptab" == cfg_* ]] ; then
         # exptab is named like a archive, verify if in the archive
         echo "  nc_table: Querying the archive..." >&2
-        if hpcarchive -u $parent_archive_user -L -s -f $exptab -x -p $parent_archive_class 2>/dev/null | grep -q .; then
+        if hpcarchive -u $parent_archive_user -L -s -c $exptab -x -p $parent_archive_class 2>/dev/null | grep -q .; then
           rc=1 #  && echo "$exptab is named like a archive, and found" >&2
           echo "  nc_table: table found, Extracting..." >&2
         else
@@ -302,7 +302,7 @@ if [ $first_pass -eq 1 ]; then
               cp exptab_rs/experiments*.txt $ncconv_exptab ) >/dev/null 2>&1  && exists_any=1
             rm -rf exptab_rs
         elif [ $(is_restart_arch $exptab) -eq 1 ]; then # extract from archive and grab experiments.txt when is_arch
-            (hpcarcname=$(hpcarchive -u $parent_archive_user -L -s -f $exptab -x -p $parent_archive_class | head -1 ) && \
+            (hpcarcname=$(hpcarchive -u $parent_archive_user -L -s -c $exptab -x -p $parent_archive_class | head -1 ) && \
                hpcarcname=${hpcarcname##* } && \
                hpcarchive -p $parent_archive_class -u ${parent_archive_user} -r -c ${hpcarcname} && \
                cp ${hpcarcname}/config/netcdf_conv/experiments_table/experiments.txt $EXPTAB_DIR ) \

@@ -643,6 +643,7 @@
     "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
+    "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "1. Consistency with the codument checked by DY, i.e., for a Boussinesq model, M = sum (rhozero * dV) (see cmip6 doc p33). Note that nemo has masstot computed based on in-situ density (key_diaar5). 2. Post-processing: (1) rhozero * volo; (2) rhozero should be archived in the same file. "
   },
   "mfo_tavg-u-ht-sea": {
@@ -662,6 +663,7 @@
     "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
+    "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "1. Added by DY in offline computation routines (a mask file with 15 sections is provided by OS). 2. Post-processing: add definitions of oline."
   },
   "mlotst_tavg-u-hxy-sea": {
@@ -1441,6 +1443,7 @@
     "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
+    "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY. "
   },
   "so_tavg-ol-hxy-sea": {
@@ -1498,6 +1501,7 @@
     "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
+    "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "1. Added by DY (set key_diaar5)."
   },
   "sos_tavg-u-hxy-sea": {
@@ -1821,6 +1825,7 @@
     "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
+    "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY. "
   },
   "thetao_tavg-ol-hxy-sea": {
@@ -1954,6 +1959,7 @@
     "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
+    "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "1. Added by DY (set key_diaar5). "
   },
   "tos_tavg-u-hxy-sea": {
@@ -2106,6 +2112,7 @@
     "CCCma hist file": "1m_scalar_ar6 ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
+    "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": " 1. Consistency between the document and nemo code checked by DY (set key_diaar5)."
   },
   "vsf_tavg-u-hxy-sea": {
@@ -2524,6 +2531,7 @@
     "CCCma hist file": "1m_scalar_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
+    "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": " 1. Consistency between the document and nemo code checked by DY. 2. Post-processing: relative to rc3.1-pictrl multi-year mean value over 5201-6151."
   }
 }
