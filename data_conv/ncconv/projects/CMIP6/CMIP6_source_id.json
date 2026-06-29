@@ -2280,6 +2280,20 @@
             "release_year":"2019",
             "source_id":"CanESM5-CanOE"
         },
+        "CanESM6-0-MR": {
+            "model_component": {
+                "atmos": {
+                    "description": "Canadian Atmospheric Model version 6 (CanAM6), based on the CanAM6 physics package and the GEM dynamical core, discretized on 1 degree Yin Yang grids",
+                    "grid": "GEM 1 degree Yin Yang grids",
+                    "native_nominal_resolution": "100 km"
+                },
+                "ocean": {
+                    "description": "Adapted version of NEMO4.2.2 on the eORCA1 grid",
+                    "grid": "NEMO4.2 eORCA1 grid",
+                    "native_nominal_resolution": "100 km"
+                }
+            }
+        },
         "E3SM-1-0":{
             "activity_participation":[
                 "CFMIP",
