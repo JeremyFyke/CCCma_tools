@@ -1,0 +1,9 @@
+{
+    "project": "EMD",
+    "version": "06619ff9",
+    "config repo": {
+        "URL": "https://github.com/WCRP-CMIP/Essential-Model-Documentation",
+        "repo": "git@github.com:WCRP-CMIP/Essential-Model-Documentation.git",
+        "branch": "src-data"
+    }
+}

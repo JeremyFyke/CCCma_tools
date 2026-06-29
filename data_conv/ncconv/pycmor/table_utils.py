@@ -34,7 +34,12 @@ import pandas as pd
 import pycmor_to_deprecate
 import multiprocessing
 from pathlib import Path
+import importlib.metadata
 
+try:
+    CMOR_VERSION = importlib.metadata.version('cmor')
+except:
+    CMOR_VERSION = None
 
 # specific deployment specific locations
 _source_location_template = "/home/ords/crd/ccrn/{user}/{runid}/code/CanESM"        # gets overwritten if CCRNSRC is populated
@@ -106,6 +111,7 @@ def get_cmor_table_info(tab_dat, cmortables_dir, cmor_table, project):
     get_params.append('modeling_realm')  # tells convert_table() which module to use to convert data (amor or nmor)
     get_params.append('dimensions')
     get_params.append('units')
+    get_params.append('positive')
 
     cmor_table_file = '{}_{}.json'.format(project, cmor_table)
     filepath = os.path.join(cmortables_dir, cmor_table_file)
@@ -268,7 +274,7 @@ def convert_table(
             retraction information. Defaults to ``None``.
         exptable : str **optional**
             text file containing experiment information. Defaults to
-            ``'cmip6_experiments/cmip6_experiment.txt'``.
+            ``'experiments_table/experiments.txt'``.
         deflate : int **optional**
             desired deflate level for netCDF file
     """
@@ -290,13 +296,13 @@ def convert_table(
     cmorlogtab_dir      = os.path.join(cmorlog_dir,runid,log_suffix)    # runid/table specific cmor logs
     complogtab_dir      = os.path.join(complog_dir,runid,log_suffix)    # runid/table specific compliacne logs
     default_source_id   = 'CanESM5'                                     # default source id -> could maybe be a function arg
-
+    
     #-- setup files that will be used to list outputs by realm
     successful_output_log_dir = 'successful_outputs_by_realm'
     if not os.path.exists(successful_output_log_dir):
         mkclean_dir(successful_output_log_dir)
     successful_output_logfile = os.path.join(successful_output_log_dir, cmor_table)
-
+    
     if not nemo_mesh_mask_file:                                         # if the user didn't provide a nemo mesh mask file
         mask_pfx = 'sc_{runid}_{chunk}'.format(runid=runid,chunk=chunk)
         nemo_mesh_mask_file = "{}_mesh_mask.nc".format(mask_pfx)
@@ -381,7 +387,6 @@ def convert_table(
             err_text += " Halting conversion..."
             pycmor_logfile.write(err_text)
             raise Exception(err_text)
-
         # check if the runid is attached to the source id and use the source id minus the runid if so
         #   i.e. if source id = CanESM5-runid, look for variable tables for CanESM5
         if source_id.endswith(runid):
@@ -428,7 +433,7 @@ def convert_table(
     # Get information from the project's cmor tables and add it to tab_dat
     # (If the CCCma tables contain any of the same parameters, they will be overriden)
     get_cmor_table_info(tab_dat, cmortables_dir, cmor_table, project)
-    
+
     # Confirm that required parameters for each variable are present
     check_cccma_table(tab_dat)
 
@@ -669,6 +674,7 @@ def convert_table(
             print("Using {} as the nemo mask file!".format(nemo_mesh_mask_file))
             if not os.path.exists(nemo_mesh_mask_file):
                 result = access_file(nemo_mesh_mask_file, pycmor_logfile)
+
                 if result == 1:
                     exc_str = "Failed to access {}! Are you sure this file was saved?".format(nemo_mesh_mask_file)
                     exc_str += " If not, specify a known mask via the -m flag in the pycmor call!"
@@ -802,7 +808,7 @@ def convert_table(
 
             try:
                 # Read the dataset
-                vardata = xr.open_dataset(file4cmor, decode_times = False, mask_and_scale=False)
+                vardata = xr.open_dataset(file4cmor, decode_times = False, mask_and_scale = False)
 
                 # call nemo_to_cmor with args from the variable table
                 successful_conv = nmor.nemo_to_cmor('{}_{}.json'.format(project,cmor_table),
@@ -812,7 +818,7 @@ def convert_table(
                                                      str(tsvars[0]), # first index hard coded to deal with how optional deck operations name the variable
                                                      nemo_grid,
                                                      row,
-                                                     positive='down',
+                                                     positive=tab_dat[var]['positive'],
                                                      user_f=user_f,
                                                      cmor_logfile=cmor_logfile,
                                                      cmortables_dir=cmortables_dir,
@@ -822,7 +828,7 @@ def convert_table(
 
                 cmor_final_filename = cmor.get_final_filename()
 
-            # Handle exceptions
+            # Handle ejxceptions
             except Exception as exc:
                 errtxt = "{}\n{}\n".format(exc,traceback.format_exc())
                 if type(exc) == cmor.CMORError:
@@ -838,7 +844,8 @@ def convert_table(
             finally:
                 vardata.close()
                 nemo_grid.close()
-                nemo_cfg.close()
+                if nemo_cfg_file:
+                    nemo_cfg.close()
 
         elif conv_realm == 'atmos' and diagnostics == 'CanPROC':
 
@@ -958,7 +965,23 @@ def convert_table(
                'cmor_logfile'  : cmor_logfile,
                'production'    : production,
                'cmortables_dir' : cmortables_dir,
+               'deflate'        : deflate
             }
+        
+            # Special handling of GEM vertical model levels
+            if 'alevel' in row['dimensions']:
+                if 'CanESM6' in source_id or 'GEM' in source_id:
+                    if not row['CCCma target vertical grid'] == None :
+                        if row['CCCma target vertical grid'] == 'ILEV':
+                            #special case, old (and, as far as I can tell, unused) ILEV definition
+                            d['model_level_stagger'] = 'thermodynamic'
+                        else:
+                            d['model_level_stagger'] = row['CCCma target vertical grid']
+                    else: #default to thermodynamic grid
+                        d['model_level_stagger'] = 'thermodynamic'
+                    if not d['model_level_stagger'] in ['thermodynamic', 'momentum']:
+                        raise Exception(f"Invalid 'CCCma target vertical grid' specified for variable {var}. Options are 'thermodynamic' and 'momentum'")
+
             if parallelize:
                 amor_queue = multiprocessing.Manager()
                 d_return = amor_queue.dict()
@@ -1310,7 +1333,6 @@ def access_file(fn, logfile=None, out_path=Path.cwd()):
     """
     print("trying to access {}".format(fn))
     subprocess.call(['access', fn, fn], cwd=out_path)
-
     if not Path(out_path, fn).exists():
     # verify the output file was created
         if logfile:
@@ -1407,7 +1429,14 @@ def create_user_table(runid, vardat, realm, model_hash="Unknown", user_f_templat
         user_tab['DISCLAIMER'] = Disclaimer
 
     # replace with pertinent experiment info
-    source_id_f = os.path.join(CV_dir,"{project}_source_id.json".format(project=project))
+    if project in ['CMIP7']:
+        # For CMIP7, this file with info about the model is not an officially provided CVs file.
+        source_id_f = f'{project}-CCCma_source_id.json'
+    else:
+        # In CMIP6 (or similar projects) CMIP6_source_id.json is an officially provided CVs file
+        # with info about models.
+        source_id_f = f'{project}_source_id.json'
+    source_id_f = os.path.join(CV_dir, source_id_f)
 
     user_tab, setexp_err = set_exp_info(user_tab, runid, realm, model_hash=model_hash, 
                                         expdict=expdict, source_id_f=source_id_f, production=production,
@@ -1585,11 +1614,14 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
             # CMIP6-era behaviour: variant indices are passed to CMOR without the letter ("1", etc)
             updated_user_tab[var_inf[0]] = ind
     #     updated_user_tab[var_inf[0]] = ind
-    # breakpoint()
 
     # parent experiment ID and variant label
     parent_runid = runid_dat['Parent Run ID']
-    if not parent_runid == 'none':
+    if parent_runid.lower() in ['', 'none', 'no parent']:
+        parent_defined = False
+    else:
+        parent_defined = True
+    if parent_defined:
         try:
             parent_srcID    = expdict[parent_runid]['Source ID']
             parent_expID    = expdict[parent_runid]['Experiment ID']
@@ -1613,7 +1645,7 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
             parent_actvID   = expdict[runid]['Activity ID']
             parent_varlbl   = expdict[runid]['Variant Label']
             exptbl_brncht_prnt = runid_dat['Branch Time in Parent']
-    else: # case when parent_runid == 'none'
+    else:
         parent_runid    = "no parent"
         parent_srcID    = expdict[runid]['Source ID']
         parent_expID    = "no parent"
@@ -1644,6 +1676,11 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
     # model grid information
     #   -- get source id info from pertinent CV file
     source_id = runid_dat['Source ID']
+    
+     # check if the runid is attached to the source id and use the source id minus the runid if so
+    if source_id.endswith(runid):
+        source_id = source_id.replace("-{}".format(runid),"")
+
     with open(source_id_f,'r') as f:
         source_id_dct    = json.load(f)
 
@@ -1661,8 +1698,14 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
     #   -- extract component information
     source_comp_info = source_id_dct['source_id'][source_id]['model_component'][realm]
 
-    # -- extract grid info (this regex searches for text between parentheses)
-    grid = re.search('(?<=\\().*(?=\\))',source_comp_info['description']).group(0)
+    if project in ['CMIP7']:
+        # 'grid' is an optional attribute in CMIP7.
+        # Note that the realm determined source_comp_info (above) is either 'atmos' or 'ocean',
+        # as set in deduce_conversion_realm().
+        grid = source_comp_info['grid']
+    else:
+        # -- extract grid info (this regex searches for text between parentheses)
+        grid = re.search('(?<=\\().*(?=\\))',source_comp_info['description']).group(0)
 
     # -- set grid and nominal resolution
     updated_user_tab['grid']                = grid
@@ -1675,9 +1718,19 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
     updated_user_tab['CCCma_runid']         = runid
     updated_user_tab['CCCma_parent_runid']  = parent_runid
 
-    # readable strings for the branch time
-    updated_user_tab['YMDH_branch_time_in_parent'] = exptbl_brncht_prnt
-    updated_user_tab['YMDH_branch_time_in_child']  = exptbl_brncht_chld
+    if parent_defined:
+        # readable strings for the branch time
+        updated_user_tab['YMDH_branch_time_in_parent'] = exptbl_brncht_prnt
+        updated_user_tab['YMDH_branch_time_in_child']  = exptbl_brncht_chld
+    else:
+        if CMOR_VERSION and CMOR_VERSION > '3.14.2':
+            # Since CMOR 3.14.2 parent info is not written to the output file if there is no parent.
+            # https://github.com/PCMDI/cmor/releases/tag/3.14.2
+            # An error is thrown if parent_experiment_id is present when the run has no parent (the
+            # release notes neglect to mention that, but the issue does: https://github.com/PCMDI/cmor/pull/940).
+            # If parent_experiment_id is absent, CMOR will automatically remove other parent-related attributes.
+            # So it's sufficient here to just remove parent_experiment_id.
+            del updated_user_tab['parent_experiment_id']
 
     return updated_user_tab, err_log
 
@@ -2401,3 +2454,48 @@ def run_optional_deck(optdeck, tsvars_L, diagfiles, pfx, conv_realm,
         os.chdir(cwd)
         shutil.rmtree(wrk_dir)
     return success, outfile, logtxt
+
+def get_emd_grid_label(source_id: str, conv_realm: str, project: str) -> dict:
+    '''
+    Get grid label from EMD if needed for a given project and source id.
+    The project dir is checked to see if there's an EMD info dir.
+    If there is, it should contain info about the grid labels (in json files).
+    The info is returned it in a dict indexed by the grid label.
+    '''
+    # Check for EMD info dir
+    emd_dir = os.path.join('projects', project, 'emd_info')
+    if not os.path.exists(emd_dir):
+        # If there's no EMD info dir, assume this project doesn't require a grid label from EMD
+        # (e.g., CMIP6 didn't use this but CMIP7 does).
+        print(f'{emd_dir} not found - grid label will not be set from EMD')
+        return None
+    get_attrs = [
+        # Attributes of horizontal grid cells to get, in case they're needed for grid verification.
+        # Definitions of these terms are given in the EMD spec: https://doi.org/10.5281/zenodo.15439551
+        'n_cells',
+        'southernmost_latitude',
+        'westernmost_longitude',
+        'region'
+    ]
+    mapping = {
+        # Eligible output grids for each source id
+        'CanESM5-1': {
+            'atmos': ['g120'],
+            'ocean': ['g127', 'g119', 'g128']
+        },
+        'CanESM6-0-MR': {
+            'atmos': ['g150'],
+            'ocean': ['g147', 'g148', 'g149']
+        }
+    }
+    if source_id not in mapping:
+        raise ValueError(f'Unknown source_id for EMD grid label: {source_id}')
+    grid_labels = {}
+    get_labels = mapping[source_id][conv_realm]
+    for label in get_labels:
+        filepath = os.path.join(emd_dir, 'horizontal_grid_cell', f'{label}.json')
+        with open(filepath) as f:
+            d = json.load(f)
+        grid_labels[label] = {attr:d[attr] for attr in get_attrs}
+        del d
+    return grid_labels

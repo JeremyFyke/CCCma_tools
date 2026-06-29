@@ -75,6 +75,12 @@ esac
 cd $SCRIPT_DIR
 NCCONV_HASH=$(git rev-parse HEAD)           # hash of ncconv
 NCCONV_DIR=$(git rev-parse --show-toplevel) # absolute path of ncconv repo
+
+if [[ $(basename -- $NCCONV_DIR) == "CCCma_tools" ]]; then
+    # Set NCCONV_DIR correctly when this is invoked within CCCma_tools repo instead of ncconv repo
+    NCCONV_DIR=$NCCONV_DIR/data_conv/ncconv
+fi
+
 cd $CWD
 
 #=========================

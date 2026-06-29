@@ -83,11 +83,11 @@ class nmor_var( object ):
         # and/or latitudinal extent
         self.has_x = 'x' in self.vardata.dims
         if self.has_x: # Need to additionally check that the coordinate is more than 1 entry
-            if self.vardata.dims['x'] < 2:
+            if self.vardata.sizes['x'] < 2:
                 self.has_x = False
         self.has_y = 'y' in self.vardata.dims
         if self.has_y: # Need to additionally check that the coordinate is more than 1 entry
-            if self.vardata.dims['y'] < 2:
+            if self.vardata.sizes['y'] < 2:
                 self.has_y = False
 
         # Check CMOR-dims to see if this variable should have a time dimension
@@ -245,6 +245,8 @@ class nmor_var( object ):
                 mask = nemo_grid['umask'][0,0,...]
             elif self.hor_stagger == 'v':
                 mask = nemo_grid['vmask'][0,0,...]
+            elif self.hor_stagger == 'f':
+                mask = nemo_grid['fmask'][0,0,...]
         elif self.field_type == '3d':
             nz = len(self.vardata[self.depth_var])
             if   self.hor_stagger == 't' and not self.is_bgc:
@@ -255,6 +257,8 @@ class nmor_var( object ):
                 mask = nemo_grid['umask'][0,:nz,...]
             elif self.hor_stagger == 'v':
                 mask = nemo_grid['vmask'][0,:nz,...]
+            elif self.hor_stagger == 'f':
+                mask = nemo_grid['fmask'][0,:nz,...]
 
         if not self.has_t:
             mask = mask.squeeze()
@@ -272,7 +276,7 @@ class nmor_var( object ):
         # Set the correct name for the lat/lon variable to use
         lat_varname = 'gphi'
         lon_varname = 'glam'
-        # squeeze in case the varaibel have a time dimension = 1. 
+        # squeeze in case the variable have a time dimension = 1.
         center_lats = np.array(grid[lat_varname+self.hor_stagger])
         center_lons = np.array(grid[lon_varname+self.hor_stagger])
         center_lats = center_lats.squeeze()
@@ -287,6 +291,9 @@ class nmor_var( object ):
         elif self.hor_stagger == 'v':
             lat_varname += 'u'
             lon_varname += 'u'
+        elif self.hor_stagger == 'f':
+            lat_varname += 't'
+            lon_varname += 't'
         else:
             raise ValueError("Undefined horizontal stagger")
 
@@ -358,6 +365,7 @@ class nmor_var( object ):
             vertices_longitude[i,j,3] = lons[i,   j] - 2*dlon
 
         return vertices_latitude, vertices_longitude
+
     def calc_lat_bnds( self ):
         """
         Calculate the latitude bounds given a vector of latitudes. The south bound is calculated as halfway between

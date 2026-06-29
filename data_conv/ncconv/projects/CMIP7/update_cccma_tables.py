@@ -159,6 +159,8 @@ if __name__ == '__main__':
         "CCCma hist var frequency": "",
         "CCCma comment": ""
     })
+    if diagnostics == 'CanPROC':
+        cccma_var_defaults.pop("CCCma optional deck")
 
     new_cccma_tables = defaultdict(dict)
     for uid, var_info in dreq_updated['Compound Name'].items():
@@ -207,7 +209,8 @@ if __name__ == '__main__':
                 # If variable is in the previous table, keep all the CCCma-specific info
                 current_cccma_var_info = cccma_table_old[var_name]
                 for attr in cccma_var_defaults:
-                    cccma_var_info[attr] = current_cccma_var_info[attr]
+                    if attr in current_cccma_var_info:
+                        cccma_var_info[attr] = current_cccma_var_info[attr]
 
         # Set var_name to the "variable_entry" key in the _updated_ CMOR tables
         # (i.e., the CMOR tables derived from the updated DR)

@@ -106,7 +106,15 @@ function get_tables(){
     cp -r ${src_dir}/* ${dest_dir}/projects/${conv_project}
     conv_cmor_table_dir=${dest_dir}/projects/${conv_project}/cmor-tables
     conv_main_cv_file=$conv_cmor_table_dir/${conv_project}_CV.json
-    conv_source_id_file=${dest_dir}/projects/${conv_project}/${conv_project}_source_id.json
+
+    if [[ ${conv_project} == "CMIP7" ]]; then
+        # this file is no longer part of the official CMOR tables, but we need it for pycmor
+        # hence, we have added the "CCCma" label to indicate it was created by us
+        source_id_prefix="${conv_project}-CCCma"
+    else 
+        source_id_prefix=${conv_project}
+    fi
+    conv_source_id_file=${dest_dir}/projects/${conv_project}/${source_id_prefix}_source_id.json
 }
 
 function add_to_tables(){
@@ -133,7 +141,7 @@ function add_to_tables(){
     fi
 
     # define paths to the supplemental json files
-    extra_var_file="${path2extra_json_files}/${file_prefix}vars.json"
+    extra_var_file="${path2extra_json_files}/${file_prefix}${conv_project}_vars.json"
     extra_activity_id_file="${path2extra_json_files}/${file_prefix}activity_ids.json"
     extra_source_id_file="${path2extra_json_files}/${file_prefix}source_ids.json"
     extra_exp_id_file="${path2extra_json_files}/${file_prefix}experiment_ids.json"
@@ -148,7 +156,7 @@ function add_to_tables(){
     # add new variables
     if [[ "$add_cccma_vars" == "1" ]]; then
         if [[ -e $extra_var_file ]]; then
-            alter_cmor_tabs add2vartabs $extra_var_file $vartab_source_id -c $conv_variable_table_dir -C $conv_cmor_table_dir
+            alter_cmor_tabs add2vartabs_${conv_project} $extra_var_file $vartab_source_id -c $conv_variable_table_dir -C $conv_cmor_table_dir
         fi
     fi
 
@@ -169,7 +177,7 @@ function add_to_tables(){
     fi
 
     # add new subexperiment ids
-    if [[ -e $extra_subexp_id_file ]]; then
+    if [[ -e $extra_subexp_id_file && $conv_main_cv_file != *"CMIP7"* ]]; then #exclude these in CMIP7
         alter_cmor_tabs add2cv --subexp $extra_subexp_id_file --CV $conv_main_cv_file
     fi
 
@@ -200,7 +208,9 @@ function check_tables(){
 
     check_CVs -q --src $source_id --CV $conv_main_cv_file       || source_id_present=0
     check_CVs -q --exp $exp_id --CV $conv_main_cv_file          || experiment_id_present=0
-    check_CVs -q --subexp $subexp_id --CV $conv_main_cv_file    || subexperiment_id_present=0
+    if [[ $conv_main_cv_file != *"CMIP7"*  ]]; then  # we don't need subexperiment_id in cmip7
+        check_CVs -q --subexp $subexp_id --CV $conv_main_cv_file    || subexperiment_id_present=0
+    fi
     check_CVs -q --act $activity_id --CV $conv_main_cv_file     || activity_id_present=0
     if (( source_id_present != 1 )) || (( activity_id_present != 1 )) ||
        (( experiment_id_present != 1 )) || (( subexperiment_id_present != 1 )); then
