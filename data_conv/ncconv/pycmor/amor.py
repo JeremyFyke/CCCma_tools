@@ -3156,11 +3156,33 @@ def agcm_to_cmor(
                     cmor.zfactor(**d)
 
                 elif level_set in ['hybrid_sigma_ln_pressure', 'hybrid_sigma_ln_pressure_half']:
-                    # Get A,B level coefficients for the model levels ('lev') as
-                    # well as their bounds ('lev_bnds').
+                    # Define zfactors for the model levels (lev) and their bounds (lev_bnds).
+                    # These allow users to calculate pressure on model levels given surface pressure.
+                    #
+                    # The CF convention entry for this this type of model level specifies pressure as:
+                    #   p(n,k,j,i) = p0 * eta(k) * ( ps(n,j,i)/p0 )**b(k)
+                    # where eta is the dimension model level coordinate taking values in the range [0,1].
+                    # In CMORized output files, eta = lev. So this formula can be written:
+                    #   p = p0*lev*(ps/p0)**b
+                    # The gem_model_level_AB() function produces A,B such that
+                    #   ln(p) = A + B*ln(ps/p0)
+                    # which rewritten in terms of p is
+                    #   p = exp(A)*(ps/p0)**B
+                    # hence B = b and exp(A) = p0*lev (or, p0*eta), and A can be written as
+                    #   A = ln(eta) + ln(p0)
+                    # as give in gem_model_level_AB().
+                    #
+                    # The flag include_a is an option here in case it's desirable in future to include
+                    # the above A in files. However it's not needed because lev, p0 and b are sufficient.
+                    # If in future A is included, the zfactors in the project's coordinate json file
+                    # (e.g. CMIP7_coordinate.json) need to include "a", otherwise CMOR will skip writing it
+                    # (tested in CMOR 3.15.2).
+                    include_a = False
+
                     dmr = D_MODEL[model]['resolution']
                     p0, rmin, rmax = dmr['p0'], dmr['rmin'], dmr['rmax']
                     a, b = gem_model_level_AB(lev, rmin, rmax, p0)
+
 
                     # This might be better placed or handled, but we need to set these differently depending 
                     # on whether 'must_have_bounds' is set for this coordinate
@@ -3179,15 +3201,18 @@ def agcm_to_cmor(
                         a_name = 'a'
                         b_name = 'b'
 
-                    # Create CMOR zfactors corresponding to the A,B coefficients.
-                    d = {
-                        'zaxis_id'          : d_cmor_axis[dn],
-                        'axis_ids'          : [d_cmor_axis[dn],],
-                        'zfactor_name'      : a_name,
-                        'zfactor_values'    : a,
-                        'zfactor_bounds'    : a_bnds,
-                    }
-                    cmor.zfactor(**d)
+
+                    # Create CMOR zfactors
+                    if include_a:
+                        d = {
+                            'zaxis_id'          : d_cmor_axis[dn],
+                            'axis_ids'          : [d_cmor_axis[dn],],
+                            'zfactor_name'      : a_name,
+                            'zfactor_values'    : a,
+                            'zfactor_bounds'    : a_bnds,
+                        }
+                        cmor.zfactor(**d)
+
                     d = {
                         'zaxis_id'          : d_cmor_axis[dn],
                         'axis_ids'          : [d_cmor_axis[dn],],
