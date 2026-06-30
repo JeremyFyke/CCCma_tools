@@ -16,7 +16,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "masscello_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.masscello.tavg-ol-hxy-sea.dec.glb",
@@ -35,7 +36,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "The Boussinesq reference density rhozero is 1026.0 kg m-3"
+    "CCCma comment": "",
+    "CCCma internal comment": "The Boussinesq reference density rhozero is 1026.0 kg m-3"
   },
   "masso_tavg-u-hm-sea": {
     "CMIP7 Compound Name": "ocean.masso.tavg-u-hm-sea.dec.glb",
@@ -54,7 +56,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "opottemptend_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.opottemptend.tavg-ol-hxy-sea.dec.glb",
@@ -73,7 +76,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "so_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.so.tavg-ol-hxy-sea.dec.glb",
@@ -92,7 +96,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "tauuo_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.tauuo.tavg-u-hxy-sea.dec.glb",
@@ -111,7 +116,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "tauvo_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.tauvo.tavg-u-hxy-sea.dec.glb",
@@ -130,7 +136,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "thetao_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.thetao.tavg-ol-hxy-sea.dec.glb",
@@ -149,7 +156,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "thkcello_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.thkcello.tavg-ol-hxy-sea.dec.glb",
@@ -168,7 +176,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "volcello_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.volcello.tavg-ol-hxy-sea.dec.glb",
@@ -187,7 +196,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "volo_tavg-u-hm-sea": {
     "CMIP7 Compound Name": "ocean.volo.tavg-u-hm-sea.dec.glb",
@@ -206,6 +216,7 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   }
 }

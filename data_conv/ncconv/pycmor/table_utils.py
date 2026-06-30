@@ -783,6 +783,45 @@ def convert_table(
                                         frequency=frequency, region=region)
         pycmor_logfile.write(setusertab_err)
 
+        if conv_realm == 'atmos':
+            # Load user input JSON once per variable
+            with open(user_f, "r") as f:
+                user_input = json.load(f)
+
+            # CMOR tables location and setup
+            cmor_setup_config = {
+                "inpath": str(cmortables_dir),
+                "netcdf_file_action": cmor.CMOR_REPLACE_4,
+            }
+
+            if cmor_logfile and isinstance(cmor_logfile, str):
+                cmor_setup_config.update({'logfile' : cmor_logfile})
+            cmor.setup(**cmor_setup_config)
+
+            # Get grid label from EMD, if applicable (introduced for CMIP7)
+            source_id = user_input['source_id']
+            # check for runid in source_id and remove it to find correct grid info
+            if source_id.endswith(user_input['CCCma_runid']):
+                tmp_source_id = source_id.replace("-{}".format(user_input['CCCma_runid']),"")
+            else:
+                tmp_source_id = source_id
+
+            grid_labels = get_emd_grid_label(tmp_source_id, 'atmos', project)
+            if grid_labels:
+                # Update user table with the grid label.
+                # Dict grid_labels specifies the eligible grib labels for this source_id.
+                if len(grid_labels) == 1:
+                    # Only one choice of grid label for this model
+                    grid_label = next(iter(grid_labels.keys()))
+                    user_input['grid_label'] = grid_label
+                else:
+                    raise Exception(f'More than one grid label is available for {source_id}, need to specify which to use')
+                with open(user_f, 'w') as f:
+                    json.dump(user_input, f, indent=4, sort_keys=True) # indenting and sorting make the json file readable by humans
+                    print(f'Updated {user_f} with grid_label={grid_label}')
+
+            cmor.dataset_json(str(user_f))
+
         # -- Convert ocean  Realms
         if conv_realm == 'ocean':
 
@@ -857,10 +896,13 @@ def convert_table(
                 diagvar = str(row['CCCma TS var name'])
                 diagfile, _, _ = str(row['CMIP6 Compound Name']).partition('.')
                 unique_filename = f"{diagvar}_{diagfile}.nc"
-                # This is kludggy, but works
-                mon_tables = ["Amon", "AERmon", "CFmon", "Emon"]
-                if diagfile in mon_tables:
+                # Obtain surface pressure data to go with alevel's zfactor
+                if frequency == 'mon':
                     ps_filename = f"{cmor_ps_varname}_Amon.nc"
+                elif frequency == 'day':
+                    ps_filename = f"{cmor_ps_varname}_CFday.nc"
+                elif frequency == '6hr':
+                    ps_filename = f"{cmor_ps_varname}_6hrLev.nc"
                 else:
                     ps_filename = f"{cmor_ps_varname}_{diagfile}.nc"
             # get table information
@@ -868,18 +910,7 @@ def convert_table(
             # d_return = amor_queue.dict()
 
             try:
-                # Load user input JSON once per variable
-                with open(user_f, "r") as f:
-                    user_input = json.load(f)
 
-                cmor_setup_config = {
-                    "inpath": str(cmortables_dir),
-                    "netcdf_file_action": cmor.CMOR_REPLACE_4,
-                }
-
-                cmor.setup(**cmor_setup_config)
-                cmor.dataset_json(str(user_f))
-                user_input = canproc_amor.load_user_input(user_f)
                 file_dir = find_canproc_file(unique_filename, pycmor_logfile)
 
                 if file_dir == None:
@@ -893,9 +924,23 @@ def convert_table(
                     notfound += 1
                     continue
 
-                #shot in the dark for obtaining ps data for processing 3D fields on model levels
-                file_dir_ps = find_canproc_file(ps_filename, pycmor_logfile)
-                ps_file = Path(file_dir_ps) if file_dir_ps is not None else None
+                #if 'alevel' in row['dimensions'] or 'alevhalf' in row['dimensions']:
+                if 'alevel' in row['dimensions']:
+                    file_dir_ps = find_canproc_file(ps_filename, pycmor_logfile)
+                    ps_file = Path(file_dir_ps) if file_dir_ps is not None else None
+                elif 'alevhalf' in row['dimensions']:
+                    #pretend variable is not found, and move on
+                    handle_access_failure(
+                        unique_filename,
+                        var,
+                        row["priority"],
+                        pycmor_logfile,
+                        notfound_vars,
+                    )
+                    notfound += 1
+                    continue
+                else:
+                    ps_file = None
 
 
                 # Run conversion directly (no multiprocessing for now)
