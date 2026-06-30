@@ -16,7 +16,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "rlus_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.rlus.tavg-u-hxy-si.day.glb",
@@ -35,7 +36,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "rsds_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.rsds.tavg-u-hxy-si.day.glb",
@@ -54,7 +56,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "rsus_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.rsus.tavg-u-hxy-si.day.glb",
@@ -73,7 +76,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "siage_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.siage.tavg-u-hxy-si.day.glb",
@@ -92,7 +96,8 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "siconc_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "seaIce.siconc.tavg-u-hxy-u.day.glb",
@@ -111,7 +116,8 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Updated by NL, part of the field defined in XIOS."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Updated by NL, part of the field defined in XIOS."
   },
   "siconca_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "seaIce.siconca.tavg-u-hxy-u.day.glb",
@@ -130,7 +136,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "sifb_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.sifb.tavg-u-hxy-si.day.glb",
@@ -149,7 +156,8 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "siflcondbot_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.siflcondbot.tavg-u-hxy-si.day.glb",
@@ -168,7 +176,8 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "siflcondtop_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.siflcondtop.tavg-u-hxy-si.day.glb",
@@ -187,7 +196,8 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "sifllattop_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.sifllattop.tavg-u-hxy-si.day.glb",
@@ -206,7 +216,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "siflsensbot_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.siflsensbot.tavg-u-hxy-si.day.glb",
@@ -225,7 +236,8 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "siflsenstop_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.siflsenstop.tavg-u-hxy-si.day.glb",
@@ -244,7 +256,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "siflswdbot_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.siflswdbot.tavg-u-hxy-si.day.glb",
@@ -263,7 +276,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "sihc_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "seaIce.sihc.tavg-u-hxy-sea.day.glb",
@@ -282,7 +296,8 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "siitdconc_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.siitdconc.tavg-u-hxy-si.day.glb",
@@ -301,7 +316,8 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "siitdsnconc_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.siitdsnconc.tavg-u-hxy-si.day.glb",
@@ -320,7 +336,8 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "siitdsnthick_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.siitdsnthick.tavg-u-hxy-si.day.glb",
@@ -339,7 +356,8 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "siitdthick_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.siitdthick.tavg-u-hxy-si.day.glb",
@@ -358,7 +376,8 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "simpconc_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.simpconc.tavg-u-hxy-si.day.glb",
@@ -377,7 +396,8 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "simpeffconc_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.simpeffconc.tavg-u-hxy-si.day.glb",
@@ -396,7 +416,8 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "simprefrozen_tavg-u-hxy-simp": {
     "CMIP7 Compound Name": "seaIce.simprefrozen.tavg-u-hxy-simp.day.glb",
@@ -415,7 +436,8 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "simpthick_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.simpthick.tavg-u-hxy-si.day.glb",
@@ -434,7 +456,8 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "sirdgconc_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.sirdgconc.tavg-u-hxy-si.day.glb",
@@ -453,7 +476,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "sisali_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.sisali.tavg-u-hxy-si.day.glb",
@@ -472,7 +496,8 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "sisaltmass_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.sisaltmass.tavg-u-hxy-si.day.glb",
@@ -491,7 +516,8 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "sisnhc_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.sisnhc.tavg-u-hxy-si.day.glb",
@@ -510,7 +536,8 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "sispeed_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.sispeed.tavg-u-hxy-si.day.glb",
@@ -529,7 +556,8 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Updated by NL, part of the field defined in XIOS."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Updated by NL, part of the field defined in XIOS."
   },
   "sitempbot_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.sitempbot.tavg-u-hxy-si.day.glb",
@@ -548,7 +576,8 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "sitempsnic_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.sitempsnic.tavg-u-hxy-si.day.glb",
@@ -567,7 +596,8 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "sithick_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.sithick.tavg-u-hxy-si.day.glb",
@@ -586,7 +616,8 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Updated by NL, part of the field defined in XIOS."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Updated by NL, part of the field defined in XIOS."
   },
   "sithick_tavg-u-hxy-sir": {
     "CMIP7 Compound Name": "seaIce.sithick.tavg-u-hxy-sir.day.glb",
@@ -605,7 +636,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": ""
   },
   "sitimefrac_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "seaIce.sitimefrac.tavg-u-hxy-sea.day.glb",
@@ -624,7 +656,8 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Updated by NL, part of the field_def_nemo-ice.xml"
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Updated by NL, part of the field_def_nemo-ice.xml"
   },
   "siu_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.siu.tavg-u-hxy-si.day.glb",
@@ -643,7 +676,8 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Updated by NL, part of the field_def_nemo-ice.xml"
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Updated by NL, part of the field_def_nemo-ice.xml"
   },
   "siv_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.siv.tavg-u-hxy-si.day.glb",
@@ -662,7 +696,8 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Updated by NL, part of the field_def_nemo-ice.xml"
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Updated by NL, part of the field_def_nemo-ice.xml"
   },
   "snd_tavg-u-hxy-sn": {
     "CMIP7 Compound Name": "seaIce.snd.tavg-u-hxy-sn.day.glb",
@@ -681,7 +716,8 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Updated by NL, part of the field defined in XIOS."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Updated by NL, part of the field defined in XIOS."
   },
   "ts_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.ts.tavg-u-hxy-si.day.glb",
@@ -700,6 +736,7 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Updated by NL, part of the field defined in XIOS."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Updated by NL, part of the field defined in XIOS."
   }
 }

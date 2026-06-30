@@ -50,7 +50,7 @@ def load_cmor_tables(cmortable: Path, project: str = "CMIP6") -> dict:
 
 def sanitize_nonfinite(arr: np.ndarray, fill_value: float = 1.0e20) -> np.ndarray:
     """Replace NaN/Inf with a finite fill value for CMOR compatibility."""
-    out = np.asarray(arr, dtype=np.float64)
+    out = np.asarray(arr, dtype=np.float32)
     return np.nan_to_num(out, nan=fill_value, posinf=fill_value, neginf=-fill_value)
 
 
@@ -116,7 +116,11 @@ def define_axes(data, bounds, dimension_str: str, user_input: dict) -> tuple[lis
     # ---- Vertical axis (model/hybrid levels) --------------------------------
     if "alevel" in data.dims:
         # CMOR dimension names from table
-        alev_table_entry = data.alevel.attrs.get("CMIP7_coordinate", None)
+        alev_dim = find_dim("alev")
+        if alev_dim == "alevel":
+            alev_table_entry = data.alevel.attrs.get("CMIP7_coordinate", None)
+        elif alev_dim == "alevhalf":
+            alev_table_entry = "hybrid_sigma_ln_pressure_half"
         if alev_table_entry:
             alevel_bnds = bounds.get("alevel_bnds")
             if alevel_bnds is None:
@@ -208,7 +212,6 @@ def agcm_to_cmor(
     deflate: int = 1,
 ) -> bool:
     """
-    Minimal CMORization for 2D gridded data.
     Assumes incoming data already has lat/lon/time with no preprocessing needed.
 
     For variables with a hybrid vertical coordinate (alevel dimension), ps_file
@@ -230,7 +233,7 @@ def agcm_to_cmor(
         lon_bnds = None
 
     bounds = {
-        "lat_bnds": ds["lat_bnds"].values.transpose(),
+        "lat_bnds": ds["lat_bnds"].values.transpose() if "lat_bnds" in ds else None,
         "lon_bnds": lon_bnds,
         "level_bnds": ds["level_bnds"].values.transpose() if "level_bnds" in ds else None,
     }
@@ -276,7 +279,7 @@ def agcm_to_cmor(
     ps_values = None
 
     # Define zfactors for hybrid vertical coordinate if present
-    if 'alevel' in zfactor_axes and 'alevel' in data.dims:
+    if 'alevel' in zfactor_axes and ('alevel' in dims_req or 'alevhalf' in dims_req):
         if ps_file is None:
             raise ValueError("ps_file must be provided for hybrid (alevel) variables")
         ps = xr.open_dataset(ps_file, engine="netcdf4", decode_times=False)['ps']  # shape (time, lat, lon)
@@ -296,10 +299,15 @@ def agcm_to_cmor(
         ap_bnds = sanitize_nonfinite(ap_bnds)
         b_bnds = sanitize_nonfinite(b_bnds)
 
+        if 'half' in data.dims:
+            ap_name = 'a_half'
+            b_name = 'b_half'
+        else:
+            ap_name = 'a'
+            b_name = 'b'
         cmor.zfactor(
             zaxis_id=ialev,
-            zfactor_name='ap',
-            units='Pa',
+            zfactor_name=ap_name,
             axis_ids=[ialev],
             zfactor_values=ap,
             zfactor_bounds=ap_bnds,
@@ -307,11 +315,17 @@ def agcm_to_cmor(
 
         cmor.zfactor(
             zaxis_id=ialev,
-            zfactor_name='b',
-            units='',
+            zfactor_name=b_name,
             axis_ids=[ialev],
             zfactor_values=b,
             zfactor_bounds=b_bnds,
+        )
+
+        cmor.zfactor(
+            zaxis_id=ialev,
+            zfactor_name='p0',
+            units='Pa',
+            zfactor_values=1e5,
         )
 
         zfactor_time_map = {"time": "ps", "time1": "ps1", "time2": "ps2"}
