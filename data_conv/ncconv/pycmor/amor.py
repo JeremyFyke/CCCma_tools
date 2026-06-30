@@ -193,6 +193,10 @@ D_MODEL[model]['resolution'] = {
     'rmin': 3.,
     'rmax': 15.,
     'plid': 50.,
+    # 'p_min' is the highest pressure level we expect to get from the
+    # diagnostic time series files (ccc files). In future perhaps this
+    # should be a config parameter read in from a diagnostics jobfile.
+    'p_min'         : 100., # units: Pa
     'alevel_thermodynamic': '''
         h01="-0125"; h02="-0165"; h03="-0218"; h04="-0286"; h05="-0373";
         h06="-0484"; h07="-0624"; h08="-0800"; h09="   10"; h10="   13";
