@@ -1191,8 +1191,8 @@ def load_ccc(
     # This is only intended for testing purposes.
     # If subset_times = None then no subsetting is done.
     # Or set subset_times = array of indices to retain from time grid. Example:
-    subset_times = np.arange(0,3) # retain first 3 times (time indices 0,1,2)
-    # subset_times = None    # retain all times in the input file
+    # subset_times = np.arange(0,3) # retain first 3 times (time indices 0,1,2)
+    subset_times = None    # retain all times in the input file
 
     # show input args & their values
     show_input_args = True
