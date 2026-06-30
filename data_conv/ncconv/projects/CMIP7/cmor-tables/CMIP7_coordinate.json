@@ -787,7 +787,6 @@
             "z_bounds_factors": "",
             "z_factors": "a: lev b: b orog: orog"
         },
-
         "hybrid_sigma_ln_pressure": {
             "axis": "Z",
             "bounds_values": "",
@@ -834,7 +833,6 @@
             "z_bounds_factors": "",
             "z_factors": "p0: p0 a: a b: b ps: ps"
         },
-
         "iceband": {
             "axis": "",
             "bounds_values": "",
