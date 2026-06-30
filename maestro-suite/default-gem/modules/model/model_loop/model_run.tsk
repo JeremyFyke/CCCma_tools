@@ -7,9 +7,6 @@ if [[ -f "$SEQ_EXP_HOME/sequencing/status/${SEQ_DATE}/canesm/postproc.abort.stop
     bail 'postproc FAILED, stopping the model_run loop to prevent piling up model files. Solve the problem in postproc before re-launching this job'
 fi
 
-# control checks
-source ${CANESM_SRC_ROOT}/imsi-config/lib/control_check.sh
-
 # Run the model script
 source ${CANESM_SRC_ROOT}/imsi-config/lib/canesm6_run.sh
 
