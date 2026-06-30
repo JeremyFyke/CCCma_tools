@@ -36,10 +36,14 @@ fi
 # Run the BGC diagnositcs
 #~~~~~~~~~~~~~~~~~~~~~~~~~
 if (( with_nemo_bgc_diag == 1 )) && [[ "$nemo_carbon" == "on" ]]; then
-    tmp_bgc_diag_dir=tmp_nemo_bgc_diag_$$
-    mkdir $tmp_bgc_diag_dir
-    (   cd $tmp_bgc_diag_dir;                   \
-        source ${CANESM_SRC_ROOT}/CanNEMO/diag/canesm_nemo_bgc_diag.sh )
+#    tmp_bgc_diag_dir=tmp_nemo_bgc_diag_$$
+#    mkdir $tmp_bgc_diag_dir
+#    (   cd $tmp_bgc_diag_dir;                   \
+#        source ${CANESM_SRC_ROOT}/CanNEMO/diag/canesm_nemo_bgc_diag.sh )
+### Commented by K Rutherford June 2026 - all diags moved to be within NEMO model code
+### so this call is not needed. Leaving infrastructure for now in case we want to use this
+### pipeline in the future.
+    echo "No ocean bgc diags to run!!" 
 else
     echo "Skipping bgc ocean diags as with_nemo_bgc_diag != 1"
 fi
