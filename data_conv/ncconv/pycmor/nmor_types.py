@@ -226,9 +226,9 @@ class nmor_var( object ):
             misval             (real)        : Missing value to use for masked fields
         """
         # First check to see if we should return immediately, then proceed to other types
-        if  self.field_type in ['timeseries', 'basin']:
+        if  self.field_type in ['timeseries', 'basin'] or self.cccvar == "basin":
             return self
-        elif self.cccvar == "sftof": # put zros in the "mask" for sftof
+        elif self.cccvar == "sftof": # put zeros in the "mask" for sftof
             mask = nemo_grid['tmask'][0,0,...]
             self.vardata[self.cccvar] = self.vardata[self.cccvar].where( mask.values, 0. )
             return self
@@ -266,22 +266,48 @@ class nmor_var( object ):
 
     # See the docs directory for how these vertices are calculated
     def calc_vertices(self, grid):
-        """
-        Returns the lat,lon of the boundaries of the every point in lat/lon. See ncconv/docs for a more detailed
-        description
+        """Returns the longitude and latitude of the corners of each grid cell on the T-, U-, V- or F-grids
+    
+    
+        Auto-detect the type of north fold boundary condition (l_NFold) based on
+        remarkable points of the T- and F-grids. Assumes cyclic east-west boundary
+        (l_Iperio=.true.) to determine the vertices of the rightmost and leftmost
+        columns of the grid. Asssume that "grid" provides data on the inner domain
+        only; no-halo points.
+    
+        See ncconv/docs for a more detailed description and Appendix E on North
+        Pole Folding in NEMO 4.2.0 manual
+    
         Inputs:
             grid (xarray data) : contains all the model metrics, usually a 'mesh_mask' file 
         """
-
+    
         # Set the correct name for the lat/lon variable to use
         lat_varname = 'gphi'
         lon_varname = 'glam'
-        # squeeze in case the variable have a time dimension = 1.
-        center_lats = np.array(grid[lat_varname+self.hor_stagger])
-        center_lons = np.array(grid[lon_varname+self.hor_stagger])
-        center_lats = center_lats.squeeze()
-        center_lons = center_lons.squeeze()
-
+    
+        # coordinate of the grid points
+        center_lon = np.array(grid[lon_varname+self.hor_stagger]).squeeze()
+        center_lat = np.array(grid[lat_varname+self.hor_stagger]).squeeze()
+    
+        nlat, nlon = center_lat.shape
+        nvert = 4
+    
+        # Determine the north fold type based on remarkable points of the F- and T-grids (inner domain)
+        ipivot  = int(nlon / 2)
+        latT = np.array(grid[lat_varname+'t']).squeeze()
+        lonT = np.array(grid[lon_varname+'t']).squeeze()
+        latF = np.array(grid[lat_varname+'f']).squeeze()
+        lonF = np.array(grid[lon_varname+'f']).squeeze()
+    
+        if np.all((lonF[-1, :ipivot-1] == np.flip(lonF[-1, ipivot:-1])) & (latF[-1, :ipivot-1] == np.flip(latF[-1, ipivot:-1]))):
+            north_fold_type = 'F-fold'
+        elif np.all((lonT[-1, 1:ipivot] == np.flip(lonT[-1, ipivot+1:])) & (latT[-1, 1:ipivot] == np.flip(latT[-1, ipivot+1:]))):
+            north_fold_type = 'T-fold'
+        else:
+            raise ValueError('North Pole folding type not recognized (any halo points?)')
+    
+        # Associate the lon and lat varname with the corner of the grid cells 
         if self.hor_stagger == 't':
             lat_varname += 'f'
             lon_varname += 'f'
@@ -295,76 +321,112 @@ class nmor_var( object ):
             lat_varname += 't'
             lon_varname += 't'
         else:
-            raise ValueError("Undefined horizontal stagger")
+            raise ValueError(f'Undefined horizontal stagger type; should be "t", "f", "u" or "v" but not "{self.hor_stagger}"')
+    
+        # coordinate of the vertices 
+        corner_lat = np.array(grid[lat_varname]).squeeze()
+        corner_lon = np.array(grid[lon_varname]).squeeze()
+    
+        # Extend the vertex grid to capture all four corners of the grid cells.
+        lon_extended = np.full((nlat + 1, nlon + 1), np.nan)
+        lat_extended = np.full((nlat + 1, nlon + 1), np.nan)
+    
+        if self.hor_stagger == 't':
+            # T-points have their vertices on the F-grid
+            lon_extended[1:, 1:] = corner_lon
+            lat_extended[1:, 1:] = corner_lat
+        
+            # Extend south border
+            lon_extended[0, :-1] = corner_lon[0, :] - 2 * (corner_lon[0, :] - center_lon[0, :])
+            lat_extended[0, :-1] = corner_lat[0, :] - 2 * (corner_lat[0, :] - center_lat[0, :])
+            lat_extended[0, lat_extended[0, :] < -90] = -90  
+    
+            # east-west periodicity
+            lon_extended[1:, 0] = lon_extended[1:, -1]
+            lat_extended[1:, 0] = lat_extended[1:, -1]
+    
+            lon_extended[0, -1] = lon_extended[0, 0]
+            lat_extended[0, -1] = lat_extended[0, 0]
+    
+        elif self.hor_stagger == 'u':
+            # U-points have their vertices on the V-grid
+            lon_extended[1:, :-1] = corner_lon
+            lat_extended[1:, :-1] = corner_lat
+    
+            # Extend south border
+            lon_extended[0, 1:] = corner_lon[0, :] - 2 * (corner_lon[0, :] - center_lon[0, :])
+            lat_extended[0, 1:] = corner_lat[0, :] - 2 * (corner_lat[0, :] - center_lat[0, :])
+            lat_extended[0, lat_extended[0, :] < -90] = -90  
+    
+            # east-west periodicity
+            lon_extended[1:, -1] = lon_extended[1:, 0]
+            lat_extended[1:, -1] = lat_extended[1:, 0]
+    
+            lon_extended[0, 0] = lon_extended[0, -1]
+            lat_extended[0, 0] = lat_extended[0, -1]
+    
+        elif self.hor_stagger == 'v':
+            # V-points have their vertices on the U-grid
+            lon_extended[:-1, 1:] = corner_lon
+            lat_extended[:-1, 1:] = corner_lat
+    
+            if north_fold_type == 'F-fold':
+                # extend top row westward to handle north fold
+                corner_lon_halo_left = np.hstack([corner_lon[-1, -1], corner_lon[-1, :]])
+                corner_lat_halo_left = np.hstack([corner_lat[-1, -1], corner_lat[-1, :]])
+    
+                lon_extended[-1, :] = corner_lon_halo_left[::-1]
+                lat_extended[-1, :] = corner_lat_halo_left[::-1]
+            elif north_fold_type == 'T-fold':
+                lon_extended[-1, :] = np.hstack([corner_lon[-2, 0], corner_lon[-2, ::-1]])
+                lat_extended[-1, :] = np.hstack([corner_lat[-2, 0], corner_lat[-2, ::-1]])
+    
+            # east-west periodicity
+            lon_extended[:-1, 0] = lon_extended[:-1, -1]
+            lat_extended[:-1, 0] = lat_extended[:-1, -1]
+    
+        elif self.hor_stagger == 'f':
+            # F-points have their vertices on the T-grid
+            lon_extended[:-1, :-1] = corner_lon
+            lat_extended[:-1, :-1] = corner_lat
+        
+            if north_fold_type == 'F-fold':
+                lon_extended[-1, :] = np.hstack([corner_lon[-1, ::-1], corner_lon[-1, 0]])
+                lat_extended[-1, :] = np.hstack([corner_lat[-1, ::-1], corner_lat[-1, 0]])
+            elif north_fold_type == 'T-fold':
+                # extend top row eastward to handle north fold
+                corner_lon_halo_right = np.hstack([corner_lon[-2, :], corner_lon[-2, 0]])
+                corner_lat_halo_right = np.hstack([corner_lat[-2, :], corner_lat[-2, 0]])
+    
+                lon_extended[-1, :] = corner_lon_halo_right[::-1]
+                lat_extended[-1, :] = corner_lat_halo_right[::-1]
+        
+            # east-west periodicity
+            lon_extended[:-1, -1] = lon_extended[:-1, 0]
+            lat_extended[:-1, -1] = lat_extended[:-1, 0]
+    
+        # Reshape extended 2D coordinate arrays into (nlat,nlon,4) 
+        vertices_lat = np.full((nlat, nlon, nvert), np.nan)
+        vertices_lon = np.full((nlat, nlon, nvert), np.nan)
+    
+        vertices_lon[:,:,0] = lon_extended[:-1, :-1]
+        vertices_lat[:,:,0] = lat_extended[:-1, :-1]
+        
+        vertices_lon[:,:,1] = lon_extended[:-1, 1:]
+        vertices_lat[:,:,1] = lat_extended[:-1, 1:]
+        
+        vertices_lon[:,:,2] = lon_extended[1:, 1:]
+        vertices_lat[:,:,2] = lat_extended[1:, 1:]
+        
+        vertices_lon[:,:,3] = lon_extended[1:, :-1]
+        vertices_lat[:,:,3] = lat_extended[1:, :-1]
+        
+        # Ensure that the arrays are full (no NaNs)
+        if np.any(np.isnan(vertices_lat)) or np.any(np.isnan(vertices_lon)):
+            raise ValueError('Vertices contain NaNs; this should not happen')
+    
+        return vertices_lat, vertices_lon
 
-        lats = np.array(grid[lat_varname])
-        lons = np.array(grid[lon_varname])
-        lats = lats.squeeze()
-        lons = lons.squeeze()
-
-        # Every lat/lon point is a rectangular box, so it must have 4 vertices
-        nlat, nlon = lats.shape
-        nvert = 4
-
-        vertices_latitude  = np.zeros( (nlat, nlon, nvert) )
-        vertices_longitude = np.zeros( (nlat, nlon, nvert) )
-
-        vertices_latitude[:,  :,  0] = lats[:   , :   ]
-        vertices_latitude[1:, :,  1] = lats[0:-1, :   ]
-        vertices_latitude[1:, 1:, 2] = lats[0:-1, 0:-1]
-        vertices_latitude[:,  1:, 3] = lats[:   , 0:-1]
-        vertices_longitude[:,  :,  0] = lons[:   , :   ]
-        vertices_longitude[1:, :,  1] = lons[0:-1, :   ]
-        vertices_longitude[1:, 1:, 2] = lons[0:-1, 0:-1]
-        vertices_longitude[:,  1:, 3] = lons[:   , 0:-1]
-
-        # The left and bottom edges are done explicitly in a loop to make it clearer how this is actually calculated
-        # Calculate the vertices of the bottom left corner by assuming distances are the same
-        # from the cell center and to an edge on east/west or north/south are the same
-        i = 0 ; j =0
-        dlat = lats[i,j] - center_lats[i,j]
-        dlon = lons[i,j] - center_lons[i,j]
-
-        vertices_latitude[i,j,0] = lats[i,j]
-        vertices_latitude[i,j,1] = lats[i,j] - 2.*dlat
-        vertices_latitude[i,j,2] = lats[i,j] - 2.*dlat
-        vertices_latitude[i,j,3] = lats[i,j]
-
-        vertices_longitude[i,j,0] = lons[i,j]
-        vertices_longitude[i,j,1] = lons[i,j]
-        vertices_longitude[i,j,2] = lons[i,j] - 2.*dlon
-        vertices_longitude[i,j,3] = lons[i,j] - 2.*dlon
-
-        # Now deal with the rest of the bottom row
-        i = 0
-        for j in range(1,nlon):
-            dlat = lats[i,j] - center_lats[i,j]
-            vertices_latitude[i,j,0] = lats[i,   j]
-            vertices_latitude[i,j,1] = lats[i-1, j]
-            vertices_latitude[i,j,2] = lats[i,   j] - 2.*dlat
-            vertices_latitude[i,j,3] = lats[i,   j] - 2.*dlat
-
-            vertices_longitude[i,j,0] = lons[i,   j]
-            vertices_longitude[i,j,1] = lons[i-1, j]
-            # Assume that the left side is all at the same longitude
-            vertices_longitude[i,j,2] = lons[i, j-1]
-            vertices_longitude[i,j,3] = lons[i, j-1]
-
-        # Now deal with the rest of the left column
-        j = 0
-        for i in range(1,nlat):
-            dlon = lons[i,j] - center_lons[i,j]
-            vertices_latitude[i,j,0] = lats[i,   j]
-            vertices_latitude[i,j,1] = lats[i-1, j]
-            vertices_latitude[i,j,2] = lats[i-1, j]
-            vertices_latitude[i,j,3] = lats[i,   j]
-
-            vertices_longitude[i,j,0] = lons[i,   j]
-            vertices_longitude[i,j,1] = lons[i-1, j]
-            vertices_longitude[i,j,2] = lons[i-1, j] - 2*dlon
-            vertices_longitude[i,j,3] = lons[i,   j] - 2*dlon
-
-        return vertices_latitude, vertices_longitude
 
     def calc_lat_bnds( self ):
         """
