@@ -221,13 +221,6 @@ for ctab in $ctablist; do
       fi
       yrtot=$((10#$yrend-10#$yrbeg+1)) 
 
-      if (( 10#$yrbeg < 10#$start_year || 10#$yrend > 10#$stop_year )); then
-        echo " ******** Some file is missing from $start_year to $stop_year:"
-        ls -l ${fnamtype}*.nc
-        rm -f $dir_project/.concatenating_${runid}_${ctab}_${var}
-        break
-      fi
-
       # following 3D Omon and daily variables are concatenated into 10 years chunks 
       if [[ $ctab == *mon && $var == @(co3|co3abio|co3nat|co3satarag|co3satcalc|o2sat|ph|phabio|phnat|pathetao|prthetao|zooc|so|rsdo|dissicabio|talk|dissic|dissicnat|dissi14cabio|o2|no3|phyn|phyc|chl|thetao|agessc|sf6|obvfsq|cfc12|uo|umo|cfc11|pon|detoc|vo|vmo|wo|wmo|zmicro|zmeso|graz|phydiat|chlmisc|bfe|phyfe|phymisc|calc|chldiat|nh4|dfe) || \
 

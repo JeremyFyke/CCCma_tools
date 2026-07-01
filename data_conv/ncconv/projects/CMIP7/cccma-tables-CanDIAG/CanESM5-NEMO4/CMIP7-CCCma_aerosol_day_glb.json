@@ -9,14 +9,14 @@
     "units": "m-3",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacella",
-    "CCCma TS var name": "CTLN CLDL",
-    "CCCma diag file": "dd",
-    "CCCma optional deck": "mask_mltby1e6",
+    "CCCma TS var name": "",
+    "CCCma diag file": "",
+    "CCCma optional deck": "",
     "CCCma units": "",
-    "CCCma hist file": "gs",
-    "CCCma hist var names": "CTLN CLDL",
-    "CCCma hist var frequency": "ISRAD",
-    "CCCma comment": "Needs xtrals cpp defined for output"
+    "CCCma hist file": "",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma comment": ""
   },
   "co_tavg-h2m-hxy-u": {
     "CMIP7 Compound Name": "aerosol.co.tavg-h2m-hxy-u.day.glb",
