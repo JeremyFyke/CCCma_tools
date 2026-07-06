@@ -1014,7 +1014,7 @@ def convert_table(
             }
         
             # Special handling of GEM vertical model levels
-            if 'alevel' in row['dimensions']:
+            if ('alevel' in row['dimensions']) or ('alevhalf' in row['dimensions']):
                 if 'CanESM6' in source_id or 'GEM' in source_id:
                     if not row['CCCma target vertical grid'] == None :
                         if row['CCCma target vertical grid'] == 'ILEV':
