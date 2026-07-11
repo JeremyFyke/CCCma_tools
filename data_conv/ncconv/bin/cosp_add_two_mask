@@ -16,8 +16,11 @@ access inp1 ${pfx}_${inp1}
 access inp2 ${pfx}_${inp2}
 access inp3 ${pfx}_${inp2}
 
-add inp1 inp2 temp
-echo "C* FMSKPLT        -1 NEXT   GT      0.00    1     1.E38    1" | ccc fmskplt temp ${pfx}_${out} inp3
+add inp1 inp2 temp1
+
+div temp1 inp3 temp2
+
+echo "C* FMSKPLT        -1 NEXT   GT      0.00    1     1.E38    1" | ccc fmskplt temp2 ${pfx}_${out} inp3
 
 release inp1 inp2 inp3 
-rm -f temp
+rm -f temp1 temp2
