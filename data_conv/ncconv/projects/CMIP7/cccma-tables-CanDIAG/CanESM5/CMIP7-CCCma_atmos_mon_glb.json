@@ -864,7 +864,7 @@
     "units": "mol mol-1",
     "dimensions": "longitude latitude alevel time",
     "cell_measures": "area: areacella",
-    "CCCma TS var name": "CO2_MC",
+    "CCCma TS var name": "CO2_ML",
     "CCCma diag file": "gp",
     "CCCma optional deck": "co2toppmv",
     "CCCma units": "",

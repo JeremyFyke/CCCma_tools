@@ -19,5 +19,5 @@ out=$3
 access inp ${pfx}_${inp}
 
 # To dothe conversion in one line, 
-echo "           0.5555555 17.777778" | ccc xlin inp ${pfx}_${out}
+echo "           0.5555555 -17.77777" | ccc xlin inp ${pfx}_${out}
 release inp
