@@ -1968,7 +1968,7 @@
     "cell_measures": "area: areacella",
     "CCCma TS var name": "RELL CLDL",
     "CCCma diag file": "gp",
-    "CCCma optional deck": "divtwo",
+    "CCCma optional deck": "mask_mltby1em6",
     "CCCma units": "m",
     "CCCma hist file": "gs",
     "CCCma hist var names": "RELL CLDL",
