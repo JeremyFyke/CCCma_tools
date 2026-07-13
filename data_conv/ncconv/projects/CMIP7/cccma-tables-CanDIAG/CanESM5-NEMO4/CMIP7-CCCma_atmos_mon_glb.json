@@ -59,7 +59,7 @@
     "CCCma hist var names": "PBLH",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "ccb_tavg-u-hxy-ccl": {
@@ -80,7 +80,7 @@
     "CCCma hist var names": "BCD",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "%df xtraconv, maskout TCDCB<=0",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "cct_tavg-u-hxy-ccl": {
@@ -101,7 +101,7 @@
     "CCCma hist var names": "TCD",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "%df xtraconv, maskout TCDCB<=0",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "cfadDbze94_tavg-h40-hxy-air": {
@@ -164,7 +164,7 @@
     "CCCma hist var names": "CDCB",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "%df xtraconv",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "cl_tavg-al-hxy-u": {
@@ -374,7 +374,7 @@
     "CCCma hist var names": "CTLN CLDL",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "Needs xtrals cpp defined for output",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "cldnvi_tavg-u-hxy-u": {
@@ -395,7 +395,7 @@
     "CCCma hist var names": "CLLN CLDL",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "Needs xtrals cpp defined for output",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "cli_tavg-al-hxy-u": {
@@ -815,7 +815,7 @@
     "CCCma hist var names": "CLW",
     "CCCma hist var frequency": "ISGG",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "clwc_tavg-al-hxy-u": {
@@ -878,7 +878,7 @@
     "CCCma hist var names": "CLW",
     "CCCma hist var frequency": "ISGG",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "clwvi_tavg-u-hxy-u": {
@@ -899,7 +899,7 @@
     "CCCma hist var names": "CLWT CICT",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "clwvimodis_tavg-u-hxy-u": {
@@ -1109,7 +1109,7 @@
     "CCCma hist var names": "RKH",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "epfy_tavg-p39-hy-air": {
@@ -1130,7 +1130,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "epfz_tavg-p39-hy-air": {
@@ -1151,7 +1151,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "evspsbl_tavg-u-hxy-u": {
@@ -1172,7 +1172,7 @@
     "CCCma hist var names": "QFS",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "evu_tavg-al-hxy-u": {
@@ -1193,7 +1193,7 @@
     "CCCma hist var names": "RKM",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "under investigation",
     "CCCma version": "v20260629"
   },
   "fco2antt_tavg-u-hxy-u": {
@@ -1277,7 +1277,7 @@
     "CCCma hist var names": "HFL",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "hfss_tavg-u-hxy-u": {
@@ -1298,7 +1298,7 @@
     "CCCma hist var names": "HFS",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "hur_tavg-al-hxy-u": {
@@ -1319,7 +1319,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "need rhs_cmip6.dk, gssave=on",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "hur_tavg-p19-hxy-air": {
@@ -1340,7 +1340,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "hurs_tavg-h2m-hxy-u": {
@@ -1361,7 +1361,7 @@
     "CCCma hist var names": "SRH",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "SRH*100",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "hus_tavg-al-hxy-u": {
@@ -1382,7 +1382,7 @@
     "CCCma hist var names": "Q",
     "CCCma hist var frequency": "ISSP",
     "CCCma comment": "need rhs_cmip6.dk, gssave=on",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "hus_tavg-p19-hxy-u": {
@@ -1403,7 +1403,7 @@
     "CCCma hist var names": "ES",
     "CCCma hist var frequency": "spectral at ISSP",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "huss_tavg-h2m-hxy-u": {
@@ -1424,7 +1424,7 @@
     "CCCma hist var names": "SQ",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "intuadse_tavg-u-hxy-u": {
@@ -1445,7 +1445,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "intuaw_tavg-u-hxy-u": {
@@ -1466,7 +1466,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "intvadse_tavg-u-hxy-u": {
@@ -1487,7 +1487,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "under investigation",
     "CCCma version": "v20260629"
   },
   "intvaw_tavg-u-hxy-u": {
@@ -1508,7 +1508,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "jpdftaureicemodis_tavg-u-hxy-u": {
@@ -1571,7 +1571,7 @@
     "CCCma hist var names": "VI13",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "mc_tavg-alh-hxy-u": {
@@ -1592,7 +1592,7 @@
     "CCCma hist var names": "DMC",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "TDMCU+TDMCD %df xtraconv,",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "mcd_tavg-alh-hxy-u": {
@@ -1613,7 +1613,7 @@
     "CCCma hist var names": "DMCD",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "cpp   xtraconv",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "mcu_tavg-alh-hxy-u": {
@@ -1634,7 +1634,7 @@
     "CCCma hist var names": "DMCU",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "cpp xtraconv",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "parasolRefl_tavg-u-hxy-sea": {
@@ -1844,7 +1844,7 @@
     "CCCma hist var names": "PCP",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "pr_tmax-u-hxy-u": {
@@ -1886,7 +1886,7 @@
     "CCCma hist var names": "PCPC",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "this inlcudes shallow conv. precip.",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "prra_tavg-u-hxy-u": {
@@ -1907,7 +1907,7 @@
     "CCCma hist var names": "PCP PCPN",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "PCP-PCPN (all precipitation minus snowfall)",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "prsn18O_tavg-u-hxy-u": {
@@ -1970,7 +1970,7 @@
     "CCCma hist var names": "PCPN",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "prw_tavg-u-hxy-u": {
@@ -1991,7 +1991,7 @@
     "CCCma hist var names": "PWAT",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "ps_tavg-u-hxy-u": {
@@ -2012,7 +2012,7 @@
     "CCCma hist var names": "LNSP",
     "CCCma hist var frequency": "Spectral at ISSP",
     "CCCma comment": "PS*100",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "psl_tavg-u-hxy-u": {
@@ -2033,7 +2033,7 @@
     "CCCma hist var names": "PHIS LNSP TEMP",
     "CCCma hist var frequency": "Spectral at ISSP",
     "CCCma comment": "PMSL*100",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "ptp_tavg-u-hxy-u": {
@@ -2054,7 +2054,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "reffcclwtop_tavg-u-hxy-ccl": {
@@ -2117,7 +2117,7 @@
     "CCCma hist var names": "RICE CICE",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "cpp -> xtrals, cldmic2.dk for diagnostics",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "reffclwc_tavg-al-hxy-ccl": {
@@ -2159,7 +2159,7 @@
     "CCCma hist var names": "RLIQ CLIQ",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "cpp -> xtrals, cldmic2.dk for diagnostics",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "reffsclwtop_tavg-u-hxy-scl": {
@@ -2180,7 +2180,7 @@
     "CCCma hist var names": "RELL CLDL",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "RELL/CLDL, note that this is weighted so RELL is mean of RELL*CLDL, xtrals to true and cosp_mic2.sh diagnostics",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "under investigation",
     "CCCma version": "v20260629"
   },
   "rld4co2_tavg-alh-hxy-u": {
@@ -2285,7 +2285,7 @@
     "CCCma hist var names": "FDL",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "rldscs_tavg-u-hxy-u": {
@@ -2306,7 +2306,7 @@
     "CCCma hist var names": "FDLC",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "FDLC=FLGC+FDL-FLG in gsstats2.dk but FDLC from gs in gsstats3.dk",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "rls_tavg-u-hxy-u": {
@@ -2327,7 +2327,7 @@
     "CCCma hist var names": "FLG",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "rlu4co2_tavg-alh-hxy-u": {
@@ -2432,7 +2432,7 @@
     "CCCma hist var names": "FDL FLG",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "FDL-FLG",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "rluscs_tavg-u-hxy-u": {
@@ -2453,7 +2453,7 @@
     "CCCma hist var names": "FDLC FLGC",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "FDLC-FLGC",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "rlut4co2_tavg-u-hxy-u": {
@@ -2495,7 +2495,7 @@
     "CCCma hist var names": "OLR",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "rlutcs4co2_tavg-u-hxy-u": {
@@ -2537,7 +2537,7 @@
     "CCCma hist var names": "OLRC",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "rsd4co2_tavg-alh-hxy-u": {
@@ -2642,7 +2642,7 @@
     "CCCma hist var names": "FSS",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "rsdscs_tavg-u-hxy-u": {
@@ -2663,7 +2663,7 @@
     "CCCma hist var names": "FSSC",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "rsdt_tavg-u-hxy-u": {
@@ -2684,7 +2684,7 @@
     "CCCma hist var names": "FSO",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "rss_tavg-u-hxy-u": {
@@ -2705,7 +2705,7 @@
     "CCCma hist var names": "FSG",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "rsu4co2_tavg-alh-hxy-u": {
@@ -2810,7 +2810,7 @@
     "CCCma hist var names": "FSS FSG",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "FSS-FSG",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "rsuscs_tavg-u-hxy-u": {
@@ -2831,7 +2831,7 @@
     "CCCma hist var names": "FSSC FSGC",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "FSSC-FSGC",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "rsut4co2_tavg-u-hxy-u": {
@@ -2873,7 +2873,7 @@
     "CCCma hist var names": "FSR",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "rsutcs4co2_tavg-u-hxy-u": {
@@ -2915,7 +2915,7 @@
     "CCCma hist var names": "FSRC",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "rtmt_tavg-u-hxy-u": {
@@ -2936,7 +2936,7 @@
     "CCCma hist var names": "BALT FLAM FSAM",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "sci_tavg-u-hxy-u": {
@@ -2957,7 +2957,7 @@
     "CCCma hist var names": "CSCB",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "%df xtraconv",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "scldncl_tavg-u-hxy-scl": {
@@ -2978,7 +2978,7 @@
     "CCCma hist var names": "CTLN CLDL",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "xtrals switch to true and cldmic2.sh diagnostics",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "under investigation",
     "CCCma version": "v20260629"
   },
   "sfcWind_tavg-h10m-hxy-u": {
@@ -2999,7 +2999,7 @@
     "CCCma hist var names": "SWA",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "sfcWind_tmaxavg-h10m-hxy-u": {
@@ -3020,7 +3020,7 @@
     "CCCma hist var names": "SWX",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "rejected",
     "CCCma version": "v20260629"
   },
   "smc_tavg-alh-hxy-u": {
@@ -3041,7 +3041,7 @@
     "CCCma hist var names": "SMC",
     "CCCma hist var frequency": "daily",
     "CCCma comment": "cpp   xtraconv",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "ta_tavg-al-hxy-u": {
@@ -3062,7 +3062,7 @@
     "CCCma hist var names": "TEMP",
     "CCCma hist var frequency": "Spectral at ISSP",
     "CCCma comment": "radprof_radforce_cmip6.dk",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "ta_tavg-p19-hxy-air": {
@@ -3083,7 +3083,7 @@
     "CCCma hist var names": "TEMP",
     "CCCma hist var frequency": "Spectral at ISSP",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "ta_tavg-p39-hy-air": {
@@ -3104,7 +3104,7 @@
     "CCCma hist var names": "TEMP",
     "CCCma hist var frequency": "Spectral at ISSP",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "tas_tavg-h2m-hxy-u": {
@@ -3125,7 +3125,7 @@
     "CCCma hist var names": "ST",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "ST+273.16",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "tas_tmaxavg-h2m-hxy-u": {
@@ -3146,7 +3146,7 @@
     "CCCma hist var names": "STMX",
     "CCCma hist var frequency": "ISDAY",
     "CCCma comment": "STMX+273.16",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "tas_tminavg-h2m-hxy-u": {
@@ -3167,7 +3167,7 @@
     "CCCma hist var names": "STMN",
     "CCCma hist var frequency": "ISDAY",
     "CCCma comment": "STMN+273.16",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "tauu_tavg-u-hxy-u": {
@@ -3188,7 +3188,7 @@
     "CCCma hist var names": "UFS",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "tauunoegw_tavg-p19-hxy-air": {
@@ -3272,7 +3272,7 @@
     "CCCma hist var names": "VFS",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "tauvnogw_tavg-p19-hxy-air": {
@@ -3335,7 +3335,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "tnhus_tavg-al-hxy-u": {
@@ -3734,7 +3734,7 @@
     "CCCma hist var names": "TLPS TLPL",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "tntrl_tavg-al-hxy-u": {
@@ -3755,7 +3755,7 @@
     "CCCma hist var names": "TLPL",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "tntrl_tavg-p39-hy-air": {
@@ -3797,7 +3797,7 @@
     "CCCma hist var names": "TLLC",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "tntrlcs_tavg-p39-hy-air": {
@@ -3986,7 +3986,7 @@
     "CCCma hist var names": "GT (aggregated over all tiles)",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "GT+273.16",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "ua_tavg-al-hxy-u": {
@@ -4008,7 +4008,7 @@
     "CCCma hist var frequency": "Spectral at ISSP",
     "CCCma target vertical grid": "momentum",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "ua_tavg-p19-hxy-air": {
@@ -4029,7 +4029,7 @@
     "CCCma hist var names": "P,C",
     "CCCma hist var frequency": "Spectral at ISSP",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "ua_tavg-p39-hy-air": {
@@ -4050,7 +4050,7 @@
     "CCCma hist var names": "P,C",
     "CCCma hist var frequency": "Spectral at ISSP",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "uas_tavg-h10m-hxy-u": {

@@ -2474,7 +2474,7 @@
     "CCCma hist var names": "RELL CLDL",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "define xtrals, cldmic2",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "rluscsaf_tavg-u-hxy-u": {
@@ -2726,7 +2726,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "wa_tavg-al-hxy-u": {
