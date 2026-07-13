@@ -43,10 +43,12 @@ Optionally, initialize the version string (e.g. "v20190429")'''
         return input_args
 
     # Optional arguments
-    parser.add_argument('--set-version', type=str,
-                        help=f'set version string, example: --set-version v20190429')
     parser.add_argument('-c', '--clobber', action='store_true', default=False,
                         help='overwrite any existing files')
+    parser.add_argument('--set-version', type=str,
+                        help=f'set version string, example: --set-version v20190429')
+    parser.add_argument('--uid_file', type=str,
+                        help='json file mapping CMIP7 DR uid strings to compound names')
     default = '.validation'
     parser.add_argument('--outdir', type=str, default=default,
                         help=f'output top-level directory, default: {default}')
@@ -55,8 +57,6 @@ Optionally, initialize the version string (e.g. "v20190429")'''
                         ' "atmos_mon_glb", "mon,day"')
     parser.add_argument('--set-region-case', action='store_true', default=False,
                         help='fix upper-case regions in output list of variable names')
-    parser.add_argument('--uid_file', type=str,
-                        help='json file mapping CMIP7 DR uid strings to compound names')
     
     return parser.parse_args()
 
@@ -77,37 +77,40 @@ if __name__ == '__main__':
     # Get validation info from the file
     validation_file = args.validation_file
 
-    val_info = {}
-    convert_uid = False
+    validations = {}
     if validation_file.endswith('.csv'):
         with open(validation_file) as f:
             reader = csv.reader(f)
             for k,row in enumerate(reader):
                 if k == 0:
                     header = row
-                    if header == ['uid', 'aggregate_status']:
-                        convert_uid = True
-                    else:
-                        raise Exception(f'How are varaibles identified? Found these headers in csv file: {header}')
+                    assert header == ['uid', 'cmip7_compound_name', 'aggregate_status'], \
+                        f'How are varaibles identified in the validation file? Found these headers in csv file: {header}'
                 else:
-                    uid, status = row
-                    val_info[uid] = status
+                    uid, var_name, status = row
+                    validations[var_name] = {
+                        'uid': uid,
+                        'cmip7_compound_name': var_name,
+                        'status': status,
+                    }
     else:
         raise ValueError(f'Unknown validation file type: {validation_file}')
     
-    if convert_uid:
-        # If validation info is listed by CMIP7 DR uid, comvert this to compound name
+    if args.uid_file:
+        # Sanity check on consistency of UID between DR and validation file
         with open(args.uid_file) as f:
             vars = json.load(f)['Compound Name']
-        map_uid_to_var_name = {}
-        for var_info in vars.values():
-            uid = var_info['uid']
-            var_name = var_info['cmip7_compound_name']
-            map_uid_to_var_name[uid] = var_name
-        val_info = {map_uid_to_var_name[uid]: status for uid,status in val_info.items()}
+        # Ensure vars dict is keyed by cmip7 compound name
+        vars = {var_info['cmip7_compound_name']: var_info for var_info in vars.values()}
+        # Check UID agrees between DR and validations file
+        for var_name in validations:
+            var_info = vars[var_name] # this dict has info on the variable from the DR
+            if validations[var_name]['uid'] != var_info['uid']:
+                raise Exception(f'Inconsistent UID between validation file and DR for {var_name}')
+
 
     # Get list of all possible variable status results
-    validation_statuses = set([status for status in val_info.values()])
+    validation_statuses = set([val_info['status'] for val_info in validations.values()])
     if not validation_statuses.issubset(ALLOWED_STATUSES):
         raise Exception(f'Found unrecognized validation statuses: {validation_statuses.difference(ALLOWED_STATUSES)}\
                         \nAllowed statuses are: {ALLOWED_STATUSES}')
@@ -165,9 +168,9 @@ if __name__ == '__main__':
             val_table[var_name] = cccma_var_info
 
             # Get info from the validation database
-            if cmip7_compound_name in val_info:
+            if cmip7_compound_name in validations:
                 # There is a validation result for the variable
-                status = val_info[cmip7_compound_name]
+                status = validations[cmip7_compound_name]['status']
                 if not is_implemented(cccma_var_info):
                     # If it's been validated, it must have been implemented. So this might indicate errors.
                     # (Or, it might be fine if the CCCma tables used here are not up to date with latest 
