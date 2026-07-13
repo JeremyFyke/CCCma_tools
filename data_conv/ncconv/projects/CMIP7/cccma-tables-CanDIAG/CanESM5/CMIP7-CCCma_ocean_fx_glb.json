@@ -16,7 +16,9 @@
     "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Consistency between the document and nemo code checked by DY (only for the tracer cell, see the guide paper p3253; set key_diaar5; e1t * e2t * tmask_i, area for (:,jmt), (1,:) and (imt,:) is already set to zeros); computing online is to account for the potential mask changes. 2. Post-processing: (1) should store in each data files. "
+    "CCCma comment": "1. Consistency between the document and nemo code checked by DY (only for the tracer cell, see the guide paper p3253; set key_diaar5; e1t * e2t * tmask_i, area for (:,jmt), (1,:) and (imt,:) is already set to zeros); computing online is to account for the potential mask changes. 2. Post-processing: (1) should store in each data files. ",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20190429"
   },
   "basin_ti-u-hxy-u": {
     "CMIP7 Compound Name": "ocean.basin.ti-u-hxy-u.fx.glb",
@@ -35,7 +37,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. The file on T grid is downloaded from PCMDI website (CNRM-CM5) with MB's help, /rc40/data/ORCA/ORCA1/pcmdi_ar5_fx/basin_fx_CNRM-CM5-2_1pctCO2_r0i0p0.nc, DY. 2. Post-processing: \"For some grid staggering, the tracer mask differs from the velocity mask, in which case a mask for the velocity cells should be provided to the CMIP6 archive as a distinct output variable, with  the  same  standard  name  of  region.  The  two variables are distinguished in netCDF by their coordinates, one  being  on  the  tracer  grid  and  the  other  on  the  velocity grid.\". In our NEMO case, we will have U and V grids in addition to the T grid, DY. Please comment!"
+    "CCCma comment": "1. The file on T grid is downloaded from PCMDI website (CNRM-CM5) with MB's help, /rc40/data/ORCA/ORCA1/pcmdi_ar5_fx/basin_fx_CNRM-CM5-2_1pctCO2_r0i0p0.nc, DY. 2. Post-processing: \"For some grid staggering, the tracer mask differs from the velocity mask, in which case a mask for the velocity cells should be provided to the CMIP6 archive as a distinct output variable, with  the  same  standard  name  of  region.  The  two variables are distinguished in netCDF by their coordinates, one  being  on  the  tracer  grid  and  the  other  on  the  velocity grid.\". In our NEMO case, we will have U and V grids in addition to the T grid, DY. Please comment!",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20190429"
   },
   "deptho_ti-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.deptho.ti-u-hxy-sea.fx.glb",
@@ -54,7 +58,9 @@
     "CCCma hist file": " ",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Consistency between the document and nemo code checked by DY (on tracer grid). 2. Post-processing: (1) vertical sums of (e3t*tmask) from surface to bottom."
+    "CCCma comment": "1. Consistency between the document and nemo code checked by DY (on tracer grid). 2. Post-processing: (1) vertical sums of (e3t*tmask) from surface to bottom.",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20190429"
   },
   "dxto_ti-u-hxy-u": {
     "CMIP7 Compound Name": "ocean.dxto.ti-u-hxy-u.fx.glb",
@@ -73,7 +79,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "dxuo_ti-u-hxy-u": {
     "CMIP7 Compound Name": "ocean.dxuo.ti-u-hxy-u.fx.glb",
@@ -92,7 +100,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "dxvo_ti-u-hxy-u": {
     "CMIP7 Compound Name": "ocean.dxvo.ti-u-hxy-u.fx.glb",
@@ -111,7 +121,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "dyto_ti-u-hxy-u": {
     "CMIP7 Compound Name": "ocean.dyto.ti-u-hxy-u.fx.glb",
@@ -130,7 +142,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "dyuo_ti-u-hxy-u": {
     "CMIP7 Compound Name": "ocean.dyuo.ti-u-hxy-u.fx.glb",
@@ -149,7 +163,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "dyvo_ti-u-hxy-u": {
     "CMIP7 Compound Name": "ocean.dyvo.ti-u-hxy-u.fx.glb",
@@ -168,7 +184,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "hfgeou_ti-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.hfgeou.ti-u-hxy-sea.fx.glb",
@@ -187,7 +205,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "zeros"
+    "CCCma comment": "zeros",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "masscello_ti-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.masscello.ti-ol-hxy-sea.fx.glb",
@@ -206,7 +226,9 @@
     "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. The post-processing procedure is based on the document checked by DY (only on tracer grid, see the guide paper p3243; set key_diaar5). 2. Post-processing: (1) thkcello * rhozero."
+    "CCCma comment": "1. The post-processing procedure is based on the document checked by DY (only on tracer grid, see the guide paper p3243; set key_diaar5). 2. Post-processing: (1) thkcello * rhozero.",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20190429"
   },
   "sftof_ti-u-hxy-u": {
     "CMIP7 Compound Name": "ocean.sftof.ti-u-hxy-u.fx.glb",
@@ -225,7 +247,9 @@
     "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20190429"
   },
   "thkcello_ti-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.thkcello.ti-ol-hxy-sea.fx.glb",
@@ -244,7 +268,9 @@
     "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Consistency between the document and nemo code checked by DY (set key_diaar5, fse3t). "
+    "CCCma comment": "1. Consistency between the document and nemo code checked by DY (set key_diaar5, fse3t). ",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20190429"
   },
   "volcello_ti-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.volcello.ti-ol-hxy-sea.fx.glb",
@@ -263,6 +289,8 @@
     "CCCma hist file": "1y_grid_t",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "Post-processing: (1) thkcello * areacello."
+    "CCCma comment": "Post-processing: (1) thkcello * areacello.",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20190429"
   }
 }
