@@ -11,7 +11,7 @@ Although the `version` is an official CMIP parameter (found in the CMORized outp
 
 Usage example:
 ```bash
-./update_validation_cccma_tables.py cccma-tables-CanDIAG/CanESM6-0-MR variable_status_CMIP7_CanESM6.0.csv --set-version v20260629
+./update_validation_cccma_tables.py cccma-tables-CanDIAG/CanESM6-0-MR validation_info/variable_status_CMIP7_CanESM6.0.csv --set-version v20260629
 ```
 using the `--set-version` option to initialize the version string of all variables to the value passed.
 By default tables are written to a tmp dir `.validation/cccma-tables-CanDIAG/CanESM6-0-MR`.
@@ -25,4 +25,3 @@ cd YOUR_PATH_TO_NCCONV/projects/CMIP7/validation_info/
 source activate_validation_env.sh
 ./download_validation_files.sh 
 ```
-

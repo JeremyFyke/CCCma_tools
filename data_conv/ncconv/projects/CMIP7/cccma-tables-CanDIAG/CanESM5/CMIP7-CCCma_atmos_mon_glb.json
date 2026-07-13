@@ -80,7 +80,7 @@
     "CCCma hist var names": "BCD",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "%df xtraconv, maskout TCDCB<=0",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "approved",
     "CCCma version": "v20190429"
   },
   "cct_tavg-u-hxy-ccl": {
@@ -542,7 +542,7 @@
     "CCCma hist var names": "MDIP MDIC",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "Need to turn on use_cosp and adjust namelist",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "rejected",
     "CCCma version": "v20190429"
   },
   "clmisr_tavg-h16-hxy-air": {
@@ -920,7 +920,7 @@
     "CCCma hist var names": "MDWP MDIP",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "Need to turn on use_cosp and adjust namelist.",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "rejected",
     "CCCma version": "v20190429"
   },
   "co23D_tavg-al-hxy-u": {

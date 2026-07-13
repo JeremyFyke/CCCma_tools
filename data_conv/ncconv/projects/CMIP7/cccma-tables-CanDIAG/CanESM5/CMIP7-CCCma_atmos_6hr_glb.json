@@ -311,7 +311,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "approved",
+    "CCCma validation status": "under investigation",
     "CCCma version": "v20190429"
   },
   "ps_tavg-u-hxy-u": {
@@ -563,7 +563,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "approved",
     "CCCma version": "v20190429"
   },
   "ta_tpt-p7h-hxy-air": {
