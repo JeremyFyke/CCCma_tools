@@ -16,7 +16,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "dgw_tavg-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.dgw.tavg-u-hxy-lnd.day.glb",
@@ -35,7 +37,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "drivw_tavg-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.drivw.tavg-u-hxy-lnd.day.glb",
@@ -54,7 +58,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "dslw_tavg-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.dslw.tavg-u-hxy-lnd.day.glb",
@@ -73,7 +79,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "dsn_tavg-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.dsn.tavg-u-hxy-lnd.day.glb",
@@ -92,7 +100,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "dsw_tavg-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.dsw.tavg-u-hxy-lnd.day.glb",
@@ -111,7 +121,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "esn_tavg-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.esn.tavg-u-hxy-lnd.day.glb",
@@ -130,7 +142,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "this is the same as sbl"
+    "CCCma comment": "this is the same as sbl",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20260629"
   },
   "evspsblpot_tavg-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.evspsblpot.tavg-u-hxy-lnd.day.glb",
@@ -149,7 +163,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20260629"
   },
   "evspsblsoi_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "land.evspsblsoi.tavg-u-hxy-u.day.glb",
@@ -168,7 +184,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20260629"
   },
   "evspsblveg_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "land.evspsblveg.tavg-u-hxy-u.day.glb",
@@ -187,7 +205,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20260629"
   },
   "gppVgt_tavg-u-hxy-multi": {
     "CMIP7 Compound Name": "land.gppVgt.tavg-u-hxy-multi.day.glb",
@@ -206,7 +226,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "irrDem_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "land.irrDem.tavg-u-hxy-u.day.glb",
@@ -225,7 +247,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "irrGw_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "land.irrGw.tavg-u-hxy-u.day.glb",
@@ -244,7 +268,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "irrLut_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "land.irrLut.tavg-u-hxy-u.day.glb",
@@ -263,7 +289,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "irrSurf_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "land.irrSurf.tavg-u-hxy-u.day.glb",
@@ -282,26 +310,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
-  },
-  "laiVgt_tavg-u-hxy-multi": {
-    "CMIP7 Compound Name": "land.laiVgt.tavg-u-hxy-multi.day.glb",
-    "CMIP6 Compound Name": "Eday.laiVgt",
-    "long_name": "Leaf Area Index on Vegetation type",
-    "frequency": "day",
-    "region": "glb",
-    "standard_name": "leaf_area_index",
-    "units": "1",
-    "dimensions": "longitude latitude vegtype time",
-    "cell_measures": "area: areacella",
-    "CCCma TS var name": "",
-    "CCCma diag file": "",
-    "CCCma optional deck": "",
-    "CCCma units": "",
-    "CCCma hist file": "",
-    "CCCma hist var names": "",
-    "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "lai_tavg-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.lai.tavg-u-hxy-lnd.day.glb",
@@ -320,7 +331,30 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20260629"
+  },
+  "laiVgt_tavg-u-hxy-multi": {
+    "CMIP7 Compound Name": "land.laiVgt.tavg-u-hxy-multi.day.glb",
+    "CMIP6 Compound Name": "Eday.laiVgt",
+    "long_name": "Leaf Area Index on Vegetation type",
+    "frequency": "day",
+    "region": "glb",
+    "standard_name": "leaf_area_index",
+    "units": "1",
+    "dimensions": "longitude latitude vegtype time",
+    "cell_measures": "area: areacella",
+    "CCCma TS var name": "",
+    "CCCma diag file": "",
+    "CCCma optional deck": "",
+    "CCCma units": "",
+    "CCCma hist file": "",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "mrro_tavg-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.mrro.tavg-u-hxy-lnd.day.glb",
@@ -339,7 +373,9 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "ROF",
     "CCCma hist var frequency": "ISRAD",
-    "CCCma comment": "land tile only"
+    "CCCma comment": "land tile only",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20260629"
   },
   "mrrob_tavg-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.mrrob.tavg-u-hxy-lnd.day.glb",
@@ -358,7 +394,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "rejected",
+    "CCCma version": "v20260629"
   },
   "mrros_tavg-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.mrros.tavg-u-hxy-lnd.day.glb",
@@ -377,7 +415,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "mrsfl_tavg-sl-hxy-lnd": {
     "CMIP7 Compound Name": "land.mrsfl.tavg-sl-hxy-lnd.day.glb",
@@ -396,7 +436,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "WGF. IBUF(4) ={1,2,3}",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "under investigation",
+    "CCCma version": "v20260629"
   },
   "mrsll_tavg-sl-hxy-lnd": {
     "CMIP7 Compound Name": "land.mrsll.tavg-sl-hxy-lnd.day.glb",
@@ -415,7 +457,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "WGL. IBUF(4) ={1,2,3}",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "under investigation",
+    "CCCma version": "v20260629"
   },
   "mrso_tavg-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.mrso.tavg-u-hxy-lnd.day.glb",
@@ -434,7 +478,9 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "WGL WGF",
     "CCCma hist var frequency": "ISGG",
-    "CCCma comment": "Sum over layers of WGL+WGF, binning 4 ISGG saves to one daily save."
+    "CCCma comment": "Sum over layers of WGL+WGF, binning 4 ISGG saves to one daily save.",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20260629"
   },
   "mrsol_tavg-d10cm-hxy-lnd": {
     "CMIP7 Compound Name": "land.mrsol.tavg-d10cm-hxy-lnd.day.glb",
@@ -453,7 +499,9 @@
     "CCCma hist file": "gs",
     "CCCma hist var names": "WGL WGF",
     "CCCma hist var frequency": "ISGG",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20260629"
   },
   "mrsol_tavg-sl-hxy-lnd": {
     "CMIP7 Compound Name": "land.mrsol.tavg-sl-hxy-lnd.day.glb",
@@ -472,7 +520,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "WGF WGL. IBUF(4) ={1,2,3}",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20260629"
   },
   "mrsow_tavg-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.mrsow.tavg-u-hxy-lnd.day.glb",
@@ -491,7 +541,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "mrtws_tavg-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.mrtws.tavg-u-hxy-lnd.day.glb",
@@ -510,7 +562,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "nppVgt_tavg-u-hxy-multi": {
     "CMIP7 Compound Name": "land.nppVgt.tavg-u-hxy-multi.day.glb",
@@ -529,7 +583,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "qgwr_tavg-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.qgwr.tavg-u-hxy-lnd.day.glb",
@@ -548,7 +604,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "raVgt_tavg-u-hxy-multi": {
     "CMIP7 Compound Name": "land.raVgt.tavg-u-hxy-multi.day.glb",
@@ -567,7 +625,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "rhVgt_tavg-u-hxy-multi": {
     "CMIP7 Compound Name": "land.rhVgt.tavg-u-hxy-multi.day.glb",
@@ -586,7 +646,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "rivi_tavg-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.rivi.tavg-u-hxy-lnd.day.glb",
@@ -605,7 +667,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "rivo_tavg-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.rivo.tavg-u-hxy-lnd.day.glb",
@@ -624,7 +688,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "rzwc_tavg-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.rzwc.tavg-u-hxy-lnd.day.glb",
@@ -643,7 +709,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "sw_tavg-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.sw.tavg-u-hxy-lnd.day.glb",
@@ -662,7 +730,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "tsl_tavg-sl-hxy-lnd": {
     "CMIP7 Compound Name": "land.tsl.tavg-sl-hxy-lnd.day.glb",
@@ -681,7 +751,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "TG",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20260629"
   },
   "tslsi_tavg-u-hxy-lsi": {
     "CMIP7 Compound Name": "land.tslsi.tavg-u-hxy-lsi.day.glb",
@@ -700,7 +772,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "converted within daily_cmip6.sh (GTT(1)*FARE(1)+GTT(6)*FARE(6))/(FARE(1)+FARE(6)) ???(YJ---averaged over tile 1,2 and 6)"
+    "CCCma comment": "converted within daily_cmip6.sh (GTT(1)*FARE(1)+GTT(6)*FARE(6))/(FARE(1)+FARE(6)) ???(YJ---averaged over tile 1,2 and 6)",
+    "CCCma validation status": "under investigation",
+    "CCCma version": "v20260629"
   },
   "wtd_tavg-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.wtd.tavg-u-hxy-lnd.day.glb",
@@ -719,6 +793,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   }
 }

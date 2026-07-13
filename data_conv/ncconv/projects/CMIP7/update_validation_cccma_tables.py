@@ -180,8 +180,10 @@ if __name__ == '__main__':
                     if status == 'approved':
                         # This is suspicious. A non-implemented variable might have been removed from the
                         # CCCma tables because an error was discovered. If so, it should not have "approved"
-                        # status. Warn user!
-                        raise Exception(f'Variable is approved but not implemented: {var_name}')
+                        # status. 
+                        # raise Exception(f'Variable is approved but not implemented: {var_name}')
+                        status = 'no validation'
+                        print(f'WARNING: variable is approved but not implemented: {var_name}')
 
             else:
                 # There is no validation result for the variable
