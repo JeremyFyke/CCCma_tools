@@ -416,7 +416,7 @@
     "CCCma hist var names": "VORT DIV",
     "CCCma hist var frequency": "Spectral at ISSP",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "zg_tavg-10hPa-hxy-air": {
@@ -437,7 +437,7 @@
     "CCCma hist var names": "PHIS",
     "CCCma hist var frequency": "ISSP",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   }
 }

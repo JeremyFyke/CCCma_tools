@@ -946,7 +946,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma internal comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "msftm_tavg-ol-hyb-sea": {
@@ -1453,7 +1453,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma internal comment": "1. Consistency between the document and nemo code checked by DY (set key_diaar5).",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "sfriver_tavg-u-hxy-sea": {
@@ -1585,7 +1585,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma internal comment": "Added by GS as -fmmflx in iceupdate.F90.",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "sltbasin_tavg-u-hyb-sea": {
@@ -2690,7 +2690,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma internal comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "wmo_tavg-ol-hxy-sea": {
