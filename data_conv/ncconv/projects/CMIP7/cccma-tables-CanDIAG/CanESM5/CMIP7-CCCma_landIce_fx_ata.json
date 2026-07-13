@@ -16,7 +16,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "lithk_ti-u-hxy-is": {
     "CMIP7 Compound Name": "landIce.lithk.ti-u-hxy-is.fx.ata",
@@ -35,7 +37,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "topg_ti-u-hxy-gis": {
     "CMIP7 Compound Name": "landIce.topg.ti-u-hxy-gis.fx.ata",
@@ -54,6 +58,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   }
 }

@@ -16,7 +16,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "rlus_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.rlus.tavg-u-hxy-si.day.glb",
@@ -35,7 +37,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "rsds_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.rsds.tavg-u-hxy-si.day.glb",
@@ -54,7 +58,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "rsus_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.rsus.tavg-u-hxy-si.day.glb",
@@ -73,7 +79,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "siage_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.siage.tavg-u-hxy-si.day.glb",
@@ -92,7 +100,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "siconc_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "seaIce.siconc.tavg-u-hxy-u.day.glb",
@@ -111,7 +121,9 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " Added in nemo code by DY."
+    "CCCma comment": " Added in nemo code by DY.",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20190429"
   },
   "siconca_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "seaIce.siconca.tavg-u-hxy-u.day.glb",
@@ -131,7 +143,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20190429"
   },
   "sifb_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.sifb.tavg-u-hxy-si.day.glb",
@@ -150,7 +164,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "siflcondbot_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.siflcondbot.tavg-u-hxy-si.day.glb",
@@ -169,7 +185,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "siflcondtop_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.siflcondtop.tavg-u-hxy-si.day.glb",
@@ -188,7 +206,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "sifllattop_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.sifllattop.tavg-u-hxy-si.day.glb",
@@ -207,7 +227,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "siflsensbot_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.siflsensbot.tavg-u-hxy-si.day.glb",
@@ -226,7 +248,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "siflsenstop_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.siflsenstop.tavg-u-hxy-si.day.glb",
@@ -245,7 +269,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "siflswdbot_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.siflswdbot.tavg-u-hxy-si.day.glb",
@@ -264,7 +290,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "sihc_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "seaIce.sihc.tavg-u-hxy-sea.day.glb",
@@ -283,7 +311,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "siitdconc_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.siitdconc.tavg-u-hxy-si.day.glb",
@@ -302,7 +332,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "siitdsnconc_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.siitdsnconc.tavg-u-hxy-si.day.glb",
@@ -321,7 +353,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "siitdsnthick_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.siitdsnthick.tavg-u-hxy-si.day.glb",
@@ -340,7 +374,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "siitdthick_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.siitdthick.tavg-u-hxy-si.day.glb",
@@ -359,7 +395,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "simpconc_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.simpconc.tavg-u-hxy-si.day.glb",
@@ -378,7 +416,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "simpeffconc_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.simpeffconc.tavg-u-hxy-si.day.glb",
@@ -397,7 +437,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "simprefrozen_tavg-u-hxy-simp": {
     "CMIP7 Compound Name": "seaIce.simprefrozen.tavg-u-hxy-simp.day.glb",
@@ -416,7 +458,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "simpthick_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.simpthick.tavg-u-hxy-si.day.glb",
@@ -435,7 +479,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "sirdgconc_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.sirdgconc.tavg-u-hxy-si.day.glb",
@@ -454,7 +500,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "sisali_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.sisali.tavg-u-hxy-si.day.glb",
@@ -473,7 +521,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "sisaltmass_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.sisaltmass.tavg-u-hxy-si.day.glb",
@@ -492,7 +542,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "sisnhc_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.sisnhc.tavg-u-hxy-si.day.glb",
@@ -511,7 +563,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "sispeed_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.sispeed.tavg-u-hxy-si.day.glb",
@@ -530,7 +584,9 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added in nemo code by DY; CMIP6 requests area-weighted average; ivel_cea already considers fr_i. 2. Post-processing: (1) ivel_cea / siconc (if siconc > 0.0, both ivel_cea and siconc are daily means); (2) ice-free grid cells (currently zeros) to be filed with missing values. "
+    "CCCma comment": "1. Added in nemo code by DY; CMIP6 requests area-weighted average; ivel_cea already considers fr_i. 2. Post-processing: (1) ivel_cea / siconc (if siconc > 0.0, both ivel_cea and siconc are daily means); (2) ice-free grid cells (currently zeros) to be filed with missing values. ",
+    "CCCma validation status": "unexamined",
+    "CCCma version": "v20190429"
   },
   "sitempbot_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.sitempbot.tavg-u-hxy-si.day.glb",
@@ -549,7 +605,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "sitempsnic_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.sitempsnic.tavg-u-hxy-si.day.glb",
@@ -568,7 +626,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "sithick_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.sithick.tavg-u-hxy-si.day.glb",
@@ -587,7 +647,9 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added in nemo code by DY; CMIP6 requests thickness of sea ice averaged over ice-covered part of a given grid cell; icethic_cea (i.e.,iicethic) = hicif * fr_i (at each time steps), where hicif is ice thickness and fr_i (i.e., siconc) is ice fraction. 2. Post-processing: (1) iicethic / siconc (if siconc > 0.0; both iicethic and siconc are daily means); (2) ice-free grid cells (currently zeros) to be filled with missing values. "
+    "CCCma comment": "1. Added in nemo code by DY; CMIP6 requests thickness of sea ice averaged over ice-covered part of a given grid cell; icethic_cea (i.e.,iicethic) = hicif * fr_i (at each time steps), where hicif is ice thickness and fr_i (i.e., siconc) is ice fraction. 2. Post-processing: (1) iicethic / siconc (if siconc > 0.0; both iicethic and siconc are daily means); (2) ice-free grid cells (currently zeros) to be filled with missing values. ",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20190429"
   },
   "sithick_tavg-u-hxy-sir": {
     "CMIP7 Compound Name": "seaIce.sithick.tavg-u-hxy-sir.day.glb",
@@ -606,7 +668,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "sitimefrac_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "seaIce.sitimefrac.tavg-u-hxy-sea.day.glb",
@@ -625,7 +689,9 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added in nemo code by DY. "
+    "CCCma comment": "1. Added in nemo code by DY. ",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20190429"
   },
   "siu_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.siu.tavg-u-hxy-si.day.glb",
@@ -644,7 +710,9 @@
     "CCCma hist file": "1d_grid_u_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added in nemo code by DY; CMIP6 requests area-weighted average; siu_cea = u_ice * fr_iu, where u_ice is ice velocity along i-axis and fr_iu is ice fraction at u grid. 2. Post-processing: (1) siu_cea / fr_iu (if fr_iu > 0.0, both siu_cea and fr_iu are daily means); (2) ice-free grid cells (currently zeros) to be filled with missing values."
+    "CCCma comment": "1. Added in nemo code by DY; CMIP6 requests area-weighted average; siu_cea = u_ice * fr_iu, where u_ice is ice velocity along i-axis and fr_iu is ice fraction at u grid. 2. Post-processing: (1) siu_cea / fr_iu (if fr_iu > 0.0, both siu_cea and fr_iu are daily means); (2) ice-free grid cells (currently zeros) to be filled with missing values.",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20190429"
   },
   "siv_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.siv.tavg-u-hxy-si.day.glb",
@@ -663,7 +731,9 @@
     "CCCma hist file": "1d_grid_v_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added in nemo vode by DY; CMIP6 requests area-weighted average; siv_cea = v_ice * fr_iv, where v_ice is ice velocity along j-axis and fr_iv is ice fraction at v grid. 2. Post-processing: siv_cea / fr_iv (if fr_iv > 0.0, both siv_cea and fr_iv are daily means); (2) ice-free grid cells (currently zeros) to be filled with missing values. "
+    "CCCma comment": "1. Added in nemo vode by DY; CMIP6 requests area-weighted average; siv_cea = v_ice * fr_iv, where v_ice is ice velocity along j-axis and fr_iv is ice fraction at v grid. 2. Post-processing: siv_cea / fr_iv (if fr_iv > 0.0, both siv_cea and fr_iv are daily means); (2) ice-free grid cells (currently zeros) to be filled with missing values. ",
+    "CCCma validation status": "unexamined",
+    "CCCma version": "v20190429"
   },
   "snd_tavg-u-hxy-sn": {
     "CMIP7 Compound Name": "seaIce.snd.tavg-u-hxy-sn.day.glb",
@@ -682,7 +752,9 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added in nemo code by DY; CMIP6 requests thickness of snow averaged over the snow-covered part of the sea ice. snowthic_cea (i.e., isnowthi) = hsnif * fr_i (at each time steps), where hsnif is snow thickness and fr_i is snow fraction which is same as ice fraction. 2. Post-processing: (1) isnowthi / siconc (if siconc > 0.0; both icethic_cea and siconc are daily means); (2) ice-free grid cells (currently zeros) to be filled with missing value."
+    "CCCma comment": "1. Added in nemo code by DY; CMIP6 requests thickness of snow averaged over the snow-covered part of the sea ice. snowthic_cea (i.e., isnowthi) = hsnif * fr_i (at each time steps), where hsnif is snow thickness and fr_i is snow fraction which is same as ice fraction. 2. Post-processing: (1) isnowthi / siconc (if siconc > 0.0; both icethic_cea and siconc are daily means); (2) ice-free grid cells (currently zeros) to be filled with missing value.",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20190429"
   },
   "ts_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.ts.tavg-u-hxy-si.day.glb",
@@ -701,6 +773,8 @@
     "CCCma hist file": "1d_icemod",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Added in nemo code by DY; CMIP6 requests area-weighted average; sitemptop_cea = sist * fr_i, where sist is ice surface temperature and fr_i is ice fraction. 2. Post-processing: (1) sitemptop_cea / siconc (if siconc > 0.0, both sitemptop_cea and siconc are daily means); (2) ice-free grid cells (currently zeros) to be filled with missing values. "
+    "CCCma comment": "1. Added in nemo code by DY; CMIP6 requests area-weighted average; sitemptop_cea = sist * fr_i, where sist is ice surface temperature and fr_i is ice fraction. 2. Post-processing: (1) sitemptop_cea / siconc (if siconc > 0.0, both sitemptop_cea and siconc are daily means); (2) ice-free grid cells (currently zeros) to be filled with missing values. ",
+    "CCCma validation status": "unexamined",
+    "CCCma version": "v20190429"
   }
 }
