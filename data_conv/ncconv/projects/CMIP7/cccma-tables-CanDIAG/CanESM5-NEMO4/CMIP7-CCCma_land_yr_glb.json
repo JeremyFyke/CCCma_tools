@@ -16,7 +16,9 @@
     "CCCma hist file": "_tm",
     "CCCma hist var names": "BRFR",
     "CCCma hist var frequency": "daily",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "cLitterLut_tpt-u-hxy-multi": {
     "CMIP7 Compound Name": "land.cLitterLut.tpt-u-hxy-multi.yr.glb",
@@ -35,7 +37,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "cProductLut_tpt-u-hxy-multi": {
     "CMIP7 Compound Name": "land.cProductLut.tpt-u-hxy-multi.yr.glb",
@@ -54,45 +58,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
-  },
-  "cSoilLut_tpt-u-hxy-multi": {
-    "CMIP7 Compound Name": "land.cSoilLut.tpt-u-hxy-multi.yr.glb",
-    "CMIP6 Compound Name": "Eyr.cSoilLut",
-    "long_name": "Carbon in Soil Pool on Land-Use Tiles",
-    "frequency": "yr",
-    "region": "glb",
-    "standard_name": "soil_mass_content_of_carbon",
-    "units": "kg m-2",
-    "dimensions": "longitude latitude landuse time1",
-    "cell_measures": "area: areacella",
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma optional deck": "",
-    "CCCma units": "",
-    "CCCma hist file": "",
-    "CCCma hist var names": "",
-    "CCCma hist var frequency": "",
-    "CCCma comment": ""
-  },
-  "cVegLut_tpt-u-hxy-multi": {
-    "CMIP7 Compound Name": "land.cVegLut.tpt-u-hxy-multi.yr.glb",
-    "CMIP6 Compound Name": "Eyr.cVegLut",
-    "long_name": "Carbon in Vegetation on Land-Use Tiles",
-    "frequency": "yr",
-    "region": "glb",
-    "standard_name": "vegetation_carbon_content",
-    "units": "kg m-2",
-    "dimensions": "longitude latitude landuse time1",
-    "cell_measures": "area: areacella",
-    "CCCma TS var name": null,
-    "CCCma diag file": null,
-    "CCCma optional deck": "",
-    "CCCma units": "",
-    "CCCma hist file": "",
-    "CCCma hist var names": "",
-    "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "cropFrac_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "land.cropFrac.tavg-u-hxy-u.yr.glb",
@@ -111,7 +79,51 @@
     "CCCma hist file": "_tm",
     "CCCma hist var names": "CRPF",
     "CCCma hist var frequency": "daily",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
+  },
+  "cSoilLut_tpt-u-hxy-multi": {
+    "CMIP7 Compound Name": "land.cSoilLut.tpt-u-hxy-multi.yr.glb",
+    "CMIP6 Compound Name": "Eyr.cSoilLut",
+    "long_name": "Carbon in Soil Pool on Land-Use Tiles",
+    "frequency": "yr",
+    "region": "glb",
+    "standard_name": "soil_mass_content_of_carbon",
+    "units": "kg m-2",
+    "dimensions": "longitude latitude landuse time1",
+    "cell_measures": "area: areacella",
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma optional deck": "",
+    "CCCma units": "",
+    "CCCma hist file": "",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
+  },
+  "cVegLut_tpt-u-hxy-multi": {
+    "CMIP7 Compound Name": "land.cVegLut.tpt-u-hxy-multi.yr.glb",
+    "CMIP6 Compound Name": "Eyr.cVegLut",
+    "long_name": "Carbon in Vegetation on Land-Use Tiles",
+    "frequency": "yr",
+    "region": "glb",
+    "standard_name": "vegetation_carbon_content",
+    "units": "kg m-2",
+    "dimensions": "longitude latitude landuse time1",
+    "cell_measures": "area: areacella",
+    "CCCma TS var name": null,
+    "CCCma diag file": null,
+    "CCCma optional deck": "",
+    "CCCma units": "",
+    "CCCma hist file": "",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "fracInLut_tsum-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.fracInLut.tsum-u-hxy-lnd.yr.glb",
@@ -130,7 +142,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "fracLut_tpt-u-hxy-u": {
     "CMIP7 Compound Name": "land.fracLut.tpt-u-hxy-u.yr.glb",
@@ -149,7 +163,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "fracOutLut_tsum-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.fracOutLut.tsum-u-hxy-lnd.yr.glb",
@@ -168,7 +184,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "grassFrac_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "land.grassFrac.tavg-u-hxy-u.yr.glb",
@@ -187,7 +205,9 @@
     "CCCma hist file": "_tm",
     "CCCma hist var names": "GRSF",
     "CCCma hist var frequency": "daily",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "residualFrac_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "land.residualFrac.tavg-u-hxy-u.yr.glb",
@@ -206,7 +226,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "shrubFrac_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "land.shrubFrac.tavg-u-hxy-u.yr.glb",
@@ -225,7 +247,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "treeFrac_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "land.treeFrac.tavg-u-hxy-u.yr.glb",
@@ -244,7 +268,9 @@
     "CCCma hist file": "_tm",
     "CCCma hist var names": "TREE",
     "CCCma hist var frequency": "daily",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "vegFrac_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "land.vegFrac.tavg-u-hxy-u.yr.glb",
@@ -263,6 +289,8 @@
     "CCCma hist file": "_tm",
     "CCCma hist var names": "VEGF",
     "CCCma hist var frequency": "daily",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   }
 }

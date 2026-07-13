@@ -16,7 +16,10 @@
     "CCCma hist file": "1ts_cfg",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Consistency between the document and nemo code checked by DY (only for the tracer cell, see the guide paper p3253; set key_diaar5; e1t * e2t * tmask_i, area for (:,jmt), (1,:) and (imt,:) is already set to zeros); computing online is to account for the potential mask changes. 2. Post-processing: (1) should store in each data files. "
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Consistency between the document and nemo code checked by DY (only for the tracer cell, see the guide paper p3253; set key_diaar5; e1t * e2t * tmask_i, area for (:,jmt), (1,:) and (imt,:) is already set to zeros); computing online is to account for the potential mask changes. 2. Post-processing: (1) should store in each data files. ",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20260629"
   },
   "basin_ti-u-hxy-u": {
     "CMIP7 Compound Name": "ocean.basin.ti-u-hxy-u.fx.glb",
@@ -35,7 +38,10 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Generated in-house by GJS."
+    "CCCma comment": "Index 11 represents the Caspian Sea.",
+    "CCCma internal comment": "1. Generated in-house by GJS.",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20260629"
   },
   "deptho_ti-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.deptho.ti-u-hxy-sea.fx.glb",
@@ -54,7 +60,10 @@
     "CCCma hist file": "1ts_cfg",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " Changed by NL from \"bathy\" directly from XIOS.  GS added iom_put for `bathy`."
+    "CCCma comment": "",
+    "CCCma internal comment": " Changed by NL from \"bathy\" directly from XIOS.  GS added iom_put for `bathy`.",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20260629"
   },
   "dxto_ti-u-hxy-u": {
     "CMIP7 Compound Name": "ocean.dxto.ti-u-hxy-u.fx.glb",
@@ -73,7 +82,10 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "dxuo_ti-u-hxy-u": {
     "CMIP7 Compound Name": "ocean.dxuo.ti-u-hxy-u.fx.glb",
@@ -92,7 +104,10 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "dxvo_ti-u-hxy-u": {
     "CMIP7 Compound Name": "ocean.dxvo.ti-u-hxy-u.fx.glb",
@@ -111,7 +126,10 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "dyto_ti-u-hxy-u": {
     "CMIP7 Compound Name": "ocean.dyto.ti-u-hxy-u.fx.glb",
@@ -130,7 +148,10 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "dyuo_ti-u-hxy-u": {
     "CMIP7 Compound Name": "ocean.dyuo.ti-u-hxy-u.fx.glb",
@@ -149,7 +170,10 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "dyvo_ti-u-hxy-u": {
     "CMIP7 Compound Name": "ocean.dyvo.ti-u-hxy-u.fx.glb",
@@ -168,7 +192,10 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "hfgeou_ti-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.hfgeou.ti-u-hxy-sea.fx.glb",
@@ -187,7 +214,10 @@
     "CCCma hist file": "1ts_cfg",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": " "
+    "CCCma comment": "",
+    "CCCma internal comment": " ",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20260629"
   },
   "masscello_ti-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.masscello.ti-ol-hxy-sea.fx.glb",
@@ -206,7 +236,10 @@
     "CCCma hist file": "1ts_cfg",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "Changed to \"masscello\" directly from XIOS."
+    "CCCma comment": "",
+    "CCCma internal comment": "Changed to \"masscello\" directly from XIOS.",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "sftof_ti-u-hxy-u": {
     "CMIP7 Compound Name": "ocean.sftof.ti-u-hxy-u.fx.glb",
@@ -225,7 +258,10 @@
     "CCCma hist file": "1ts_cfg",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": "",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20260629"
   },
   "thkcello_ti-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.thkcello.ti-ol-hxy-sea.fx.glb",
@@ -244,7 +280,10 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Consistency between the document and nemo code checked by DY (set key_diaar5, fse3t). 2. Removed by GS."
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Consistency between the document and nemo code checked by DY (set key_diaar5, fse3t). 2. Removed by GS.",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "volcello_ti-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.volcello.ti-ol-hxy-sea.fx.glb",
@@ -263,6 +302,9 @@
     "CCCma hist file": "1ts_cfg",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Updated by NL"
+    "CCCma comment": "",
+    "CCCma internal comment": "1. Updated by NL",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   }
 }

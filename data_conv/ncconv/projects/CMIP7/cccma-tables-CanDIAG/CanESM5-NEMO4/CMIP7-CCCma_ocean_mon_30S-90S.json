@@ -16,7 +16,10 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "mlotst_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.mlotst.tavg-u-hxy-sea.mon.30S-90S",
@@ -35,7 +38,10 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "so_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.so.tavg-ol-hxy-sea.mon.30S-90S",
@@ -54,7 +60,10 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "sos_tavg-u-hm-sea": {
     "CMIP7 Compound Name": "ocean.sos.tavg-u-hm-sea.mon.30S-90S",
@@ -73,7 +82,10 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "thetao_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.thetao.tavg-ol-hxy-sea.mon.30S-90S",
@@ -92,7 +104,10 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "tos_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.tos.tavg-u-hxy-sea.mon.30S-90S",
@@ -111,7 +126,10 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "umo_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.umo.tavg-ol-hxy-sea.mon.30S-90S",
@@ -130,7 +148,10 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "uo_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.uo.tavg-ol-hxy-sea.mon.30S-90S",
@@ -149,7 +170,10 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "vmo_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.vmo.tavg-ol-hxy-sea.mon.30S-90S",
@@ -168,7 +192,10 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "vo_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.vo.tavg-ol-hxy-sea.mon.30S-90S",
@@ -187,7 +214,10 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "wmo_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wmo.tavg-ol-hxy-sea.mon.30S-90S",
@@ -206,7 +236,10 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "wo_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wo.tavg-ol-hxy-sea.mon.30S-90S",
@@ -225,7 +258,10 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "zos_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.zos.tavg-u-hxy-sea.mon.30S-90S",
@@ -244,6 +280,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma internal comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   }
 }

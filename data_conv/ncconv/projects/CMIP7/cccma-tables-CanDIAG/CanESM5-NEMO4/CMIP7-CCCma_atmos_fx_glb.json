@@ -16,7 +16,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "Use =mkwght=; afrac*4*Pi*R^2"
+    "CCCma comment": "Use =mkwght=; afrac*4*Pi*R^2",
+    "CCCma validation status": "unexamined",
+    "CCCma version": "v20260629"
   },
   "lat_ti-u-hs-u": {
     "CMIP7 Compound Name": "atmos.lat.ti-u-hs-u.fx.glb",
@@ -35,7 +37,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "lon_ti-u-hs-u": {
     "CMIP7 Compound Name": "atmos.lon.ti-u-hs-u.fx.glb",
@@ -54,7 +58,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "sftlf_ti-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.sftlf.ti-u-hxy-u.fx.glb",
@@ -73,7 +79,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "(FLND+FLKU)*100"
+    "CCCma comment": "(FLND+FLKU)*100",
+    "CCCma validation status": "unexamined",
+    "CCCma version": "v20260629"
   },
   "zfull_ti-al-hxy-u": {
     "CMIP7 Compound Name": "atmos.zfull.ti-al-hxy-u.fx.glb",
@@ -92,6 +100,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   }
 }
