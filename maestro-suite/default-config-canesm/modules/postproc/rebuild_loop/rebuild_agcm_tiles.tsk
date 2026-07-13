@@ -1,7 +1,0 @@
-#!/bin/bash
-#   rebuild_agcm_tiles.tsk
-if (( with_gcmpak == 1 )); then
-    source ${CANESM_SRC_ROOT}/CanAM/scripts/gem_rebuild_output.sh
-else
-    echo "Skipping gcm packing as with_gcmpak != 1"
-fi

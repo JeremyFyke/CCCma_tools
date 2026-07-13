@@ -1,7 +1,0 @@
-#!/bin/bash
-#   archive_data.tsk
-
-#~~~~~~~~~~~~~~~~~~~~
-# Archive file groups
-#~~~~~~~~~~~~~~~~~~~~
-source ${CANESM_SRC_ROOT}/CanDIAG/diag4/archive_run_files.sh
