@@ -80,7 +80,7 @@
     "CCCma hist var names": "BCD CDCB",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "cpp   xtraconv",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "approved",
     "CCCma version": "v20190429"
   },
   "cct_tavg-u-hxy-ccl": {
@@ -1487,7 +1487,7 @@
     "CCCma hist var names": "PWAT",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "approved",
+    "CCCma validation status": "under investigation",
     "CCCma version": "v20190429"
   },
   "ps_tavg-u-hxy-u": {

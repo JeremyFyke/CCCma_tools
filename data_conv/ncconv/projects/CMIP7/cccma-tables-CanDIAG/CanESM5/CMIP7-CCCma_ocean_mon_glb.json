@@ -733,7 +733,7 @@
     "CCCma hist var frequency": "",
     "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "1. Added by DY in offline computation routines (a mask file with 15 sections is provided by OS). 2. Post-processing: add definitions of oline.",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "rejected",
     "CCCma version": "v20190429"
   },
   "mlotst_tavg-u-hxy-sea": {
@@ -1342,7 +1342,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": " ",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "rejected",
     "CCCma version": "v20190429"
   },
   "sfacrossline_tavg-u-ht-sea": {
@@ -1384,7 +1384,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY (set key_diaar5).",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20190429"
   },
   "sfriver_tavg-u-hxy-sea": {
@@ -2017,7 +2017,7 @@
     "CCCma hist var frequency": "",
     "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY. ",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "approved",
     "CCCma version": "v20190429"
   },
   "thetao_tavg-ol-hxy-sea": {
@@ -2355,7 +2355,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added by DY. emp_x_sss except FAFMIP experiments. 2. Post-processing: (1) unit conversion (*0.001).",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "rejected",
     "CCCma version": "v20190429"
   },
   "vsfcorr_tavg-u-hxy-sea": {
@@ -2460,7 +2460,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY (set key_diaar5).",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "rejected",
     "CCCma version": "v20190429"
   },
   "wdir_tavg-u-hxy-sea": {
@@ -2565,7 +2565,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. sowaflup except for FAFMIP experiments. 2. Post-processing: (1) sum of sowaflup & wfcorr if FAFMIP experiments; (2) sign change.",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20190429"
   },
   "wmo_tavg-ol-hxy-sea": {

@@ -521,7 +521,7 @@
     "CCCma hist var names": "PWAT",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "approved",
+    "CCCma validation status": "under investigation",
     "CCCma version": "v20190429"
   },
   "prw_tpt-u-hxy-u": {
@@ -542,7 +542,7 @@
     "CCCma hist var names": "PWTI",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "approved",
+    "CCCma validation status": "under investigation",
     "CCCma version": "v20190429"
   },
   "ps_tpt-u-hxy-u": {
