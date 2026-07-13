@@ -19,4 +19,10 @@ Copy them into the CCCma tables dir, sanity check the git diff, and commit the c
 
 ### How to get the validation file
 
+```bash
+ssh hpcr7-vis6  # node the validation db cluster runs on
+cd YOUR_PATH_TO_NCCONV/projects/CMIP7/validation_info/
+source activate_validation_env.sh
+./download_validation_files.sh 
+```
 
