@@ -32,3 +32,5 @@ cd YOUR_PATH_TO_NCCONV/projects/CMIP7/validation_info/
 source activate_validation_env.sh
 ./download_validation_files.sh 
 ```
+
+Example output files are in `validation/examples`.
