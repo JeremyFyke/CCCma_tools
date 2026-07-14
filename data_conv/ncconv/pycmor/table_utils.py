@@ -924,24 +924,11 @@ def convert_table(
                     notfound += 1
                     continue
 
-                #if 'alevel' in row['dimensions'] or 'alevhalf' in row['dimensions']:
-                if 'alevel' in row['dimensions']:
+                if 'alevel' in row['dimensions'] or 'alevhalf' in row['dimensions']:
                     file_dir_ps = find_canproc_file(ps_filename, pycmor_logfile)
                     ps_file = Path(file_dir_ps) if file_dir_ps is not None else None
-                elif 'alevhalf' in row['dimensions']:
-                    #pretend variable is not found, and move on
-                    handle_access_failure(
-                        unique_filename,
-                        var,
-                        row["priority"],
-                        pycmor_logfile,
-                        notfound_vars,
-                    )
-                    notfound += 1
-                    continue
                 else:
                     ps_file = None
-
 
                 # Run conversion directly (no multiprocessing for now)
                 canproc_amor_agcm_to_cmor_kwargs = {
