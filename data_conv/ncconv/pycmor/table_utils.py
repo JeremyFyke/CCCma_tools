@@ -771,10 +771,13 @@ def convert_table(
         # -- create user table
         successful_conv = False
         cmor_final_filename = ''
-        var_version = default_version
-        # In production mode, the default version might need to be overridden
-        if production:
-            var_version = set_var_version( var, cmor_table, expdict[runid], retracted_df, default_version, new_version )
+        if default_version == 'cccma-table' or new_version == 'cccma-table': 
+            var_version = str(row["CCCma version"])
+        else:
+            var_version = default_version
+            # In production mode, the default version might need to be overridden
+            if production:
+                var_version = set_var_version( var, cmor_table, expdict[runid], retracted_df, default_version, new_version )
         user_f, setusertab_err = create_user_table(runid, row, conv_realm, model_hash=model_hash,
                                         expdict=expdict, outpath=outpath, version=var_version,
                                         production=production, project=project, CV_dir=CV_dir,
