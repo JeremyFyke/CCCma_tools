@@ -129,7 +129,7 @@
     "units": "%",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacella",
-    "CCCma TS var name": "siconca",
+    "CCCma TS var name": " siconca",
     "CCCma diag file": "day",
     "CCCma target horizontal grid": "atmos_grid",
     "CCCma units": "",
