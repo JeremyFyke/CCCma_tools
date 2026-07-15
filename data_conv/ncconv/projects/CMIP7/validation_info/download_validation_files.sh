@@ -1,5 +1,8 @@
 
-psql -p 44051 -U scrd115 -d CMIP7_CanESM5.1 \
+# port of the validation database cluster
+export PGPORT=44051
+
+psql -p $PGPORT -U scrd115 -d CMIP7_CanESM5.1 \
   -c "\copy (
     SELECT
       v.uid,
@@ -10,7 +13,7 @@ psql -p 44051 -U scrd115 -d CMIP7_CanESM5.1 \
       ON v.uid = dr.uid
   ) TO 'variable_status_CMIP7_CanESM5.1.csv' WITH CSV HEADER"
 
-psql -p 44051 -U scrd115 -d CMIP7_CanESM6.0 \
+psql -p $PGPORT -U scrd115 -d CMIP7_CanESM6.0 \
   -c "\copy (
     SELECT
       v.uid,
