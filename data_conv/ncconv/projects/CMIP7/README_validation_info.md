@@ -24,12 +24,32 @@ Usage example setting only validation status, and overwriting existing files:
 Option `--outdir .` writes to the `cccma-tables-CanDIAG/CanESM6-0-MR` sub-directory of the current directory, which combined with `-c` (clobber) overwrites existing files in one step (use with caution).
 
 
-### How to get the validation file
+### How to get the validation files
 
+The script `download_validation_files.sh` generates these files.
+To generate them, `ssh` to the node the validation database cluster runs on:
 ```bash
-ssh hpcr7-vis6  # node the validation db cluster runs on
+ssh hpcr7-vis6
+```
+Go the the dir where the validation files will be stored:
+```bash
 cd YOUR_PATH_TO_NCCONV/projects/CMIP7/validation_info/
-source activate_validation_env.sh
+```
+The `psql` command from the `postgresql` package is used by `download_validation_files.sh`.
+To get acces to it, use an existing installed version: 
+```bash
+source postgresql_export.sh
+```
+or by sourcing an env that has it:
+```bash
+conda activate env_validation_db
+```
+If an env needs to be created first, use the provided env file (name of the env is arbitrary):
+```bash
+conda env create --name env_validation_db -f env_validation_db.yml
+```
+Finally, create the validation files from the database cluster:
+```bash
 ./download_validation_files.sh 
 ```
 
