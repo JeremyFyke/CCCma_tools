@@ -185,7 +185,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "sum(WGF)",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "under investigation",
     "CCCma version": "v20260629"
   },
   "mrro_tavg-u-hxy-is": {
@@ -416,7 +416,7 @@
     "CCCma hist var names": "QFN",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "sbl_tavg-u-hxy-u": {
@@ -437,7 +437,7 @@
     "CCCma hist var names": "QFN QFVF",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "is it both from surface and vegetation?",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "under investigation",
     "CCCma version": "v20260629"
   },
   "sftflf_tavg-u-hxy-u": {
@@ -521,7 +521,7 @@
     "CCCma hist var names": "FNT FARE",
     "CCCma hist var frequency": "ISBEG",
     "CCCma comment": "FNT(1)*FARE(1)",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "under investigation",
     "CCCma version": "v20260629"
   },
   "snd_tavg-u-hxy-lnd": {
@@ -605,7 +605,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "mask out ocean. Changed Oct 19, 2011(by Slava Kharin)",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "snrefr_tavg-u-hxy-is": {
@@ -647,7 +647,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "mask out ocean MASK!=0 from DATA_DESCRIPTION",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "under investigation",
     "CCCma version": "v20260629"
   },
   "sootsn_tavg-u-hxy-lnd": {
@@ -773,7 +773,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "under investigation",
     "CCCma version": "v20260629"
   }
 }

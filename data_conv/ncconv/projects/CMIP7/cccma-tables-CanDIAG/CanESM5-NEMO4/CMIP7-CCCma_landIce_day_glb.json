@@ -101,7 +101,7 @@
     "CCCma hist var names": "FNLA",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "FNT(1)*FARE(1)*100, binning 4  ISGG saves  to one daily average save.",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "snd_tavg-u-hxy-lnd": {
@@ -164,7 +164,7 @@
     "CCCma hist var names": "SNOT",
     "CCCma hist var frequency": "ISGG",
     "CCCma comment": "SNOT(1), binning 4 ISGG saves to one daily save.",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "under investigation",
     "CCCma version": "v20260629"
   },
   "tpf_tavg-u-hxy-lnd": {
