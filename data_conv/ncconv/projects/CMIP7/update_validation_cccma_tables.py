@@ -137,8 +137,9 @@ if __name__ == '__main__':
     for filename in sorted(table_list):
         with open(os.path.join(tables_dir, filename), 'r') as f:
             cccma_vars = json.load(f)
-        val_table = OrderedDict()
-        var_names = sorted(cccma_vars.keys(), key=str.lower)
+        cccma_table = OrderedDict()
+        # var_names = sorted(cccma_vars.keys(), key=str.lower)
+        var_names = sorted(cccma_vars.keys())
         for var_name in var_names:
             cccma_var_info = cccma_vars[var_name]
             cmip7_compound_name = cccma_var_info['CMIP7 Compound Name']
@@ -165,7 +166,7 @@ if __name__ == '__main__':
             # Initialize dict containing info about the variable that will be included in its
             # validation table entry
             # var_info = OrderedDict({attr: cccma_var_info[attr] for attr in include_attrs})
-            val_table[var_name] = cccma_var_info
+            cccma_table[var_name] = cccma_var_info
 
             # Get info from the validation database
             if cmip7_compound_name in validations:
@@ -211,7 +212,7 @@ if __name__ == '__main__':
             print(f'File already exists: {outfile}  (invoke with -c to overwrite)')
             continue
         with open(outfile, 'w') as f:
-            json.dump(val_table, f, indent=2)
+            json.dump(cccma_table, f, indent=2)
             print(f'Wrote {outfile}')
 
     # Warn user about possibly dodgy cases
