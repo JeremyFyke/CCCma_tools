@@ -138,8 +138,10 @@ if __name__ == '__main__':
         with open(os.path.join(tables_dir, filename), 'r') as f:
             cccma_vars = json.load(f)
         cccma_table = OrderedDict()
-        # var_names = sorted(cccma_vars.keys(), key=str.lower)
         var_names = sorted(cccma_vars.keys())
+        # Note: this sorting of variable names should remain consistent with how they're sorted in update_cccma_tables.py,
+        # so that git diffs of old/new CCCma tables don't show diffs that are just due to the list of variables in the file
+        # being re-ordered.
         for var_name in var_names:
             cccma_var_info = cccma_vars[var_name]
             cmip7_compound_name = cccma_var_info['CMIP7 Compound Name']
