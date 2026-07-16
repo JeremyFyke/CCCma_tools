@@ -587,27 +587,6 @@
     "CCCma validation status": "no validation",
     "CCCma version": "v20260629"
   },
-  "clmodisice_tavg-p7c-hxy-air": {
-    "CMIP7 Compound Name": "atmos.clmodisice.tavg-p7c-hxy-air.mon.glb",
-    "CMIP6 Compound Name": "CFmon.clmodisice",
-    "long_name": "MODIS Ice Topped Cloud Area Percentage",
-    "frequency": "mon",
-    "region": "glb",
-    "standard_name": "modis_ice_topped_cloud_area_fraction",
-    "units": "%",
-    "dimensions": "longitude latitude plev7c tau time",
-    "cell_measures": "area: areacella",
-    "CCCma TS var name": "",
-    "CCCma diag file": "",
-    "CCCma optional deck": "",
-    "CCCma units": "",
-    "CCCma hist file": "",
-    "CCCma hist var names": "",
-    "CCCma hist var frequency": "",
-    "CCCma comment": "",
-    "CCCma validation status": "no validation",
-    "CCCma version": "v20260629"
-  },
   "clmodisiceReff_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.clmodisiceReff.tavg-u-hxy-u.mon.glb",
     "CMIP6 Compound Name": "CFmon.clmodisiceReff",
@@ -629,13 +608,13 @@
     "CCCma validation status": "no validation",
     "CCCma version": "v20260629"
   },
-  "clmodisliquid_tavg-p7c-hxy-air": {
-    "CMIP7 Compound Name": "atmos.clmodisliquid.tavg-p7c-hxy-air.mon.glb",
-    "CMIP6 Compound Name": "CFmon.clmodisliquid",
-    "long_name": "MODIS Liquid Topped Cloud Area Percentage",
+  "clmodisice_tavg-p7c-hxy-air": {
+    "CMIP7 Compound Name": "atmos.clmodisice.tavg-p7c-hxy-air.mon.glb",
+    "CMIP6 Compound Name": "CFmon.clmodisice",
+    "long_name": "MODIS Ice Topped Cloud Area Percentage",
     "frequency": "mon",
     "region": "glb",
-    "standard_name": "modis_liquid_topped_cloud_area_fraction",
+    "standard_name": "modis_ice_topped_cloud_area_fraction",
     "units": "%",
     "dimensions": "longitude latitude plev7c tau time",
     "cell_measures": "area: areacella",
@@ -659,6 +638,27 @@
     "standard_name": "modis_liquid_topped_cloud_area_fraction",
     "units": "%",
     "dimensions": "longitude latitude effectRadLi tau time",
+    "cell_measures": "area: areacella",
+    "CCCma TS var name": "",
+    "CCCma diag file": "",
+    "CCCma optional deck": "",
+    "CCCma units": "",
+    "CCCma hist file": "",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
+  },
+  "clmodisliquid_tavg-p7c-hxy-air": {
+    "CMIP7 Compound Name": "atmos.clmodisliquid.tavg-p7c-hxy-air.mon.glb",
+    "CMIP6 Compound Name": "CFmon.clmodisliquid",
+    "long_name": "MODIS Liquid Topped Cloud Area Percentage",
+    "frequency": "mon",
+    "region": "glb",
+    "standard_name": "modis_liquid_topped_cloud_area_fraction",
+    "units": "%",
+    "dimensions": "longitude latitude plev7c tau time",
     "cell_measures": "area: areacella",
     "CCCma TS var name": "",
     "CCCma diag file": "",
@@ -3839,7 +3839,7 @@
     "CCCma hist var names": "TTPL",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "tntrs_tavg-p39-hy-air": {
@@ -3881,7 +3881,7 @@
     "CCCma hist var names": "TTSC",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "tntrscs_tavg-p39-hy-air": {
@@ -4071,7 +4071,7 @@
     "CCCma hist var names": "SU",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "utendepfd_tavg-p39-hy-air": {
@@ -4092,7 +4092,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "utendnogw_tavg-p19-hxy-air": {
@@ -4198,7 +4198,7 @@
     "CCCma hist var frequency": "Spectral at ISSP",
     "CCCma target vertical grid": "momentum",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "under investigation",
     "CCCma version": "v20260629"
   },
   "va_tavg-p19-hxy-air": {
@@ -4219,7 +4219,7 @@
     "CCCma hist var names": "P,C",
     "CCCma hist var frequency": "Spectral at ISSP",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "va_tavg-p39-hy-air": {
@@ -4240,7 +4240,7 @@
     "CCCma hist var names": "P,C",
     "CCCma hist var frequency": "Spectral at ISSP",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "vas_tavg-h10m-hxy-u": {
@@ -4261,7 +4261,7 @@
     "CCCma hist var names": "SV",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "vtem_tavg-p39-hy-air": {
@@ -4282,7 +4282,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "vtendnogw_tavg-p19-hxy-air": {
@@ -4345,7 +4345,7 @@
     "CCCma hist var names": "OMET",
     "CCCma hist var frequency": "ISGG",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "wsg_tmax-h100m-hxy-u": {
@@ -4408,7 +4408,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "zg_tavg-al-hxy-u": {
@@ -4429,7 +4429,7 @@
     "CCCma hist var names": "PHIS",
     "CCCma hist var frequency": "ISSP",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "zg_tavg-p19-hxy-air": {
@@ -4450,7 +4450,7 @@
     "CCCma hist var names": "PHIS LNSP TEMP",
     "CCCma hist var frequency": "ISSP",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "zg_tavg-p39-hy-air": {
@@ -4471,7 +4471,7 @@
     "CCCma hist var names": "PHIS",
     "CCCma hist var frequency": "ISSP",
     "CCCma comment": "PHI/9.80616",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "ztp_tavg-u-hxy-u": {
@@ -4492,7 +4492,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   }
 }
