@@ -585,7 +585,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added in nemo code by DY; CMIP6 requests area-weighted average; ivel_cea already considers fr_i. 2. Post-processing: (1) ivel_cea / siconc (if siconc > 0.0, both ivel_cea and siconc are daily means); (2) ice-free grid cells (currently zeros) to be filed with missing values. ",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20190429"
   },
   "sitempbot_tavg-u-hxy-si": {
@@ -732,7 +732,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added in nemo vode by DY; CMIP6 requests area-weighted average; siv_cea = v_ice * fr_iv, where v_ice is ice velocity along j-axis and fr_iv is ice fraction at v grid. 2. Post-processing: siv_cea / fr_iv (if fr_iv > 0.0, both siv_cea and fr_iv are daily means); (2) ice-free grid cells (currently zeros) to be filled with missing values. ",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20190429"
   },
   "snd_tavg-u-hxy-sn": {
@@ -774,7 +774,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added in nemo code by DY; CMIP6 requests area-weighted average; sitemptop_cea = sist * fr_i, where sist is ice surface temperature and fr_i is ice fraction. 2. Post-processing: (1) sitemptop_cea / siconc (if siconc > 0.0, both sitemptop_cea and siconc are daily means); (2) ice-free grid cells (currently zeros) to be filled with missing values. ",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20190429"
   }
 }

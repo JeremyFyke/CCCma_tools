@@ -1635,7 +1635,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added in nemo code by DY; CMIP6 requests area-weighted average; siu_cea = u_ice * fr_iu, where u_ice is ice velocity along i-axis and fr_iu is ice fraction at u grid. 2. Post-processing: siu_cea / fr_iu (if fr_iu > 0.0, both siu_cea and fr_iu are monthly means); (2) ice-free grid cells (currently zeros) to be filled with missing values.",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20190429"
   },
   "siv_tavg-u-hxy-si": {
@@ -1677,7 +1677,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added in nemo code by DY; Requested as area fraction of the sea-ice surface that is covered by snow. If both hsnif (snow thickness) and fr_i > 0.0, sisnconc = 1, otherwise, 0, for every time steps. So the monthly averaged values should be between 0 and 1. ",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20190429"
   },
   "snd_tavg-u-hxy-sn": {
@@ -1698,7 +1698,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. CMIP6 requests thickness of snow averaged over the snow-covered part of the sea ice; snowthic_cea (i.e., isnowthi) = hsnif * fr_i (at each time steps), where hsnif is snow thickness and fr_i (i.e., soicecov), is snow fraction which is same as ice fraction. 2. Post-processing: (1) isnowthi / soicecov (if soicecov > 0.0; both snowthic_cea and soicecov are monthly means); (2) ice-free grid cells (currently zeros) to be filled with missing values. ",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20190429"
   },
   "snm_tavg-u-hxy-si": {
@@ -1740,7 +1740,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Post-processing: (1) isnowthi * rhosn where rhosn is snow density, 330 kg m-3 for LIM2. ",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20190429"
   },
   "ts_tavg-u-hxy-si": {
@@ -1761,7 +1761,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added in nemo code by DY; CMIP6 requests area-weighted average; sitemptop_cea = sist * fr_i, where sist is ice surface temperature and fr_i (i.e.,soicecov) is ice fraction. 2. Post-processing: (1) sitemptop_cea / soicecov (if soicecov > 0.0, both sitemptop_cea and soicecov are monthly means); (2) ice-free grid cells (currently zeros) to be filled with missing values.",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20190429"
   }
 }
