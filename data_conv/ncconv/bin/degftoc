@@ -1,0 +1,23 @@
+#!/bin/sh
+set -e
+# Convert data in degree fahrenheit to celsius
+# So we can do this in one line using xlin, I expand this
+# C = (F-32)*(5/9) 
+# to 
+# C = F*5/9 - 32*(5/9)
+# C = F*0.555 - 17.778
+
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+inp=$2
+out=$3
+
+access inp ${pfx}_${inp}
+
+# To dothe conversion in one line, 
+echo "           0.5555555 -17.77777" | ccc xlin inp ${pfx}_${out}
+release inp
