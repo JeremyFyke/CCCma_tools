@@ -1,0 +1,21 @@
+#!/bin/sh
+set -e
+
+# Multiples data by 1E-6
+
+if [ $# -ne 3 ] ; then
+  echo "Error in $0: invalid number of arguments $#"
+  exit 1
+fi
+
+pfx=$1
+inp=$2
+out=$3
+
+access inp1 ${pfx}_${inp}
+
+# Multiply the numerator by 1E-6
+
+echo "                1E-6" | ccc xlin inp1 ${pfx}_${out}
+
+release inp1
