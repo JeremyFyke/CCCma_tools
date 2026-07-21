@@ -39,7 +39,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260721"
   },
   "hfss_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.hfss.tavg-u-hxy-u.1hr.glb",
@@ -60,7 +60,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260721"
   },
   "hurs_tavg-h2m-hxy-u": {
     "CMIP7 Compound Name": "atmos.hurs.tavg-h2m-hxy-u.1hr.glb",
@@ -123,7 +123,7 @@
     "CCCma hist var frequency": "ISHF",
     "CCCma comment": "1H01+1H02+1H03, daily_cmip6.sh",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260721"
   },
   "ps_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.ps.tavg-u-hxy-u.1hr.glb",
@@ -207,7 +207,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260721"
   },
   "rlus_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.rlus.tavg-u-hxy-u.1hr.glb",
@@ -228,7 +228,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260721"
   },
   "rlut_tclmdc-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.rlut.tclmdc-u-hxy-u.1hr.glb",
@@ -501,7 +501,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260721"
   },
   "va_tpt-h100m-hxy-u": {
     "CMIP7 Compound Name": "atmos.va.tpt-h100m-hxy-u.1hr.glb",
@@ -543,7 +543,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260721"
   },
   "wsg_tmax-h100m-hxy-u": {
     "CMIP7 Compound Name": "atmos.wsg.tmax-h100m-hxy-u.1hr.glb",

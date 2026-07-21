@@ -144,7 +144,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260721"
   },
   "cltcalipso_tpt-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.cltcalipso.tpt-u-hxy-u.3hr.glb",
@@ -522,7 +522,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260721"
   },
   "prw_tpt-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.prw.tpt-u-hxy-u.3hr.glb",
@@ -543,7 +543,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260721"
   },
   "ps_tpt-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.ps.tpt-u-hxy-u.3hr.glb",
@@ -690,7 +690,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260721"
   },
   "rldscs_tpt-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.rldscs.tpt-u-hxy-u.3hr.glb",

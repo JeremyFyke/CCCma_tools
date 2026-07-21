@@ -18,7 +18,7 @@
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "Needs xtrals cpp defined for output",
     "CCCma validation status": "rejected",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260721"
   },
   "co_tavg-h2m-hxy-u": {
     "CMIP7 Compound Name": "aerosol.co.tavg-h2m-hxy-u.day.glb",

@@ -837,7 +837,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260721"
   },
   "intuaw_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.intuaw.tavg-u-hxy-u.day.glb",
@@ -858,7 +858,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260721"
   },
   "intvadse_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.intvadse.tavg-u-hxy-u.day.glb",
@@ -879,7 +879,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260721"
   },
   "intvaw_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.intvaw.tavg-u-hxy-u.day.glb",
@@ -900,7 +900,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260721"
   },
   "jpdftaureicemodis_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.jpdftaureicemodis.tavg-u-hxy-u.day.glb",
@@ -1173,7 +1173,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260721"
   },
   "noaahi2m_tmax-h2m-hxy-u": {
     "CMIP7 Compound Name": "atmos.noaahi2m.tmax-h2m-hxy-u.day.glb",
@@ -1194,7 +1194,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260721"
   },
   "parasolRefl_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "atmos.parasolRefl.tavg-u-hxy-sea.day.glb",
@@ -1488,7 +1488,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260721"
   },
   "ps_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.ps.tavg-u-hxy-u.day.glb",

@@ -543,7 +543,7 @@
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "Need to turn on use_cosp and adjust namelist",
     "CCCma validation status": "rejected",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260721"
   },
   "clmisr_tavg-h16-hxy-air": {
     "CMIP7 Compound Name": "atmos.clmisr.tavg-h16-hxy-air.mon.glb",
@@ -921,7 +921,7 @@
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "Need to turn on use_cosp and adjust namelist.",
     "CCCma validation status": "rejected",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260721"
   },
   "co23D_tavg-al-hxy-u": {
     "CMIP7 Compound Name": "atmos.co23D.tavg-al-hxy-u.mon.glb",
@@ -963,7 +963,7 @@
     "CCCma hist var frequency": "spectral at ISTR",
     "CCCma comment": "CO2*28.970/44.011*1E6, may need revision in xstats5.dk, mass concentration, MMR*RHO, needed conversion to right units, ML, Charles,Knut",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260721"
   },
   "co2_tavg-h2m-hxy-u": {
     "CMIP7 Compound Name": "atmos.co2.tavg-h2m-hxy-u.mon.glb",
@@ -1992,7 +1992,7 @@
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260721"
   },
   "ps_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.ps.tavg-u-hxy-u.mon.glb",
@@ -2181,7 +2181,7 @@
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "RELL/CLDL, note that this is weighted so RELL is mean of RELL*CLDL, xtrals to true and cosp_mic2.sh diagnostics",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260721"
   },
   "rld4co2_tavg-alh-hxy-u": {
     "CMIP7 Compound Name": "atmos.rld4co2.tavg-alh-hxy-u.mon.glb",
@@ -2979,7 +2979,7 @@
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "xtrals switch to true and cldmic2.sh diagnostics",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260721"
   },
   "sfcWind_tavg-h10m-hxy-u": {
     "CMIP7 Compound Name": "atmos.sfcWind.tavg-h10m-hxy-u.mon.glb",
