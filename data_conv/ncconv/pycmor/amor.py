@@ -240,7 +240,7 @@ assert model not in D_MODEL, f'{model} is already defined in D_MODEL'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-MR'])
 del model
 
-model = 'CanESM6-0-HR'
+model = 'CanESM6-0-HR100'
 assert model not in D_MODEL, f'{model} is already defined in D_MODEL'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-MR'])
 del model
@@ -519,6 +519,8 @@ def has_redundant_longitude(model):
     choices = {
         'T63': True,
         'GEM_1x1_global': False,
+        'GEM_YYG050': False,
+        'GEM_YYG025': False,
     }
     if horizontal_res not in choices:
         raise ValueError(f'Need to specify if a redundant longitude is included in {horizontal_res} input files')
