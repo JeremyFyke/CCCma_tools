@@ -429,16 +429,16 @@
     "units": "kg m-2",
     "dimensions": "longitude latitude sdepth time",
     "cell_measures": "area: areacella",
-    "CCCma TS var name": "WGF",
+    "CCCma TS var name": "WGL",
     "CCCma diag file": "dd",
     "CCCma optional deck": "",
     "CCCma units": "",
     "CCCma hist file": "",
-    "CCCma hist var names": "WGF. IBUF(4) ={1,2,3}",
+    "CCCma hist var names": "WGL. IBUF(4) ={1,2,3}",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20260723"
+    "CCCma version": "v20190429"
   },
   "mrsll_tavg-sl-hxy-lnd": {
     "CMIP7 Compound Name": "land.mrsll.tavg-sl-hxy-lnd.day.glb",
@@ -450,16 +450,16 @@
     "units": "kg m-2",
     "dimensions": "longitude latitude sdepth time",
     "cell_measures": "area: areacella",
-    "CCCma TS var name": "WGL",
+    "CCCma TS var name": "WGF",
     "CCCma diag file": "dd",
     "CCCma optional deck": "",
     "CCCma units": "",
     "CCCma hist file": "",
-    "CCCma hist var names": "WGL. IBUF(4) ={1,2,3}",
+    "CCCma hist var names": "WGF. IBUF(4) ={1,2,3}",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20260723"
+    "CCCma version": "v20190429"
   },
   "mrso_tavg-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.mrso.tavg-u-hxy-lnd.day.glb",
