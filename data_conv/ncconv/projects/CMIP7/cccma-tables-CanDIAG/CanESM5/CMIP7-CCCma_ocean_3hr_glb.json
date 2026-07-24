@@ -52,15 +52,15 @@
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacello",
     "CCCma TS var name": " friver ",
-    "CCCma diag file": "1m_grid_t",
+    "CCCma diag file": "3h_grid_t",
     "CCCma optional deck": " ",
     "CCCma units": " kg m-2 s-1 ",
     "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma validation status": "under investigation",
+    "CCCma version": "v20260723"
   },
   "hfds_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.hfds.tavg-u-hxy-sea.3hr.glb",
