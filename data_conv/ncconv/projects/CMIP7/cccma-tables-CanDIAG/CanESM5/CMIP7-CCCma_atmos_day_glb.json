@@ -920,8 +920,8 @@
     "CCCma hist var names": "MDTI SUNL",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma validation status": "under investigation",
+    "CCCma version": "v20260723"
   },
   "jpdftaureliqmodis_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.jpdftaureliqmodis.tavg-u-hxy-u.day.glb",
@@ -941,8 +941,8 @@
     "CCCma hist var names": "MDTL SUNL",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma validation status": "under investigation",
+    "CCCma version": "v20260723"
   },
   "loadbc_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.loadbc.tavg-u-hxy-u.day.glb",

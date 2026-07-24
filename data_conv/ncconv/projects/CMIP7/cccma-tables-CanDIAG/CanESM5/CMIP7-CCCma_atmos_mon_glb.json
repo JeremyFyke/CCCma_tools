@@ -563,8 +563,8 @@
     "CCCma hist var names": "MSTZ SUNL",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma validation status": "under investigation",
+    "CCCma version": "v20260723"
   },
   "clmodis_tavg-p7c-hxy-air": {
     "CMIP7 Compound Name": "atmos.clmodis.tavg-p7c-hxy-air.mon.glb",
@@ -1529,8 +1529,8 @@
     "CCCma hist var names": "MDTI SUNL",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma validation status": "under investigation",
+    "CCCma version": "v20260723"
   },
   "jpdftaureliqmodis_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.jpdftaureliqmodis.tavg-u-hxy-u.mon.glb",
@@ -1550,8 +1550,8 @@
     "CCCma hist var names": "MDTL SUNL",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma validation status": "under investigation",
+    "CCCma version": "v20260723"
   },
   "loadso4_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.loadso4.tavg-u-hxy-u.mon.glb",

@@ -3580,9 +3580,10 @@ def agcm_to_cmor(
         # this copies ad -- blowing up peak memory
         # cmor.write(varid, ad)
         # rather, chunk along the time dimension, accessing ad directly in small slices
-        n_times = ad.shape[dims.index('time')]
+        time_index = dims.index('time')
+        n_times = ad.shape[time_index]
         for t in range(n_times):
-            ad_t = np.ascontiguousarray(ad[..., t:t+1])
+            ad_t = np.ascontiguousarray(ad.take(indices=t, axis=time_index))
             cmor.write(varid, ad_t, ntimes_passed=1)
 
     if write_ps:
