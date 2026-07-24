@@ -16,7 +16,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "o3ref_tclm-al-hxy-u": {
     "CMIP7 Compound Name": "atmosChem.o3ref.tclm-al-hxy-u.fx.glb",
@@ -35,7 +37,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "o3ref_ti-al-hxy-u": {
     "CMIP7 Compound Name": "atmosChem.o3ref.ti-al-hxy-u.fx.glb",
@@ -54,6 +58,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   }
 }

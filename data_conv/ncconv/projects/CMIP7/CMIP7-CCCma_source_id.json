@@ -1,0 +1,36 @@
+{
+    "Header": {
+        "comment": "This is not an officially provided CMIP7 CV file. It contains information used by ncconv to set metadata attributes describing a model. Its format imitates that of CMIP6_source_id.json (which in CMIP6 was an officially provided CV file)."
+    },
+    "source_id": {
+        "CanESM5-1": {
+            "model_component": {
+                "atmos": {
+                    "description": "CanAM5.1",
+                    "grid": "T63L49 native atmosphere, T63 Linear Gaussian Grid; 128 x 64 longitude/latitude; 49 levels; top level 1 hPa",
+                    "native_nominal_resolution": "500 km"
+                },
+                "ocean": {
+                    "description": "NEMO3.4.1",
+                    "grid": "ORCA1 tripolar grid, 1 deg with refinement to 1/3 deg within 20 degrees of the equator; 361 x 290 longitude/latitude; 45 vertical levels; top grid cell 0-6.19 m",
+                    "native_nominal_resolution":"100 km"
+                }
+            }
+        },
+        "CanESM6-0-MR": {
+            "model_component": {
+                "atmos": {
+                    "description": "Canadian Atmospheric Model version 6 (CanAM6), based on the CanAM6 physics package and the GEM dynamical core, discretized on 1 degree Yin Yang grids",
+                    "grid": "GEM 1 degree Yin Yang grids",
+                    "native_nominal_resolution": "100 km"
+                },
+                "ocean": {
+                    "description": "Adapted version of NEMO4.2.2 on the eORCA1 grid",
+                    "grid": "NEMO4.2 eORCA1 grid",
+                    "native_nominal_resolution": "100 km"
+                }
+            }
+        }
+    }
+}
+

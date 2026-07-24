@@ -106,7 +106,15 @@ function get_tables(){
     cp -r ${src_dir}/* ${dest_dir}/projects/${conv_project}
     conv_cmor_table_dir=${dest_dir}/projects/${conv_project}/cmor-tables
     conv_main_cv_file=$conv_cmor_table_dir/${conv_project}_CV.json
-    conv_source_id_file=${dest_dir}/projects/${conv_project}/${conv_project}_source_id.json
+
+    if [[ ${conv_project} == "CMIP7" ]]; then
+        # this file is no longer part of the official CMOR tables, but we need it for pycmor
+        # hence, we have added the "CCCma" label to indicate it was created by us
+        source_id_prefix="${conv_project}-CCCma"
+    else 
+        source_id_prefix=${conv_project}
+    fi
+    conv_source_id_file=${dest_dir}/projects/${conv_project}/${source_id_prefix}_source_id.json
 }
 
 function add_to_tables(){

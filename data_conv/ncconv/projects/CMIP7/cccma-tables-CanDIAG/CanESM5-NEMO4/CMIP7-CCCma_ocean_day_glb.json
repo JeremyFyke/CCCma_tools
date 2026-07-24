@@ -17,7 +17,9 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma internal comment": ""
+    "CCCma internal comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "hfx_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.hfx.tavg-u-hxy-sea.day.glb",
@@ -37,7 +39,9 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma internal comment": ""
+    "CCCma internal comment": "",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20260629"
   },
   "hfy_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.hfy.tavg-u-hxy-sea.day.glb",
@@ -57,7 +61,9 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma internal comment": ""
+    "CCCma internal comment": "",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20260629"
   },
   "mlotst_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.mlotst.tavg-u-hxy-sea.day.glb",
@@ -77,7 +83,9 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma internal comment": ""
+    "CCCma internal comment": "",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20260629"
   },
   "rsdo_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.rsdo.tavg-ol-hxy-sea.day.glb",
@@ -97,7 +105,9 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma internal comment": ""
+    "CCCma internal comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "so_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.so.tavg-ol-hxy-sea.day.glb",
@@ -117,7 +127,9 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma internal comment": ""
+    "CCCma internal comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "sos_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.sos.tavg-u-hxy-sea.day.glb",
@@ -137,7 +149,9 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma internal comment": " 1. Consistency between the document and nemo code checked by DY. "
+    "CCCma internal comment": " 1. Consistency between the document and nemo code checked by DY. ",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20260629"
   },
   "t20d_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.t20d.tavg-u-hxy-sea.day.glb",
@@ -157,7 +171,9 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma internal comment": ""
+    "CCCma internal comment": "",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20260629"
   },
   "thetao_tavg-op20bar-hxy-sea": {
     "CMIP7 Compound Name": "ocean.thetao.tavg-op20bar-hxy-sea.day.glb",
@@ -177,7 +193,9 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma internal comment": ""
+    "CCCma internal comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "tos_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.tos.tavg-u-hxy-sea.day.glb",
@@ -197,7 +215,9 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma internal comment": "1. Consistency between the document and nemo code checked by DY. "
+    "CCCma internal comment": "1. Consistency between the document and nemo code checked by DY. ",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20260629"
   },
   "tossq_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.tossq.tavg-u-hxy-sea.day.glb",
@@ -217,7 +237,9 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma internal comment": "1. Consistency between the document and nemo code checked by DY. "
+    "CCCma internal comment": "1. Consistency between the document and nemo code checked by DY. ",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20260629"
   },
   "uos_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.uos.tavg-u-hxy-sea.day.glb",
@@ -237,7 +259,9 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma internal comment": ""
+    "CCCma internal comment": "",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20260629"
   },
   "vos_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.vos.tavg-u-hxy-sea.day.glb",
@@ -257,7 +281,9 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma internal comment": ""
+    "CCCma internal comment": "",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20260629"
   },
   "wo_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wo.tavg-ol-hxy-sea.day.glb",
@@ -277,7 +303,9 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma internal comment": ""
+    "CCCma internal comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
   },
   "zos_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.zos.tavg-u-hxy-sea.day.glb",
@@ -297,7 +325,9 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma internal comment": ""
+    "CCCma internal comment": "",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20260629"
   },
   "zostoga_tavg-u-hm-sea": {
     "CMIP7 Compound Name": "ocean.zostoga.tavg-u-hm-sea.day.glb",
@@ -316,7 +346,10 @@
     "CCCma hist file": "1d_grid_T",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
+    "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "",
-    "CCCma internal comment": ""
+    "CCCma internal comment": "",
+    "CCCma validation status": "under investigation",
+    "CCCma version": "v20260629"
   }
 }
