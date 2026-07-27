@@ -3582,8 +3582,12 @@ def agcm_to_cmor(
         # rather, chunk along the time dimension, accessing ad directly in small slices
         time_index = dims.index('time')
         n_times = ad.shape[time_index]
+        if time_index != ad.ndim - 1:
+            # if time_index is not the last axis, swap with the last
+            ad = np.swapaxes(ad, time_index, -1)
+
         for t in range(n_times):
-            ad_t = np.ascontiguousarray(ad.take(indices=t, axis=time_index))
+            ad_t = np.ascontiguousarray(ad[..., t:t+1])
             cmor.write(varid, ad_t, ntimes_passed=1)
 
     if write_ps:
