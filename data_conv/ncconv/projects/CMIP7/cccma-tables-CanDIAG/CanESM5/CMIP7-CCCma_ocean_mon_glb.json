@@ -2454,14 +2454,14 @@
     "cell_measures": "area: areacello",
     "CCCma TS var name": "vsfsit",
     "CCCma diag file": "1m_grid_t",
-    "CCCma optional deck": "",
-    "CCCma units": "kg m-2 s-1 ",
+    "CCCma optional deck": "mltby1em3",
+    "CCCma units": "g m-2 s-1 ",
     "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "1. Consistency between the document and nemo code checked by DY (set key_diaar5).",
+    "CCCma comment": "1. Consistency between the document and nemo code checked by DY (set key_diaar5). 2. GS added mltby1em3 to fix units on 2026-08-04.",
     "CCCma validation status": "rejected",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260804"
   },
   "wdir_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wdir.tavg-u-hxy-sea.mon.glb",
