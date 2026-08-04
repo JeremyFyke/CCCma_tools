@@ -9,14 +9,16 @@ from update_cccma_tables import is_implemented, set_region_case
 
 def parse_args():
     ''' Parse command line arguments'''
-    descrip = '''Count implemented variables and output a text file listing them'''
-    parser = argparse.ArgumentParser(description=descrip)
+    descrip = '''Count implemented variables and output a text file listing them.'''
+    descrip += '''\nExample:'''
+    descrip += '''\n  ./check_implemented_cccma_vars.py cccma-tables-CanDIAG/CanESM5-1 vars.txt'''
+    parser = argparse.ArgumentParser(description=descrip, formatter_class=argparse.RawDescriptionHelpFormatter)
 
     # Required arguments
     parser.add_argument('tables_dir', type=str,
                         help='directory containing CCCma tables json files')
     parser.add_argument('outfile', type=str,
-                        help='output file name (txt)')
+                        help='output file name (.txt)')
 
     # Optional arguments
     parser.add_argument('--set-region-case', action='store_true', default=False,

@@ -16,7 +16,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "flandice_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.flandice.tavg-u-hxy-sea.3hr.glb",
@@ -35,7 +37,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "friver_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.friver.tavg-u-hxy-sea.3hr.glb",
@@ -54,7 +58,9 @@
     "CCCma hist file": "1m_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20190429"
   },
   "hfds_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.hfds.tavg-u-hxy-sea.3hr.glb",
@@ -73,7 +79,9 @@
     "CCCma hist file": "3h_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20190429"
   },
   "hfrunoffds_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.hfrunoffds.tavg-ol-hxy-sea.3hr.glb",
@@ -92,7 +100,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "mpw_tpt-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.mpw.tpt-u-hxy-sea.3hr.glb",
@@ -111,7 +121,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "mpwswell_tpt-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.mpwswell.tpt-u-hxy-sea.3hr.glb",
@@ -130,7 +142,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "mpwwindsea_tpt-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.mpwwindsea.tpt-u-hxy-sea.3hr.glb",
@@ -149,7 +163,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "rsntds_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.rsntds.tavg-u-hxy-sea.3hr.glb",
@@ -168,7 +184,9 @@
     "CCCma hist file": "3h_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20190429"
   },
   "sduo_tpt-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.sduo.tpt-u-hxy-sea.3hr.glb",
@@ -187,7 +205,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "sdvo_tpt-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.sdvo.tpt-u-hxy-sea.3hr.glb",
@@ -206,7 +226,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "sfdsi_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.sfdsi.tavg-u-hxy-sea.3hr.glb",
@@ -225,7 +247,9 @@
     "CCCma hist file": "3h_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20190429"
   },
   "swh_tpt-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.swh.tpt-u-hxy-sea.3hr.glb",
@@ -244,7 +268,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "swhmax_tpt-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.swhmax.tpt-u-hxy-sea.3hr.glb",
@@ -263,7 +289,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "swhswell_tpt-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.swhswell.tpt-u-hxy-sea.3hr.glb",
@@ -282,7 +310,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "swhwindsea_tpt-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.swhwindsea.tpt-u-hxy-sea.3hr.glb",
@@ -301,7 +331,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "tauuo_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.tauuo.tavg-u-hxy-sea.3hr.glb",
@@ -320,7 +352,9 @@
     "CCCma hist file": "3h_grid_u_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20190429"
   },
   "tauvo_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.tauvo.tavg-u-hxy-sea.3hr.glb",
@@ -339,7 +373,9 @@
     "CCCma hist file": "3h_grid_v_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20190429"
   },
   "tos_tpt-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.tos.tpt-u-hxy-sea.3hr.glb",
@@ -358,7 +394,9 @@
     "CCCma hist file": "3h_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20190429"
   },
   "wdir_tpt-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wdir.tpt-u-hxy-sea.3hr.glb",
@@ -377,7 +415,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "wdirswell_tpt-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wdirswell.tpt-u-hxy-sea.3hr.glb",
@@ -396,7 +436,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "wdirwindsea_tpt-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wdirwindsea.tpt-u-hxy-sea.3hr.glb",
@@ -415,7 +457,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "wfo_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wfo.tavg-u-hxy-sea.3hr.glb",
@@ -434,7 +478,9 @@
     "CCCma hist file": "3h_grid_t_ar6",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20190429"
   },
   "wpdir_tpt-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wpdir.tpt-u-hxy-sea.3hr.glb",
@@ -453,7 +499,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "wpdirswell_tpt-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wpdirswell.tpt-u-hxy-sea.3hr.glb",
@@ -472,7 +520,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "wpdirwindsea_tpt-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wpdirwindsea.tpt-u-hxy-sea.3hr.glb",
@@ -491,7 +541,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "wpp_tpt-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wpp.tpt-u-hxy-sea.3hr.glb",
@@ -510,7 +562,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "wppswell_tpt-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wppswell.tpt-u-hxy-sea.3hr.glb",
@@ -529,7 +583,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "wppwindsea_tpt-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.wppwindsea.tpt-u-hxy-sea.3hr.glb",
@@ -548,6 +604,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   }
 }

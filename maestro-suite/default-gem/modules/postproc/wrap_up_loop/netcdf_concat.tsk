@@ -1,0 +1,8 @@
+#!/bin/bash
+#   netcdf_concat.tsk
+# runs every X years, where X = netcdf_concat_interval
+# In the future this can be done as a separate loop that runs every X years, done this way to work with current imsi design
+loop_number=${SEQ_LOOP_EXT:1}
+if (( with_netcdf_conv == 1 && $loop_number % $netcdf_concat_interval == 0 && with_del_nc == 0 )); then
+    source $CANESM_SRC_ROOT/CanDIAG/diag4/nc_concat.sh
+fi

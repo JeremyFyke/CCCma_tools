@@ -50,11 +50,11 @@ def load_cmor_tables(cmortable: Path, project: str = "CMIP6") -> dict:
 
 def sanitize_nonfinite(arr: np.ndarray, fill_value: float = 1.0e20) -> np.ndarray:
     """Replace NaN/Inf with a finite fill value for CMOR compatibility."""
-    out = np.asarray(arr, dtype=np.float64)
+    out = np.asarray(arr, dtype=np.float32)
     return np.nan_to_num(out, nan=fill_value, posinf=fill_value, neginf=-fill_value)
 
 
-def define_axes(data, bounds, dimension_str: str, user_input: dict) -> tuple[list[int], dict, dict]:
+def define_axes(data, bounds, dims: list, user_input: dict) -> tuple[list[int], dict, dict]:
     """Define CMOR axes for time, level, latitude, and longitude.
 
     Returns:
@@ -66,8 +66,6 @@ def define_axes(data, bounds, dimension_str: str, user_input: dict) -> tuple[lis
     axes: list[int] = []
     axis_dict: dict = {}
     zfactor_axes: dict = {}
-
-    dims = dimension_str.split()
 
     def find_dim(substring: str) -> str:
         dim = next((d for d in dims if substring in d), None)
@@ -114,23 +112,24 @@ def define_axes(data, bounds, dimension_str: str, user_input: dict) -> tuple[lis
             axis_dict['sdepth'] = isdepth
 
     # ---- Vertical axis (model/hybrid levels) --------------------------------
-    if "alevel" in data.dims:
+    if "alevel" in data.dims or "alevhalf" in data.dims:
         # CMOR dimension names from table
-        alev_table_entry = data.alevel.attrs.get("CMIP7_coordinate", None)
+        alev_dim = find_dim("alev")
+        alev_table_entry = data[alev_dim].attrs.get("CMIP7_coordinate", None)
         if alev_table_entry:
             alevel_bnds = bounds.get("alevel_bnds")
             if alevel_bnds is None:
-                alevel_bnds = get_bnds(data["alevel"].values)
+                alevel_bnds = get_bnds(data[alev_dim].values)
 
             ialev = cmor.axis(
                 table_entry=alev_table_entry,
-                units=data.alevel.attrs.get("units"),
-                coord_vals=data["alevel"].values,
+                units=data[alev_dim].attrs.get("units"),
+                coord_vals=data[alev_dim].values,
                 cell_bounds=alevel_bnds
             )
             axes.append(ialev)
-            axis_dict['alevel'] = ialev
-            zfactor_axes['alevel'] = ialev  # Store for zfactor definition
+            axis_dict[alev_dim] = ialev
+            zfactor_axes[alev_dim] = ialev  # Store for zfactor definition
 
     # ---- Latitude ----------------------------------------------------------
     if "lat" in data.dims:
@@ -208,7 +207,6 @@ def agcm_to_cmor(
     deflate: int = 1,
 ) -> bool:
     """
-    Minimal CMORization for 2D gridded data.
     Assumes incoming data already has lat/lon/time with no preprocessing needed.
 
     For variables with a hybrid vertical coordinate (alevel dimension), ps_file
@@ -230,7 +228,7 @@ def agcm_to_cmor(
         lon_bnds = None
 
     bounds = {
-        "lat_bnds": ds["lat_bnds"].values.transpose(),
+        "lat_bnds": ds["lat_bnds"].values.transpose() if "lat_bnds" in ds else None,
         "lon_bnds": lon_bnds,
         "level_bnds": ds["level_bnds"].values.transpose() if "level_bnds" in ds else None,
     }
@@ -256,10 +254,10 @@ def agcm_to_cmor(
     dimensions_str = table_data['variable_entry'][cmorvar]['dimensions']
     if isinstance(dimensions_str, list):
         dimensions_str = ' '.join(dimensions_str)
-
-    axes, axis_dict, zfactor_axes = define_axes(data, bounds, dimensions_str, user_input)
-
     dims_req = dimensions_str.split()
+
+    axes, axis_dict, zfactor_axes = define_axes(data, bounds, dims_req, user_input)
+
     time_dim_entry = next((d for d in dims_req if d.startswith("time")), "time")
 
     d = {
@@ -276,42 +274,62 @@ def agcm_to_cmor(
     ps_values = None
 
     # Define zfactors for hybrid vertical coordinate if present
-    if 'alevel' in zfactor_axes and 'alevel' in data.dims:
+    level_dim_entry = next((d for d in dims_req if d.startswith("alev")), None)
+    if level_dim_entry:
+        include_a = False
         if ps_file is None:
-            raise ValueError("ps_file must be provided for hybrid (alevel) variables")
+            raise ValueError("ps_file must be provided for model level variables")
         ps = xr.open_dataset(ps_file, engine="netcdf4", decode_times=False)['ps']  # shape (time, lat, lon)
-        ialev = zfactor_axes['alevel']
+        ialev = zfactor_axes[level_dim_entry]
 
-        if 'ap' not in ds or 'b' not in ds:
-            raise ValueError("Input data must contain 'ap' and 'b' coefficients for hybrid vertical coordinate")
+        if 'b' not in ds:
+            raise ValueError("Input data must contain 'b' coefficients for hybrid vertical coordinate")
 
-        ap = ds['ap'].values
         b  = ds['b'].values
-
-        ap_bnds = get_bnds(ap)
-        b_bnds  = get_bnds(b)
-
-        ap = sanitize_nonfinite(ap)
         b = sanitize_nonfinite(b)
-        ap_bnds = sanitize_nonfinite(ap_bnds)
-        b_bnds = sanitize_nonfinite(b_bnds)
+
+        if level_dim_entry == 'alevhalf':
+            ap_name = 'a_half'
+            b_name  = 'b_half'
+            b_bnds  = None
+        else:
+            ap_name = 'a'
+            b_name  = 'b'
+            b_bnds  = get_bnds(b)
+            b_bnds  = sanitize_nonfinite(b_bnds)
+
+        if include_a:
+            if 'ap' not in ds:
+                raise ValueError("Input data must contain 'ap' coefficients for hybrid vertical coordinate")
+            ap = ds['ap'].values
+            ap = sanitize_nonfinite(ap)
+            if level_dim_entry == 'alevhalf':
+                ap_bnds = None
+            else:
+                ap_bnds = get_bnds(ap)
+                ap_bnds = sanitize_nonfinite(ap_bnds)
+
+            cmor.zfactor(
+                zaxis_id=ialev,
+                zfactor_name=ap_name,
+                axis_ids=[ialev],
+                zfactor_values=ap,
+                zfactor_bounds=ap_bnds,
+            )
 
         cmor.zfactor(
             zaxis_id=ialev,
-            zfactor_name='ap',
-            units='Pa',
+            zfactor_name=b_name,
             axis_ids=[ialev],
-            zfactor_values=ap,
-            zfactor_bounds=ap_bnds,
+            zfactor_values=b,
+            zfactor_bounds=b_bnds,
         )
 
         cmor.zfactor(
             zaxis_id=ialev,
-            zfactor_name='b',
-            units='',
-            axis_ids=[ialev],
-            zfactor_values=b,
-            zfactor_bounds=b_bnds,
+            zfactor_name='p0',
+            units='Pa',
+            zfactor_values=1e5,
         )
 
         zfactor_time_map = {"time": "ps", "time1": "ps1", "time2": "ps2"}
