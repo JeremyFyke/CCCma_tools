@@ -1768,7 +1768,11 @@ def load_ccc(
                 else:
                     time_input = 'model timestep'
             elif frequency in [ '1hr', '1hrPt', '1hrCM', 'subhrPt']:
-                time_input = 'YYYYMMDDHH'
+                if 'CanESM6' in model:
+                    # in GEM atmos, 1hr vars seem to have date format at this point
+                    time_input = 'YYYYMMDDHH'
+                else:
+                    time_input = 'model timestep'
             else:
                 msg('Unknown frequency: ' + frequency, excep=True)
 
