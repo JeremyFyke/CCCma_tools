@@ -603,6 +603,7 @@ function update_coupler_counters(){
     #   env_runid, env_start_* and env_stop_*
     local env_model
     local env_start
+    local env_runid
 
     # input params
     local start_date
@@ -663,13 +664,14 @@ function update_coupler_counters(){
     incremented_start_date_array=( ${incremented_start_date//-/ } )
     incremented_start_year=${incremented_start_date_array[0]}
     incremented_start_month=${incremented_start_date_array[1]}
-    env_model="mc_${runid}_${sim_start_year}_m${sim_start_month}_"
-    env_start="mc_${runid}_${incremented_start_year}_m${incremented_start_month}_"
+    env_model="mc_${runid}_${start_date//-/}_"
+    env_start="mc_${runid}_${incremented_start_date//-/}_"
+    env_runid=${runid}
 
     # make changes
     mod_nl $namelist_file sim_start_year sim_start_month sim_start_day sim_start_hour sim_start_min \
                           sim_stop_year sim_stop_month sim_stop_day sim_stop_hour sim_stop_min \
-                          _char_env_model _char_env_start
+                          _char_env_model _char_env_start _char_env_runid
 }
 
 function update_agcm_counters(){

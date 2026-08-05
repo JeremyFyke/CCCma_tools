@@ -8,7 +8,7 @@
 if (( MAESTRO_CLEAN_TMPDIRS == 1 )) && (( loop_index > MAESTRO_TMPDIRS_CLEANUP_LAG )); then
     # find files
     chunk_to_delete=$(( loop_index - MAESTRO_TMPDIRS_CLEANUP_LAG ))
-    dirs_to_delete=$( find ${SEQ_WORKBASE}${SEQ_CONTAINER} -type d -name "*+${chunk_to_delete}*" )
+    dirs_to_delete=$( find ${SEQ_WORKBASE}${SEQ_CONTAINER} \( -type d -o \( -type l -xtype d \) \) -name "*+${chunk_to_delete}*" )
     cd $SEQ_EXP_HOME
     [[ -z $dirs_to_delete ]] || rm -rf $dirs_to_delete
 fi
