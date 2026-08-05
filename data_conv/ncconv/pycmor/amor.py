@@ -1980,7 +1980,7 @@ def load_ccc(
                         td_gap = np.ones(ntim)/hpd
                     else:
                         raise Exception('Unknown frequency: {}'.format(frequency))
-                
+
                 elif time_bnds_method in ['highest frequency']:
                     # Set time bounds based on what is the highest frequency
                     # appearing in the time grid. 
@@ -2027,12 +2027,13 @@ def load_ccc(
                 else:
                     raise Exception('Unknown time_bnds_method: {}'.format(time_bnds_method))
 
-                if frequency in ['6hr', '6hrPt']:
-                    # Same logic as for 3hr data, which is handled in the
-                    # time_input='model timestep' section below.
-                    # I'm restricting use of the 'accumulated' flag here to 6hr
-                    # data simply because lower frequencies (daily, monthly,
-                    # yearly) already work fine.
+                if frequency in ['1hr', '1hrPt', '1hrCM', '3hr', '3hrPt', '6hr', '6hrPt']:
+                    # High frequency vars need some manipulation of the time_bnds to ensure 
+                    # that the time (taken as the mean of time_bnds) and date string (filename)
+                    # are set correctly by CMOR. In CanESM5.1, 1hr and 3hr time series
+                    # use model timestep as the time axis, so this is needed here only 
+                    # for 1hr and 3hr (CanESM6.0) and 6hr (both CanESM5.1 and 6.0)
+
                     if accumulated:
                         # The last timestep in the file should
                         # indicate the end of the accumulation period.
