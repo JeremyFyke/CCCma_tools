@@ -2039,7 +2039,8 @@ def load_ccc(
                         # Since td_first is set above to indicate the time
                         # found in file, subtract the gap from it so that
                         # it indicates the start of the accumulation period.
-                        td_first -= td_gap
+                        td_first = np.concatenate([[td[0] - td_gap[0]], td[:-1]])
+                        td_last = td.copy()
                     else:
                         # td_first indicates the sampled time. We want this value
                         # to be in the middle of the time bounds so that the time
@@ -2047,9 +2048,9 @@ def load_ccc(
                         # time. So subtract half the sampling interval, so that
                         # CMOR will correctly set the time grid and filename time
                         # string.
-                        td_first -= td_gap/2.
+                        td_first = td - td_gap/2. 
+                        td_last = np.concatenate([td_first[1:], [td_first[-1] + td_gap[-1]]])
 
-                td_last = td_first + td_gap
                 td_bnds = np.array( list(zip(td_first, td_last)) ) # list() is required for py3
 
             elif time_input in ['model timestep']:
@@ -2109,7 +2110,7 @@ def load_ccc(
                 
                 #td_bnds = np.array( zip(td_first, td_last) )
                 td_bnds = np.array( list(zip(td_first, td_last)) ) # list() is required for py3
-                
+
             else:
                 raise Exception('Unknown type of time input: {}'.format(time_input))
 
