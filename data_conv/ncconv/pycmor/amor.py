@@ -2050,6 +2050,8 @@ def load_ccc(
                         # string.
                         td_first = td - td_gap/2. 
                         td_last = np.concatenate([td_first[1:], [td_first[-1] + td_gap[-1]]])
+                else:
+                    td_last = td_first + td_gap
 
                 td_bnds = np.array( list(zip(td_first, td_last)) ) # list() is required for py3
 
