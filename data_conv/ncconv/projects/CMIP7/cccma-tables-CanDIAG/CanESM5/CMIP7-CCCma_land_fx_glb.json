@@ -16,7 +16,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "depthl_ti-u-hxy-u": {
     "CMIP7 Compound Name": "land.depthl.ti-u-hxy-u.fx.glb",
@@ -35,7 +37,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "depthsl_ti-u-hxy-u": {
     "CMIP7 Compound Name": "land.depthsl.ti-u-hxy-u.fx.glb",
@@ -54,7 +58,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20190429"
   },
   "mrsofc_ti-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.mrsofc.ti-u-hxy-lnd.fx.glb",
@@ -73,7 +79,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "sum(DZ*PORG) PORG is actualy PORF which is new CMIP7 field capacity"
+    "CCCma comment": "sum(DZ*PORG) PORG is actualy PORF which is new CMIP7 field capacity",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20190429"
   },
   "orog_ti-u-hxy-u": {
     "CMIP7 Compound Name": "land.orog.ti-u-hxy-u.fx.glb",
@@ -92,7 +100,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "PHIS/9.80616"
+    "CCCma comment": "PHIS/9.80616",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20190429"
   },
   "rootd_ti-u-hxy-lnd": {
     "CMIP7 Compound Name": "land.rootd.ti-u-hxy-lnd.fx.glb",
@@ -111,7 +121,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "max(ROOT)"
+    "CCCma comment": "max(ROOT)",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "sftgif_ti-u-hxy-u": {
     "CMIP7 Compound Name": "land.sftgif.ti-u-hxy-u.fx.glb",
@@ -130,7 +142,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": "(DPTH=-4)*FLND*100"
+    "CCCma comment": "(DPTH=-4)*FLND*100",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20190429"
   },
   "sftlaf_ti-u-hxy-u": {
     "CMIP7 Compound Name": "land.sftlaf.ti-u-hxy-u.fx.glb",
@@ -149,7 +163,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20190429"
   },
   "slthick_ti-sl-hxy-lnd": {
     "CMIP7 Compound Name": "land.slthick.ti-sl-hxy-lnd.fx.glb",
@@ -168,6 +184,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "approved",
+    "CCCma version": "v20190429"
   }
 }

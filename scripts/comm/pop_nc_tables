@@ -96,7 +96,7 @@ function is_restart_arch()(
         echo "  nc_table: Querying the archive..." >&2
         if hpcarchive -u $parent_archive_user -L -s -c $exptab -x -p $parent_archive_class 2>/dev/null | grep -q .; then
           rc=1 #  && echo "$exptab is named like a archive, and found" >&2
-          echo "  nc_table: table found, Extracting..." >&2
+          echo "  nc_table: table found, Extracting to parent_experiments.txt..." >&2
         else
           rc=0 # && echo  "$exptab is named like a archive, but can't find it" >&2 
           echo "  nc_table: table not found in the archive." >&2
@@ -268,6 +268,7 @@ if [ $first_pass -eq 1 ]; then
         elif [[ -d $exptab ]]; then # is a directory, copy all CONTENTS of src dir to dst
             cp -r $exptab/* $EXPTAB_DIR && exists_any=1
         elif [[ "$exptab" == *runlog_* ]]; then # is a runlog json file, fetch the data and built the exptab
+            echo "  nc_table: Querying the runlog..."
             # get the last file
             (last_file=$(ls -t ${exptab}_*.json 2>/dev/null | head -n 1) 
             # print the header 
@@ -284,6 +285,7 @@ if [ $first_pass -eq 1 ]; then
                    $m.user, "-", "-", "-"] | "| " + join(" | ") + " |" ' "$last_file" >> "$ncconv_exptab" ) >/dev/null 2>&1 && \
             exists_any=1
         elif [ $( is_url_link $exptab ) -eq 1 ]; then # get the experiment.txt with wget when is_url
+            echo "  nc_table: Querying the url..."
             wget -O $ncconv_exptab $exptab >/dev/null 2>&1 &&  exists_any=1
         elif [ $( is_git_repo $exptab ) -eq 1 ]; then # clone the repo when it is_git
             if [[ -z $ncconv_exptab_cmmt ]]; then
@@ -298,16 +300,21 @@ if [ $first_pass -eq 1 ]; then
               cp exptab_rs/experiments*.txt $ncconv_exptab ) >/dev/null 2>&1  && exists_any=1
             rm -rf exptab_rs
         elif [ $( is_restart_db "$exptab" ) -eq 1 ]; then # make a link to the restart and grab experiments.txt when is_db
+            echo "  nc_table: Querying the database..."
             ( ${SRC_PATH}/CCCma_tools/scripts/subproc/access exptab_rs $exptab && \
               cp exptab_rs/experiments*.txt $ncconv_exptab ) >/dev/null 2>&1  && exists_any=1
             rm -rf exptab_rs
         elif [ $(is_restart_arch $exptab) -eq 1 ]; then # extract from archive and grab experiments.txt when is_arch
+            echo "  nc_table: Querying the archive..."
+            # de-archiving the parent experiments.txt directly in parent_experiments.txt 
+            # and keep parent_experiments.txt for next config execution.
             (hpcarcname=$(hpcarchive -u $parent_archive_user -L -s -c $exptab -x -p $parent_archive_class | head -1 ) && \
                hpcarcname=${hpcarcname##* } && \
-               hpcarchive -p $parent_archive_class -u ${parent_archive_user} -r -c ${hpcarcname} && \
-               cp ${hpcarcname}/config/netcdf_conv/experiments_table/experiments.txt $EXPTAB_DIR ) \
-               >/dev/null 2>&1 && exists_any=1
-             rm -rf ${hpcarcname} # remove put here to avoid keeping ${hpcarcname} if cp failed
+               (hpcarchive -p $parent_archive_class -u ${parent_archive_user} -c ${hpcarcname} \
+               -f ${hpcarcname}/config/netcdf_conv/experiments_table/experiments.txt -r - > parent_experiments.txt) && \
+               sed -i '/^$/d' parent_experiments.txt && \
+               cp ./parent_experiments.txt $EXPTAB_DIR/experiments.txt ) >/dev/null 2>&1 && exists_any=1
+            echo "  nc_table: table found, Extracted to parent_experiments.txt..."
         fi
 
         # validate the presence of the parent in the table if ncconv_exptab_strict_parent -eq 1 
