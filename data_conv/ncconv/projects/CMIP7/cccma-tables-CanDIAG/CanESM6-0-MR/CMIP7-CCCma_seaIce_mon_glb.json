@@ -240,7 +240,7 @@
     "CCCma comment": "",
     "CCCma internal comment": " ",
     "CCCma validation status": "unexamined",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260813"
   },
   "sicompstren_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.sicompstren.tavg-u-hxy-si.mon.glb",
@@ -1144,7 +1144,7 @@
     "CCCma comment": "Density of sea ice is rhoi = 917.0 kg m-3",
     "CCCma internal comment": " ",
     "CCCma validation status": "unexamined",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260813"
   },
   "simpconc_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.simpconc.tavg-u-hxy-si.mon.glb",
@@ -1431,7 +1431,7 @@
     "CCCma comment": "Density of snow is rhos = 330.0 kg m-3",
     "CCCma internal comment": "",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260813"
   },
   "sispeed_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.sispeed.tavg-u-hxy-si.mon.glb",
