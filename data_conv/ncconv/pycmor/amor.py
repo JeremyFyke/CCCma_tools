@@ -240,7 +240,7 @@ assert model not in D_MODEL, f'{model} is already defined in D_MODEL'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-MR'])
 del model
 
-model = 'CanESM6-0-HR'
+model = 'CanESM6-0-HR100'
 assert model not in D_MODEL, f'{model} is already defined in D_MODEL'
 D_MODEL[model] = copy.deepcopy(D_MODEL['CanESM6-0-MR'])
 del model
@@ -519,6 +519,8 @@ def has_redundant_longitude(model):
     choices = {
         'T63': True,
         'GEM_1x1_global': False,
+        'GEM_YYG050': False,
+        'GEM_YYG025': False,
     }
     if horizontal_res not in choices:
         raise ValueError(f'Need to specify if a redundant longitude is included in {horizontal_res} input files')
@@ -1768,7 +1770,11 @@ def load_ccc(
                 else:
                     time_input = 'model timestep'
             elif frequency in [ '1hr', '1hrPt', '1hrCM', 'subhrPt']:
-                time_input = 'YYYYMMDDHH'
+                if 'CanESM6' in model:
+                    # in GEM atmos, 1hr vars seem to have date format at this point
+                    time_input = 'YYYYMMDDHH'
+                else:
+                    time_input = 'model timestep'
             else:
                 msg('Unknown frequency: ' + frequency, excep=True)
 
@@ -1980,7 +1986,7 @@ def load_ccc(
                         td_gap = np.ones(ntim)/hpd
                     else:
                         raise Exception('Unknown frequency: {}'.format(frequency))
-                
+
                 elif time_bnds_method in ['highest frequency']:
                     # Set time bounds based on what is the highest frequency
                     # appearing in the time grid. 
@@ -2027,19 +2033,21 @@ def load_ccc(
                 else:
                     raise Exception('Unknown time_bnds_method: {}'.format(time_bnds_method))
 
-                if frequency in ['6hr', '6hrPt']:
-                    # Same logic as for 3hr data, which is handled in the
-                    # time_input='model timestep' section below.
-                    # I'm restricting use of the 'accumulated' flag here to 6hr
-                    # data simply because lower frequencies (daily, monthly,
-                    # yearly) already work fine.
+                if frequency in ['1hr', '1hrPt', '1hrCM', '3hr', '3hrPt', '6hr', '6hrPt']:
+                    # High frequency vars need some manipulation of the time_bnds to ensure 
+                    # that the time (taken as the mean of time_bnds) and date string (filename)
+                    # are set correctly by CMOR. In CanESM5.1, 1hr and 3hr time series
+                    # use model timestep as the time axis, so this is needed here only 
+                    # for 1hr and 3hr (CanESM6.0) and 6hr (both CanESM5.1 and 6.0)
+
                     if accumulated:
                         # The last timestep in the file should
                         # indicate the end of the accumulation period.
                         # Since td_first is set above to indicate the time
                         # found in file, subtract the gap from it so that
                         # it indicates the start of the accumulation period.
-                        td_first -= td_gap
+                        td_first = np.concatenate([[td[0] - td_gap[0]], td[:-1]])
+                        td_last = td.copy()
                     else:
                         # td_first indicates the sampled time. We want this value
                         # to be in the middle of the time bounds so that the time
@@ -2047,9 +2055,11 @@ def load_ccc(
                         # time. So subtract half the sampling interval, so that
                         # CMOR will correctly set the time grid and filename time
                         # string.
-                        td_first -= td_gap/2.
+                        td_first = td - td_gap/2. 
+                        td_last = np.concatenate([td_first[1:], [td_first[-1] + td_gap[-1]]])
+                else:
+                    td_last = td_first + td_gap
 
-                td_last = td_first + td_gap
                 td_bnds = np.array( list(zip(td_first, td_last)) ) # list() is required for py3
 
             elif time_input in ['model timestep']:
@@ -2109,7 +2119,7 @@ def load_ccc(
                 
                 #td_bnds = np.array( zip(td_first, td_last) )
                 td_bnds = np.array( list(zip(td_first, td_last)) ) # list() is required for py3
-                
+
             else:
                 raise Exception('Unknown type of time input: {}'.format(time_input))
 
