@@ -1,0 +1,23 @@
+{
+  "dms_tavg-al-hxy-u": {
+    "CMIP7 Compound Name": "atmosChem.dms.tavg-al-hxy-u.mon.30S-90S",
+    "CMIP6 Compound Name": "AERmon.dmsSouth30",
+    "long_name": "Dimethyl Sulphide (DMS) Mole Fraction",
+    "frequency": "mon",
+    "region": "30S-90S",
+    "standard_name": "mole_fraction_of_dimethyl_sulfide_in_air",
+    "units": "mol mol-1",
+    "dimensions": "longitude latitude alevel time",
+    "cell_measures": "area: areacella",
+    "CCCma TS var name": "",
+    "CCCma diag file": "",
+    "CCCma optional deck": "",
+    "CCCma units": "",
+    "CCCma hist file": "",
+    "CCCma hist var names": "",
+    "CCCma hist var frequency": "",
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260629"
+  }
+}
