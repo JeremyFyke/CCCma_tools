@@ -1652,7 +1652,7 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
 
     # parent experiment ID and variant label
     parent_runid = runid_dat['Parent Run ID']
-    if parent_runid.lower() in ['', 'none', 'no parent']:
+    if parent_runid.lower() in ['', 'no parent']:
         parent_defined = False
     else:
         parent_defined = True
@@ -1679,7 +1679,7 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
             parent_expID    = expdict[runid]['Experiment ID']
             parent_actvID   = expdict[runid]['Activity ID']
             parent_varlbl   = expdict[runid]['Variant Label']
-            exptbl_brncht_prnt = runid_dat['Branch Time in Parent']
+            exptbl_brncht_prnt = "0001:01:01:00"
     else:
         parent_runid    = "no parent"
         parent_srcID    = expdict[runid]['Source ID']
