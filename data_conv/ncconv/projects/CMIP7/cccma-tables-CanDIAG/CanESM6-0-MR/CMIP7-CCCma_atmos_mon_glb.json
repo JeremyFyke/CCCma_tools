@@ -534,16 +534,16 @@
     "units": "kg m-2",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacella",
-    "CCCma TS var name": "MDIP MDIC",
+    "CCCma TS var name": "MDIP SUNL",
     "CCCma diag file": "gp",
     "CCCma optional deck": "cospmask",
     "CCCma units": "",
     "CCCma hist file": "gs",
-    "CCCma hist var names": "MDIP MDIC",
+    "CCCma hist var names": "MDIP SUNL",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "Need to turn on use_cosp and adjust namelist",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260824"
   },
   "clmisr_tavg-h16-hxy-air": {
     "CMIP7 Compound Name": "atmos.clmisr.tavg-h16-hxy-air.mon.glb",
@@ -1439,14 +1439,14 @@
     "cell_measures": "area: areacella",
     "CCCma TS var name": "IT01",
     "CCCma diag file": "gp",
-    "CCCma optional deck": "",
+    "CCCma optional deck": "mltby1em6_cccma",
     "CCCma units": "",
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260824"
   },
   "intuaw_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.intuaw.tavg-u-hxy-u.mon.glb",
@@ -1467,7 +1467,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260824"
   },
   "intvadse_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.intvadse.tavg-u-hxy-u.mon.glb",
@@ -1481,14 +1481,14 @@
     "cell_measures": "area: areacella",
     "CCCma TS var name": "IT02",
     "CCCma diag file": "gp",
-    "CCCma optional deck": "",
+    "CCCma optional deck": "mltby1em6_cccma",
     "CCCma units": "",
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260824"
   },
   "intvaw_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.intvaw.tavg-u-hxy-u.mon.glb",
@@ -1509,7 +1509,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260824"
   },
   "jpdftaureicemodis_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.jpdftaureicemodis.tavg-u-hxy-u.mon.glb",
@@ -1992,7 +1992,7 @@
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260824"
   },
   "ps_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.ps.tavg-u-hxy-u.mon.glb",
@@ -2174,14 +2174,14 @@
     "cell_measures": "area: areacella",
     "CCCma TS var name": "RELL CLDL",
     "CCCma diag file": "gp",
-    "CCCma optional deck": "divtwo",
+    "CCCma optional deck": "mask_mltby1em6",
     "CCCma units": "m",
     "CCCma hist file": "gs",
     "CCCma hist var names": "RELL CLDL",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "RELL/CLDL, note that this is weighted so RELL is mean of RELL*CLDL, xtrals to true and cosp_mic2.sh diagnostics",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260824"
   },
   "rld4co2_tavg-alh-hxy-u": {
     "CMIP7 Compound Name": "atmos.rld4co2.tavg-alh-hxy-u.mon.glb",
@@ -2972,14 +2972,14 @@
     "cell_measures": "area: areacella",
     "CCCma TS var name": "CTLN CLDL",
     "CCCma diag file": "gp",
-    "CCCma optional deck": "divtwo",
+    "CCCma optional deck": "mask_mltby1e6",
     "CCCma units": "1/m^3",
     "CCCma hist file": "gs",
     "CCCma hist var names": "CTLN CLDL",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "xtrals switch to true and cldmic2.sh diagnostics",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260824"
   },
   "sfcWind_tavg-h10m-hxy-u": {
     "CMIP7 Compound Name": "atmos.sfcWind.tavg-h10m-hxy-u.mon.glb",
@@ -3021,7 +3021,7 @@
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
     "CCCma validation status": "rejected",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260824"
   },
   "smc_tavg-alh-hxy-u": {
     "CMIP7 Compound Name": "atmos.smc.tavg-alh-hxy-u.mon.glb",

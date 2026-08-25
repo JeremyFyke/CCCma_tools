@@ -18,7 +18,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "clic_tpt-al-hxy-u": {
     "CMIP7 Compound Name": "atmos.clic.tpt-al-hxy-u.3hr.glb",
@@ -39,7 +39,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "clis_tpt-al-hxy-u": {
     "CMIP7 Compound Name": "atmos.clis.tpt-al-hxy-u.3hr.glb",
@@ -60,7 +60,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "clivi_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.clivi.tavg-u-hxy-u.3hr.glb",
@@ -81,7 +81,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "clivi_tpt-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.clivi.tpt-u-hxy-u.3hr.glb",
@@ -102,7 +102,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "clt_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.clt.tavg-u-hxy-u.3hr.glb",
@@ -123,7 +123,7 @@
     "CCCma hist var frequency": "IS3HR=12  (for all)",
     "CCCma comment": "accumulated",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "clt_tpt-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.clt.tpt-u-hxy-u.3hr.glb",
@@ -137,14 +137,14 @@
     "cell_measures": "area: areacella",
     "CCCma TS var name": "CLTI",
     "CCCma diag file": "3h",
-    "CCCma optional deck": "",
+    "CCCma optional deck": "mltby100",
     "CCCma units": "",
     "CCCma hist file": "3hr",
     "CCCma hist var names": "CLTI",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260824"
   },
   "cltcalipso_tpt-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.cltcalipso.tpt-u-hxy-u.3hr.glb",
@@ -165,7 +165,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "clwc_tpt-al-hxy-u": {
     "CMIP7 Compound Name": "atmos.clwc.tpt-al-hxy-u.3hr.glb",
@@ -186,7 +186,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "clws_tpt-al-hxy-u": {
     "CMIP7 Compound Name": "atmos.clws.tpt-al-hxy-u.3hr.glb",
@@ -207,7 +207,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "clwvi_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.clwvi.tavg-u-hxy-u.3hr.glb",
@@ -228,7 +228,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "clwvi_tpt-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.clwvi.tpt-u-hxy-u.3hr.glb",
@@ -249,7 +249,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "dtauc_tpt-al-hxy-ccl": {
     "CMIP7 Compound Name": "atmos.dtauc.tpt-al-hxy-ccl.3hr.glb",
@@ -270,7 +270,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "dtaus_tpt-al-hxy-scl": {
     "CMIP7 Compound Name": "atmos.dtaus.tpt-al-hxy-scl.3hr.glb",
@@ -291,7 +291,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "hfls_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.hfls.tavg-u-hxy-u.3hr.glb",
@@ -312,7 +312,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "accumulated",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "hfss_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.hfss.tavg-u-hxy-u.3hr.glb",
@@ -333,7 +333,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "accumulated",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "hurs_tpt-h2m-hxy-u": {
     "CMIP7 Compound Name": "atmos.hurs.tpt-h2m-hxy-u.3hr.glb",
@@ -354,7 +354,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "hus_tpt-al-hxy-u": {
     "CMIP7 Compound Name": "atmos.hus.tpt-al-hxy-u.3hr.glb",
@@ -375,7 +375,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "hus_tpt-p6-hxy-air": {
     "CMIP7 Compound Name": "atmos.hus.tpt-p6-hxy-air.3hr.glb",
@@ -396,7 +396,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "huss_tpt-h2m-hxy-u": {
     "CMIP7 Compound Name": "atmos.huss.tpt-h2m-hxy-u.3hr.glb",
@@ -417,7 +417,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "Sampled",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "pfull_tpt-al-hxy-u": {
     "CMIP7 Compound Name": "atmos.pfull.tpt-al-hxy-u.3hr.glb",
@@ -438,7 +438,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "pr_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.pr.tavg-u-hxy-u.3hr.glb",
@@ -459,7 +459,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "accumulated",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "pr_tpt-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.pr.tpt-u-hxy-u.3hr.glb",
@@ -480,7 +480,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "prsn_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.prsn.tavg-u-hxy-u.3hr.glb",
@@ -501,7 +501,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "accumulated",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "prw_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.prw.tavg-u-hxy-u.3hr.glb",
@@ -522,7 +522,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260824"
   },
   "prw_tpt-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.prw.tpt-u-hxy-u.3hr.glb",
@@ -543,7 +543,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260824"
   },
   "ps_tpt-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.ps.tpt-u-hxy-u.3hr.glb",
@@ -564,7 +564,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "Sampled",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "reffclic_tpt-al-hxy-ccl": {
     "CMIP7 Compound Name": "atmos.reffclic.tpt-al-hxy-ccl.3hr.glb",
@@ -585,7 +585,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "reffclis_tpt-al-hxy-scl": {
     "CMIP7 Compound Name": "atmos.reffclis.tpt-al-hxy-scl.3hr.glb",
@@ -606,7 +606,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "reffclwc_tpt-al-hxy-ccl": {
     "CMIP7 Compound Name": "atmos.reffclwc.tpt-al-hxy-ccl.3hr.glb",
@@ -627,7 +627,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "reffclws_tpt-al-hxy-scl": {
     "CMIP7 Compound Name": "atmos.reffclws.tpt-al-hxy-scl.3hr.glb",
@@ -648,7 +648,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "rlds_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.rlds.tavg-u-hxy-u.3hr.glb",
@@ -669,7 +669,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "accumulated",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "rlds_tpt-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.rlds.tpt-u-hxy-u.3hr.glb",
@@ -690,7 +690,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "rldscs_tpt-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.rldscs.tpt-u-hxy-u.3hr.glb",
@@ -711,7 +711,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "rlus_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.rlus.tavg-u-hxy-u.3hr.glb",
@@ -732,7 +732,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "accumulated",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "rlut_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.rlut.tavg-u-hxy-u.3hr.glb",
@@ -753,7 +753,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "rlut_tpt-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.rlut.tpt-u-hxy-u.3hr.glb",
@@ -774,7 +774,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "rlutcs_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.rlutcs.tavg-u-hxy-u.3hr.glb",
@@ -795,7 +795,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "rlutcs_tpt-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.rlutcs.tpt-u-hxy-u.3hr.glb",
@@ -816,7 +816,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "rsds_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.rsds.tavg-u-hxy-u.3hr.glb",
@@ -837,7 +837,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "accumulated",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "rsds_tpt-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.rsds.tpt-u-hxy-u.3hr.glb",
@@ -858,7 +858,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "rsdscs_tpt-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.rsdscs.tpt-u-hxy-u.3hr.glb",
@@ -879,7 +879,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "rsus_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.rsus.tavg-u-hxy-u.3hr.glb",
@@ -900,7 +900,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "accumulated",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "rsut_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.rsut.tavg-u-hxy-u.3hr.glb",
@@ -921,7 +921,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "rsut_tpt-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.rsut.tpt-u-hxy-u.3hr.glb",
@@ -942,7 +942,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "rsutcs_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.rsutcs.tavg-u-hxy-u.3hr.glb",
@@ -963,7 +963,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "rsutcs_tpt-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.rsutcs.tpt-u-hxy-u.3hr.glb",
@@ -984,7 +984,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "sfcWind_tavg-h10m-hxy-u": {
     "CMIP7 Compound Name": "atmos.sfcWind.tavg-h10m-hxy-u.3hr.glb",
@@ -1005,7 +1005,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "rejected",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260824"
   },
   "ta_tpt-al-hxy-u": {
     "CMIP7 Compound Name": "atmos.ta.tpt-al-hxy-u.3hr.glb",
@@ -1026,7 +1026,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "ta_tpt-p6-hxy-air": {
     "CMIP7 Compound Name": "atmos.ta.tpt-p6-hxy-air.3hr.glb",
@@ -1047,7 +1047,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "tas_tpt-h2m-hxy-u": {
     "CMIP7 Compound Name": "atmos.tas.tpt-h2m-hxy-u.3hr.glb",
@@ -1068,7 +1068,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "sampled",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "ts_tpt-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.ts.tpt-u-hxy-u.3hr.glb",
@@ -1089,7 +1089,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "ua_tavg-h100m-hxy-u": {
     "CMIP7 Compound Name": "atmos.ua.tavg-h100m-hxy-u.3hr.glb",
@@ -1110,7 +1110,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "rejected",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "ua_tpt-p6-hxy-air": {
     "CMIP7 Compound Name": "atmos.ua.tpt-p6-hxy-air.3hr.glb",
@@ -1131,7 +1131,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "uas_tpt-h10m-hxy-u": {
     "CMIP7 Compound Name": "atmos.uas.tpt-h10m-hxy-u.3hr.glb",
@@ -1152,7 +1152,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "sampled",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "va_tavg-h100m-hxy-u": {
     "CMIP7 Compound Name": "atmos.va.tavg-h100m-hxy-u.3hr.glb",
@@ -1173,7 +1173,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "rejected",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "va_tpt-p6-hxy-air": {
     "CMIP7 Compound Name": "atmos.va.tpt-p6-hxy-air.3hr.glb",
@@ -1194,7 +1194,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "vas_tpt-h10m-hxy-u": {
     "CMIP7 Compound Name": "atmos.vas.tpt-h10m-hxy-u.3hr.glb",
@@ -1215,7 +1215,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "sampled",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   },
   "wap_tpt-p6-hxy-air": {
     "CMIP7 Compound Name": "atmos.wap.tpt-p6-hxy-air.3hr.glb",
@@ -1236,6 +1236,6 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260819"
   }
 }

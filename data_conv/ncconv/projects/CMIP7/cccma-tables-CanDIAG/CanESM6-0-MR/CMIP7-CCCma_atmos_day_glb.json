@@ -830,14 +830,14 @@
     "cell_measures": "area: areacella",
     "CCCma TS var name": "IT01",
     "CCCma diag file": "dd",
-    "CCCma optional deck": "",
+    "CCCma optional deck": "mltby1em6_cccma",
     "CCCma units": "",
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260824"
   },
   "intuaw_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.intuaw.tavg-u-hxy-u.day.glb",
@@ -858,7 +858,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260824"
   },
   "intvadse_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.intvadse.tavg-u-hxy-u.day.glb",
@@ -872,14 +872,14 @@
     "cell_measures": "area: areacella",
     "CCCma TS var name": "IT02",
     "CCCma diag file": "dd",
-    "CCCma optional deck": "",
+    "CCCma optional deck": "mltby1em6_cccma",
     "CCCma units": "",
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260824"
   },
   "intvaw_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.intvaw.tavg-u-hxy-u.day.glb",
@@ -900,7 +900,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260824"
   },
   "jpdftaureicemodis_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.jpdftaureicemodis.tavg-u-hxy-u.day.glb",
@@ -1488,7 +1488,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260824"
   },
   "ps_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.ps.tavg-u-hxy-u.day.glb",
@@ -2013,7 +2013,7 @@
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "we also now have SWXU and SWXV",
     "CCCma validation status": "rejected",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260824"
   },
   "snmsl_tavg-u-hxy-lnd": {
     "CMIP7 Compound Name": "atmos.snmsl.tavg-u-hxy-lnd.day.glb",
