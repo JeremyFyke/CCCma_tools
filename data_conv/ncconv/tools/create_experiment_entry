@@ -32,11 +32,11 @@ function parse_args(){
     # parse command line args
     local arg var val
     for arg in "$@"; do
-        case $arg in
+        case "$arg" in
             *=*) 
                 var=$(echo $arg | awk -F\= '{printf "%s",$1}')
                 val=$(echo $arg | awk -F\= '{printf "%s",$2}')
-                case $var in
+                case "$var" in
                                  runid) runid="$val" ;;
                         run_start_year) run_start_year="$val" ;;
                        run_start_month) run_start_month="$val" ;;
@@ -157,5 +157,5 @@ function create_experiment_entry(){
 #~~~~~~~~~~~~~
 # Main script
 #~~~~~~~~~~~~~
-parse_args $@
+parse_args "$@"
 create_experiment_entry
