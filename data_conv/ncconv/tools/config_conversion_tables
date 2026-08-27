@@ -52,7 +52,7 @@ function parse_args(){
     # Parse Arguments
     required_args="ncconv_dir dest_dir conv_project runid source_id exp_id activity_id subexp_id"
     for arg in "$@"; do
-        case $arg in
+        case "$arg" in
             *=*)
                 var=$(echo $arg | awk -F\= '{printf "%s",$1}')
                 val=$(echo $arg | awk -F\= '{printf "%s",$2}')
@@ -235,7 +235,7 @@ function override_license_reqs(){
 #~~~~~~~~~~~~~~~~~
 #   Main Program
 #~~~~~~~~~~~~~~~~~
-parse_args $@
+parse_args "$@"
 set_env
 get_tables
 if (( add_extra_json_files == 1 )); then
