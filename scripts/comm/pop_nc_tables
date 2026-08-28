@@ -361,7 +361,7 @@ cd $EXPTAB_DIR
 # build experiment table entry
 #-----------------------------
 NEW_ENTRY=$(${NCCONV_DIR}/tools/create_experiment_entry runid=$runid run_start=$run_start_time run_stop=$run_stop_time\
-                                            variant_label=$variant_label parent_runid='$parent_runid' parent_branch_time=$parent_branch_time\
+                                            variant_label=$variant_label parent_runid="$parent_runid" parent_branch_time=$parent_branch_time\
                                             source_id=$source_id experiment_id=$experiment_id activity_id=$activity_id\
                                             subexperiment_id=${subexperiment_id} compute_system=$compute_system)
 
