@@ -320,7 +320,8 @@ if [ $first_pass -eq 1 ]; then
         # validate the presence of the parent in the table if ncconv_exptab_strict_parent -eq 1 
         if [[ $exists_any -eq 1 ]]; then
             runids_list="$(awk '{print $2}' $ncconv_exptab)"
-            [[ ncconv_exptab_strict_parent -eq 1 ]] && [[ "$parent_runid" != "none" ]] && [[ "$runids_list" != *$parent_runid* ]] \
+            [[ ncconv_exptab_strict_parent -eq 1 ]] && [[ "$parent_runid" != "none" ]] \
+                && [[ "$parent_runid" != "no parent" ]] && [[ "$runids_list" != *$parent_runid* ]] \
                 && exists_any=0  # parent not in the table, continue to the next on the list
         fi
         [[ $exists_any -eq 1 ]] && break
@@ -360,7 +361,7 @@ cd $EXPTAB_DIR
 # build experiment table entry
 #-----------------------------
 NEW_ENTRY=$(${NCCONV_DIR}/tools/create_experiment_entry runid=$runid run_start=$run_start_time run_stop=$run_stop_time\
-                                            variant_label=$variant_label parent_runid=$parent_runid parent_branch_time=$parent_branch_time\
+                                            variant_label=$variant_label parent_runid="$parent_runid" parent_branch_time=$parent_branch_time\
                                             source_id=$source_id experiment_id=$experiment_id activity_id=$activity_id\
                                             subexperiment_id=${subexperiment_id} compute_system=$compute_system)
 
@@ -369,7 +370,7 @@ NEW_ENTRY=$(${NCCONV_DIR}/tools/create_experiment_entry runid=$runid run_start=$
 #-------------------------------------------------------------------------
 
 runids="$(awk '{print $2}' $ncconv_exptab)"
-if [[ "$parent_runid" != "none" ]] && [[ "$runids" != *$parent_runid* ]]; then
+if [[ "$parent_runid" != "none" ]] && [[ "$parent_runid" != "no parent" ]] && [[ "$runids" != *$parent_runid* ]]; then
    # built the parent_source_id in the ${soutce_id}-${runid} format since not in the table
    parent_source_id="${source_id/$runid/$parent_runid}"
 else # get the parent_source_id from the table
@@ -495,4 +496,4 @@ fi
 ${NCCONV_DIR}/tools/config_conversion_tables $flgs ncconv_dir=$NCCONV_DIR dest_dir=${WRK_DIR}/config/netcdf_conv\
                                                    conv_project=$ncconv_conv_project runid=$runid source_id=$source_id\
                                                    exp_id=$experiment_id activity_id=$activity_id subexp_id=$subexperiment_id\
-                                                   parent_source_id=$parent_source_id parent_runid=$parent_runid
+                                                   parent_source_id=$parent_source_id parent_runid="$parent_runid"
