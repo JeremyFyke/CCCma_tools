@@ -712,7 +712,7 @@
     "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "1. Consistency with the codument checked by DY, i.e., for a Boussinesq model, M = sum (rhozero * dV) (see cmip6 doc p33). Note that nemo has masstot computed based on in-situ density (key_diaar5). 2. Post-processing: (1) rhozero * volo; (2) rhozero should be archived in the same file. ",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "mfo_tavg-u-ht-sea": {
     "CMIP7 Compound Name": "ocean.mfo.tavg-u-ht-sea.mon.glb",
@@ -734,7 +734,7 @@
     "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "1. Added by DY in offline computation routines (a mask file with 15 sections is provided by OS). 2. Post-processing: add definitions of oline.",
     "CCCma validation status": "rejected",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "mlotst_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.mlotst.tavg-u-hxy-sea.mon.glb",
@@ -902,7 +902,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added in offline computation by DY. 2. Post-processing: (1) add a constant of 200 1.e+9 kg/s (~ 200 Sv) uniformly to all ocean points. This will be equivalent to imposing of 200 Sv as the boundary condition for this field along the coast of Antarctica. CSS the add2e11 optional deck was removed as it is only necessary for diagnostic purposes; we want to publish it without the 200 Sv addition.",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "msftm_tavg-ol-hyb-sea": {
     "CMIP7 Compound Name": "ocean.msftm.tavg-ol-hyb-sea.mon.glb",
@@ -1596,7 +1596,7 @@
     "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY. ",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "so_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.so.tavg-ol-hxy-sea.mon.glb",
@@ -1660,7 +1660,7 @@
     "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "1. Added by DY (set key_diaar5).",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "sos_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.sos.tavg-u-hxy-sea.mon.glb",
@@ -2018,7 +2018,7 @@
     "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY. ",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "thetao_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.thetao.tavg-ol-hxy-sea.mon.glb",
@@ -2166,7 +2166,7 @@
     "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "1. Added by DY (set key_diaar5). ",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "tos_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.tos.tavg-u-hxy-sea.mon.glb",
@@ -2335,7 +2335,7 @@
     "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": " 1. Consistency between the document and nemo code checked by DY (set key_diaar5).",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "vsf_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.vsf.tavg-u-hxy-sea.mon.glb",
@@ -2798,6 +2798,6 @@
     "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": " 1. Consistency between the document and nemo code checked by DY. 2. Post-processing: relative to rc3.1-pictrl multi-year mean value over 5201-6151.",
     "CCCma validation status": "rejected",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   }
 }
