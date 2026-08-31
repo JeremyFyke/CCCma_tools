@@ -1,5 +1,5 @@
 #!/bin/bash
-#   netcdf_conv.tsk
+#   cmorization.tsk
 
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Set chunk string and run conversion code

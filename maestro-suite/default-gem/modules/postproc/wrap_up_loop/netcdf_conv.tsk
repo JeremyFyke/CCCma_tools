@@ -4,7 +4,7 @@
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Set chunk string and run conversion code
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-if (( with_netcdf_conv == 1 )); then
+if (( with_netcdf_conv == 1 )) && [[ "${ncconv_diagnostics_pipeline}" == "CanDIAG" ]]; then
     chunk=$(printf "%04d%02d_%04d%02d" $job_start_year $job_start_month $job_stop_year $job_stop_month)
     nc_output_dir=${RUNPATH}/nc_output
     ncconv_diagnostics_pipeline="CanDIAG"

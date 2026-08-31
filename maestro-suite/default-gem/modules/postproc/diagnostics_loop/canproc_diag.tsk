@@ -5,6 +5,6 @@
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Set chunk string and run conversion code
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-if (( with_netcdf_conv == 1 )); then
+#if (( with_canproc_diag == 1 )); then
     source ${CANESM_SRC_ROOT}/CanDIAG/canproc/scripts/canproc_diag_pipelines.sh
-fi
+#fi
