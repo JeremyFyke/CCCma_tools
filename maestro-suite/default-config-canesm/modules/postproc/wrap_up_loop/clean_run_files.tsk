@@ -1,6 +1,0 @@
-#!/bin/bash
-#   clean_files.tsk
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-# Delete various file groups
-#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-source ${CANESM_SRC_ROOT}/CanDIAG/diag4/clean_run_files.sh
