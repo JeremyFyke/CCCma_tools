@@ -1,7 +1,0 @@
-#!/bin/bash
-#   agcm_diag.tsk
-if (( with_diag == 1 )); then
-    source ${CANESM_SRC_ROOT}/CanDIAG/diag4/canam_diag.sh
-else
-    echo "Skipping AGCM diags as with_diag != 1"
-fi
