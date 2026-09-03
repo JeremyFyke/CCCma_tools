@@ -3406,6 +3406,10 @@ def agcm_to_cmor(
                 table_entry = 'time1'
             elif 'time4' in dimensions:
                 table_entry = 'time4'
+                # If g (time) is not everywhere centered in b (time_bnds), overwrite g.
+                # CMOR does not do this automatically for time axes with "climatology": "yes".
+                if (g != np.mean(b, axis=1)).any():
+                    g = np.mean(b, axis=1)
             
             if frequency in ['subhrPt']:
                 # With output every 2 model timesteps, CMOR has problems with
