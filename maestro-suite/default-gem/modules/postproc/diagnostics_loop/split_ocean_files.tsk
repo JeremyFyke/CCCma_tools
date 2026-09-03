@@ -12,10 +12,6 @@ if (( with_nemo_time_series == 1 ));  then
     [ $with_rbld_nemo != 1 -o $merged1y != 1 ] &&  bail "The split_ocean_files needs the files to be re-tiled and merged. Put with_rbld_nemo = 1 and with_merge_chunk_nemo = 1 in the configuration file"
 fi
 
-start_month=$job_start_MM
-start_year=$job_start_YYYY
-stop_month=$job_stop_MM
-stop_year=$job_stop_YYYY
 start_date=${job_start_YYYY}${job_start_MM}${job_start_DD}
 stop_date=${job_stop_YYYY}${job_stop_MM}${job_stop_DD}
 model1=${uxxx}_${runid}_${start_date}_${stop_date}_

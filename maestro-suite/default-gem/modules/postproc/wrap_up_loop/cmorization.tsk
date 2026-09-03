@@ -5,9 +5,8 @@
 # Set chunk string and run conversion code
 #~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 if (( with_netcdf_conv == 1 )); then
-    chunk=$(printf "%04d%02d_%04d%02d" $job_start_year $job_start_month $job_stop_year $job_stop_month)
+    chunk=${job_start_YYYY}${job_start_MM}${job_start_DD}"_"${job_stop_YYYY}${job_stop_MM}${job_stop_DD}
     nc_output_dir=${RUNPATH}/cmorized_output
-#    ncconv_tabs2conv="Amon day"
     ncconv_diagnostics_pipeline="CanPROC"
     source ncconv.sh
 fi

@@ -38,10 +38,12 @@ if (( with_time_series == 1 )); then
     mts_uxxx="sc"
 
     # set input time vars
-    time_start_year=$(pad_integer $job_start_year 4)
-    time_start_month=$(pad_integer $job_start_month 2)
-    time_stop_year=$(pad_integer $job_stop_year 4)
-    time_stop_month=$(pad_integer $job_stop_month 2)
+    time_start_year=$job_start_YYYY
+    time_start_month=$job_start_MM
+    time_stop_year=$job_stop_YYYY
+    time_stop_month=$job_stop_MM
+    start_date=${job_start_YYYY}${job_start_MM}${job_start_DD}
+    stop_date=${job_stop_YYYY}${job_stop_MM}${job_stop_DD}
 
     #~~~~~~~~~~~~~~~~~~~~~~~~~~~
     # Run the splitting script

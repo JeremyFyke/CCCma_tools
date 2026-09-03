@@ -1796,13 +1796,15 @@ def load_ccc(
             assert isinstance(chunk, str)
 
             # Determine chunk format based on length of the chunk string
-            valid_chunk_formats = ['YYYY_YYYY', 'YYYYMM_YYYYMM']
+            valid_chunk_formats = ['YYYY_YYYY', 'YYYYMM_YYYYMM', 'YYYYMMDD_YYYYMMDD']
             l = [len(s) for s in valid_chunk_formats]
             assert chksme(l) == l, 'valid chunk format strings must have unique lengths'
             for chunk_format in valid_chunk_formats:
                 if len(chunk) == len(chunk_format):
                     break
 
+            day0 = 1
+            day1 = 31
             if   chunk_format in ['YYYY_YYYY']:
                 yr0, yr1 = tuple( [int(y) for y in chunk.split('_')] )
                 mon0 = 1
@@ -1812,6 +1814,13 @@ def load_ccc(
                 m = 4
                 yr0, yr1 = tuple([int(s[:m]) for s in l])
                 mon0, mon1 = tuple([int(s[m:]) for s in l])
+            elif chunk_format in ['YYYYMMDD_YYYYMMDD']:
+                l = chunk.split('_')
+                m = 4
+                d = 6
+                yr0, yr1 = tuple([int(s[:m]) for s in l])
+                mon0, mon1 = tuple([int(s[m:d]) for s in l])
+                day0, day1 = tuple([int(s[d:]) for s in l])
             else:
                 raise Exception('Unknown time chunk format: ' + chunk_format)
             d_model_start = D_MODEL[model]['model_start']
@@ -1819,9 +1828,9 @@ def load_ccc(
             # d_model_start = date at which the model starts running. This is
             # a property of the model!
             mt.date_check(d_model_start)
-            tdms0 = mt.date2time({'year' : yr0, 'month' : mon0,  'day' : 1 }, \
+            tdms0 = mt.date2time({'year' : yr0, 'month' : mon0,  'day' : day0}, \
                 d_model_start, calendar, t_units=td_units)
-            tdms1 = mt.date2time({'year' : yr1, 'month' : mon1, 'day' : 31}, \
+            tdms1 = mt.date2time({'year' : yr1, 'month' : mon1, 'day' : day1}, \
                 d_model_start, calendar, t_units=td_units) + 1
             # tdms0, tdms1 = number of days since model started that fall
             # within the range given by yr0, yr1.
