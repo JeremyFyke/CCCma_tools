@@ -1130,8 +1130,10 @@ function csf_mv_files_to_dir(){
         mkdir -p $target_dir
         files2mv=$(echo $file_pattern)
         for file in $files2mv ; do
-           filep=$(realpath $file)
-           mv $filep $target_dir
+           if [ -e $file ] ; then
+              filep=$(realpath $file)
+              mv $filep $target_dir
+           fi
         done
     fi
 }
