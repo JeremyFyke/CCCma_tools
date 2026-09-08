@@ -438,7 +438,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added by DY in offline computation routines for CanESM5; Implemented by DY in xnemo for nemo-only. 2. Post-processing: archive rhozero & cpocean in the same file.",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "osaltdiff_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.osaltdiff.tavg-ol-hxy-sea.yr.glb",
@@ -564,7 +564,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added by DY in offline computation routines for CanESM5; Implemented by DY in xnemo for nemo-only. 2. Post-processing; (1) archive rhozero in the same file.",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "rsdoabsorb_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.rsdoabsorb.tavg-ol-hxy-sea.yr.glb",

@@ -438,7 +438,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "intpoc_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.intpoc.tavg-u-hxy-sea.mon.30S-90S",
@@ -669,7 +669,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "L1",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "phyc_tavg-ols-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.phyc.tavg-ols-hxy-sea.mon.30S-90S",
