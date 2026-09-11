@@ -27,4 +27,3 @@ if (( wait_when_postproc_trailing != 0 && \
   echo "clean_run_file+${postproc_loop_target} succeeded, waiting ends" 
 fi
 
-

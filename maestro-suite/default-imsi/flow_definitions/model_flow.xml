@@ -2,8 +2,11 @@
     <SUBMITS sub_name="model_loop"/>
     <LOOP name="model_loop">
         <SUBMITS sub_name="model_run"/>
+        <TASK name="model_run">
+            <SUBMITS sub_name="wait_model_loop"/>
+        </TASK>
+        <TASK name="wait_model_loop"/>
         <SUBMITS sub_name="clean_loop_files"/>
-        <TASK name="model_run"/>
         <TASK name="clean_loop_files">
             <DEPENDS_ON dep_name="/canesm/model/model_loop/wait_model_loop"
                         index="model_loop=$((LOOP_INDEX))"
