@@ -7,8 +7,6 @@
     <TASK name="clean_exp_workspace">
         <DEPENDS_ON dep_name="/canesm/model"/>
         <DEPENDS_ON dep_name="/canesm/postproc"/>
-        <SUBMITS sub_name="finalized_runlogs"/>
     </TASK>
-    <TASK name="finalized_runlogs"/>
 </MODULE>
 
