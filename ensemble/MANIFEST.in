@@ -1,4 +1,0 @@
-include versioneer.py
-include canesm/_version.py
-include canesm/setup_examples/*
-include canesm/ensemble_monitor/*

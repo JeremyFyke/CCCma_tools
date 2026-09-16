@@ -772,10 +772,13 @@ def convert_table(
         # -- create user table
         successful_conv = False
         cmor_final_filename = ''
-        var_version = default_version
-        # In production mode, the default version might need to be overridden
-        if production:
-            var_version = set_var_version( var, cmor_table, expdict[runid], retracted_df, default_version, new_version )
+        if default_version == 'cccma-table' or new_version == 'cccma-table': 
+            var_version = str(row["CCCma version"])
+        else:
+            var_version = default_version
+            # In production mode, the default version might need to be overridden
+            if production:
+                var_version = set_var_version( var, cmor_table, expdict[runid], retracted_df, default_version, new_version )
         user_f, setusertab_err = create_user_table(runid, row, conv_realm, model_hash=model_hash,
                                         expdict=expdict, outpath=outpath, version=var_version,
                                         production=production, project=project, CV_dir=CV_dir,
@@ -1649,7 +1652,7 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
 
     # parent experiment ID and variant label
     parent_runid = runid_dat['Parent Run ID']
-    if parent_runid.lower() in ['', 'none', 'no parent']:
+    if parent_runid.lower() in ['', 'no parent']:
         parent_defined = False
     else:
         parent_defined = True
@@ -1676,7 +1679,7 @@ def set_exp_info(user_tab, runid, realm, model_hash="Unknown", expdict=None, exp
             parent_expID    = expdict[runid]['Experiment ID']
             parent_actvID   = expdict[runid]['Activity ID']
             parent_varlbl   = expdict[runid]['Variant Label']
-            exptbl_brncht_prnt = runid_dat['Branch Time in Parent']
+            exptbl_brncht_prnt = "0001:01:01:00"
     else:
         parent_runid    = "no parent"
         parent_srcID    = expdict[runid]['Source ID']
@@ -2524,6 +2527,10 @@ def get_emd_grid_label(source_id: str, conv_realm: str, project: str) -> dict:
             'ocean': ['g147', 'g148', 'g149']
         },
         'CanESM6-0-HR050': {
+            'atmos': ['g150'],
+            'ocean': ['g147', 'g148', 'g149']
+        },
+        'CanESM6-0-HR025': {
             'atmos': ['g150'],
             'ocean': ['g147', 'g148', 'g149']
         }

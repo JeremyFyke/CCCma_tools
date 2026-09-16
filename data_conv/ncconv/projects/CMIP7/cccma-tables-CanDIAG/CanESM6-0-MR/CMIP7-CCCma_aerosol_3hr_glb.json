@@ -16,7 +16,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260819"
   },
   "mmraerh2o_tpt-h2m-hs-u": {
     "CMIP7 Compound Name": "aerosol.mmraerh2o.tpt-h2m-hs-u.3hr.glb",
@@ -35,7 +37,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260819"
   },
   "mmrbc_tpt-h2m-hs-u": {
     "CMIP7 Compound Name": "aerosol.mmrbc.tpt-h2m-hs-u.3hr.glb",
@@ -54,7 +58,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260819"
   },
   "mmrdust_tpt-h2m-hs-u": {
     "CMIP7 Compound Name": "aerosol.mmrdust.tpt-h2m-hs-u.3hr.glb",
@@ -73,7 +79,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260819"
   },
   "mmrnh4_tpt-h2m-hs-u": {
     "CMIP7 Compound Name": "aerosol.mmrnh4.tpt-h2m-hs-u.3hr.glb",
@@ -92,7 +100,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260819"
   },
   "mmrno3_tpt-h2m-hs-u": {
     "CMIP7 Compound Name": "aerosol.mmrno3.tpt-h2m-hs-u.3hr.glb",
@@ -111,7 +121,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260819"
   },
   "mmroa_tpt-h2m-hs-u": {
     "CMIP7 Compound Name": "aerosol.mmroa.tpt-h2m-hs-u.3hr.glb",
@@ -130,7 +142,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260819"
   },
   "mmrso4_tpt-h2m-hs-u": {
     "CMIP7 Compound Name": "aerosol.mmrso4.tpt-h2m-hs-u.3hr.glb",
@@ -149,7 +163,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260819"
   },
   "mmrss_tpt-h2m-hs-u": {
     "CMIP7 Compound Name": "aerosol.mmrss.tpt-h2m-hs-u.3hr.glb",
@@ -168,7 +184,9 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260819"
   },
   "so2_tpt-h2m-hs-u": {
     "CMIP7 Compound Name": "aerosol.so2.tpt-h2m-hs-u.3hr.glb",
@@ -187,6 +205,8 @@
     "CCCma hist file": "",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
-    "CCCma comment": ""
+    "CCCma comment": "",
+    "CCCma validation status": "no validation",
+    "CCCma version": "v20260819"
   }
 }

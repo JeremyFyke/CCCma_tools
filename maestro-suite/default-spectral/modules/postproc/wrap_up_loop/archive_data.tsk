@@ -1,8 +1,0 @@
-#!/bin/bash
-#   archive_data.tsk
-
-#~~~~~~~~~~~~~~~~~~~~
-# Archive file groups
-#~~~~~~~~~~~~~~~~~~~~
-export RUNPATH=${RUNPATH}/${job_stop_YYYY} # If we want to keep year level trees
-source archive_run_files.sh
