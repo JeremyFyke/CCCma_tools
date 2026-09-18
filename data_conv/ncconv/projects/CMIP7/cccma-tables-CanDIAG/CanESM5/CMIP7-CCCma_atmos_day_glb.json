@@ -836,7 +836,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260721"
   },
   "intuaw_tavg-u-hxy-u": {
@@ -857,7 +857,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260721"
   },
   "intvadse_tavg-u-hxy-u": {
@@ -878,7 +878,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260721"
   },
   "intvaw_tavg-u-hxy-u": {
@@ -899,7 +899,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260721"
   },
   "jpdftaureicemodis_tavg-u-hxy-u": {
@@ -920,7 +920,7 @@
     "CCCma hist var names": "MDTI SUNL",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260723"
   },
   "jpdftaureliqmodis_tavg-u-hxy-u": {
@@ -941,7 +941,7 @@
     "CCCma hist var names": "MDTL SUNL",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260723"
   },
   "loadbc_tavg-u-hxy-u": {
@@ -1193,7 +1193,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260721"
   },
   "parasolRefl_tavg-u-hxy-sea": {
@@ -1487,7 +1487,7 @@
     "CCCma hist var names": "PWAT",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260721"
   },
   "ps_tavg-u-hxy-u": {

@@ -542,7 +542,7 @@
     "CCCma hist var names": "MDIP SUNL",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "Need to turn on use_cosp and adjust namelist",
-    "CCCma validation status": "rejected",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260721"
   },
   "clmisr_tavg-h16-hxy-air": {
@@ -563,7 +563,7 @@
     "CCCma hist var names": "MSTZ SUNL",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260723"
   },
   "clmodis_tavg-p7c-hxy-air": {
@@ -920,7 +920,7 @@
     "CCCma hist var names": "MDWP MDIP",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "Need to turn on use_cosp and adjust namelist.",
-    "CCCma validation status": "rejected",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260721"
   },
   "co23D_tavg-al-hxy-u": {
@@ -962,7 +962,7 @@
     "CCCma hist var names": "CO2",
     "CCCma hist var frequency": "spectral at ISTR",
     "CCCma comment": "CO2*28.970/44.011*1E6, may need revision in xstats5.dk, mass concentration, MMR*RHO, needed conversion to right units, ML, Charles,Knut",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260721"
   },
   "co2_tavg-h2m-hxy-u": {
@@ -1529,7 +1529,7 @@
     "CCCma hist var names": "MDTI SUNL",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260723"
   },
   "jpdftaureliqmodis_tavg-u-hxy-u": {
@@ -1550,7 +1550,7 @@
     "CCCma hist var names": "MDTL SUNL",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260723"
   },
   "loadso4_tavg-u-hxy-u": {
@@ -1991,7 +1991,7 @@
     "CCCma hist var names": "PWAT",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260721"
   },
   "ps_tavg-u-hxy-u": {
@@ -2180,7 +2180,7 @@
     "CCCma hist var names": "RELL CLDL",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "RELL/CLDL, note that this is weighted so RELL is mean of RELL*CLDL, xtrals to true and cosp_mic2.sh diagnostics",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260721"
   },
   "rld4co2_tavg-alh-hxy-u": {
@@ -2978,7 +2978,7 @@
     "CCCma hist var names": "CTLN CLDL",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "xtrals switch to true and cldmic2.sh diagnostics",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260721"
   },
   "sfcWind_tavg-h10m-hxy-u": {
