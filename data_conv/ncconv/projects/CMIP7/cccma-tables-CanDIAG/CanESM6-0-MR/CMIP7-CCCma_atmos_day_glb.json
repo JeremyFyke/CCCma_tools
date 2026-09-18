@@ -836,7 +836,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "approved",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260824"
   },
   "intuaw_tavg-u-hxy-u": {
@@ -857,7 +857,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "approved",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260824"
   },
   "intvadse_tavg-u-hxy-u": {
@@ -878,7 +878,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260824"
   },
   "intvaw_tavg-u-hxy-u": {
@@ -899,7 +899,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "approved",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260824"
   },
   "jpdftaureicemodis_tavg-u-hxy-u": {
@@ -2012,7 +2012,7 @@
     "CCCma hist var names": "SWX",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "we also now have SWXU and SWXV",
-    "CCCma validation status": "rejected",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260824"
   },
   "snmsl_tavg-u-hxy-lnd": {

@@ -239,7 +239,7 @@
     "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "",
     "CCCma internal comment": " ",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260813"
   },
   "sicompstren_tavg-u-hxy-si": {
@@ -570,7 +570,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma internal comment": "1. Added by NL, part of the new fields defined in SI3.",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "sidmasstrany_tavg-u-hxy-u": {
@@ -592,7 +592,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma internal comment": "1. Added by NL, part of the new fields defined in SI3.",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "sidragbot_tavg-u-hxy-si": {
@@ -922,7 +922,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma internal comment": "1. Added by NL, part of the new fields defined in SI3.",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "siforceintstry_tavg-u-hxy-si": {
@@ -944,7 +944,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma internal comment": "1. Added by NL, part of the new fields defined in SI3.",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "siforcetiltx_tavg-u-hxy-si": {
@@ -966,7 +966,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma internal comment": "1. Added by NL, part of the new fields defined in SI3.",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "siforcetilty_tavg-u-hxy-si": {
@@ -988,7 +988,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma internal comment": "1. Added by NL, part of the new fields defined in SI3.",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "sihc_tavg-u-hxy-sea": {
@@ -1143,7 +1143,7 @@
     "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "Density of sea ice is rhoi = 917.0 kg m-3",
     "CCCma internal comment": " ",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260813"
   },
   "simpconc_tavg-u-hxy-si": {
@@ -1430,7 +1430,7 @@
     "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "Density of snow is rhos = 330.0 kg m-3",
     "CCCma internal comment": "",
-    "CCCma validation status": "no validation",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260813"
   },
   "sispeed_tavg-u-hxy-si": {
