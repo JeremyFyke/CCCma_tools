@@ -179,14 +179,14 @@
     "cell_measures": "area: areacella",
     "CCCma TS var name": "1I01",
     "CCCma diag file": "1h",
-    "CCCma optional deck": "",
+    "CCCma optional deck": "mltby100",
     "CCCma units": "",
     "CCCma hist file": "gs",
     "CCCma hist var names": "1I01",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20260819"
+    "CCCma version": "v20260911"
   },
   "rlds_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.rlds.tavg-u-hxy-u.1hr.glb",
