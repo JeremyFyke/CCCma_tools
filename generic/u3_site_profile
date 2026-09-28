@@ -1,6 +1,7 @@
 # Basics
 source $CCCMA_REF/config/computational_environment_ref-env
 
+URL_RELEASE_BASE="https://gitlab.science.gc.ca/CCCma/imsi/-/releases"
 
 load_cccma_env ()
 {
@@ -82,23 +83,32 @@ EOF
 }
 
 # convenience / original method
+load_named_imsi()
+{
+    local folder=$1
+
+    echo "source $IMSI_VENV_PATH/${folder}/bin/activate";
+    source $IMSI_VENV_PATH/${folder}/bin/activate
+
+    verstring=$(imsi --version)
+    version="${verstring##* }"
+
+    local url=${URL_RELEASE_BASE}/v${version}
+    if curl -s -f -I "$url" > /dev/null; then
+        echo "About this version: ${url}"
+    fi
+    echo $verstring
+
+}
+
 load_imsi_latest ()
 {
-    echo "source $IMSI_VENV_PATH/latest/bin/activate";
-    source $IMSI_VENV_PATH/latest/bin/activate
-    imsi --version
+    load_named_imsi latest
 }
 
 load_imsi_stable ()
 {
-
-    if [ ! -L "$IMSI_VENV_PATH/stable" ]; then
-        echo "No stable version of imsi available"
-        return 0
-    fi
-    echo "source $IMSI_VENV_PATH/stable/bin/activate";
-    source $IMSI_VENV_PATH/stable/bin/activate
-    imsi --version
+    load_named_imsi stable
 }
 
 load_imsi ()
@@ -139,6 +149,7 @@ EOF
     do_activation() {
         local cmd=("$@")
         local line
+        local url
         local vcount=0
         local -a vfound=()
 
@@ -153,8 +164,14 @@ EOF
         fi
 
         if (( $vcount == 1 )); then
+            url=${URL_RELEASE_BASE}/v${version}
+
             echo "source ${vfound[0]}/bin/activate"
             source ${vfound[0]}/bin/activate
+            if curl -s -f -I "$url" > /dev/null; then
+                # if there's an associated release page:
+                echo "About this version: ${url}"
+            fi
             imsi --version
         elif (( $vcount > 1 )); then
             echo "More than one IMSI version available; no automatic activation."
