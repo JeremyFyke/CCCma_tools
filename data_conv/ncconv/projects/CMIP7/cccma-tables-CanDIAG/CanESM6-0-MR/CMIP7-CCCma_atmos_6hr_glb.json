@@ -368,14 +368,14 @@
     "cell_measures": "area: areacella",
     "CCCma TS var name": "6H12",
     "CCCma diag file": "6h",
-    "CCCma optional deck": "",
+    "CCCma optional deck": "mltby100",
     "CCCma units": "",
     "CCCma hist file": "gs",
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20260911"
   },
   "psl_tpt-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.psl.tpt-u-hxy-u.6hr.glb",
