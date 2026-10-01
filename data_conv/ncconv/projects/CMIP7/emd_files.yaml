@@ -20,6 +20,10 @@ horizontal_grid_cell:
     - g147  # eORCA1 T-grid
     - g148  # eORCA1 u-grid
     - g149  # eORCA1 v-grid
+    # CanESM6-0-HR050
+    - g158  # 0.5x0.5 global lat-lon grid, longitudes starting at 0 deg
+    # CanESM6-0-HR025
+    - g113  # 0.25x0.25 global lat-lon grid, longitudes starting at 0 deg
 
 model:
     - CanESM5-1

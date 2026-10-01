@@ -2527,11 +2527,11 @@ def get_emd_grid_label(source_id: str, conv_realm: str, project: str) -> dict:
             'ocean': ['g147', 'g148', 'g149']
         },
         'CanESM6-0-HR050': {
-            'atmos': ['g150'],
+            'atmos': ['g158'],
             'ocean': ['g147', 'g148', 'g149']
         },
         'CanESM6-0-HR025': {
-            'atmos': ['g150'],
+            'atmos': ['g113'],
             'ocean': ['g147', 'g148', 'g149']
         }
     }
