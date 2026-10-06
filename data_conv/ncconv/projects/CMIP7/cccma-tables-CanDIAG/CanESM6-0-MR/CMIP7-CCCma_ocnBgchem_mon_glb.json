@@ -654,7 +654,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma internal comment": "",
-    "CCCma validation status": "no validation",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "expc_tavg-d100m-hxy-sea": {
@@ -720,7 +720,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma internal comment": "",
-    "CCCma validation status": "no validation",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "expcalc_tavg-d100m-hxy-sea": {

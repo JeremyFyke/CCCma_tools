@@ -6,3 +6,6 @@ wrk*/
 netcdfconv*/
 bin/pycmor/.dataset_version
 _build
+projects/CMIP7/implemented_but_not_validated.txt
+projects/CMIP7/validation_info/variable_status_CMIP7_CanESM6.0.csv
+projects/CMIP7/validation_info/variable_status_CMIP7_CanESM5.1.csv

@@ -1445,7 +1445,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "approved",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260824"
   },
   "intuaw_tavg-u-hxy-u": {
@@ -1466,7 +1466,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "approved",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260824"
   },
   "intvadse_tavg-u-hxy-u": {
@@ -1487,7 +1487,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260824"
   },
   "intvaw_tavg-u-hxy-u": {
@@ -1508,7 +1508,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "approved",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260824"
   },
   "jpdftaureicemodis_tavg-u-hxy-u": {
@@ -2180,7 +2180,7 @@
     "CCCma hist var names": "RELL CLDL",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "RELL/CLDL, note that this is weighted so RELL is mean of RELL*CLDL, xtrals to true and cosp_mic2.sh diagnostics",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260824"
   },
   "rld4co2_tavg-alh-hxy-u": {
@@ -2978,7 +2978,7 @@
     "CCCma hist var names": "CTLN CLDL",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "xtrals switch to true and cldmic2.sh diagnostics",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260824"
   },
   "sfcWind_tavg-h10m-hxy-u": {
@@ -3020,7 +3020,7 @@
     "CCCma hist var names": "SWX",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
-    "CCCma validation status": "rejected",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260827"
   },
   "smc_tavg-alh-hxy-u": {
