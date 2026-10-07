@@ -2,16 +2,18 @@
     <SUBMITS sub_name="model_loop"/>
     <LOOP name="model_loop">
         <SUBMITS sub_name="pre_model_run"/>
-        <SUBMITS sub_name="clean_loop_files"/>
+        <SUBMITS sub_name="wait_model_loop"/>
         <TASK name="pre_model_run">
             <SUBMITS sub_name="model_run" type="user"/>
         </TASK>
         <NPASS_TASK name="model_run">
         </NPASS_TASK>
-        <TASK name="clean_loop_files">
+        <TASK name="wait_model_loop">
             <DEPENDS_ON dep_name="/canesm/model/model_loop/model_run"
                         index="model_loop=$((LOOP_INDEX))"
                         local_index="model_loop=$((LOOP_INDEX))"/>
+            <SUBMITS sub_name="clean_loop_files"/>
         </TASK>
+        <TASK name="clean_loop_files"/>
     </LOOP>
 </MODULE>

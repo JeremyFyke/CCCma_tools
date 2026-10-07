@@ -18,7 +18,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma internal comment": "",
-    "CCCma validation status": "no validation",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "hfx_tavg-u-hxy-sea": {
@@ -194,7 +194,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma internal comment": "",
-    "CCCma validation status": "no validation",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "tos_tavg-u-hxy-sea": {
@@ -349,7 +349,7 @@
     "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "",
     "CCCma internal comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   }
 }

@@ -240,7 +240,7 @@
     "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "",
     "CCCma internal comment": "",
-    "CCCma validation status": "no validation",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260813"
   },
   "hfbasin_tavg-u-hyb-sea": {
@@ -770,7 +770,7 @@
     "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "",
     "CCCma internal comment": "",
-    "CCCma validation status": "unexamined",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260813"
   },
   "mlotst_tavg-u-hxy-sea": {
@@ -1431,7 +1431,7 @@
     "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "",
     "CCCma internal comment": "",
-    "CCCma validation status": "no validation",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260813"
   },
   "sfdsi_tavg-u-hxy-sea": {
@@ -2933,7 +2933,7 @@
     "CCCma target horizontal grid": "ocean_native_t",
     "CCCma comment": "",
     "CCCma internal comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260813"
   }
 }
