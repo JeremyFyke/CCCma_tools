@@ -49,3 +49,7 @@ if  [ $with_merge_1y_nemo == 1 ]; then
 else
     echo "Skipping ocean merge sub-yearly files as with_merge_1y_nemo != 1"
 fi
+
+# Coupler rebuilt
+source $CANESM_SRC_ROOT/CanCPL/scripts/cpl_merge_1y.sh
+
