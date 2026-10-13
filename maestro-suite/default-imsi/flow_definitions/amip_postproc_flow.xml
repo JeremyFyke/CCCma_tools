@@ -104,7 +104,9 @@
     <TASK name="netcdf_concat">
         <DEPENDS_ON dep_name="/canesm/model"/>
         <DEPENDS_ON dep_name="/canesm/postproc/wrap_up_loop"/>
+        <SUBMITS sub_name="finalized_runlogs"/>
     </TASK>
+    <TASK name="finalized_runlogs"/>
 
     <FAMILY name="amip_plot">
         <DEPENDS_ON dep_name="/canesm/postproc/wrap_up_loop" />

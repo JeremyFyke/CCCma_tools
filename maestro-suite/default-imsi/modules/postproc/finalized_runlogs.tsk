@@ -1,0 +1,22 @@
+#!/bin/bash
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# Send a last runlog entry to $tracking_final_dir
+# Same operations done in model_loop
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+set -e
+source ${CANESM_SRC_ROOT}/CCCma_tools/tools/CanESM_shell_functions.sh
+
+# run logging 
+log_state_model_run=${log_state_model_run:-1}
+runlog_metadata_template=${CANESM_SRC_ROOT}/imsi-config/templates/runlog_config.json
+if [[ $log_state_model_run -eq 1 && -e "$runlog_metadata_template" ]]; then
+    run_start_date_YYYYMMDD=$(printf "%04d%02d%02d" $run_start_year $run_start_month $run_start_day )
+    job_stop_date_YYYYMMDD=$(printf "%04d%02d%02d"  $run_segment_stop_year  $run_segment_stop_month  $run_segment_stop_day )
+    job_start_date_YYYYMMDD=$(printf "%04d%02d%02d" $run_segment_start_year $run_segment_start_month $run_segment_start_day )
+    log_date="$run_segment_stop_date"
+    log_message="$(basename "${BASH_SOURCE[0]}") : Finalizing log at $run_segment_stop_date"
+    source ${CANESM_SRC_ROOT}/imsi-config/lib/pre_run_logging.sh
+
+    source ${CANESM_SRC_ROOT}/imsi-config/lib/post_run_logging.sh
+fi
+

@@ -1,0 +1,9 @@
+<NODE_RESOURCES>
+    <BATCH
+        machine="${FRONTEND}"
+        memory="2G"
+        queue="${FRONTEND_DEFAULT_Q}"
+        wallclock="10"
+        soumet_args="-shell bash"
+    />
+</NODE_RESOURCES>
