@@ -1636,7 +1636,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added in nemo code by DY; CMIP6 requests area-weighted average; siu_cea = u_ice * fr_iu, where u_ice is ice velocity along i-axis and fr_iu is ice fraction at u grid. 2. Post-processing: siu_cea / fr_iu (if fr_iu > 0.0, both siu_cea and fr_iu are monthly means); (2) ice-free grid cells (currently zeros) to be filled with missing values.",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "siv_tavg-u-hxy-si": {
     "CMIP7 Compound Name": "seaIce.siv.tavg-u-hxy-si.mon.glb",

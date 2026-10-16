@@ -38,7 +38,7 @@
     "CCCma hist var names": "1H04",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260721"
   },
   "hfss_tavg-u-hxy-u": {
@@ -59,7 +59,7 @@
     "CCCma hist var names": "1H05",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260721"
   },
   "hurs_tavg-h2m-hxy-u": {
@@ -122,7 +122,7 @@
     "CCCma hist var names": "1H01, 1H02, 1H03 1H19",
     "CCCma hist var frequency": "ISHF",
     "CCCma comment": "1H01+1H02+1H03, daily_cmip6.sh",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260721"
   },
   "ps_tavg-u-hxy-u": {
@@ -206,7 +206,7 @@
     "CCCma hist var names": "1H08",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260721"
   },
   "rlus_tavg-u-hxy-u": {
@@ -227,7 +227,7 @@
     "CCCma hist var names": "1H08 1H09",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260721"
   },
   "rlut_tclmdc-u-hxy-u": {
@@ -500,7 +500,7 @@
     "CCCma hist var names": "1I04",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260721"
   },
   "va_tpt-h100m-hxy-u": {
@@ -542,7 +542,7 @@
     "CCCma hist var names": "1I05",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "no validation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260721"
   },
   "wsg_tmax-h100m-hxy-u": {

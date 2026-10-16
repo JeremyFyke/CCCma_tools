@@ -1912,7 +1912,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "tauvo_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocean.tauvo.tavg-u-hxy-sea.mon.glb",
@@ -2229,7 +2229,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Added the parameterized portion by DY (set key_traldf_eiv, key_diaeiv and lk_diaar5). 2. Post-processing: (1) sum of u_masstr and ueiv_masstr",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "uo_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.uo.tavg-ol-hxy-sea.mon.glb",
@@ -2250,7 +2250,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "1. Consistency between the document and nemo code checked by DY (un: resolved). ",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "vmo_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocean.vmo.tavg-ol-hxy-sea.mon.glb",

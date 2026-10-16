@@ -143,7 +143,7 @@
     "CCCma hist var names": "CLTI",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260721"
   },
   "cltcalipso_tpt-u-hxy-u": {
@@ -521,7 +521,7 @@
     "CCCma hist var names": "PWAT",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260721"
   },
   "prw_tpt-u-hxy-u": {
@@ -542,7 +542,7 @@
     "CCCma hist var names": "PWTI",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260721"
   },
   "ps_tpt-u-hxy-u": {
@@ -689,7 +689,7 @@
     "CCCma hist var names": "FDLI",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260721"
   },
   "rldscs_tpt-u-hxy-u": {

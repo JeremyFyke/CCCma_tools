@@ -501,7 +501,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": " *0.101325",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "dpo2_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.dpo2.tavg-u-hxy-sea.mon.glb",
@@ -522,7 +522,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "  ",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "epn_tavg-d100m-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.epn.tavg-d100m-hxy-sea.mon.glb",
@@ -543,7 +543,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "*16./106.=0.150943",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "epp_tavg-d100m-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.epp.tavg-d100m-hxy-sea.mon.glb",
@@ -711,7 +711,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "none",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "expcalc_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.expcalc.tavg-ol-hxy-sea.mon.glb",
@@ -900,7 +900,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "*0.012",
     "CCCma validation status": "rejected",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "fgco2_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.fgco2.tavg-u-hxy-sea.mon.glb",
@@ -921,7 +921,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "*0.012",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "fgdms_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.fgdms.tavg-u-hxy-sea.mon.glb",
@@ -1131,7 +1131,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "integrate layers 1-10",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "intppcalc_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.intppcalc.tavg-u-hxy-sea.mon.glb",
@@ -1362,7 +1362,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "limfepico_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.limfepico.tavg-u-hxy-sea.mon.glb",
@@ -1467,7 +1467,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "L1",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "limirrpico_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.limirrpico.tavg-u-hxy-sea.mon.glb",
@@ -1572,7 +1572,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "L1",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "limnpico_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.limnpico.tavg-u-hxy-sea.mon.glb",
@@ -1719,7 +1719,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "calculated offline",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "ocfriver_tavg-u-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.ocfriver.tavg-u-hxy-sea.mon.glb",
@@ -1761,7 +1761,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "calculated offline for subsurface layers",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "phyc_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.phyc.tavg-ol-hxy-sea.mon.glb",
@@ -2139,7 +2139,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "*0.101325",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20260813"
   },
   "talk_tavg-ol-hxy-sea": {
     "CMIP7 Compound Name": "ocnBgchem.talk.tavg-ol-hxy-sea.mon.glb",

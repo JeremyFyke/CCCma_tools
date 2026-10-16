@@ -437,7 +437,7 @@
     "CCCma hist var names": "WGF. IBUF(4) ={1,2,3}",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260723"
   },
   "mrsll_tavg-sl-hxy-lnd": {
@@ -458,7 +458,7 @@
     "CCCma hist var names": "WGL. IBUF(4) ={1,2,3}",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "unexamined",
     "CCCma version": "v20260723"
   },
   "mrso_tavg-u-hxy-lnd": {
