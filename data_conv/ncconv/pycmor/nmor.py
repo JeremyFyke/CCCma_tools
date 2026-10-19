@@ -64,6 +64,12 @@ map_stagger_to_grid_label = {
         'u': 'g148', # eORCA1 u-grid
         'v': 'g149', # eORCA1 v-grid
     },
+    'CanESM6-0-PAM': {
+        't': 'g147', # eORCA1 T-grid
+        'f': 'g147', # eORCA1 T-grid T-grid (half-levels data that horizontally are on the t-grid)
+        'u': 'g148', # eORCA1 u-grid
+        'v': 'g149', # eORCA1 v-grid
+    },
 }
 
 

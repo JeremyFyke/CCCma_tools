@@ -2533,6 +2533,10 @@ def get_emd_grid_label(source_id: str, conv_realm: str, project: str) -> dict:
         'CanESM6-0-HR025': {
             'atmos': ['g113'],
             'ocean': ['g147', 'g148', 'g149']
+        },
+        'CanESM6-0-PAM': {
+            'atmos': ['g150'],
+            'ocean': ['g147', 'g148', 'g149']
         }
     }
     if source_id not in mapping:
