@@ -2100,10 +2100,12 @@ def load_ccc(
                 # td = no. of days since start of model run
                 # delt = model timestep, in seconds
                 # spd = seconds per day
-                td = tv*delt/spd
                 td_ref = mt.date2time(d_ref, d_model_start, calendar, 
                     t_units=td_units)
-                td -= td_ref
+                #first, convert the reference date to time steps
+                tv_ref = td_ref*spd/delt
+                #subtract ref date before converting to days to avoid rounding error
+                td = (tv - tv_ref)*delt/spd
                 
                 assert np.all( np.diff(td) > 0 ), \
                     'Times should be monotonically increasing'
