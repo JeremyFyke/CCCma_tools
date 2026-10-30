@@ -24,7 +24,7 @@ import table_utils as tu
 
 
 # This is the mapping from the DR basin names to NEMO's history file basin indices
-basin_mapping = { 
+basin_mapping = {
         'global_ocean': 1,
         'atlantic_arctic_ocean': 2, # does NEMO include arctic here?
         'indian_pacific_ocean': 5,
@@ -105,7 +105,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     ccccomment = str(rowvar['CCCma comment'])
     # The check below is necessary because some cmor tables give dimensions as a single string, some as a list
     # We should consider converting one to the other
-    if not isinstance(rowvar['dimensions'], list):  
+    if not isinstance(rowvar['dimensions'], list):
         cmor_dims = rowvar['dimensions'].split(' ') # dimensions is given as a string, convert to list
     else:
         cmor_dims = rowvar['dimensions']
@@ -280,7 +280,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         hi_max=nemo_grid['hi_max'].squeeze()
         hi_mean=nemo_grid['hi_mean'].squeeze()
         cell_bounds = np.append(0.,hi_max[:jpl])
-        axes.append(cmor.axis(table_entry='iceband', coord_vals = hi_mean[:jpl], units = "m",
+        axes.append(cmor.axis(table_entry='iceband', coord_vals = hi_mean[:jpl].to_numpy(), units = "m",
                          cell_bounds=cell_bounds))
 
     if 'oplayer4' in cmor_dims:
@@ -307,7 +307,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         if not comp_to_coord_table.all():
             raise Exception(f'Values for oplayer4 axis ({dr.vardata[cccvar]["oplayer4"].values}) do not match requested values of ({layer_vals})')
         #Finally, get the units:
-        layer_units = coord_tab['axis_entry']['oplayer4']['units'] 
+        layer_units = coord_tab['axis_entry']['oplayer4']['units']
         axes.append(cmor.axis(table_entry='oplayer4', coord_vals = layer_vals, units = layer_units,
                                 cell_bounds=layer_bnds))
 
@@ -345,7 +345,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         if not len(line_names) == len(dr.vardata.line_ice):
             raise Exception(f'Requested number of "siline" entries ({len(line_names)} entries) does not match the "line" dimension for {cccvar} ({len(dr.vardata.line)} entries)')
         axes.append(cmor.axis(table_entry='siline', coord_vals = line_names, units = ""))
-        
+
     if ccccomment == "None": ccccomment = None # needed incase a null comment was cast to a string
     if ccchistory == "None": ccchistory = None
 
@@ -357,7 +357,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         # Apply attributes that are specific to a requested DR variable, as identified by its CMIP7 compound name.
         # (The CMIP7 CMOR tables specify attributes that are specific to branded variables, which differs from a
         # requested DR variable by not included frequency or region.)
-        
+
         # Construct CMIP7 compound name of variable
         with open(os.path.join(cmortables_dir, cmortable), 'r') as f:
             d = json.load(f)
@@ -386,7 +386,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         if cmip7_compound_name in overrides:
             var_long_name = overrides[cmip7_compound_name]
             cmor.set_variable_attribute(varid, 'long_name', 'c', var_long_name)
-    
+
     # Capped at 2 for CMORization (cannot exceed 2 per CMIP guidelines)
     if deflate > 0: cmor.set_deflate(varid, True, True, min([deflate,2]))
 
