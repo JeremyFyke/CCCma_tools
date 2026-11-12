@@ -400,7 +400,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         time_bounds = check_time_bounds(cmortable, dr.shifted_time, dr.shifted_time_bnds,
                                         user_tab['#time_axis_origin'], user_tab['calendar'])
         for i in range(dr.ntime):
-            vardat = dr.vardata[cccvar][i,...].values
+            vardat = dr.apply_mask_to_chunk(vardata[cccvar][i,...])
             blist=[time_bounds[i,0], time_bounds[i,1]]
             cmor.write(varid, vardat, ntimes_passed=1, time_vals=dr.shifted_time[i], time_bnds=blist)
     else:

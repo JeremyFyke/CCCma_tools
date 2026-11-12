@@ -148,8 +148,8 @@ class nmor_var( object ):
             if file_id in self.filename:
                 stagger['filename'] = 't'
                 break
-        for file_id in tbgc_grid_names: 
-            if file_id in self.filename: 
+        for file_id in tbgc_grid_names:
+            if file_id in self.filename:
                 stagger['filename'] = 't'
                 if self.cccvar not in ['cfc11','cfc12','sf6']:
                     self.is_bgc = True
@@ -252,7 +252,7 @@ class nmor_var( object ):
             if   self.hor_stagger == 't' and not self.is_bgc:
                 mask = nemo_grid['tmask'][0,:nz,...]
             elif self.hor_stagger == 't' and self.is_bgc: # Adding bgc tmask to mask out Caspian Sea
-                mask = nemo_grid['tmask_bgc_closea'][0,:nz,...] 
+                mask = nemo_grid['tmask_bgc_closea'][0,:nz,...]
             elif self.hor_stagger == 'u':
                 mask = nemo_grid['umask'][0,:nz,...]
             elif self.hor_stagger == 'v':
@@ -261,11 +261,17 @@ class nmor_var( object ):
                 mask = nemo_grid['fmask'][0,:nz,...]
 
         if not self.has_t:
-            # Static field — small enough to mask eagerly, same as before
+            # Static fields are small enough to mask eagerly, same as before
             mask = mask.squeeze()
             self.vardata[self.cccvar] = self.vardata[self.cccvar].where( mask.values, misval )
         else:
-            # Time-varying — defer to per-chunk masking in the write loop
+            # Time-varying fields assign mask here, but defer to per-chunk masking in the write loop
+            # in nmor.py
+            # TODO: keeping `mask_values` mutable like this isn't ideal.
+            # However, this seems to be the inteded design behind this nmor_var type
+            # class. Noting here that putting all of this into a class is needlessly complex,
+            # and should rather be handled by individual functions that are called/orchestrated
+            # by a main function.
             self.mask_values = mask.squeeze().values
 
     def apply_mask_to_chunk(self, chunk):
@@ -277,6 +283,7 @@ class nmor_var( object ):
         if self.mask_values is None:
             return chunk
         return np.where(self.mask_values, chunk, np.asarray(self.misval, dtype=chunk.dtype))
+
     # See the docs directory for how these vertices are calculated
     def calc_vertices(self, grid):
         """Returns the longitude and latitude of the corners of each grid cell on the T-, U-, V- or F-grids
@@ -294,33 +301,33 @@ class nmor_var( object ):
         Inputs:
             grid (xarray data) : contains all the model metrics, usually a 'mesh_mask' file 
         """
-    
+
         # Set the correct name for the lat/lon variable to use
         lat_varname = 'gphi'
         lon_varname = 'glam'
-    
+
         # coordinate of the grid points
         center_lon = np.array(grid[lon_varname+self.hor_stagger]).squeeze()
         center_lat = np.array(grid[lat_varname+self.hor_stagger]).squeeze()
-    
+
         nlat, nlon = center_lat.shape
         nvert = 4
-    
+
         # Determine the north fold type based on remarkable points of the F- and T-grids (inner domain)
         ipivot  = int(nlon / 2)
         latT = np.array(grid[lat_varname+'t']).squeeze()
         lonT = np.array(grid[lon_varname+'t']).squeeze()
         latF = np.array(grid[lat_varname+'f']).squeeze()
         lonF = np.array(grid[lon_varname+'f']).squeeze()
-    
+
         if np.all((lonF[-1, :ipivot-1] == np.flip(lonF[-1, ipivot:-1])) & (latF[-1, :ipivot-1] == np.flip(latF[-1, ipivot:-1]))):
             north_fold_type = 'F-fold'
         elif np.all((lonT[-1, 1:ipivot] == np.flip(lonT[-1, ipivot+1:])) & (latT[-1, 1:ipivot] == np.flip(latT[-1, ipivot+1:]))):
             north_fold_type = 'T-fold'
         else:
             raise ValueError('North Pole folding type not recognized (any halo points?)')
-    
-        # Associate the lon and lat varname with the corner of the grid cells 
+
+        # Associate the lon and lat varname with the corner of the grid cells
         if self.hor_stagger == 't':
             lat_varname += 'f'
             lon_varname += 'f'
@@ -335,74 +342,74 @@ class nmor_var( object ):
             lon_varname += 't'
         else:
             raise ValueError(f'Undefined horizontal stagger type; should be "t", "f", "u" or "v" but not "{self.hor_stagger}"')
-    
-        # coordinate of the vertices 
+
+        # coordinate of the vertices
         corner_lat = np.array(grid[lat_varname]).squeeze()
         corner_lon = np.array(grid[lon_varname]).squeeze()
-    
+
         # Extend the vertex grid to capture all four corners of the grid cells.
         lon_extended = np.full((nlat + 1, nlon + 1), np.nan)
         lat_extended = np.full((nlat + 1, nlon + 1), np.nan)
-    
+
         if self.hor_stagger == 't':
             # T-points have their vertices on the F-grid
             lon_extended[1:, 1:] = corner_lon
             lat_extended[1:, 1:] = corner_lat
-        
+
             # Extend south border
             lon_extended[0, :-1] = corner_lon[0, :] - 2 * (corner_lon[0, :] - center_lon[0, :])
             lat_extended[0, :-1] = corner_lat[0, :] - 2 * (corner_lat[0, :] - center_lat[0, :])
-            lat_extended[0, lat_extended[0, :] < -90] = -90  
-    
+            lat_extended[0, lat_extended[0, :] < -90] = -90
+
             # east-west periodicity
             lon_extended[1:, 0] = lon_extended[1:, -1]
             lat_extended[1:, 0] = lat_extended[1:, -1]
-    
+
             lon_extended[0, -1] = lon_extended[0, 0]
             lat_extended[0, -1] = lat_extended[0, 0]
-    
+
         elif self.hor_stagger == 'u':
             # U-points have their vertices on the V-grid
             lon_extended[1:, :-1] = corner_lon
             lat_extended[1:, :-1] = corner_lat
-    
+
             # Extend south border
             lon_extended[0, 1:] = corner_lon[0, :] - 2 * (corner_lon[0, :] - center_lon[0, :])
             lat_extended[0, 1:] = corner_lat[0, :] - 2 * (corner_lat[0, :] - center_lat[0, :])
-            lat_extended[0, lat_extended[0, :] < -90] = -90  
-    
+            lat_extended[0, lat_extended[0, :] < -90] = -90
+
             # east-west periodicity
             lon_extended[1:, -1] = lon_extended[1:, 0]
             lat_extended[1:, -1] = lat_extended[1:, 0]
-    
+
             lon_extended[0, 0] = lon_extended[0, -1]
             lat_extended[0, 0] = lat_extended[0, -1]
-    
+
         elif self.hor_stagger == 'v':
             # V-points have their vertices on the U-grid
             lon_extended[:-1, 1:] = corner_lon
             lat_extended[:-1, 1:] = corner_lat
-    
+
             if north_fold_type == 'F-fold':
                 # extend top row westward to handle north fold
                 corner_lon_halo_left = np.hstack([corner_lon[-1, -1], corner_lon[-1, :]])
                 corner_lat_halo_left = np.hstack([corner_lat[-1, -1], corner_lat[-1, :]])
-    
+
                 lon_extended[-1, :] = corner_lon_halo_left[::-1]
                 lat_extended[-1, :] = corner_lat_halo_left[::-1]
             elif north_fold_type == 'T-fold':
                 lon_extended[-1, :] = np.hstack([corner_lon[-2, 0], corner_lon[-2, ::-1]])
                 lat_extended[-1, :] = np.hstack([corner_lat[-2, 0], corner_lat[-2, ::-1]])
-    
+
             # east-west periodicity
             lon_extended[:-1, 0] = lon_extended[:-1, -1]
             lat_extended[:-1, 0] = lat_extended[:-1, -1]
-    
+
         elif self.hor_stagger == 'f':
             # F-points have their vertices on the T-grid
             lon_extended[:-1, :-1] = corner_lon
             lat_extended[:-1, :-1] = corner_lat
-        
+
             if north_fold_type == 'F-fold':
                 lon_extended[-1, :] = np.hstack([corner_lon[-1, ::-1], corner_lon[-1, 0]])
                 lat_extended[-1, :] = np.hstack([corner_lat[-1, ::-1], corner_lat[-1, 0]])
@@ -410,34 +417,34 @@ class nmor_var( object ):
                 # extend top row eastward to handle north fold
                 corner_lon_halo_right = np.hstack([corner_lon[-2, :], corner_lon[-2, 0]])
                 corner_lat_halo_right = np.hstack([corner_lat[-2, :], corner_lat[-2, 0]])
-    
+
                 lon_extended[-1, :] = corner_lon_halo_right[::-1]
                 lat_extended[-1, :] = corner_lat_halo_right[::-1]
-        
+
             # east-west periodicity
             lon_extended[:-1, -1] = lon_extended[:-1, 0]
             lat_extended[:-1, -1] = lat_extended[:-1, 0]
-    
-        # Reshape extended 2D coordinate arrays into (nlat,nlon,4) 
+
+        # Reshape extended 2D coordinate arrays into (nlat,nlon,4)
         vertices_lat = np.full((nlat, nlon, nvert), np.nan)
         vertices_lon = np.full((nlat, nlon, nvert), np.nan)
-    
+
         vertices_lon[:,:,0] = lon_extended[:-1, :-1]
         vertices_lat[:,:,0] = lat_extended[:-1, :-1]
-        
+
         vertices_lon[:,:,1] = lon_extended[:-1, 1:]
         vertices_lat[:,:,1] = lat_extended[:-1, 1:]
-        
+
         vertices_lon[:,:,2] = lon_extended[1:, 1:]
         vertices_lat[:,:,2] = lat_extended[1:, 1:]
-        
+
         vertices_lon[:,:,3] = lon_extended[1:, :-1]
         vertices_lat[:,:,3] = lat_extended[1:, :-1]
-        
+
         # Ensure that the arrays are full (no NaNs)
         if np.any(np.isnan(vertices_lat)) or np.any(np.isnan(vertices_lon)):
             raise ValueError('Vertices contain NaNs; this should not happen')
-    
+
         return vertices_lat, vertices_lon
 
 
