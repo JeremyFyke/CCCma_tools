@@ -280,6 +280,7 @@ class nmor_var( object ):
         (ntimes_in_chunk, [z,] y, x). No-op if apply_mask() didn't set a
         time-varying mask (timeseries/basin/sftof/static fields).
         """
+        chunk = np.asarray(chunk)
         if self.mask_values is None:
             return chunk
         return np.where(self.mask_values, chunk, np.asarray(self.misval, dtype=chunk.dtype))
