@@ -52,7 +52,7 @@ class nmor_var( object ):
         """
         self.filename = filename
         self.cccvar   = cccvar
-        self.vardata  = vardata.copy()
+        self.vardata  = vardata
         self.set_variable_coords(cmor_dims)
 
     def __repr__(self):
@@ -220,26 +220,26 @@ class nmor_var( object ):
 
     def apply_mask(self, nemo_grid, misval):
         """
-        Figure out which mask to use and set masked data to misval
-        Inputs:
-            nemo_grid          (xarray data) : Contains nemo grid from mesh_mask file
-            misval             (real)        : Missing value to use for masked fields
+        Figure out which mask to use. For time-varying fields, store the mask
+        and missing value for later per-chunk application (apply_mask_to_chunk)
+        instead of eagerly masking the whole time series via .where(), which
+        forces two full-series-sized arrays into memory at once.
         """
-        # First check to see if we should return immediately, then proceed to other types
-        if  self.field_type in ['timeseries', 'basin'] or self.cccvar == "basin":
+        self.misval = misval
+        self.mask_values = None  # only set below for time-varying 2d/3d fields
+
+        if self.field_type in ['timeseries', 'basin'] or self.cccvar == "basin":
             return self
-        elif self.cccvar == "sftof": # put zeros in the "mask" for sftof
+        elif self.cccvar == "sftof":  # static field, small — fine to mask eagerly
             mask = nemo_grid['tmask'][0,0,...]
             self.vardata[self.cccvar] = self.vardata[self.cccvar].where( mask.values, 0. )
             return self
         elif self.field_type in ['x-section', 'y-section']:
-            # We don't have a good way to deal with this other than assuming that 0. is a missing value
             return np.where( self == 0., misval, self )
-        # This inherently assumes that 2d fields should have the same mask as the surface
         elif self.field_type == '2d':
             if   self.hor_stagger == 't' and not self.is_bgc:
                 mask = nemo_grid['tmask'][0,0,...]
-            elif self.hor_stagger == 't' and self.is_bgc: # Adding bgc tmask to mask out Caspian Sea
+            elif self.hor_stagger == 't' and self.is_bgc:
                 mask = nemo_grid['tmask_bgc_closea'][0,0,...]
             elif self.hor_stagger == 'u':
                 mask = nemo_grid['umask'][0,0,...]
@@ -261,9 +261,22 @@ class nmor_var( object ):
                 mask = nemo_grid['fmask'][0,:nz,...]
 
         if not self.has_t:
+            # Static field — small enough to mask eagerly, same as before
             mask = mask.squeeze()
-        self.vardata[self.cccvar] = self.vardata[self.cccvar].where( mask.values, misval )
+            self.vardata[self.cccvar] = self.vardata[self.cccvar].where( mask.values, misval )
+        else:
+            # Time-varying — defer to per-chunk masking in the write loop
+            self.mask_values = mask.squeeze().values
 
+    def apply_mask_to_chunk(self, chunk):
+        """
+        Apply the mask from apply_mask() to a single in-memory chunk with shape
+        (ntimes_in_chunk, [z,] y, x). No-op if apply_mask() didn't set a
+        time-varying mask (timeseries/basin/sftof/static fields).
+        """
+        if self.mask_values is None:
+            return chunk
+        return np.where(self.mask_values, chunk, np.asarray(self.misval, dtype=chunk.dtype))
     # See the docs directory for how these vertices are calculated
     def calc_vertices(self, grid):
         """Returns the longitude and latitude of the corners of each grid cell on the T-, U-, V- or F-grids

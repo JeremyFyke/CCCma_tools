@@ -24,7 +24,7 @@ import table_utils as tu
 
 
 # This is the mapping from the DR basin names to NEMO's history file basin indices
-basin_mapping = { 
+basin_mapping = {
         'global_ocean': 1,
         'atlantic_arctic_ocean': 2, # does NEMO include arctic here?
         'indian_pacific_ocean': 5,
@@ -105,7 +105,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     ccccomment = str(rowvar['CCCma comment'])
     # The check below is necessary because some cmor tables give dimensions as a single string, some as a list
     # We should consider converting one to the other
-    if not isinstance(rowvar['dimensions'], list):  
+    if not isinstance(rowvar['dimensions'], list):
         cmor_dims = rowvar['dimensions'].split(' ') # dimensions is given as a string, convert to list
     else:
         cmor_dims = rowvar['dimensions']
@@ -117,15 +117,12 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
     # Load the variable into the 'nmor_var' class which contains the xarray dataset and additional
     # grid information
     dr = nmor_var(vardata, cccts, cccvar, cmor_dims)
-
-    dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var, 
+    dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var,
                                      xidx = [], yidx = [], zidx = [-1])
-    # dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var, 
+    # dr.vardata = strip_extra_row_cols(dr.vardata, dr.has_x, dr.has_y, dr.has_z, zvar = dr.depth_var,
     #                                   xidx = [0,-1], yidx = [-1], zidx = [-1])
-        
     # apply the ocean mask (basins and sftof will be skipped)
     dr.apply_mask(nemo_grid, misval)
-
     #we need some special considerations for vars with grid undetermined, but set in cccma-tables
     #this can also be used to override the automatically determined grid, if necessary
     if rowvar['CCCma target horizontal grid']:
@@ -232,20 +229,20 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         cmor.set_table(tables['cmortable'])
     elif dr.has_x: #1D
         # Take the lon grid from the nemo_grid file instead of the timeseries file
-        first_lon_bnds=2*nemo_grid['glamt'].copy().squeeze()-nemo_grid['glamf'].copy().squeeze()
+        first_lon_bnds=2*nemo_grid['glamt'].squeeze()-nemo_grid['glamf'].squeeze()
         first_lon_bnds=np.mean(first_lon_bnds[0,:]) # neee a squeeze before using 0th indices (if time dimension used)
         y_axis = nemo_grid['glamf'].get_axis_num('y')
-        lon_bnds = np.append(first_lon_bnds,np.mean(nemo_grid['glamf'].copy(),axis=y_axis))
+        lon_bnds = np.append(first_lon_bnds,np.mean(nemo_grid['glamf'],axis=y_axis))
         y_axis = nemo_grid['glamt'].get_axis_num('y')
         lon_id = cmor.axis(table_entry='longitude',units='degrees_east', coord_vals=np.mean(nemo_grid['glamt'].values,axis=y_axis).squeeze(),
                            cell_bounds = lon_bnds)
     elif dr.has_y: #1D
         # Take the lat grid from the nemo_grid file instead of the timeseries file
         #lat_bnds = dr.calc_lat_bnds()
-        first_lat_bnds=2*nemo_grid['gphit'].copy().squeeze()-nemo_grid['gphif'].copy().squeeze()
+        first_lat_bnds=2*nemo_grid['gphit'].squeeze()-nemo_grid['gphif'].squeeze()
         first_lat_bnds=np.mean(first_lat_bnds[0,:]) # neee a squeeze before using 0th indices (if time dimension used)
         x_axis = nemo_grid['gphif'].get_axis_num('x')
-        lat_bnds = np.append(first_lat_bnds,np.mean(nemo_grid['gphif'].copy(),axis=x_axis).squeeze())
+        lat_bnds = np.append(first_lat_bnds,np.mean(nemo_grid['gphif'],axis=x_axis).squeeze())
         x_axis = nemo_grid['gphit'].get_axis_num('x')
         lat_cens = np.mean(nemo_grid['gphit'].values,axis=x_axis).squeeze()
         latgr_id = cmor.axis(table_entry='gridlatitude',units='degrees_north', coord_vals=np.mean(nemo_grid['gphit'].values,axis=x_axis).squeeze(),
@@ -270,24 +267,24 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
 
         # For a t-grid, the cell bounds are top and bottom interface (w-points)
         if   dr.ver_stagger == 'w':
-            cell_bounds = np.append(0.,nemo_grid['gdept'+depth_suffix][0,:-1].copy())
+            cell_bounds = np.append(0.,nemo_grid['gdept'+depth_suffix][0,:-1])
         elif dr.ver_stagger == 't':
-            cell_bounds = np.append(0.,nemo_grid['gdepw'+depth_suffix][0,1:].copy())
+            cell_bounds = np.append(0.,nemo_grid['gdepw'+depth_suffix][0,1:])
         idep = cmor.axis(table_entry='depth_coord',
                          units='m', coord_vals=depth_coords,
                          cell_bounds=cell_bounds)
     if 'iceband' in cmor_dims:
-        # ice variables with iceband are treated as "2d" fields, but with a 3rd dimension that is not "depth". 
+        # ice variables with iceband are treated as "2d" fields, but with a 3rd dimension that is not "depth".
         # The iceband dimension is added here after "time" and before "grid_id".
         jpl = int(nemo_grid.attrs['jpl'])
-        hi_max=nemo_grid['hi_max'].values.squeeze()
-        hi_mean=nemo_grid['hi_mean'].values.squeeze()
-        cell_bounds = np.append(0.,hi_max[:jpl].copy())
-        axes.append(cmor.axis(table_entry='iceband', coord_vals = hi_mean[:jpl], units = "m",
+        hi_max=nemo_grid['hi_max'].squeeze()
+        hi_mean=nemo_grid['hi_mean'].squeeze()
+        cell_bounds = np.append(0.,hi_max[:jpl])
+        axes.append(cmor.axis(table_entry='iceband', coord_vals = hi_mean[:jpl].to_numpy(), units = "m",
                          cell_bounds=cell_bounds))
 
     if 'oplayer4' in cmor_dims:
-        #Hardcoding oplayer4 for now for simplicity. 
+        #Hardcoding oplayer4 for now for simplicity.
         #Consider if other types of ocean axes can be treated the same way and generalize if so
         #First, get the layer values and bounds from the coordinates table:
         layer_vals = [ float(val) for val in coord_tab['axis_entry']['oplayer4']['requested'] ]
@@ -310,7 +307,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         if not comp_to_coord_table.all():
             raise Exception(f'Values for oplayer4 axis ({dr.vardata[cccvar]["oplayer4"].values}) do not match requested values of ({layer_vals})')
         #Finally, get the units:
-        layer_units = coord_tab['axis_entry']['oplayer4']['units'] 
+        layer_units = coord_tab['axis_entry']['oplayer4']['units']
         axes.append(cmor.axis(table_entry='oplayer4', coord_vals = layer_vals, units = layer_units,
                                 cell_bounds=layer_bnds))
 
@@ -348,7 +345,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         if not len(line_names) == len(dr.vardata.line_ice):
             raise Exception(f'Requested number of "siline" entries ({len(line_names)} entries) does not match the "line" dimension for {cccvar} ({len(dr.vardata.line)} entries)')
         axes.append(cmor.axis(table_entry='siline', coord_vals = line_names, units = ""))
-        
+
     if ccccomment == "None": ccccomment = None # needed incase a null comment was cast to a string
     if ccchistory == "None": ccchistory = None
 
@@ -360,7 +357,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         # Apply attributes that are specific to a requested DR variable, as identified by its CMIP7 compound name.
         # (The CMIP7 CMOR tables specify attributes that are specific to branded variables, which differs from a
         # requested DR variable by not included frequency or region.)
-        
+
         # Construct CMIP7 compound name of variable
         with open(os.path.join(cmortables_dir, cmortable), 'r') as f:
             d = json.load(f)
@@ -389,7 +386,7 @@ def nemo_to_cmor(cmortable, cmorvar, vardata, cccts, cccvar, nemo_grid, rowvar,
         if cmip7_compound_name in overrides:
             var_long_name = overrides[cmip7_compound_name]
             cmor.set_variable_attribute(varid, 'long_name', 'c', var_long_name)
-    
+
     # Capped at 2 for CMORization (cannot exceed 2 per CMIP guidelines)
     if deflate > 0: cmor.set_deflate(varid, True, True, min([deflate,2]))
 
@@ -447,7 +444,7 @@ def strip_extra_row_cols( data, has_x, has_y, has_z, xvar = 'x', yvar = 'y', zva
         retain_idx[zvar] = [ z for z in range(0,len(data[zvar])) if z not in zidx ]
 
 
-    return data.isel(**retain_idx).copy()
+    return data.isel(**retain_idx)
 
 def patch_nemo_grid(grid, domain):
     """
