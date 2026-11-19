@@ -1446,7 +1446,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261119"
   },
   "intuaw_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.intuaw.tavg-u-hxy-u.mon.glb",
@@ -1488,7 +1488,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261119"
   },
   "intvaw_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.intvaw.tavg-u-hxy-u.mon.glb",
