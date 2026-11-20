@@ -1,16 +1,41 @@
 # Basics
-source $CCCMA_REF/config/computational_environment_ref-env
+export PATH=${PATH}:${CCCMA_REF}/src/CCCma_tools/tools # git s scripts
 
-URL_RELEASE_BASE="https://gitlab.science.gc.ca/CCCma/imsi/-/releases"
+# setup proxies to make it so we can access external sites
+export http_proxy=http://webproxy.science.gc.ca:8888/
+export HTTP_PROXY=${http_proxy}
+export https_proxy=${http_proxy}
+export HTTPS_PROXY=${http_proxy}
+
+source $CCCMA_REF/config/computational_environment_u3-login
 
 load_cccma_env ()
 {
-    source $CCCMA_REF/config/computational_environment
-    export PATH=$CCCMA_REF/src/CCCma_tools/scripts/subproc:$CCCMA_REF/src/CCCma_tools/scripts/comm:$PATH
-    DATAPATH_DB="/home/scrd106/forcing_site7/databases/datapath.db" ; export DATAPATH_DB
-    HOSTID=$(/bin/hostname| cut -d'.' -f1 ) ; export HOSTID
+    export PATH="${CCCMA_REF}/src/CCCma_tools/scripts/subproc/clnstrng:${CCCMA_REF}/src/CCCma_tools/scripts/comm:${CCCMA_REF}/src/CCCma_tools/scripts/subproc:${PATH}" # CCCma_tools
+    export PATH="${CCCMA_REF}/src/CanDIAG/build/bin:${CCCMA_REF}/src/CanDIAG/diag4:${PATH}"                                                  # CanDIAG
+    export PATH="${CCCMA_REF}/src/CanAM/gem/RPN_GEM/scripts/rpy:${CCCMA_REF}/src/CanAM/gem/RPN_GEM/scripts/support:${PATH}"                  # RPN_GEM
+    case $HOSTNAME in
+        ppp7*|sc7*|hpcr7*)
+            source $CCCMA_REF/config/computational_environment_ppp7
+            export DATAPATH_DB="/home/scrd106/forcing_site7/databases/datapath.db"
+            ;;
+        ppp8*|sc8*|hpcr8*)
+            source $CCCMA_REF/config/computational_environment_ppp8
+            export DATAPATH_DB="/home/scrd106/forcing_site8/databases/datapath.db"
+            ;;
+        *)
+            echo "ERROR: Unknown machine for $HOSTNAME, on U3"  >&2
+            return 1
+            ;;
+    esac
+
 }
 
+
+# -----------------------------------
+## loading imsi environment functions
+URL_RELEASE_BASE="https://gitlab.science.gc.ca/CCCma/imsi/-/releases"
+IMSI_VENV_PATH=/home/scrd102/cccma_libs/imsi/
 
 format_imsi_venv_paths() {
         while IFS= read -r path; do
