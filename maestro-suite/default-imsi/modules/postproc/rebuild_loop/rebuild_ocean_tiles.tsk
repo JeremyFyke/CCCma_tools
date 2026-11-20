@@ -32,3 +32,7 @@ if (( with_rbld_nemo == 1 )); then
 else
     echo "Skipping ocean rebuilding as with_rbld_nemo != 1"
 fi
+
+# Coupler rebuilt
+source $CANESM_SRC_ROOT/CanCPL/scripts/cpl_merge_1y.sh
+
