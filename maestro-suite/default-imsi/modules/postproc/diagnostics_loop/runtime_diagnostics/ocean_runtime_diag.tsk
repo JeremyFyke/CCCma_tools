@@ -17,3 +17,6 @@ if (( with_rtd_nemo == 1 )); then
 else
     echo "Skipping ocean rtds as with_rtd_nemo != 1"
 fi
+
+source ${CANESM_SRC_ROOT}/CanCPL/rtd/canesm_cpl_runtime_diag.sh
+
