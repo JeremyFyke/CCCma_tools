@@ -2348,7 +2348,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "nMineralNO3_tavg-u-hxy-lnd": {
@@ -2369,7 +2369,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "nMineral_tavg-u-hxy-lnd": {
@@ -2390,7 +2390,7 @@
     "CCCma hist var names": "",
     "CCCma hist var frequency": "",
     "CCCma comment": "",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "nOther_tavg-u-hxy-lnd": {
@@ -3797,7 +3797,7 @@
     "CCCma hist var names": "CW1D",
     "CCCma hist var frequency": "daily",
     "CCCma comment": "(CW1D)*12.011E-09 = Kg CH4/m2.s same as wetlandCH",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "wetlandCH4cons_tavg-u-hxy-lnd": {
@@ -3839,7 +3839,7 @@
     "CCCma hist var names": "CW1D",
     "CCCma hist var frequency": "daily",
     "CCCma comment": "(CW1D)*12.011E-09 = Kg CH4/m2.s same as wetlandCH4",
-    "CCCma validation status": "under investigation",
+    "CCCma validation status": "approved",
     "CCCma version": "v20260629"
   },
   "wetlandFrac_tavg-u-hxy-u": {
