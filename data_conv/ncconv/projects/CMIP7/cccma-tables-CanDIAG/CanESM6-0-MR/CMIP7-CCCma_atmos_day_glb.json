@@ -396,7 +396,7 @@
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "cpp   use_cosp, COSP namelist",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20261123"
   },
   "cltisccp_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.cltisccp.tavg-u-hxy-u.day.glb",
