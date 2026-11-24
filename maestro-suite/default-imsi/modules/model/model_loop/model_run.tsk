@@ -26,9 +26,6 @@ if [ "${model_config}" = "ESM" ] || [ "${model_config}" = "AMIP" ]; then
    else
       _status="ABORT"
    fi
-elif [[ "${model_config}" == "OMIP"* ]] ; then
-#internal restart not supported for OMIP mode (yet)
-   _status="ED"
 fi
 action="end"
 
