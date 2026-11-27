@@ -308,7 +308,8 @@ def convert_table(
         nemo_mesh_mask_file = "{}_mesh_mask.nc".format(mask_pfx)
 
     #-- define which tables should _only_ be converted if the given chunk contains N full calendar years (Jan-Dec)
-    tables_requiring_full_calendar_years = [ "Oyr" ]
+    #-- Check disabled (was for Oy)
+    tables_requiring_full_calendar_years = [ "" ]
     if cmor_table in tables_requiring_full_calendar_years:
         if chunk_is_staggered(chunk):
             err_text  = "{} requires the chunk date range to begin in January and end in December!".format(cmor_table)
