@@ -186,7 +186,7 @@
     "CCCma hist var frequency": "ISGG",
     "CCCma comment": "SCLD*100",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "clc_tavg-al-hxy-u": {
     "CMIP7 Compound Name": "atmos.clc.tavg-al-hxy-u.mon.glb",
@@ -417,7 +417,7 @@
     "CCCma hist var frequency": "ISGG",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "clic_tavg-al-hxy-u": {
     "CMIP7 Compound Name": "atmos.clic.tavg-al-hxy-u.mon.glb",
@@ -480,7 +480,7 @@
     "CCCma hist var frequency": "ISGG",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "clisccp_tavg-p7c-hxy-air": {
     "CMIP7 Compound Name": "atmos.clisccp.tavg-p7c-hxy-air.mon.glb",
@@ -690,7 +690,7 @@
     "CCCma hist var frequency": "ISGG",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "clt_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.clt.tavg-u-hxy-u.mon.glb",
@@ -816,7 +816,7 @@
     "CCCma hist var frequency": "ISGG",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "clwc_tavg-al-hxy-u": {
     "CMIP7 Compound Name": "atmos.clwc.tavg-al-hxy-u.mon.glb",
@@ -879,7 +879,7 @@
     "CCCma hist var frequency": "ISGG",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "clwvi_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.clwvi.tavg-u-hxy-u.mon.glb",
@@ -963,7 +963,7 @@
     "CCCma hist var frequency": "spectral at ISTR",
     "CCCma comment": "CO2*28.970/44.011*1E6, may need revision in xstats5.dk, mass concentration, MMR*RHO, needed conversion to right units, ML, Charles,Knut",
     "CCCma validation status": "unexamined",
-    "CCCma version": "v20260721"
+    "CCCma version": "v20261118"
   },
   "co2_tavg-h2m-hxy-u": {
     "CMIP7 Compound Name": "atmos.co2.tavg-h2m-hxy-u.mon.glb",
@@ -1110,7 +1110,7 @@
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "epfy_tavg-p39-hy-air": {
     "CMIP7 Compound Name": "atmos.epfy.tavg-p39-hy-air.mon.glb",
@@ -1194,7 +1194,7 @@
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "fco2antt_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.fco2antt.tavg-u-hxy-u.mon.glb",
@@ -1320,7 +1320,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "need rhs_cmip6.dk, gssave=on",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "hur_tavg-p19-hxy-air": {
     "CMIP7 Compound Name": "atmos.hur.tavg-p19-hxy-air.mon.glb",
@@ -1383,7 +1383,7 @@
     "CCCma hist var frequency": "ISSP",
     "CCCma comment": "need rhs_cmip6.dk, gssave=on",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "hus_tavg-p19-hxy-u": {
     "CMIP7 Compound Name": "atmos.hus.tavg-p19-hxy-u.mon.glb",
@@ -2118,7 +2118,7 @@
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "cpp -> xtrals, cldmic2.dk for diagnostics",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "reffclwc_tavg-al-hxy-ccl": {
     "CMIP7 Compound Name": "atmos.reffclwc.tavg-al-hxy-ccl.mon.glb",
@@ -2160,7 +2160,7 @@
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "cpp -> xtrals, cldmic2.dk for diagnostics",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "reffsclwtop_tavg-u-hxy-scl": {
     "CMIP7 Compound Name": "atmos.reffsclwtop.tavg-u-hxy-scl.mon.glb",
@@ -3063,7 +3063,7 @@
     "CCCma hist var frequency": "Spectral at ISSP",
     "CCCma comment": "radprof_radforce_cmip6.dk",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "ta_tavg-p19-hxy-air": {
     "CMIP7 Compound Name": "atmos.ta.tavg-p19-hxy-air.mon.glb",
@@ -3735,7 +3735,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "tntrl_tavg-al-hxy-u": {
     "CMIP7 Compound Name": "atmos.tntrl.tavg-al-hxy-u.mon.glb",
@@ -3756,7 +3756,7 @@
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "tntrl_tavg-p39-hy-air": {
     "CMIP7 Compound Name": "atmos.tntrl.tavg-p39-hy-air.mon.glb",
@@ -3798,7 +3798,7 @@
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
     "CCCma validation status": "under investigation",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "tntrlcs_tavg-p39-hy-air": {
     "CMIP7 Compound Name": "atmos.tntrlcs.tavg-p39-hy-air.mon.glb",
@@ -3840,7 +3840,7 @@
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "tntrs_tavg-p39-hy-air": {
     "CMIP7 Compound Name": "atmos.tntrs.tavg-p39-hy-air.mon.glb",
@@ -3882,7 +3882,7 @@
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "tntrscs_tavg-p39-hy-air": {
     "CMIP7 Compound Name": "atmos.tntrscs.tavg-p39-hy-air.mon.glb",
@@ -4008,7 +4008,7 @@
     "CCCma hist var frequency": "Spectral at ISSP",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "ua_tavg-p19-hxy-air": {
     "CMIP7 Compound Name": "atmos.ua.tavg-p19-hxy-air.mon.glb",
@@ -4197,7 +4197,7 @@
     "CCCma hist var frequency": "Spectral at ISSP",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "va_tavg-p19-hxy-air": {
     "CMIP7 Compound Name": "atmos.va.tavg-p19-hxy-air.mon.glb",
@@ -4428,7 +4428,7 @@
     "CCCma hist var frequency": "ISSP",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "zg_tavg-p19-hxy-air": {
     "CMIP7 Compound Name": "atmos.zg.tavg-p19-hxy-air.mon.glb",

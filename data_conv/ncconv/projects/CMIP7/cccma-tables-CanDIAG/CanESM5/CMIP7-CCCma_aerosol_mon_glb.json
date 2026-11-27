@@ -354,7 +354,7 @@
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "cfc114_tavg-al-hxy-u": {
     "CMIP7 Compound Name": "aerosol.cfc114.tavg-al-hxy-u.mon.glb",
@@ -1719,7 +1719,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "mmrdust_tavg-al-hxy-u": {
     "CMIP7 Compound Name": "aerosol.mmrdust.tavg-al-hxy-u.mon.glb",
@@ -1740,7 +1740,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "mmrnh4_tavg-al-hxy-u": {
     "CMIP7 Compound Name": "aerosol.mmrnh4.tavg-al-hxy-u.mon.glb",
@@ -1803,7 +1803,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "1.4*(OCO_ML+OCY_ML)",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "mmrpm1_tavg-al-hxy-u": {
     "CMIP7 Compound Name": "aerosol.mmrpm1.tavg-al-hxy-u.mon.glb",
@@ -1866,7 +1866,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "mmrsoa_tavg-al-hxy-u": {
     "CMIP7 Compound Name": "aerosol.mmrsoa.tavg-al-hxy-u.mon.glb",
@@ -1908,7 +1908,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "nh50_tavg-al-hxy-u": {
     "CMIP7 Compound Name": "aerosol.nh50.tavg-al-hxy-u.mon.glb",
@@ -2622,7 +2622,7 @@
     "CCCma hist var frequency": "",
     "CCCma comment": "0.9*SO2",
     "CCCma validation status": "approved",
-    "CCCma version": "v20190429"
+    "CCCma version": "v20261118"
   },
   "tatp_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "aerosol.tatp.tavg-u-hxy-u.mon.glb",
