@@ -744,16 +744,16 @@
     "units": "%",
     "dimensions": "longitude latitude time",
     "cell_measures": "area: areacella",
-    "CCCma TS var name": "CLTC CLTM ",
+    "CCCma TS var name": "CLTC CLTN ",
     "CCCma diag file": "gp",
     "CCCma optional deck": "cospmask",
     "CCCma units": "",
     "CCCma hist file": "gs",
-    "CCCma hist var names": "CLTC CLTM ",
+    "CCCma hist var names": "CLTC CLTN ",
     "CCCma hist var frequency": "ISRAD",
     "CCCma comment": "Need to turn on use_cosp and adjust namelist.",
     "CCCma validation status": "no validation",
-    "CCCma version": "v20260629"
+    "CCCma version": "v20261123"
   },
   "cltisccp_tavg-u-hxy-u": {
     "CMIP7 Compound Name": "atmos.cltisccp.tavg-u-hxy-u.mon.glb",
