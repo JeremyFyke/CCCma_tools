@@ -308,7 +308,8 @@ def convert_table(
         nemo_mesh_mask_file = "{}_mesh_mask.nc".format(mask_pfx)
 
     #-- define which tables should _only_ be converted if the given chunk contains N full calendar years (Jan-Dec)
-    tables_requiring_full_calendar_years = [ "Oyr" ]
+    #-- Check disabled (was for Oy)
+    tables_requiring_full_calendar_years = [ "" ]
     if cmor_table in tables_requiring_full_calendar_years:
         if chunk_is_staggered(chunk):
             err_text  = "{} requires the chunk date range to begin in January and end in December!".format(cmor_table)
@@ -1232,14 +1233,24 @@ def chunk_is_staggered(chunk_string):
         _chunk_is_staggered = False
     elif len(start_date) == 6 and len(end_date) == 6:
         # given YYYYMM strings - check months
-        start_month = int(start_date[-2:])
-        end_month   = int(end_date[-2:])
+        start_month = int(start_date[4:6])
+        end_month   = int(end_date[4:6])
         if ( start_month == 1 ) and ( end_month == 12 ):
             _chunk_is_staggered = False
         else:
             _chunk_is_staggered = True
+    elif len(start_date) == 8 and len(end_date) == 8:
+        # given YYYYMMDD strings - check months
+        start_month = int(start_date[4:6])
+        end_month   = int(end_date[4:6])
+        start_day = int(start_date[6:])
+        end_day   = int(end_date[6:])
+        if ( start_month == 1 ) and ( end_month == 12 ) and ( start_day == 1 ) and ( end_day == 31 ):
+            _chunk_is_staggered = False
+        else:
+            _chunk_is_staggered = True
     else:
-        raise ValueError("Unsupported chunk string: {}.\n Expecting YYYY_YYYY, or YYYYmm_YYYYmm".format(chunk_string))
+        raise ValueError("Unsupported chunk string: {}.\n Expecting YYYY_YYYY,  YYYYmm_YYYYmm or YYYYmmdd_YYYYmmdd".format(chunk_string))
     return _chunk_is_staggered
 
 def amor_exception_handler(exc, d):
